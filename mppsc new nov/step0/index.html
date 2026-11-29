@@ -28,16 +28,16 @@ aside{background:var(--nav);color:#c0d2db;padding:28px 16px}
 .brand span{color:#69d6b8}
 .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:var(--muted);font-weight:750}
 .navlabel{font-size:10px;letter-spacing:1.8px;color:#87a3b4;margin:34px 10px 14px}
-.navitem{padding:12px 10px;border-radius:7px;margin:6px 0;color:#8ba5b5}
+.navitem{display:block;padding:12px 10px;border-radius:7px;margin:6px 0;color:#8ba5b5;text-decoration:none;white-space:nowrap}
 .navitem.active{color:#fff;background:#274657;border-left:3px solid #69d6b8}
-.navitem small{display:block;margin-left:21px;color:#b6c8d2}
+.navitem small{display:block;margin-left:21px;color:#b6c8d2;font-size:12px;white-space:normal}
 aside p{font-size:12px;margin:35px 10px;color:#a4bbc9}
 main{min-width:0}
 header{background:#fff;padding:16px 30px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 header strong{font-size:15px}
 header small{display:block;color:var(--muted)}
-.viewnav{display:flex;gap:8px;align-items:center}
-.navpill{border-radius:999px;padding:8px 16px;background:#fbfdfe}
+.viewnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.navpill{border-radius:999px;padding:8px 16px;background:#fbfdfe;white-space:nowrap}
 .navpill.active{background:var(--nav);border-color:var(--nav);color:#fff;font-weight:650}
 .navpill .pillcount{display:inline-block;margin-left:7px;background:#e7eef3;color:#41596a;border-radius:999px;padding:0 7px;font-size:11px;font-weight:700}
 .navpill.active .pillcount{background:#3a5d70;color:#fff}
@@ -251,7 +251,8 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .pct{font-weight:800}
 @media(max-width:900px){.scoregrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.bulkbar .muted{margin-left:0;flex-basis:100%}.subjectgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.booktable th:nth-child(5),.booktable td:nth-child(5){display:none}}
-@media(max-width:620px){.subjectgrid{grid-template-columns:1fr}.dashhead{gap:8px}.booktable th:nth-child(3),.booktable td:nth-child(3){display:none}.batchcontrol{align-items:flex-start}}
+@media(max-width:620px){.subjectgrid{grid-template-columns:1fr}.dashhead{gap:8px}.booktable th:nth-child(3),.booktable td:nth-child(3){display:none}.booktable th:nth-child(7),.booktable td:nth-child(7){display:none}.booktable th:nth-child(4),.booktable td:nth-child(4){width:92px}.booktable th:nth-child(6),.booktable td:nth-child(6){width:110px}.booktable .badge{white-space:nowrap}.batchcontrol{align-items:flex-start}}
+@media(max-width:380px){.booktable th:nth-child(6),.booktable td:nth-child(6){display:none}.booktable th:nth-child(4),.booktable td:nth-child(4){width:96px}}
 @media(max-width:1000px){#queue-selected{left:166px}}
 @media(max-width:760px){#queue-selected{left:16px;bottom:16px}}
 @media(max-width:1240px){.workspace{grid-template-columns:310px minmax(0,1fr)}.split{grid-template-columns:44% minmax(0,1fr)}}
@@ -479,6 +480,7 @@ let dashboardChecked = new Set();
 let aiResults = {};
 let aiLoading = {};
 let queueBusy = false;
+let refreshing = false;
 let bulkBusy = false;
 let vaultStatus = null;
 let vaultBusy = false;
@@ -494,17 +496,27 @@ function toast(text) {
   toastTimer = setTimeout(() => { node.hidden = true; }, 4200);
 }
 
-async function api(url, data) {
+async function api(url, data, timeoutMs) {
   const options = { method: data === undefined ? "GET" : "POST" };
   if (data !== undefined) {
     options.headers = { "Content-Type": "application/json", "X-Step0-Token": token };
     options.body = JSON.stringify(data);
   }
-  const response = await fetch(url, options);
-  const type = response.headers.get("content-type") || "";
-  const body = type.includes("application/json") ? await response.json() : { text: await response.text() };
-  if (!response.ok) throw new Error((body && body.error) || response.status + " " + response.statusText);
-  return body;
+  let timer = null;
+  if (timeoutMs) {
+    const controller = new AbortController();
+    options.signal = controller.signal;
+    timer = setTimeout(() => controller.abort(), timeoutMs);
+  }
+  try {
+    const response = await fetch(url, options);
+    const type = response.headers.get("content-type") || "";
+    const body = type.includes("application/json") ? await response.json() : { text: await response.text() };
+    if (!response.ok) throw new Error((body && body.error) || response.status + " " + response.statusText);
+    return body;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 function subjectOf(book) {
@@ -825,7 +837,7 @@ async function retryIssueSet(bookIds, priority, label) {
 function renderBatchActions(visible) {
   const bar = $("batch-actions");
   if (!bar) return;
-  if (batchFilter !== "ISSUES") {
+  if (batchFilter !== "ERROR" && batchFilter !== "INTERRUPTED") {
     bar.hidden = true;
     bar.replaceChildren();
     return;
@@ -836,7 +848,8 @@ function renderBatchActions(visible) {
   bar.hidden = false;
   bar.replaceChildren();
   const copy = E("div", undefined, "grow");
-  copy.append(E("strong", "Retry failed and interrupted books"), E("small", "Uses each book's saved engine and language. Retries get a 90-minute safety limit."));
+  const issueLabel = batchFilter === "ERROR" ? "failed" : "interrupted";
+  copy.append(E("strong", "Retry " + issueLabel + " books"), E("small", "Uses each book's saved engine and language. Retries get a 90-minute safety limit."));
   const modern = E("button", "Retry Modern History first (" + modernIds.length + ")", "primary");
   modern.type = "button";
   modern.disabled = !modernIds.length;
@@ -867,7 +880,8 @@ function renderBatch() {
     ["RUNNING", "Running", counts.RUNNING],
     ["QUEUED", "Queued", counts.QUEUED],
     ["COMPLETED", "Completed", counts.COMPLETED],
-    ["ISSUES", "Issues", counts.ERROR + counts.INTERRUPTED]
+    ["ERROR", "Failed", counts.ERROR],
+    ["INTERRUPTED", "Interrupted", counts.INTERRUPTED]
   ];
   $("batch-counts").replaceChildren(...tabs.map(([value, label, total]) => {
     const button = E("button", label + " " + total, "batchtab" + (batchFilter === value ? " active" : ""));
@@ -877,7 +891,6 @@ function renderBatch() {
     return button;
   }));
   const visible = batchFilter === "ALL" ? jobs :
-    batchFilter === "ISSUES" ? jobs.filter((job) => job.status === "ERROR" || job.status === "INTERRUPTED") :
     jobs.filter((job) => job.status === batchFilter);
   const filterLabel = (tabs.find(([value]) => value === batchFilter) || ["", "jobs"])[1].toLowerCase();
   const summary = $("batch-summary");
@@ -2393,9 +2406,23 @@ $("scan").onclick = async () => {
   }
 };
 
-async function refresh() {
+async function refreshQueue() {
   try {
-    snapshot = await api("/api/state");
+    const queue = await api("/api/jobs", undefined, 8000);
+    snapshot.jobs = queue.jobs;
+    snapshot.queued = queue.queued;
+    renderBatch();
+  } catch (error) {
+    /* The full state refresh will report a persistent connection failure. */
+  }
+}
+
+async function refresh() {
+  if (refreshing) return;
+  refreshing = true;
+  try {
+    await refreshQueue();
+    snapshot = await api("/api/state", undefined, 15000);
     const status = $("connection");
     status.textContent = "Connected / local Python";
     status.className = "badge green";
@@ -2413,6 +2440,8 @@ async function refresh() {
     $("connection").textContent = "Connection unavailable";
     $("connection").className = "badge red";
     $("globalerror").replaceChildren(E("div", error.message + " / Last received data may be stale.", "notice error"));
+  } finally {
+    refreshing = false;
   }
 }
 
@@ -2437,7 +2466,8 @@ window.__step0 = {
   $("review-run").onclick = runAiReview;
   switchView("dashboard");
   await refresh();
-  setInterval(refresh, 1500);
+  setInterval(refreshQueue, 2000);
+  setInterval(refresh, 5000);
 })();
 </script>
 </body>

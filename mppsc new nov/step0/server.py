@@ -278,6 +278,7 @@ class Store:
         self.verified_outputs = {}
         self.preconverted_cache = None
         self.preconverted_at = 0.0
+        self.preconverted_warming = False
         self.existing_allow = {}
         self.linked_md = {}
         self.text_probe = {}
@@ -599,7 +600,7 @@ class Store:
                     atomic_json(self.storage / 'jobs.json', self.jobs)
             time.sleep(.3)
 
-    def public_job(self, job):
+    def public_job(self, job, light=False):
         run = Path(job['run_dir'])
         state = self.read(run / 'state.json', {})
         fields = ['id', 'book_id', 'action', 'status', 'phase', 'pid', 'started_at', 'finished_at', 'page_count', 'pages_done',
@@ -614,6 +615,12 @@ class Store:
         if output.get('status') == 'QUEUED' and job['id'] in self.processes:
             output['phase'] = 'Python process launched; awaiting first worker event'
         workers = []
+        if light:
+            output['page_workers'] = []
+            output.update(self.progress(output, {}, []))
+            output['active_page_processes'] = 0
+            output['active_book_process'] = job['id'] in self.processes
+            return output
         for p in sorted((run / 'ocr').glob('*.json')):
             ps = self.read(p, {})
             if output.get('status') in TERMINAL and ps.get('status') == 'RUNNING':
@@ -668,6 +675,29 @@ class Store:
                     remaining_pages=max(0, page_count - done - len(working)),
                     page_routes={str(page): route for page, route in sorted(routes.items())})
 
+    def _preconverted_fast_locked(self):
+        """Return cached discovery and warm it in the background; never block the queue snapshot."""
+        if self.preconverted_cache is not None and time.monotonic() - self.preconverted_at < PRECONVERTED_TTL:
+            return self.preconverted_cache
+        if not self.preconverted_warming:
+            self.preconverted_warming = True
+            Thread(target=self._warm_preconverted, daemon=True).start()
+        return self.preconverted_cache or []
+
+    def _warm_preconverted(self):
+        try:
+            entries, allowlist, links = discover_preconverted(list(self.catalog.values()), self.roots)
+        except Exception:
+            with self.lock:
+                self.preconverted_warming = False
+            return
+        with self.lock:
+            self.preconverted_cache = entries
+            self.existing_allow = allowlist
+            self.linked_md = links
+            self.preconverted_at = time.monotonic()
+            self.preconverted_warming = False
+
     def _preconverted_locked(self):
         if self.preconverted_cache is not None and time.monotonic() - self.preconverted_at < PRECONVERTED_TTL:
             return self.preconverted_cache
@@ -699,10 +729,17 @@ class Store:
             raise ValueError('Unknown pre-converted MD')
         return real
 
+    def jobs_snapshot(self):
+        """Fast queue payload: status and progress only, no page ledgers or checksum work."""
+        with self.lock:
+            jobs = [self.public_job(j, light=True) for j in self.jobs.values()]
+            return dict(jobs=jobs, queued=sum(j.get('status') == 'QUEUED' for j in jobs),
+                        active=sum(j.get('status') == 'RUNNING' for j in jobs), updated_at=now())
+
     def snapshot(self):
         with self.lock:
             jobs = [self.public_job(j) for j in self.jobs.values()]
-            preconverted = self._preconverted_locked()
+            preconverted = self._preconverted_fast_locked()
             linked = self.linked_md
             books = []
             for book in self.catalog.values():
@@ -1184,6 +1221,8 @@ def build_handler(store):
                 return self.output(200, body.encode(), 'text/html; charset=utf-8')
             if url.path == '/api/state':
                 return self.output(200, store.snapshot())
+            if url.path == '/api/jobs':
+                return self.output(200, store.jobs_snapshot())
             if url.path == '/api/tools':
                 return self.output(200, capabilities() | {'password_protected': bool(password), 'offline': True})
             if url.path == '/api/vault/status':
