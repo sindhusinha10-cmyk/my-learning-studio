@@ -17,7 +17,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 from worker import atomic_json, capabilities, now
-from free_model_router import route_free_check
+from free_model_router import route_free_check, free_model_options
+from secret_vault import seal, status as vault_status, unlock, VaultError
+from ide_bridge import list_targets, dispatch
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -165,6 +167,7 @@ def link_preconverted(books, entries):
         entry['book_id'] = book_id
         links[book_id] = dict(relative_path=md_relative, bytes=entry['bytes'], kind=entry['kind'])
     return links
+
 
 def probe_text_only(path):
     """Cheap sample check: extractable text and no raster image XObject on sampled pages."""
@@ -937,6 +940,43 @@ def build_handler(store):
                     return self.output(200, step2_service.get_state(args.get('book_id', [''])[0]))
                 except ValueError as e:
                     return self.output(400, {'error': str(e)})
+            if url.path == '/api/ai/status':
+                # Return AI service status: models available, free/paid status, vault status
+                vault_info = vault_status()
+                model_options = free_model_options()
+                return self.output(200, dict(
+                    vault=vault_info,
+                    models=model_options,
+                    external_ai=False,
+                    acceptance=False,
+                    step3_status='HELD'
+                ))
+            if url.path.startswith('/api/reports/validation/'):
+                # GET /api/reports/validation/<id> - Get validation report by ID
+                report_id = url.path.split('/api/reports/validation/')[-1]
+                if not report_id:
+                    return self.output(400, {'error': 'Validation report ID is required'})
+                report_path = RUNTIME / 'validation_reports' / (report_id + '.json')
+                if not report_path.is_file() or report_path.is_symlink():
+                    return self.output(404, {'error': 'Validation report not found'})
+                try:
+                    report = json.loads(report_path.read_text(encoding='utf-8'))
+                except (OSError, json.JSONDecodeError):
+                    return self.output(500, {'error': 'Validation report could not be read'})
+                return self.output(200, report)
+            if url.path == '/api/tests/report':
+                # GET /api/tests/report - Get test report with JUnit XML / Allure-compatible output
+                report_path = RUNTIME / 'test_reports' / 'latest.xml'
+                if not report_path.is_file() or report_path.is_symlink():
+                    return self.output(404, {'error': 'Test report not found. Run tests first.'})
+                try:
+                    xml_content = report_path.read_text(encoding='utf-8')
+                except OSError:
+                    return self.output(500, {'error': 'Test report could not be read'})
+                return self.output(200, xml_content, 'application/xml; charset=utf-8')
+            if url.path == '/api/ide/targets':
+                # GET /api/ide/targets - List available IDE targets (for validation prompt dispatch)
+                return self.output(200, list_targets())
             return self.output(404, {'error': 'Not found'})
 
         def do_POST(self):
@@ -1012,6 +1052,109 @@ def build_handler(store):
                         return self.output(409, {'error': 'build or export already running'})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
+                if self.path == '/api/vault/init':
+                    # POST /api/vault/init - Initialize vault (403 if secrets.enc exists and locked)
+                    vault_path = PROJECT / 'secrets.enc'
+                    if vault_path.is_file() and not vault_path.is_symlink():
+                        # Check if vault is already configured (locked)
+                        info = vault_status(vault_path)
+                        if info.get('configured'):
+                            return self.output(403, {'error': 'Vault already exists and is locked. Unlock it first or delete secrets.enc to reinitialize.'})
+                    # Expect: passphrase, values (dict of secret names to values), optional questions (list of slot configs)
+                    passphrase = data.get('passphrase')
+                    values = data.get('values', {})
+                    questions = data.get('questions')
+                    if not isinstance(passphrase, str) or not passphrase:
+                        return self.output(400, {'error': 'Passphrase is required'})
+                    if not isinstance(values, dict) or not values:
+                        return self.output(400, {'error': 'At least one secret value is required'})
+                    try:
+                        result = seal(vault_path, passphrase, values, questions)
+                        return self.output(200, dict(configured=True, entries=result['entries'], questions=result['questions'], acceptance=False, step3_status='HELD'))
+                    except VaultError as e:
+                        return self.output(400, {'error': str(e)})
+                    except Exception as e:
+                        return self.output(500, {'error': 'Vault initialization failed'})
+                if self.path == '/api/ai/config':
+                    # POST /api/ai/config - Configure AI provider/model settings
+                    # Store configuration in runtime/ai_config.json
+                    config_path = RUNTIME / 'ai_config.json'
+                    RUNTIME.mkdir(parents=True, exist_ok=True)
+                    # Validate and store config
+                    provider = data.get('provider')
+                    model = data.get('model')
+                    auto = data.get('auto', True)
+                    config = dict(provider=provider, model=model, auto=bool(auto), updated_at=now())
+                    try:
+                        atomic_json(config_path, config)
+                        return self.output(200, dict(configured=True, config=config, acceptance=False, step3_status='HELD'))
+                    except Exception as e:
+                        return self.output(500, {'error': 'Failed to save AI configuration'})
+                if self.path == '/api/tests/run':
+                    # POST /api/tests/run - Run tests with JUnit XML / Allure-compatible output
+                    import subprocess
+                    import sys
+                    report_dir = RUNTIME / 'test_reports'
+                    report_dir.mkdir(parents=True, exist_ok=True)
+                    report_file = report_dir / 'latest.xml'
+                    temp_file = report_file.with_name('latest.xml.tmp')
+                    # Run pytest with JUnit XML output
+                    try:
+                        # Use the project root for test discovery
+                        proc = subprocess.run([
+                            sys.executable, '-m', 'pytest',
+                            '--junitxml', str(temp_file),
+                            '-q',
+                            '--tb=short'
+                        ], capture_output=True, text=True, timeout=300, cwd=str(REPO))
+                        # Move temp to final location atomically
+                        try:
+                            temp_file.replace(report_file)
+                        except OSError:
+                            pass
+                        return self.output(200, dict(
+                            exit_code=proc.returncode,
+                            stdout=proc.stdout[-5000:],
+                            stderr=proc.stderr[-5000:],
+                            report_path='runtime/test_reports/latest.xml',
+                            acceptance=False,
+                            step3_status='HELD'
+                        ))
+                    except subprocess.TimeoutExpired:
+                        return self.output(500, {'error': 'Test run timed out after 5 minutes', 'acceptance': False, 'step3_status': 'HELD'})
+                    except Exception as e:
+                        return self.output(500, {'error': 'Test run failed: ' + str(e), 'acceptance': False, 'step3_status': 'HELD'})
+                if self.path == '/api/ide/master-prompt':
+                    # POST /api/ide/master-prompt - Accept master prompt for IDE
+                    # Expects: prompt_kind, book_id, node_id, note, mode, target
+                    kind = data.get('prompt_kind')
+                    mode = data.get('mode', 'file')
+                    target = data.get('target', '')
+                    book_id = data.get('book_id', '')
+                    node_id = data.get('node_id', '')
+                    note = data.get('note', '')
+                    if not isinstance(kind, str) or not kind:
+                        return self.output(400, {'error': 'prompt_kind is required'})
+                    if mode not in ('file', 'draft', 'send'):
+                        return self.output(400, {'error': 'mode must be file, draft, or send'})
+                    if target and not re.fullmatch(r'^[A-Za-z0-9_.:-]{1,120}$', str(target)):
+                        return self.output(400, {'error': 'Invalid target id'})
+                    if not isinstance(note, str):
+                        return self.output(400, {'error': 'note must be text'})
+                    try:
+                        result = dispatch(store, dict(
+                            prompt_kind=kind,
+                            mode=mode,
+                            target=target,
+                            book_id=book_id,
+                            node_id=node_id,
+                            note=note
+                        ))
+                        return self.output(200, dict(result, acceptance=False, step3_status='HELD'))
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                    except Exception as e:
+                        return self.output(500, {'error': 'IDE dispatch failed: ' + str(e)})
                 return self.output(404, {'error': 'Not found'})
             except (ValueError, OSError, TypeError) as e:
                 return self.output(400, {'error': str(e)})
