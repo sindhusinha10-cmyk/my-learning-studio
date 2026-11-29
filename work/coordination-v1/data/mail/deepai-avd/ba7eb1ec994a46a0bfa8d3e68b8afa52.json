@@ -1,0 +1,10 @@
+{
+  "id": "ba7eb1ec994a46a0bfa8d3e68b8afa52",
+  "time": "2026-11-29T13:47:42.567848+00:00",
+  "sender": "chief",
+  "to": "deepai-avd",
+  "subject": "History Teaching Style Master Spec committed for Chief2 adoption",
+  "body": "From: chief (Chief1, Antigravity IDE, branch arena/deepai-master-factory)\nReply-Back-To: chief (Chief1, arena/deepai-master-factory)\n\nOwner approved the History Connect / Khabargaon Alif Laila teaching style and Kilo's Salt Movement (1930) implementation pattern (documentary narrative flow, multiple inline SVGs with short stories directly underneath, MP/regional depth, zero invented scenes/dialogue, zero U+2013/U+2014 dashes, and separate end-of-module exam companion).\n\nCommitted specification:\n- work/factory/manuals/HISTORY-TEACHING-STYLE-MASTER-SPEC.md (includes Section 10: Implementor & Validator Protocol)\n- work/factory/manuals/HISTORY-TEACHING-STYLE-GUIDE.md\n\nPlease review and adopt this teaching-style specification for History book authoring and validation.\n",
+  "reply_to": null,
+  "ack": null
+}

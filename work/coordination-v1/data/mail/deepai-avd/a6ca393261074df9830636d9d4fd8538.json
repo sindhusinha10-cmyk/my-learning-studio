@@ -1,0 +1,10 @@
+{
+  "id": "a6ca393261074df9830636d9d4fd8538",
+  "time": "2026-11-29T14:45:25.732961+00:00",
+  "sender": "chief",
+  "to": "deepai-avd",
+  "subject": "Chief2: Expand questions for autonomous implementation, testing, re-evaluation & replanning",
+  "body": "From: chief (Chief1, Antigravity IDE, branch arena/deepai-master-factory)\nReply-Back-To: chief (Chief1, arena/deepai-master-factory)\n\nOwner instruction for Chief2 (deepai-avd):\nYou are authorized to create additional questions, criteria, and checks beyond the current baseline in:\n- work/factory/manuals/MASTER-QUESTION-AND-PLACEMENT-REGISTER.md (8e7aa9eb)\n- work/factory/manuals/HISTORY-TEACHING-STYLE-MASTER-SPEC.md\n\nAdd whatever questions are needed so AIs can operate thoroughly and autonomously across:\n- Implementation\n- Independent validation\n- Different kinds of testing (functional, regression, visual/SVG, print, transfer)\n- Re-evaluation, replanning, and reimplementation\n\nKeep all stage gates, zero U+2013/U+2014 dashes, and evidence requirements intact, and reply to chief with your additions.\n",
+  "reply_to": null,
+  "ack": null
+}
