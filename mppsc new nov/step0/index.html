@@ -240,6 +240,28 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .vaultrow input{flex:1 1 260px;max-width:380px;padding:9px 12px;border:1px solid var(--line);border-radius:7px}
 .reviewpick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
 .reviewpick select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;min-width:260px;max-width:520px}
+#review-book{width:520px;max-width:100%}
+.validationcard{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;margin:16px 0}
+.validationcard h2{font-size:20px;margin:0 0 4px}
+.validationchecks{display:grid;gap:10px;margin:14px 0 10px}
+.validationcheck{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:9px;padding:12px 14px;background:#fbfdfe;min-width:0}
+.validationcheck.green{border-left-color:var(--green)}
+.validationcheck.amber{border-left-color:#d89a22}
+.validationcheck.red{border-left-color:var(--red)}
+.validationcheck .vhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.validationcheck .vtitle{font-weight:750;font-size:13px}
+.validationcheck .vdetail{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.validationcheck .vsample{font-size:11px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.validationroutes{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+.validationroutes .vaultcard{margin:0}
+.validationmodelrow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:4px}
+.validationmodelrow .modelfield{flex:1 1 220px}
+.validationmodelrow select{width:100%}
+.validationmodelstatus{font-size:11px;color:var(--muted);min-height:18px;overflow-wrap:anywhere}
+.validationpartb{margin-top:18px}
+.validationpartb h2{font-size:21px;margin:2px 0 4px}
+.validationcard .ainote{color:var(--muted);font-size:11px;margin-top:10px}
+@media(max-width:1000px){.validationroutes{grid-template-columns:1fr}}
 .modelfield{display:flex;flex-direction:column;gap:3px}
 .modelfield .eyebrow{margin:0}
 #dash-hero[hidden],#metrics[hidden]{display:none}
@@ -255,6 +277,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .sideTab{width:100%;text-align:left;border:0;background:transparent;color:#8ba5b5;padding:12px 10px;margin:6px 0;font:inherit;white-space:nowrap}
 .sideTab:hover{background:#1d394a;color:#fff}
 .sideTab.active{color:#fff;background:#274657;border-left:3px solid #69d6b8}
+.step1progress{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 0}
 .step1grid{display:grid;grid-template-columns:minmax(260px,0.85fr) minmax(0,1.4fr);gap:16px;margin:16px 0}
 .step1card{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 16px;min-width:0}
 .step1card h2{margin:0 0 4px;font-size:15px}
@@ -283,6 +306,20 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 @media(max-width:1240px){.workspace{grid-template-columns:310px minmax(0,1fr)}.split{grid-template-columns:44% minmax(0,1fr)}}
 @media(max-width:1000px){.shell{grid-template-columns:150px minmax(0,1fr)}.content{padding:20px 16px}header{padding:14px 16px}.workspace{grid-template-columns:270px minmax(0,1fr)}.detail{padding:16px}.metrics{gap:8px}.metric{padding:12px}.batchrow{grid-template-columns:1fr} }
 @media(max-width:760px){.shell{display:block}aside{padding:14px 18px;display:flex;align-items:center;gap:18px}aside .navlabel,aside .future,aside p{display:none}.brand{font-size:18px}.navitem{margin:0;padding:5px 10px;font-size:12px}.navitem small{display:none}.workspace{grid-template-columns:1fr}.library{border-right:0;border-bottom:1px solid var(--line)}.booklist{max-height:300px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:24px}.split{grid-template-columns:1fr}.pdfframe{min-height:340px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.content{padding:16px 12px}.detail{padding:14px}}
+/* ---- Step 0 validation responsive ---- */
+@media(max-width:760px){
+  .validationcard{padding:12px}
+  .validationchecks{gap:8px}
+  .validationcheck{padding:10px 11px}
+  .validationcheck .vhead{align-items:flex-start}
+  .validationmodelrow{align-items:stretch;flex-direction:column}
+  .validationmodelrow .modelfield,.validationmodelrow button{width:100%}
+  .validationroutes{gap:10px}
+}
+@media(max-width:480px){
+  .validationcheck .vtitle{font-size:12px}
+  .validationpartb h2{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -307,10 +344,47 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <button id="tab-library" class="navpill" type="button">Library</button>
     <button id="tab-batch" class="navpill" type="button">Batch Queue<span class="pillcount" id="batch-badge">0</span></button>
     <button id="tab-step1" class="navpill" type="button">1 Book structure</button>
-    <button id="tab-ai-review" class="navpill" type="button">AI Review</button>
+    <button id="tab-ai-review" class="navpill" type="button">Validate MD</button>
+  </nav>
+  <nav class="viewnav" aria-label="AI lane">
+    <button id="lane-a" class="navpill" type="button" aria-pressed="false">Lane A: free API</button>
+    <button id="lane-b" class="navpill" type="button" aria-pressed="false">Lane B: desktop IDE</button>
+    <button id="lane-docs" class="navpill" type="button" aria-expanded="false">IDE Bridge Docs</button>
   </nav>
   <span class="badge green" id="connection">Connecting</span>
 </header>
+<section id="lane-panel" class="step1card" aria-label="AI lane controls" hidden>
+  <div id="lane-a-panel" hidden>
+    <strong>Lane A: free API models</strong>
+    <p class="muted">Routed through free_model_router.py. Keys stay in the local encrypted vault. Only verified free models are offered.</p>
+    <div class="row">
+      <label class="eyebrow" for="lane-model">Free model</label>
+      <select id="lane-model" aria-label="Free model"><option value="">Auto (verified free)</option></select>
+      <button id="lane-switch" class="primary" type="button">Use in Validate MD</button>
+    </div>
+  </div>
+  <div id="lane-b-panel" hidden>
+    <strong>Lane B: desktop IDE dispatch</strong>
+    <p class="muted">Writes the prompt to runtime/ide_prompts/. The desktop chat tool is called only when it is installed.</p>
+    <div class="row">
+      <select id="ide-target" aria-label="IDE target"><option value="">No target</option></select>
+      <select id="ide-mode" aria-label="Dispatch mode"><option value="file">Write prompt file</option><option value="draft">Draft in IDE</option><option value="send">Send in IDE</option></select>
+      <select id="ide-kind" aria-label="Prompt kind"><option value="step1-skeleton">Step 1 skeleton</option><option value="step0-validation">Step 0 validation</option><option value="step2-placement">Step 2 placement</option></select>
+      <button id="ide-refresh" type="button">Refresh targets</button>
+      <button id="ide-dispatch" class="primary" type="button">Dispatch for book scope</button>
+    </div>
+    <div id="ide-status" class="muted" role="status"></div>
+  </div>
+  <div id="lane-docs-panel" hidden>
+    <strong>IDE Bridge Docs</strong>
+    <ul>
+      <li>Lane B calls tools/chat_message.py only when that file exists. Its contract is list-targets, then draft or send with --target and --file.</li>
+      <li>Without the tool, every dispatch still writes the prompt to runtime/ide_prompts/ for manual paste.</li>
+      <li>Requests stay on 127.0.0.1 and require the same-origin token.</li>
+      <li>Draft and send never accept AI output. Results stay PENDING owner review.</li>
+    </ul>
+  </div>
+</section>
 <div class="content">
   <div class="topline" id="dash-hero">
     <div>
@@ -442,6 +516,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
       </div>
       <div id="step1-summary" class="notice"></div>
     </div>
+    <div id="step1-progress" class="step1progress" aria-label="Build progress"></div>
     <div class="step1grid">
       <section class="step1card" aria-label="Book structure tree">
         <h2>Structure tree</h2>
@@ -459,36 +534,84 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
       </section>
     </div>
   </section>
-  <section id="view-ai-review" class="view" hidden aria-label="AI review">
+  <section id="view-ai-review" class="view" hidden aria-label="Step 0 validation">
     <div class="topline">
       <div>
-        <div class="eyebrow">FREE MODEL REVIEW</div>
-        <h1>AI review</h1>
-        <p class="muted">One verified zero-cost model scores the Markdown against a sample of the original PDF and lists possible mistakes. The Markdown stays read-only until you tick fixes and approve a saved correction copy.</p>
+        <div class="eyebrow">STEP 0 VALIDATION</div>
+        <h1>Validate MD</h1>
+        <p class="muted">This page is evidence review, not an approval. Part A checks the local files instantly without a key. Part B adds optional AI deep validation through a free API model or your desktop IDE. Nothing here accepts a book.</p>
+      </div>
+      <div class="row">
+        <div class="modelfield">
+          <label class="eyebrow" for="review-book">Book to validate</label>
+          <select id="review-book" aria-label="Book to validate"></select>
+        </div>
+        <button id="validation-recheck" type="button">Recheck now</button>
       </div>
     </div>
-    <section class="vaultcard" id="vault-card" aria-live="polite">
-      <div class="between"><strong>Encrypted key vault</strong><span id="vault-badge" class="badge">Checking</span></div>
-      <p id="vault-note" class="muted">Keys are decrypted only in this server's memory and are never sent to the browser. The vault file stays encrypted on disk.</p>
-      <form id="vault-form" class="vaultrow">
-        <input type="password" id="vault-pass" autocomplete="off" aria-label="Vault passphrase" placeholder="Vault passphrase">
-        <button id="vault-unlock" class="primary" type="submit">Unlock vault</button>
-        <button id="vault-lock" type="button">Lock vault</button>
-      </form>
-      <div id="vault-providers" class="row"></div>
+    <div id="validation-overall" class="notice" role="status">Select a book to load its five checks.</div>
+    <section class="validationcard" aria-labelledby="validation-part-a-title">
+      <div class="between">
+        <div><div class="eyebrow">OFFLINE EVIDENCE / NO KEYS</div><h2 id="validation-part-a-title">Part A / Instant deterministic check</h2></div>
+        <span class="badge green">No keys needed</span>
+      </div>
+      <p class="muted">These five questions come from the current book state, pages.json, figures.json and the linked Markdown. Green means the local evidence passed this check. Green checks do not equal acceptance: this is evidence review, not an approval.</p>
+      <div id="validation-checks" class="validationchecks"></div>
+      <div class="row">
+        <button id="validation-rerun" class="primary" type="button" hidden>Rerun Step 0</button>
+        <a id="validation-ledger" class="action" href="#" hidden>Download page ledger</a>
+      </div>
+      <div class="ainote">A rerun creates a new Step 0 version. It does not overwrite the original PDF or accept the Markdown.</div>
     </section>
-    <div class="reviewpick">
-      <label class="eyebrow" for="review-book">Book with Markdown</label>
-      <select id="review-book" aria-label="Book to review"></select>
-      <div class="modelfield">
-        <label class="eyebrow" for="review-model">Free model</label>
-        <select id="review-model"><option value="">Auto (verified free)</option></select>
+    <div class="validationpartb">
+      <div class="eyebrow">OPTIONAL / AI DEEP VALIDATION</div>
+      <h2>Part B / AI deep validation - choose either route</h2>
+      <p class="muted">Route 1 uses one verified free API model and the local encrypted vault. Route 2 uses your desktop IDE and needs no API key. Both are advisory evidence only; neither one accepts the book or approves the Markdown.</p>
+      <div class="validationroutes">
+        <section class="vaultcard" id="vault-card" aria-live="polite">
+          <div class="between"><strong>Route 1 / Free API model</strong><span id="vault-badge" class="badge">Checking</span></div>
+          <p id="vault-note" class="muted">Keys are decrypted only in this server's memory and are never sent to the browser. The vault file stays encrypted on disk.</p>
+          <form id="vault-form" class="vaultrow">
+            <input type="password" id="vault-pass" autocomplete="off" aria-label="Vault passphrase" placeholder="Vault passphrase">
+            <button id="vault-unlock" class="primary" type="submit">Unlock vault</button>
+            <button id="vault-lock" type="button">Lock vault</button>
+          </form>
+          <div id="vault-providers" class="row"></div>
+          <div class="validationmodelrow">
+            <div class="modelfield">
+              <label class="eyebrow" for="review-model">Free model</label>
+              <select id="review-model"><option value="">Auto (verified free)</option></select>
+            </div>
+            <button id="validation-model-use" type="button">Use this model</button>
+            <button id="review-run" class="primary" type="button">Run AI Review</button>
+            <button id="review-verdict" type="button" disabled>Open Verdict in New Tab</button>
+          </div>
+          <div id="validation-model-status" class="validationmodelstatus" role="status">Auto mode uses the first verified free model.</div>
+          <span id="review-note" class="muted" role="status"></span>
+          <div id="review-result"></div>
+        </section>
+        <section class="vaultcard" id="validation-route2" aria-label="Route 2 desktop IDE validation">
+          <div class="between"><strong>Route 2 / Desktop IDE (no API key needed)</strong><span class="badge teal">No API key</span></div>
+          <p class="muted">Writes a Step 0 validation prompt for the DeepAI desktop IDE. With mode file, or with no target, the prompt is still written to runtime/ide_prompts/ for manual paste. Draft and send only call the installed desktop chat tool when a target exists.</p>
+          <div class="row">
+            <div class="modelfield">
+              <label class="eyebrow" for="validation-ide-target">IDE target</label>
+              <select id="validation-ide-target" aria-label="Validation IDE target"><option value="">No target</option></select>
+            </div>
+            <div class="modelfield">
+              <label class="eyebrow" for="validation-ide-mode">Mode</label>
+              <select id="validation-ide-mode" aria-label="Validation dispatch mode"><option value="file">Write prompt file</option><option value="draft">Draft in IDE</option><option value="send">Send in IDE</option></select>
+            </div>
+          </div>
+          <div class="row">
+            <button id="validation-ide-refresh" type="button">Refresh targets</button>
+            <button id="validation-ide-send" class="primary" type="button">Send Validation Prompt to DeepAI IDE</button>
+          </div>
+          <div id="validation-ide-status" class="validationmodelstatus" role="status">No prompt sent yet. Checking for a desktop target.</div>
+          <div class="ainote">Route 2 never accepts AI output. Any AI draft stays unverified evidence until you review it.</div>
+        </section>
       </div>
-      <button id="review-run" class="primary" type="button">Run AI Review</button>
-      <button id="review-verdict" type="button" disabled>Open Verdict in New Tab</button>
-      <span id="review-note" class="muted" role="status"></span>
     </div>
-    <div id="review-result"></div>
   </section>
   <details>
     <summary>Source folders and privacy</summary>
@@ -556,12 +679,17 @@ let vaultStatus = null;
 let vaultBusy = false;
 let reviewResult = null;
 let reviewBusy = false;
+let pendingReviewBook = "";
+let activeLane = "a";
 let reviewChecked = new Set();
 let reviewModels = null;
 let step1State = null;
 let step1Selected = null;
 let step1Export = null;
 let step1Busy = false;
+let validationEvidence = {};
+let validationIdeLoaded = false;
+let validationModelNote = "";
 
 function toast(text) {
   const node = $("toast");
@@ -1066,6 +1194,9 @@ function switchView(name) {
     renderReviewBookOptions();
     renderAiReviewResult();
     loadVaultStatus();
+    renderValidation();
+    loadValidationEvidence(validationBook());
+    loadValidationIdeTargets();
   }
 }
 
@@ -1229,7 +1360,7 @@ function renderVault() {
   if (!info.configured) {
     badgeNode.textContent = "Not set up";
     badgeNode.className = "badge amber";
-    note.textContent = "No vault file yet. In the step0 folder run: python secret_vault.py init, then reload this page.";
+    note.textContent = "No secrets.enc yet. In the step0 folder run: python secret_vault.py init. Or use Route 2 / Desktop IDE below, which needs no API key.";
     form.hidden = true;
     return;
   }
@@ -1237,8 +1368,8 @@ function renderVault() {
   badgeNode.textContent = info.unlocked ? "Unlocked in memory" : "Locked";
   badgeNode.className = "badge " + (info.unlocked ? "green" : "amber");
   note.textContent = info.unlocked
-    ? "Keys are decrypted only in this server's memory. Lock the vault when finished."
-    : "Enter the vault passphrase to decrypt keys in server memory. Five wrong attempts in a minute return 429 and pause further tries.";
+    ? "Vault unlocked in server memory for this session. Lock it when finished."
+    : "Vault locked. Unlock below, or use Route 2 / Desktop IDE, which needs no API key. Five wrong attempts in a minute return 429 and pause further tries.";
   if (unlock) unlock.disabled = vaultBusy || info.unlocked;
   if (lock) lock.disabled = vaultBusy || !info.unlocked;
   if (pass) { pass.disabled = vaultBusy || info.unlocked; if (info.unlocked) pass.value = ""; }
@@ -1285,14 +1416,14 @@ async function lockVault() {
 }
 
 function reviewBooks() {
-  return snapshot.books.filter((book) => (book.md || book.linked_md) && !book.missing);
+  return snapshot.books.filter((book) => book.md || book.linked_md);
 }
 
 function renderReviewBookOptions() {
   const select = $("review-book");
   if (!select) return;
   const books = reviewBooks();
-  const current = (reviewResult && reviewResult.book_id) || select.value;
+  const current = pendingReviewBook || (reviewResult && reviewResult.book_id) || select.value;
   select.replaceChildren();
   if (!books.length) {
     const option = document.createElement("option");
@@ -1306,10 +1437,11 @@ function renderReviewBookOptions() {
   for (const book of books) {
     const option = document.createElement("option");
     option.value = book.id;
-    option.textContent = (book.title || book.relative_path) + (book.md ? "" : " (pre-existing MD)");
+    option.textContent = (book.title || book.relative_path) + (book.md ? "" : " (pre-existing MD)") + (book.missing ? " (source missing)" : "");
     select.append(option);
   }
   if (books.some((book) => book.id === current)) select.value = current;
+  pendingReviewBook = "";
 }
 
 async function loadReviewModels() {
@@ -1333,6 +1465,316 @@ async function loadReviewModels() {
     }
   } catch (error) {
     select.title = error.message;
+  }
+}
+
+function shortHash(value) {
+  const text = String(value || "");
+  return text ? text.slice(0, 12) : "not recorded";
+}
+
+function validationBook() {
+  const select = $("review-book");
+  if (!select || !select.value) return null;
+  return snapshot.books.find((book) => book.id === select.value) || null;
+}
+
+function validationJob(book) {
+  return book ? (book.md || book.latest || null) : null;
+}
+
+function pageHasFlag(page, flag) {
+  return Boolean(page && Array.isArray(page.flags) && page.flags.includes(flag));
+}
+
+function loadValidationEvidence(book) {
+  const job = validationJob(book);
+  if (!job || !job.id) { renderValidation(); return; }
+  const key = job.id + ":" + (job.status || "") + ":" + (job.md_sha256 || "") + ":" + (job.pages_done || 0);
+  const cached = validationEvidence[job.id];
+  if (cached && (cached.key === key || cached.loading)) { renderValidation(); return; }
+  validationEvidence[job.id] = { key: key, loading: true };
+  renderValidation();
+  Promise.all([
+    api("/api/artifact?job=" + encodeURIComponent(job.id) + "&kind=pages&download=1").catch((error) => ({ error: error.message })),
+    api("/api/artifact?job=" + encodeURIComponent(job.id) + "&kind=figures").catch((error) => ({ error: error.message }))
+  ]).then(([pageResult, figureResult]) => {
+    let pages = null;
+    let pageError = pageResult && pageResult.error ? pageResult.error : "";
+    if (!pageError && pageResult && typeof pageResult.text === "string") {
+      try {
+        const parsed = JSON.parse(pageResult.text);
+        if (parsed && Array.isArray(parsed.pages)) pages = parsed;
+        else pageError = "pages.json did not contain a page list";
+      } catch (error) {
+        pageError = "pages.json could not be parsed";
+      }
+    } else if (!pageError) {
+      pageError = "pages.json is not available";
+    }
+    const figures = figureResult && Array.isArray(figureResult.figures) ? figureResult : null;
+    const figureError = figureResult && figureResult.error ? figureResult.error : "";
+    validationEvidence[job.id] = { key: key, loading: false, pages: pages, figures: figures, pageError: pageError, figureError: figureError };
+    renderValidation();
+  }).catch((error) => {
+    validationEvidence[job.id] = { key: key, loading: false, pageError: error.message, figureError: error.message };
+    renderValidation();
+  });
+}
+
+function buildValidation(book, evidence) {
+  const job = validationJob(book) || {};
+  const pagePayload = evidence && evidence.pages;
+  const pages = pagePayload && Array.isArray(pagePayload.pages) ? pagePayload.pages : [];
+  const figurePayload = evidence && evidence.figures;
+  const figures = figurePayload && Array.isArray(figurePayload.figures) ? figurePayload.figures : [];
+  const figureCount = figures.length || (Array.isArray(job.figures) ? job.figures.length : 0);
+  const skipped = Number(figurePayload && figurePayload.skipped) || Number(job.figures_skipped) || 0;
+  const total = Math.max(0, Number(job.page_count) || pages.length || 0);
+  const done = Math.max(0, Number(job.pages_done) || 0);
+  const errors = Array.isArray(job.errors) ? job.errors : [];
+  const active = job.status === "RUNNING" || job.status === "QUEUED";
+  const pending = Boolean(evidence && evidence.loading);
+  const pageError = evidence && evidence.pageError ? evidence.pageError : "";
+  const mixed = pages.filter((page) => page.route === "MIXED").length;
+  const ocr = pages.filter((page) => page.route === "OCR").length;
+  const lowText = pages.filter((page) => page.route !== "BLANK" && Number(page.native_chars) < 80).length;
+  const lowConfidence = pages.filter((page) => pageHasFlag(page, "LOW_OCR_CONFIDENCE")).length;
+  const mixedFlags = pages.filter((page) => pageHasFlag(page, "MIXED_PAGE_REVIEW")).length;
+  const otherFlags = pages.filter((page) => Array.isArray(page.flags) && page.flags.length && !pageHasFlag(page, "MIXED_PAGE_REVIEW")).length;
+  const reviewPages = pages.filter((page) => page.route === "OCR" || (page.route !== "BLANK" && Number(page.native_chars) < 80) || pageHasFlag(page, "LOW_OCR_CONFIDENCE") || (Array.isArray(page.flags) && page.flags.some((flag) => flag !== "MIXED_PAGE_REVIEW")));
+  const samplePages = reviewPages.map((page) => page.page).filter((page) => page !== undefined && page !== null).slice(0, 8);
+  const ledgerNote = pageError ? " Page ledger: " + pageError + "." : (pages.length ? "" : " Page ledger not loaded yet.");
+  const figureNote = figureCount + " page render(s) in figures.json" + (skipped ? " (" + skipped + " skipped)" : "");
+  const checks = [];
+
+  let color;
+  let label;
+  let detail;
+  if (book.missing) {
+    color = "red"; label = "Source missing";
+    detail = "The PDF path is missing. Restore the source before validating or rerunning.";
+  } else if (book.source_changed) {
+    color = "red"; label = "Source changed";
+    detail = "The PDF changed after this Markdown was made. The old MD is stale and cannot be bound to the current file.";
+  } else if (book.md && job.source_sha256 && job.md_sha256) {
+    color = "green"; label = "Bound";
+    detail = "Catalog record: " + book.title + ". Source SHA-256 " + shortHash(job.source_sha256) + "; MD SHA-256 " + shortHash(job.md_sha256) + ".";
+  } else if (book.linked_md && !book.md) {
+    color = "amber"; label = "Pre-existing Candidate";
+    detail = "Linked repository MD at " + book.linked_md.relative_path + ". It is not a Step 0 extraction and has no Step 0 source or MD checksum.";
+  } else {
+    color = "red"; label = "Not bound";
+    detail = "No generated Step 0 Markdown with both source and MD checksums is available for this book.";
+  }
+  checks.push({ title: "1. Edition & SHA-256 Binding", color: color, label: label, detail: detail });
+
+  if (errors.length) {
+    color = "red"; label = "Page errors";
+    detail = done + " / " + total + " pages, " + errors.length + " errors, " + mixed + " mixed / " + ocr + " OCR." + ledgerNote;
+  } else if (pending) {
+    color = "amber"; label = "Reading ledger";
+    detail = "Reading pages.json for page routes and OCR flags.";
+  } else if (!job.id) {
+    color = "amber"; label = "Not started";
+    detail = "No Step 0 job exists yet. Run Step 0 first.";
+  } else if (!total) {
+    color = "amber"; label = "Page count pending";
+    detail = "The job has not recorded a page count yet." + ledgerNote;
+  } else if (done < total || active) {
+    color = "amber"; label = "Incomplete";
+    detail = done + " / " + total + " pages, " + errors.length + " errors, " + mixed + " mixed / " + ocr + " OCR." + ledgerNote;
+  } else if (!pages.length) {
+    color = "amber"; label = "Ledger not available";
+    detail = done + " / " + total + " pages, " + errors.length + " errors. The page ledger is not available, so mixed and OCR counts cannot be confirmed." + ledgerNote;
+  } else {
+    color = "green"; label = "Complete";
+    detail = done + " / " + total + " pages, " + errors.length + " errors, " + mixed + " mixed / " + ocr + " OCR.";
+  }
+  checks.push({ title: "2. Page Accounting", color: color, label: label, detail: detail });
+
+  if (pending) {
+    color = "amber"; label = "Reading ledger"; detail = "Reading page routes, text counts and figure metadata.";
+  } else if (!pages.length) {
+    color = "amber"; label = "No page evidence";
+    detail = "No low-text, OCR or flag counts are available yet. " + figureNote + "." + ledgerNote;
+  } else if (reviewPages.length) {
+    color = "amber"; label = "Review " + reviewPages.length + " page(s)";
+    detail = lowText + " low-text, " + ocr + " OCR, " + lowConfidence + " low OCR confidence, " + otherFlags + " additional flag(s). " + mixedFlags + " mixed page(s) are counted in Check 2. " + figureNote + ".";
+  } else {
+    color = "green"; label = "No text flags";
+    detail = "0 low-text, 0 OCR, 0 additional review flags. " + mixedFlags + " mixed page(s) are counted in Check 2. " + figureNote + ".";
+  }
+  checks.push({ title: "3. Text, Script & Figure Coverage", color: color, label: label, detail: detail, sample: samplePages });
+
+  if (book.missing || book.source_changed) {
+    color = "red"; label = "Needs attention";
+    detail = "The current source is missing or changed, so its checksums are not a valid recovery record.";
+  } else if (job.backup_verified && job.md_backup_verified) {
+    color = "green"; label = "Verified";
+    detail = "PDF source SHA-256 " + shortHash(job.source_sha256) + "; MD SHA-256 " + shortHash(job.md_sha256) + ". Both backup checks passed.";
+  } else if (book.md) {
+    color = "amber"; label = "Partly verified";
+    detail = "PDF backup: " + (job.backup_verified ? "verified" : "not yet") + "; MD backup: " + (job.md_backup_verified ? "verified" : "not yet") + ". Source SHA-256 " + shortHash(job.source_sha256) + ".";
+  } else if (book.linked_md) {
+    color = "amber"; label = "Not yet";
+    detail = "The linked pre-existing MD has no Step 0 source or MD backup checksum. Convert to create a verified copy.";
+  } else {
+    color = "amber"; label = "Not yet";
+    detail = "No Step 0 backup record is available yet.";
+  }
+  checks.push({ title: "4. Original PDF & MD Backup Checksums", color: color, label: label, detail: detail });
+
+  if (book.missing || book.source_changed) {
+    color = "red"; label = "Needs Rerun";
+    detail = "The source is missing or changed. Rerun Step 0 before using this Markdown.";
+  } else if (job.status === "ERROR" || job.status === "INTERRUPTED") {
+    color = "red"; label = "Needs Rerun";
+    detail = "The latest Step 0 job ended as " + job.status + ". Run a fresh conversion.";
+  } else if (job.status === "COMPLETED" && job.md_ready) {
+    color = "green"; label = "COMPLETED";
+    detail = "The latest Step 0 job completed and its MD is ready. This is a safe state, not an acceptance.";
+  } else if (job.status === "COMPLETED") {
+    color = "red"; label = "Needs Rerun";
+    detail = "The job says COMPLETED but no verified MD is ready. Inspect the error and rerun.";
+  } else if (active) {
+    color = "amber"; label = "IN PROGRESS";
+    detail = "Step 0 is still " + job.status + ". Wait for it to finish before treating the evidence as final.";
+  } else if (job.status === "INSPECTED") {
+    color = "amber"; label = "Inspected / no MD";
+    detail = "The PDF was inspected but no Markdown was generated. Run a conversion.";
+  } else if (book.linked_md) {
+    color = "amber"; label = "Pre-existing MD only";
+    detail = "Only a repository MD is linked. There is no completed Step 0 job for this book.";
+  } else {
+    color = "amber"; label = "Not started";
+    detail = "No Step 0 conversion has run for this book yet.";
+  }
+  checks.push({ title: "5. Safe State & Recovery", color: color, label: label, detail: detail });
+
+  return { checks: checks, red: checks.filter((check) => check.color === "red").length,
+           amber: checks.filter((check) => check.color === "amber").length,
+           green: checks.filter((check) => check.color === "green").length };
+}
+
+function renderValidation() {
+  const wrap = $("validation-checks");
+  const overall = $("validation-overall");
+  if (!wrap || !overall) return;
+  const book = validationBook();
+  if (!book) {
+    wrap.replaceChildren();
+    overall.className = "notice";
+    overall.replaceChildren(E("span", "Select a book to load its five checks."));
+    const rerun = $("validation-rerun");
+    if (rerun) rerun.hidden = true;
+    const ledger = $("validation-ledger");
+    if (ledger) ledger.hidden = true;
+    return;
+  }
+  const job = validationJob(book);
+  const evidence = job ? validationEvidence[job.id] : null;
+  const model = buildValidation(book, evidence);
+  wrap.replaceChildren();
+  for (const check of model.checks) {
+    const card = E("div", undefined, "validationcheck " + check.color);
+    const head = E("div", undefined, "vhead");
+    head.append(E("span", check.title, "vtitle"), badge(check.label, check.color));
+    card.append(head, E("div", check.detail, "vdetail"));
+    if (check.sample && check.sample.length) card.append(E("div", "Pages: " + check.sample.join(", ") + ".", "vsample"));
+    wrap.append(card);
+  }
+  const overallColor = model.red ? "red" : (model.amber ? "amber" : "green");
+  overall.className = "notice" + (overallColor === "red" ? " error" : (overallColor === "amber" ? " warn" : ""));
+  const summary = model.green + " green / " + model.amber + " amber / " + model.red + " red. ";
+  overall.replaceChildren(badge(model.red ? "Review needed" : (model.amber ? "Needs attention" : "All five green"), overallColor), E("span", " " + summary + (overallColor === "green" ? "Deterministic checks passed. Optional AI deep validation is still available." : "Fix the flagged evidence before relying on this Markdown.")));
+  const rerun = $("validation-rerun");
+  if (rerun) {
+    rerun.hidden = !(model.red || model.amber);
+    rerun.disabled = isActive(book) || Boolean(book.missing);
+    rerun.onclick = rerunValidation;
+  }
+  const ledger = $("validation-ledger");
+  if (ledger) {
+    if (job && job.id) {
+      ledger.hidden = false;
+      ledger.href = "/api/artifact?job=" + encodeURIComponent(job.id) + "&kind=pages&download=1";
+    } else {
+      ledger.hidden = true;
+    }
+  }
+}
+
+function rerunValidation() {
+  const book = validationBook();
+  if (!book) return;
+  const button = $("validation-rerun");
+  if (button) button.disabled = true;
+  startBook(book, "convert").then(() => {
+    validationEvidence = {};
+    renderValidation();
+  }).finally(() => {
+    if (button) button.disabled = false;
+  });
+}
+
+function useValidationModel() {
+  const select = $("review-model");
+  const status = $("validation-model-status");
+  if (!select || !status) return;
+  const option = select.options[select.selectedIndex];
+  validationModelNote = option && option.value ? "Selected " + option.textContent + ". Run AI Review to use it." : "Auto mode uses the first verified free model.";
+  status.textContent = validationModelNote;
+}
+
+async function loadValidationIdeTargets(force) {
+  const select = $("validation-ide-target");
+  const status = $("validation-ide-status");
+  if (!select || !status) return;
+  if (validationIdeLoaded && !force) return;
+  status.textContent = "Checking for a desktop target.";
+  try {
+    const data = await api("/api/ide/targets", undefined, 25000);
+    select.replaceChildren();
+    const none = document.createElement("option");
+    none.value = "";
+    none.textContent = "No target (write prompt file)";
+    select.append(none);
+    for (const target of data.targets || []) {
+      const option = document.createElement("option");
+      option.value = target.id;
+      option.textContent = target.label || target.id;
+      select.append(option);
+    }
+    validationIdeLoaded = true;
+    status.textContent = (data.targets || []).length ? "Choose a target, or keep No target to write the prompt file only." : (data.reason || "No desktop target is available. The prompt will still be written to runtime/ide_prompts/.");
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+async function sendValidationPrompt(button) {
+  const book = validationBook();
+  const status = $("validation-ide-status");
+  if (!book) { toast("Choose a book first"); return; }
+  if (button) button.disabled = true;
+  if (status) status.textContent = "Writing the Step 0 validation prompt...";
+  try {
+    const result = await api("/api/ide/dispatch", {
+      prompt_kind: "step0-validation",
+      mode: $("validation-ide-mode").value,
+      target: $("validation-ide-target").value,
+      book_id: book.id,
+      node_id: "",
+      note: ""
+    }, 30000);
+    if (status) status.textContent = [result.status, result.prompt_file, result.reason].filter(Boolean).join(" / ") || "Prompt written.";
+    toast(result.prompt_file ? "Prompt written: " + result.prompt_file : "Validation prompt dispatched");
+  } catch (error) {
+    if (status) status.textContent = error.message;
+    toast(error.message);
+  } finally {
+    if (button) button.disabled = false;
   }
 }
 
@@ -1724,6 +2166,7 @@ function renderStep1Detail() {
     for (const ref of node.legacy_refs) list.append(E("div", JSON.stringify(ref), "step1map"));
     wrap.append(list);
   }
+  step1NodeActions(node, wrap);
   if (String(node.title || "").indexOf("[AI_SKELETON_DRAFT_UNVERIFIED]") >= 0) {
     wrap.append(E("div", "This node is an unverified AI draft. It is not coverage and is not approved.", "notice warn"));
   }
@@ -1788,6 +2231,7 @@ function renderStep1Gaps() {
 }
 
 function renderStep1Summary() {
+  renderStep1Progress();
   const wrap = $("step1-summary");
   if (!wrap) return;
   wrap.replaceChildren();
@@ -1874,7 +2318,7 @@ async function buildStep1(includeAi) {
     const body = { include_ai: Boolean(includeAi) };
     const scope = $("step1-book");
     if (scope && scope.value) body.book_id = scope.value;
-    step1State = await api("/api/step1/build", body, 120000);
+    step1State = await api(includeAi ? "/api/step1/ai-draft" : "/api/step1/build", body, 120000);
     step1Export = null;
     step1Selected = null;
     renderStep1();
@@ -2366,6 +2810,12 @@ function updateDetailHead(book) {
   );
   head.append(controls);
   const actions = E("div", undefined, "actions");
+  const validate = E("button", "Validate MD", "primary");
+  validate.id = "validate-book-button";
+  validate.type = "button";
+  validate.title = book.md || book.linked_md ? "Open the plain-English Step 0 validation checklist for this book" : "Available after this book has a Markdown file";
+  validate.disabled = !(book.md || book.linked_md);
+  validate.onclick = () => { pendingReviewBook = book.id; switchView("ai-review"); };
   const convert = E("button", book.md ? "Create another MD version" : "Convert to Markdown", "primary");
   convert.type = "button";
   convert.disabled = isActive(book) || Boolean(book.missing);
@@ -2376,7 +2826,7 @@ function updateDetailHead(book) {
   aiCheck.disabled = Boolean(aiLoading[book.id]) || (!book.md && !book.linked_md);
   aiCheck.title = book.md || book.linked_md ? "Compare the original PDF sample with the latest Markdown using one verified free model" : "Available after the book has a Markdown file";
   aiCheck.onclick = () => runAiDiff(book);
-  actions.append(convert, aiCheck);
+  actions.append(validate, convert, aiCheck);
   const secondary = E("div", undefined, "secondary");
   const inspect = E("button", "Inspect PDF");
   inspect.type = "button";
@@ -2920,6 +3370,123 @@ async function convertTextOnly() {
   }
 }
 
+/* ---- Dual-lane AI switcher and IDE bridge ---- */
+function setLane(name) {
+  activeLane = name === "b" ? "b" : "a";
+  try { localStorage.setItem("step0Lane", activeLane); } catch (error) { /* storage may be blocked */ }
+  $("lane-a").classList.toggle("active", activeLane === "a");
+  $("lane-b").classList.toggle("active", activeLane === "b");
+  $("lane-a").setAttribute("aria-pressed", String(activeLane === "a"));
+  $("lane-b").setAttribute("aria-pressed", String(activeLane === "b"));
+  $("lane-docs").setAttribute("aria-expanded", "false");
+  $("lane-panel").hidden = false;
+  $("lane-a-panel").hidden = activeLane !== "a";
+  $("lane-b-panel").hidden = activeLane !== "b";
+  $("lane-docs-panel").hidden = true;
+  if (activeLane === "a") loadLaneModels(); else loadIdeTargets();
+}
+
+function showLaneDocs() {
+  const shown = $("lane-docs-panel").hidden;
+  $("lane-panel").hidden = false;
+  $("lane-a-panel").hidden = true;
+  $("lane-b-panel").hidden = true;
+  $("lane-docs-panel").hidden = !shown;
+  $("lane-docs").setAttribute("aria-expanded", String(shown));
+}
+
+async function loadLaneModels() {
+  await loadReviewModels();
+  const source = $("review-model");
+  const select = $("lane-model");
+  if (!source || !select) return;
+  select.replaceChildren(...Array.from(source.options, (option) => option.cloneNode(true)));
+}
+
+async function loadIdeTargets() {
+  const select = $("ide-target");
+  const status = $("ide-status");
+  try {
+    const data = await api("/api/ide/targets", undefined, 25000);
+    select.replaceChildren();
+    const none = document.createElement("option");
+    none.value = "";
+    none.textContent = "No target";
+    select.append(none);
+    for (const target of data.targets || []) {
+      const option = document.createElement("option");
+      option.value = target.id;
+      option.textContent = target.label || target.id;
+      select.append(option);
+    }
+    status.textContent = (data.targets || []).length ? "" : (data.reason || "No desktop IDE target is available. Prompts will be written to files only.");
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+function ideSelection(extra) {
+  const scope = $("step1-book") ? $("step1-book").value : "";
+  return Object.assign({ prompt_kind: $("ide-kind").value, mode: $("ide-mode").value, target: $("ide-target").value, book_id: scope, node_id: "", note: "" }, extra);
+}
+
+async function dispatchIde(payload, button) {
+  const status = $("ide-status");
+  if (button) button.disabled = true;
+  status.textContent = "Writing prompt.";
+  try {
+    const result = await api("/api/ide/dispatch", payload, 30000);
+    status.textContent = [result.status, result.prompt_file, result.reason].filter(Boolean).join(" / ");
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function step1NodeActions(node, wrap) {
+  const row = E("div", undefined, "row");
+  const map = (node.source_map || [])[0];
+  if (map && map.book_id) {
+    const compare = E("button", "Compare PDF vs MD");
+    compare.type = "button";
+    compare.onclick = () => { pendingReviewBook = map.book_id; switchView("ai-review"); };
+    row.append(compare);
+  }
+  const send = E("button", "Send node to IDE");
+  send.type = "button";
+  send.onclick = () => {
+    setLane("b");
+    dispatchIde(ideSelection({ prompt_kind: "step1-skeleton", node_id: node.id, book_id: map && map.book_id ? map.book_id : "" }), send);
+  };
+  row.append(send);
+  wrap.append(row);
+}
+
+function renderStep1Progress() {
+  const wrap = $("step1-progress");
+  if (!wrap) return;
+  wrap.replaceChildren();
+  const total = Number(snapshot.total_books) || snapshot.books.length;
+  const withMd = Number(snapshot.books_with_md_count) || snapshot.books.filter((book) => book.md).length;
+  const jobs = snapshot.jobs || [];
+  const queued = jobs.filter((job) => job.status === "QUEUED").length;
+  const running = jobs.filter((job) => job.status === "RUNNING").length;
+  const nodes = (step1State && step1State.nodes) || [];
+  const gaps = nodes.filter((node) => node.status === "GAP" || !(node.source_map || []).length).length;
+  const cells = [
+    ["Books with Markdown", withMd + " of " + total],
+    ["Queued / running", queued + " / " + running],
+    ["Skeleton nodes", String(nodes.length)],
+    ["GAP nodes", String(gaps)],
+  ];
+  for (const [label, value] of cells) {
+    const cell = E("div", undefined, "step1map");
+    cell.append(E("div", label, "muted"), E("strong", value));
+    wrap.append(cell);
+  }
+}
+
 /* ---- wiring and polling ---- */
 
 $("tab-dashboard").onclick = () => switchView("dashboard");
@@ -2928,6 +3495,25 @@ $("tab-batch").onclick = () => switchView("batch");
 $("tab-step1").onclick = () => switchView("step1");
 $("tab-step1-side").onclick = () => switchView("step1");
 $("tab-ai-review").onclick = () => switchView("ai-review");
+$("validation-recheck").onclick = () => { validationEvidence = {}; renderValidation(); loadValidationEvidence(validationBook()); };
+$("validation-model-use").onclick = useValidationModel;
+$("validation-ide-refresh").onclick = () => loadValidationIdeTargets(true);
+$("validation-ide-send").onclick = (event) => sendValidationPrompt(event.currentTarget);
+$("review-book").onchange = () => {
+  reviewResult = null;
+  $("review-verdict").disabled = true;
+  $("review-result").replaceChildren();
+  $("review-note").textContent = "";
+  validationEvidence = {};
+  renderValidation();
+  loadValidationEvidence(validationBook());
+};
+$("lane-a").onclick = () => setLane("a");
+$("lane-b").onclick = () => setLane("b");
+$("lane-docs").onclick = showLaneDocs;
+$("lane-switch").onclick = () => { $("review-model").value = $("lane-model").value; switchView("ai-review"); };
+$("ide-refresh").onclick = loadIdeTargets;
+$("ide-dispatch").onclick = (event) => dispatchIde(ideSelection({}), event.currentTarget);
 $("queue-selected").onclick = queueChecked;
 $("dashboard-back").onclick = () => { dashboardSubject = null; dashboardChecked.clear(); renderDashboard(); };
 $("bulk-text-only").onclick = bulkTextOnly;
@@ -2991,7 +3577,8 @@ async function refresh() {
     renderBatch();
     renderDashboard();
     renderQueueControls();
-    if (view === "ai-review") { renderReviewBookOptions(); loadReviewModels(); }
+    renderStep1Progress();
+    if (view === "ai-review") { renderReviewBookOptions(); loadReviewModels(); renderValidation(); loadValidationEvidence(validationBook()); }
   } catch (error) {
     $("connection").textContent = "Connection unavailable";
     $("connection").className = "badge red";
@@ -3021,6 +3608,8 @@ window.__step0 = {
   $("vault-lock").onclick = lockVault;
   $("review-run").onclick = runAiReview;
   $("review-verdict").onclick = openVerdictTab;
+  $("review-model").onchange = () => { validationModelNote = "Selection ready. Press Use this model or Run AI Review."; $("validation-model-status").textContent = validationModelNote; };
+  loadValidationIdeTargets();
   $("step1-build").onclick = () => buildStep1(false);
   $("step1-ai").onclick = () => buildStep1(true);
   $("step1-export").onclick = exportStep1;
