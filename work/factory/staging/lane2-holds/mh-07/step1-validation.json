@@ -1,0 +1,76 @@
+{
+  "chapter_id": "MH-07",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "books_mapped": 6,
+  "books_mapped_names": [
+    "7.ModeratePhase1858-1905.pdf",
+    "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+    "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+    "Spectrum_Modern_India_2020_Edition.pdf",
+    "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+    "Udaan_Modern_History_2021.pdf"
+  ],
+  "ocr_pending": [
+    "NCERT Part 3",
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+    "15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded",
+    "5.Viceroys1856-1948infographics.pdf",
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted"
+  ],
+  "pages_inspected_ranges": [
+    {
+      "source": "spectrum_2020",
+      "pdf_pages": [
+        213,
+        216,
+        218,
+        274,
+        282,
+        283,
+        557,
+        558
+      ]
+    },
+    {
+      "source": "banerjee_dube",
+      "pdf_pages": [
+        43
+      ]
+    },
+    {
+      "source": "tn_class12",
+      "pdf_pages": [
+        64
+      ]
+    }
+  ],
+  "validator_checks": {
+    "schema_valid": true,
+    "zero_dash": true,
+    "no_guessed_offsets": "per_page_verified_only"
+  },
+  "c1_sha256": "a17240b2be908a02569df61b96387735e7c62913f6eef040a5b8dbeed769fc87",
+  "open_notes": [
+    "Not mapped in C1 (listed in master context, not inspected): Spectrum_Revision_Notes_Ch1_to_Ch38.pdf; NCERT_Class_12_History_Part3_Modern.pdf; B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf; Vision_2021_Modern_History.pdf",
+    "OCR_PENDING: NCERT Part 3; B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf; 15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded; 5.Viceroys1856-1948infographics.pdf; B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted",
+    "Printed-page offsets are per-book and per-page (Spectrum 2020 = -31; Banerjee-Dube = -16; TN Class 12 unresolved); not a general rule.",
+    "Vision_2021_Modern_History.pdf: password-protected; not read (no extraction attempted).",
+    "Locator NOT_FOUND (Step 1 extension): MH-07: Lytton/Ripon/Ilbert/Curzon heading search in Spectrum 2020 Ch.26-27 not performed (budget)",
+    "Locator NOT_FOUND (Step 1 extension): MH-07: Queen's Proclamation 1858 / GOI Act 1858 / Councils Acts 1861, 1892 named text not located on Spectrum 2020 sheet 532 or Spectrum 2017 sheet 586",
+    "Locator NOT_FOUND (Step 1 extension): MH-07: Crown/Councils/1858 sections in Spectrum Revision Notes not searched (no bookmarks; budget)",
+    "Step 1 extension: locators re-checked against PDF text layer by this session (heading_seen present on physical page); no quotes or claims extracted at Step 1."
+  ],
+  "blocker_codes": [
+    "OCR_PENDING",
+    "BLOCKED_ENCRYPTED"
+  ],
+  "downstream_holds": {
+    "step2": "HELD_STEP2",
+    "step3": "HELD_STEP3",
+    "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+    "recorded_by": "deepai-avd",
+    "recorded_at_utc": "2026-11-27T19:29:17.817Z"
+  }
+}

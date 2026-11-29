@@ -851,15 +851,18 @@ function renderBatchActions(visible) {
   const copy = E("div", undefined, "grow");
   const issueLabel = batchFilter === "ERROR" ? "failed" : "interrupted";
   copy.append(E("strong", "Retry " + issueLabel + " books"), E("small", "Uses each book's saved engine and language. Retries get a 90-minute safety limit."));
-  const modern = E("button", "Retry Modern History first (" + modernIds.length + ")", "primary");
-  modern.type = "button";
-  modern.disabled = !modernIds.length;
-  modern.onclick = async () => { modern.disabled = true; await retryIssueSet(modernIds, 100, "Modern History"); modern.disabled = false; };
+  const modern = modernIds.length ? E("button", "Retry Modern History first (" + modernIds.length + ")", "primary") : null;
+  if (modern) {
+    modern.type = "button";
+    modern.onclick = async () => { modern.disabled = true; await retryIssueSet(modernIds, 100, "Modern History"); modern.disabled = false; };
+  }
   const all = E("button", "Retry all (" + allIds.length + ")");
   all.type = "button";
   all.disabled = !allIds.length;
   all.onclick = async () => { all.disabled = true; await retryIssueSet(allIds, 50, "issue"); all.disabled = false; };
-  bar.append(copy, modern, all);
+  bar.append(copy);
+  if (modern) bar.append(modern);
+  bar.append(all);
 }
 
 function renderBatch() {

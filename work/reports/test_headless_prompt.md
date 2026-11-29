@@ -1,0 +1,1 @@
+Say "Hello from headless automation!" and confirm you received this test message.

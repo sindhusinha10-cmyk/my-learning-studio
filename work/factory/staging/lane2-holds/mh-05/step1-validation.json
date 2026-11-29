@@ -1,0 +1,47 @@
+{
+  "chapter_id": "MH-05",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "books_mapped": 7,
+  "books_mapped_names": [
+    "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+    "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+    "Spectrum_Modern_India_2020_Edition.pdf",
+    "Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+    "Spectrum_Short_Notes.pdf",
+    "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+    "Udaan_Modern_History_2021.pdf"
+  ],
+  "ocr_pending": [
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+    "15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded",
+    "5.Viceroys1856-1948infographics.pdf",
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted"
+  ],
+  "pages_inspected_ranges": [],
+  "validator_checks": {
+    "schema_valid": true,
+    "zero_dash": true,
+    "no_guessed_offsets": "per_page_verified_only"
+  },
+  "c1_sha256": "0eeccaec092f16ab07dafec5539e112b1b51cdb6cd1f7f1d082dbfdd0dda2aa5",
+  "open_notes": [
+    "Not mapped in C1 (listed in master context, not inspected): NCERT_Class_12_History_Part3_Modern.pdf; B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf; Vision_2021_Modern_History.pdf",
+    "OCR_PENDING: B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf; 15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded; 5.Viceroys1856-1948infographics.pdf; B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted",
+    "Printed-page offsets are per-book and per-page (Spectrum 2020 = -31; Banerjee-Dube = -16; TN Class 12 unresolved); not a general rule.",
+    "Vision_2021_Modern_History.pdf: password-protected; not read (no extraction attempted).",
+    "Step 1 extension: locators re-checked against PDF text layer by this session (heading_seen present on physical page); no quotes or claims extracted at Step 1."
+  ],
+  "blocker_codes": [
+    "OCR_PENDING",
+    "BLOCKED_ENCRYPTED"
+  ],
+  "downstream_holds": {
+    "step2": "HELD_STEP2",
+    "step3": "HELD_STEP3",
+    "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+    "recorded_by": "deepai-avd",
+    "recorded_at_utc": "2026-11-27T19:29:17.817Z"
+  }
+}

@@ -63,6 +63,9 @@ def paste_to_window(hwnd, text, send=False):
     user32.AttachThreadInput(cur_tid, target_tid, True)
     user32.ShowWindow(hwnd, win32con.SW_RESTORE)
     user32.BringWindowToTop(hwnd)
+    # Tap Alt briefly so Windows allows SetForegroundWindow reliably
+    user32.keybd_event(0x12, 0, 0, 0)
+    user32.keybd_event(0x12, 0, 0x0002, 0)
     try:
         user32.SetForegroundWindow(hwnd)
     except:
@@ -72,6 +75,8 @@ def paste_to_window(hwnd, text, send=False):
     except:
         pass
     user32.AttachThreadInput(cur_tid, target_tid, False)
+    fg = user32.GetForegroundWindow()
+    print(f"Foreground check: target={hwnd}, active={fg}, match={fg == hwnd}")
 
     time.sleep(0.5)
 
@@ -88,8 +93,9 @@ def paste_to_window(hwnd, text, send=False):
     # Main chat pane runs from left+250 to right.
     # So the composer center is left + 250 + (width - 250)*0.5 = left + width*0.6
     # Composer height is around bottom - 60px.
-    target_x = left + int(width * 0.60)
-    target_y = bottom - 65
+    title = win32gui.GetWindowText(hwnd)
+    target_x = left + int(width * 0.55)
+    target_y = bottom - 130 if "DeepAI" in title else bottom - 65
 
     # Move cursor and click twice to firmly focus the editor
     user32.SetCursorPos(target_x, target_y)
