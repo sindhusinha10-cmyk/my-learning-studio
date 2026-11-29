@@ -237,6 +237,68 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 @keyframes tilePulse{0%,100%{outline-color:#d97706;box-shadow:0 0 0 2px rgba(37,99,235,.35)}50%{outline-color:#2563eb;box-shadow:0 0 0 4px rgba(217,119,6,.18)}}
 .vaultcard{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 16px;margin:14px 0;display:grid;gap:10px}
 .vaultrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ai-setup-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #c7d7e1;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(21,43,59,.04);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.ai-setup-pill:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(21,43,59,.08)}
+.ai-setup-pill:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.ai-setup-pill .dot{width:9px;height:9px;border-radius:50%;background:#94a3b8;box-shadow:0 0 0 3px rgba(148,163,184,.18);flex:0 0 9px}
+.ai-setup-pill[data-state="ready"]{border-color:#86efac;background:#f0fdf4;color:#166534}
+.ai-setup-pill[data-state="ready"] .dot{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.16);animation:ai-pulse 2.2s ease-in-out infinite}
+.ai-setup-pill[data-state="locked"]{border-color:#fcd34d;background:#fffbeb;color:#92400e}
+.ai-setup-pill[data-state="locked"] .dot{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.14)}
+.ai-setup-pill[data-state="setup"]{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
+.ai-setup-pill[data-state="setup"] .dot{background:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.14)}
+@keyframes ai-pulse{0%,100%{box-shadow:0 0 0 4px rgba(34,197,94,.16)}50%{box-shadow:0 0 0 7px rgba(34,197,94,.08)}}
+.aiwiz-overlay{position:fixed;inset:0;background:rgba(21,43,59,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:1200}
+.aiwiz-overlay.open{display:flex}
+.aiwiz{width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;background:linear-gradient(180deg,#ffffff 0%,#f8fbfd 100%);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(21,43,59,.22);padding:0;animation:aiwiz-in .22s ease-out}
+@keyframes aiwiz-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.aiwiz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 16px;border-bottom:1px solid var(--line)}
+.aiwiz-head h2{margin:0;font-size:22px;line-height:1.2;color:var(--ink)}
+.aiwiz-head p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.55;max-width:62ch}
+.aiwiz-close{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:10px;padding:8px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.aiwiz-close:hover{color:var(--ink);border-color:#c3d3de}
+.aiwiz-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 24px 0}
+.aiwiz-step{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.aiwiz-step .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:#e7eef3;color:#41596a;font-size:12px;font-weight:800;margin-bottom:6px}
+.aiwiz-step .t{display:block;font-size:12px;font-weight:700;color:var(--ink);line-height:1.35}
+.aiwiz-step .s{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.aiwiz-step.active{border-color:#93c5fd;background:#eff6ff;transform:translateY(-1px)}
+.aiwiz-step.active .n{background:#2563eb;color:#fff}
+.aiwiz-step.done{border-color:#86efac;background:#f0fdf4}
+.aiwiz-step.done .n{background:#16a34a;color:#fff}
+.aiwiz-body{padding:20px 24px 24px}
+.aiwiz-stage{display:none;animation:aiwiz-stage .24s ease-out}
+.aiwiz-stage.active{display:block}
+@keyframes aiwiz-stage{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.aiwiz-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}
+.aiwiz-card h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
+.aiwiz-card p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.55}
+.aiwiz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.aiwiz-field{display:grid;gap:6px;margin-bottom:12px}
+.aiwiz-field label{font-size:12px;font-weight:700;color:#41596a}
+.aiwiz-field input,.aiwiz-field select,.aiwiz-field textarea{width:100%;padding:10px 12px;border:1px solid #cfdce4;border-radius:10px;font:inherit;font-size:13px;color:var(--ink);background:#fff}
+.aiwiz-field input:focus,.aiwiz-field select:focus,.aiwiz-field textarea:focus{outline:2px solid rgba(37,99,235,.18);border-color:#93c5fd}
+.aiwiz-field textarea{min-height:72px;resize:vertical}
+.aiwiz-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.aiwiz-actions button{padding:10px 14px;border-radius:10px;border:1px solid #c7d7e1;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.aiwiz-actions button.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.aiwiz-actions button.primary:hover{background:#1d4ed8}
+.aiwiz-actions button:disabled{opacity:.55;cursor:not-allowed}
+.aiwiz-status{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px;min-height:18px}
+.aiwiz-status.good{color:#166534}
+.aiwiz-status.warn{color:#92400e}
+.aiwiz-status.bad{color:#b91c1c}
+.aiwiz-kv{display:grid;grid-template-columns:minmax(140px,180px) 1fr;gap:6px 12px;font-size:13px}
+.aiwiz-kv .k{color:var(--muted);font-weight:700}
+.aiwiz-kv .v{color:var(--ink);overflow-wrap:anywhere}
+.aiwiz-list{display:grid;gap:8px;margin-top:10px}
+.aiwiz-model{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}
+.aiwiz-model input{margin-top:3px}
+.aiwiz-model .name{font-size:13px;font-weight:700;color:var(--ink)}
+.aiwiz-model .meta{font-size:12px;color:var(--muted);line-height:1.45}
+.aiwiz-spin{display:inline-block;width:14px;height:14px;border:2px solid #cbd5e1;border-top-color:#2563eb;border-radius:50%;animation:aiwiz-spin .8s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes aiwiz-spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.aiwiz-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.aiwiz-grid{grid-template-columns:1fr}.aiwiz-head{padding:18px 16px 14px}.aiwiz-body{padding:16px}.aiwiz-steps{padding:14px 16px 0}}
 .vaultrow input{flex:1 1 260px;max-width:380px;padding:9px 12px;border:1px solid var(--line);border-radius:7px}
 .reviewpick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
 .reviewpick select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;min-width:260px;max-width:520px}
@@ -407,6 +469,10 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <button id="lane-b" class="navpill" type="button" aria-pressed="false">Lane B: desktop IDE</button>
     <button id="lane-docs" class="navpill" type="button" aria-expanded="false">IDE Bridge Docs</button>
   </nav>
+  <button id="ai-setup-pill" class="ai-setup-pill" type="button" data-state="setup" aria-haspopup="dialog" aria-controls="ai-setup-overlay">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="ai-setup-pill-label">AI Setup</span>
+  </button>
   <span class="badge green" id="connection">Connecting</span>
 </header>
 <section id="lane-panel" class="step1card" aria-label="AI lane controls" hidden>
@@ -759,8 +825,140 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 </main>
 </div>
 <div id="toast" class="toast" hidden role="status"></div>
+<div id="ai-setup-overlay" class="aiwiz-overlay" role="dialog" aria-modal="true" aria-labelledby="aiwiz-title" aria-hidden="true">
+  <div class="aiwiz" role="document">
+    <div class="aiwiz-head">
+      <div>
+        <h2 id="aiwiz-title">AI Setup</h2>
+        <p id="aiwiz-subtitle">Configure your local vault and a verified $0 model once, then use it across Steps 0-5.</p>
+      </div>
+      <button id="aiwiz-close" class="aiwiz-close" type="button" aria-label="Close AI Setup">Close</button>
+    </div>
+    <div class="aiwiz-steps" aria-label="Setup progress">
+      <div class="aiwiz-step active" data-step="1"><span class="n">1</span><span class="t">Unlocking Q&A Vault</span><span class="s" id="aiwiz-step1-state">Locked</span></div>
+      <div class="aiwiz-step" data-step="2"><span class="n">2</span><span class="t">Discovering Free Models</span><span class="s" id="aiwiz-step2-state">Waiting</span></div>
+      <div class="aiwiz-step" data-step="3"><span class="n">3</span><span class="t">Selecting Verified $0 Model</span><span class="s" id="aiwiz-step3-state">Waiting</span></div>
+      <div class="aiwiz-step" data-step="4"><span class="n">4</span><span class="t">Ready Across Steps 0-5</span><span class="s" id="aiwiz-step4-state">Waiting</span></div>
+    </div>
+    <div class="aiwiz-body">
+      <section id="aiwiz-stage-1" class="aiwiz-stage active" aria-label="Stage 1 Unlocking Q&A Vault">
+        <div class="aiwiz-card">
+          <h3>Unlocking Q&A Vault</h3>
+          <p>Unlock with your passphrase or a configured question answer. If no vault exists yet, initialize one with a passphrase and two question slots.</p>
+          <div id="aiwiz-vault-meta" class="aiwiz-kv" style="margin-bottom:12px">
+            <div class="k">Vault</div><div class="v" id="aiwiz-vault-status">Checking...</div>
+            <div class="k">Question slots</div><div class="v" id="aiwiz-vault-slots">Checking...</div>
+          </div>
+          <div id="aiwiz-init-block">
+            <div class="aiwiz-grid">
+              <div class="aiwiz-field">
+                <label for="aiwiz-init-pass">New passphrase</label>
+                <input id="aiwiz-init-pass" type="password" autocomplete="new-password" placeholder="Create a vault passphrase">
+              </div>
+              <div class="aiwiz-field">
+                <label for="aiwiz-init-pass2">Confirm passphrase</label>
+                <input id="aiwiz-init-pass2" type="password" autocomplete="new-password" placeholder="Repeat passphrase">
+              </div>
+            </div>
+            <div class="aiwiz-grid">
+              <div class="aiwiz-field">
+                <label for="aiwiz-q1">Question slot 1 prompt</label>
+                <input id="aiwiz-q1" type="text" placeholder="e.g. What is your favorite book?">
+              </div>
+              <div class="aiwiz-field">
+                <label for="aiwiz-a1">Question slot 1 answer</label>
+                <input id="aiwiz-a1" type="password" placeholder="Answer for slot 1">
+              </div>
+            </div>
+            <div class="aiwiz-grid">
+              <div class="aiwiz-field">
+                <label for="aiwiz-q2">Question slot 2 prompt</label>
+                <input id="aiwiz-q2" type="text" placeholder="e.g. What city were you born in?">
+              </div>
+              <div class="aiwiz-field">
+                <label for="aiwiz-a2">Question slot 2 answer</label>
+                <input id="aiwiz-a2" type="password" placeholder="Answer for slot 2">
+              </div>
+            </div>
+            <div class="aiwiz-actions">
+              <button id="aiwiz-init-btn" class="primary" type="button">Initialize Vault</button>
+            </div>
+          </div>
+          <div id="aiwiz-unlock-block" style="margin-top:14px">
+            <div class="aiwiz-grid">
+              <div class="aiwiz-field">
+                <label for="aiwiz-unlock-pass">Passphrase</label>
+                <input id="aiwiz-unlock-pass" type="password" autocomplete="current-password" placeholder="Vault passphrase">
+              </div>
+              <div class="aiwiz-field">
+                <label for="aiwiz-unlock-slot">Or unlock with question slot</label>
+                <select id="aiwiz-unlock-slot"><option value="">Select a question slot</option></select>
+              </div>
+            </div>
+            <div class="aiwiz-field" id="aiwiz-unlock-answer-wrap" style="display:none">
+              <label for="aiwiz-unlock-answer">Question answer</label>
+              <input id="aiwiz-unlock-answer" type="password" placeholder="Answer for selected slot">
+            </div>
+            <div class="aiwiz-actions">
+              <button id="aiwiz-unlock-btn" class="primary" type="button">Unlock Vault</button>
+              <button id="aiwiz-lock-btn" type="button">Lock Vault</button>
+            </div>
+          </div>
+          <div id="aiwiz-stage1-status" class="aiwiz-status" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="aiwiz-stage-2" class="aiwiz-stage" aria-label="Stage 2 Discovering Free Models">
+        <div class="aiwiz-card">
+          <h3>Discovering Free Models</h3>
+          <p>Scan for verified $0 models available through configured providers. Discovery uses the unlocked vault and server-side configuration.</p>
+          <div class="aiwiz-actions">
+            <button id="aiwiz-discover-btn" class="primary" type="button">Discover Free Models</button>
+            <button id="aiwiz-back-1" type="button">Back</button>
+          </div>
+          <div id="aiwiz-stage2-status" class="aiwiz-status" role="status" aria-live="polite"></div>
+          <div id="aiwiz-model-list" class="aiwiz-list" aria-label="Discovered models"></div>
+        </div>
+      </section>
+
+      <section id="aiwiz-stage-3" class="aiwiz-stage" aria-label="Stage 3 Selecting Verified $0 Model">
+        <div class="aiwiz-card">
+          <h3>Selecting Verified $0 Model</h3>
+          <p>Choose one verified $0 model. The selected model will be saved as the default for Step 0-5 workflows.</p>
+          <div id="aiwiz-selected-model" class="aiwiz-kv" style="margin-bottom:12px">
+            <div class="k">Selected model</div><div class="v" id="aiwiz-selected-model-name">None</div>
+          </div>
+          <div id="aiwiz-model-pick-list" class="aiwiz-list" aria-label="Model choices"></div>
+          <div class="aiwiz-actions">
+            <button id="aiwiz-verify-btn" class="primary" type="button">Verify and Use Selected Model</button>
+            <button id="aiwiz-back-2" type="button">Back</button>
+          </div>
+          <div id="aiwiz-stage3-status" class="aiwiz-status" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="aiwiz-stage-4" class="aiwiz-stage" aria-label="Stage 4 Ready Across Steps 0-5">
+        <div class="aiwiz-card">
+          <h3>Ready Across Steps 0-5</h3>
+          <p>Your AI setup is ready. The selected $0 model can be used by Step 0-5 flows that support AI assistance.</p>
+          <div class="aiwiz-kv" style="margin-bottom:12px">
+            <div class="k">Vault</div><div class="v" id="aiwiz-ready-vault">Unknown</div>
+            <div class="k">Default model</div><div class="v" id="aiwiz-ready-model">None</div>
+            <div class="k">Scope</div><div class="v">Steps 0-5</div>
+          </div>
+          <div class="aiwiz-actions">
+            <button id="aiwiz-finish-btn" class="primary" type="button">Done</button>
+            <button id="aiwiz-reopen-discover" type="button">Re-run Discovery</button>
+          </div>
+          <div id="aiwiz-stage4-status" class="aiwiz-status good" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
 <script>
-const token = "__CSRF_TOKEN__";
+const token = "__CSRF_TOKEN__";;
 const $ = (id) => document.getElementById(id);
 
 function E(tag, text, cls) {
@@ -813,6 +1011,16 @@ let queueRefreshing = false;
 let bulkBusy = false;
 let vaultStatus = null;
 let vaultBusy = false;
+let aiWizard = {
+  open: false,
+  stage: 1,
+  busy: false,
+  vaultStatus: null,
+  models: [],
+  selectedModel: "",
+  config: null,
+  secret: { passphrase: "", answers: {} }
+};
 let reviewResult = null;
 let reviewBusy = false;
 let pendingReviewBook = "";
