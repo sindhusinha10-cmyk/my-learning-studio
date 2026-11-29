@@ -234,6 +234,14 @@ class Step1Service:
         raise KeyError('Unknown Step 1 node')
 
     def export(self):
+        if not self.lock.acquire(blocking=False):
+            raise Step1Busy('A Step 1 build or export is already running. Wait for it to finish.')
+        try:
+            return self._export()
+        finally:
+            self.lock.release()
+
+    def _export(self):
         skeleton = read_json(self.root / 'skeleton.json', {})
         toc = read_json(self.root / 'toc.json', {})
         if not isinstance(skeleton, dict) or not skeleton.get('nodes'):
