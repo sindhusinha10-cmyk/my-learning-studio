@@ -169,6 +169,10 @@ th{color:var(--muted);font-size:10px;text-transform:uppercase}
 .progress{height:7px;border-radius:8px;background:#e8eef2;margin:9px 0 0;overflow:hidden}
 .progress div{height:100%;background:var(--green);transition:width .2s}
 .batchcounts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.batchretrybar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 13px;margin:0 0 12px;border:1px solid #b8ddd4;border-radius:9px;background:var(--soft)}
+.batchretrybar strong{font-size:12px}
+.batchretrybar .grow{flex:1;min-width:180px}
+.batchretrybar small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
 .batchtab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:750;cursor:pointer;line-height:1.2}
 .batchtab:hover:not(.active){border-color:var(--green)}
 .batchtab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -231,6 +235,21 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .tile.running{outline:2px solid #d97706;outline-offset:1px;box-shadow:0 0 0 2px rgba(37,99,235,.35);animation:tilePulse 1.15s ease-in-out infinite;z-index:1}
 .tile.error{outline:2px solid var(--red);outline-offset:1px}
 @keyframes tilePulse{0%,100%{outline-color:#d97706;box-shadow:0 0 0 2px rgba(37,99,235,.35)}50%{outline-color:#2563eb;box-shadow:0 0 0 4px rgba(217,119,6,.18)}}
+.vaultcard{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 16px;margin:14px 0;display:grid;gap:10px}
+.vaultrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vaultrow input{flex:1 1 260px;max-width:380px;padding:9px 12px;border:1px solid var(--line);border-radius:7px}
+.reviewpick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.reviewpick select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;min-width:260px;max-width:520px}
+.scoregrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0}
+.scorecard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.scorecard b{display:block;font-size:22px;margin-top:4px}
+.scorecard.totalcard{border-left:4px solid var(--green)}
+.mistakes{display:grid;gap:9px;margin:10px 0 14px}
+.mistake{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:7px;background:var(--paper)}
+.mistake .mhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mistake textarea{width:100%;min-height:52px;resize:vertical;padding:8px 10px;border:1px solid var(--line);border-radius:7px}
+.pct{font-weight:800}
+@media(max-width:900px){.scoregrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.bulkbar .muted{margin-left:0;flex-basis:100%}.subjectgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.booktable th:nth-child(5),.booktable td:nth-child(5){display:none}}
 @media(max-width:620px){.subjectgrid{grid-template-columns:1fr}.dashhead{gap:8px}.booktable th:nth-child(3),.booktable td:nth-child(3){display:none}.batchcontrol{align-items:flex-start}}
 @media(max-width:1000px){#queue-selected{left:166px}}
@@ -252,7 +271,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <div class="navitem">3 &nbsp; Teacher writing</div>
     <div class="navitem">Visuals &amp; assembly</div>
   </div>
-  <p>Only Step 0 is active.<br>Local Python programs.<br>No generative AI calls.</p>
+  <p>Only Step 0 is active.<br>Local Python programs.<br>Free models only, with keys kept in a local encrypted vault.</p>
 </aside>
 <main>
 <header>
@@ -261,6 +280,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <button id="tab-dashboard" class="navpill active" type="button">Dashboard</button>
     <button id="tab-library" class="navpill" type="button">Library</button>
     <button id="tab-batch" class="navpill" type="button">Batch Queue<span class="pillcount" id="batch-badge">0</span></button>
+    <button id="tab-ai-review" class="navpill" type="button">AI Review</button>
   </nav>
   <span class="badge green" id="connection">Connecting</span>
 </header>
@@ -280,12 +300,12 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
       <div class="metricq"><b id="m-active">0</b>
         <div class="miniqueue" title="Session queue size">
           <button id="queue-decrease-top" type="button" aria-label="Decrease queue size">-</button>
-          <span id="queue-size-top" aria-live="polite">2</span>
+          <span id="queue-size-top" aria-live="polite">4</span>
           <button id="queue-increase-top" type="button" aria-label="Increase queue size">+</button>
         </div>
       </div>
       <span class="msub" id="m-active-note">0 queued</span>
-      <span class="msub queuetopnote" id="queue-impact-top">Queue size: 2 books at once</span>
+      <span class="msub queuetopnote" id="queue-impact-top">Queue size: 4 books at once</span>
     </div>
     <div class="metric"><span class="mlabel">Books with images detected</span><b id="m-images">0</b><span class="msub" id="m-images-note">0 checked in this session</span></div>
   </div>
@@ -360,18 +380,45 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
       </div>
     </div>
     <div class="batchcontrol">
-      <div><strong>Queue size</strong><small class="muted">Session-only queue size, default 2. Maximum books processed at once. Lowering it lets running jobs finish; it applies to the next scheduling pass.</small></div>
+      <div><strong>Queue size</strong><small class="muted">Session-only queue size, default 4. Maximum books processed at once. Lowering it lets running jobs finish; it applies to the next scheduling pass.</small></div>
       <div class="row queuecontrol">
         <button id="queue-decrease" type="button" aria-label="Decrease queue size">- Decrease</button>
-        <b id="queue-size" aria-live="polite">2</b><span class="queueunit">books</span>
+        <b id="queue-size" aria-live="polite">4</b><span class="queueunit">books</span>
         <button id="queue-increase" type="button" aria-label="Increase queue size">+ Increase</button>
-        <button id="queue-safe" class="primary" type="button" hidden>Set safe limit 2</button>
+        <button id="queue-safe" class="primary" type="button" hidden>Set safe limit 4</button>
       </div>
       <div id="queue-impact" class="queueimpact" role="status"></div>
     </div>
     <div class="batchsummary muted" id="batch-summary"></div>
     <div class="batchcounts" id="batch-counts"></div>
+    <div class="batchretrybar" id="batch-actions" hidden></div>
     <div class="batchlist" id="batch-list"></div>
+  </section>
+  <section id="view-ai-review" class="view" hidden aria-label="AI review">
+    <div class="topline">
+      <div>
+        <div class="eyebrow">FREE MODEL REVIEW</div>
+        <h1>AI review</h1>
+        <p class="muted">One verified zero-cost model scores the Markdown against a sample of the original PDF and lists possible mistakes. The Markdown stays read-only until you tick fixes and approve a saved correction copy.</p>
+      </div>
+    </div>
+    <section class="vaultcard" id="vault-card" aria-live="polite">
+      <div class="between"><strong>Encrypted key vault</strong><span id="vault-badge" class="badge">Checking</span></div>
+      <p id="vault-note" class="muted">Keys are decrypted only in this server's memory and are never sent to the browser. The vault file stays encrypted on disk.</p>
+      <form id="vault-form" class="vaultrow">
+        <input type="password" id="vault-pass" autocomplete="off" aria-label="Vault passphrase" placeholder="Vault passphrase">
+        <button id="vault-unlock" class="primary" type="submit">Unlock vault</button>
+        <button id="vault-lock" type="button">Lock vault</button>
+      </form>
+      <div id="vault-providers" class="row"></div>
+    </section>
+    <div class="reviewpick">
+      <label class="eyebrow" for="review-book">Book with Markdown</label>
+      <select id="review-book" aria-label="Book to review"></select>
+      <button id="review-run" class="primary" type="button">Run AI Review</button>
+      <span id="review-note" class="muted" role="status"></span>
+    </div>
+    <div id="review-result"></div>
   </section>
   <details>
     <summary>Source folders and privacy</summary>
@@ -433,6 +480,11 @@ let aiResults = {};
 let aiLoading = {};
 let queueBusy = false;
 let bulkBusy = false;
+let vaultStatus = null;
+let vaultBusy = false;
+let reviewResult = null;
+let reviewBusy = false;
+let reviewChecked = new Set();
 
 function toast(text) {
   const node = $("toast");
@@ -731,6 +783,71 @@ function batchStatusClass(status) {
   return "";
 }
 
+function issueBookIds(jobs, modernOnly) {
+  const seen = new Set();
+  for (const job of jobs) {
+    if (job.status !== "ERROR" && job.status !== "INTERRUPTED") continue;
+    const book = snapshot.books.find((item) => item.id === job.book_id);
+    if (!book) continue;
+    if (modernOnly && subjectOf(book) !== "History: Modern") continue;
+    seen.add(job.book_id);
+  }
+  return Array.from(seen);
+}
+
+async function retryIssue(bookId, button) {
+  if (button) button.disabled = true;
+  try {
+    await api("/api/retry", { book_id: bookId, priority: 100 });
+    toast("Queued retry for this book at top priority.");
+    batchKey = "";
+    await refresh();
+  } catch (error) {
+    toast(error.message);
+    if (button) button.disabled = false;
+  }
+}
+
+async function retryIssueSet(bookIds, priority, label) {
+  if (!bookIds.length) { toast("No " + label + " retry books are available."); return; }
+  try {
+    const result = await api("/api/retry-all", { book_ids: bookIds, priority: priority });
+    let message = "Queued " + result.queued + " " + label + " retry job(s).";
+    if (result.duplicate_skipped) message += " Skipped " + result.duplicate_skipped + " already active or unavailable.";
+    toast(message);
+    batchKey = "";
+    await refresh();
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+function renderBatchActions(visible) {
+  const bar = $("batch-actions");
+  if (!bar) return;
+  if (batchFilter !== "ISSUES") {
+    bar.hidden = true;
+    bar.replaceChildren();
+    return;
+  }
+  const issues = visible.filter((job) => job.status === "ERROR" || job.status === "INTERRUPTED");
+  const allIds = issueBookIds(issues, false);
+  const modernIds = issueBookIds(issues, true);
+  bar.hidden = false;
+  bar.replaceChildren();
+  const copy = E("div", undefined, "grow");
+  copy.append(E("strong", "Retry failed and interrupted books"), E("small", "Uses each book's saved engine and language. Retries get a 90-minute safety limit."));
+  const modern = E("button", "Retry Modern History first (" + modernIds.length + ")", "primary");
+  modern.type = "button";
+  modern.disabled = !modernIds.length;
+  modern.onclick = async () => { modern.disabled = true; await retryIssueSet(modernIds, 100, "Modern History"); modern.disabled = false; };
+  const all = E("button", "Retry all (" + allIds.length + ")");
+  all.type = "button";
+  all.disabled = !allIds.length;
+  all.onclick = async () => { all.disabled = true; await retryIssueSet(allIds, 50, "issue"); all.disabled = false; };
+  bar.append(copy, modern, all);
+}
+
 function renderBatch() {
   const list = $("batch-list");
   if (!list) return;
@@ -750,8 +867,7 @@ function renderBatch() {
     ["RUNNING", "Running", counts.RUNNING],
     ["QUEUED", "Queued", counts.QUEUED],
     ["COMPLETED", "Completed", counts.COMPLETED],
-    ["ERROR", "Failed", counts.ERROR],
-    ["INTERRUPTED", "Interrupted", counts.INTERRUPTED]
+    ["ISSUES", "Issues", counts.ERROR + counts.INTERRUPTED]
   ];
   $("batch-counts").replaceChildren(...tabs.map(([value, label, total]) => {
     const button = E("button", label + " " + total, "batchtab" + (batchFilter === value ? " active" : ""));
@@ -760,10 +876,17 @@ function renderBatch() {
     button.onclick = () => { batchFilter = value; batchKey = ""; renderBatch(); };
     return button;
   }));
-  const visible = batchFilter === "ALL" ? jobs : jobs.filter((job) => job.status === batchFilter);
-  const filterLabel = (tabs.find(([value]) => value === batchFilter) || ["", "jobs"])[1];
-  $("batch-summary").textContent = "Completed: " + completedJobs.length + " job(s), " + completedPages + " / " + completedTotal + " pages" +
-    (batchFilter === "ALL" ? "" : " Showing " + visible.length + " " + filterLabel.toLowerCase() + " job(s).");
+  const visible = batchFilter === "ALL" ? jobs :
+    batchFilter === "ISSUES" ? jobs.filter((job) => job.status === "ERROR" || job.status === "INTERRUPTED") :
+    jobs.filter((job) => job.status === batchFilter);
+  const filterLabel = (tabs.find(([value]) => value === batchFilter) || ["", "jobs"])[1].toLowerCase();
+  const summary = $("batch-summary");
+  const donePct = completedTotal ? Math.round((100 * completedPages) / completedTotal) : 0;
+  summary.replaceChildren();
+  summary.append(document.createTextNode("Completed: " + completedJobs.length + " job(s) | "),
+    E("b", donePct + "% (" + completedPages + " / " + completedTotal + " pages)", "pct"),
+    document.createTextNode(batchFilter === "ALL" ? "" : " Showing " + visible.length + " " + filterLabel + " job(s)."));
+  renderBatchActions(visible);
   const key = batchFilter + "|" + visible.map((job) => [job.id, job.status, job.pages_done || 0, job.done_pages || 0, job.page_count || 0, job.percent || 0, (job.working_pages || []).join(","), job.md_ready ? 1 : 0].join(":")).join("|");
   if (key === batchKey) return;
   batchKey = key;
@@ -784,7 +907,9 @@ function renderBatch() {
     const progressWrap = E("div");
     const data = jobProgressData(job);
     const pct = data.pct;
-    progressWrap.append(E("small", data.total ? pct + "% (" + data.done + " / " + data.total + " pages)" : "0% (page count pending)", "progressline"));
+    const pctline = E("small", undefined, "progressline");
+    pctline.append(E("b", pct + "%", "pct"), E("span", data.total ? " (" + data.done + " / " + data.total + " pages)" : " (page count pending)"));
+    progressWrap.append(pctline);
     progressWrap.append(E("small", progressLine(job), "muted"));
     const bar = E("div", undefined, "progress");
     const fill = E("div");
@@ -811,6 +936,12 @@ function renderBatch() {
       };
       actions.append(cancel);
     }
+    if (job.status === "ERROR" || job.status === "INTERRUPTED") {
+      const retry = E("button", "Retry", "primary");
+      retry.type = "button";
+      retry.onclick = () => retryIssue(job.book_id, retry);
+      actions.append(retry);
+    }
     if (job.status === "COMPLETED" && job.md_ready && book) {
       const open = E("button", "Open MD", "primary");
       open.type = "button";
@@ -827,10 +958,17 @@ function switchView(name) {
   $("view-dashboard").hidden = name !== "dashboard";
   $("view-library").hidden = name !== "library";
   $("view-batch").hidden = name !== "batch";
+  $("view-ai-review").hidden = name !== "ai-review";
   $("tab-dashboard").classList.toggle("active", name === "dashboard");
   $("tab-library").classList.toggle("active", name === "library");
   $("tab-batch").classList.toggle("active", name === "batch");
+  $("tab-ai-review").classList.toggle("active", name === "ai-review");
   if (name === "dashboard") renderDashboard();
+  if (name === "ai-review") {
+    renderReviewBookOptions();
+    renderAiReviewResult();
+    loadVaultStatus();
+  }
 }
 
 async function queueChecked() {
@@ -960,6 +1098,254 @@ async function runAiDiff(book) {
   }
 }
 
+/* ---- encrypted vault and AI review ---- */
+
+async function loadVaultStatus() {
+  if (vaultBusy) return;
+  try {
+    vaultStatus = await api("/api/vault/status");
+  } catch (error) {
+    const node = $("vault-badge");
+    if (node) { node.textContent = "Status unavailable"; node.className = "badge red"; }
+    return;
+  }
+  renderVault();
+}
+
+function renderVault() {
+  const badgeNode = $("vault-badge");
+  const note = $("vault-note");
+  const form = $("vault-form");
+  const pass = $("vault-pass");
+  const unlock = $("vault-unlock");
+  const lock = $("vault-lock");
+  const providers = $("vault-providers");
+  if (!badgeNode || !note || !form || !providers) return;
+  providers.replaceChildren();
+  const info = vaultStatus;
+  if (!info) {
+    badgeNode.textContent = "Checking";
+    badgeNode.className = "badge";
+    return;
+  }
+  if (!info.configured) {
+    badgeNode.textContent = "Not set up";
+    badgeNode.className = "badge amber";
+    note.textContent = "No vault file yet. In the step0 folder run: python secret_vault.py init, then reload this page.";
+    form.hidden = true;
+    return;
+  }
+  form.hidden = false;
+  badgeNode.textContent = info.unlocked ? "Unlocked in memory" : "Locked";
+  badgeNode.className = "badge " + (info.unlocked ? "green" : "amber");
+  note.textContent = info.unlocked
+    ? "Keys are decrypted only in this server's memory. Lock the vault when finished."
+    : "Enter the vault passphrase to decrypt keys in server memory. Five wrong attempts in a minute return 429 and pause further tries.";
+  if (unlock) unlock.disabled = vaultBusy || info.unlocked;
+  if (lock) lock.disabled = vaultBusy || !info.unlocked;
+  if (pass) { pass.disabled = vaultBusy || info.unlocked; if (info.unlocked) pass.value = ""; }
+  const names = (info.providers || []).map((name) => String(name).replace(/_API_KEY$/, ""));
+  providers.append(badge("Providers: " + (names.join(", ") || "none"), ""));
+  if (info.unlocked && (info.unlocked_providers || []).length) {
+    providers.append(badge("Unlocked: " + info.unlocked_providers.map((name) => String(name).replace(/_API_KEY$/, "")).join(", "), "green"));
+  }
+  renderReviewBookOptions();
+}
+
+async function unlockVault(event) {
+  if (event) event.preventDefault();
+  const pass = $("vault-pass");
+  if (!pass || !pass.value) { toast("Enter the vault passphrase"); return; }
+  vaultBusy = true;
+  renderVault();
+  try {
+    vaultStatus = await api("/api/vault/unlock", { passphrase: pass.value });
+    toast("Vault unlocked in memory for this server session");
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    vaultBusy = false;
+    renderVault();
+  }
+}
+
+async function lockVault() {
+  vaultBusy = true;
+  renderVault();
+  try {
+    vaultStatus = await api("/api/vault/lock", {});
+    toast("Vault locked; keys cleared from memory");
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    vaultBusy = false;
+    renderVault();
+  }
+}
+
+function reviewBooks() {
+  return snapshot.books.filter((book) => (book.md || book.linked_md) && !book.missing);
+}
+
+function renderReviewBookOptions() {
+  const select = $("review-book");
+  if (!select) return;
+  const books = reviewBooks();
+  const current = (reviewResult && reviewResult.book_id) || select.value;
+  select.replaceChildren();
+  if (!books.length) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "No book has a Markdown file yet";
+    select.append(option);
+    select.disabled = true;
+    return;
+  }
+  select.disabled = false;
+  for (const book of books) {
+    const option = document.createElement("option");
+    option.value = book.id;
+    option.textContent = (book.title || book.relative_path) + (book.md ? "" : " (pre-existing MD)");
+    select.append(option);
+  }
+  if (books.some((book) => book.id === current)) select.value = current;
+}
+
+async function runAiReview() {
+  if (reviewBusy) return;
+  const select = $("review-book");
+  const note = $("review-note");
+  const button = $("review-run");
+  const bookId = select && select.value;
+  if (!bookId) { toast("Choose a book with a Markdown file"); return; }
+  reviewBusy = true;
+  reviewChecked.clear();
+  reviewResult = null;
+  if (button) button.disabled = true;
+  if (note) note.textContent = "Contacting one verified free model. Do not close this tab.";
+  renderAiReviewResult();
+  try {
+    reviewResult = await api("/api/ai-review", { book_id: bookId });
+    if (note) note.textContent = reviewResult.status === "ok" ? "Review finished." : (reviewResult.reason || "Review unavailable.");
+  } catch (error) {
+    reviewResult = { status: "error", reason: error.message, book_id: bookId, scores: null, mistakes: [] };
+    if (note) note.textContent = error.message;
+  } finally {
+    reviewBusy = false;
+    if (button) button.disabled = false;
+    renderAiReviewResult();
+  }
+}
+
+function renderAiReviewResult() {
+  const wrap = $("review-result");
+  if (!wrap) return;
+  wrap.replaceChildren();
+  const result = reviewResult;
+  if (!result) return;
+  const head = E("div", undefined, "between");
+  const status = result.status || "error";
+  const statusClass = status === "ok" ? "green" : (status === "unconfigured" || status === "unavailable" ? "amber" : "red");
+  head.append(E("strong", result.title || "AI review"), badge(String(result.verdict || status).toUpperCase(), statusClass));
+  wrap.append(head);
+  const meta = E("div", undefined, "row");
+  meta.append(badge("Provider: " + (result.provider || "none"), ""));
+  meta.append(badge("Model: " + (result.model_used || "none"), ""));
+  meta.append(badge("Cost: " + (result.cost_verified || "free_only"), "green"));
+  wrap.append(meta);
+  if (result.summary) wrap.append(E("p", result.summary));
+  if (Array.isArray(result.findings) && result.findings.length) {
+    const findings = E("ul");
+    for (const item of result.findings.slice(0, 12)) findings.append(E("li", String(item)));
+    wrap.append(E("strong", "Deterministic checks"), findings);
+  }
+  if (result.scores) {
+    const labels = [["text_completeness", "Text completeness"], ["script_fidelity", "Script fidelity"], ["figure_coverage", "Figure coverage"], ["structure_integrity", "Structure integrity"]];
+    const grid = E("div", undefined, "scoregrid");
+    for (const [key, label] of labels) {
+      const card = E("div", undefined, "scorecard");
+      card.append(E("span", label, "eyebrow"), E("b", String(result.scores[key]) + " / 100"));
+      grid.append(card);
+    }
+    const total = E("div", undefined, "scorecard totalcard");
+    total.append(E("span", "Total score", "eyebrow"), E("b", String(result.total_score) + " / 100"));
+    grid.append(total);
+    wrap.append(grid);
+  }
+  if (status !== "ok") {
+    wrap.append(E("div", result.reason || "No review was produced.", "notice warn"));
+    wrap.append(E("div", "The Markdown was not changed.", "ainote"));
+    return;
+  }
+  const mistakes = Array.isArray(result.mistakes) ? result.mistakes : [];
+  if (!mistakes.length) {
+    wrap.append(E("div", "The free model found no specific mistakes in the sample.", "notice info"));
+    return;
+  }
+  wrap.append(E("h3", "Possible mistakes (" + mistakes.length + ")"));
+  wrap.append(E("p", "Tick only corrections you verified. Edit any fix text before saving; the original Markdown is never modified.", "muted"));
+  const list = E("div", undefined, "mistakes");
+  mistakes.forEach((mistake, index) => {
+    const card = E("div", undefined, "mistake");
+    const headRow = E("div", undefined, "mhead");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.id = "fix-" + index;
+    check.checked = reviewChecked.has(index);
+    headRow.append(check, E("strong", mistake.page ? "Page " + mistake.page : "Page unknown"), E("span", mistake.issue, "muted"));
+    const area = document.createElement("textarea");
+    area.value = mistake.suggested_fix || "";
+    area.setAttribute("aria-label", "Correction text for mistake " + (index + 1));
+    area.disabled = !check.checked;
+    check.onchange = () => {
+      if (check.checked) reviewChecked.add(index); else reviewChecked.delete(index);
+      area.disabled = !check.checked;
+      updateApplyButton();
+    };
+    card.append(headRow, area);
+    list.append(card);
+  });
+  wrap.append(list);
+  const apply = E("button", "Approve & Save Correction", "primary");
+  apply.id = "review-apply";
+  apply.type = "button";
+  apply.onclick = () => applyAiReview(mistakes);
+  wrap.append(apply);
+  updateApplyButton();
+}
+
+function updateApplyButton() {
+  const button = $("review-apply");
+  if (!button) return;
+  button.disabled = reviewBusy || reviewChecked.size === 0;
+  button.textContent = reviewChecked.size ? "Approve & Save Correction (" + reviewChecked.size + ")" : "Approve & Save Correction";
+}
+
+async function applyAiReview(mistakes) {
+  if (reviewBusy || !reviewResult) return;
+  const areas = Array.from(document.querySelectorAll(".mistake textarea"));
+  const fixes = Array.from(reviewChecked).sort((a, b) => a - b).map((index) => {
+    const mistake = mistakes[index] || {};
+    const area = areas[index];
+    return { page: mistake.page || 0, issue: mistake.issue || "", suggested_fix: area ? area.value : (mistake.suggested_fix || "") };
+  }).filter((fix) => fix.suggested_fix.trim());
+  if (!fixes.length) { toast("No approved correction text to save"); return; }
+  reviewBusy = true;
+  updateApplyButton();
+  try {
+    const result = await api("/api/ai-review/apply", { book_id: reviewResult.book_id, approved_fixes: fixes });
+    toast("Saved " + result.applied + " approved correction(s) to a reviewed copy");
+    $("review-note").textContent = "Reviewed copy: " + result.reviewed_path + " (original untouched)";
+    reviewChecked.clear();
+    renderAiReviewResult();
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    reviewBusy = false;
+    updateApplyButton();
+  }
+}
+
 function dashboardSubjects() {
   const stats = new Map();
   for (const book of snapshot.books) {
@@ -1085,7 +1471,7 @@ function renderDashboard() {
     const progressCell = E("td");
     if (book.latest) {
       const data = jobProgressData(book.latest);
-      progressCell.append(E("div", data.pct + "%", "booktitle"), E("span", progressLine(book.latest), "booksub"));
+      progressCell.append(E("div", data.pct + "%", "booktitle pct"), E("span", progressLine(book.latest), "booksub"));
     } else {
       progressCell.append(E("span", "Not started", "mini"));
     }
@@ -1205,13 +1591,13 @@ async function bulkQueue() {
 
 async function setQueueSize(next) {
   if (queueBusy) return;
-  const current = Number(snapshot.max_book_workers) || 2;
+  const current = Number(snapshot.max_book_workers) || 4;
   if (next === current) return;
   queueBusy = true;
   renderQueueControls();
   try {
     // This route is session-only on both the current and new server builds.
-    // Do not use a persisted setting here: the startup default must stay 2.
+    // Do not use a persisted setting here: the startup default must stay 4.
     const result = await api("/api/settings", { max_book_workers: next });
     snapshot.max_book_workers = result.max_book_workers;
     queueBusy = false;
@@ -1227,12 +1613,12 @@ async function setQueueSize(next) {
 }
 
 function changeQueueSize(delta) {
-  const current = Number(snapshot.max_book_workers) || 2;
-  setQueueSize(Math.max(1, Math.min(10, current + delta)));
+  const current = Number(snapshot.max_book_workers) || 4;
+  setQueueSize(Math.max(1, Math.min(16, current + delta)));
 }
 
 function renderQueueControls() {
-  const size = Number(snapshot.max_book_workers) || 2;
+  const size = Number(snapshot.max_book_workers) || 4;
   const labels = [$("queue-size"), $("queue-size-top")];
   labels.forEach((label) => { if (label) label.textContent = String(size); });
   const decrease = $("queue-decrease");
@@ -1240,11 +1626,11 @@ function renderQueueControls() {
   const decreaseTop = $("queue-decrease-top");
   const increaseTop = $("queue-increase-top");
   const safe = $("queue-safe");
-  const unsafe = size < 1 || size > 10;
+  const unsafe = size < 1 || size > 16;
   if (decrease) decrease.disabled = queueBusy || unsafe || size <= 1;
-  if (increase) increase.disabled = queueBusy || unsafe || size >= 10;
+  if (increase) increase.disabled = queueBusy || unsafe || size >= 16;
   if (decreaseTop) decreaseTop.disabled = queueBusy || unsafe || size <= 1;
-  if (increaseTop) increaseTop.disabled = queueBusy || unsafe || size >= 10;
+  if (increaseTop) increaseTop.disabled = queueBusy || unsafe || size >= 16;
   if (safe) safe.hidden = !unsafe;
   const impact = $("queue-impact");
   if (!impact) return;
@@ -1254,15 +1640,15 @@ function renderQueueControls() {
   const pageProcesses = jobs.reduce((sum, job) => sum + (Array.isArray(job.page_workers) ? job.page_workers.filter((worker) => worker && worker.status === "RUNNING").length : 0), 0);
   let text;
   if (unsafe) {
-    text = "This store has an unsupported queue size of " + size + ". Existing jobs keep running. Set the safe limit to 2 before adding more books.";
+    text = "This store has an unsupported queue size of " + size + ". Existing jobs keep running. Set the safe limit to 4 before adding more books.";
   } else if (size === 1) {
     text = "Safest setting: one book at a time. Slow, but it leaves the most memory and CPU for each book.";
-  } else if (size === 2) {
-    text = "Default setting: up to two books at once. Each running book still starts its own page processes.";
+  } else if (size === 4) {
+    text = "Default setting: up to four books at once. Each running book still starts its own page processes.";
   } else {
     text = "High-load setting: " + size + " books may run at once. Each book also uses page processes, so OCR can exhaust memory or make the machine unresponsive. Raise it only when the machine has spare capacity.";
   }
-  text += " This change lasts for this session only; the default after restart is 2. Now: " + running + " running, " + queued + " queued" + (pageProcesses ? ", " + pageProcesses + " page process(es)" : "") + ".";
+  text += " This change lasts for this session only; the default after restart is 4. Now: " + running + " running, " + queued + " queued" + (pageProcesses ? ", " + pageProcesses + " page process(es)" : "") + ".";
   impact.textContent = text;
   impact.className = "queueimpact" + (unsafe ? " warn" : "");
   const topImpact = $("queue-impact-top");
@@ -1976,6 +2362,7 @@ async function convertTextOnly() {
 $("tab-dashboard").onclick = () => switchView("dashboard");
 $("tab-library").onclick = () => switchView("library");
 $("tab-batch").onclick = () => switchView("batch");
+$("tab-ai-review").onclick = () => switchView("ai-review");
 $("queue-selected").onclick = queueChecked;
 $("dashboard-back").onclick = () => { dashboardSubject = null; dashboardChecked.clear(); renderDashboard(); };
 $("bulk-text-only").onclick = bulkTextOnly;
@@ -2021,6 +2408,7 @@ async function refresh() {
     renderBatch();
     renderDashboard();
     renderQueueControls();
+    if (view === "ai-review") renderReviewBookOptions();
   } catch (error) {
     $("connection").textContent = "Connection unavailable";
     $("connection").className = "badge red";
@@ -2044,6 +2432,9 @@ window.__step0 = {
   } catch (error) {
     toast(error.message);
   }
+  $("vault-form").addEventListener("submit", unlockVault);
+  $("vault-lock").onclick = lockVault;
+  $("review-run").onclick = runAiReview;
   switchView("dashboard");
   await refresh();
   setInterval(refresh, 1500);

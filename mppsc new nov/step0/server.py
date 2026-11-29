@@ -17,13 +17,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 from worker import atomic_json, capabilities, now
-from free_model_router import route_free_check
+from free_model_router import route_free_check, route_free_completion
+import secret_vault
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 REPO = PROJECT.parent
 
 RUNTIME = PROJECT / 'runtime'
+VAULT_PATH = PROJECT / 'secrets.enc'
 PRECONVERTED_RESEARCH = REPO / 'economy' / 'research'
 PRECONVERTED_MAINS = REPO / 'polity' / 'resource' / 'mains365-2025'
 PRECONVERTED_MIN_BYTES = 25 * 1024
@@ -206,6 +208,63 @@ AI_MD_MAX_BYTES = 2000000
 AI_PDF_SAMPLE_CHARS = 6000
 AI_MD_EXCERPT_CHARS = 3000
 SHEET_MARKER = re.compile(r'^## PDF sheet ([0-9]{1,6})[ \t]*$', re.M)
+AI_MD_REVIEW_MAX_BYTES = 4000000
+AI_REVIEW_MAX_FIXES = 40
+AI_REVIEW_PARAMS = ('text_completeness', 'script_fidelity', 'figure_coverage', 'structure_integrity')
+AI_REVIEW_SYSTEM = ('You score a Markdown conversion of a book against a sample of the original PDF. '
+                    'Reply with only one JSON object: '
+                    '{"scores": {"text_completeness": <0-100>, "script_fidelity": <0-100>, '
+                    '"figure_coverage": <0-100>, "structure_integrity": <0-100>}, '
+                    '"summary": "<short plain summary>", '
+                    '"mistakes": [{"page": <page number>, "issue": "<short issue>", "suggested_fix": "<short fix>"}]}. '
+                    'Use whole numbers. Flag only mistakes the sample supports, at most 12.')
+
+
+class RateLimited(Exception):
+    """A guarded endpoint exceeded its failure budget."""
+
+
+def parse_review(text):
+    """Return (scores, summary, mistakes) from a free model reply, or (None, '', [])."""
+    body = str(text or '').strip()[:30000]
+    fenced = re.search(r'```(?:json)?\s*(.*?)```', body, re.S | re.I)
+    for candidate in ([fenced.group(1).strip()] if fenced else []) + [body]:
+        try:
+            data = json.loads(candidate)
+        except ValueError:
+            continue
+        if not isinstance(data, dict):
+            continue
+        raw_scores = data.get('scores')
+        if not isinstance(raw_scores, dict):
+            continue
+        scores = {}
+        for name in AI_REVIEW_PARAMS:
+            try:
+                number = int(round(float(raw_scores.get(name))))
+            except (TypeError, ValueError):
+                continue
+            scores[name] = max(0, min(100, number))
+        if len(scores) != len(AI_REVIEW_PARAMS):
+            continue
+        summary = str(data.get('summary') or '')[:600]
+        raw_mistakes = data.get('mistakes')
+        raw_mistakes = raw_mistakes if isinstance(raw_mistakes, list) else []
+        mistakes = []
+        for item in raw_mistakes[:AI_REVIEW_MAX_FIXES]:
+            if not isinstance(item, dict):
+                continue
+            issue = str(item.get('issue') or '').strip()[:400]
+            fix = str(item.get('suggested_fix') or item.get('fix') or '').strip()[:600]
+            if not issue:
+                continue
+            try:
+                page = max(0, min(99999, int(item.get('page'))))
+            except (TypeError, ValueError):
+                page = 0
+            mistakes.append(dict(page=page, issue=issue, suggested_fix=fix))
+        return scores, summary, mistakes
+    return None, '', []
 
 
 class Store:
@@ -223,13 +282,24 @@ class Store:
         self.linked_md = {}
         self.text_probe = {}
         self.text_probe_lock = Lock()
+        self.unlocked_secrets = {}
+        self.vault_path = VAULT_PATH
+        self.vault_failures = []
+        self.vault_guard = Lock()
         self.closed = False
         self.catalog = self.read(self.storage / 'catalog.json', {})
         self.jobs = self.read(self.storage / 'jobs.json', {})
-        # Never rerun an uncertain job after a server restart.
+        # Never rerun an uncertain job after a server restart; queued work survives it.
         for job in self.jobs.values():
             state = self.read(Path(job['run_dir']) / 'state.json', {})
-            if state.get('status', job['status']) not in TERMINAL:
+            observed = state.get('status', job['status'])
+            if 'QUEUED' in (job['status'], observed):
+                # Keep the job queued for the scheduler. Never launch or interrupt it during init.
+                job['status'] = 'QUEUED'
+                state.update(id=job['id'], book_id=job['book_id'], status='QUEUED', phase='Waiting for a free book worker', md_ready=False)
+                atomic_json(Path(job['run_dir']) / 'state.json', state)
+                continue
+            if observed not in TERMINAL:
                 state.update(id=job['id'], book_id=job['book_id'], status='INTERRUPTED', phase='Server restarted; inspect and retry explicitly', md_ready=False)
                 atomic_json(Path(job['run_dir']) / 'state.json', state)
             job['status'] = state.get('status', job['status'])
@@ -239,30 +309,37 @@ class Store:
 
     @staticmethod
     def read(path, default):
-        try:
-            return json.loads(Path(path).read_text(encoding='utf-8'))
-        except (FileNotFoundError, json.JSONDecodeError):
-            return default
+        """Tolerate short-lived Windows file locks during concurrent worker writes."""
+        for attempt in range(5):
+            try:
+                return json.loads(Path(path).read_text(encoding='utf-8'))
+            except PermissionError:
+                if attempt == 4:
+                    return default
+                time.sleep(0.03)
+            except (FileNotFoundError, json.JSONDecodeError, OSError):
+                return default
+        return default
 
     def _resolve_max_books(self, override):
-        """CLI override wins; otherwise a valid persisted queue size, else 2."""
+        """CLI override wins; otherwise a valid persisted queue size, else 4."""
         if override is not None:
             if not isinstance(override, int) or isinstance(override, bool):
                 return 2
             return max(1, min(10, override))
         saved = self.read(self.storage / 'settings.json', {})
         size = saved.get('max_books') if isinstance(saved, dict) else None
-        if isinstance(size, int) and not isinstance(size, bool) and 1 <= size <= 4:
+        if isinstance(size, int) and not isinstance(size, bool) and 1 <= size <= 16:
             return size
-        return 2
+        return 4
 
     def set_queue_size(self, size):
         """Change the concurrent book limit for this process. Running jobs are not interrupted."""
-        if not isinstance(size, int) or isinstance(size, bool) or not 1 <= size <= 10:
-            raise ValueError('Queue size must be an integer between 1 and 10')
+        if not isinstance(size, int) or isinstance(size, bool) or not 1 <= size <= 16:
+            raise ValueError('Queue size must be an integer between 1 and 16')
         with self.lock:
             self.max_books = size
-        return dict(max_book_workers=size, applies='next scheduling pass', session_only=True, default=2)
+        return dict(max_book_workers=size, applies='next scheduling pass', session_only=True, default=4)
 
     def scan(self):
         found = {}
@@ -294,16 +371,20 @@ class Store:
             atomic_json(self.storage / 'catalog.json', found)
         return dict(books_found=sum(not b['missing'] for b in found.values()), missing=sum(b['missing'] for b in found.values()), skipped_symlinks=skipped)
 
-    def start(self, book_id, action, engine, language, workers):
+    def start(self, book_id, action, engine, language, workers, priority=0, timeout_seconds=5400):
         with self.lock:
-            return self._start_locked(book_id, action, engine, language, workers)
+            return self._start_locked(book_id, action, engine, language, workers, priority, timeout_seconds)
 
-    def _start_locked(self, book_id, action, engine, language, workers):
+    def _start_locked(self, book_id, action, engine, language, workers, priority=0, timeout_seconds=5400):
         """Queue one book. Caller holds self.lock; this never acquires it."""
         if action not in ('inspect', 'convert') or engine not in ('auto', 'pypdf', 'pymupdf4llm', 'pdfplumber', 'rapidocr', 'tesseract') or language not in ('eng', 'hin', 'hin+eng'):
             raise ValueError('Unsupported action, engine or language')
         if not isinstance(workers, int) or isinstance(workers, bool) or workers not in (1, 2, 3, 4):
             raise ValueError('Choose 1 to 4 OCR page processes per book')
+        if not isinstance(priority, int) or isinstance(priority, bool) or not 0 <= priority <= 100:
+            raise ValueError('Priority must be an integer from 0 to 100')
+        if not isinstance(timeout_seconds, int) or isinstance(timeout_seconds, bool) or not 60 <= timeout_seconds <= 86400:
+            raise ValueError('Timeout must be an integer from 60 to 86400 seconds')
         book = self.catalog.get(book_id)
         if not book or book.get('missing'):
             raise ValueError('Book unavailable. Rescan source folders.')
@@ -324,6 +405,7 @@ class Store:
         run = self.storage / 'runs' / book_id / job_id
         run.mkdir(parents=True)
         job = dict(id=job_id, book_id=book_id, action=action, status='QUEUED', engine=engine, language=language, workers=workers,
+                   priority=priority, timeout_seconds=timeout_seconds,
                    source=book['path'], source_stat=book['source_stat'], run_dir=str(run), storage=str(self.storage), created_at=now())
         atomic_json(run / 'config.json', job)
         atomic_json(run / 'state.json', {**job, 'phase': 'Waiting for a free book worker', 'md_ready': False})
@@ -360,6 +442,48 @@ class Store:
                 reason = skipped[0]['reason'] if skipped else 'No valid book ids'
                 raise ValueError('No valid books to queue: ' + reason)
             return dict(job_ids=job_ids, skipped=skipped, queued=len(job_ids))
+
+    def retry(self, book_id, priority=100):
+        with self.lock:
+            return self._retry_locked(book_id, priority)
+
+    def _retry_locked(self, book_id, priority):
+        if not isinstance(book_id, str) or not book_id:
+            raise ValueError('book_id is required')
+        if not isinstance(priority, int) or isinstance(priority, bool) or not 0 <= priority <= 100:
+            raise ValueError('Priority must be an integer from 0 to 100')
+        book = self.catalog.get(book_id)
+        if not book or book.get('missing'):
+            raise ValueError('Book unavailable. Rescan source folders.')
+        if any(j['book_id'] == book_id and j['status'] not in TERMINAL for j in self.jobs.values()):
+            raise ValueError('This book already has an active or queued job')
+        candidates = [j for j in self.jobs.values() if j['book_id'] == book_id and j.get('status') in ('ERROR', 'INTERRUPTED')]
+        if not candidates:
+            raise ValueError('No failed or interrupted job to retry for this book')
+        latest = max(candidates, key=lambda j: str(j.get('created_at') or ''))
+        workers = latest.get('workers', 2)
+        if not isinstance(workers, int) or isinstance(workers, bool) or workers not in (1, 2, 3, 4):
+            workers = 2
+        return self._start_locked(book_id, latest.get('action', 'convert'), latest.get('engine', 'auto'), latest.get('language', 'eng'), workers, priority, 5400)
+
+    def retry_all(self, book_ids, priority=50):
+        with self.lock:
+            if not isinstance(book_ids, list) or not book_ids:
+                raise ValueError('Select at least one failed or interrupted book')
+            if not isinstance(priority, int) or isinstance(priority, bool) or not 0 <= priority <= 100:
+                raise ValueError('Priority must be an integer from 0 to 100')
+            job_ids = []
+            skipped = []
+            seen = set()
+            for book_id in book_ids:
+                if not isinstance(book_id, str) or not book_id or book_id in seen:
+                    continue
+                seen.add(book_id)
+                try:
+                    job_ids.append(self._retry_locked(book_id, priority))
+                except (ValueError, OSError) as e:
+                    skipped.append(dict(book_id=book_id, reason=str(e)))
+            return dict(job_ids=job_ids, skipped=skipped, queued=len(job_ids), duplicate_skipped=len(skipped))
 
     def cancel(self, job_id):
         with self.lock:
@@ -440,10 +564,11 @@ class Store:
             with self.lock:
                 for jid, process in list(self.processes.items()):
                     code = process.poll()
-                    if code is None and time.monotonic() - getattr(process, 'launched_at', time.monotonic()) > 1800:
+                    timeout_seconds = int(self.jobs[jid].get('timeout_seconds') or 5400)
+                    if code is None and time.monotonic() - getattr(process, 'launched_at', time.monotonic()) > timeout_seconds:
                         stop_worker(process)
                         state = self.read(Path(self.jobs[jid]['run_dir']) / 'state.json', {})
-                        state.update(status='ERROR', error='Book worker reached the 30-minute safety limit. Evidence preserved; retry explicitly.', md_ready=False)
+                        state.update(status='ERROR', error='Book worker reached the ' + str(timeout_seconds // 60) + '-minute safety limit. Evidence preserved; retry explicitly.', md_ready=False)
                         atomic_json(Path(self.jobs[jid]['run_dir']) / 'state.json', state)
                     if code is not None:
                         job = self.jobs[jid]
@@ -454,7 +579,8 @@ class Store:
                         job['status'] = state['status']
                         del self.processes[jid]
                         atomic_json(self.storage / 'jobs.json', self.jobs)
-                for jid, job in self.jobs.items():
+                launchable = sorted(self.jobs.items(), key=lambda item: (-int(item[1].get('priority') or 0), str(item[1].get('created_at') or ''), item[0]))
+                for jid, job in launchable:
                     if len(self.processes) >= self.max_books:
                         break
                     if job['status'] != 'QUEUED':
@@ -481,7 +607,9 @@ class Store:
                   'md_file', 'md_sha256', 'md_backup_verified', 'engine', 'language', 'worker_limit', 'completed_pages', 'error', 'errors',
                   'figures', 'figures_skipped', 'native_engine', 'layout_page_count', 'warnings', 'engine_used']
         output = {k: state[k] for k in fields if k in state}
-        output.update(id=job['id'], book_id=job['book_id'], created_at=job['created_at'])
+        output.update(id=job['id'], book_id=job['book_id'], created_at=job['created_at'],
+                      workers=int(job.get('workers') or 2), priority=int(job.get('priority') or 0),
+                      timeout_seconds=int(job.get('timeout_seconds') or 5400))
         # Status follows a real worker state; QUEUED -> RUNNING launch race is explicit.
         if output.get('status') == 'QUEUED' and job['id'] in self.processes:
             output['phase'] = 'Python process launched; awaiting first worker event'
@@ -717,6 +845,186 @@ class Store:
             output['reason'] = result.get('reason') or ''
         return output
 
+    def vault_status(self):
+        """Vault names and lock state only. Never returns a secret or the passphrase."""
+        info = secret_vault.status(self.vault_path)
+        with self.lock:
+            unlocked = sorted(self.unlocked_secrets)
+        providers = [name for name in info.get('entries', []) if name in secret_vault.PROVIDER_KEYS]
+        info.update(unlocked=bool(unlocked), unlocked_entries=unlocked, providers=providers,
+                    unlocked_providers=[name for name in unlocked if name in secret_vault.PROVIDER_KEYS],
+                    hint='' if info.get('configured') else 'Run python secret_vault.py init to create the vault.')
+        return info
+
+    def vault_unlock(self, passphrase):
+        """Decrypt into RAM only. Five failed attempts per minute, then HTTP 429."""
+        if not isinstance(passphrase, str) or not passphrase:
+            raise ValueError('Enter the vault passphrase.')
+        now_mono = time.monotonic()
+        with self.vault_guard:
+            self.vault_failures = [stamp for stamp in self.vault_failures if now_mono - stamp < 60]
+            if len(self.vault_failures) >= 5:
+                raise RateLimited('Too many failed vault attempts. Wait 60 seconds before retrying.')
+        try:
+            entries = secret_vault.unlock(self.vault_path, passphrase)
+        except secret_vault.VaultError as error:
+            with self.vault_guard:
+                self.vault_failures.append(time.monotonic())
+            raise ValueError(str(error)) from None
+        with self.vault_guard:
+            self.vault_failures = []
+        with self.lock:
+            self.unlocked_secrets = dict(entries)
+        return self.vault_status()
+
+    def vault_lock(self):
+        """Wipe every secret from RAM. The encrypted file is untouched."""
+        with self.lock:
+            self.unlocked_secrets = {}
+        return self.vault_status()
+
+    def secrets_snapshot(self):
+        with self.lock:
+            return dict(self.unlocked_secrets)
+
+    def _figure_context(self, run):
+        payload = self.read(Path(run) / 'figures.json', {})
+        figures = payload.get('figures') if isinstance(payload, dict) else []
+        figures = figures if isinstance(figures, list) else []
+        pages = []
+        for item in figures:
+            if isinstance(item, dict):
+                try:
+                    pages.append(int(item.get('page')))
+                except (TypeError, ValueError):
+                    continue
+        skipped = payload.get('skipped', 0) if isinstance(payload, dict) else 0
+        return dict(count=len(figures), skipped=int(skipped or 0), pages=sorted(set(pages))[:12])
+
+    def ai_review(self, book_id):
+        """Score a Markdown conversion against a bounded PDF sample with one verified free model. Read only."""
+        if not isinstance(book_id, str) or not book_id:
+            raise ValueError('book_id is required')
+        md_path = self._check_md(book_id)
+        source = self.book_pdf(book_id)
+        book = self.catalog[book_id]
+        with md_path.open('rb') as handle:
+            raw = handle.read(AI_MD_REVIEW_MAX_BYTES + 1)
+        truncated = len(raw) > AI_MD_REVIEW_MAX_BYTES
+        md_text = raw[:AI_MD_REVIEW_MAX_BYTES].decode('utf-8', errors='replace')
+        sheets = sorted({int(number) for number in SHEET_MARKER.findall(md_text)})
+        pdf = self._pdf_sample(source)
+        figures = self._figure_context(md_path.parent)
+        pages = pdf['page_count']
+        findings = []
+        if truncated:
+            findings.append('Markdown is larger than 4 MB; only its first 4 MB was scored.')
+        if pdf['error']:
+            findings.append(pdf['error'])
+        if pages is not None:
+            if not sheets:
+                findings.append('PDF has ' + str(pages) + ' pages; Markdown has no PDF sheet markers.')
+            else:
+                present = set(sheets)
+                missing = [page for page in range(1, pages + 1) if page not in present]
+                extra = [page for page in sheets if page > pages]
+                if not missing and not extra:
+                    findings.append('Page count matches: ' + str(pages) + ' PDF pages and ' + str(len(sheets)) + ' sheet markers.')
+                else:
+                    findings.append('PDF has ' + str(pages) + ' pages; Markdown has ' + str(len(sheets)) + ' markers (highest ' + str(sheets[-1]) + ').')
+                    if missing and not truncated:
+                        findings.append('Missing sheets: ' + ', '.join(map(str, missing[:25])) + (' and more' if len(missing) > 25 else ''))
+                    if extra:
+                        findings.append('Markers beyond the page count: ' + ', '.join(map(str, extra[:15])))
+        if figures['count'] == 0:
+            findings.append('No extracted figures are attached to this Markdown run.')
+        prompt = '\n'.join([
+            'Task: score this Markdown conversion against the PDF sample and list concrete mistakes.',
+            'Book title: ' + book['title'],
+            'PDF page count: ' + (str(pages) if pages is not None else 'unknown'),
+            'Markdown sheet markers: ' + str(len(sheets)),
+            'Extracted figures: ' + str(figures['count']) + ' (skipped ' + str(figures['skipped']) + ')',
+            'Deterministic findings:',
+            *['- ' + item for item in findings],
+            '',
+            'PDF sample (bounded):',
+            pdf['text'] or '[no PDF text sample]',
+            '',
+            'Markdown excerpt (first ' + str(AI_MD_EXCERPT_CHARS) + ' characters):',
+            md_text[:AI_MD_EXCERPT_CHARS],
+        ])
+        result = route_free_completion(prompt, self.secrets_snapshot(), AI_REVIEW_SYSTEM)
+        output = dict(book_id=book_id, title=book['title'], status=result['status'], provider=result['provider'],
+                      model_used=result['model_used'], cost_verified='free_only', reviewed_at=now(),
+                      page_count=pages, sheet_markers=len(sheets), figures=figures, findings=findings[:40],
+                      scores=None, total_score=None, verdict=None, summary='', mistakes=[],
+                      reason=result.get('reason') or '')
+        if result['status'] != 'ok':
+            return output
+        scores, summary, mistakes = parse_review(result['text'])
+        if scores is None:
+            output.update(status='error', reason='The free model reply was not valid review JSON; nothing was saved.')
+            return output
+        output.update(scores=scores, total_score=round(sum(scores.values()) / len(scores)), summary=summary, mistakes=mistakes)
+        output['verdict'] = 'READY' if output['total_score'] >= 85 else ('NEEDS_REVIEW' if output['total_score'] >= 70 else 'RECHECK')
+        return output
+
+    def ai_apply(self, book_id, approved_fixes):
+        """Copy the MD and append only user-approved corrections. book.md is never modified."""
+        if not isinstance(book_id, str) or not book_id:
+            raise ValueError('book_id is required')
+        if not isinstance(approved_fixes, list) or not approved_fixes:
+            raise ValueError('approved_fixes must be a non-empty list')
+        if len(approved_fixes) > 200:
+            raise ValueError('Too many corrections in one request')
+        fixes = []
+        for item in approved_fixes:
+            if not isinstance(item, dict):
+                raise ValueError('Each correction must be an object')
+            text = str(item.get('suggested_fix') or item.get('fix') or '').strip()
+            if not text:
+                continue
+            try:
+                page = max(0, min(99999, int(item.get('page'))))
+            except (TypeError, ValueError):
+                page = 0
+            fixes.append(dict(page=page, text=' '.join(text.split())[:2000]))
+        if not fixes:
+            raise ValueError('No correction text was supplied')
+        md_path = self._check_md(book_id)
+        if md_path.stat().st_size > AI_MD_REVIEW_MAX_BYTES:
+            raise ValueError('Markdown is too large to copy safely')
+        text = md_path.read_text(encoding='utf-8', errors='replace')
+        headings = list(SHEET_MARKER.finditer(text))
+        by_page = {int(match.group(1)) for match in headings}
+        pieces = []
+        applied = 0
+        cursor = 0
+        for index, match in enumerate(headings):
+            page = int(match.group(1))
+            section_end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
+            pieces.append(text[cursor:section_end])
+            cursor = section_end
+            for fix in [item for item in fixes if item['page'] == page]:
+                pieces.append('> [USER_APPROVED_AI_CORRECTION] page ' + str(page) + ': ' + fix['text'] + '\n\n')
+                applied += 1
+        pieces.append(text[cursor:])
+        new_text = ''.join(pieces)
+        unmatched = [item for item in fixes if item['page'] not in by_page]
+        if unmatched:
+            new_text = new_text.rstrip('\n') + '\n\n#### User-approved AI corrections\n\n'
+            for fix in unmatched:
+                new_text += '> [USER_APPROVED_AI_CORRECTION] page ' + str(fix['page']) + ': ' + fix['text'] + '\n'
+                applied += 1
+        target = md_path.with_name(md_path.stem + '.reviewed.md')
+        if target.exists():
+            target = md_path.with_name(md_path.stem + '.reviewed-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '.md')
+        temp = target.with_name(target.name + '.tmp')
+        temp.write_text(new_text, encoding='utf-8')
+        os.replace(temp, target)
+        return dict(book_id=book_id, applied=applied, skipped=len(fixes) - applied, reviewed_path=str(target),
+                    original_path=str(md_path), tag='[USER_APPROVED_AI_CORRECTION]', bytes=target.stat().st_size)
+
     def artifact(self, job_id, kind):
         job = self.jobs.get(job_id)
         if not job:
@@ -878,6 +1186,8 @@ def build_handler(store):
                 return self.output(200, store.snapshot())
             if url.path == '/api/tools':
                 return self.output(200, capabilities() | {'password_protected': bool(password), 'offline': True})
+            if url.path == '/api/vault/status':
+                return self.output(200, store.vault_status())
             if url.path == '/api/book-pdf':
                 args = parse_qs(url.query)
                 try:
@@ -935,7 +1245,7 @@ def build_handler(store):
                 return self.output(403, {'error': 'Invalid same-origin request token'})
             try:
                 length = int(self.headers.get('Content-Length', '0'))
-                if not 0 < length < 12000:
+                if not 0 < length < 64000:
                     raise ValueError('Invalid request size')
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
@@ -945,13 +1255,27 @@ def build_handler(store):
                 if self.path == '/api/check-images':
                     return self.output(200, store.check_images(data.get('book_id')))
                 if self.path == '/api/start':
-                    job = store.start(data.get('book_id'), data.get('action'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2))
+                    job = store.start(data.get('book_id'), data.get('action'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2), data.get('priority', 0), data.get('timeout_seconds', 5400))
                     return self.output(202, {'job_id': job})
                 if self.path == '/api/batch-start':
                     result = store.batch_start(data.get('book_ids'), data.get('action', 'convert'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2))
                     return self.output(202, result)
+                if self.path == '/api/retry':
+                    job = store.retry(data.get('book_id'), data.get('priority', 100))
+                    return self.output(202, {'job_id': job})
+                if self.path == '/api/retry-all':
+                    result = store.retry_all(data.get('book_ids'), data.get('priority', 50))
+                    return self.output(202, result)
                 if self.path == '/api/ai-diff-check':
                     return self.output(200, store.ai_diff_check(data.get('book_id')))
+                if self.path == '/api/ai-review':
+                    return self.output(200, store.ai_review(data.get('book_id')))
+                if self.path == '/api/ai-review/apply':
+                    return self.output(200, store.ai_apply(data.get('book_id'), data.get('approved_fixes')))
+                if self.path == '/api/vault/unlock':
+                    return self.output(200, store.vault_unlock(data.get('passphrase')))
+                if self.path == '/api/vault/lock':
+                    return self.output(200, store.vault_lock())
                 if self.path == '/api/queue-size':
                     return self.output(200, store.set_queue_size(data.get('size')))
                 if self.path == '/api/settings':
@@ -967,6 +1291,8 @@ def build_handler(store):
                     except KeyError:
                         return self.output(404, {'error': 'Unknown job'})
                 return self.output(404, {'error': 'Not found'})
+            except RateLimited as e:
+                return self.output(429, {'error': str(e), 'retry_after_seconds': 60})
             except (ValueError, OSError, TypeError) as e:
                 return self.output(400, {'error': str(e)})
     return Handler
@@ -977,10 +1303,10 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, default=8090)
     parser.add_argument('--source-root', action='append', default=[])
     parser.add_argument('--storage', default=str(PROJECT / 'runtime' / 'step0'))
-    parser.add_argument('--book-workers', type=int, default=None, help='Optional startup cap (1-10); the in-app default is 2 and values outside 1-10 are clamped.')
+    parser.add_argument('--book-workers', type=int, default=4, help='Startup concurrency (1-16). Default 4; values outside 1-16 are clamped.')
     args = parser.parse_args()
-    if args.book_workers is not None and not 1 <= args.book_workers <= 10:
-        print('Requested --book-workers ' + str(args.book_workers) + ' is outside the supported 1-10 range; clamping to ' + str(max(1, min(10, args.book_workers))) + '.', flush=True)
+    if args.book_workers is not None and not 1 <= args.book_workers <= 16:
+        print('Requested --book-workers ' + str(args.book_workers) + ' is outside the supported 1-16 range; clamping to ' + str(max(1, min(16, args.book_workers))) + '.', flush=True)
     roots = [Path(s) for s in args.source_root] or [PROJECT / 'sources' / 'pdfs']
     lock_path = Path(args.storage).resolve() / 'server.lock'
     lock_path.parent.mkdir(parents=True, exist_ok=True)

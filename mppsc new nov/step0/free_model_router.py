@@ -1,7 +1,7 @@
 """Free-only model router for the Step 0 AI diff check. Standard library only.
 
-Keys are read from server-side environment variables first, then from the optional
-gitignored runtime/secrets.env. Only models whose catalog pricing is verifiably zero
+Keys come from the unlocked vault held in server RAM first, then from server-side
+environment variables, then from the optional gitignored runtime/secrets.env. Only models whose catalog pricing is verifiably zero
 are ever called. No paid fallback, no credential rotation, no retry on another account.
 Nothing in this module logs, prints or returns a key value; every returned string is
 scrubbed of configured keys. No network call happens at import time.
@@ -68,12 +68,14 @@ def _secrets_file_values():
     return values
 
 
-def load_keys():
-    """Return {env_name: key} for configured providers. Environment wins over the secrets file."""
+def load_keys(extra=None):
+    """Return {env_name: key}. Unlocked RAM secrets win, then environment, then the secrets file."""
     keys = {}
     file_values = None
     for name in KEY_ENVS:
-        value = os.environ.get(name, '').strip()
+        value = str((extra or {}).get(name) or '').strip()
+        if not value:
+            value = os.environ.get(name, '').strip()
         if not value:
             if file_values is None:
                 file_values = _secrets_file_values()
@@ -168,8 +170,8 @@ def verified_free(models):
     return [], 'no verified zero-cost model in catalog'
 
 
-def _ask(provider, key, model, prompt):
-    body = {'model': model, 'messages': [{'role': 'system', 'content': SYSTEM_PROMPT}, {'role': 'user', 'content': prompt}],
+def _ask(provider, key, model, prompt, system=None):
+    body = {'model': model, 'messages': [{'role': 'system', 'content': system or SYSTEM_PROMPT}, {'role': 'user', 'content': prompt}],
             'temperature': 0, 'max_tokens': 700}
     data = _request_json(provider['chat'], _headers(provider, key), body, CHAT_TIMEOUT, CHAT_MAX_BYTES)
     choices = data.get('choices') if isinstance(data, dict) else None
@@ -202,46 +204,64 @@ def parse_reply(text):
     return body[:SUMMARY_MAX_CHARS], []
 
 
-def route_free_check(prompt):
-    """Ask one verified free model. Never raises; returns a dict with status and reason."""
-    keys = load_keys()
+def _free_pool(keys):
+    """Return ((provider, model_id) pairs, notes) from catalogs. Free models only, never paid."""
+    pool = []
+    notes = []
+    for provider in PROVIDERS:
+        key = keys.get(provider['key_env'])
+        if not key:
+            continue
+        try:
+            catalog = _request_json(provider['catalog'], _headers(provider, key), None, CATALOG_TIMEOUT, CATALOG_MAX_BYTES)
+        except ProviderError as error:
+            notes.append(provider['name'] + ' catalog unavailable (' + str(error) + ')')
+            continue
+        models = []
+        if isinstance(catalog, dict):
+            models = catalog.get('data') or catalog.get('models') or []
+        ids, reason = verified_free(models if isinstance(models, list) else [])
+        if ids and provider['chat']:
+            pool.extend((provider, model_id) for model_id in ids)
+        elif ids:
+            notes.append(provider['name'] + ' has free models but no free-only adapter is wired')
+        else:
+            notes.append(provider['name'] + ': ' + reason)
+    return pool, notes
+
+
+def _completion(status, provider='', model_used='', text='', reason=''):
+    return dict(status=status, provider=provider, model_used=model_used, text=text, reason=reason)
+
+
+def route_free_completion(prompt, extra_keys=None, system=None):
+    """Ask one randomly chosen verified free model and return its raw text. Never raises, never rotates accounts."""
+    keys = load_keys(extra_keys)
     secrets = list(keys.values())
     if not keys:
-        return _result('unconfigured', reason='No free-model API key is configured. Set OPENROUTER_API_KEY, GROQ_API_KEY or GEMINI_API_KEY on the server, or add it to runtime/secrets.env.')
+        return _completion('unconfigured', reason='No free-model key is available. Unlock the vault in the AI Review tab, or set OPENROUTER_API_KEY, GROQ_API_KEY or GEMINI_API_KEY on the server.')
     try:
         text = str(prompt or '')[:PROMPT_MAX_CHARS]
         if not text.strip():
-            return _scrub_result(_result('error', reason='Empty prompt.'), secrets)
-        pool = []
-        notes = []
-        for provider in PROVIDERS:
-            key = keys.get(provider['key_env'])
-            if not key:
-                continue
-            try:
-                catalog = _request_json(provider['catalog'], _headers(provider, key), None, CATALOG_TIMEOUT, CATALOG_MAX_BYTES)
-            except ProviderError as error:
-                notes.append(provider['name'] + ' catalog unavailable (' + str(error) + ')')
-                continue
-            models = []
-            if isinstance(catalog, dict):
-                models = catalog.get('data') or catalog.get('models') or []
-            ids, reason = verified_free(models if isinstance(models, list) else [])
-            if ids and provider['chat']:
-                pool.extend((provider, model_id) for model_id in ids)
-            elif ids:
-                notes.append(provider['name'] + ' has free models but no free-only adapter is wired')
-            else:
-                notes.append(provider['name'] + ': ' + reason)
+            return _completion('error', reason='Empty prompt.')
+        pool, notes = _free_pool(keys)
         if not pool:
-            return _scrub_result(_result('unavailable', reason='No verified zero-cost model is available. ' + '; '.join(notes)), secrets)
+            return _completion('unavailable', reason='No verified zero-cost model is available. ' + '; '.join(notes))
         provider, model_id = random.choice(pool)
         try:
-            reply = _ask(provider, keys[provider['key_env']], model_id, text)
+            reply = _ask(provider, keys[provider['key_env']], model_id, text, system)
         except ProviderError as error:
-            return _scrub_result(_result('error', provider=provider['name'], model_used=model_id,
-                                         reason=provider['name'] + ' call failed (' + str(error) + ')'), secrets)
-        summary, differences = parse_reply(reply)
-        return _scrub_result(_result('ok', provider=provider['name'], model_used=model_id, summary=summary, differences=differences), secrets)
+            return _completion('error', provider=provider['name'], model_used=model_id,
+                               reason=provider['name'] + ' call failed (' + str(error) + ')')
+        return _completion('ok', provider=provider['name'], model_used=model_id, text=_scrub(reply, secrets))
     except Exception:
-        return _scrub_result(_result('error', reason='Free model routing failed unexpectedly.'), secrets)
+        return _completion('error', reason='Free model routing failed unexpectedly.')
+
+
+def route_free_check(prompt, extra_keys=None):
+    """Ask one verified free model. Never raises; returns a dict with status and reason."""
+    routed = route_free_completion(prompt, extra_keys)
+    if routed['status'] != 'ok':
+        return _result(routed['status'], provider=routed['provider'], model_used=routed['model_used'], reason=routed['reason'])
+    summary, differences = parse_reply(routed['text'])
+    return _result('ok', provider=routed['provider'], model_used=routed['model_used'], summary=summary, differences=differences)
