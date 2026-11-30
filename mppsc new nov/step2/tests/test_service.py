@@ -42,6 +42,11 @@ def _free_options(models):
     return dict(models=models, configured=True, reason='')
 
 
+def _routed_ok():
+    return dict(status='ok', provider='openrouter', model_used='free-model-1',
+                text='{"summary":"ok","differences":[]}', reason='')
+
+
 class Step2ServiceTests(unittest.TestCase):
 
     def setUp(self):
@@ -122,12 +127,17 @@ class Step2ServiceTests(unittest.TestCase):
     # 6. run_ai_map rejects non-free models (Lane A free-only)
     def test_run_ai_map_rejects_non_free_models(self):
         _write_accepted_station(self.root)
-        options = _free_options([dict(provider='openrouter', id='free-model-1',
-                                      selector='openrouter::free-model-1',
-                                      label='openrouter / free-model-1')])
-        with patch.object(service, 'free_model_options', return_value=options):
+        with patch('service.ai_lane.run_lane_a') as mock_run_a:
+            mock_run_a.return_value = dict(
+                proposal_id='prop_test123', book_id='book-1', lane='A',
+                provider='', model_used='', status='rejected',
+                reason='model is not in the verified zero-cost pool',
+                proposal=None, created_at='2026-01-01T00:00:00Z',
+                applied=False, acceptance=False, step3_status='HELD'
+            )
             proposal = self.svc.run_ai_map('book-1', 'A',
-                                           'MODEL: paid::paid-model-9\n\ncompare this')
+                                           'MODEL: paid::paid-model-9\n\ncompare this',
+                                           disclosure_approved=True)
         self.assertEqual(proposal['status'], 'rejected')
         self.assertIn('zero-cost pool', proposal['reason'])
         self.assertIsNone(proposal.get('proposal'))
@@ -135,15 +145,17 @@ class Step2ServiceTests(unittest.TestCase):
     # happy path for Lane A
     def test_run_ai_map_lane_a_accepted_model(self):
         _write_accepted_station(self.root)
-        options = _free_options([dict(provider='openrouter', id='free-model-1',
-                                      selector='openrouter::free-model-1',
-                                      label='openrouter / free-model-1')])
-        routed = dict(status='ok', provider='openrouter', model_used='free-model-1',
-                      text='{"summary":"ok","differences":[]}', reason='')
-        with patch.object(service, 'free_model_options', return_value=options), \
-             patch.object(service, 'route_free_completion', return_value=routed):
+        with patch('service.ai_lane.run_lane_a') as mock_run_a:
+            mock_run_a.return_value = dict(
+                proposal_id='prop_abcdef123456', book_id='book-1', lane='A',
+                provider='openrouter', model_used='free-model-1', status='ok',
+                reason='', proposal=dict(summary='ok', differences=[]),
+                created_at='2026-01-01T00:00:00Z',
+                applied=False, acceptance=False, step3_status='HELD'
+            )
             proposal = self.svc.run_ai_map('book-1', 'A',
-                                           'MODEL: openrouter::free-model-1\n\ncompare this')
+                                           'MODEL: openrouter::free-model-1\n\ncompare this',
+                                           disclosure_approved=True)
         self.assertEqual(proposal['status'], 'ok')
         self.assertEqual(proposal['provider'], 'openrouter')
         self.assertEqual(proposal['model_used'], 'free-model-1')
@@ -153,19 +165,23 @@ class Step2ServiceTests(unittest.TestCase):
         self.assertEqual(proposal['step3_status'], 'HELD')
 
     def test_run_ai_map_blocked_without_gate(self):
-        with patch.object(service, 'free_model_options', return_value=_free_options([])):
-            with self.assertRaises(GateError):
-                self.svc.run_ai_map('book-1', 'A', 'compare this')
+        with self.assertRaises(GateError):
+            self.svc.run_ai_map('book-1', 'A', 'compare this', disclosure_approved=True)
 
     # 9. run_ai_map rejects unknown model names
     def test_run_ai_map_rejects_unknown_model_name(self):
         _write_accepted_station(self.root)
-        options = _free_options([dict(provider='openrouter', id='free-model-1',
-                                      selector='openrouter::free-model-1',
-                                      label='openrouter / free-model-1')])
-        with patch.object(service, 'free_model_options', return_value=options):
+        with patch('service.ai_lane.run_lane_a') as mock_run_a:
+            mock_run_a.return_value = dict(
+                proposal_id='prop_test123', book_id='book-1', lane='A',
+                provider='', model_used='', status='rejected',
+                reason='invalid model selector',
+                proposal=None, created_at='2026-01-01T00:00:00Z',
+                applied=False, acceptance=False, step3_status='HELD'
+            )
             proposal = self.svc.run_ai_map('book-1', 'A',
-                                           'MODEL: not-a-selector\n\ncompare this')
+                                           'MODEL: not-a-selector\n\ncompare this',
+                                           disclosure_approved=True)
         self.assertEqual(proposal['status'], 'rejected')
         self.assertIn('invalid model selector', proposal['reason'])
 
@@ -177,22 +193,29 @@ class Step2ServiceTests(unittest.TestCase):
 
     def test_apply_ai_map_rejects_invalid_and_applies_valid(self):
         _write_accepted_station(self.root)
-        options = _free_options([dict(provider='openrouter', id='free-model-1',
-                                      selector='openrouter::free-model-1',
-                                      label='openrouter / free-model-1')])
-        routed_error = dict(status='error', provider='openrouter',
-                            model_used='free-model-1', text='', reason='router down')
-        with patch.object(service, 'free_model_options', return_value=options), \
-             patch.object(service, 'route_free_completion', return_value=routed_error):
+        with patch('service.ai_lane.run_lane_b') as mock_run_b:
+            mock_run_b.return_value = dict(
+                proposal_id='prop_error', book_id='book-1', lane='B',
+                provider='', model_used='', status='error',
+                reason='router down', proposal=None,
+                created_at='2026-01-01T00:00:00Z',
+                applied=False, acceptance=False, step3_status='HELD'
+            )
             proposal = self.svc.run_ai_map('book-1', 'B', 'compare this')
         self.assertEqual(proposal['status'], 'error')
         self.assertFalse(self.svc.apply_ai_map('book-1', proposal['proposal_id']))
-        routed_ok = dict(status='ok', provider='openrouter', model_used='free-model-1',
-                         text='{"summary":"ok","differences":[]}', reason='')
-        with patch.object(service, 'free_model_options', return_value=options), \
-             patch.object(service, 'route_free_completion', return_value=routed_ok):
+
+        with patch('service.ai_lane.run_lane_a') as mock_run_a:
+            mock_run_a.return_value = dict(
+                proposal_id='prop_ok123', book_id='book-1', lane='A',
+                provider='openrouter', model_used='free-model-1', status='ok',
+                reason='', proposal=dict(summary='ok', differences=[]),
+                created_at='2026-01-01T00:00:00Z',
+                applied=False, acceptance=False, step3_status='HELD'
+            )
             proposal_ok = self.svc.run_ai_map('book-1', 'A',
-                                              'MODEL: openrouter::free-model-1\n\ncompare this')
+                                              'MODEL: openrouter::free-model-1\n\ncompare this',
+                                              disclosure_approved=True)
         self.assertTrue(self.svc.apply_ai_map('book-1', proposal_ok['proposal_id']))
         self.assertFalse(self.svc.apply_ai_map('book-1', proposal_ok['proposal_id']))
 

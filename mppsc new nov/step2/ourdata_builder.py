@@ -21,7 +21,7 @@ import re
 import uuid
 from pathlib import Path
 
-SCHEMA_VERSION = 'step2.ourdata_builder.v1'
+SCHEMA_VERSION = 'step2.ourdata.v1'
 
 # Fixed namespace so every generated identifier is deterministic. uuid5 is
 # content-derived (SHA-1 based), not random, so identical inputs always
@@ -69,7 +69,7 @@ def canonical_json(payload) -> str:
     return json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
 
 
-def _as_int(value) -> int:
+def _as_int(value) -> int | None:
     """Return int(value) or None when conversion is impossible."""
     try:
         return int(value)
@@ -179,7 +179,7 @@ def build_claims(passages: list[dict], node_map: dict) -> list[dict]:
         block_id = passage.get('block_id')
         if not isinstance(block_id, str) or not block_id:
             continue
-        text_span = passage.get('text', '')
+        text_span = passage.get('raw_text', passage.get('text', ''))
         if not isinstance(text_span, str):
             text_span = str(text_span)
         page = passage.get('page', passage.get('page_number'))
@@ -268,7 +268,7 @@ def build_table_entries(passages: list[dict]) -> list[dict]:
     """
     tables = []
     for passage in passages:
-        text = passage.get('text', '')
+        text = passage.get('raw_text', passage.get('text', ''))
         if not isinstance(text, str):
             text = str(text)
         if not (TABLE_PIPE_RE.search(text) or TABLE_TAB_RE.search(text)):
@@ -304,7 +304,7 @@ def build_figure_refs(passages: list[dict]) -> list[dict]:
     """
     figures = []
     for passage in passages:
-        text = passage.get('text', '')
+        text = passage.get('raw_text', passage.get('text', ''))
         if not isinstance(text, str):
             text = str(text)
         for match in FIGURE_RE.finditer(text):
@@ -418,13 +418,166 @@ def detect_omissions(passages: list[dict], skeleton: dict, node_map: dict) -> li
     return omissions
 
 
-def build_ourdata(passages: list[dict], skeleton: dict, output_path: Path) -> dict:
+def build_placements(passages: list[dict], skeleton: dict, node_map: dict) -> list[dict]:
+    """Build placement entries for our_data.json.
+
+    Each placement: placement_id, node_id, book_id, step0_job_id,
+    sheet_start, sheet_end, printed_label, block_ids, source_text,
+    source_text_sha256, source_pdf_sha256, book_md_sha256, table_ids,
+    figure_ids, status, lossless, reason.
+    """
+    placements = []
+
+    # Create one placement per passage (block), including unplaced ones
+    for passage in passages:
+        block_id = passage.get('block_id')
+        if not block_id:
+            continue
+        node_id = node_map.get(block_id, '')
+
+        text = passage.get('raw_text', passage.get('text', ''))
+        table_ids = []
+        figure_ids = []
+        if '|' in text or '\t' in text:
+            table_ids.append(_det_id('tbl_', canonical_json([block_id, passage.get('start_char', 0)])))
+        for match in FIGURE_RE.finditer(text):
+            figure_ids.append(_det_id('fig_', canonical_json([block_id, match.start()])))
+
+        if node_id:
+            status = 'PLACED'
+            lossless = True
+            reason = ''
+        else:
+            status = 'UNPLACED'
+            lossless = False
+            reason = 'block not mapped to any COVERED node'
+
+        placement = {
+            'placement_id': _det_id('pl_', canonical_json([block_id])),
+            'node_id': node_id,
+            'book_id': passage.get('source_id', ''),
+            'step0_job_id': passage.get('step0_job_id', ''),
+            'sheet_start': passage.get('sheet_start'),
+            'sheet_end': passage.get('sheet_end'),
+            'printed_label': passage.get('printed_page'),
+            'block_ids': [block_id],
+            'source_text': text,
+            'source_text_sha256': sha256_text(text),
+            'source_pdf_sha256': passage.get('source_pdf_sha256', ''),
+            'book_md_sha256': passage.get('book_md_sha256', ''),
+            'table_ids': table_ids,
+            'figure_ids': figure_ids,
+            'status': status,
+            'lossless': lossless,
+            'reason': reason,
+        }
+        placements.append(placement)
+
+    return placements
+
+
+def build_nodes(skeleton: dict, placements: list[dict], conflicts: list[dict], omissions: list[dict]) -> list[dict]:
+    """Build node entries for our_data.json."""
+    nodes = []
+    nodes_data = skeleton.get('nodes') if isinstance(skeleton, dict) else None
+    if not isinstance(nodes_data, list):
+        return nodes
+
+    placement_by_node = {}
+    for pl in placements:
+        placement_by_node.setdefault(pl['node_id'], []).append(pl['placement_id'])
+
+    conflict_by_node = {}
+    for c in conflicts:
+        # Conflicts don't have node_id directly; we'd need to trace through claims
+        pass
+
+    gap_by_node = {}
+    for o in omissions:
+        if o['type'] == 'uncovered_node':
+            gap_by_node.setdefault(o['node_id'], []).append(o['omission_id'])
+
+    for node in nodes_data:
+        if not isinstance(node, dict):
+            continue
+        if node.get('status') != COVERED_STATUS:
+            continue
+        node_id = node.get('id')
+        if not isinstance(node_id, str) or not node_id:
+            continue
+        nodes.append({
+            'node_id': node_id,
+            'title': node.get('title', ''),
+            'level': node.get('level', 0),
+            'parent_id': node.get('parent_id'),
+            'book_ids': [],  # would need book_id from node
+            'placement_ids': placement_by_node.get(node_id, []),
+            'conflict_ids': conflict_by_node.get(node_id, []),
+            'gap_ids': gap_by_node.get(node_id, []),
+        })
+    return nodes
+
+
+def build_books(passages: list[dict]) -> list[dict]:
+    """Build book entries for our_data.json."""
+    books = {}
+    for passage in passages:
+        source_id = passage.get('source_id', '')
+        if not source_id:
+            continue
+        if source_id not in books:
+            books[source_id] = {
+                'book_id': source_id,
+                'title': passage.get('book_title', ''),
+                'edition': passage.get('edition'),
+                'edition_status': passage.get('edition_status', 'UNVERIFIED'),
+                'source_pdf_sha256': passage.get('source_pdf_sha256', ''),
+                'book_md_sha256': passage.get('book_md_sha256', ''),
+                'pages_sha256': passage.get('pages_sha256', ''),
+                'step0_job_ids': set(),
+            }
+        books[source_id]['step0_job_ids'].add(passage.get('step0_job_id', ''))
+
+    result = []
+    for book in books.values():
+        book_copy = dict(book)
+        book_copy['step0_job_ids'] = sorted(book_copy['step0_job_ids'])
+        result.append(book_copy)
+    return result
+
+
+def build_gaps(omissions: list[dict]) -> list[dict]:
+    """Build gaps array from omissions of type uncovered_node."""
+    gaps = []
+    for omission in omissions:
+        if omission.get('type') == 'uncovered_node':
+            gaps.append({
+                'gap_id': omission['omission_id'],
+                'node_id': omission['node_id'],
+                'kind': 'SOURCE_GAP',
+                'detail': omission['reason'],
+            })
+    return gaps
+
+
+def build_ourdata(
+    passages: list[dict],
+    skeleton: dict,
+    acceptance: dict,
+    output_path: Path,
+) -> dict:
     """Main orchestrator: build all sections and write our_data.json.
 
-    Returns dict with counts: total_claims, total_mentions, total_tables,
-    total_figures, total_conflicts, total_omissions.
+    Args:
+        passages: List of passage dicts from passage_collector.
+        skeleton: The accepted Step 1 skeleton.
+        acceptance: The acceptance.json dict with hashes and metadata.
+        output_path: Path to write our_data.json.
+
+    Returns:
+        Dict with counts: total_claims, total_mentions, total_tables,
+        total_figures, total_conflicts, total_omissions, total_placements.
     """
-    passage_map = build_passage_map(passages)
     node_map = map_blocks_to_nodes(passages, skeleton)
     claims = build_claims(passages, node_map)
     mentions = build_mention_index(claims)
@@ -432,35 +585,68 @@ def build_ourdata(passages: list[dict], skeleton: dict, output_path: Path) -> di
     figures = build_figure_refs(passages)
     conflicts = detect_conflicts(claims)
     omissions = detect_omissions(passages, skeleton, node_map)
+    placements = build_placements(passages, skeleton, node_map)
+    nodes = build_nodes(skeleton, placements, conflicts, omissions)
+    books = build_books(passages)
+    gaps = build_gaps(omissions)
 
     total_mentions = sum(len(index_list) for index_list in mentions.values())
 
-    our_data = {
+    counts = {
+        'total_claims': len(claims),
+        'total_mentions': total_mentions,
+        'total_tables': len(tables),
+        'total_figures': len(figures),
+        'total_conflicts': len(conflicts),
+        'total_omissions': len(omissions),
+        'total_placements': len(placements),
+    }
+
+    # Build the canonical payload for evidence_sha256 (without the field itself)
+    our_data_payload = {
         'schema_version': SCHEMA_VERSION,
-        'passage_map': {
-            node_id: [passage.get('block_id') for passage in passage_list]
-            for node_id, passage_list in passage_map.items()
+        'generated_at': None,  # will be filled
+        'acceptance_status': 'PENDING_M4_REVIEW',
+        'is_accepted': False,
+        'independent_acceptance': 'PENDING',
+        'owner_acceptance': 'PENDING',
+        'step3_status': 'HELD_STEP3',
+        'step1': {
+            'accepted_skeleton_sha256': acceptance.get('accepted_skeleton_sha256', ''),
+            'source_manifest_sha256': acceptance.get('source_manifest_sha256', ''),
+            'source_toc_sha256': acceptance.get('source_toc_sha256', ''),
+            'toc_evidence_sha256': acceptance.get('toc_evidence_sha256', ''),
+            'accepted_at': acceptance.get('accepted_at', ''),
+            'accepted_by': acceptance.get('accepted_by', 'Owner'),
         },
-        'node_map': node_map,
+        'books': books,
+        'nodes': nodes,
+        'placements': placements,
         'claims': claims,
-        'mentions': mentions,
+        'mention_index': mentions,
         'tables': tables,
         'figures': figures,
         'conflicts': conflicts,
         'omissions': omissions,
-        'counts': {
-            'total_claims': len(claims),
-            'total_mentions': total_mentions,
-            'total_tables': len(tables),
-            'total_figures': len(figures),
-            'total_conflicts': len(conflicts),
-            'total_omissions': len(omissions),
+        'gaps': gaps,
+        'validation': {
+            'producer': 'NOT_RUN',
+            'non_author': 'PENDING',
+            'improvement_critic': 'PENDING',
         },
+        'counts': counts,
     }
+
+    from datetime import datetime, timezone
+    our_data_payload['generated_at'] = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+
+    # Compute evidence_sha256 from canonical payload without the field
+    evidence_sha256 = sha256_text(canonical_json(our_data_payload))
+    our_data_payload['evidence_sha256'] = evidence_sha256
 
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(canonical_json(our_data) + '\n', encoding='utf-8', newline='\n')
+    output.write_text(canonical_json(our_data_payload) + '\n', encoding='utf-8', newline='\n')
 
     return {
         'total_claims': len(claims),
@@ -469,6 +655,7 @@ def build_ourdata(passages: list[dict], skeleton: dict, output_path: Path) -> di
         'total_figures': len(figures),
         'total_conflicts': len(conflicts),
         'total_omissions': len(omissions),
+        'total_placements': len(placements),
     }
 
 
@@ -489,6 +676,8 @@ def write_chapter_markdown(our_data: dict, output_path: Path) -> None:
     counts = our_data.get('counts', {})
     lines = []
     lines.append('# Chapter Placement - Our Data')
+    lines.append('')
+    lines.append('**Status: PENDING_M4_REVIEW - Not Accepted**')
     lines.append('')
     lines.append('schema_version: ' + str(our_data.get('schema_version', '')))
     lines.append('total_claims: ' + str(counts.get('total_claims', 0)))

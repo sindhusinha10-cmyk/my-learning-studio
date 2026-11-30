@@ -31,14 +31,39 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-try:  # step0 is a sibling directory of step2 under mppsc new nov
+try:
     from step0.free_model_router import free_model_options, route_free_completion
-except ImportError:  # allow direct import of this module from the step2 folder
+except ImportError:
     _PROJECT = Path(__file__).resolve().parent.parent
     if str(_PROJECT) not in sys.path:
         sys.path.insert(0, str(_PROJECT))
     from step0.free_model_router import free_model_options, route_free_completion
 
+try:
+    import ai_lane
+except ImportError:
+    _PROJECT = Path(__file__).resolve().parent
+    if str(_PROJECT) not in sys.path:
+        sys.path.insert(0, str(_PROJECT))
+    import ai_lane
+
+try:
+    from step0.ide_bridge import dispatch as ide_dispatch
+except ImportError:
+    _PROJECT = Path(__file__).resolve().parent.parent
+    if str(_PROJECT) not in sys.path:
+        sys.path.insert(0, str(_PROJECT))
+    from step0.ide_bridge import dispatch as ide_dispatch
+
+try:
+    from passage_collector import find_accepted_station, load_skeleton, collect_passages, extract_passages, verify_reconstruction
+except ImportError:
+    pass
+
+try:
+    from ourdata_builder import build_ourdata, write_chapter_markdown
+except ImportError:
+    pass
 
 ACCEPTED_STATUS = 'ACCEPTED_M4'
 SCHEMA_VERSION = 'step2.service.v1'
@@ -47,11 +72,10 @@ PROPOSALS_FILE = 'proposals.json'
 OUR_DATA_FILE = 'our_data.json'
 GATE_FILE = 'gate.json'
 EXPORT_FILE = 'station-packet.json'
-MAX_PROMPT_CHARS = 14000
+MAX_PROMPT_CHARS = 40000
 MAX_BOOK_ID_LEN = 120
 BOOK_ID_RE = re.compile(r'^[A-Za-z0-9._-]+$')
 MODEL_SELECTOR_RE = re.compile(r'^[A-Za-z0-9_-]+::[A-Za-z0-9_.:-]+$')
-MODEL_HEADER_RE = re.compile(r'(?im)^model[ \t]*:[ \t]*(\S+)[ \t]*\n')
 
 STATION1_CANDIDATES = (
     'runtime/step1/skeleton.json',
@@ -194,6 +218,15 @@ class Step2Service:
     def _load_our_data(self, book_id: str):
         return read_json_file(self._book_dir(book_id) / OUR_DATA_FILE, None)
 
+    def _load_acceptance(self) -> dict:
+        """Load acceptance.json from the accepted station."""
+        for relative in STATION1_CANDIDATES:
+            data = read_json_file(self.root / relative, None)
+            if isinstance(data, dict) and 'acceptance_status' in data:
+                if data.get('acceptance_status') == ACCEPTED_STATUS and data.get('is_accepted_toc') is True:
+                    return data
+        return {}
+
     # ---------- public API ----------
     def start_build(self, book_id: str) -> str:
         """Start a build for book_id and return its build_id.
@@ -250,131 +283,249 @@ class Step2Service:
             step3_status='HELD',
         )
 
-    @staticmethod
-    def _split_model_header(prompt_text: str) -> tuple:
-        match = MODEL_HEADER_RE.match(prompt_text)
-        if not match:
-            return None, prompt_text
-        return match.group(1), prompt_text[match.end():]
+    def get_tree(self, book_id: str) -> dict:
+        """Return accepted nodes with coverage badges and gap IDs."""
+        self._validate_book_id(book_id)
+        self._require_gate()
+        acceptance = self._load_acceptance()
+        station_dir = None
+        for relative in STATION1_CANDIDATES:
+            candidate = self.root / relative
+            if candidate.is_file():
+                station_dir = candidate.parent
+                break
+        if not station_dir:
+            raise GateError('STEP1_NOT_ACCEPTED: no accepted station found')
+        skeleton = load_skeleton(station_dir)
+        nodes = skeleton.get('nodes', []) if isinstance(skeleton, dict) else []
+        data = self._load_our_data(book_id)
+        placement_map = {}
+        if isinstance(data, dict):
+            for pl in data.get('placements', []):
+                placement_map.setdefault(pl.get('node_id', ''), []).append(pl.get('placement_id', ''))
+        conflict_map = {}
+        if isinstance(data, dict):
+            for c in data.get('conflicts', []):
+                # would need to trace through claims to node
+                pass
+        result_nodes = []
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            node_id = node.get('id', '')
+            status = node.get('status', '')
+            result_nodes.append({
+                'node_id': node_id,
+                'title': node.get('title', ''),
+                'level': node.get('level', 0),
+                'status': status,
+                'placement_count': len(placement_map.get(node_id, [])),
+                'has_conflicts': node_id in conflict_map,
+                'gap': status != 'COVERED',
+            })
+        return dict(nodes=result_nodes)
 
-    def run_ai_map(self, book_id: str, lane: str, prompt_text: str) -> dict:
+    def get_node(self, book_id: str, node_id: str, limit: int = 50, offset: int = 0) -> dict:
+        """Return paginated placements, claims, mentions, tables, figures for one node."""
+        self._validate_book_id(book_id)
+        self._require_gate()
+        if not isinstance(node_id, str) or not node_id:
+            raise ValueError('node_id is required')
+        if limit > 200:
+            limit = 200
+        data = self._load_our_data(book_id)
+        if not isinstance(data, dict):
+            return dict(node_id=node_id, placements=[], claims=[], mentions={'date': [], 'name': [], 'number': []},
+                        tables=[], figures=[], total=0)
+        placements = [p for p in data.get('placements', []) if p.get('node_id') == node_id]
+        claims = [c for c in data.get('claims', []) if c.get('node_id') == node_id]
+        tables = [t for t in data.get('tables', []) if any(p.get('block_id') == t.get('block_id') for p in placements)]
+        figures = [f for f in data.get('figures', []) if any(p.get('block_id') == f.get('block_id') for p in placements)]
+        mentions = data.get('mention_index', {'date': [], 'name': [], 'number': []})
+        total = len(placements)
+        return dict(
+            node_id=node_id,
+            placements=placements[offset:offset+limit],
+            claims=claims[offset:offset+limit],
+            mentions=mentions,
+            tables=tables[offset:offset+limit],
+            figures=figures[offset:offset+limit],
+            total=total,
+            limit=limit,
+            offset=offset,
+        )
+
+    def run_build(self, book_id: str, node_ids: list[str] | None = None, book_ids: list[str] | None = None) -> dict:
+        """Run deterministic build for selected accepted nodes or books.
+
+        Raises BusyError if lock held, GateError if gate not passed.
+        """
+        self._validate_book_id(book_id)
+        self._require_gate()
+        if not self._lock.acquire(blocking=False):
+            raise BusyError('A build or export is already running. Wait for it to finish.')
+        try:
+            state = self._read_state(book_id) or self._default_state(book_id)
+            state.update(dict(
+                book_id=book_id,
+                status='RUNNING',
+                current_step='build',
+                build_id='build_' + uuid.uuid4().hex,
+                updated_at=utc_now(),
+            ))
+            self._write_state(book_id, state)
+
+            # Find accepted station
+            station_dir = None
+            for relative in STATION1_CANDIDATES:
+                candidate = self.root / relative
+                if candidate.is_file():
+                    station_dir = candidate.parent
+                    break
+            if not station_dir:
+                raise GateError('STEP1_NOT_ACCEPTED: no accepted station found')
+
+            acceptance = self._load_acceptance()
+
+            # For now, use the first book's paths (simplified)
+            book_dir = self._book_dir(book_id)
+            book_md = book_dir / 'book.md'
+            pages_json = book_dir / 'pages.json'
+
+            if not book_md.is_file() or not pages_json.is_file():
+                raise GateError('STEP0_EVIDENCE_MISSING: book.md or pages.json not found for book')
+
+            passages = extract_passages(
+                load_skeleton(station_dir),
+                book_md,
+                pages_json,
+                source_id=book_id,
+                step0_job_id='unknown',
+                book_title='Unknown',
+                edition=None,
+                edition_status='UNVERIFIED',
+                source_pdf_sha256='',
+                book_md_sha256=sha256_bytes(book_md.read_bytes()),
+                pages_sha256=sha256_bytes(pages_json.read_bytes()),
+            )
+
+            write_passages_jsonl(passages, book_dir / 'passages.jsonl')
+            verified, recon_sha256 = verify_reconstruction(passages, book_md)
+
+            build_result = build_ourdata(passages, load_skeleton(station_dir), acceptance, book_dir / OUR_DATA_FILE)
+
+            # Write chapter markdown
+            our_data = self._load_our_data(book_id)
+            if isinstance(our_data, dict):
+                write_chapter_markdown(our_data, book_dir / 'placement.md')
+
+            state.update(dict(
+                status='COMPLETED',
+                current_step='built',
+                total_passages=build_result.get('total_passages', 0),
+                total_claims=build_result.get('total_claims', 0),
+                total_conflicts=build_result.get('total_conflicts', 0),
+                total_omissions=build_result.get('total_omissions', 0),
+                updated_at=utc_now(),
+            ))
+            self._write_state(book_id, state)
+
+            return dict(
+                build_id=state['build_id'],
+                book_id=book_id,
+                verified=verified,
+                reconstruction_sha256=recon_sha256,
+                **build_result,
+            )
+        finally:
+            self._lock.release()
+
+    def run_ai_map(self, book_id: str, lane: str, prompt_text: str,
+                   node_excerpts: list[dict] | None = None,
+                   disclosure_approved: bool = False,
+                   preferred_model: str | None = None,
+                   node_id: str = '',
+                   mode: str = 'file',
+                   target: str = '',
+                   prompt_kind: str = 'step2-placement',
+                   note: str = '') -> dict:
         """Run AI lane A or B and return a proposal dict.
 
-        Lane A enforces free-only: the model selector must resolve to a
-        verified zero-cost model from free_model_options. Lane B validates
-        the selector format and lets the router decide availability.
-        A leading 'MODEL: <selector>' line selects the model; otherwise the
-        first verified free model is used automatically.
+        Lane A: free API mapping with disclosure consent.
+        Lane B: desktop IDE dispatch.
         """
         self._validate_book_id(book_id)
         self._require_gate()
-        if lane not in ('A', 'B'):
-            raise ValueError('lane must be "A" or "B"')
-        if not isinstance(prompt_text, str) or not prompt_text.strip():
-            raise ValueError('prompt_text is required')
-        if len(prompt_text) > MAX_PROMPT_CHARS:
-            raise ValueError('prompt_text is too long')
-        selector, body = self._split_model_header(prompt_text)
-        created_at = utc_now()
-        try:
-            options = free_model_options() or {}
-        except Exception:
-            options = {}
-        pool = options.get('models') if isinstance(options.get('models'), list) else []
-        model_selector = None
-        if selector is not None:
-            if not MODEL_SELECTOR_RE.match(selector):
-                return self._new_proposal(book_id, lane, '', '', 'rejected',
-                                          'invalid model selector', None, created_at)
-            if lane == 'A':
-                entry = None
-                for item in pool:
-                    if isinstance(item, dict) and item.get('selector') == selector:
-                        entry = item
-                        break
-                if entry is None:
-                    return self._new_proposal(book_id, lane, '', '', 'rejected',
-                                              'model is not in the verified zero-cost pool', None, created_at)
-                model_selector = entry.get('selector') or selector
-            else:
-                model_selector = selector
-        else:
-            if not pool:
-                return self._new_proposal(book_id, lane, '', '', 'rejected',
-                                          'no verified zero-cost model available', None, created_at)
-            model_selector = str(pool[0].get('selector') or pool[0].get('id') or '')
-        try:
-            routed = route_free_completion(body, preferred=model_selector)
-        except Exception:
-            routed = dict(status='error', provider='', model_used='',
-                          text='', reason='free model routing failed')
-        if not isinstance(routed, dict):
-            routed = dict(status='error', provider='', model_used='',
-                          text='', reason='invalid router response')
-        status = str(routed.get('status') or 'error')
-        provider = str(routed.get('provider') or '')
-        model_used = str(routed.get('model_used') or '')
-        reason = str(routed.get('reason') or '')
-        if status == 'ok':
-            proposal_body = dict(
-                summary=str(routed.get('summary') or '')[:2000],
-                differences=list(routed.get('differences') or [])[:50],
-                text=str(routed.get('text') or '')[:4000],
-            )
-        else:
-            proposal_body = None
-        return self._new_proposal(book_id, lane, provider, model_used, status, reason,
-                                  proposal_body, created_at)
+        book_dir = self._book_dir(book_id)
 
-    def _new_proposal(self, book_id: str, lane: str, provider: str, model_used: str,
-                      status: str, reason: str, proposal_body, created_at: str) -> dict:
-        with self._lock:
-            proposal_id = 'prop_' + uuid.uuid4().hex
-            proposal = dict(
-                proposal_id=proposal_id,
+        if lane == 'A':
+            proposals = ai_lane.run_lane_a(
                 book_id=book_id,
-                lane=lane,
-                provider=provider,
-                model_used=model_used,
-                status=status,
-                reason=reason,
-                proposal=proposal_body,
-                created_at=created_at,
-                applied=False,
-                acceptance=False,
-                step3_status='HELD',
+                prompt_text=prompt_text,
+                node_excerpts=node_excerpts or [],
+                disclosure_approved=disclosure_approved,
+                preferred_model=preferred_model,
             )
-            proposals = self._read_proposals(book_id)
-            proposals.append(dict(proposal))
-            self._write_proposals(book_id, proposals)
-            return dict(proposal)
+        elif lane == 'B':
+            proposals = ai_lane.run_lane_b(
+                book_id=book_id,
+                node_id=node_id,
+                prompt_kind=prompt_kind,
+                mode=mode,
+                target=target,
+                note=note,
+            )
+        else:
+            raise ValueError('lane must be "A" or "B"')
 
+        ai_lane.store_proposal(book_dir, proposals)
+        return proposals
+
+    def apply_ai_maps(self, book_id: str, proposal_ids: list[str]) -> dict:
+        """Apply selected AI proposals. Returns count of applied and skipped."""
+        self._validate_book_id(book_id)
+        self._require_gate()
+        book_dir = self._book_dir(book_id)
+        try:
+            return ai_lane.apply_ai_maps(book_dir, proposal_ids)
+        except FileNotFoundError:
+            return dict(applied=0, skipped=0)
+
+    # Alias for backward compatibility with tests
     def apply_ai_map(self, book_id: str, proposal_id: str) -> bool:
-        """Apply an AI proposal map. Only if it exists and is valid (status ok).
+        """Apply a single AI proposal. Returns True if applied, False otherwise."""
+        result = self.apply_ai_maps(book_id, [proposal_id])
+        return result.get('applied', 0) > 0
 
-        Returns True on success, False for unknown or invalid proposal ids.
-        Raises GateError when the Station 1 gate has not passed.
+    def get_model_options(self) -> dict:
+        """Return verified free models for Lane A."""
+        return free_model_options()
+
+    def get_ide_targets(self) -> dict:
+        """Return Lane B target list (read only)."""
+        return ai_lane.list_ide_targets()
+
+    def ide_dispatch(self, book_id: str, node_id: str, prompt_kind: str,
+                     mode: str, target: str, note: str = '') -> dict:
+        """Dispatch a prompt to a desktop IDE target (Lane B direct dispatch).
+
+        Does not create or store a proposal. Returns the raw dispatch result.
         """
         self._validate_book_id(book_id)
         self._require_gate()
-        if not isinstance(proposal_id, str) or not proposal_id:
-            return False
-        with self._lock:
-            proposals = self._read_proposals(book_id)
-            for proposal in proposals:
-                if proposal.get('proposal_id') != proposal_id:
-                    continue
-                if proposal.get('applied') or proposal.get('status') != 'ok':
-                    return False
-                proposal['applied'] = True
-                proposal['applied_at'] = utc_now()
-                state = self._read_state(book_id) or self._default_state(book_id)
-                state['current_step'] = 'mapped'
-                state['updated_at'] = utc_now()
-                self._write_state(book_id, state)
-                self._write_proposals(book_id, proposals)
-                return True
-            return False
+        if mode not in ('file', 'draft', 'send'):
+            raise ValueError('mode must be file, draft, or send')
+        if target and not re.match(r'^[A-Za-z0-9_.:-]{1,120}$', target):
+            raise ValueError('Invalid target id')
+        payload = dict(
+            prompt_kind=prompt_kind,
+            mode=mode,
+            target=target,
+            book_id=book_id,
+            node_id=node_id,
+            note=note,
+        )
+        return ide_dispatch(None, payload)
 
     def export_station(self, book_id: str) -> bytes:
         """Export the station packet as bytes. Intended for POST-only endpoints.
@@ -421,6 +572,25 @@ class Step2Service:
             return [dict(item) for item in data['omissions'] if isinstance(item, dict)]
         state = self._read_state(book_id) or {}
         return [dict(item) for item in (state.get('omissions') or []) if isinstance(item, dict)]
+
+    def get_file(self, book_id: str, name: str) -> bytes | None:
+        """Return allowlisted packet file content as bytes."""
+        self._validate_book_id(book_id)
+        allowed = {
+            'our_data.json': self._book_dir(book_id) / OUR_DATA_FILE,
+            'placement.md': self._book_dir(book_id) / 'placement.md',
+            'passages.jsonl': self._book_dir(book_id) / 'passages.jsonl',
+            'station-packet.json': self._book_dir(book_id) / 'export' / EXPORT_FILE,
+        }
+        if name not in allowed:
+            return None
+        path = allowed[name]
+        if not path.is_file():
+            return None
+        try:
+            return path.read_bytes()
+        except OSError:
+            return None
 
 
 def csrf_check(headers, csrf_token: str) -> bool:

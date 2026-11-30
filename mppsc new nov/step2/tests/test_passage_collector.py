@@ -67,6 +67,18 @@ FIXTURE_SKELETON = {
     ],
 }
 
+# Test metadata for new API
+FIXTURE_META = {
+    'source_id': 'test-book-1',
+    'step0_job_id': 'job_test123',
+    'book_title': 'Test Book',
+    'edition': '1st Edition',
+    'edition_status': 'OBSERVED',
+    'source_pdf_sha256': 'a' * 64,
+    'book_md_sha256': 'b' * 64,
+    'pages_sha256': 'c' * 64,
+}
+
 
 def _make_station(root, acceptance_status=ACCEPTED_STATUS, is_accepted_toc=True,
                   skeleton=None, tamper_hashes=False):
@@ -151,15 +163,15 @@ class TestExtractPassages(unittest.TestCase):
         return 'blk_' + hashlib.sha256(material.encode('utf-8')).hexdigest()[:32]
 
     def test_passage_count_page_numbers_and_order(self):
-        passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json)
+        passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json, **FIXTURE_META)
         self.assertEqual(len(passages), 2)
         self.assertEqual([p['page_number'] for p in passages], [1, 2])
         self.assertEqual(passages, sorted(passages,
                                           key=lambda p: (p['page_number'], p['start_char'])))
 
     def test_block_ids_format_and_determinism(self):
-        passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json)
-        again = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json)
+        passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json, **FIXTURE_META)
+        again = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json, **FIXTURE_META)
         self.assertEqual(passages, again)
         for passage in passages:
             self.assertTrue(BLOCK_ID_RE.match(passage['block_id']),
@@ -171,22 +183,22 @@ class TestExtractPassages(unittest.TestCase):
                                                  len(self.text)))
 
     def test_node_id_sheet_range_and_verbatim_text(self):
-        passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json)
+        passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json, **FIXTURE_META)
         for passage in passages:
             self.assertEqual(passage['node_id'], 'node-alpha')
             self.assertEqual(passage['sheet_start'], 1)
             self.assertEqual(passage['sheet_end'], 2)
-            self.assertEqual(passage['text'], self.text[passage['start_char']:passage['end_char']])
-            self.assertEqual(passage['text_sha256'],
-                             hashlib.sha256(passage['text'].encode('utf-8')).hexdigest())
-        self.assertEqual(passages[0]['start_char'], 0)
-        self.assertEqual(passages[0]['end_char'], self.second_marker)
-        self.assertEqual(passages[1]['start_char'], self.second_marker)
-        self.assertEqual(passages[1]['end_char'], len(self.text))
+            self.assertEqual(passage['raw_text'], self.text[passage['char_start']:passage['char_end']])
+            self.assertEqual(passage['raw_text_sha256'],
+                             hashlib.sha256(passage['raw_text'].encode('utf-8')).hexdigest())
+        self.assertEqual(passages[0]['char_start'], 0)
+        self.assertEqual(passages[0]['char_end'], self.second_marker)
+        self.assertEqual(passages[1]['char_start'], self.second_marker)
+        self.assertEqual(passages[1]['char_end'], len(self.text))
 
     def test_devanagari_and_hyphens_survive_verbatim(self):
-        passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json)
-        joined = ''.join(p['text'] for p in passages)
+        passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json, **FIXTURE_META)
+        joined = ''.join(p['raw_text'] for p in passages)
         self.assertEqual(joined, self.text)
         self.assertIn('prarambhik bharat - prachin kal', joined)
         self.assertIn('hyphen - test', joined)
@@ -197,7 +209,7 @@ class TestExtractPassages(unittest.TestCase):
         skeleton = json.loads(json.dumps(FIXTURE_SKELETON))
         skeleton['nodes'][0]['status'] = 'GAP'
         skeleton['nodes'][0]['source_map'] = []
-        passages = extract_passages(skeleton, self.book_md, self.pages_json)
+        passages = extract_passages(skeleton, self.book_md, self.pages_json, **FIXTURE_META)
         self.assertEqual(len(passages), 2)
         for passage in passages:
             self.assertEqual(passage['node_id'], '')
@@ -206,24 +218,24 @@ class TestExtractPassages(unittest.TestCase):
 
     def test_missing_book_raises_file_not_found(self):
         with self.assertRaises(FileNotFoundError):
-            extract_passages(FIXTURE_SKELETON, self.work / 'missing.md', self.pages_json)
+            extract_passages(FIXTURE_SKELETON, self.work / 'missing.md', self.pages_json, **FIXTURE_META)
 
     def test_missing_pages_raises_file_not_found(self):
         with self.assertRaises(FileNotFoundError):
-            extract_passages(FIXTURE_SKELETON, self.book_md, self.work / 'missing.json')
+            extract_passages(FIXTURE_SKELETON, self.book_md, self.work / 'missing.json', **FIXTURE_META)
 
 
 class TestBuildPassageMap(unittest.TestCase):
     def test_groups_by_node_id_preserving_order(self):
         passages = [
             {'block_id': 'blk_a1', 'node_id': 'node-a', 'page_number': 1,
-             'start_char': 0, 'end_char': 2, 'text': 'ab', 'text_sha256': 'x',
+             'start_char': 0, 'end_char': 2, 'raw_text': 'ab', 'raw_text_sha256': 'x',
              'sheet_start': 1, 'sheet_end': 1},
             {'block_id': 'blk_b1', 'node_id': 'node-b', 'page_number': 1,
-             'start_char': 0, 'end_char': 2, 'text': 'cd', 'text_sha256': 'y',
+             'start_char': 0, 'end_char': 2, 'raw_text': 'cd', 'raw_text_sha256': 'y',
              'sheet_start': 1, 'sheet_end': 1},
             {'block_id': 'blk_a2', 'node_id': 'node-a', 'page_number': 2,
-             'start_char': 3, 'end_char': 5, 'text': 'ef', 'text_sha256': 'z',
+             'start_char': 3, 'end_char': 5, 'raw_text': 'ef', 'raw_text_sha256': 'z',
              'sheet_start': 2, 'sheet_end': 2},
         ]
         passage_map = build_passage_map(passages)
@@ -240,12 +252,12 @@ class TestWritePassagesJsonl(unittest.TestCase):
         self.work = Path(tempfile.mkdtemp())
         self.passages = [
             {'block_id': 'blk_aaa', 'node_id': 'node-1', 'page_number': 1,
-             'start_char': 0, 'end_char': 3, 'text': 'abc',
-             'text_sha256': hashlib.sha256(b'abc').hexdigest(),
+             'start_char': 0, 'end_char': 3, 'raw_text': 'abc',
+             'raw_text_sha256': hashlib.sha256(b'abc').hexdigest(),
              'sheet_start': 1, 'sheet_end': 1},
             {'block_id': 'blk_bbb', 'node_id': 'node-1', 'page_number': 2,
-             'start_char': 4, 'end_char': 7, 'text': 'def',
-             'text_sha256': hashlib.sha256(b'def').hexdigest(),
+             'start_char': 4, 'end_char': 7, 'raw_text': 'def',
+             'raw_text_sha256': hashlib.sha256(b'def').hexdigest(),
              'sheet_start': 2, 'sheet_end': 2},
         ]
 
@@ -261,7 +273,7 @@ class TestWritePassagesJsonl(unittest.TestCase):
             self.assertEqual(obj, passage)
             self.assertIn('block_id', obj)
             self.assertIn('node_id', obj)
-            self.assertIn('text_sha256', obj)
+            self.assertIn('raw_text_sha256', obj)
 
     def test_output_is_deterministic(self):
         out1 = self.work / 'one.jsonl'
@@ -278,23 +290,28 @@ class TestVerifyReconstruction(unittest.TestCase):
         self.book_md.write_text(FIXTURE_BOOK_MD, encoding='utf-8')
         self.pages_json = self.work / 'pages.json'
         self.pages_json.write_text(json.dumps(FIXTURE_PAGES), encoding='utf-8')
-        self.passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json)
+        self.passages = extract_passages(FIXTURE_SKELETON, self.book_md, self.pages_json, **FIXTURE_META)
 
     def test_passes_for_known_book(self):
-        self.assertTrue(verify_reconstruction(self.passages, self.book_md))
+        verified, sha = verify_reconstruction(self.passages, self.book_md)
+        self.assertTrue(verified)
+        self.assertEqual(sha, hashlib.sha256(FIXTURE_BOOK_MD.encode('utf-8')).hexdigest())
 
     def test_fails_for_tampered_passage_text(self):
         tampered = [dict(passage) for passage in self.passages]
-        tampered[0] = dict(tampered[0], text=tampered[0]['text'] + ' X')
-        self.assertFalse(verify_reconstruction(tampered, self.book_md))
+        tampered[0] = dict(tampered[0], raw_text=tampered[0]['raw_text'] + ' X')
+        verified, sha = verify_reconstruction(tampered, self.book_md)
+        self.assertFalse(verified)
 
     def test_fails_for_tampered_book(self):
         bad_book = self.work / 'bad.md'
         bad_book.write_text(FIXTURE_BOOK_MD + 'tampered tail', encoding='utf-8')
-        self.assertFalse(verify_reconstruction(self.passages, bad_book))
+        verified, sha = verify_reconstruction(self.passages, bad_book)
+        self.assertFalse(verified)
 
     def test_fails_for_empty_passages(self):
-        self.assertFalse(verify_reconstruction([], self.book_md))
+        verified, sha = verify_reconstruction([], self.book_md)
+        self.assertFalse(verified)
 
 
 class TestCollectPassages(unittest.TestCase):
@@ -310,10 +327,12 @@ class TestCollectPassages(unittest.TestCase):
     def test_end_to_end_counts_and_output(self):
         station = _make_station(self.root)
         output_path = self.work / 'out' / 'passages.jsonl'
-        result = collect_passages(station, self.book_md, self.pages_json, output_path)
+        result = collect_passages(
+            station, self.book_md, self.pages_json, output_path, **FIXTURE_META
+        )
         self.assertEqual(set(result.keys()),
                          {'total_passages', 'nodes_covered', 'bytes_processed',
-                          'reconstruction_verified'})
+                          'reconstruction_verified', 'reconstruction_sha256', 'structural_ledger'})
         self.assertEqual(result['total_passages'], 2)
         self.assertEqual(result['nodes_covered'], 1)
         self.assertEqual(result['bytes_processed'],
@@ -325,8 +344,8 @@ class TestCollectPassages(unittest.TestCase):
         station = _make_station(self.root)
         out1 = self.work / 'one.jsonl'
         out2 = self.work / 'two.jsonl'
-        result1 = collect_passages(station, self.book_md, self.pages_json, out1)
-        result2 = collect_passages(station, self.book_md, self.pages_json, out2)
+        result1 = collect_passages(station, self.book_md, self.pages_json, out1, **FIXTURE_META)
+        result2 = collect_passages(station, self.book_md, self.pages_json, out2, **FIXTURE_META)
         self.assertEqual(result1, result2)
         self.assertEqual(out1.read_bytes(), out2.read_bytes())
 

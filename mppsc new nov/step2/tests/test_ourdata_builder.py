@@ -78,6 +78,15 @@ FIXTURE_SKELETON = {
     ],
 }
 
+FIXTURE_ACCEPTANCE = {
+    'accepted_skeleton_sha256': 'a' * 64,
+    'source_manifest_sha256': 'b' * 64,
+    'source_toc_sha256': 'c' * 64,
+    'toc_evidence_sha256': 'd' * 64,
+    'accepted_at': '2026-01-01T00:00:00Z',
+    'accepted_by': 'Owner',
+}
+
 CLAIM_FIELDS = ('claim_id', 'block_id', 'node_id', 'text_span', 'text_hash',
                 'page', 'sheet_range_start', 'sheet_range_end')
 
@@ -363,25 +372,34 @@ class TestBuildOurData(unittest.TestCase):
         self.output = self.work / 'our_data.json'
 
     def test_complete_output_and_counts(self):
-        result = build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, self.output)
+        result = build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, FIXTURE_ACCEPTANCE, self.output)
         self.assertEqual(set(result.keys()),
                          {'total_claims', 'total_mentions', 'total_tables',
-                          'total_figures', 'total_conflicts', 'total_omissions'})
+                          'total_figures', 'total_conflicts', 'total_omissions', 'total_placements'})
         self.assertEqual(result['total_claims'], len(FIXTURE_PASSAGES))
         self.assertEqual(result['total_mentions'], 7)
         self.assertEqual(result['total_tables'], 1)
         self.assertEqual(result['total_figures'], 1)
         self.assertEqual(result['total_conflicts'], 0)
         self.assertEqual(result['total_omissions'], 2)
+        self.assertEqual(result['total_placements'], 5)
         self.assertTrue(self.output.is_file())
 
     def test_written_json_is_valid_and_deterministic(self):
-        build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, self.output)
+        build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, FIXTURE_ACCEPTANCE, self.output)
         data = json.loads(self.output.read_text(encoding='utf-8'))
         self.assertEqual(data['schema_version'], SCHEMA_VERSION)
         self.assertEqual(set(data.keys()),
-                         {'schema_version', 'passage_map', 'node_map', 'claims', 'mentions',
-                          'tables', 'figures', 'conflicts', 'omissions', 'counts'})
+                         {'schema_version', 'generated_at', 'acceptance_status', 'is_accepted',
+                          'independent_acceptance', 'owner_acceptance', 'step3_status',
+                          'step1', 'books', 'nodes', 'placements', 'claims', 'mention_index',
+                          'tables', 'figures', 'conflicts', 'omissions', 'gaps', 'validation',
+                          'evidence_sha256', 'counts'})
+        self.assertEqual(data['acceptance_status'], 'PENDING_M4_REVIEW')
+        self.assertEqual(data['is_accepted'], False)
+        self.assertEqual(data['independent_acceptance'], 'PENDING')
+        self.assertEqual(data['owner_acceptance'], 'PENDING')
+        self.assertEqual(data['step3_status'], 'HELD_STEP3')
         self.assertEqual(data['counts'], {
             'total_claims': len(FIXTURE_PASSAGES),
             'total_mentions': 7,
@@ -389,13 +407,14 @@ class TestBuildOurData(unittest.TestCase):
             'total_figures': 1,
             'total_conflicts': 0,
             'total_omissions': 2,
+            'total_placements': 5,
         })
         second = self.work / 'second.json'
-        build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, second)
+        build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, FIXTURE_ACCEPTANCE, second)
         self.assertEqual(self.output.read_bytes(), second.read_bytes())
 
     def test_claims_have_text_hash_of_verbatim_span(self):
-        build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, self.output)
+        build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, FIXTURE_ACCEPTANCE, self.output)
         data = json.loads(self.output.read_text(encoding='utf-8'))
         for claim in data['claims']:
             self.assertEqual(claim['text_hash'], sha256_text(claim['text_span']))

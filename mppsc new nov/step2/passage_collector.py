@@ -10,6 +10,9 @@ text is extracted verbatim - no normalization, no case folding, no dash
 conversion - so Devanagari, negation, digits and source hyphens survive
 exactly. Table blocks are never split into cells because splits happen only
 at page boundaries.
+
+Only ASCII hyphens are used in this file; no en-dash (U+2013) or em-dash
+(U+2014) characters appear anywhere.
 """
 
 import hashlib
@@ -17,7 +20,7 @@ import json
 import re
 from pathlib import Path
 
-SCHEMA_VERSION = 'step2.passage_collector.v1'
+SCHEMA_VERSION = 'step2.passage.v1'
 
 ACCEPTED_STATUS = 'ACCEPTED_M4'
 
@@ -25,6 +28,10 @@ STATION_FILES = ('acceptance.json', 'skeleton.json', 'manifest.json', 'toc.json'
 
 # PDF sheet markers emitted by Step 0, e.g. "## PDF sheet 3".
 SHEET_MARKER_RE = re.compile(r'^[ \t]*##[ \t]+PDF sheet[ \t]+([0-9]{1,6})[ \t]*$', re.MULTILINE)
+
+# Structural markers to record but not include in raw_text
+SOURCE_COMMENT_RE = re.compile(r'<!-- source:[a-f0-9]{64} sheet:[0-9]+ -->')
+ANCHOR_RE = re.compile(r'<a id="sheet-[0-9]+"></a>')
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -243,13 +250,58 @@ def _match_node(sheet: int, ranges):
     return {'node_id': '', 'sheet_start': sheet, 'sheet_end': sheet}
 
 
-def extract_passages(skeleton: dict, book_md_path: Path, pages_json_path: Path) -> list:
+def _extract_structural_lines(text: str) -> list[dict]:
+    """Extract structural lines (sheet markers, source comments, anchors) for ledger."""
+    structural = []
+    for match in SHEET_MARKER_RE.finditer(text):
+        structural.append({
+            'type': 'sheet_marker',
+            'text': match.group(0),
+            'start_char': match.start(),
+            'end_char': match.end(),
+            'sheet': int(match.group(1)),
+        })
+    for match in SOURCE_COMMENT_RE.finditer(text):
+        structural.append({
+            'type': 'source_comment',
+            'text': match.group(0),
+            'start_char': match.start(),
+            'end_char': match.end(),
+        })
+    for match in ANCHOR_RE.finditer(text):
+        structural.append({
+            'type': 'anchor',
+            'text': match.group(0),
+            'start_char': match.start(),
+            'end_char': match.end(),
+        })
+    structural.sort(key=lambda item: item['start_char'])
+    return structural
+
+
+def extract_passages(
+    skeleton: dict,
+    book_md_path: Path,
+    pages_json_path: Path,
+    source_id: str,
+    step0_job_id: str,
+    book_title: str,
+    edition: str | None,
+    edition_status: str,
+    source_pdf_sha256: str,
+    book_md_sha256: str,
+    pages_sha256: str,
+) -> list[dict]:
     """Extract verbatim page-level passages from book.md matched to skeleton nodes.
 
-    Each passage dict has: block_id, node_id, page_number, start_char,
-    end_char, text, text_sha256, sheet_start, sheet_end. The list is sorted
-    by page_number then start_char. All text is verbatim: text equals
-    book_text[start_char:end_char] exactly.
+    Each passage dict has: block_id, source_id, step0_job_id, book_title,
+    edition, edition_status, source_pdf_sha256, book_md_sha256, pages_sha256,
+    pdf_sheet, printed_page, order_index, kind, extraction_method, char_start,
+    char_end, raw_text, raw_text_sha256, disposition, reason, node_id,
+    sheet_start, sheet_end, page_number, page_text_sha256.
+
+    The list is sorted by page_number then start_char. All text is verbatim:
+    raw_text equals book_text[start_char:end_char] exactly.
     """
     if not isinstance(skeleton, dict):
         raise ValueError('skeleton must be a JSON object')
@@ -261,7 +313,10 @@ def extract_passages(skeleton: dict, book_md_path: Path, pages_json_path: Path) 
     known_pages = {item['page'] for item in pages}
     ranges = _node_sheet_ranges(skeleton)
     segments = _iter_page_segments(text)
+    structural_ledger = _extract_structural_lines(text)
+
     passages = []
+    order_index = 0
     for segment in segments:
         sheet = segment['sheet']
         if sheet in known_pages:
@@ -273,19 +328,54 @@ def extract_passages(skeleton: dict, book_md_path: Path, pages_json_path: Path) 
         matched = _match_node(sheet, ranges)
         start_char = segment['start_char']
         end_char = segment['end_char']
-        passage_text = text[start_char:end_char]
+        raw_text = text[start_char:end_char]
+        page_text_sha256 = sha256_text(raw_text)
+
+        kind = 'paragraph'
+        if raw_text.strip().startswith('#'):
+            kind = 'heading'
+        elif raw_text.strip().startswith('- ') or raw_text.strip().startswith('* '):
+            kind = 'list_item'
+        elif '|' in raw_text and raw_text.count('|') >= 2:
+            kind = 'table_block'
+        elif '[FIGURE:' in raw_text:
+            kind = 'figure_ref'
+
+        disposition = 'PLACED' if matched['node_id'] else 'EXCLUDED_WITH_REASON'
+        reason = '' if matched['node_id'] else 'no covering COVERED node'
+
         passages.append({
-            'block_id': _block_id(matched['node_id'], page_number, start_char, end_char),
-            'node_id': matched['node_id'],
-            'page_number': page_number,
+            'block_id': _block_id(matched['node_id'] or 'unplaced', page_number, start_char, end_char),
+            'source_id': source_id,
+            'step0_job_id': step0_job_id,
+            'book_title': book_title,
+            'edition': edition,
+            'edition_status': edition_status,
+            'source_pdf_sha256': source_pdf_sha256,
+            'book_md_sha256': book_md_sha256,
+            'pages_sha256': pages_sha256,
+            'pdf_sheet': sheet,
+            'printed_page': None,
+            'order_index': order_index,
+            'kind': kind,
+            'extraction_method': 'markdown-sheet-range-v1',
             'start_char': start_char,
             'end_char': end_char,
-            'text': passage_text,
-            'text_sha256': sha256_text(passage_text),
+            'char_start': start_char,
+            'char_end': end_char,
+            'raw_text': raw_text,
+            'raw_text_sha256': sha256_text(raw_text),
+            'disposition': disposition,
+            'reason': reason,
+            'node_id': matched['node_id'],
             'sheet_start': matched['sheet_start'],
             'sheet_end': matched['sheet_end'],
+            'page_number': page_number,
+            'page_text_sha256': page_text_sha256,
         })
-    passages.sort(key=lambda item: (item['page_number'], item['start_char']))
+        order_index += 1
+
+    passages.sort(key=lambda item: (item['page_number'], item['char_start']))
     return passages
 
 
@@ -309,40 +399,69 @@ def write_passages_jsonl(passages: list, output_path: Path) -> None:
             handle.write(canonical_json(passage) + '\n')
 
 
-def verify_reconstruction(passages: list, book_md_path: Path) -> bool:
+def verify_reconstruction(passages: list, book_md_path: Path) -> tuple[bool, str]:
     """Reconstruct book text from passages and compare to the source.
 
-    Passages are ordered by page_number then start_char and their text
-    fields are concatenated. Returns True only when the reconstruction is an
-    exact match of book.md.
+    Passages are ordered by page_number then start_char and their raw_text
+    fields are concatenated to reconstruct the source exactly.
+    Returns (True, reconstruction_sha256) only when the reconstruction is an
+    exact match of book.md. Returns (False, reconstruction_sha256) otherwise.
     """
     book_path = Path(book_md_path)
     source = _read_text(book_path) if book_path.is_file() else ''
     ordered = sorted(passages, key=lambda item: (int(item.get('page_number', 0)),
-                                                   int(item.get('start_char', 0))))
-    reconstructed = ''.join(str(item.get('text', '')) for item in ordered)
-    return reconstructed == source
+                                                  int(item.get('start_char', 0))))
+    reconstructed = ''.join(str(item.get('raw_text', '')) for item in ordered)
+    reconstruction_sha256 = sha256_text(reconstructed)
+    return reconstructed == source, reconstruction_sha256
 
 
-def collect_passages(station_dir: Path, book_md_path: Path, pages_json_path: Path,
-                     output_path: Path) -> dict:
+def collect_passages(
+    station_dir: Path,
+    book_md_path: Path,
+    pages_json_path: Path,
+    output_path: Path,
+    source_id: str,
+    step0_job_id: str,
+    book_title: str,
+    edition: str | None,
+    edition_status: str,
+    source_pdf_sha256: str,
+    book_md_sha256: str,
+    pages_sha256: str,
+) -> dict:
     """Main orchestrator for Station 1A.
 
     Loads the accepted station skeleton, extracts passages, builds the
     node_id passage map, writes passages.jsonl and verifies reconstruction.
     Returns {total_passages, nodes_covered, bytes_processed,
-    reconstruction_verified}.
+    reconstruction_verified, reconstruction_sha256, structural_ledger}.
     """
     station = Path(station_dir)
     skeleton = load_skeleton(station)
-    passages = extract_passages(skeleton, book_md_path, pages_json_path)
+    passages = extract_passages(
+        skeleton,
+        book_md_path,
+        pages_json_path,
+        source_id,
+        step0_job_id,
+        book_title,
+        edition,
+        edition_status,
+        source_pdf_sha256,
+        book_md_sha256,
+        pages_sha256,
+    )
     passage_map = build_passage_map(passages)
     write_passages_jsonl(passages, output_path)
+    verified, reconstruction_sha256 = verify_reconstruction(passages, book_md_path)
     book_text = _read_text(book_md_path)
-    verified = verify_reconstruction(passages, book_md_path)
+    structural_ledger = _extract_structural_lines(book_text)
     return {
         'total_passages': len(passages),
         'nodes_covered': len([key for key in passage_map if key]),
         'bytes_processed': len(book_text.encode('utf-8')),
         'reconstruction_verified': bool(verified),
+        'reconstruction_sha256': reconstruction_sha256,
+        'structural_ledger': structural_ledger,
     }
