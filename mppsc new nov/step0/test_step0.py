@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from server import Store, stop_worker
-from worker import execute, sha
+from worker import execute, sha, reconcile_book_state, reconcile_runtime, capabilities, atomic_json
 
 
 def native_pdf(path, pages=2):
@@ -70,6 +70,45 @@ class Step0Tests(unittest.TestCase):
             time.sleep(.1)
         self.fail('Worker did not finish within test deadline')
 
+
+    def require_rapidocr(self):
+        caps = capabilities()
+        if not caps.get('rapidocr'):
+            reason = (caps.get('framework_errors') or {}).get('rapidocr') or 'import failed'
+            self.skipTest('RapidOCR engine is unavailable in this environment (' + reason[:160] +
+                          '). Real OCR was not run and nothing was faked.')
+
+    def direct_run(self, source, name='direct', action='convert', engine='auto', language='eng',
+                   workers=2, reuse=None, ocr_runner=None, pick='fake'):
+        run = self.root / 'direct' / name
+        run.mkdir(parents=True, exist_ok=True)
+        stat = source.stat()
+        config = dict(id='test-' + name, book_id='test-book-' + name, action=action, engine=engine,
+                      language=language, workers=workers, source=str(source),
+                      source_stat=[stat.st_size, stat.st_mtime_ns], run_dir=str(run),
+                      storage=str(self.root / 'direct-storage'), reuse_ocr_runs=reuse or [])
+        if pick is None:
+            execute(config, ocr_runner=ocr_runner)
+        else:
+            with patch('worker.pick_engine', return_value=pick):
+                execute(config, ocr_runner=ocr_runner)
+        return run, json.loads((run / 'state.json').read_text())
+
+    @staticmethod
+    def fake_ocr(calls, prefix='STUB OCR'):
+        def runner(source, index, engine, language, page_dir, save_figure=False):
+            page_dir = Path(page_dir)
+            page_dir.mkdir(parents=True, exist_ok=True)
+            text = f'{prefix} PAGE {index} synthetic evidence'
+            (page_dir / f'{index:05}.txt').write_text(text, encoding='utf-8')
+            state = dict(page=index, pid=0, status='COMPLETED', engine=engine, language=language,
+                         chars=len(text), text_file=f'{index:05}.txt', started_at='stub',
+                         finished_at='stub', seconds=0)
+            atomic_json(page_dir / f'{index:05}.json', state)
+            calls.append(index)
+            return state
+        return runner
+
     def test_native_backup_order_and_stale_source(self):
         src = self.sources / 'native.pdf'
         native_pdf(src)
@@ -106,6 +145,7 @@ class Step0Tests(unittest.TestCase):
         self.assertFalse(result['md_ready'])
 
     def test_real_ocr_parallel_pages(self):
+        self.require_rapidocr()
         src = self.sources / 'scan.pdf'
         scan_pdf(src)
         before = sha(src)
@@ -151,6 +191,7 @@ class Step0Tests(unittest.TestCase):
             del self.store.jobs['fake-active']
 
     def test_mixed_page_and_blank_ledger(self):
+        self.require_rapidocr()
         from pypdf import PdfReader, PdfWriter
         native = self.root / 'native-fixture.pdf'
         image = self.root / 'image-fixture.pdf'
@@ -213,13 +254,210 @@ class Step0Tests(unittest.TestCase):
             recovered.closed = True
             recovered.thread.join(timeout=5)
 
+
+    def test_two_pass_native_pages_never_ocr(self):
+        src = self.sources / 'native.pdf'
+        native_pdf(src)
+
+        def explode(*args, **kwargs):
+            raise AssertionError('native pages must never be sent to an OCR engine')
+
+        run, state = self.direct_run(src, name='native-only', engine='rapidocr', ocr_runner=explode, pick=None)
+        self.assertEqual(state['status'], 'COMPLETED', state.get('error'))
+        self.assertTrue(state['native_pass']['done'])
+        self.assertEqual(state['native_pass']['pages'], 2)
+        self.assertEqual(state['native_pass']['empty_page_count'], 0)
+        self.assertEqual(state['ocr_pass']['required'], [])
+        self.assertEqual(state['ocr_pass']['done_count'], 0)
+        self.assertTrue(state['ocr_pass']['skipped_reason'])
+        self.assertFalse(list((run / 'ocr').glob('*.json')), 'OCR ledger must stay empty for native pages')
+
+    def test_two_pass_low_text_pages_use_ocr(self):
+        from pypdf import PdfReader, PdfWriter
+        native = self.root / 'native-one.pdf'
+        native_pdf(native, 1)
+        scan = self.root / 'scan-one.pdf'
+        scan_pdf(scan, 1)
+        source = self.root / 'native-and-scan.pdf'
+        writer = PdfWriter()
+        writer.add_page(PdfReader(native).pages[0])
+        writer.add_page(PdfReader(scan).pages[0])
+        with source.open('wb') as f:
+            writer.write(f)
+        calls = []
+        run, state = self.direct_run(source, name='mixed-ocr', engine='rapidocr',
+                                     ocr_runner=self.fake_ocr(calls, prefix='STUB LOW TEXT'))
+        self.assertEqual(state['status'], 'COMPLETED', state.get('error'))
+        self.assertEqual(state['inspection']['native'], 1)
+        self.assertEqual(state['inspection']['ocr'], 1)
+        self.assertEqual(state['native_pass']['empty_pages'], [2])
+        self.assertEqual(state['ocr_pass']['required'], [2])
+        self.assertEqual(state['ocr_pass']['done'], [2])
+        self.assertEqual(state['ocr_pass']['fresh_count'], 1)
+        self.assertEqual(calls, [2], 'only the low-text page may reach the OCR runner')
+        md = (run / 'book.md').read_text(encoding='utf-8')
+        self.assertIn('STUB LOW TEXT PAGE 2', md)
+        self.assertIn('Step zero native text fixture page 1', md)
+        self.assertNotIn('STUB LOW TEXT PAGE 1', md)
+
+    def test_two_pass_ocr_evidence_reused(self):
+        src = self.sources / 'scan.pdf'
+        scan_pdf(src)
+        calls = []
+        run1, state1 = self.direct_run(src, name='reuse-1', engine='rapidocr',
+                                       ocr_runner=self.fake_ocr(calls))
+        self.assertEqual(state1['status'], 'COMPLETED', state1.get('error'))
+        self.assertEqual(sorted(calls), [1, 2])
+        self.assertEqual(state1['ocr_pass']['reused_count'], 0)
+
+        def explode(*args, **kwargs):
+            raise AssertionError('a reused OCR page must not call the OCR engine again')
+
+        run2, state2 = self.direct_run(src, name='reuse-2', engine='rapidocr', reuse=[str(run1)],
+                                       ocr_runner=explode)
+        self.assertEqual(state2['status'], 'COMPLETED', state2.get('error'))
+        self.assertEqual(state2['ocr_pass']['required'], [1, 2])
+        self.assertEqual(state2['ocr_pass']['done'], [1, 2])
+        self.assertEqual(state2['ocr_pass']['reused_count'], 2)
+        self.assertEqual(state2['ocr_pass']['fresh_count'], 0)
+        md = (run2 / 'book.md').read_text(encoding='utf-8')
+        self.assertIn('STUB OCR PAGE 1', md)
+        self.assertIn('STUB OCR PAGE 2', md)
+
+    def test_book_timeout_default_disabled_and_env_overridable(self):
+        import server
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop('STEP0_BOOK_TIMEOUT_SECONDS', None)
+            self.assertEqual(server.book_timeout_seconds(), 0)
+        with patch.dict(os.environ, {'STEP0_BOOK_TIMEOUT_SECONDS': '7200'}):
+            self.assertEqual(server.book_timeout_seconds(), 7200)
+        with patch.dict(os.environ, {'STEP0_BOOK_TIMEOUT_SECONDS': 'not-a-number'}):
+            self.assertEqual(server.book_timeout_seconds(), 0)
+        with patch.dict(os.environ, {'STEP0_BOOK_TIMEOUT_SECONDS': '-5'}):
+            self.assertEqual(server.book_timeout_seconds(), 0)
+
+    def _reconcile_fixture(self, book_id, job_a, job_b, md_text, source, storage_name):
+        storage = self.root / storage_name
+        run_a = storage / 'runs' / book_id / job_a
+        run_a.mkdir(parents=True)
+        (run_a / 'book.md').write_text(md_text, encoding='utf-8')
+        atomic_json(run_a / 'state.json', dict(
+            id=job_a, book_id=book_id, status='COMPLETED', md_file='book.md',
+            md_sha256=sha(run_a / 'book.md'), md_ready=True, page_count=2, pages_done=2,
+            source_sha256=sha(source), started_at='2026-01-01T00:00:00+00:00',
+            finished_at='2026-01-01T00:01:00+00:00'))
+        run_b = storage / 'runs' / book_id / job_b
+        run_b.mkdir(parents=True)
+        atomic_json(run_b / 'state.json', dict(
+            id=job_b, book_id=book_id, status='ERROR', page_count=2, pages_done=1,
+            error='simulated historical failure', started_at='2026-01-02T00:00:00+00:00',
+            finished_at='2026-01-02T00:01:00+00:00'))
+        stat = source.stat()
+        catalog = {book_id: dict(id=book_id, title='Reconcile fixture', path=str(source),
+                                 source_stat=[stat.st_size, stat.st_mtime_ns], language='eng')}
+        atomic_json(storage / 'catalog.json', catalog)
+        jobs = {
+            job_a: dict(id=job_a, book_id=book_id, status='COMPLETED', run_dir=str(run_a),
+                        created_at='2026-01-01T00:00:00+00:00', source_stat=catalog[book_id]['source_stat']),
+            job_b: dict(id=job_b, book_id=book_id, status='ERROR', run_dir=str(run_b),
+                        created_at='2026-01-02T00:00:00+00:00', source_stat=catalog[book_id]['source_stat']),
+        }
+        atomic_json(storage / 'jobs.json', jobs)
+        return storage, run_a, run_b
+
+    @staticmethod
+    def _markdown_for(source, pages=2):
+        return ('# Reconcile fixture\n\nStatus: GENERATED_UNREVIEWED\n\nSource SHA-256: ' + sha(source) +
+                '\n\nPDF sheets: ' + str(pages) + '\n\n' +
+                '\n'.join('## PDF sheet ' + str(i) + '\n\nfixture page ' + str(i) + '\n' for i in range(1, pages + 1)))
+
+    def test_reconcile_completed_run_supersedes_later_error(self):
+        source = self.sources / 'reconcile.pdf'
+        native_pdf(source)
+        storage, run_a, run_b = self._reconcile_fixture(
+            'bookA', 'jobA', 'jobB', self._markdown_for(source), source, 'runtime-reconcile')
+        self.assertEqual(reconcile_book_state(storage, 'bookA'), 'COMPLETED')
+        saved = json.loads((storage / 'jobs.json').read_text(encoding='utf-8'))
+        book_jobs = [jid for jid, job in saved.items() if job.get('book_id') == 'bookA']
+        self.assertEqual(len(book_jobs), 3)
+        latest = saved[book_jobs[-1]]
+        self.assertEqual(latest['action'], 'reconcile')
+        self.assertEqual(latest['status'], 'COMPLETED')
+        error_state = json.loads((run_b / 'state.json').read_text(encoding='utf-8'))
+        self.assertEqual(error_state['status'], 'ERROR', 'historical failure must not be rewritten')
+        self.assertEqual(error_state['reconciled']['book_status'], 'COMPLETED')
+        completed_state = json.loads((run_a / 'state.json').read_text(encoding='utf-8'))
+        self.assertEqual(completed_state['status'], 'COMPLETED')
+        self.assertEqual(completed_state['reconciled']['evidence']['md_sha256'], sha(run_a / 'book.md'))
+        record = json.loads((storage / 'reconciliations.json').read_text(encoding='utf-8'))['bookA']
+        self.assertEqual(record['previous_status'], 'ERROR')
+        self.assertTrue(record['evidence']['fresh_worker_run'])
+        self.assertTrue(record['evidence']['source_sha256_matches'])
+        self.assertEqual(record['evidence']['coverage'], 'FULL_SHEET_MARKER_RANGE')
+        first_at = record['reconciled_at']
+        with self.assertRaises(ValueError):
+            reconcile_book_state(storage, 'bookA', job_id=record['job_id'])
+
+        self.assertEqual(reconcile_book_state(storage, 'bookA'), 'COMPLETED')
+        saved2 = json.loads((storage / 'jobs.json').read_text(encoding='utf-8'))
+        self.assertEqual(len([j for j in saved2.values() if j.get('book_id') == 'bookA']), 3)
+        record2 = json.loads((storage / 'reconciliations.json').read_text(encoding='utf-8'))['bookA']
+        self.assertEqual(record2['reconciled_at'], first_at)
+        self.assertEqual(record2['evidence_digest'], record['evidence_digest'])
+        source.write_bytes(b'%PDF-1.4 changed after reconciliation')
+        with self.assertRaises(ValueError):
+            reconcile_book_state(storage, 'bookA')
+
+    def test_reconcile_external_markdown_artifact(self):
+        source = self.sources / 'external.pdf'
+        native_pdf(source)
+        external_md = self.root / 'Grover_step0.md'
+        external_md.write_text(self._markdown_for(source), encoding='utf-8')
+        external_sha = sha(external_md)
+        storage, run_a, run_b = self._reconcile_fixture(
+            'bookB', 'jobA', 'jobB', '# placeholder\n', source, 'runtime-external')
+        self.assertEqual(reconcile_book_state(storage, 'bookB', md_path=external_md), 'COMPLETED')
+        saved = json.loads((storage / 'jobs.json').read_text(encoding='utf-8'))
+        book_jobs = [jid for jid, job in saved.items() if job.get('book_id') == 'bookB']
+        latest = saved[book_jobs[-1]]
+        self.assertEqual(latest['action'], 'reconcile')
+        self.assertEqual(latest['status'], 'COMPLETED')
+        record = json.loads((storage / 'reconciliations.json').read_text(encoding='utf-8'))['bookB']
+        evidence = record['evidence']
+        self.assertEqual(evidence['kind'], 'EXISTING_MARKDOWN_ARTIFACT')
+        self.assertFalse(evidence['fresh_worker_run'])
+        self.assertEqual(evidence['origin_md_path'], str(external_md.resolve()))
+        self.assertEqual(evidence['md_sha256'], external_sha)
+        artifact = Path(evidence['artifact_md_path'])
+        self.assertTrue(artifact.is_file())
+        self.assertEqual(sha(artifact), external_sha)
+        self.assertTrue(str(artifact).startswith(str(storage)))
+        reconcile_state = json.loads((Path(evidence['run_dir']) / 'state.json').read_text(encoding='utf-8'))
+        self.assertEqual(reconcile_state['status'], 'COMPLETED')
+        self.assertFalse(reconcile_state['fresh_worker_run'])
+        self.assertEqual(reconcile_state['completion_basis'], 'EXISTING_MARKDOWN_ARTIFACT')
+        first_at = record['reconciled_at']
+
+        self.assertEqual(reconcile_book_state(storage, 'bookB'), 'COMPLETED')
+        record2 = json.loads((storage / 'reconciliations.json').read_text(encoding='utf-8'))['bookB']
+        self.assertEqual(record2['reconciled_at'], first_at)
+        refreshed = reconcile_runtime(storage, json.loads((storage / 'catalog.json').read_text(encoding='utf-8')))
+        self.assertEqual(refreshed[book_jobs[-1]]['status'], 'COMPLETED')
+        with self.assertRaises(ValueError):
+            reconcile_book_state(storage, 'bookB', md_path=self.root / 'missing.md')
+
     def test_symlink_and_missing_source(self):
         src = self.sources / 'native.pdf'
         native_pdf(src)
         if hasattr(os, 'symlink'):
             outside = self.root / 'outside.pdf'
             native_pdf(outside)
-            (self.sources / 'escape.pdf').symlink_to(outside)
+            try:
+                (self.sources / 'escape.pdf').symlink_to(outside)
+            except OSError as error:
+                if getattr(error, 'winerror', None) != 1314:
+                    raise
+                self.skipTest('Windows symlink privilege is unavailable (WinError 1314)')
         self.store.scan()
         self.assertEqual(len(self.store.catalog), 1)
         src.unlink()

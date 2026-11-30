@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-labelledby="fact-title fact-desc">
+  <title id="fact-title">Fact Burster Template</title>
+  <desc id="fact-desc">A static callout card for a key fact with source attribution.</desc>
+  <style>
+    .bg { fill: #fff7ed; stroke: #fdba74; stroke-width: 2; }
+    .kicker { font: 12px system-ui, sans-serif; fill: #9a3412; font-weight: 700; letter-spacing: 0.04em; }
+    .title { font: 18px system-ui, sans-serif; fill: #111827; font-weight: 700; }
+    .body { font: 14px system-ui, sans-serif; fill: #374151; }
+    .cite { font: 12px system-ui, sans-serif; fill: #6b7280; }
+  </style>
+  <rect class="bg" x="10" y="10" width="620" height="180" rx="12"/>
+  <text class="kicker" x="32" y="42">FACT BURSTER</text>
+  <text class="title" x="32" y="72">Key Fact Title</text>
+  <text class="body" x="32" y="102">Replace with a concise, verified fact.</text>
+  <text class="body" x="32" y="124">Keep it short and source-backed.</text>
+  <text class="cite" x="32" y="160">Source: Add citation</text>
+</svg>

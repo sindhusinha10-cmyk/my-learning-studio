@@ -1,0 +1,14 @@
+<!-- timeline.html - Static, print-safe SVG timeline with text list -->
+<section class="timeline" role="region" aria-label="{{ aria_label or 'Timeline' }}">
+  <h3 class="timeline-title">{{ title or 'Timeline' }}</h3>
+  <svg class="timeline-svg" viewBox="0 0 800 180" role="img" aria-label="{{ aria_label or 'Timeline diagram' }}" xmlns="http://www.w3.org/2000/svg">
+    <title>{{ title or 'Timeline' }}</title>
+    <desc>Chronological timeline. Events are listed in text below the diagram.</desc>
+    <rect x="0" y="0" width="800" height="180" fill="#ffffff"/>
+    <line x1="60" y1="90" x2="740" y2="90" stroke="#334155" stroke-width="3"/>
+    <circle cx="60" cy="90" r="7" fill="#1d4ed8"/>
+    <text x="60" y="55" text-anchor="middle" font-size="12" fill="#111827">Date</text>
+    <text x="60" y="130" text-anchor="middle" font-size="12" fill="#111827">Event</text>
+  </svg>
+  <p class="timeline-note">Refer to the event list below for full details.</p>
+</section>

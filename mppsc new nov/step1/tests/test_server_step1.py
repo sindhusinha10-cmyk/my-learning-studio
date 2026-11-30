@@ -73,7 +73,11 @@ def test_step1_routes_require_token_and_export_packet(tmp_path):
     port = httpd.server_address[1]
     try:
         html = _get(port, '/').read().decode('utf-8')
-        token = re.search(r'const token = "([^"]+)"', html).group(1)
+        m = re.search(r'const token = "([^"]+)"', html)
+        if not m:
+            m = re.search(r'name="csrf-token"\s+content="([^"]+)"', html)
+        assert m, 'csrf token not found in root html'
+        token = m.group(1)
         state = json.load(_get(port, '/api/step1/state'))
         assert state['acceptance_status'] == 'PENDING_M4_REVIEW'
         assert state['is_accepted_toc'] is False

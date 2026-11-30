@@ -446,7 +446,64 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     .step2card:nth-child(2){order:3}
     .step2card:nth-child(3){order:2}
   }
+/* Motion layer. Additive enhancement, disabled without JavaScript and under reduced motion. */
+html{scroll-behavior:smooth}
+::selection{background:#cfeee4;color:var(--ink)}
+
+html.motion .view:not([hidden]){animation:viewRise .34s cubic-bezier(.22,.8,.32,1) both}
+@keyframes viewRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+html.motion header{animation:headerDrop .42s cubic-bezier(.22,.8,.32,1) both}
+@keyframes headerDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+html.motion aside{animation:asideIn .46s cubic-bezier(.22,.8,.32,1) both}
+@keyframes asideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+html.motion #dash-hero{animation:heroIn .5s cubic-bezier(.22,.8,.32,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+html.motion .metrics .metric{animation:metricIn .52s cubic-bezier(.22,.8,.32,1) both}
+html.motion .metrics .metric:nth-child(2){animation-delay:.07s}
+html.motion .metrics .metric:nth-child(3){animation-delay:.14s}
+@keyframes metricIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.subjectcard{transition:transform .22s cubic-bezier(.22,.8,.32,1),box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.subjectcard:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(21,43,59,.10)}
+.subjectcard:active{transform:translateY(-1px) scale(.994)}
+.subjectcard .sbar span{transition:width .6s cubic-bezier(.22,.8,.32,1)}
+.subjectcard .sopen{transition:color .2s ease}
+.subjectcard:hover .sopen{color:var(--subject-color,var(--green))}
+
+button,a.action{transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease}
+button:not(:disabled):not(.subjectcard):hover,a.action:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(21,43,59,.08)}
+button:not(:disabled):not(.subjectcard):active,a.action:active{transform:translateY(0) scale(.985)}
+button.primary:not(:disabled):hover{box-shadow:0 6px 16px rgba(19,125,112,.22)}
+.navpill{transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .12s ease}
+.navpill.active{box-shadow:0 6px 16px rgba(21,43,59,.18)}
+
+#connection.badge.green{position:relative;padding-left:18px}
+#connection.badge.green::before{content:'';position:absolute;left:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:currentColor;animation:statusDot 2.4s ease-in-out infinite}
+@keyframes statusDot{0%,100%{box-shadow:0 0 0 0 rgba(27,115,88,.32)}50%{box-shadow:0 0 0 5px rgba(27,115,88,0)}}
+
+.booktable tbody tr{transition:background .16s ease}
+.jobcard{transition:box-shadow .2s ease,border-color .2s ease}
+.jobcard:hover{box-shadow:0 8px 20px rgba(21,43,59,.08)}
+.step1node,.step2node{border-radius:6px;transition:background .16s ease,color .16s ease}
+.step1node:hover,.step2node:hover{background:#f2f9f6}
+
+html.motion details[open]>:not(summary){animation:drawerIn .24s ease-out both}
+@keyframes drawerIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+html.motion #toast:not([hidden]){animation:toastIn .3s cubic-bezier(.22,.8,.32,1) both}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+html.motion #error-banner:not([hidden]){animation:bannerIn .25s ease-out both}
+@keyframes bannerIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+.scrolltable::-webkit-scrollbar{width:9px;height:9px}
+.scrolltable::-webkit-scrollbar-thumb{background:#c9d8e1;border-radius:9px}
+.scrolltable::-webkit-scrollbar-track{background:transparent}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  html.motion *,html.motion *::before,html.motion *::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
 </style>
+<script>document.documentElement.classList.add("motion");</script>
 </head>
 <body>
 <div class="shell">
@@ -463,6 +520,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
   <p>Only Step 0 is active.<br>Local Python programs.<br>Free models only, with keys kept in a local encrypted vault.</p>
 </aside>
 <main>
+<div id="error-banner" class="notice error" hidden role="alert" title="Click to dismiss"></div>
 <header>
   <div><strong>mppsc new nov</strong><small>Source library / Step 0</small></div>
 <nav class="viewnav" aria-label="Views">
@@ -513,7 +571,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
       <li>Draft and send never accept AI output. Results stay PENDING owner review.</li>
     </ul>
   </div>
-</section>
+</details>
 <div class="content">
   <div class="topline" id="dash-hero">
     <div>
@@ -977,6 +1035,10 @@ function E(tag, text, cls) {
   return node;
 }
 
+function clear(node) {
+  if (node) node.replaceChildren();
+}
+
 function badge(text, cls) {
   return E("span", text, "badge" + (cls ? " " + cls : ""));
 }
@@ -1051,6 +1113,19 @@ let step2RetryTimer = null;
 let step2ActiveLane = "api";
 let validationEvidence = {};
 let validationIdeLoaded = false;
+
+function setError(message) {
+  const node = $("error-banner");
+  if (!node) return;
+  if (!message) {
+    node.hidden = true;
+    node.textContent = "";
+    return;
+  }
+  node.textContent = message;
+  node.hidden = false;
+  node.onclick = () => setError("");
+}
 
 function toast(text) {
   const node = $("toast");
@@ -1147,6 +1222,14 @@ function bookStatus(book) {
   if (job && job.status === "INSPECTED") return ["Inspected / no MD", "amber"];
   if (book.linked_md) return ["No Step 0 MD", ""];
   return ["Not converted", ""];
+}
+
+function batchStatusClass(status) {
+  if (status === "COMPLETED") return "green";
+  if (status === "RUNNING" || status === "QUEUED") return "blue";
+  if (status === "ERROR") return "red";
+  if (status === "INTERRUPTED" || status === "INSPECTED") return "amber";
+  return "";
 }
 
 function filteredBooks() {
@@ -1283,6 +1366,22 @@ function selectBook(id) {
   external = null;
   switchView("library");
   renderList();
+  renderDetail();
+}
+
+function currentView() {
+  return view;
+}
+
+async function openDetail(book) {
+  if (!book) return;
+  selected = book.id;
+  renderList();
+  renderDetail();
+}
+
+function closeDetail() {
+  selected = null;
   renderDetail();
 }
 
@@ -1740,6 +1839,7 @@ async function runAiDiff(book) {
 
 async function loadVaultStatus() {
   if (vaultBusy) return;
+  if (!$("vault-badge") || !$("vault-form")) return;
   try {
     vaultStatus = await api("/api/vault/status");
   } catch (error) {
@@ -3805,7 +3905,17 @@ function renderDashboard() {
     cards.replaceChildren();
     const subjects = dashboardSubjects();
     if (!subjects.length) {
-      cards.append(E("div", "No source books yet. Use Rescan after adding PDFs.", "notice info"));
+      if (!catalogLoaded) {
+        const box = E("div", undefined, "notice info");
+        box.append(E("span", "Book list is not loaded yet. Load it to see subject cards. Totals above come from the live summary."));
+        const load = E("button", "Load book list", "action");
+        load.type = "button";
+        load.onclick = () => loadCatalog(true).catch((error) => toast(error.message));
+        box.append(load);
+        cards.append(box);
+      } else {
+        cards.append(E("div", "No source books yet. Use Rescan after adding PDFs.", "notice info"));
+      }
       return;
     }
     for (const [subject, stat] of subjects) {
@@ -4922,8 +5032,10 @@ $("bulk-images").onclick = bulkImages;
 $("bulk-queue").onclick = bulkQueue;
 $("queue-decrease").onclick = () => changeQueueSize(-1);
 $("queue-increase").onclick = () => changeQueueSize(1);
-$("queue-decrease-top").onclick = () => changeQueueSize(-1);
-$("queue-increase-top").onclick = () => changeQueueSize(1);
+const queueDecreaseTop = $("queue-decrease-top");
+if (queueDecreaseTop) queueDecreaseTop.onclick = () => changeQueueSize(-1);
+const queueIncreaseTop = $("queue-increase-top");
+if (queueIncreaseTop) queueIncreaseTop.onclick = () => changeQueueSize(1);
 $("queue-safe").onclick = () => setQueueSize(2);
 $("convert-text-only").onclick = convertTextOnly;
 $("search").oninput = () => { renderList(); };
@@ -4949,8 +5061,8 @@ async function refreshQueue() {
   queueRefreshing = true;
   try {
     const summary = await api("/api/state", undefined, 8000);
-    snapshot.jobs = summary.jobs;
-    snapshot.queued = summary.queued;
+    snapshot.jobs = summary.jobs || [];
+    snapshot.queued = summary.queued ?? summary.queued_count ?? snapshot.queued ?? 0;
     renderBatch();
   } catch (error) {
     /* The full state refresh will report a persistent connection failure. */
@@ -4959,25 +5071,37 @@ async function refreshQueue() {
   }
 }
 
+function setConnection(ok) {
+  const badge = $("connection");
+  if (!badge) return;
+  badge.textContent = ok ? "Connected" : "Offline";
+  badge.className = ok ? "badge green" : "badge red";
+}
+
 async function refresh() {
   if (refreshing) return;
   refreshing = true;
+  let stateLoaded = false;
   try {
     const summary = await api("/api/state", undefined, 15000);
     snapshot.jobs = summary.jobs || [];
-    snapshot.queued = summary.queued || 0;
+    snapshot.queued = summary.queued ?? summary.queued_count ?? 0;
     snapshot.roots = summary.roots || snapshot.roots || [];
     snapshot.max_book_workers = summary.max_book_workers;
-    snapshot.active_book_processes = summary.active_book_processes || 0;
-    snapshot.active_page_processes = summary.active_page_processes || 0;
+    snapshot.active_book_processes = summary.active_book_processes ?? summary.running_count ?? 0;
+    snapshot.active_page_processes = summary.active_page_processes ?? 0;
     snapshot.total_books = summary.total_books ?? snapshot.total_books ?? 0;
     snapshot.books_with_md_count = summary.books_with_md_count ?? snapshot.books_with_md_count ?? 0;
-    snapshot.linked_md_count = summary.linked_md_count ?? snapshot.linked_md_count ?? 0;
-    snapshot.preconverted_mds_count = summary.preconverted_mds_count ?? snapshot.preconverted_mds_count ?? 0;
+    if (summary.linked_md_count !== undefined && summary.linked_md_count !== null) {
+      snapshot.linked_md_count = summary.linked_md_count;
+    }
+    snapshot.preconverted_mds_count = summary.preconverted_mds_count ?? summary.preconverted_cached_count ?? snapshot.preconverted_mds_count ?? 0;
     if (!catalogLoaded) {
       snapshot.books = snapshot.books || [];
       snapshot.preconverted_mds = snapshot.preconverted_mds || [];
     }
+    stateLoaded = true;
+    setConnection(true);
     setError("");
     renderMetrics();
     renderBatch();
@@ -4986,7 +5110,7 @@ async function refresh() {
       renderPreconverted();
       renderDashboard();
       if (selected) {
-        const fresh = snapshot.books.find((book) => book.id === selected.id);
+        const fresh = snapshot.books.find((book) => book.id === selected);
         if (fresh) await openDetail(fresh); else closeDetail();
       }
     } else {
@@ -4995,6 +5119,7 @@ async function refresh() {
     if (currentView() === "validation") renderValidation();
     if (currentView() === "step1") renderStep1Progress();
   } catch (error) {
+    if (!stateLoaded) setConnection(false);
     setError(error.message || "Refresh failed. This is usually caused by Step 0 server restart. Close this message and wait for auto-retry, or refresh the page manually.");
   } finally {
     refreshing = false;
@@ -5019,7 +5144,7 @@ async function loadCatalog(force) {
       renderPreconverted();
       renderDashboard();
       if (selected) {
-        const fresh = snapshot.books.find((book) => book.id === selected.id);
+        const fresh = snapshot.books.find((book) => book.id === selected);
         if (fresh) await openDetail(fresh); else closeDetail();
       }
       return snapshot;
@@ -5062,8 +5187,10 @@ window.__step0 = {
   } catch (error) {
     toast(error.message);
   }
-  $("vault-form").addEventListener("submit", unlockVault);
-  $("vault-lock").onclick = lockVault;
+  const vaultForm = $("vault-form");
+  if (vaultForm) vaultForm.addEventListener("submit", unlockVault);
+  const vaultLock = $("vault-lock");
+  if (vaultLock) vaultLock.onclick = lockVault;
   wireAiWizard();
 refreshAiWizardStatus();
   $("review-run").onclick = runAiReview;
@@ -5083,6 +5210,11 @@ $("step2-ide-dispatch").onclick = () => aiPlaceStep2("ide");
 $("step2-export-review").onclick = exportStep2Review;
 switchView("dashboard");
 await refresh();
+// Load the book list once at boot so the dashboard shows every subject and book
+// immediately. The manual "Load book list" button stays as a retry path.
+if (!catalogLoaded) {
+  loadCatalog().catch((error) => toast(error.message));
+}
 setInterval(refreshQueue, 2000);
 setInterval(refresh, 5000);
 })();

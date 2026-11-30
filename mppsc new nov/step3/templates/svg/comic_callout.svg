@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-labelledby="comic-title comic-desc">
+  <title id="comic-title">Comic Callout Template</title>
+  <desc id="comic-desc">A static speech bubble callout for a short dialogue or explanation prompt.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .bubble { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+    .tail { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+    .speaker { font: 13px system-ui, sans-serif; fill: #1e3a8a; font-weight: 700; }
+    .text { font: 15px system-ui, sans-serif; fill: #111827; }
+    .context { font: 12px system-ui, sans-serif; fill: #475569; }
+  </style>
+  <rect class="bg" x="0" y="0" width="720" height="220"/>
+  <path class="bubble" d="M40 30 h640 a16 16 0 0 1 16 16 v96 a16 16 0 0 1 -16 16 h-470 l-34 28 8 -28 h-144 a16 16 0 0 1 -16 -16 v-96 a16 16 0 0 1 16 -16 z"/>
+  <text class="speaker" x="64" y="62">Speaker</text>
+  <text class="text" x="64" y="96">Replace with a short, clear callout line.</text>
+  <text class="text" x="64" y="120">Keep it factual and exam-relevant.</text>
+  <text class="context" x="64" y="190">Context: add why this matters.</text>
+</svg>

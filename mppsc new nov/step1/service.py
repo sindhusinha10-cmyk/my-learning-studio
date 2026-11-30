@@ -1,4 +1,5 @@
 """Step 1 orchestration service. Additive, local, and deterministic by default."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -6,12 +7,95 @@ import shutil
 import threading
 import time
 from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional
 
 PROJECT = Path(__file__).resolve().parents[1]
 REPO = PROJECT.parent
 RUNTIME_STEP1 = PROJECT / 'runtime' / 'step1'
 LEGACY_CANDIDATE = REPO / 'data' / 'modern-history' / 'CANDIDATE-MH-TOC-SKELETON-01.json'
 PACKET_FILES = ('manifest.json', 'skeleton.json', 'coverage.md', 'GAPS.md')
+
+# DB models (lazy import to avoid circular deps)
+_db_path_override = None
+_db_engine = None
+_db_engine_key = None
+_db_session_factory = None
+
+
+def set_db_path_override(path):
+    """Override the DB path for testing.
+
+    Changing the override disposes the cached engine so a test can delete its
+    temporary SQLite file on Windows without hitting a WinError 32 lock.
+    """
+    global _db_path_override
+    new_value = Path(path).resolve() if path else None
+    old_value = Path(_db_path_override).resolve() if _db_path_override else None
+    _db_path_override = path
+    if new_value != old_value:
+        dispose_db_engine()
+
+
+def dispose_db_engine():
+    """Dispose the cached SQLAlchemy engine and release the SQLite file handle.
+
+    Safe to call repeatedly. The next DB call rebuilds the engine lazily.
+    """
+    global _db_engine, _db_engine_key, _db_session_factory
+    engine = _db_engine
+    _db_engine = None
+    _db_engine_key = None
+    _db_session_factory = None
+    if engine is not None:
+        try:
+            engine.dispose()
+        except Exception:
+            pass
+
+
+def _get_db_models():
+    global _db_engine, _db_engine_key, _db_session_factory
+    import sys
+    backend_path = PROJECT / 'backend' / 'step0_backend'
+    if str(backend_path) not in sys.path:
+        sys.path.insert(0, str(backend_path))
+    from models import (
+        Base, TocNode, ConsolidatedToc, Step1Acceptance,
+        utcnow as db_utcnow
+    )
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+    db_path = Path(_db_path_override or (PROJECT / 'runtime' / 'step1' / 'step1.db'))
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    key = str(db_path.resolve())
+    if _db_engine is None or _db_engine_key != key:
+        # Reuse a single engine per DB path so SQLite keeps one connection
+        # pool instead of leaking an open handle per service call.
+        dispose_db_engine()
+        engine = create_engine(f'sqlite:///{db_path}', future=True)
+        Base.metadata.create_all(engine)
+        _db_engine = engine
+        _db_engine_key = key
+        _db_session_factory = sessionmaker(bind=engine, future=True)
+    return _db_session_factory, TocNode, ConsolidatedToc, Step1Acceptance, db_utcnow
+
+
+def _book_state_module():
+    """Import the BookState module, or return None when it is unavailable.
+
+    BookState lives in the backend package. Importing it is best effort: Step 1
+    must still persist its own TOC records when the backend or SQLAlchemy is
+    missing, and callers never treat a missing BookState as an acceptance.
+    """
+    import sys
+    backend_path = PROJECT / 'backend' / 'step0_backend'
+    if str(backend_path) not in sys.path:
+        sys.path.insert(0, str(backend_path))
+    try:
+        import book_state
+    except Exception:
+        return None
+    return book_state
 
 
 class Step1Busy(Exception):
@@ -167,6 +251,18 @@ class Step1Service:
             atomic_json(self.root / 'state.json', dict(updated_at=generated_at, toc_sha256=self._sha(self.root / 'toc.json'),
                                                        skeleton_sha256=self._sha(self.root / 'skeleton.json'),
                                                        job_id=book_id, include_ai=bool(include_ai)))
+
+            # Persist TOC nodes per book to DB
+            for book in toc.get('books', []):
+                bid = book.get('book_id')
+                if bid:
+                    self.save_toc_nodes(bid, toc.get('nodes', []))
+
+            # Persist consolidated TOC to DB
+            books_included = [b.get('book_id') for b in toc.get('books', []) if b.get('book_id')]
+            source_toc_sha256 = hashlib.sha256(json.dumps(toc, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+            self.save_consolidated_toc(toc, books_included, source_toc_sha256)
+
             return self.state()
         finally:
             self.building = False
@@ -274,3 +370,337 @@ class Step1Service:
         if not path.is_file() or not path.is_relative_to((self.root / 'export').resolve()):
             raise ValueError('Packet file is not available')
         return path
+
+    # ========== DB Persistence Methods ==========
+
+    def _db_session(self):
+        """Get a new DB session."""
+        Session, _, _, _, _ = _get_db_models()
+        return Session()
+
+    def _mark_book_state(self, book_id, state, actor, reason=''):
+        """Best-effort BookState step 1 update. Never raises.
+
+        Returns True when the row was written. False means BookState or the DB
+        is unavailable; the caller keeps its own record and does not claim an
+        acceptance it could not store.
+        """
+        if not isinstance(book_id, str) or not book_id.strip():
+            return False
+        module = _book_state_module()
+        if module is None:
+            return False
+        try:
+            session = self._db_session()
+        except Exception:
+            return False
+        try:
+            module.set_step(session, book_id, 1, state, actor, reason)
+            return True
+        except Exception:
+            return False
+        finally:
+            try:
+                session.close()
+            except Exception:
+                pass
+
+    @staticmethod
+    def _accepted_book_ids(consolidated: Dict[str, Any]) -> List[str]:
+        """Book IDs covered by a consolidated TOC, in stable first-seen order."""
+        raw = consolidated.get('books_included') if isinstance(consolidated, dict) else None
+        if not isinstance(raw, list) or not raw:
+            toc = consolidated.get('toc_json') if isinstance(consolidated, dict) else None
+            books = toc.get('books') if isinstance(toc, dict) else None
+            if isinstance(books, dict):
+                raw = list(books.keys())
+            elif isinstance(books, list):
+                raw = [item.get('book_id') for item in books if isinstance(item, dict)]
+        out: List[str] = []
+        for item in raw or []:
+            if isinstance(item, str) and item.strip() and item not in out:
+                out.append(item)
+        return out
+
+    def save_toc_nodes(self, book_id: str, nodes: List[Dict[str, Any]]) -> None:
+        """Persist extracted TOC nodes for a book."""
+        Session, TocNode, _, _, db_utcnow = _get_db_models()
+        session = Session()
+        try:
+            # Delete existing nodes for this book
+            session.query(TocNode).filter(TocNode.book_id == book_id).delete()
+            # Insert new nodes
+            for node in nodes:
+                toc_node = TocNode(
+                    book_id=book_id,
+                    node_id=node.get('id', ''),
+                    title=node.get('title', ''),
+                    level=node.get('level', 1),
+                    page_start=node.get('page_start'),
+                    page_end=node.get('page_end'),
+                    parent_node_id=node.get('parent_id'),
+                    source_sheet_start=node.get('sheet_start'),
+                    source_sheet_end=node.get('sheet_end'),
+                    is_ai_draft=bool(node.get('is_ai_draft') or node.get('status') == 'AI_DRAFT'),
+                )
+                session.add(toc_node)
+            # Per-book TOC header: source hash and node count for this extraction.
+            from models import BookToc
+            source_sha = hashlib.sha256(
+                json.dumps(nodes, sort_keys=True, ensure_ascii=False).encode('utf-8')
+            ).hexdigest()
+            header = session.get(BookToc, book_id) or BookToc(book_id=book_id)
+            header.source_sha256 = source_sha
+            header.node_count = len(nodes)
+            header.status = 'EXTRACTED'
+            header.updated_at = db_utcnow()
+            session.merge(header)
+            session.commit()
+        finally:
+            session.close()
+        count = len(nodes) if isinstance(nodes, list) else 0
+        self._mark_book_state(book_id, 'RESULT_READY', 'step1.save_toc_nodes',
+                              'toc nodes saved: ' + str(count))
+
+    def load_toc_nodes(self, book_id: str) -> List[Dict[str, Any]]:
+        """Load TOC nodes for a book from DB."""
+        Session, TocNode, _, _, _ = _get_db_models()
+        session = Session()
+        try:
+            nodes = session.query(TocNode).filter(TocNode.book_id == book_id).order_by(TocNode.id).all()
+            return [
+                {
+                    'id': n.node_id,
+                    'title': n.title,
+                    'level': n.level,
+                    'page_start': n.page_start,
+                    'page_end': n.page_end,
+                    'parent_id': n.parent_node_id,
+                    'sheet_start': n.source_sheet_start,
+                    'sheet_end': n.source_sheet_end,
+                    'is_ai_draft': n.is_ai_draft,
+                }
+                for n in nodes
+            ]
+        finally:
+            session.close()
+
+    def save_consolidated_toc(self, toc: Dict[str, Any], books: List[str], source_toc_sha256: str) -> int:
+        """Persist consolidated TOC and return its ID."""
+        Session, _, ConsolidatedToc, _, db_utcnow = _get_db_models()
+        session = Session()
+        try:
+            consolidated = ConsolidatedToc(
+                schema_version='step1.consolidated.v1',
+                generated_at=db_utcnow(),
+                toc_json=toc,
+                books_included=books,
+                source_toc_sha256=source_toc_sha256,
+                is_accepted=False,
+                acceptance_status='PENDING_M4_REVIEW',
+            )
+            session.add(consolidated)
+            session.commit()
+            return consolidated.id
+        finally:
+            session.close()
+
+    def load_latest_consolidated_toc(self) -> Optional[Dict[str, Any]]:
+        """Load the most recent consolidated TOC."""
+        Session, _, ConsolidatedToc, _, _ = _get_db_models()
+        session = Session()
+        try:
+            consolidated = session.query(ConsolidatedToc).order_by(ConsolidatedToc.id.desc()).first()
+            if not consolidated:
+                return None
+            return {
+                'id': consolidated.id,
+                'schema_version': consolidated.schema_version,
+                'generated_at': consolidated.generated_at,
+                'toc_json': consolidated.toc_json,
+                'books_included': consolidated.books_included,
+                'source_toc_sha256': consolidated.source_toc_sha256,
+                'is_accepted': consolidated.is_accepted,
+                'accepted_at': consolidated.accepted_at,
+                'accepted_by': consolidated.accepted_by,
+                'acceptance_status': consolidated.acceptance_status,
+            }
+        finally:
+            session.close()
+
+    def accept_consolidated_toc(self, consolidated_toc_id: int, accepted_by: str,
+                                 skeleton_sha256: str, toc_sha256: str,
+                                 skeleton_json_sha256: str, toc_json_sha256: str,
+                                 manifest_sha256: str, toc_evidence_sha256: str) -> None:
+        """Record Owner acceptance of consolidated TOC (four-hash binding).
+
+        Also writes BookState step 1 ACCEPTED for every book the accepted TOC
+        covers, so Step 2's gate can read the persisted step state.
+        """
+        Session, _, ConsolidatedToc, Step1Acceptance, db_utcnow = _get_db_models()
+        session = Session()
+        book_ids: List[str] = []
+        try:
+            # Update consolidated TOC
+            consolidated = session.query(ConsolidatedToc).filter(ConsolidatedToc.id == consolidated_toc_id).first()
+            if not consolidated:
+                raise ValueError('Consolidated TOC not found')
+            consolidated.is_accepted = True
+            consolidated.accepted_at = db_utcnow()
+            consolidated.accepted_by = accepted_by
+            consolidated.acceptance_status = 'ACCEPTED_M4'
+
+            # Create acceptance record with four-hash binding
+            acceptance = Step1Acceptance(
+                consolidated_toc_id=consolidated_toc_id,
+                skeleton_sha256=skeleton_sha256,
+                toc_sha256=toc_sha256,
+                acceptance_status='ACCEPTED_M4',
+                is_accepted_toc=True,
+                accepted_at=db_utcnow(),
+                accepted_by=accepted_by,
+                skeleton_json_sha256=skeleton_json_sha256,
+                toc_json_sha256=toc_json_sha256,
+                manifest_sha256=manifest_sha256,
+                toc_evidence_sha256=toc_evidence_sha256,
+            )
+            session.add(acceptance)
+            book_ids = self._accepted_book_ids(dict(
+                books_included=consolidated.books_included,
+                toc_json=consolidated.toc_json,
+            ))
+            session.commit()
+        finally:
+            session.close()
+        for book_id in book_ids:
+            self._mark_book_state(book_id, 'ACCEPTED', accepted_by,
+                                  'accepted consolidated toc ' + str(consolidated_toc_id))
+
+    def load_consolidated_toc(self, consolidated_id: Optional[int] = None) -> Optional[Dict[str, Any]]:
+        """Load one consolidated TOC by ID, or the latest one when no ID is given."""
+        if consolidated_id is None:
+            return self.load_latest_consolidated_toc()
+        Session, _, ConsolidatedToc, _, _ = _get_db_models()
+        session = Session()
+        try:
+            consolidated = session.query(ConsolidatedToc).filter(ConsolidatedToc.id == int(consolidated_id)).first()
+            if not consolidated:
+                return None
+            return {
+                'id': consolidated.id,
+                'toc_json': consolidated.toc_json,
+                'books_included': consolidated.books_included,
+                'source_toc_sha256': consolidated.source_toc_sha256,
+                'is_accepted': consolidated.is_accepted,
+                'accepted_by': consolidated.accepted_by,
+                'acceptance_status': consolidated.acceptance_status,
+            }
+        finally:
+            session.close()
+
+    def merge_toc(self, book_ids: Optional[List[str]] = None) -> int:
+        """Merge persisted per-book TOC nodes into one consolidated TOC awaiting Owner review.
+
+        Never accepts anything: the result is PENDING_M4_REVIEW.
+        """
+        Session, TocNode, _, _, _ = _get_db_models()
+        session = Session()
+        try:
+            query = session.query(TocNode)
+            if book_ids:
+                query = query.filter(TocNode.book_id.in_(list(book_ids)))
+            rows = query.order_by(TocNode.book_id, TocNode.id).all()
+            if not rows:
+                raise ValueError('No TOC nodes found. Extract TOCs for the books first.')
+            per_book: Dict[str, List[Dict[str, Any]]] = {}
+            for n in rows:
+                per_book.setdefault(n.book_id, []).append({
+                    'id': n.node_id,
+                    'title': n.title,
+                    'level': n.level,
+                    'page_start': n.page_start,
+                    'page_end': n.page_end,
+                    'parent_id': n.parent_node_id,
+                    'sheet_start': n.source_sheet_start,
+                    'sheet_end': n.source_sheet_end,
+                    'is_ai_draft': n.is_ai_draft,
+                })
+        finally:
+            session.close()
+        source_sha = hashlib.sha256(
+            json.dumps(per_book, sort_keys=True, ensure_ascii=False).encode('utf-8')
+        ).hexdigest()
+        toc = {'books': per_book, 'node_count': sum(len(v) for v in per_book.values())}
+        consolidated_id = self.save_consolidated_toc(toc, sorted(per_book), source_sha)
+        for book_id in sorted(per_book):
+            self._mark_book_state(book_id, 'RESULT_READY', 'step1.merge_toc',
+                                  'merged into consolidated toc ' + str(consolidated_id))
+        return consolidated_id
+
+    def accept_toc(self, accepted_by: str = 'Owner', consolidated_id: Optional[int] = None) -> Dict[str, Any]:
+        """Record explicit Owner acceptance of a consolidated TOC and write the Step 2 handoff.
+
+        Writes runtime/step1/accepted/{toc_sha256}/acceptance.json (plus toc.json). Step 2's gate
+        reads that handoff. Acceptance is never automatic: accepted_by must be supplied.
+        """
+        accepted_by = (accepted_by or '').strip()
+        if not accepted_by:
+            raise ValueError('accepted_by is required')
+        consolidated = self.load_consolidated_toc(consolidated_id)
+        if not consolidated:
+            raise ValueError('No consolidated TOC found. Run Step 1 merge first.')
+        toc_bytes = json.dumps(consolidated['toc_json'], sort_keys=True, ensure_ascii=False).encode('utf-8')
+        toc_sha = hashlib.sha256(toc_bytes).hexdigest()
+
+        def file_sha(path):
+            path = self.root / path
+            return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else ''
+
+        skeleton_sha = file_sha('skeleton.json')
+        manifest_sha = file_sha('manifest.json')
+        evidence_sha = file_sha('toc_evidence.json')
+        self.accept_consolidated_toc(
+            consolidated_toc_id=consolidated['id'], accepted_by=accepted_by,
+            skeleton_sha256=skeleton_sha, toc_sha256=toc_sha,
+            skeleton_json_sha256=skeleton_sha, toc_json_sha256=toc_sha,
+            manifest_sha256=manifest_sha, toc_evidence_sha256=evidence_sha,
+        )
+        handoff = {
+            'schema_version': 'step1.accepted.v1',
+            'acceptance_status': 'ACCEPTED_M4',
+            'is_accepted_toc': True,
+            'accepted_by': accepted_by,
+            'accepted_at': utc_now(),
+            'consolidated_id': consolidated['id'],
+            'toc_sha256': toc_sha,
+            'skeleton_sha256': skeleton_sha,
+            'manifest_sha256': manifest_sha,
+            'toc_evidence_sha256': evidence_sha,
+        }
+        handoff_dir = self.root / 'accepted' / toc_sha
+        atomic_json(handoff_dir / 'toc.json', consolidated['toc_json'])
+        atomic_json(handoff_dir / 'acceptance.json', handoff)
+        return handoff
+
+    def get_acceptance_status(self) -> Dict[str, Any]:
+        """Get current Step 1 acceptance status for gating."""
+        Session, _, ConsolidatedToc, Step1Acceptance, _ = _get_db_models()
+        session = Session()
+        try:
+            latest = session.query(ConsolidatedToc).order_by(ConsolidatedToc.id.desc()).first()
+            if not latest:
+                return {'has_consolidated': False, 'is_accepted': False, 'status': 'NO_TOC'}
+            acceptance = session.query(Step1Acceptance).filter(
+                Step1Acceptance.consolidated_toc_id == latest.id
+            ).first()
+            return {
+                'has_consolidated': True,
+                'consolidated_id': latest.id,
+                'is_accepted': latest.is_accepted,
+                'accepted_at': latest.accepted_at,
+                'accepted_by': latest.accepted_by,
+                'acceptance_status': latest.acceptance_status,
+                'has_acceptance_record': acceptance is not None,
+            }
+        finally:
+            session.close()

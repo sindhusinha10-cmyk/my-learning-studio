@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" aria-labelledby="timeline-title timeline-desc">
+  <title id="timeline-title">Timeline Template</title>
+  <desc id="timeline-desc">A horizontal timeline with event markers, dates, and labels. Replace placeholder text with chapter events.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .line { stroke: #334155; stroke-width: 3; }
+    .marker { fill: #1d4ed8; stroke: #ffffff; stroke-width: 2; }
+    .date { font: 12px system-ui, sans-serif; fill: #475569; text-anchor: middle; }
+    .label { font: 13px system-ui, sans-serif; fill: #111827; text-anchor: middle; }
+    .heading { font: 16px system-ui, sans-serif; fill: #111827; font-weight: 600; }
+  </style>
+  <rect class="bg" x="0" y="0" width="800" height="220"/>
+  <text class="heading" x="400" y="30" text-anchor="middle">Timeline</text>
+  <line class="line" x1="70" y1="110" x2="730" y2="110"/>
+  <g>
+    <circle class="marker" cx="140" cy="110" r="8"><title>Event 1</title></circle>
+    <text class="date" x="140" y="80">Date 1</text>
+    <text class="label" x="140" y="145">Event 1</text>
+  </g>
+  <g>
+    <circle class="marker" cx="320" cy="110" r="8"><title>Event 2</title></circle>
+    <text class="date" x="320" y="80">Date 2</text>
+    <text class="label" x="320" y="145">Event 2</text>
+  </g>
+  <g>
+    <circle class="marker" cx="500" cy="110" r="8"><title>Event 3</title></circle>
+    <text class="date" x="500" y="80">Date 3</text>
+    <text class="label" x="500" y="145">Event 3</text>
+  </g>
+  <g>
+    <circle class="marker" cx="680" cy="110" r="8"><title>Event 4</title></circle>
+    <text class="date" x="680" y="80">Date 4</text>
+    <text class="label" x="680" y="145">Event 4</text>
+  </g>
+</svg>

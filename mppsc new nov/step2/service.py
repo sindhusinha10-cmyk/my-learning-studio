@@ -2,9 +2,13 @@
 
 Deterministic local service for Step 2: gates all work on the Station 1
 acceptance record (acceptance_status == ACCEPTED_M4 and is_accepted_toc is
-True), serializes build/export with a non-blocking lock (concurrent requests
-fail with BusyError, the HTTP 409 equivalent), writes every file atomically,
-and routes AI maps through the vetted free_model_router only.
+True) or, when it exists, on the BookState step 1 row for the book, which has
+to be ACCEPTED. A stored BookState row that is not ACCEPTED blocks the gate
+even when an old file record exists; with no store or no row the file record
+is the fallback. Step 2 serializes build/export with a non-blocking lock
+(concurrent requests fail with BusyError, the HTTP 409 equivalent), writes
+every file atomically, and routes AI maps through the vetted free_model_router
+only.
 
 Post endpoints that expose this service over HTTP must enforce auth() plus
 the X-Step0-Token / Origin same-origin check before calling mutating
@@ -84,6 +88,10 @@ STATION1_CANDIDATES = (
     'step1/runtime/step1/state.json',
 )
 
+# Phase 3 book state gate: the persisted step 1 acceptance row for a book.
+BOOK_STATE_STEP1 = 1
+BOOK_STATE_DB_RELATIVE = ('runtime', 'step1', 'step1.db')
+
 
 class BusyError(Exception):
     """A build or export is already running; the concurrent request must not block."""
@@ -147,13 +155,25 @@ class Step2Service:
         self._lock = threading.Lock()
 
     # ---------- gate ----------
-    def check_gate(self) -> tuple[bool, str]:
+    def check_gate(self, book_id=None) -> tuple[bool, str]:
         """Return (True, '') when Station 1 is accepted.
 
         Otherwise return (False, 'STEP1_NOT_ACCEPTED: ...').
-        Station 1 is accepted when its skeleton/state record carries
+        When BookState is available it decides: an ACCEPTED step 1 row for
+        book_id passes, any other stored state for that book blocks. Without a
+        stored row (or without a database) the file fallback applies: Station 1
+        is accepted when its skeleton/state record carries
         acceptance_status == ACCEPTED_M4 and is_accepted_toc is True.
+        An accepted-TOC handoff written by Step 1 accept_toc also passes the gate.
         """
+        decision = self._book_state_gate(book_id)
+        if decision is not None:
+            ok = bool(decision[0])
+            self._record_gate(ACCEPTED_STATUS if ok else 'PENDING_M4_REVIEW', ok, source='book_state')
+            return decision
+        if self._accepted_handoff():
+            self._record_gate(ACCEPTED_STATUS, True)
+            return (True, '')
         for relative in STATION1_CANDIDATES:
             data = read_json_file(self.root / relative, None)
             if not isinstance(data, dict):
@@ -172,18 +192,88 @@ class Step2Service:
         self._record_gate(None, None)
         return (False, 'STEP1_NOT_ACCEPTED: no Station 1 acceptance record found')
 
-    def _record_gate(self, status, accepted_toc):
+    def _record_gate(self, status, accepted_toc, source='file'):
         try:
             atomic_write_json(self.runtime / GATE_FILE, dict(
                 acceptance_status=status,
                 is_accepted_toc=accepted_toc,
                 checked_at=utc_now(),
+                source=source,
             ))
         except OSError:
             pass
 
-    def _require_gate(self) -> None:
-        ok, reason = self.check_gate()
+    # ---------- BookState gate (Phase 3) ----------
+    def _book_state_db_path(self) -> Path:
+        override = getattr(self, 'book_state_db_path', None)
+        if override:
+            return Path(override)
+        return self.root.joinpath(*BOOK_STATE_DB_RELATIVE)
+
+    def _book_state_module(self):
+        """Return the book_state module, or None when it cannot be imported."""
+        candidates = (Path(__file__).resolve().parent.parent / 'backend' / 'step0_backend',
+                      self.root / 'backend' / 'step0_backend')
+        for candidate in candidates:
+            if not (candidate / 'book_state.py').is_file():
+                continue
+            if str(candidate) not in sys.path:
+                sys.path.insert(0, str(candidate))
+            try:
+                import book_state
+            except Exception:
+                return None
+            return book_state
+        return None
+
+    def _book_state_gate(self, book_id=None):
+        """(ok, reason) from BookState step 1, or None when BookState cannot decide.
+
+        Returns None (never a fake pass) when the store, the module or a row for
+        the requested book is missing, so check_gate() can fall back to the
+        file-based acceptance record.
+        """
+        path = self._book_state_db_path()
+        if not path.is_file():
+            return None
+        module = self._book_state_module()
+        if module is None:
+            return None
+        engine = None
+        session = None
+        try:
+            from sqlalchemy import create_engine
+            from sqlalchemy.orm import sessionmaker
+            engine = create_engine('sqlite:///' + path.as_posix(), future=True)
+            module.ensure_book_state_table(engine)
+            session = sessionmaker(bind=engine, future=True)()
+            if book_id:
+                state = module.step_state(session, book_id, BOOK_STATE_STEP1)
+                if state is None:
+                    return None
+                if state == 'ACCEPTED':
+                    return (True, '')
+                return (False, 'STEP1_NOT_ACCEPTED: BookState step 1 is ' + str(state)
+                        + ' for book ' + str(book_id))
+            if module.accepted_books(session, BOOK_STATE_STEP1):
+                return (True, '')
+            return None
+        except Exception:
+            return None
+        finally:
+            if session is not None:
+                try:
+                    session.close()
+                except Exception:
+                    pass
+            if engine is not None:
+                try:
+                    engine.dispose()
+                except Exception:
+                    pass
+
+    def _require_gate(self, book_id=None) -> None:
+        ok, reason = self.check_gate(book_id)
         if not ok:
             raise GateError(reason or 'STEP1_NOT_ACCEPTED')
 
@@ -215,11 +305,71 @@ class Step2Service:
     def _write_proposals(self, book_id: str, proposals: list) -> None:
         atomic_write_json(self._book_dir(book_id) / PROPOSALS_FILE, proposals)
 
+    def _accepted_handoff(self) -> dict:
+        """Newest Step 1 accepted-TOC handoff (runtime/step1/accepted/<sha>/acceptance.json), or {}."""
+        best: dict = {}
+        accepted_dir = self.root / 'runtime' / 'step1' / 'accepted'
+        for path in sorted(accepted_dir.glob('*/acceptance.json')):
+            data = read_json_file(path, None)
+            if (isinstance(data, dict) and data.get('acceptance_status') == ACCEPTED_STATUS
+                    and data.get('is_accepted_toc') is True
+                    and str(data.get('accepted_at') or '') >= str(best.get('accepted_at') or '')):
+                best = data
+        return best
+
+    def _persist_register(self, book_id: str, build_id: str, our_data) -> None:
+        """Mirror placements, claims, conflicts and omissions into the Step 2 DB tables.
+
+        One JSON payload row per record. Rows for the book are replaced by the latest build,
+        so the tables always match our_data.json. Raises on DB failure (fail closed).
+        """
+        if not isinstance(our_data, dict):
+            return
+        import sys
+        from sqlalchemy import create_engine
+        from sqlalchemy.orm import sessionmaker
+        backend = self.root / 'backend' / 'step0_backend'
+        if str(backend) not in sys.path:
+            sys.path.insert(0, str(backend))
+        from models import Base, Placement, Claim, Conflict, Omission, utcnow
+        db_path = self.root / 'runtime' / 'step1' / 'step1.db'
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        engine = create_engine(f'sqlite:///{db_path}', future=True)
+        groups = (
+            ('placements', Placement, 'placement_id'),
+            ('claims', Claim, 'claim_id'),
+            ('conflicts', Conflict, 'conflict_id'),
+            ('omissions', Omission, 'omission_id'),
+        )
+        try:
+            Base.metadata.create_all(engine)
+            Session = sessionmaker(bind=engine, future=True)
+            session = Session()
+            try:
+                now = utcnow()
+                for key, model, id_field in groups:
+                    items = our_data.get(key) if isinstance(our_data.get(key), list) else []
+                    session.query(model).filter(model.book_id == book_id).delete()
+                    for index, item in enumerate(items):
+                        if not isinstance(item, dict):
+                            continue
+                        record_id = str(item.get(id_field) or item.get('id') or f'{key}_{index}')
+                        session.add(model(book_id=book_id, build_id=build_id, record_id=record_id,
+                                          payload=item, created_at=now))
+                session.commit()
+            finally:
+                session.close()
+        finally:
+            engine.dispose()
+
     def _load_our_data(self, book_id: str):
         return read_json_file(self._book_dir(book_id) / OUR_DATA_FILE, None)
 
     def _load_acceptance(self) -> dict:
         """Load acceptance.json from the accepted station."""
+        handoff = self._accepted_handoff()
+        if handoff:
+            return handoff
         for relative in STATION1_CANDIDATES:
             data = read_json_file(self.root / relative, None)
             if isinstance(data, dict) and 'acceptance_status' in data:
@@ -235,7 +385,7 @@ class Step2Service:
         equivalent). Raises GateError when the Station 1 gate has not passed.
         """
         self._validate_book_id(book_id)
-        self._require_gate()
+        self._require_gate(book_id)
         if not self._lock.acquire(blocking=False):
             raise BusyError('A build or export is already running. Wait for it to finish.')
         try:
@@ -286,7 +436,7 @@ class Step2Service:
     def get_tree(self, book_id: str) -> dict:
         """Return accepted nodes with coverage badges and gap IDs."""
         self._validate_book_id(book_id)
-        self._require_gate()
+        self._require_gate(book_id)
         acceptance = self._load_acceptance()
         station_dir = None
         for relative in STATION1_CANDIDATES:
@@ -328,7 +478,7 @@ class Step2Service:
     def get_node(self, book_id: str, node_id: str, limit: int = 50, offset: int = 0) -> dict:
         """Return paginated placements, claims, mentions, tables, figures for one node."""
         self._validate_book_id(book_id)
-        self._require_gate()
+        self._require_gate(book_id)
         if not isinstance(node_id, str) or not node_id:
             raise ValueError('node_id is required')
         if limit > 200:
@@ -361,7 +511,7 @@ class Step2Service:
         Raises BusyError if lock held, GateError if gate not passed.
         """
         self._validate_book_id(book_id)
-        self._require_gate()
+        self._require_gate(book_id)
         if not self._lock.acquire(blocking=False):
             raise BusyError('A build or export is already running. Wait for it to finish.')
         try:
@@ -418,6 +568,7 @@ class Step2Service:
             our_data = self._load_our_data(book_id)
             if isinstance(our_data, dict):
                 write_chapter_markdown(our_data, book_dir / 'placement.md')
+            self._persist_register(book_id, state['build_id'], our_data)
 
             state.update(dict(
                 status='COMPLETED',
@@ -455,7 +606,7 @@ class Step2Service:
         Lane B: desktop IDE dispatch.
         """
         self._validate_book_id(book_id)
-        self._require_gate()
+        self._require_gate(book_id)
         book_dir = self._book_dir(book_id)
 
         if lane == 'A':
@@ -484,7 +635,7 @@ class Step2Service:
     def apply_ai_maps(self, book_id: str, proposal_ids: list[str]) -> dict:
         """Apply selected AI proposals. Returns count of applied and skipped."""
         self._validate_book_id(book_id)
-        self._require_gate()
+        self._require_gate(book_id)
         book_dir = self._book_dir(book_id)
         try:
             return ai_lane.apply_ai_maps(book_dir, proposal_ids)
@@ -512,7 +663,7 @@ class Step2Service:
         Does not create or store a proposal. Returns the raw dispatch result.
         """
         self._validate_book_id(book_id)
-        self._require_gate()
+        self._require_gate(book_id)
         if mode not in ('file', 'draft', 'send'):
             raise ValueError('mode must be file, draft, or send')
         if target and not re.match(r'^[A-Za-z0-9_.:-]{1,120}$', target):
@@ -534,7 +685,7 @@ class Step2Service:
         equivalent). Raises GateError when the Station 1 gate has not passed.
         """
         self._validate_book_id(book_id)
-        self._require_gate()
+        self._require_gate(book_id)
         if not self._lock.acquire(blocking=False):
             raise BusyError('A build or export is already running. Wait for it to finish.')
         try:

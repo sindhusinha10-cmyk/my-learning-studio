@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="infographic-title infographic-desc">
+  <title id="infographic-title">Infographic Template</title>
+  <desc id="infographic-desc">A static infographic template with three information panels. Replace placeholder text and values with chapter data.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+    .panel-accent { fill: #e8f1fd; stroke: #93c5fd; stroke-width: 1.5; }
+    .heading { font: 20px system-ui, sans-serif; fill: #111827; font-weight: 700; text-anchor: middle; }
+    .panel-title { font: 15px system-ui, sans-serif; fill: #1e3a8a; font-weight: 600; text-anchor: middle; }
+    .panel-text { font: 13px system-ui, sans-serif; fill: #334155; text-anchor: middle; }
+    .value { font: 28px system-ui, sans-serif; fill: #1d4ed8; font-weight: 700; text-anchor: middle; }
+  </style>
+  <rect class="bg" x="0" y="0" width="800" height="420"/>
+  <text class="heading" x="400" y="42">Infographic Title</text>
+  <rect class="panel-accent" x="40" y="70" width="220" height="300" rx="12"/>
+  <text class="panel-title" x="150" y="110">Key Point 1</text>
+  <text class="value" x="150" y="170">Value</text>
+  <text class="panel-text" x="150" y="210">Supporting detail</text>
+  <text class="panel-text" x="150" y="235">line two</text>
+  <rect class="panel" x="290" y="70" width="220" height="300" rx="12"/>
+  <text class="panel-title" x="400" y="110">Key Point 2</text>
+  <text class="value" x="400" y="170">Value</text>
+  <text class="panel-text" x="400" y="210">Supporting detail</text>
+  <text class="panel-text" x="400" y="235">line two</text>
+  <rect class="panel" x="540" y="70" width="220" height="300" rx="12"/>
+  <text class="panel-title" x="650" y="110">Key Point 3</text>
+  <text class="value" x="650" y="170">Value</text>
+  <text class="panel-text" x="650" y="210">Supporting detail</text>
+  <text class="panel-text" x="650" y="235">line two</text>
+</svg>

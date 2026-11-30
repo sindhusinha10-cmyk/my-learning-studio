@@ -411,7 +411,12 @@ class TestBuildOurData(unittest.TestCase):
         })
         second = self.work / 'second.json'
         build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, FIXTURE_ACCEPTANCE, second)
-        self.assertEqual(self.output.read_bytes(), second.read_bytes())
+        # generated_at is wall-clock time; determinism applies to everything else.
+        first_data = json.loads(self.output.read_text(encoding='utf-8'))
+        second_data = json.loads(second.read_text(encoding='utf-8'))
+        first_data.pop('generated_at')
+        second_data.pop('generated_at')
+        self.assertEqual(first_data, second_data)
 
     def test_claims_have_text_hash_of_verbatim_span(self):
         build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, FIXTURE_ACCEPTANCE, self.output)

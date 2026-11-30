@@ -273,6 +273,27 @@ def stop_worker(process):
 
 
 TERMINAL = {'COMPLETED', 'ERROR', 'INSPECTED', 'INTERRUPTED'}
+
+
+def book_timeout_seconds():
+    """Per-book safety limit from STEP0_BOOK_TIMEOUT_SECONDS. Default 0 disables the kill so
+    large PDFs (hundreds of pages, mostly OCR) complete cleanly; the Owner can still cancel."""
+    raw = os.environ.get('STEP0_BOOK_TIMEOUT_SECONDS') or ''
+    try:
+        value = int(raw)
+    except ValueError:
+        return 0
+    return max(0, value)
+
+
+BOOK_TIMEOUT_SECONDS = book_timeout_seconds()
+
+
+def job_state(job_id, book_id, **values):
+    """Build a persisted job state record used during restart recovery."""
+    state = dict(id=job_id, book_id=book_id, status='RUNNING', md_ready=False)
+    state.update(values)
+    return state
 AI_MD_MAX_BYTES = 2000000
 AI_PDF_SAMPLE_CHARS = 6000
 AI_MD_EXCERPT_CHARS = 3000
@@ -329,10 +350,18 @@ class Store:
 
     @staticmethod
     def read(path, default):
-        try:
-            return json.loads(Path(path).read_text(encoding='utf-8'))
-        except (FileNotFoundError, json.JSONDecodeError):
-            return default
+        # Workers replace state.json atomically. A reader on Windows can still
+        # catch the file while it is being replaced, so retry briefly instead
+        # of surfacing a transient sharing violation as a job failure.
+        for attempt in range(5):
+            try:
+                return json.loads(Path(path).read_text(encoding='utf-8'))
+            except (FileNotFoundError, json.JSONDecodeError):
+                return default
+            except PermissionError:
+                if attempt == 4:
+                    return default
+                time.sleep(0.05)
 
     def _resolve_max_books(self, override):
         """CLI override wins; otherwise a valid persisted queue size, else 2."""
@@ -412,8 +441,16 @@ class Store:
         job_id = secrets.token_hex(12)
         run = self.storage / 'runs' / book_id / job_id
         run.mkdir(parents=True)
+        # Prior runs of the same book carry verified OCR page evidence the new pass can reuse.
+        runs_root = self.storage / 'runs' / book_id
+        prior_runs = []
+        if runs_root.is_dir():
+            candidates = [p for p in runs_root.iterdir() if p.is_dir() and p != run]
+            candidates.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+            prior_runs = [str(p) for p in candidates[:8]]
         job = dict(id=job_id, book_id=book_id, action=action, status='QUEUED', engine=engine, language=language, workers=workers,
-                   source=book['path'], source_stat=book['source_stat'], run_dir=str(run), storage=str(self.storage), created_at=now())
+                   source=book['path'], source_stat=book['source_stat'], run_dir=str(run), storage=str(self.storage), created_at=now(),
+                   reuse_ocr_runs=prior_runs)
         atomic_json(run / 'config.json', job)
         atomic_json(run / 'state.json', {**job, 'phase': 'Waiting for a free book worker', 'md_ready': False})
         self.jobs[job_id] = job
@@ -529,10 +566,10 @@ class Store:
             with self.lock:
                 for jid, process in list(self.processes.items()):
                     code = process.poll()
-                    if code is None and time.monotonic() - getattr(process, 'launched_at', time.monotonic()) > 1800:
+                    if code is None and BOOK_TIMEOUT_SECONDS and time.monotonic() - getattr(process, 'launched_at', time.monotonic()) > BOOK_TIMEOUT_SECONDS:
                         stop_worker(process)
                         state = self.read(Path(self.jobs[jid]['run_dir']) / 'state.json', {})
-                        state.update(status='ERROR', error='Book worker reached the 30-minute safety limit. Evidence preserved; retry explicitly.', md_ready=False)
+                        state.update(status='ERROR', error='Book worker exceeded the ' + str(BOOK_TIMEOUT_SECONDS // 60) + '-minute configured safety limit (STEP0_BOOK_TIMEOUT_SECONDS). Evidence preserved; retry explicitly.', md_ready=False)
                         atomic_json(Path(self.jobs[jid]['run_dir']) / 'state.json', state)
                     if code is not None:
                         job = self.jobs[jid]
@@ -691,6 +728,12 @@ class Store:
                     'created_at': j.get('created_at'),
                 })
             preconverted_count = len(self._preconverted_cache.get('entries') or [])
+            active_page_processes = 0
+            for j in jobs:
+                try:
+                    active_page_processes += int(j.get('active_page_processes') or 0)
+                except (TypeError, ValueError):
+                    pass
             return {
                 'roots': [str(r) for r in self.roots],
                 'total_books': len(self.catalog),
@@ -699,6 +742,11 @@ class Store:
                 'running_count': running,
                 'max_book_workers': self.max_books,
                 'preconverted_cached_count': preconverted_count,
+                'queued': queued,
+                'active_book_processes': len(self.processes),
+                'active_page_processes': active_page_processes,
+                'preconverted_mds_count': preconverted_count,
+                'updated_at': now(),
                 'jobs': recent_jobs,
                 'summary': True,
             }
@@ -999,13 +1047,74 @@ def build_handler(store):
             self.end_headers()
             self.wfile.write(body)
 
+        def _frontend_dist(self):
+            dist = HERE.parent / 'frontend' / 'dist'
+            return dist if dist.is_dir() else None
+
+        def _serve_frontend(self, url_path):
+            dist = self._frontend_dist()
+            if dist is None:
+                return False
+            rel = url_path.lstrip('/')
+            if not rel:
+                rel = 'index.html'
+            target = (dist / rel).resolve()
+            try:
+                dist_resolved = dist.resolve()
+            except OSError:
+                return False
+            if not str(target).startswith(str(dist_resolved)):
+                return False
+            if target.is_file():
+                ext = target.suffix.lower()
+                mime = {
+                    '.html': 'text/html; charset=utf-8',
+                    '.js': 'application/javascript; charset=utf-8',
+                    '.css': 'text/css; charset=utf-8',
+                    '.json': 'application/json; charset=utf-8',
+                    '.svg': 'image/svg+xml',
+                    '.png': 'image/png',
+                    '.jpg': 'image/jpeg',
+                    '.jpeg': 'image/jpeg',
+                    '.woff': 'font/woff',
+                    '.woff2': 'font/woff2',
+                    '.ico': 'image/x-icon',
+                }.get(ext, 'application/octet-stream')
+                def _inject_csrf(data):
+                    token = csrf.encode()
+                    data = data.replace(b'__CSRF_TOKEN__', token)
+                    if token not in data:
+                        tag = b'<meta name="csrf-token" content="' + token + b'">'
+                        if b'</head>' in data:
+                            data = data.replace(b'</head>', tag + b'</head>', 1)
+                        elif b'<body' in data:
+                            data = data.replace(b'<body', tag + b'<body', 1)
+                    return data
+
+                data = target.read_bytes()
+                if ext == '.html':
+                    data = _inject_csrf(data)
+                self.output(200, data, mime)
+                return True
+            if not url_path.startswith('/api/'):
+                index = dist / 'index.html'
+                if index.is_file():
+                    data = _inject_csrf(index.read_bytes())
+                    self.output(200, data, 'text/html; charset=utf-8')
+                    return True
+            return False
+
         def do_GET(self):
             if not self.auth():
                 return
             url = urlparse(self.path)
-            if url.path == '/':
-                body = (HERE / 'index.html').read_text(encoding='utf-8').replace('__CSRF_TOKEN__', csrf)
-                return self.output(200, body.encode(), 'text/html; charset=utf-8')
+            if url.path == '/' or (not url.path.startswith('/api/') and self._frontend_dist() is not None):
+                served = self._serve_frontend(url.path)
+                if served is True:
+                    return
+                if url.path == '/':
+                    body = (HERE / 'index.html').read_text(encoding='utf-8').replace('__CSRF_TOKEN__', csrf)
+                    return self.output(200, body.encode(), 'text/html; charset=utf-8')
             if url.path == '/api/state':
                 return self.output(200, store.summary())
             if url.path == '/api/catalog':
@@ -1082,6 +1191,44 @@ def build_handler(store):
                     if 'Unknown packet file' in msg or 'Packet file is not available' in msg:
                         return self.output(404, {'error': msg})
                     return self.output(400, {'error': msg})
+            if url.path.startswith('/api/step1/toc/'):
+                # GET /api/step1/toc/{book_id} - Get TOC nodes for a specific book
+                book_id = url.path.split('/api/step1/toc/')[-1]
+                if not book_id:
+                    return self.output(400, {'error': 'book_id required'})
+                Step1Service, _ = _get_step1_service()
+                if Step1Service is None:
+                    return self.output(503, {'error': 'Step 1 service unavailable'})
+                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                try:
+                    nodes = svc.load_toc_nodes(book_id)
+                    return self.output(200, {'book_id': book_id, 'nodes': nodes})
+                except Exception as e:
+                    return self.output(500, {'error': str(e)})
+            if url.path == '/api/step1/consolidated':
+                # GET /api/step1/consolidated - Get the merged TOC across all books
+                Step1Service, _ = _get_step1_service()
+                if Step1Service is None:
+                    return self.output(503, {'error': 'Step 1 service unavailable'})
+                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                try:
+                    consolidated = svc.load_latest_consolidated_toc()
+                    if not consolidated:
+                        return self.output(404, {'error': 'No consolidated TOC found. Run Step 1 build first.'})
+                    return self.output(200, consolidated)
+                except Exception as e:
+                    return self.output(500, {'error': str(e)})
+            if url.path == '/api/step1/acceptance-status':
+                # GET /api/step1/acceptance-status - Check if Step 1 is accepted (gate for Step 2)
+                Step1Service, _ = _get_step1_service()
+                if Step1Service is None:
+                    return self.output(503, {'error': 'Step 1 service unavailable'})
+                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                try:
+                    status = svc.get_acceptance_status()
+                    return self.output(200, status)
+                except Exception as e:
+                    return self.output(500, {'error': str(e)})
             if url.path == '/api/step2/state':
                 args = parse_qs(url.query)
                 try:
@@ -1089,6 +1236,33 @@ def build_handler(store):
                     if svc is None:
                         return self.output(503, {'error': 'Step 2 service unavailable'})
                     return self.output(200, svc.get_state(args.get('book_id', [''])[0]))
+                except ValueError as e:
+                    return self.output(400, {'error': str(e)})
+            if url.path in ('/api/step2/tree', '/api/step2/model-options', '/api/step2/file') or url.path.startswith('/api/step2/node'):
+                # Step 2 read-only routes. Gate failures map to 400 STEP1_NOT_ACCEPTED.
+                args = parse_qs(url.query)
+                svc = _get_step2_service_instance()
+                if svc is None:
+                    return self.output(503, {'error': 'Step 2 service unavailable'})
+                _, _, GateError = _get_step2_service()
+                book_id = args.get('book_id', [''])[0]
+                try:
+                    if url.path == '/api/step2/tree':
+                        return self.output(200, svc.get_tree(book_id))
+                    if url.path == '/api/step2/model-options':
+                        return self.output(200, svc.get_model_options())
+                    if url.path == '/api/step2/file':
+                        name = args.get('name', [''])[0]
+                        content = svc.get_file(book_id, name)
+                        if content is None:
+                            return self.output(404, {'error': 'File not found'})
+                        return self.output(200, content, 'application/octet-stream', name)
+                    node_id = url.path[len('/api/step2/node/'):] if url.path.startswith('/api/step2/node/') else args.get('node_id', [''])[0]
+                    limit = int(args.get('limit', ['50'])[0])
+                    offset = int(args.get('offset', ['0'])[0])
+                    return self.output(200, svc.get_node(book_id, node_id, limit=limit, offset=offset))
+                except GateError as e:
+                    return self.output(400, {'error': str(e)})
                 except ValueError as e:
                     return self.output(400, {'error': str(e)})
             if url.path == '/api/ai/status':
@@ -1209,6 +1383,60 @@ def build_handler(store):
                         return self.output(409, {'error': str(e)})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/toc/merge':
+                    # POST /api/step1/toc/merge - merge per-book TOC nodes into a consolidated TOC (never accepts)
+                    Step1Service, _ = _get_step1_service()
+                    if Step1Service is None:
+                        return self.output(503, {'error': 'Step 1 service unavailable'})
+                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    book_ids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else None
+                    try:
+                        consolidated_id = svc.merge_toc(book_ids)
+                        return self.output(200, {'status': 'merged', 'consolidated_id': consolidated_id,
+                                                 'acceptance_status': 'PENDING_M4_REVIEW'})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/toc/accept':
+                    # POST /api/step1/toc/accept - explicit Owner acceptance; writes the Step 2 handoff file
+                    Step1Service, _ = _get_step1_service()
+                    if Step1Service is None:
+                        return self.output(503, {'error': 'Step 1 service unavailable'})
+                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    consolidated_id = data.get('consolidated_id')
+                    try:
+                        handoff = svc.accept_toc(accepted_by=data.get('accepted_by', 'Owner'),
+                                                 consolidated_id=int(consolidated_id) if consolidated_id is not None else None)
+                        return self.output(200, {'status': 'accepted', 'acceptance': handoff})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/accept':
+                    # POST /api/step1/accept - Owner acceptance of consolidated TOC (four-hash binding)
+                    Step1Service, _ = _get_step1_service()
+                    if Step1Service is None:
+                        return self.output(503, {'error': 'Step 1 service unavailable'})
+                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    try:
+                        # Required fields for four-hash binding
+                        required = ['consolidated_id', 'accepted_by', 'skeleton_sha256', 'toc_sha256',
+                                    'skeleton_json_sha256', 'toc_json_sha256', 'manifest_sha256', 'toc_evidence_sha256']
+                        for field in required:
+                            if field not in data or not data[field]:
+                                return self.output(400, {'error': f'Missing required field: {field}'})
+                        svc.accept_consolidated_toc(
+                            consolidated_toc_id=int(data['consolidated_id']),
+                            accepted_by=data['accepted_by'],
+                            skeleton_sha256=data['skeleton_sha256'],
+                            toc_sha256=data['toc_sha256'],
+                            skeleton_json_sha256=data['skeleton_json_sha256'],
+                            toc_json_sha256=data['toc_json_sha256'],
+                            manifest_sha256=data['manifest_sha256'],
+                            toc_evidence_sha256=data['toc_evidence_sha256'],
+                        )
+                        return self.output(200, {'status': 'accepted', 'consolidated_id': data['consolidated_id']})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                    except Exception as e:
+                        return self.output(500, {'error': str(e)})
                 if self.path == '/api/step2/build':
                     svc, BusyError, GateError = _get_step2_service()
                     if svc is None:
