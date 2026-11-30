@@ -25,11 +25,6 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 REPO = PROJECT.parent
 
-STEP2_DIR = PROJECT / 'step2'
-if str(STEP2_DIR) not in sys.path:
-    sys.path.insert(0, str(STEP2_DIR))
-from step2.service import Step2Service, BusyError, GateError
-
 RUNTIME = PROJECT / 'runtime'
 PRECONVERTED_RESEARCH = REPO / 'economy' / 'research'
 PRECONVERTED_MAINS = REPO / 'polity' / 'resource' / 'mains365-2025'
@@ -40,6 +35,18 @@ TOKEN_STOPLIST = frozenset({'ias', 'upsc', 'mppsc', 'cse', 'the', 'and', 'for', 
                              'research', 'final', 'copy', 'paper', 'mains', 'class', 'exam', 'economy', 'polity', 'history',
                              'language', 'english', 'hindi', 'constitution', 'legislature', 'judiciary', 'study', 'material',
                              'text', 'content'})
+
+
+def _get_step2_service():
+    """Lazy import of Step 2 service to avoid import cycles and missing module errors."""
+    try:
+        STEP2_DIR = PROJECT / 'step2'
+        if str(STEP2_DIR) not in sys.path:
+            sys.path.insert(0, str(STEP2_DIR))
+        from step2.service import Step2Service, BusyError, GateError
+        return Step2Service(PROJECT), BusyError, GateError
+    except ImportError:
+        return None, None, None
 
 
 def tokenize(text):
@@ -216,7 +223,17 @@ AI_MD_EXCERPT_CHARS = 3000
 SHEET_MARKER = re.compile(r'^## PDF sheet ([0-9]{1,6})[ \t]*$', re.M)
 
 
-step2_service = Step2Service(PROJECT)
+def _get_step2_service_instance():
+    """Get or create the Step2Service instance lazily."""
+    global _step2_service_instance
+    if _step2_service_instance is None:
+        service_cls, _, _ = _get_step2_service()
+        if service_cls is not None:
+            _step2_service_instance = service_cls(PROJECT)
+    return _step2_service_instance
+
+
+_step2_service_instance = None
 
 
 class Store:
@@ -238,10 +255,16 @@ class Store:
         self.catalog = self.read(self.storage / 'catalog.json', {})
         self.jobs = self.read(self.storage / 'jobs.json', {})
         # Never rerun an uncertain job after a server restart.
+        self._md_ready_books = set()
+        self._preconverted_cache = {'at': 0.0, 'entries': [], 'roots': (), 'count': 0}
         for job in self.jobs.values():
             state = self.read(Path(job['run_dir']) / 'state.json', {})
-            if state.get('status', job['status']) not in TERMINAL:
-                state.update(id=job['id'], book_id=job['book_id'], status='INTERRUPTED', phase='Server restarted; inspect and retry explicitly', md_ready=False)
+            if state.get('md_ready') or (Path(job['run_dir']) / 'book.md').is_file():
+                bid = str(job.get('book_id') or '')
+                if bid:
+                    self._md_ready_books.add(bid)
+            if job.get('status') not in TERMINAL:
+                state = job_state(job['id'], job['book_id'], status='INTERRUPTED', phase='Server restarted; inspect and retry explicitly', md_ready=False)
                 atomic_json(Path(job['run_dir']) / 'state.json', state)
             job['status'] = state.get('status', job['status'])
         atomic_json(self.storage / 'jobs.json', self.jobs)
@@ -581,6 +604,49 @@ class Store:
             raise ValueError('Unknown pre-converted MD')
         return real
 
+    def summary(self):
+        """Fast in-memory summary for /api/state. No preconverted discovery, no per-book stat scan, no OCR reads."""
+        with self.lock:
+            jobs = list(self.jobs.values())
+            by_book = {}
+            for j in jobs:
+                by_book.setdefault(str(j.get('book_id') or ''), []).append(j)
+            for arr in by_book.values():
+                arr.sort(key=lambda x: x.get('created_at', ''), reverse=True)
+            for bid, arr in by_book.items():
+                if not bid or bid in self._md_ready_books:
+                    continue
+                latest = arr[0]
+                run_dir = latest.get('run_dir', '')
+                if run_dir:
+                    state = self.read(Path(run_dir) / 'state.json', {})
+                    if state.get('md_ready') or (Path(run_dir) / 'book.md').is_file():
+                        self._md_ready_books.add(bid)
+            queued = sum(1 for j in jobs if j.get('status') == 'QUEUED')
+            running = sum(1 for j in jobs if j.get('status') == 'RUNNING')
+            books_with_md = sum(1 for b in self.catalog if b in self._md_ready_books)
+            recent_jobs = []
+            for j in sorted(jobs, key=lambda x: x.get('created_at', ''), reverse=True)[:20]:
+                recent_jobs.append({
+                    'id': j.get('id'),
+                    'book_id': j.get('book_id'),
+                    'action': j.get('action'),
+                    'status': j.get('status'),
+                    'created_at': j.get('created_at'),
+                })
+            preconverted_count = len(self._preconverted_cache.get('entries') or [])
+            return {
+                'roots': [str(r) for r in self.roots],
+                'total_books': len(self.catalog),
+                'books_with_md_count': books_with_md,
+                'queued_count': queued,
+                'running_count': running,
+                'max_book_workers': self.max_books,
+                'preconverted_cached_count': preconverted_count,
+                'jobs': recent_jobs,
+                'summary': True,
+            }
+
     def snapshot(self):
         with self.lock:
             jobs = [self.public_job(j) for j in self.jobs.values()]
@@ -885,6 +951,8 @@ def build_handler(store):
                 body = (HERE / 'index.html').read_text(encoding='utf-8').replace('__CSRF_TOKEN__', csrf)
                 return self.output(200, body.encode(), 'text/html; charset=utf-8')
             if url.path == '/api/state':
+                return self.output(200, store.summary())
+            if url.path == '/api/catalog':
                 return self.output(200, store.snapshot())
             if url.path == '/api/tools':
                 return self.output(200, capabilities() | {'password_protected': bool(password), 'offline': True})
@@ -937,7 +1005,10 @@ def build_handler(store):
             if url.path == '/api/step2/state':
                 args = parse_qs(url.query)
                 try:
-                    return self.output(200, step2_service.get_state(args.get('book_id', [''])[0]))
+                    svc = _get_step2_service_instance()
+                    if svc is None:
+                        return self.output(503, {'error': 'Step 2 service unavailable'})
+                    return self.output(200, svc.get_state(args.get('book_id', [''])[0]))
                 except ValueError as e:
                     return self.output(400, {'error': str(e)})
             if url.path == '/api/ai/status':
@@ -1025,8 +1096,11 @@ def build_handler(store):
                     except KeyError:
                         return self.output(404, {'error': 'Unknown job'})
                 if self.path == '/api/step2/build':
+                    svc, BusyError, GateError = _get_step2_service()
+                    if svc is None:
+                        return self.output(503, {'error': 'Step 2 service unavailable'})
                     try:
-                        build_id = step2_service.start_build(data.get('book_id'))
+                        build_id = svc.start_build(data.get('book_id'))
                         return self.output(202, {'build_id': build_id, 'acceptance': False, 'step3_status': 'HELD'})
                     except GateError as e:
                         return self.output(400, {'error': str(e)})
@@ -1035,16 +1109,22 @@ def build_handler(store):
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/step2/ai-place':
+                    svc, BusyError, GateError = _get_step2_service()
+                    if svc is None:
+                        return self.output(503, {'error': 'Step 2 service unavailable'})
                     try:
-                        proposal = step2_service.run_ai_map(data.get('book_id'), data.get('lane'), data.get('prompt', ''))
+                        proposal = svc.run_ai_map(data.get('book_id'), data.get('lane'), data.get('prompt', ''))
                         return self.output(200, proposal)
                     except GateError as e:
                         return self.output(400, {'error': str(e)})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/step2/export':
+                    svc, BusyError, GateError = _get_step2_service()
+                    if svc is None:
+                        return self.output(503, {'error': 'Step 2 service unavailable'})
                     try:
-                        packet = step2_service.export_station(data.get('book_id'))
+                        packet = svc.export_station(data.get('book_id'))
                         return self.output(200, packet, attachment='station-packet.json')
                     except GateError as e:
                         return self.output(400, {'error': str(e)})

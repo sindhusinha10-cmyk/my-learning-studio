@@ -49,7 +49,7 @@ p{margin:8px 0 16px}
 .muted{color:var(--muted)}
 .topline,.between{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
 .metric{background:#fff;border:1px solid var(--line);border-top:2px solid var(--green);border-radius:9px;padding:14px 17px;min-width:0}
 .metric .mlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:750;display:block}
 .metric b{font-size:27px;display:block;line-height:1.3;margin-top:2px}
@@ -478,13 +478,11 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <button id="lane-b" class="navpill" type="button" aria-pressed="false">Lane B: desktop IDE</button>
     <button id="lane-docs" class="navpill" type="button" aria-expanded="false">IDE Bridge Docs</button>
   </nav>
-  <button id="ai-setup-pill" class="ai-setup-pill" type="button" data-state="setup" aria-haspopup="dialog" aria-controls="ai-setup-overlay">
-    <span class="dot" aria-hidden="true"></span>
-    <span id="ai-setup-pill-label">AI Setup</span>
-  </button>
+
   <span class="badge green" id="connection">Connecting</span>
 </header>
-<section id="lane-panel" class="step1card" aria-label="AI lane controls" hidden>
+<details id="lane-panel" class="step1card" aria-label="AI lane controls">
+  <summary>Lane controls</summary>
   <div id="lane-a-panel" hidden>
     <strong>Lane A: free API models</strong>
     <p class="muted">Routed through free_model_router.py. Keys stay in the local encrypted vault. Only verified free models are offered.</p>
@@ -526,21 +524,9 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <div class="row"><button id="convert-text-only" type="button">Convert ready text-only PDFs</button><button id="scan" type="button">Rescan folders</button></div>
   </div>
   <div class="metrics" id="metrics" aria-label="Dashboard metrics">
-    <div class="metric"><span class="mlabel">Total PDFs</span><b id="m-total">0</b><span class="msub">in the configured source folders</span></div>
-    <div class="metric"><span class="mlabel">MD Ready</span><b id="m-md">0/0</b><div class="bar"><div id="m-md-bar"></div></div><span class="msub" id="m-md-note">plus 0 pre-existing repo MDs</span></div>
-    <div class="metric metricqueue"><span class="mlabel">Active conversions</span>
-      <div class="metricq"><b id="m-active">0</b>
-        <div class="miniqueue" title="Session queue size">
-          <button id="queue-decrease-top" type="button" aria-label="Decrease queue size">-</button>
-          <span id="queue-size-top" aria-live="polite">4</span>
-          <button id="queue-increase-top" type="button" aria-label="Increase queue size">+</button>
-        </div>
-      </div>
-      <span class="msub" id="m-active-note">0 queued</span>
-      <span class="msub queuetopnote" id="queue-impact-top">Queue size: 4 books at once</span>
-    </div>
-    <div class="metric"><span class="mlabel">Books with images detected</span><b id="m-images">0</b><span class="msub" id="m-images-note">0 checked in this session</span></div>
-  </div>
+    <div class="metric"><span class="mlabel">Books</span><b id="m-total">0</b><span class="msub">in source folders</span></div>
+    <div class="metric"><span class="mlabel">MD ready</span><b id="m-md">0</b><span class="msub">generated or linked</span></div>
+    <div class="metric"><span class="mlabel">Running / Queued</span><b id="m-running">0 / 0</b><span class="msub" id="m-running-note">active conversion jobs</span></div>
   <section id="view-dashboard" class="view" aria-label="Subject dashboard">
     <div id="dashboard-subjects" class="subjectgrid"></div>
     <div id="dashboard-subject" hidden>
@@ -1002,7 +988,9 @@ function bytes(value) {
   return (size / (1024 * 1024)).toFixed(1) + " MB";
 }
 
-let snapshot = { books: [], jobs: [], roots: [], preconverted_mds: [] };
+let snapshot = { books: [], jobs: [], roots: [], preconverted_mds: [], total_books: 0, books_with_md_count: 0, linked_md_count: 0, preconverted_mds_count: 0 };
+let catalogLoaded = false;
+let catalogLoading = null;
 let selected = null;
 let external = null;
 let view = "dashboard";
@@ -1345,17 +1333,19 @@ function renderMetrics() {
   let checkedCount = 0;
   let withImages = 0;
   for (const key of Object.keys(imageCheckCache)) {
-    checkedCount += 1;
-    if (imageCheckCache[key] && imageCheckCache[key].has_images) withImages += 1;
-  }
-  $("m-images").textContent = withImages;
-  $("m-images-note").textContent = checkedCount + " checked in this session";
-  const active = snapshot.jobs.filter((job) => job.status === "QUEUED" || job.status === "RUNNING").length;
-  $("batch-badge").textContent = active;
+function renderMetrics() {
+  const total = Number(snapshot.total_books) || (snapshot.books ? snapshot.books.length : 0);
+  const ready = Number(snapshot.books_with_md_count) || (snapshot.books ? snapshot.books.filter((book) => book.md).length : 0);
+  const running = Number(snapshot.active_book_processes) || 0;
+  const queued = Number(snapshot.queued) || 0;
+  $("m-total").textContent = String(total);
+  $("m-md").textContent = ready + " / " + total;
+  $("m-running").textContent = running + " / " + queued;
+  const note = $("m-running-note");
+  if (note) note.textContent = queued ? (queued + " queued") : (running ? "processing now" : "idle");
 }
-
 function renderRoots() {
-  const key = (snapshot.roots || []).join("|");
+  const key = JSON.stringify(snapshot.roots || []);
   if (key === rootsKey) return;
   rootsKey = key;
   const box = $("roots");
@@ -1363,17 +1353,10 @@ function renderRoots() {
   for (const root of snapshot.roots || []) box.append(E("div", root));
 }
 
-function batchStatusClass(status) {
-  if (status === "COMPLETED") return "green";
-  if (status === "ERROR") return "red";
-  if (status === "INTERRUPTED") return "amber";
-  if (status === "RUNNING" || status === "QUEUED") return "blue";
-  return "";
-}
-
-function issueBookIds(jobs, modernOnly) {
+function issueBookIds() {
+  const ids = [];
   const seen = new Set();
-  for (const job of jobs) {
+  for (const job of snapshot.jobs) {
     if (job.status !== "ERROR" && job.status !== "INTERRUPTED") continue;
     const book = snapshot.books.find((item) => item.id === job.book_id);
     if (!book) continue;
@@ -1606,6 +1589,12 @@ function switchView(name) {
   $("view-dashboard").hidden = name !== "dashboard";
   $("view-library").hidden = name !== "library";
   $("view-batch").hidden = name !== "batch";
+  if (name === "library") {
+    loadCatalog();
+  } else if (name === "dashboard") {
+    // Dashboard uses summary data - no catalog needed, but refresh metrics
+    refresh();
+  }
   $("view-step1").hidden = name !== "step1";
   $("view-step2").hidden = name !== "step2";
   $("view-ai-review").hidden = name !== "ai-review";
@@ -4793,7 +4782,7 @@ function setLane(name) {
   $("lane-a").setAttribute("aria-pressed", String(activeLane === "a"));
   $("lane-b").setAttribute("aria-pressed", String(activeLane === "b"));
   $("lane-docs").setAttribute("aria-expanded", "false");
-  $("lane-panel").hidden = false;
+  $("lane-panel").open = true;
   $("lane-a-panel").hidden = activeLane !== "a";
   $("lane-b-panel").hidden = activeLane !== "b";
   $("lane-docs-panel").hidden = true;
@@ -4802,7 +4791,7 @@ function setLane(name) {
 
 function showLaneDocs() {
   const shown = $("lane-docs-panel").hidden;
-  $("lane-panel").hidden = false;
+  $("lane-panel").open = true;
   $("lane-a-panel").hidden = true;
   $("lane-b-panel").hidden = true;
   $("lane-docs-panel").hidden = !shown;
@@ -4971,9 +4960,9 @@ async function refreshQueue() {
   if (queueRefreshing) return;
   queueRefreshing = true;
   try {
-    const queue = await api("/api/jobs", undefined, 8000);
-    snapshot.jobs = queue.jobs;
-    snapshot.queued = queue.queued;
+    const summary = await api("/api/state", undefined, 8000);
+    snapshot.jobs = summary.jobs;
+    snapshot.queued = summary.queued;
     renderBatch();
   } catch (error) {
     /* The full state refresh will report a persistent connection failure. */
@@ -4986,31 +4975,89 @@ async function refresh() {
   if (refreshing) return;
   refreshing = true;
   try {
-    await refreshQueue();
-    snapshot = await api("/api/state", undefined, 15000);
-    const status = $("connection");
-    status.textContent = "Connected / local Python";
-    status.className = "badge green";
-    $("globalerror").replaceChildren();
+    const summary = await api("/api/state", undefined, 15000);
+    snapshot.jobs = summary.jobs || [];
+    snapshot.queued = summary.queued || 0;
+    snapshot.roots = summary.roots || snapshot.roots || [];
+    snapshot.max_book_workers = summary.max_book_workers;
+    snapshot.active_book_processes = summary.active_book_processes || 0;
+    snapshot.active_page_processes = summary.active_page_processes || 0;
+    snapshot.total_books = summary.total_books ?? snapshot.total_books ?? 0;
+    snapshot.books_with_md_count = summary.books_with_md_count ?? snapshot.books_with_md_count ?? 0;
+    snapshot.linked_md_count = summary.linked_md_count ?? snapshot.linked_md_count ?? 0;
+    snapshot.preconverted_mds_count = summary.preconverted_mds_count ?? snapshot.preconverted_mds_count ?? 0;
+    if (!catalogLoaded) {
+      snapshot.books = snapshot.books || [];
+      snapshot.preconverted_mds = snapshot.preconverted_mds || [];
+    }
+    setError("");
     renderMetrics();
-    renderRoots();
-    renderList();
-    renderPreconverted();
-    renderDetail();
     renderBatch();
-    renderDashboard();
-    renderQueueControls();
-    renderStep1Progress();
-    if (view === "ai-review") { renderReviewBookOptions(); renderValidation(); loadValidationEvidence(validationBook()); }
+    if (catalogLoaded) {
+      renderList();
+      renderPreconverted();
+      renderDashboard();
+      if (selected) {
+        const fresh = snapshot.books.find((book) => book.id === selected.id);
+        if (fresh) await openDetail(fresh); else closeDetail();
+      }
+    } else {
+      renderCatalogPlaceholder();
+    }
+    if (currentView() === "validation") renderValidation();
+    if (currentView() === "step1") renderStep1Progress();
   } catch (error) {
-    $("connection").textContent = "Connection unavailable";
-    $("connection").className = "badge red";
-    $("globalerror").replaceChildren(E("div", error.message + " / Last received data may be stale.", "notice error"));
+    setError(error.message || "Refresh failed. This is usually caused by Step 0 server restart. Close this message and wait for auto-retry, or refresh the page manually.");
   } finally {
     refreshing = false;
   }
 }
 
+async function loadCatalog(force) {
+  if (catalogLoaded && !force) return snapshot;
+  if (catalogLoading) return catalogLoading;
+  catalogLoading = (async () => {
+    try {
+      const catalog = await api("/api/catalog", undefined, 30000);
+      snapshot.books = catalog.books || [];
+      snapshot.preconverted_mds = catalog.preconverted_mds || [];
+      snapshot.total_books = snapshot.books.length;
+      snapshot.books_with_md_count = snapshot.books.filter(b => b.md).length;
+      snapshot.linked_md_count = snapshot.books.filter(b => b.linked_md).length;
+      snapshot.preconverted_mds_count = snapshot.preconverted_mds.length;
+      catalogLoaded = true;
+      renderMetrics();
+      renderList();
+      renderPreconverted();
+      renderDashboard();
+      if (selected) {
+        const fresh = snapshot.books.find((book) => book.id === selected.id);
+        if (fresh) await openDetail(fresh); else closeDetail();
+      }
+      return snapshot;
+    } finally {
+      catalogLoading = null;
+    }
+  })();
+  return catalogLoading;
+}
+
+function renderCatalogPlaceholder() {
+  const list = $("book-list");
+  if (list) {
+    clear(list);
+    const card = E("article", "", "card");
+    card.append(E("h3", "Library not loaded"), E("p", "Open the Library tab to load the catalog.", "muted"));
+    list.append(card);
+  }
+  const pre = $("preconverted-list");
+  if (pre) {
+    clear(pre);
+    const card = E("article", "", "card");
+    card.append(E("h3", "Pre-converted library"), E("p", "Open the Library tab to load pre-converted Markdown files.", "muted"));
+    pre.append(card);
+  }
+}
 window.__step0 = {
   snapshot: () => snapshot,
   checked: () => Array.from(checked),
