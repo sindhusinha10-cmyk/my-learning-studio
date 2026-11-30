@@ -35,3 +35,5 @@ export async function api(path, body, isForm = false) {
   }
   return data;
 }
+api.get = (path) => api(path);
+api.post = (path, body, isForm = false) => api(path, body, isForm);
