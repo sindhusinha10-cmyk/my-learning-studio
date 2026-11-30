@@ -1322,18 +1322,6 @@ function renderPreconverted() {
 }
 
 function renderMetrics() {
-  const total = Number(snapshot.total_books) || snapshot.books.length;
-  const ready = Number(snapshot.books_with_md_count) || snapshot.books.filter((book) => book.md).length;
-  $("m-total").textContent = total;
-  $("m-md").textContent = ready + "/" + total;
-  $("m-md-bar").style.width = (total ? Math.round(ready * 100 / total) : 0) + "%";
-  $("m-md-note").textContent = "plus " + (snapshot.linked_md_count || 0) + " pre-existing repo MDs";
-  $("m-active").textContent = snapshot.active_book_processes || 0;
-  $("m-active-note").textContent = (snapshot.queued || 0) + " queued / " + (snapshot.active_page_processes || 0) + " page processes";
-  let checkedCount = 0;
-  let withImages = 0;
-  for (const key of Object.keys(imageCheckCache)) {
-function renderMetrics() {
   const total = Number(snapshot.total_books) || (snapshot.books ? snapshot.books.length : 0);
   const ready = Number(snapshot.books_with_md_count) || (snapshot.books ? snapshot.books.filter((book) => book.md).length : 0);
   const running = Number(snapshot.active_book_processes) || 0;
