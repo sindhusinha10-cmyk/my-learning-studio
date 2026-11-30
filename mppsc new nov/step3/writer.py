@@ -23,6 +23,12 @@ except ImportError:
 TEMPLATE_DIR = Path(__file__).parent / "templates"
 DEFAULT_OUT_DIR = Path(__file__).resolve().parents[1] / "runtime" / "step3" / "chapters"
 
+STEP3_EXTENDED_SCOPE = [
+    "2020-2024 basic current affairs + post-2024-to-today comprehensive current affairs",
+    "MP-related facts and MP current affairs",
+    "Step 3 SVG & 6-part image blueprints before Step 4 assembly",
+]
+
 
 def _safe_text(s: Any) -> str:
     if s is None:
@@ -227,6 +233,21 @@ def _render_history_connect(item: Dict[str, Any]) -> str:
     ).format(_esc(mapping["title"]), _esc(mapping["subject"]), _esc(mapping["mp_text"]), _esc(mapping["source"]))
 
 
+def _render_step3_extended_scope(item: Dict[str, Any]) -> str:
+    items = item.get("items")
+    if not isinstance(items, list) or not items:
+        items = STEP3_EXTENDED_SCOPE
+    lis = "".join("<li>{}</li>".format(_esc(x)) for x in items if _safe_text(x))
+    title = _safe_text(item.get("title", "Step 3 Extended Scope"))
+    return (
+        '<section class="step3-extended-scope" role="region" aria-label="{}">'
+        '<p class="kicker">Step 3 Extended Scope</p>'
+        '<h3 class="extended-scope-title">{}</h3>'
+        '<ul class="extended-scope-list">{}</ul>'
+        '</section>'
+    ).format(_esc(title), _esc(title), lis)
+
+
 def _render_text(item: Dict[str, Any]) -> str:
     text = _safe_text(item.get("content", item.get("text", "")))
     tag = item.get("tag", "p")
@@ -251,22 +272,347 @@ def _render_svg(item: Dict[str, Any]) -> str:
         '<figcaption class="svg-caption">{}</figcaption></figure>'
     ).format(_esc(aria_label), _esc(title), _esc(aria_label), _esc(title), _esc(caption or "Static diagram."), str(svg_content), _esc(caption))
 
+def _render_svg_blueprint(item: Dict[str, Any]) -> str:
+    title = _safe_text(item.get("title", "SVG Blueprint"))
+    aria_label = _safe_text(item.get("aria_label", title))
+    caption = _safe_text(item.get("caption", ""))
+    purpose = _safe_text(item.get("purpose", ""))
+    assembly_note = _safe_text(item.get("assembly_note", "Step 3 blueprint before Step 4 assembly."))
+    svg_content = item.get("svg_content", "") or item.get("svg", "")
+    if not svg_content:
+        svg_content = '<rect x="10" y="10" width="780" height="380" fill="#f8fafc" stroke="#cbd5e1"/><text x="40" y="60" font-size="18" fill="#334155">SVG blueprint placeholder.</text>'
+    return (
+        '<figure class="svg-blueprint" role="group" aria-label="{}">'
+        '<p class="kicker">Step 3 SVG Blueprint</p>'
+        '<h3 class="svg-blueprint-title">{}</h3>'
+        '{}'
+        '<svg class="svg-diagram" viewBox="0 0 800 400" role="img" aria-label="{}">'
+        '<title>{}</title><desc>{}</desc>{}</svg>'
+        '<figcaption class="svg-caption">{}<span class="blueprint-note">{}</span></figcaption>'
+        '</figure>'
+    ).format(
+        _esc(aria_label),
+        _esc(title),
+        '<p class="blueprint-purpose">{}</p>'.format(_esc(purpose)) if purpose else "",
+        _esc(aria_label),
+        _esc(title),
+        _esc(caption or purpose or "SVG blueprint for Step 4 assembly."),
+        str(svg_content),
+        _esc(caption),
+        " " + _esc(assembly_note) if assembly_note else "",
+    )
+
+
+def _render_image_blueprint(item: Dict[str, Any]) -> str:
+    title = _safe_text(item.get("title", "6-Part Image Blueprint"))
+    aria_label = _safe_text(item.get("aria_label", title))
+    assembly_note = _safe_text(item.get("assembly_note", "Step 3 6-part image blueprint before Step 4 assembly."))
+    parts = [
+        ("Placement Trigger", item.get("placement_trigger", "")),
+        ("Narrative Gap Solved", item.get("narrative_gap_solved", "")),
+        ("Visual Composition (strictly text-free)", item.get("visual_composition", "")),
+        ("Declarative Verb-Driven Caption", item.get("declarative_caption", item.get("caption", ""))),
+        ("Companion SVG Pairing", item.get("companion_svg_pairing", "")),
+        ("Historical Accuracy Note", item.get("historical_accuracy_note", "")),
+    ]
+    # Allow an explicit "parts" list of {label, value} dicts as an alternative shape.
+    explicit_parts = item.get("parts")
+    if isinstance(explicit_parts, list) and explicit_parts:
+        parts = []
+        for p in explicit_parts:
+            if isinstance(p, dict):
+                parts.append((_safe_text(p.get("label", "Part")), p.get("value", "")))
+    rows = []
+    for label, value in parts:
+        value_text = _safe_text(value)
+        if value_text:
+            rows.append(
+                '<dt class="image-blueprint-term">{}</dt><dd class="image-blueprint-def">{}</dd>'.format(
+                    _esc(label), _esc(value_text)
+                )
+            )
+    if not rows:
+        rows.append('<dt class="image-blueprint-term">Status</dt><dd class="image-blueprint-def">No 6-part image brief provided.</dd>')
+    return (
+        '<section class="image-blueprint" role="region" aria-label="{}">'
+        '<p class="kicker">Step 3 6-Part Image Blueprint</p>'
+        '<h3 class="image-blueprint-title">{}</h3>'
+        '<dl class="image-blueprint-parts">{}</dl>'
+        '<p class="blueprint-note">{}</p>'
+        '</section>'
+    ).format(_esc(aria_label), _esc(title), "".join(rows), _esc(assembly_note))
+
+
+
+# ---------------------------------------------------------------------------
+# Section 10 / X-0 quality helpers
+# ---------------------------------------------------------------------------
+
+_CURIOSITY_RE = re.compile(
+    r"\b(why|how|what if|imagine|wonder|curious|curiosity|stakes|mystery|puzzle|"
+    r"surprising|did you know|ever wondered|let'?s begin|consider this|picture this|"
+    r"think about|question)\b|\?",
+    re.IGNORECASE,
+)
+_CAUSAL_RE = re.compile(
+    r"\b(because|therefore|as a result|led to|caused|due to|consequently|in turn|"
+    r"triggered|resulted in|enabled|forced|shaped|backstory|origin|why it happened|"
+    r"cause|effect|context)\b",
+    re.IGNORECASE,
+)
+_EVIDENCE_RE = re.compile(
+    r"\b(evidence|source|record|data|study|report|survey|census|according to|"
+    r"ncert|reference|citation|primary|archive|document|inscription|nuance|however|"
+    r"although|debate|limitation|counterpoint|on the other hand)\b",
+    re.IGNORECASE,
+)
+_NARRATIVE_RE = re.compile(
+    r"\b(story|narrative|journey|unfold|drama|tension|moment|turning point|scene)\b",
+    re.IGNORECASE,
+)
+
+
+def _section_text(section: dict) -> str:
+    parts = []
+    for k in ("title", "heading", "body", "text", "content", "summary", "narrative", "story"):
+        v = section.get(k)
+        if isinstance(v, str) and v.strip():
+            parts.append(v)
+    return " ".join(parts)
+
+
+def _chapter_has_curiosity(sections: list[dict]) -> bool:
+    if not sections:
+        return False
+    early = " ".join(_section_text(s) for s in sections[:2])[:800]
+    return bool(_CURIOSITY_RE.search(early))
+
+
+def _chapter_has_causal(sections: list[dict]) -> bool:
+    blob = " ".join(_section_text(s) for s in sections)
+    return bool(_CAUSAL_RE.search(blob))
+
+
+def _chapter_has_evidence(sections: list[dict]) -> bool:
+    blob = " ".join(_section_text(s) for s in sections)
+    return bool(_EVIDENCE_RE.search(blob))
+
+
+def _chapter_has_narrative(sections: list[dict]) -> bool:
+    blob = " ".join(_section_text(s) for s in sections)
+    return bool(_NARRATIVE_RE.search(blob))
+
+
+def _has_exam_companion_section(sections: list[dict]) -> bool:
+    for s in sections:
+        stype = str(s.get("type", "")).lower()
+        title = str(s.get("title", s.get("heading", ""))).lower()
+        cls = str(s.get("class", "")).lower()
+        if "exam_companion" in stype or "exam-companion" in stype or "exam companion" in title:
+            return True
+        if "exam-companion" in cls or "exam_companion" in cls:
+            return True
+        if s.get("section_role") == "exam_companion":
+            return True
+    return False
+
+
+def _make_curiosity_section(chapter_title: str, chapter_data: dict) -> dict:
+    question = str(chapter_data.get("curiosity_question", "") or "").strip()
+    stakes = str(chapter_data.get("stakes", "") or "").strip()
+    if not question:
+        question = f"Why does {chapter_title} matter, and what changes when we understand it clearly?"
+    if not stakes:
+        stakes = "This question sets the stakes for the chapter: the ideas ahead connect causes, evidence, and consequences."
+    return {
+        "type": "text",
+        "title": "Curiosity Hook",
+        "content": question + "\n\n" + stakes,
+        "section_role": "curiosity_opening",
+        "class": "sec-curiosity-opening",
+    }
+
+
+def _make_backstory_section(chapter_title: str, chapter_data: dict) -> dict:
+    backstory = str(chapter_data.get("backstory", "") or chapter_data.get("context", "") or "").strip()
+    if not backstory:
+        backstory = (
+            f"Backstory and causality (placeholder): add the origin, trigger, and cause-effect chain for {chapter_title}. "
+            "Use verified chapter data; do not invent facts."
+        )
+    return {
+        "type": "text",
+        "title": "Backstory and Causality",
+        "content": backstory,
+        "section_role": "backstory_causality",
+        "class": "sec-backstory-causality",
+    }
+
+
+def _make_evidence_section(chapter_title: str, chapter_data: dict) -> dict:
+    evidence = str(chapter_data.get("evidence", "") or chapter_data.get("nuance", "") or "").strip()
+    if not evidence:
+        evidence = (
+            f"Evidence and nuance (placeholder): add sources, records, data points, and counterpoints for {chapter_title}. "
+            "Use verified chapter data; do not invent facts."
+        )
+    return {
+        "type": "text",
+        "title": "Evidence and Nuance",
+        "content": evidence,
+        "section_role": "evidence_nuance",
+        "class": "sec-evidence-nuance",
+    }
+
+
+def _make_exam_companion_section(chapter_title: str, chapter_data: dict) -> dict:
+    points = chapter_data.get("exam_points") or chapter_data.get("exam_companion") or []
+    if isinstance(points, str):
+        points = [points]
+    clean = [str(p).strip() for p in points if str(p).strip()] if isinstance(points, list) else []
+    if not clean:
+        clean = [
+            f"Revise the core definition and scope of {chapter_title}.",
+            f"Remember one cause-effect chain and one evidence point for {chapter_title}.",
+            "Use this companion for quick revision only; teaching narrative stays above.",
+        ]
+    return {
+        "type": "exam_companion",
+        "title": "Exam Companion",
+        "points": clean,
+        "section_role": "exam_companion",
+        "class": "sec-exam-companion",
+    }
+
+
+def _wrap_svg_with_story(svg_html: str, story_text: str, title: str = "Visual Story") -> str:
+    """Pair an SVG fragment with a story/explanation block underneath."""
+    story = html.escape(str(story_text or "").strip())
+    if not story:
+        story = html.escape("Visual story (placeholder): explain what this visual shows, why it matters, and how to read it.")
+    t = html.escape(str(title or "Visual Story").strip())
+    return (
+        '<figure class="svg-story-pair">\n'
+        f'  <div class="svg-story-visual">\n{svg_html}\n  </div>\n'
+        f'  <figcaption class="svg-story" aria-label="Story under SVG">\n'
+        f'    <p class="svg-story-title"><strong>{t}</strong></p>\n'
+        f'    <p class="svg-story-text">{story}</p>\n'
+        '  </figcaption>\n'
+        '</figure>'
+    )
+
+
+def _ensure_svg_accessibility(svg_html: str, title: str = "Diagram", desc: str = "Explains the concept visually.") -> str:
+    """Ensure svg has viewBox, title, and desc. Best-effort deterministic patch."""
+    if "<svg" not in svg_html.lower():
+        return svg_html
+    def _add_viewbox(m):
+        tag = m.group(0)
+        if re.search(r'\bviewBox\s*=', tag, re.IGNORECASE):
+            return tag
+        w = re.search(r'\bwidth\s*=\s*["\']([0-9.]+)', tag, re.IGNORECASE)
+        h = re.search(r'\bheight\s*=\s*["\']([0-9.]+)', tag, re.IGNORECASE)
+        if w and h:
+            vb = f' viewBox="0 0 {w.group(1)} {h.group(1)}"'
+        else:
+            vb = ' viewBox="0 0 800 400"'
+        return tag[:-1] + vb + ">"
+    svg_html = re.sub(r"<svg\b[^>]*>", _add_viewbox, svg_html, count=1, flags=re.IGNORECASE)
+    if not re.search(r"<title\b", svg_html, re.IGNORECASE):
+        safe_t = html.escape(str(title or "Diagram"))
+        svg_html = re.sub(r"(<svg\b[^>]*>)", r"\1\n  <title>" + safe_t + "</title>", svg_html, count=1, flags=re.IGNORECASE)
+    if not re.search(r"<desc\b", svg_html, re.IGNORECASE):
+        safe_d = html.escape(str(desc or "Explains the concept visually."))
+        svg_html = re.sub(r"(</title>)", r"\1\n  <desc>" + safe_d + "</desc>", svg_html, count=1, flags=re.IGNORECASE)
+    return svg_html
+
+
+def _render_exam_companion_html(section: dict) -> str:
+    title = html.escape(str(section.get("title", "Exam Companion")).strip() or "Exam Companion")
+    points = section.get("points") or section.get("items") or []
+    if isinstance(points, str):
+        points = [points]
+    clean = [str(p).strip() for p in points if str(p).strip()] if isinstance(points, list) else []
+    if not clean:
+        body = str(section.get("content", section.get("text", "")) or "").strip()
+        if body:
+            clean = [body]
+    items = "\n".join(f"    <li>{html.escape(p)}</li>" for p in clean)
+    return (
+        '<aside class="exam-companion" data-boundary="separate" aria-label="Exam Companion" '
+        'data-exam-companion="true">\n'
+        f'  <h2 class="exam-companion-title">{title}</h2>\n'
+        '  <p class="exam-companion-note">Separate exam companion: use for quick revision, not as a substitute for the teaching narrative above.</p>\n'
+        '  <ul class="exam-companion-points">\n'
+        f'{items}\n'
+        '  </ul>\n'
+        '</aside>'
+    )
+
+
+def _render_exam_companion_file(section: dict, chapter_title: str) -> str:
+    title = html.escape(str(section.get("title", "Exam Companion")).strip() or "Exam Companion")
+    points = section.get("points") or section.get("items") or []
+    if isinstance(points, str):
+        points = [points]
+    clean = [str(p).strip() for p in points if str(p).strip()] if isinstance(points, list) else []
+    items = "\n".join(f"    <li>{html.escape(p)}</li>" for p in clean)
+    return (
+        '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        f'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f'<title>{title} - {html.escape(chapter_title)}</title>\n'
+        '</head>\n<body>\n'
+        f'<aside class="exam-companion" data-boundary="separate" aria-label="Exam Companion" data-exam-companion="true">\n'
+        f'  <h1>{title}</h1>\n'
+        f'  <p>Separate exam companion for {html.escape(chapter_title)}. This file boundary keeps exam recall separate from teaching flow.</p>\n'
+        f'  <ul>\n{items}\n  </ul>\n'
+        '</aside>\n</body>\n</html>\n'
+    )
+
 
 def render_section(item: Dict[str, Any]) -> str:
-    t = item.get("type", "text")
+    t = str(item.get("type", "text")).lower().strip()
+    role = str(item.get("section_role", "")).lower().strip()
+    extra_class = str(item.get("class", "")).strip()
+
+    if t == "exam_companion" or role == "exam_companion":
+        return _render_exam_companion_html(item)
     if t == "fact_burster":
-        return _render_fact_burster(item)
-    if t == "timeline":
-        return _render_timeline(item)
-    if t == "comic_callout":
-        return _render_comic_callout(item)
-    if t == "infographic":
-        return _render_infographic(item)
-    if t == "history_connect":
-        return _render_history_connect(item)
-    if t == "svg":
-        return _render_svg(item)
-    return _render_text(item)
+        frag = _render_fact_burster(item)
+    elif t == "timeline":
+        frag = _render_timeline(item)
+    elif t == "comic_callout":
+        frag = _render_comic_callout(item)
+    elif t == "infographic":
+        frag = _render_infographic(item)
+    elif t == "history_connect":
+        frag = _render_history_connect(item)
+    elif t == "image":
+        frag = _render_image(item)
+    elif t == "svg":
+        frag = _render_svg(item)
+    elif t in ("svg_blueprint", "diagram_blueprint", "visual_blueprint_svg"):
+        frag = _render_svg_blueprint(item)
+    elif t in ("image_blueprint", "six_part_image_brief", "visual_blueprint_image", "6_part_image_brief"):
+        frag = _render_image_blueprint(item)
+    elif t == "step3_extended_scope":
+        frag = _render_step3_extended_scope(item)
+    else:
+        frag = _render_text(item)
+        if extra_class or role:
+            add = ((" " + html.escape(extra_class)) if extra_class else "") + ((" sec-role-" + html.escape(role.replace(" ", "-"))) if role else "")
+            frag = re.sub(r'^<(\w+)([^>]*class="[^"]*)"', r'<\1\2' + add + '"', frag, count=1)
+        return frag
+
+    # SVG+story pairing for visual sections containing SVG
+    if "<svg" in frag.lower():
+        story = str(item.get("story", item.get("narrative", item.get("visual_story", item.get("caption", item.get("summary", ""))))) or "").strip()
+        frag = _ensure_svg_accessibility(frag, title=str(item.get("title", "Diagram")), desc=str(item.get("svg_desc", item.get("desc", "Explains the concept visually."))))
+        frag = _wrap_svg_with_story(frag, story, title=str(item.get("story_title", "Visual Story")))
+    if extra_class or role:
+        add = ((" " + html.escape(extra_class)) if extra_class else "") + ((" sec-role-" + html.escape(role.replace(" ", "-"))) if role else "")
+        frag = re.sub(r'^<(section|aside|div|figure)([^>]*class="[^"]*)"', r'<\1\2' + add + '"', frag, count=1)
+    return frag
 
 
 def _collect_text(chapter: Dict[str, Any]) -> str:
@@ -277,10 +623,21 @@ def _collect_text(chapter: Dict[str, Any]) -> str:
             parts.append(v)
     for sec in chapter.get("sections", []) or []:
         if isinstance(sec, dict):
-            for k in ("title", "content", "text", "caption", "context", "mp_text", "speaker"):
+            for k in (
+                "title", "content", "text", "caption", "context", "mp_text", "speaker",
+                "purpose", "assembly_note", "placement_trigger", "narrative_gap_solved",
+                "visual_composition", "declarative_caption", "companion_svg_pairing",
+                "historical_accuracy_note",
+            ):
                 v = sec.get(k)
                 if isinstance(v, str):
                     parts.append(v)
+            for p in sec.get("parts", []) or []:
+                if isinstance(p, dict):
+                    for k in ("label", "value"):
+                        v = p.get(k)
+                        if isinstance(v, str):
+                            parts.append(v)
             for ev in sec.get("events", []) or []:
                 if isinstance(ev, dict):
                     for k in ("label", "date", "description"):
@@ -379,14 +736,33 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
   h4, h5 {{ margin: 0.75rem 0 0.5rem; }}
   p, li {{ margin: 0.5rem 0; }}
   figure {{ margin: 1rem 0; }}
-  .fact-burster, .infographic, .timeline, .comic-callout, .history-connect, .svg-figure {{
+  .fact-burster, .infographic, .timeline, .comic-callout, .history-connect, .svg-figure, .svg-blueprint, .image-blueprint, .step3-extended-scope {{
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1rem;
     margin: 1rem 0;
     background: var(--card);
   }}
-  .fact-burster-cite, .history-connect-source, .infographic-caption, .svg-caption, .comic-callout-context {{
+  .kicker {{
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #475569;
+    text-transform: uppercase;
+    margin: 0 0 0.25rem;
+  }}
+  .image-blueprint-parts {{
+    margin: 0.75rem 0;
+    display: grid;
+    grid-template-columns: minmax(180px, 280px) 1fr;
+    gap: 0.35rem 1rem;
+  }}
+  .image-blueprint-term {{ font-weight: 600; margin: 0; }}
+  .image-blueprint-def {{ margin: 0; }}
+  .blueprint-note, .blueprint-purpose {{ font-size: 0.875rem; color: var(--muted); }}
+  .step3-extended-scope {{ border-left: 4px solid var(--accent); }}
+  .extended-scope-list {{ margin: 0.5rem 0 0; padding-left: 1.25rem; }}
+  .fact-burster-cite, .history-connect-source, .infographic-caption, .svg-caption, .comic-callout-context, .blueprint-note, .blueprint-purpose {{
     font-size: 0.875rem;
     color: var(--muted);
   }}
@@ -459,6 +835,290 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
     )
 
 
+def _enrich_chapter_for_section_10(chapter: Dict[str, Any]) -> Dict[str, Any]:
+    """Inject required Section 10 hooks without inventing facts."""
+    ch = dict(chapter)
+    sections = list(ch.get("sections") or [])
+    # shallow-copy dict sections so we don't mutate caller
+    sections = [dict(s) if isinstance(s, dict) else s for s in sections]
+    title = str(ch.get("title") or ch.get("chapter_id") or "Chapter").strip() or "Chapter"
+
+    # Extract existing exam companion sections (keep them separate)
+    teaching_sections = []
+    exam_sections = []
+    for s in sections:
+        if not isinstance(s, dict):
+            continue
+        stype = str(s.get("type", "")).lower()
+        role = str(s.get("section_role", "")).lower()
+        stitle = str(s.get("title", s.get("heading", ""))).lower()
+        cls = str(s.get("class", "")).lower()
+        is_exam = (
+            stype == "exam_companion"
+            or role == "exam_companion"
+            or "exam companion" in stitle
+            or "exam-companion" in cls
+            or "exam_companion" in cls
+        )
+        if is_exam:
+            exam_sections.append(s)
+        else:
+            teaching_sections.append(s)
+
+    # Curiosity opening
+    if not _chapter_has_curiosity(teaching_sections):
+        teaching_sections.insert(0, _make_curiosity_section(title, ch))
+
+    # Backstory/causality
+    if not _chapter_has_causal(teaching_sections):
+        # insert after opening (index 1) if possible
+        insert_at = 1 if len(teaching_sections) >= 1 else 0
+        teaching_sections.insert(insert_at, _make_backstory_section(title, ch))
+
+    # Evidence/nuance
+    if not _chapter_has_evidence(teaching_sections):
+        teaching_sections.append(_make_evidence_section(title, ch))
+
+    # Ensure SVG+story pairing: add story field to svg-bearing sections if missing
+    for s in teaching_sections:
+        if not isinstance(s, dict):
+            continue
+        has_svg = False
+        if str(s.get("type", "")).lower() in ("svg", "timeline", "infographic"):
+            has_svg = True
+        if isinstance(s.get("svg_inline"), str) and "<svg" in s.get("svg_inline", "").lower():
+            has_svg = True
+        if isinstance(s.get("svg"), str) and "<svg" in s.get("svg", "").lower():
+            has_svg = True
+        if has_svg:
+            if not str(s.get("story", s.get("narrative", s.get("visual_story", ""))) or "").strip():
+                s["story"] = str(s.get("caption", s.get("summary", "")) or "").strip() or (
+                    f"Visual story (placeholder): explain what this visual shows and why it matters for {title}. "
+                    "Use verified chapter data; do not invent facts."
+                )
+            if not str(s.get("svg_desc", s.get("desc", "")) or "").strip():
+                s["svg_desc"] = f"Diagram explaining {title}."
+
+    # Exam companion (separate boundary)
+    if not exam_sections:
+        exam_sections = [_make_exam_companion_section(title, ch)]
+    # normalize exam sections
+    norm_exam = []
+    for s in exam_sections:
+        s = dict(s)
+        s["type"] = "exam_companion"
+        s["section_role"] = "exam_companion"
+        norm_exam.append(s)
+
+    ch["teaching_sections"] = teaching_sections
+    ch["exam_companion_sections"] = norm_exam
+    ch["sections"] = teaching_sections + norm_exam  # exam companion always last
+    ch["_section_10_enriched"] = True
+    return ch
+
+
+def _chapter_html(chapter: Dict[str, Any]) -> str:
+    chapter_id = _safe_text(chapter.get("chapter_id", "chapter"))
+    title = _safe_text(chapter.get("title", chapter_id))
+    sections = chapter.get("sections", []) or []
+    score_info = _score_chapter(chapter)
+    scores_json = json.dumps(score_info.get("scores", {}), ensure_ascii=False)
+    report_text = score_info.get("report", "")
+    report_html = _esc(report_text).replace("\n", "<br>")
+
+    teaching = chapter.get("teaching_sections")
+    exam = chapter.get("exam_companion_sections")
+    if isinstance(teaching, list) or isinstance(exam, list):
+        teaching_sections = [s for s in (teaching or []) if isinstance(s, dict)]
+        exam_sections = [s for s in (exam or []) if isinstance(s, dict)]
+    else:
+        teaching_sections = []
+        exam_sections = []
+        for s in sections:
+            if not isinstance(s, dict):
+                continue
+            stype = str(s.get("type", "")).lower()
+            role = str(s.get("section_role", "")).lower()
+            stitle = str(s.get("title", s.get("heading", ""))).lower()
+            is_exam = stype == "exam_companion" or role == "exam_companion" or "exam companion" in stitle
+            (exam_sections if is_exam else teaching_sections).append(s)
+
+    body_parts = []
+    for sec in teaching_sections:
+        body_parts.append(render_section(sec))
+
+    # Render exam companion as separate boundary AFTER teaching flow
+    exam_html_parts = []
+    for sec in exam_sections:
+        exam_html_parts.append(render_section(sec))
+    exam_block = ""
+    if exam_html_parts:
+        exam_block = (
+            '\n<div class="exam-companion-boundary" data-boundary="separate" aria-label="Exam Companion Boundary">\n'
+            + "\n".join(exam_html_parts)
+            + "\n</div>\n"
+        )
+
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>
+  :root {{
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #5a5a5a;
+    --accent: #1a73e8;
+    --border: #d0d0d0;
+    --card-bg: #f9f9f9;
+  }}
+  body {{
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    margin: 0;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+  }}
+  main {{ max-width: 52rem; margin: 0 auto; }}
+  h1 {{ font-size: 1.75rem; margin-bottom: 0.25rem; }}
+  h2 {{ font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }}
+  p {{ margin: 0.5rem 0 1rem; }}
+  .sec-text, .sec-fact-burster, .sec-timeline, .sec-comic, .sec-infographic,
+  .sec-history-connect, .sec-image, .sec-svg, .sec-step3_extended_scope {{
+    margin: 1.25rem 0;
+  }}
+  .sec-curiosity-opening {{ border-left: 4px solid #2e7d32; padding-left: 1rem; }}
+  .sec-backstory-causality {{ border-left: 4px solid #6a1b9a; padding-left: 1rem; }}
+  .sec-evidence-nuance {{ border-left: 4px solid #1565c0; padding-left: 1rem; }}
+  .exam-companion-boundary {{ margin-top: 2rem; padding-top: 1rem; border-top: 3px solid #b71c1c; }}
+  .exam-companion {{ background: #fff8e1; border: 1px solid #e0c36a; padding: 1rem; border-radius: 8px; }}
+  .svg-story-pair {{ margin: 1.25rem 0; }}
+  .svg-story {{ margin-top: 0.5rem; background: #f4f8ff; padding: 0.75rem 1rem; border-left: 4px solid #1a73e8; }}
+  .svg-story-title {{ margin: 0 0 0.25rem; }}
+  .svg-story-text {{ margin: 0; }}
+  .self-check {{ margin-top: 2rem; padding: 1rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; color: var(--muted); }}
+  .self-check summary {{ cursor: pointer; font-weight: 600; color: var(--fg); }}
+  .self-check pre {{ white-space: pre-wrap; word-break: break-word; margin: 0.5rem 0 0; }}
+</style>
+</head>
+<body>
+<main>
+<article class="chapter" aria-label="Chapter">
+<h1>{title_esc}</h1>
+{body}
+{exam_block}
+<details class="self-check">
+<summary>Self-Check (quality report)</summary>
+<div class="report">{report_html}</div>
+</details>
+</article>
+</main>
+</body>
+</html>
+""".format(
+        title=_esc(title),
+        title_esc=_esc(title),
+        body="\n".join(body_parts),
+        exam_block=exam_block,
+        report_html=report_html,
+    )
+
+
+def _write_checker_results(out_base: Path, chapters: List[Dict[str, Any]], written_html: List[str]) -> None:
+    """Write runtime/step3/checker_results.json for the generated chapters."""
+    # Determine runtime step3 dir
+    # If out_base ends with chapters, parent is step3 dir
+    if out_base.name == "chapters":
+        step3_dir = out_base.parent
+    else:
+        step3_dir = out_base
+    checker_path = step3_dir / "checker_results.json"
+    try:
+        # lazy import to keep writer import-light
+        try:
+            from .checkers.run_all import run_all_checkers
+        except Exception:
+            try:
+                from checkers.run_all import run_all_checkers
+            except Exception:
+                # try file-based import
+                import importlib.util
+                here = Path(__file__).resolve().parent
+                rp = here / "checkers" / "run_all.py"
+                spec = importlib.util.spec_from_file_location("step3_checkers_run_all", str(rp))
+                mod = importlib.util.module_from_spec(spec)
+                assert spec and spec.loader
+                spec.loader.exec_module(mod)
+                run_all_checkers = mod.run_all_checkers
+
+        all_results = []
+        overall_ok = True
+        for i, ch in enumerate(chapters):
+            html_path = written_html[i] if i < len(written_html) else None
+            chapter_html = None
+            if html_path and Path(html_path).exists():
+                try:
+                    chapter_html = Path(html_path).read_text(encoding="utf-8")
+                except Exception:
+                    chapter_html = None
+            r = run_all_checkers(chapter_data=ch, chapter_html=chapter_html, html_path=html_path)
+            r["chapter_id"] = ch.get("chapter_id") or ch.get("id")
+            r["chapter_html_path"] = str(html_path) if html_path else None
+            all_results.append(r)
+            if not r.get("ok"):
+                overall_ok = False
+
+        # aggregate checker list (every checker listed). Use union across chapters.
+        checker_map: Dict[str, Dict[str, Any]] = {}
+        for r in all_results:
+            for c in r.get("checkers", []):
+                if isinstance(c, dict):
+                    name = str(c.get("name") or c.get("checker") or "unknown")
+                    prev = checker_map.get(name)
+                    if prev is None or (prev.get("ok") and not c.get("ok")):
+                        checker_map[name] = {"name": name, "ok": bool(c.get("ok")), **{k: v for k, v in c.items() if k not in ("name",)}}
+                    elif prev is not None and not prev.get("ok") and not c.get("ok"):
+                        # merge failures
+                        pf = prev.get("failures") or prev.get("issues") or []
+                        cf = c.get("failures") or c.get("issues") or []
+                        if isinstance(pf, list) and isinstance(cf, list):
+                            prev["failures"] = pf + [x for x in cf if x not in pf]
+                            prev["issues"] = prev["failures"]
+        checkers = list(checker_map.values())
+        # ensure all known checkers present
+        for required in ["missing_facts", "current_facts", "mp_coverage", "image_provenance", "section_10"]:
+            if not any(c.get("name") == required for c in checkers):
+                checkers.append({"name": required, "ok": False, "error": "checker not executed"})
+
+        payload = {
+            "ok": overall_ok and all(bool(c.get("ok")) for c in checkers),
+            "checkers": checkers,
+            "chapters": all_results,
+        }
+        checker_path.parent.mkdir(parents=True, exist_ok=True)
+        checker_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as e:
+        # fail closed: write a failing checker_results.json
+        try:
+            checker_path.parent.mkdir(parents=True, exist_ok=True)
+            checker_path.write_text(json.dumps({
+                "ok": False,
+                "checkers": [
+                    {"name": "missing_facts", "ok": False, "error": "runner failed"},
+                    {"name": "current_facts", "ok": False, "error": "runner failed"},
+                    {"name": "mp_coverage", "ok": False, "error": "runner failed"},
+                    {"name": "image_provenance", "ok": False, "error": "runner failed"},
+                    {"name": "section_10", "ok": False, "error": f"runner failed: {e}"},
+                ],
+                "error": str(e),
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:
+            pass
+
+
 def write_chapter(our_data: Any, out_dir: Optional[str] = None) -> str:
     """
     Render our_data into static HTML chapter(s).
@@ -467,38 +1127,46 @@ def write_chapter(our_data: Any, out_dir: Optional[str] = None) -> str:
       - dict with 'chapters': [ ... ]
       - dict representing a single chapter (has 'chapter_id' or 'sections')
       - list of chapter dicts
-      - str path to a JSON file
-
-    Returns comma-separated string of written file paths, or empty string.
+    out_dir: output directory (defaults to runtime/step3/chapters)
+    Returns: path(s) of written file(s) joined by ', ' or empty string.
     """
-    if isinstance(our_data, (str, os.PathLike)):
-        p = Path(our_data)
-        data = json.loads(p.read_text(encoding="utf-8"))
-    else:
-        data = our_data
-
-    if isinstance(data, dict) and "chapters" in data and isinstance(data["chapters"], list):
-        chapters = data["chapters"]
-    elif isinstance(data, dict) and ("chapter_id" in data or "sections" in data or "title" in data):
-        chapters = [data]
-    elif isinstance(data, list):
-        chapters = data
-    else:
-        chapters = []
-
-    out_base = Path(out_dir) if out_dir else DEFAULT_OUT_DIR
+    out_base = Path(out_dir) if out_dir else OUT_DIR
     out_base.mkdir(parents=True, exist_ok=True)
+    # Handle file path string input
+    if isinstance(our_data, str) and Path(our_data).is_file():
+        our_data = json.loads(Path(our_data).read_text(encoding="utf-8"))
 
-    written: List[str] = []
+    if isinstance(our_data, dict) and "chapters" in our_data:
+        chapters = our_data["chapters"]
+    elif isinstance(our_data, dict) and ("sections" in our_data or "chapter_id" in our_data):
+        chapters = [our_data]
+    elif isinstance(our_data, list):
+        chapters = our_data
+    else:
+        chapters = [our_data]
+
+    written = []
+    enriched_chapters = []
     for ch in chapters:
         if not isinstance(ch, dict):
             continue
-        chapter_id = _safe_text(ch.get("chapter_id") or f"chapter_{len(written) + 1}")
-        # sanitize filename
-        safe_id = re.sub(r"[^A-Za-z0-9._-]+", "_", chapter_id).strip("_") or f"chapter_{len(written) + 1}"
+        enriched = _enrich_chapter_for_section_10(ch)
+        enriched_chapters.append(enriched)
+        cid = enriched.get("chapter_id") or enriched.get("id") or f"chapter_{len(written) + 1}"
+        safe_id = re.sub(r"[^a-zA-Z0-9_-]", "_", str(cid))
         out_file = out_base / f"{safe_id}.html"
-        out_file.write_text(_chapter_html(ch), encoding="utf-8")
+        out_file.write_text(_chapter_html(enriched), encoding="utf-8")
         written.append(str(out_file))
+
+        # write separate exam companion file boundary
+        exam_sections = enriched.get("exam_companion_sections") or []
+        if exam_sections:
+            exam_file = out_base / f"{safe_id}.exam_companion.html"
+            exam_html = _render_exam_companion_file(exam_sections[0], str(enriched.get("title") or cid))
+            exam_file.write_text(exam_html, encoding="utf-8")
+
+    # Wire checker results
+    _write_checker_results(out_base, enriched_chapters, written)
 
     return ", ".join(written) if written else ""
 

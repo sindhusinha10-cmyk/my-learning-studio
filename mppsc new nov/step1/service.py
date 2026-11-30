@@ -15,6 +15,17 @@ RUNTIME_STEP1 = PROJECT / 'runtime' / 'step1'
 LEGACY_CANDIDATE = REPO / 'data' / 'modern-history' / 'CANDIDATE-MH-TOC-SKELETON-01.json'
 PACKET_FILES = ('manifest.json', 'skeleton.json', 'coverage.md', 'GAPS.md')
 
+# P0 freeze gate: encrypted books that must never be falsely accepted/completed.
+# Surfaced as ENCRYPTED / NEEDS_AUTHORIZED_COPY in BookState and Step 0 UI.
+P0_ENCRYPTED_BOOKS = {
+    'd4d12604517e87b077bf3ebe': {
+        'filename': 'Vision_2021_Modern_History.pdf',
+        'status': 'ENCRYPTED',
+        'detail': 'NEEDS_AUTHORIZED_COPY',
+    },
+}
+P0_ENCRYPTED_BOOK_IDS = frozenset(P0_ENCRYPTED_BOOKS.keys())
+
 # DB models (lazy import to avoid circular deps)
 _db_path_override = None
 _db_engine = None
@@ -277,6 +288,7 @@ class Step1Service:
             return ''
 
     def state(self):
+        self._ensure_p0_book_states()
         toc = read_json(self.root / 'toc.json', {})
         skeleton = read_json(self.root / 'skeleton.json', {})
         if not isinstance(toc, dict):
@@ -315,6 +327,21 @@ class Step1Service:
 
     def _blockers(self, toc):
         blockers = []
+        # P0 freeze gate: surface encrypted books that must not be falsely completed
+        for book_id in sorted(P0_ENCRYPTED_BOOK_IDS):
+            info = P0_ENCRYPTED_BOOKS[book_id]
+            blockers.append({
+                'code': 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY',
+                'book_id': book_id,
+                'filename': info['filename'],
+                'status': info['status'],
+                'detail': info['detail'],
+                'message': (
+                    f"P0 check before freeze: {info['filename']} "
+                    f"(book_id={book_id}) is {info['status']}/{info['detail']}; "
+                    'provide an authorized decrypted copy before TOC freeze/acceptance.'
+                ),
+            })
         for book in toc.get('books') or []:
             if not isinstance(book, dict):
                 continue
@@ -528,6 +555,46 @@ class Step1Service:
         finally:
             session.close()
 
+    def _p0_freeze_blockers(self, book_ids: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+        """P0 check before freeze: encrypted books must not be falsely completed."""
+        blockers: List[Dict[str, Any]] = []
+        candidates = P0_ENCRYPTED_BOOK_IDS
+        if book_ids is not None:
+            candidates = P0_ENCRYPTED_BOOK_IDS.intersection({str(b) for b in book_ids})
+        for book_id in sorted(candidates):
+            info = P0_ENCRYPTED_BOOKS[book_id]
+            blockers.append({
+                'code': 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY',
+                'book_id': book_id,
+                'filename': info['filename'],
+                'status': info['status'],
+                'detail': info['detail'],
+                'message': (
+                    f"P0 check before freeze: {info['filename']} "
+                    f"(book_id={book_id}) is {info['status']}/{info['detail']}; "
+                    "provide an authorized decrypted copy before TOC freeze/acceptance."
+                ),
+            })
+        return blockers
+
+    def _assert_p0_freeze_clear(self, book_ids: Optional[List[str]] = None) -> None:
+        blockers = self._p0_freeze_blockers(book_ids)
+        if blockers:
+            raise ValueError(blockers[0]['message'])
+
+    def _ensure_p0_book_states(self) -> None:
+        """Best-effort: mark P0 encrypted books as BLOCKED in BookState.
+
+        Surfaces the P0 gap in BookState without false completion.
+        """
+        for book_id, info in P0_ENCRYPTED_BOOKS.items():
+            self._mark_book_state(
+                book_id,
+                'BLOCKED',
+                'system:p0_freeze_gate',
+                f"{info['status']} / {info['detail']}: {info['filename']} requires authorized decrypted copy",
+            )
+
     def accept_consolidated_toc(self, consolidated_toc_id: int, accepted_by: str,
                                  skeleton_sha256: str, toc_sha256: str,
                                  skeleton_json_sha256: str, toc_json_sha256: str,
@@ -569,6 +636,9 @@ class Step1Service:
                 books_included=consolidated.books_included,
                 toc_json=consolidated.toc_json,
             ))
+            # P0 check before freeze: block false completion of encrypted books.
+            self._assert_p0_freeze_clear(book_ids)
+
             session.commit()
         finally:
             session.close()

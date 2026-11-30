@@ -1,0 +1,175 @@
+"""
+run_all.py: Run all Step 3 checkers and write checker_results.json.
+
+Deterministic, stdlib-only.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from .current_facts import check_current_facts
+from .image_provenance import check_image_provenance
+from .missing_facts import check_missing_facts
+from .mp_coverage import check_mp_coverage
+from .section_10 import check_section_10
+
+
+def _as_dict(result: Any, name: str) -> dict:
+    if isinstance(result, dict):
+        out = dict(result)
+        out.setdefault("name", name)
+        out.setdefault("checker", name)
+        if "ok" not in out:
+            out["ok"] = False
+        return out
+    if isinstance(result, bool):
+        return {"name": name, "checker": name, "ok": result}
+    return {"name": name, "checker": name, "ok": bool(result), "raw": result}
+
+
+def run_all_checkers(
+    chapter_data: dict[str, Any] | None = None,
+    chapter_html: str | None = None,
+    manifest: dict[str, Any] | None = None,
+    html_path: str | Path | None = None,
+    runtime_dir: str | Path | None = None,
+    output_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """
+    Run all Step 3 checkers.
+
+    Returns a dict with checker_results.json shape:
+      {"ok": bool, "checkers": [{"name": ..., "ok": ..., ...}, ...]}
+    Also writes to output_path or runtime_dir/step3/checker_results.json when provided.
+    """
+    chapter_data = chapter_data if isinstance(chapter_data, dict) else {}
+    if not chapter_html and isinstance(chapter_data.get("html"), str):
+        chapter_html = chapter_data["html"]
+    if not chapter_html and html_path:
+        try:
+            chapter_html = Path(html_path).read_text(encoding="utf-8")
+        except Exception:
+            chapter_html = chapter_html or ""
+
+    # Build text for mp_coverage
+    text_parts: list[str] = []
+    for k in ("title", "summary", "content", "text", "html"):
+        v = chapter_data.get(k)
+        if isinstance(v, str) and v.strip():
+            text_parts.append(v)
+    if isinstance(chapter_html, str) and chapter_html.strip():
+        text_parts.append(chapter_html)
+    sections = chapter_data.get("sections")
+    if isinstance(sections, list):
+        for s in sections:
+            if isinstance(s, dict):
+                for k in ("title", "content", "text", "body", "summary", "caption", "story"):
+                    v = s.get(k)
+                    if isinstance(v, str) and v.strip():
+                        text_parts.append(v)
+    combined_text = "\n".join(text_parts)
+
+    # mp_text may be nested
+    if isinstance(chapter_data.get("mp_text"), str) and chapter_data["mp_text"].strip():
+        combined_text = combined_text + "\n" + chapter_data["mp_text"]
+
+    results: list[dict[str, Any]] = []
+
+    # missing_facts
+    try:
+        r = check_missing_facts(chapter_data)
+    except Exception as e:
+        r = {"ok": False, "error": str(e)}
+    results.append(_as_dict(r, "missing_facts"))
+
+    # current_facts
+    try:
+        r = check_current_facts(chapter_data)
+    except Exception as e:
+        r = {"ok": False, "error": str(e)}
+    results.append(_as_dict(r, "current_facts"))
+
+    # mp_coverage
+    try:
+        r = check_mp_coverage(combined_text)
+    except Exception as e:
+        r = {"ok": False, "error": str(e)}
+    results.append(_as_dict(r, "mp_coverage"))
+
+    # image_provenance
+    try:
+        r = check_image_provenance(chapter_data)
+    except Exception as e:
+        r = {"ok": False, "error": str(e)}
+    results.append(_as_dict(r, "image_provenance"))
+
+    # section_10 / X-0
+    try:
+        r = check_section_10(chapter_html=chapter_html, chapter_data=chapter_data, manifest=manifest, html_path=html_path)
+    except Exception as e:
+        r = {"ok": False, "error": str(e)}
+    d = _as_dict(r, "section_10")
+    # also provide X-0 alias in details/name for gate compatibility
+    d.setdefault("aliases", ["X-0", "x0", "section_10"])
+    results.append(d)
+
+    overall_ok = all(bool(r.get("ok")) for r in results)
+    payload = {
+        "ok": overall_ok,
+        "checkers": results,
+    }
+
+    # determine output path
+    out = None
+    if output_path:
+        out = Path(output_path)
+    elif runtime_dir:
+        out = Path(runtime_dir) / "step3" / "checker_results.json"
+    if out:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        payload["output_path"] = str(out)
+
+    return payload
+
+
+# Convenience name
+run_all = run_all_checkers
+
+
+def main() -> int:
+    import argparse, sys
+    ap = argparse.ArgumentParser(description="Run all Step 3 checkers")
+    ap.add_argument("--html", help="Path to chapter HTML")
+    ap.add_argument("--data", help="Path to chapter data JSON")
+    ap.add_argument("--manifest", help="Path to manifest JSON")
+    ap.add_argument("--runtime-dir", help="Runtime dir (writes step3/checker_results.json)")
+    ap.add_argument("--output", help="Explicit output path for checker_results.json")
+    args = ap.parse_args()
+
+    chapter_data = None
+    manifest = None
+    if args.data:
+        chapter_data = json.loads(Path(args.data).read_text(encoding="utf-8"))
+    if args.manifest:
+        manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    chapter_html = None
+    if args.html:
+        chapter_html = Path(args.html).read_text(encoding="utf-8")
+
+    payload = run_all_checkers(
+        chapter_data=chapter_data,
+        chapter_html=chapter_html,
+        manifest=manifest,
+        html_path=args.html,
+        runtime_dir=args.runtime_dir,
+        output_path=args.output,
+    )
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0 if payload["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
