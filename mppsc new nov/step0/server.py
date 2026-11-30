@@ -31,10 +31,54 @@ PRECONVERTED_MAINS = REPO / 'polity' / 'resource' / 'mains365-2025'
 PRECONVERTED_MIN_BYTES = 25 * 1024
 PRECONVERTED_TTL = 30.0
 TOKEN_STOPLIST = frozenset({'ias', 'upsc', 'mppsc', 'cse', 'the', 'and', 'for', 'with', 'from', 'book', 'books', 'pdf', 'md',
-                             'notes', 'note', 'new', 'old', 'part', 'vol', 'volume', 'extract', 'extracts', 'updated', 'update',
-                             'research', 'final', 'copy', 'paper', 'mains', 'class', 'exam', 'economy', 'polity', 'history',
-                             'language', 'english', 'hindi', 'constitution', 'legislature', 'judiciary', 'study', 'material',
-                             'text', 'content'})
+                              'notes', 'note', 'new', 'old', 'part', 'vol', 'volume', 'extract', 'extracts', 'updated', 'update',
+                              'research', 'final', 'copy', 'paper', 'mains', 'class', 'exam', 'economy', 'polity', 'history',
+                              'language', 'english', 'hindi', 'constitution', 'legislature', 'judiciary', 'study', 'material',
+                              'text', 'content'})
+
+AI_REVIEW_PARAMS = (
+    'edition_source_binding',
+    'page_accounting',
+    'text_fidelity',
+    'artifact_integrity',
+    'state_recovery',
+    'figure_coverage',
+)
+
+AI_REVIEW_PROMPT = PROJECT / 'prompts' / 'step0-validation-prompt.md'
+
+
+def parse_review(text):
+    """Parse AI review response into structured components.
+    Returns (scores, summary, mistakes, notes) or (None, '', [], {}) on failure.
+    """
+    if not isinstance(text, str):
+        return None, '', [], {}
+    text = text.strip()
+    if text.startswith('```'):
+        lines = text.split('\n')
+        if len(lines) >= 3:
+            text = '\n'.join(lines[1:-1])
+    try:
+        payload = json.loads(text)
+    except ValueError:
+        return None, '', [], {}
+    if not isinstance(payload, dict):
+        return None, '', [], {}
+    scores = payload.get('scores')
+    if not isinstance(scores, dict):
+        return None, '', [], {}
+    for key in AI_REVIEW_PARAMS:
+        if key not in scores or not isinstance(scores[key], int):
+            return None, '', [], {}
+    summary = str(payload.get('summary', ''))
+    mistakes = payload.get('mistakes', [])
+    if not isinstance(mistakes, list):
+        mistakes = []
+    notes = payload.get('question_notes', {})
+    if not isinstance(notes, dict):
+        notes = {}
+    return scores, summary, mistakes, notes
 
 
 def _get_step2_service():
@@ -47,6 +91,18 @@ def _get_step2_service():
         return Step2Service(PROJECT), BusyError, GateError
     except ImportError:
         return None, None, None
+
+
+def _get_step1_service():
+    """Lazy import of Step 1 service to avoid import cycles and missing module errors."""
+    try:
+        STEP1_DIR = PROJECT / 'step1'
+        if str(STEP1_DIR) not in sys.path:
+            sys.path.insert(0, str(STEP1_DIR))
+        from step1.service import Step1Service, Step1Busy
+        return Step1Service, Step1Busy
+    except ImportError:
+        return None, None
 
 
 def tokenize(text):
@@ -1002,6 +1058,30 @@ def build_handler(store):
                 except OSError:
                     return self.output(404, {'error': 'Unknown pre-converted MD'})
                 return self.output(200, dict(text=data.decode('utf-8', errors='replace'), truncated=truncated, bytes=size, path=str(path)))
+            if url.path == '/api/step1/state':
+                Step1Service, _ = _get_step1_service()
+                if Step1Service is None:
+                    return self.output(503, {'error': 'Step 1 service unavailable'})
+                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                try:
+                    return self.output(200, svc.state())
+                except ValueError as e:
+                    return self.output(400, {'error': str(e)})
+            if url.path == '/api/step1/export/file':
+                args = parse_qs(url.query)
+                Step1Service, _ = _get_step1_service()
+                if Step1Service is None:
+                    return self.output(503, {'error': 'Step 1 service unavailable'})
+                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                try:
+                    name = args.get('name', [''])[0]
+                    path = svc.packet_file(name)
+                    return self.output(200, path.read_bytes(), 'application/octet-stream', path.name)
+                except ValueError as e:
+                    msg = str(e)
+                    if 'Unknown packet file' in msg or 'Packet file is not available' in msg:
+                        return self.output(404, {'error': msg})
+                    return self.output(400, {'error': msg})
             if url.path == '/api/step2/state':
                 args = parse_qs(url.query)
                 try:
@@ -1019,6 +1099,16 @@ def build_handler(store):
                     vault=vault_info,
                     models=model_options,
                     external_ai=False,
+                    acceptance=False,
+                    step3_status='HELD'
+                ))
+            if url.path == '/api/ai-review/models':
+                # Return available models for AI review (free only)
+                model_options = free_model_options()
+                return self.output(200, dict(
+                    models=model_options.get('models', []),
+                    configured=model_options.get('configured', False),
+                    reason=model_options.get('reason', ''),
                     acceptance=False,
                     step3_status='HELD'
                 ))
@@ -1095,6 +1185,30 @@ def build_handler(store):
                         return self.output(200, store.cancel(job_id))
                     except KeyError:
                         return self.output(404, {'error': 'Unknown job'})
+                if self.path == '/api/step1/build':
+                    Step1Service, Step1Busy = _get_step1_service()
+                    if Step1Service is None:
+                        return self.output(503, {'error': 'Step 1 service unavailable'})
+                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    try:
+                        state = svc.build(data.get('book_id'), data.get('include_ai', False), data.get('model'))
+                        return self.output(200, state)
+                    except Step1Busy as e:
+                        return self.output(409, {'error': str(e)})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/export':
+                    Step1Service, Step1Busy = _get_step1_service()
+                    if Step1Service is None:
+                        return self.output(503, {'error': 'Step 1 service unavailable'})
+                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    try:
+                        packet = svc.export()
+                        return self.output(200, packet)
+                    except Step1Busy as e:
+                        return self.output(409, {'error': str(e)})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
                 if self.path == '/api/step2/build':
                     svc, BusyError, GateError = _get_step2_service()
                     if svc is None:
