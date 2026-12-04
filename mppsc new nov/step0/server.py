@@ -889,6 +889,14 @@ class Store:
             jobs = [self.public_job(j) for j in self.jobs.values()]
             preconverted = self._preconverted_locked()
             linked = self.linked_md
+            idx_by_id = {}
+            idx_file = self.storage / 'book_md_index.json'
+            if idx_file.is_file():
+                try:
+                    idx_raw = json.loads(idx_file.read_text(encoding='utf-8'))
+                    idx_by_id = {e['book_id']: e for e in idx_raw.get('books', []) if isinstance(e, dict) and e.get('book_id')}
+                except Exception:
+                    idx_by_id = {}
             books = []
             for book in self.catalog.values():
                 try:
@@ -901,6 +909,10 @@ class Store:
                 matching = [j for j in self.jobs.values() if j['book_id'] == book['id'] and j.get('source_stat') in (None, book['source_stat'])]
                 valid_ids = {j['id'] for j in matching}
                 md = next((j for j in reversed(bj) if j.get('md_ready') and j['id'] in valid_ids and (Path(self.jobs[j['id']]['run_dir']) / 'book.md').is_file()), None)
+                if md is None and not source_changed:
+                    idx_entry = idx_by_id.get(book['id'])
+                    if idx_entry and idx_entry.get('md_ready') and idx_entry.get('md_path') and Path(idx_entry['md_path']).is_file():
+                        md = {'id': idx_entry.get('book_id'), 'book_id': book['id'], 'status': 'COMPLETED', 'md_ready': True, 'md_file': 'book.md', 'md_sha256': idx_entry.get('md_sha256')}
                 if source_changed:
                     md = None
                 latest = bj[-1] if bj else None
