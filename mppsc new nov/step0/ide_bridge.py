@@ -16,7 +16,11 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 PROMPTS = PROJECT / 'prompts'
 RUNTIME = PROJECT / 'runtime' / 'ide_prompts'
-CHAT_TOOL = PROJECT / 'tools' / 'chat_message.py'
+CHAT_TOOL = (
+    PROJECT.parent / 'tools' / 'chat_message.py'
+    if (PROJECT.parent / 'tools' / 'chat_message.py').is_file()
+    else PROJECT / 'tools' / 'chat_message.py'
+)
 TARGET_RE = re.compile(r'^[A-Za-z0-9_.:-]{1,120}$')
 PROMPT_FILES = {
     'step0-validation': 'step0-validation-prompt.md',

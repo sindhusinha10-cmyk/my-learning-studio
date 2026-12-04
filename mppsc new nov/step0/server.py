@@ -433,9 +433,9 @@ def _get_step2_service_instance():
     """Get or create the Step2Service instance lazily."""
     global _step2_service_instance
     if _step2_service_instance is None:
-        service_cls, _, _ = _get_step2_service()
-        if service_cls is not None:
-            _step2_service_instance = service_cls(PROJECT)
+        svc, _, _ = _get_step2_service()
+        if svc is not None:
+            _step2_service_instance = svc(PROJECT) if callable(svc) else svc
     return _step2_service_instance
 
 
@@ -1606,7 +1606,20 @@ def build_handler(store):
                             except (OSError, ValueError):
                                 pass
                             books.append({'book_id': bdir.name, 'title': title, 'chapters': chapters_count})
-                return self.output(200, {'books': books, 'chapters': chapters, 'updated_at': now()})
+                step0_idx = {}
+                try:
+                    from book_index_loader import load_book_md_index
+                    step0_idx = load_book_md_index()
+                except Exception:
+                    step0_idx = {}
+                return self.output(200, {
+                    'books': books,
+                    'chapters': chapters,
+                    'total_books': step0_idx.get('total_books', 0),
+                    'linked_md_count': step0_idx.get('linked_md_count', 0),
+                    'step0_books': step0_idx.get('books', []),
+                    'updated_at': now(),
+                })
             if url.path == '/api/step2/html':
                 args = parse_qs(url.query)
                 book_id = args.get('book_id', [''])[0]
