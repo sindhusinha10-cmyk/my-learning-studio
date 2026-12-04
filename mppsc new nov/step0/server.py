@@ -739,7 +739,7 @@ class Store:
                   'md_file', 'md_sha256', 'md_backup_verified', 'engine', 'language', 'worker_limit', 'completed_pages', 'error', 'errors',
                   'figures', 'figures_skipped', 'native_engine', 'layout_page_count', 'warnings', 'engine_used']
         output = {k: state[k] for k in fields if k in state}
-        output.update(id=job['id'], book_id=job['book_id'], created_at=job['created_at'])
+        output.update(id=job['id'], book_id=job['book_id'], created_at=job.get('created_at', ''))
         # Status follows a real worker state; QUEUED -> RUNNING launch race is explicit.
         if output.get('status') == 'QUEUED' and job['id'] in self.processes:
             output['phase'] = 'Python process launched; awaiting first worker event'
