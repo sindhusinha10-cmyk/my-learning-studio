@@ -1,4 +1,4 @@
-"""API Contract, Security, and Pipeline Gate Tests for MPPSC Factory Studio."""
+"""API Contract, Security, and Positive/Negative Tests for MPPSC Factory Studio."""
 from __future__ import annotations
 
 import json
@@ -7,12 +7,14 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import allure
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 STEP0_DIR = ROOT / "step0"
-if str(STEP0_DIR) not in sys.path:
-    sys.path.insert(0, str(STEP0_DIR))
+for p in (ROOT, STEP0_DIR):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 
 
 def _live_server_up(base: str = "http://127.0.0.1:8089") -> bool:
@@ -23,20 +25,36 @@ def _live_server_up(base: str = "http://127.0.0.1:8089") -> bool:
         return False
 
 
-def test_book_md_index_exists_and_valid():
+@allure.feature("Step 0 - Discovery & Index")
+@allure.story("TC-01 Positive: book_md_index.json links all readable books")
+def test_tc01_book_md_index_positive():
     idx_path = ROOT / "runtime" / "step0" / "book_md_index.json"
     if not idx_path.is_file():
         pytest.skip("runtime/step0/book_md_index.json not present")
     data = json.loads(idx_path.read_text(encoding="utf-8"))
     assert data["total_books"] >= 1
-    assert data["linked_md_count"] <= data["total_books"]
+    assert data["linked_md_count"] >= 1
     for entry in data.get("books", []):
         if entry.get("md_ready"):
-            assert entry.get("md_path"), f"Missing md_path for {entry.get('book_id')}"
+            assert entry.get("md_path") and Path(entry["md_path"]).is_file()
 
 
-def test_step1_and_step2_checklists_defined():
-    sys.path.insert(0, str(ROOT))
+@allure.feature("Step 0 - Security & Encryption Honesty")
+@allure.story("TC-02 Negative: Encrypted PDFs stay blocked and never marked md_ready")
+def test_tc02_encrypted_pdfs_stay_blocked():
+    idx_path = ROOT / "runtime" / "step0" / "book_md_index.json"
+    if not idx_path.is_file():
+        pytest.skip("runtime/step0/book_md_index.json not present")
+    data = json.loads(idx_path.read_text(encoding="utf-8"))
+    blocked = [b for b in data.get("non_completed", []) if "Vision_2021_" in b.get("title", "")]
+    for b in blocked:
+        assert b.get("md_ready") is False
+        assert b.get("status") in {"ERROR", "FAILED", "BLOCKED"}
+
+
+@allure.feature("Step 1 & 2 - Question Registers")
+@allure.story("TC-06 Positive: C1-01..C1-12 and C2-01..C2-12 checklists exist")
+def test_tc06_step1_and_step2_checklists_defined():
     from step1.service import C1_CRITERIA
     from step2.service import C2_CRITERIA
 
@@ -44,8 +62,10 @@ def test_step1_and_step2_checklists_defined():
     assert len(C2_CRITERIA) == 12
 
 
+@allure.feature("API Contract - Live Server")
+@allure.story("TC-03 Positive: All Step 0-5 GET endpoints return HTTP 200")
 @pytest.mark.skipif(not _live_server_up(), reason="Live server on 127.0.0.1:8089 is not running")
-def test_live_api_contracts_and_csrf_protection():
+def test_tc03_live_get_endpoints_positive():
     base = "http://127.0.0.1:8089"
     for path in (
         "/",
@@ -55,6 +75,7 @@ def test_live_api_contracts_and_csrf_protection():
         "/api/step0/book-index",
         "/api/step1/state",
         "/api/step2/state?book_id=modern",
+        "/api/step2/html?book_id=modern",
         "/api/step3/state",
         "/api/step4/state",
         "/api/step4/visual-options",
@@ -63,9 +84,13 @@ def test_live_api_contracts_and_csrf_protection():
         with urllib.request.urlopen(f"{base}{path}", timeout=5) as r:
             assert r.status == 200
 
-    # Mutating POST without X-Step0-Token must fail closed with 403
+
+@allure.feature("Security - CSRF & Input Validation")
+@allure.story("TC-04 Negative: POST without X-Step0-Token is rejected with 403")
+@pytest.mark.skipif(not _live_server_up(), reason="Live server on 127.0.0.1:8089 is not running")
+def test_tc04_post_without_csrf_fails_closed():
     req = urllib.request.Request(
-        f"{base}/api/step1/toc/merge",
+        "http://127.0.0.1:8089/api/step1/toc/merge",
         data=b"{}",
         headers={"Content-Type": "application/json"},
         method="POST",
@@ -73,3 +98,12 @@ def test_live_api_contracts_and_csrf_protection():
     with pytest.raises(urllib.error.HTTPError) as exc:
         urllib.request.urlopen(req, timeout=5)
     assert exc.value.code == 403
+
+
+@allure.feature("Security - CSRF & Input Validation")
+@allure.story("TC-05 Negative: Traversal book_id on /api/step2/html returns 400")
+@pytest.mark.skipif(not _live_server_up(), reason="Live server on 127.0.0.1:8089 is not running")
+def test_tc05_invalid_book_id_rejected():
+    with pytest.raises(urllib.error.HTTPError) as exc:
+        urllib.request.urlopen("http://127.0.0.1:8089/api/step2/html?book_id=../bad", timeout=5)
+    assert exc.value.code == 400
