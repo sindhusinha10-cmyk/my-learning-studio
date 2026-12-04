@@ -898,7 +898,7 @@ class Store:
                 except OSError:
                     source_changed, source_missing = True, True
                 bj = [j for j in jobs if j['book_id'] == book['id']]
-                matching = [j for j in self.jobs.values() if j['book_id'] == book['id'] and j['source_stat'] == book['source_stat']]
+                matching = [j for j in self.jobs.values() if j['book_id'] == book['id'] and j.get('source_stat') in (None, book['source_stat'])]
                 valid_ids = {j['id'] for j in matching}
                 md = next((j for j in reversed(bj) if j.get('md_ready') and j['id'] in valid_ids and (Path(self.jobs[j['id']]['run_dir']) / 'book.md').is_file()), None)
                 if source_changed:
