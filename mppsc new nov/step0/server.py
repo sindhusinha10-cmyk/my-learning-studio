@@ -2107,7 +2107,8 @@ def build_handler(store):
                         )
                         return self.output(200, res)
                     if chapter_data is not None:
-                        res = run_all_fn(chapter_data=chapter_data, runtime_dir=PROJECT / 'runtime')
+                        ch_html = data.get('chapter_html') if isinstance(data.get('chapter_html'), str) else None
+                        res = run_all_fn(chapter_data=chapter_data, chapter_html=ch_html, runtime_dir=PROJECT / 'runtime')
                         return self.output(200, res)
                     html_files = [f for f in sorted(chapters_dir.glob('*.html')) if not f.name.endswith('.exam_companion.html')] if chapters_dir.is_dir() else []
                     if not html_files:
