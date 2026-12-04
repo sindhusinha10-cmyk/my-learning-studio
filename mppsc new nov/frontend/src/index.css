@@ -2,18 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: #0b0f1a;
-  --surface: #141b2d;
-  --surface-2: #1a2338;
-  --border: #243049;
-  --text: #e8ecf4;
-  --muted: #94a3b8;
-  --accent: #6366f1;
-  --accent-2: #818cf8;
-  --success: #22c55e;
-  --warn: #f59e0b;
-  --danger: #ef4444;
+:root,
+[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1c1f26;
+  --surface-2: #242832;
+  --border: #2f3543;
+  --text: #d9dde6;
+  --muted: #8f98a8;
+  --accent: #4c647d;
+  --accent-2: #7693b0;
+  --success: #4a8c6b;
+  --warn: #b38945;
+  --danger: #b25c5c;
+}
+
+[data-theme="light"] {
+  --bg: #ebe8e1;
+  --surface: #f4f1ea;
+  --surface-2: #e3dfd6;
+  --border: #cfc9bd;
+  --text: #272b33;
+  --muted: #616773;
+  --accent: #3d5a73;
+  --accent-2: #2f4960;
+  --success: #356e52;
+  --warn: #946b28;
+  --danger: #994646;
 }
 
 body {

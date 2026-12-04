@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen, FileText, Layers, PenTool, BookCheck, ShieldCheck,
-  Settings, Cpu, Lock, Unlock, RefreshCw
+  Settings, Cpu, Lock, Unlock, RefreshCw, Sun, Moon
 } from 'lucide-react';
 import Step0View from './views/Step0View.jsx';
 import Step1View from './views/Step1View.jsx';
@@ -25,6 +25,13 @@ const TABS = [
 export default function App() {
   const [activeTab, setActiveTab] = useState('step0');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('mppsc_theme') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const [state, setState] = useState(null);
   const [aiInfo, setAiInfo] = useState(null);
   const [aiStatus, setAiStatus] = useState({ status: 'idle', model: '', task: '' });
@@ -46,6 +53,11 @@ export default function App() {
       console.error('Failed to load /api/ai/status:', e);
     }
   }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('mppsc_theme', theme); } catch {}
+  }, [theme]);
 
   useEffect(() => {
     refresh();
@@ -118,6 +130,18 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
+              className="btn"
+              aria-label="Toggle Light/Dark Matte Theme"
+              title={theme === 'dark' ? 'Switch to Matte Light mode' : 'Switch to Matte Dark mode'}
+              style={{ padding: '7px 10px' }}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setDrawerOpen(true)}
               className="btn"
               style={{ padding: '5px 10px', fontSize: 12 }}
@@ -125,6 +149,18 @@ export default function App() {
             >
               {vaultUnlocked ? <Unlock size={14} color="var(--success)" /> : <Lock size={14} color={vaultConfigured ? 'var(--warn)' : 'var(--muted)'} />}
               <span>{vaultUnlocked ? 'Vault Unlocked' : vaultConfigured ? 'Vault Locked' : 'Vault Unconfigured'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
+              className="btn"
+              aria-label="Toggle Light/Dark Matte Theme"
+              title={theme === 'dark' ? 'Switch to Matte Light mode' : 'Switch to Matte Dark mode'}
+              style={{ padding: '7px 10px' }}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
 
             <button
