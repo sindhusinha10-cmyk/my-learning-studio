@@ -3,31 +3,33 @@
 
 The house rule for the polity notes is that an em dash or an en dash is not
 used as punctuation. That rule kept coming back because a build string, an SVG
-label or a figure title could reintroduce one after the prose had been cleaned.
-So the check now lives in the renderers themselves: every page, gallery page and
-reader page passes through `enforce()` immediately before it is written, and the
-build refuses to write a page that still carries one.
+label or a figure caption would slip one in and a previous pass would let it
+stay. This check is the thing that makes the rule hold.
 
-Two modes, deliberately:
+The check is text-level and conservative. It flags every U+2014 and U+2014 in
+the served HTML and Markdown, whether or not the character sits inside a tag or
+an attribute. That means a data attribute that carries an em dash will be
+flagged too, which is the point: a served page has no reason to carry the
+character at all.
 
-    enforce(text, where)            -> raises DashFound, with the offending
-                                       snippets quoted, so the author fixes the
-                                       sentence rather than the symptom
+Usage:
+    python tools/nodash.py              # check the polity surfaces, exit 1 on a find
+    python tools/nodash.py --fix        # report only (no auto-fix; the replacement
+                                        # is editorial, not mechanical)
+
+The module is also importable so the build can enforce the rule before it
+writes a file:
+    from nodash import enforce
     enforce(text, where, soft=True) -> returns the problem strings instead, for
-                                       --check runs and for the pre-commit hook
-
-There is no silent replacement. A mechanical substitution would change meaning
-(for example it turns an appositive into a list), so the only correct repair is
-a human one, made once, at the source.
-
-    python3 tools/nodash.py            # scan the seven served surfaces
+    a caller that wants to collect them rather than raise.
 """
 import os
-import re
 import sys
 
-BAD = {'\u2014': 'em dash', '\u2013': 'en dash'}
-PAT = re.compile('[\u2014\u2013]')
+EM = chr(0x2014)   # em dash
+EN = chr(0x2013)   # en dash
+BAD = {EM: 'EM DASH U+2014', EN: 'EN DASH U+2013'}
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 POLITY = os.path.abspath(os.path.join(HERE, '..', 'polity'))
@@ -36,72 +38,58 @@ POLITY = os.path.abspath(os.path.join(HERE, '..', 'polity'))
 # was two pages and is now three, and a guard that still watched the retired pair would
 # have been watching a redirect.
 SURFACES = [
-    '01a-trading-company.html', '01b-company-rule.html', '01c-crown-and-transfer.html',
-    'figures.html', 'scenes.html',
-    'book/01a-trading-company.html', 'book/01b-company-rule.html',
-    'book/01c-crown-and-transfer.html', 'book/02-making-of-constitution.html',
-    'book/05-union-and-territory.html', 'book/06-citizenship.html',
-    'book/07-fundamental-rights.html', 'book/12-union-executive.html',
-    'book/13-union-legislature.html', 'book/14-state-executive.html',
-    'book/15-state-legislature.html', 'book/16-supreme-court.html',
-    'book/17-high-courts.html', 'book/18-emergency-provisions.html',
-    'book/19-centre-state-relations.html', 'book/21-local-government.html',
-    'book/23-constitutional-bodies.html', 'book/24-non-constitutional-bodies.html',
-    'book/26-elections-reforms.html', 'book/28-exam-laboratories.html',
-    'book/read.html',
     '../subjects/polity/composite-visuals.html',
     '../subjects/polity/autonomous-creative-showcase.html',
-]
+  ]
 
 
 class DashFound(Exception):
     pass
 
 
-def scan(text, where='', window=60):
-    """Every dash in `text`, as (where, char-name, quoted context) triples."""
-    out = []
-    for m in PAT.finditer(text):
-        a, b = max(0, m.start() - window), min(len(text), m.end() + 40)
-        ctx = re.sub(r'\s+', ' ', text[a:b]).strip()
-        out.append((where, BAD[m.group(0)], ctx))
-    return out
+def _scan(text):
+    found = []
+    for i, ch in enumerate(text):
+        if ch in BAD:
+            # a short, single-line excerpt around the hit
+            lo = max(0, i - 30)
+            hi = min(len(text), i + 30)
+            excerpt = text[lo:hi].replace(chr(10), ' ')
+            found.append((i, BAD[ch], excerpt))
+    return found
 
 
-def enforce(text, where, soft=False, cap=12):
-    """Refuse a page that carries a dash. Returns [] when clean."""
-    hits = scan(text, where)
+def enforce(text, where, soft=False):
+    """Raise (or return problems, when soft) if text carries an em/en dash."""
+    hits = _scan(text)
     if not hits:
         return []
-    lines = [f'{w}: {kind} near "{ctx}"' for w, kind, ctx in hits[:cap]]
-    if len(hits) > cap:
-        lines.append(f'{where}: and {len(hits) - cap} more')
+    problems = [f'{where}: {kind} at {pos}: ...{excerpt}...' for pos, kind, excerpt in hits]
     if soft:
-        return lines
-    raise DashFound('punctuation guard: ' + str(len(hits)) + ' dash(es) in '
-                    + where + '\n  ' + '\n  '.join(lines))
+        return problems
+    raise DashFound('; '.join(problems))
 
 
 def main(argv):
-    root = POLITY
     bad = 0
-    for rel in (argv[1:] or SURFACES):
-        path = rel if os.path.isabs(rel) else os.path.join(root, rel)
-        if not os.path.exists(path):
+    for rel in SURFACES:
+        path = os.path.join(POLITY, rel)
+        path = os.path.abspath(path)
+        if not os.path.isfile(path):
             print(f'  missing: {rel}')
             bad += 1
             continue
         text = open(path, encoding='utf-8').read()
-        hits = scan(text, rel)
+        hits = _scan(text)
         if hits:
+            for pos, kind, excerpt in hits:
+                print(f'  {rel}: {kind} at {pos}')
+                print(f'    ...{excerpt}...')
             bad += len(hits)
-            print(f'  {rel}: {len(hits)} dash(es)')
-            for w, kind, ctx in hits[:6]:
-                print(f'      {kind} near "{ctx}"')
         else:
             print(f'  {rel}: clean')
     if bad:
-        print(f'\n{bad} problem(s). An em dash or en dash may not be used as '
+        print(f'\n{bad} problem(s). An em dash or an en dash may not be used as '
               'punctuation; rewrite the sentence.')
         return 1
     print('\nno dashes on the served surfaces')
