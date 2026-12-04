@@ -763,7 +763,8 @@ class Store:
             if not valid:
                 output.update(md_ready=False, status='ERROR', error='Generated MD is missing or its checksum changed. Inspect storage; regenerate a new version.')
         routes = {}
-        for page in state.get('pages', []) or []:
+        pages_raw = state.get('pages')
+        for page in (pages_raw if isinstance(pages_raw, list) else []):
             if isinstance(page, dict) and page.get('page') is not None and page.get('route'):
                 routes[page['page']] = page['route']
         for worker in workers:
