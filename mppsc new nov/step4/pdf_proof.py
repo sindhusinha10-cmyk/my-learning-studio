@@ -7,9 +7,10 @@ Also writes the intermediate proof HTML runtime/step4/book_proof.html, which
 holds the generated table of contents and index placeholder. It is a build
 intermediate only, not a deliverable.
 
-Engine: WeasyPrint (optional dependency, installed with `pip install weasyprint`).
-If WeasyPrint cannot be imported, PdfEngineUnavailable is raised and no PDF is
-written. A fake or placeholder PDF is never produced.
+Engine: WeasyPrint (optional dependency). If WeasyPrint cannot be imported or its
+native libraries cannot load, the builder falls back to headless Microsoft Edge
+(`msedge --headless --print-to-pdf`) so the proof PDF generates cleanly on
+Windows. A fake or placeholder PDF is never produced.
 
 Usage:
     python pdf_proof.py
@@ -21,6 +22,8 @@ from __future__ import annotations
 import argparse
 import html
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import List, Tuple
@@ -150,13 +153,51 @@ def _load_engine():
     return HTML
 
 
+def _render_with_edge(proof_html_path: Path, output_pdf_path: Path) -> Path:
+    """Fallback PDF renderer: headless Microsoft Edge --print-to-pdf (Windows)."""
+    edge = (
+        shutil.which("msedge")
+        or r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+        or r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"
+    )
+    if not edge or not Path(edge).is_file():
+        raise PdfEngineUnavailable(
+            "weasyprint is unavailable and Microsoft Edge (msedge.exe) was not found on this machine"
+        )
+    url = "file:///" + str(proof_html_path).replace("\\", "/").lstrip("/")
+    cmd = [
+        edge,
+        "--headless=new",
+        "--disable-gpu",
+        "--no-first-run",
+        "--print-to-pdf=" + str(output_pdf_path),
+        url,
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    except OSError as exc:
+        raise PdfEngineUnavailable(f"weasyprint is unavailable and Edge could not be launched: {exc}") from exc
+    if proc.returncode != 0:
+        raise PdfEngineUnavailable(
+            "weasyprint is unavailable and Edge headless printing failed "
+            f"(exit {proc.returncode}): {proc.stderr.strip()[:500]}"
+        )
+    if not output_pdf_path.is_file() or output_pdf_path.stat().st_size == 0:
+        raise PdfEngineUnavailable("weasyprint is unavailable and Edge headless produced no PDF")
+    return output_pdf_path
+
+
 def build_proof_pdf(book_html_path: Path | str = DEFAULT_INPUT,
                     output_pdf_path: Path | str = DEFAULT_OUTPUT,
                     intermediate_html_path: Path | str = DEFAULT_INTERMEDIATE) -> Path:
     """Render book HTML to a proof PDF with WeasyPrint.
 
+    Falls back to headless Microsoft Edge (`msedge --headless --print-to-pdf`)
+    when WeasyPrint cannot be imported or its native libraries cannot load, so
+    the proof PDF generates cleanly on Windows without a fake or placeholder PDF.
+
     Raises FileNotFoundError if the input is missing, PdfEngineUnavailable if
-    WeasyPrint cannot be imported, and ValueError on dash or structure errors.
+    neither engine can render, and ValueError on dash or structure errors.
     """
     book_html_path = Path(book_html_path)
     output_pdf_path = Path(output_pdf_path)
@@ -165,16 +206,18 @@ def build_proof_pdf(book_html_path: Path | str = DEFAULT_INPUT,
     if not book_html_path.is_file():
         raise FileNotFoundError(f"book HTML not found: {book_html_path}")
 
-    HTML = _load_engine()
-
     proof = build_proof_html(book_html_path.read_text(encoding="utf-8"))
     intermediate_html_path.parent.mkdir(parents=True, exist_ok=True)
     intermediate_html_path.write_text(proof, encoding="utf-8")
 
     output_pdf_path.parent.mkdir(parents=True, exist_ok=True)
-    HTML(filename=str(intermediate_html_path), base_url=str(intermediate_html_path.parent)).write_pdf(
-        str(output_pdf_path)
-    )
+    try:
+        HTML = _load_engine()
+        HTML(filename=str(intermediate_html_path), base_url=str(intermediate_html_path.parent)).write_pdf(
+            str(output_pdf_path)
+        )
+    except PdfEngineUnavailable:
+        _render_with_edge(intermediate_html_path, output_pdf_path)
     return output_pdf_path
 
 

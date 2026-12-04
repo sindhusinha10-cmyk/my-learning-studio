@@ -3,6 +3,7 @@ import argparse
 import base64
 from datetime import datetime, timezone
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
@@ -16,10 +17,21 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
+from email.parser import BytesParser
+from email.policy import default as email_policy
+import importlib.util
+import io
+import shutil
 from worker import atomic_json, capabilities, now
-from free_model_router import route_free_check, free_model_options
+from free_model_router import (
+    route_free_check,
+    free_model_options,
+    set_runtime_secrets,
+    clear_runtime_secrets,
+)
 from secret_vault import seal, status as vault_status, unlock, VaultError
 from ide_bridge import list_targets, dispatch
+from notes_ingest import save_stream as ingest_save_stream, ingest_text as ingest_note_text
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -103,6 +115,123 @@ def _get_step1_service():
         return Step1Service, Step1Busy
     except ImportError:
         return None, None
+
+
+def _get_step2_errors():
+    try:
+        STEP2_DIR = PROJECT / 'step2'
+        if str(STEP2_DIR) not in sys.path:
+            sys.path.insert(0, str(STEP2_DIR))
+        from step2.ai_lane import LaneAError, LaneBError
+        return LaneAError, LaneBError
+    except ImportError:
+        return ValueError, ValueError
+
+
+def _get_step3_modules():
+    try:
+        if str(PROJECT) not in sys.path:
+            sys.path.insert(0, str(PROJECT))
+        from step3 import writer as step3_writer
+        from step3.checkers.run_all import run_all_checkers as step3_run_all
+        return step3_writer, step3_run_all
+    except ImportError:
+        return None, None
+
+
+def _get_step4_modules():
+    try:
+        if str(PROJECT) not in sys.path:
+            sys.path.insert(0, str(PROJECT))
+        from step4 import assemble as step4_assemble
+        from step4 import pdf_proof as step4_pdf_proof
+        return step4_assemble, step4_pdf_proof
+    except ImportError:
+        return None, None
+
+
+def _get_step5_module():
+    try:
+        if str(PROJECT) not in sys.path:
+            sys.path.insert(0, str(PROJECT))
+        from step5 import acceptance_gate
+        return acceptance_gate
+    except ImportError:
+        return None
+
+
+def _scrub_dashes(val):
+    return str(val or '').replace('\u2014', '-').replace('\u2013', '-')
+
+
+def _chapters_from_our_data(our_data, book_id=''):
+    if isinstance(our_data, dict) and isinstance(our_data.get('chapters'), list) and our_data['chapters']:
+        return our_data['chapters']
+    if not isinstance(our_data, dict):
+        return []
+    placements = [p for p in (our_data.get('placements') or []) if isinstance(p, dict)]
+    claims = [c for c in (our_data.get('claims') or []) if isinstance(c, dict)]
+    skeleton_nodes = []
+    skel_path = PROJECT / 'runtime' / 'step1' / 'skeleton.json'
+    if skel_path.is_file():
+        try:
+            skel = json.loads(skel_path.read_text(encoding='utf-8'))
+            skeleton_nodes = [n for n in (skel.get('nodes') or []) if isinstance(n, dict)]
+        except (OSError, ValueError):
+            skeleton_nodes = []
+    node_titles = {str(n.get('id') or ''): str(n.get('title') or n.get('id') or '') for n in skeleton_nodes}
+    grouped = {}
+    order = []
+    for pl in placements:
+        nid = str(pl.get('node_id') or 'unassigned')
+        if nid not in grouped:
+            grouped[nid] = {'placements': [], 'claims': []}
+            order.append(nid)
+        grouped[nid]['placements'].append(pl)
+    for cl in claims:
+        nid = str(cl.get('node_id') or 'unassigned')
+        if nid not in grouped:
+            grouped[nid] = {'placements': [], 'claims': []}
+            order.append(nid)
+        grouped[nid]['claims'].append(cl)
+    if not order:
+        return [{
+            'chapter_id': re.sub(r'[^a-zA-Z0-9_-]', '_', str(book_id or 'chapter_1')),
+            'title': _scrub_dashes(f'Chapter Overview ({book_id or "Draft"})'),
+            'sections': [
+                {
+                    'type': 'text',
+                    'content': _scrub_dashes(
+                        f'Madhya Pradesh syllabus draft for {book_id or "book"}. '
+                        'No placements were recorded yet; review Step 2 output before Step 4 assembly.'
+                    ),
+                }
+            ],
+        }]
+    chapters = []
+    for idx, nid in enumerate(order, start=1):
+        bucket = grouped[nid]
+        title = _scrub_dashes(node_titles.get(nid) or nid or f'Chapter {idx}')
+        cid = re.sub(r'[^a-zA-Z0-9_-]', '_', f'{book_id}_{nid}' if book_id else nid)
+        sections = []
+        for pl in bucket['placements'][:20]:
+            excerpt = _scrub_dashes(pl.get('text') or pl.get('excerpt') or pl.get('snippet') or '')
+            if excerpt:
+                sections.append({'type': 'text', 'title': _scrub_dashes(pl.get('heading') or title), 'content': excerpt[:2500]})
+        for cl in bucket['claims'][:10]:
+            statement = _scrub_dashes(cl.get('statement') or cl.get('text') or '')
+            if statement:
+                sections.append({
+                    'type': 'fact_burster',
+                    'title': 'Verified Claim',
+                    'content': statement[:800],
+                    'source': _scrub_dashes(cl.get('source_id') or book_id or 'Step 2 Register'),
+                    'date': _scrub_dashes(cl.get('date') or ''),
+                })
+        if not sections:
+            sections.append({'type': 'text', 'content': _scrub_dashes(f'Notes for {title} ({book_id}).')})
+        chapters.append({'chapter_id': cid, 'title': title, 'sections': sections})
+    return chapters
 
 
 def tokenize(text):
@@ -334,6 +463,9 @@ class Store:
         # Never rerun an uncertain job after a server restart.
         self._md_ready_books = set()
         self._preconverted_cache = {'at': 0.0, 'entries': [], 'roots': (), 'count': 0}
+        self._vault_lock = Lock()
+        self._vault_secrets = {}
+        self._vault_unlocked = False
         for job in self.jobs.values():
             state = self.read(Path(job['run_dir']) / 'state.json', {})
             if state.get('md_ready') or (Path(job['run_dir']) / 'book.md').is_file():
@@ -840,7 +972,68 @@ class Store:
         except Exception:
             return dict(page_count=None, text='', error='PDF could not be read for sampling.')
 
-    def ai_diff_check(self, book_id):
+    def secrets_snapshot(self):
+        with self._vault_lock:
+            return dict(self._vault_secrets)
+
+    def vault_info(self, vault_path=None):
+        info = vault_status(vault_path or (PROJECT / 'secrets.enc'))
+        with self._vault_lock:
+            info['unlocked'] = bool(self._vault_unlocked)
+            info['unlocked_entries'] = sorted(self._vault_secrets.keys())
+        return info
+
+    def unlock_vault(self, passphrase=None, slot_answer=None, slot_id=None, vault_path=None):
+        target = vault_path or (PROJECT / 'secrets.enc')
+        entries = unlock(target, passphrase=passphrase, slot_answer=slot_answer, slot_id=slot_id)
+        with self._vault_lock:
+            self._vault_secrets = dict(entries)
+            self._vault_unlocked = True
+        set_runtime_secrets(entries)
+        return self.vault_info(target)
+
+    def lock_vault(self, vault_path=None):
+        with self._vault_lock:
+            self._vault_secrets = {}
+            self._vault_unlocked = False
+        clear_runtime_secrets()
+        return self.vault_info(vault_path)
+
+    def stage_step2_book(self, book_id):
+        """Copy latest COMPLETED Step 0 book.md and pages.json into runtime/step2/books/<book_id>/ if needed."""
+        if not isinstance(book_id, str) or not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', book_id):
+            raise ValueError('book_id is invalid')
+        target_dir = PROJECT / 'runtime' / 'step2' / 'books' / book_id
+        dst_md = target_dir / 'book.md'
+        dst_pages = target_dir / 'pages.json'
+        if dst_md.is_file() and dst_pages.is_file():
+            return True
+        best = None
+        best_stamp = ''
+        with self.lock:
+            jobs = list(self.jobs.values())
+        for job in jobs:
+            if job.get('book_id') != book_id:
+                continue
+            run_dir = Path(job.get('run_dir', ''))
+            state = self.read(run_dir / 'state.json', {})
+            if state.get('status') != 'COMPLETED':
+                continue
+            md_path = run_dir / (state.get('md_file') or 'book.md')
+            pages_path = run_dir / 'pages.json'
+            if md_path.is_file() and pages_path.is_file():
+                stamp = str(state.get('finished_at') or job.get('created_at') or '')
+                if best is None or stamp >= best_stamp:
+                    best = (md_path, pages_path)
+                    best_stamp = stamp
+        if best is None:
+            return False
+        target_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(best[0], dst_md)
+        shutil.copy2(best[1], dst_pages)
+        return True
+
+    def ai_diff_check(self, book_id, preferred=None):
         """Read-only comparison of a PDF sample with the MD through one verified free model. Never writes files."""
         if not isinstance(book_id, str) or not book_id:
             raise ValueError('book_id is required')
@@ -889,7 +1082,7 @@ class Store:
             'Markdown excerpt (first ' + str(AI_MD_EXCERPT_CHARS) + ' characters):',
             md_text[:AI_MD_EXCERPT_CHARS],
         ])
-        result = route_free_check(prompt)
+        result = route_free_check(prompt, extra_keys=self.secrets_snapshot(), preferred=preferred)
         output = dict(status=result['status'], provider=result['provider'], model_used=result['model_used'], cost_verified='free_only',
                       label='AI_DIFF_CHECK_UNVERIFIED', summary=result['summary'],
                       differences=(findings + list(result.get('differences') or []))[:40])
@@ -1032,7 +1225,7 @@ def build_handler(store):
             self.end_headers()
             return False
 
-        def output(self, code, body, mime='application/json; charset=utf-8', attachment=None):
+        def output(self, code, body, mime='application/json; charset=utf-8', attachment=None, csp=None):
             if not isinstance(body, bytes):
                 body = json.dumps(body).encode()
             self.send_response(code)
@@ -1041,7 +1234,8 @@ def build_handler(store):
             self.send_header('Cache-Control', 'no-store')
             self.send_header('X-Content-Type-Options', 'nosniff')
             self.send_header('Referrer-Policy', 'no-referrer')
-            self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'self'; base-uri 'none'")
+            default_csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'self'; base-uri 'none'"
+            self.send_header('Content-Security-Policy', csp or default_csp)
             if attachment:
                 self.send_header('Content-Disposition', 'attachment; filename="' + attachment + '"')
             self.end_headers()
@@ -1265,20 +1459,263 @@ def build_handler(store):
                     return self.output(400, {'error': str(e)})
                 except ValueError as e:
                     return self.output(400, {'error': str(e)})
+            if url.path in ('/api/step2/proposals', '/api/step2/conflicts', '/api/step2/omissions'):
+                args = parse_qs(url.query)
+                svc = _get_step2_service_instance()
+                if svc is None:
+                    return self.output(503, {'error': 'Step 2 service unavailable'})
+                _, _, GateError = _get_step2_service()
+                book_id = args.get('book_id', [''])[0]
+                try:
+                    if url.path == '/api/step2/proposals':
+                        return self.output(200, {'book_id': book_id, 'proposals': svc.get_proposals(book_id)})
+                    if url.path == '/api/step2/conflicts':
+                        return self.output(200, {'book_id': book_id, 'conflicts': svc.get_conflicts(book_id)})
+                    return self.output(200, {'book_id': book_id, 'omissions': svc.get_omissions(book_id)})
+                except (GateError, ValueError) as e:
+                    return self.output(400, {'error': str(e)})
+            if url.path == '/api/step3/state':
+                chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                checker_path = PROJECT / 'runtime' / 'step3' / 'checker_results.json'
+                step2_books_dir = PROJECT / 'runtime' / 'step2' / 'books'
+                chapters = []
+                exam_companions = set()
+                if chapters_dir.is_dir():
+                    for cp in sorted(chapters_dir.glob('*.exam_companion.html')):
+                        exam_companions.add(cp.name[:-len('.exam_companion.html')])
+                    for cp in sorted(chapters_dir.glob('*.html')):
+                        if cp.name.endswith('.exam_companion.html') or cp.is_symlink():
+                            continue
+                        stem = cp.stem
+                        st = cp.stat()
+                        chapters.append({
+                            'name': cp.name,
+                            'chapter_id': stem,
+                            'bytes': st.st_size,
+                            'updated_at': datetime.fromtimestamp(st.st_mtime, tz=timezone.utc).isoformat().replace('+00:00', 'Z'),
+                            'has_exam_companion': stem in exam_companions,
+                            'exam_companion_name': (stem + '.exam_companion.html') if stem in exam_companions else None,
+                        })
+                step2_books = []
+                if step2_books_dir.is_dir():
+                    for bdir in sorted(step2_books_dir.iterdir()):
+                        if bdir.is_dir() and (bdir / 'our_data.json').is_file():
+                            step2_books.append(bdir.name)
+                checkers = store.read(checker_path, None)
+                return self.output(200, {
+                    'chapters': chapters,
+                    'checker_results': checkers,
+                    'step2_ready_books': step2_books,
+                    'acceptance': False,
+                })
+            if url.path == '/api/step3/chapter':
+                args = parse_qs(url.query)
+                name = args.get('name', [''])[0]
+                if not re.fullmatch(r'[A-Za-z0-9_.-]+\.html', name):
+                    return self.output(400, {'error': 'Invalid chapter file name'})
+                chapters_dir = (PROJECT / 'runtime' / 'step3' / 'chapters').resolve()
+                target = (chapters_dir / name).resolve()
+                if not target.is_relative_to(chapters_dir) or target.is_symlink() or not target.is_file():
+                    return self.output(404, {'error': 'Chapter not found'})
+                raw_bytes = target.read_bytes()
+                if args.get('download') == ['1']:
+                    return self.output(200, raw_bytes, 'application/octet-stream', target.name)
+                if args.get('raw') == ['1']:
+                    return self.output(200, raw_bytes, 'text/html; charset=utf-8',
+                                       csp="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'")
+                return self.output(200, {
+                    'name': target.name,
+                    'bytes': len(raw_bytes),
+                    'html': raw_bytes.decode('utf-8', errors='replace'),
+                })
+            if url.path == '/api/step4/state':
+                chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                chapter_count = 0
+                if chapters_dir.is_dir():
+                    chapter_count = sum(1 for cp in chapters_dir.glob('*.html') if not cp.name.endswith('.exam_companion.html'))
+                book_path = PROJECT / 'runtime' / 'step4' / 'book.html'
+                pdf_path = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
+                book_info = {'exists': False, 'bytes': 0, 'sha256': None, 'updated_at': None, 'dashes_ok': True}
+                if book_path.is_file() and not book_path.is_symlink():
+                    raw = book_path.read_bytes()
+                    txt = raw.decode('utf-8', errors='replace')
+                    book_info = {
+                        'exists': True,
+                        'bytes': len(raw),
+                        'sha256': hashlib.sha256(raw).hexdigest(),
+                        'updated_at': datetime.fromtimestamp(book_path.stat().st_mtime, tz=timezone.utc).isoformat().replace('+00:00', 'Z'),
+                        'dashes_ok': ('\u2014' not in txt and '\u2013' not in txt),
+                    }
+                pdf_info = {
+                    'exists': pdf_path.is_file() and not pdf_path.is_symlink(),
+                    'bytes': pdf_path.stat().st_size if pdf_path.is_file() else 0,
+                    'updated_at': datetime.fromtimestamp(pdf_path.stat().st_mtime, tz=timezone.utc).isoformat().replace('+00:00', 'Z') if pdf_path.is_file() else None,
+                    'engine_available': importlib.util.find_spec('weasyprint') is not None,
+                }
+                return self.output(200, {'chapter_count': chapter_count, 'book': book_info, 'pdf': pdf_info})
+            if url.path == '/api/step4/book':
+                args = parse_qs(url.query)
+                book_path = PROJECT / 'runtime' / 'step4' / 'book.html'
+                if not book_path.is_file() or book_path.is_symlink():
+                    return self.output(404, {'error': 'Assembled book.html not found. Run Assemble first.'})
+                raw = book_path.read_bytes()
+                if args.get('download') == ['1']:
+                    return self.output(200, raw, 'application/octet-stream', 'book.html')
+                if args.get('raw') == ['1']:
+                    return self.output(200, raw, 'text/html; charset=utf-8',
+                                       csp="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'")
+                return self.output(200, {
+                    'exists': True,
+                    'bytes': len(raw),
+                    'sha256': hashlib.sha256(raw).hexdigest(),
+                    'html': raw.decode('utf-8', errors='replace'),
+                })
+            if url.path == '/api/step4/pdf':
+                args = parse_qs(url.query)
+                pdf_path = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
+                if not pdf_path.is_file() or pdf_path.is_symlink():
+                    return self.output(404, {'error': 'Proof PDF not found.'})
+                attachment = 'book_proof.pdf' if args.get('download') == ['1'] else None
+                return self.output(200, pdf_path.read_bytes(), 'application/pdf', attachment)
+            if url.path == '/api/step0/book-index':
+                chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                chapters = []
+                if chapters_dir.is_dir():
+                    for cp in sorted(chapters_dir.glob('*.html')):
+                        if cp.name.endswith('.exam_companion.html') or cp.is_symlink():
+                            continue
+                        st = cp.stat()
+                        chapters.append({
+                            'name': cp.name,
+                            'chapter_id': cp.stem,
+                            'bytes': st.st_size,
+                            'updated_at': datetime.fromtimestamp(st.st_mtime, tz=timezone.utc).isoformat().replace('+00:00', 'Z'),
+                        })
+                books = []
+                step2_books_dir = PROJECT / 'runtime' / 'step2' / 'books'
+                if step2_books_dir.is_dir():
+                    for bdir in sorted(step2_books_dir.iterdir()):
+                        if bdir.is_dir() and (bdir / 'our_data.json').is_file():
+                            title = bdir.name
+                            chapters_count = 0
+                            try:
+                                od = json.loads((bdir / 'our_data.json').read_text(encoding='utf-8'))
+                                if isinstance(od, dict):
+                                    title = od.get('title') or bdir.name
+                                    chapters_count = len(od.get('chapters') or [])
+                            except (OSError, ValueError):
+                                pass
+                            books.append({'book_id': bdir.name, 'title': title, 'chapters': chapters_count})
+                return self.output(200, {'books': books, 'chapters': chapters, 'updated_at': now()})
+            if url.path == '/api/step2/html':
+                args = parse_qs(url.query)
+                book_id = args.get('book_id', [''])[0]
+                if not book_id or not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', book_id):
+                    return self.output(400, {'error': 'book_id is required'})
+                svc = _get_step2_service_instance()
+                if svc is None:
+                    return self.output(503, {'error': 'Step 2 service unavailable'})
+                _, _, GateError = _get_step2_service()
+                try:
+                    state = svc.get_state(book_id)
+                    tree = svc.get_tree(book_id)
+                except GateError as e:
+                    return self.output(400, {'error': str(e)})
+                except ValueError as e:
+                    return self.output(400, {'error': str(e)})
+                nodes = (tree or {}).get('nodes', []) if isinstance(tree, dict) else []
+                rows = "".join(
+                    '<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>'.format(
+                        html.escape(str(n.get('node_id', ''))),
+                        html.escape(str(n.get('title', ''))),
+                        n.get('placement_count', 0),
+                        'conflict' if n.get('has_conflicts') else '',
+                        'gap' if n.get('gap') else '',
+                    )
+                    for n in nodes
+                )
+                html_doc = (
+                    '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+                    '<title>Step 2 Evidence - ' + html.escape(book_id) + '</title></head><body>'
+                    '<h1>Step 2 Evidence Preview - ' + html.escape(book_id) + '</h1>'
+                    '<p>Status: ' + html.escape(str(state.get('status', 'IDLE'))) +
+                    ' | Passages: ' + str(state.get('total_passages', 0)) +
+                    ' | Claims: ' + str(state.get('total_claims', 0)) +
+                    ' | Conflicts: ' + str(state.get('total_conflicts', 0)) +
+                    ' | Omissions: ' + str(state.get('total_omissions', 0)) + '</p>'
+                    '<table border="1" cellpadding="6">'
+                    '<thead><tr><th>Node</th><th>Title</th><th>Placements</th><th>Conflicts</th><th>Gaps</th></tr></thead>'
+                    '<tbody>' + rows + '</tbody></table></body></html>'
+                )
+                return self.output(200, html_doc, 'text/html; charset=utf-8')
+            if url.path == '/api/step3/revise':
+                args = parse_qs(url.query)
+                name = args.get('name', [''])[0]
+                if not name:
+                    return self.output(400, {'error': 'chapter name is required'})
+                if not re.fullmatch(r'[A-Za-z0-9_.-]+\.html', name):
+                    return self.output(400, {'error': 'Invalid chapter file name'})
+                try:
+                    from step3 import revisions as step3_revisions
+                except ImportError:
+                    return self.output(503, {'error': 'Step 3 revisions module unavailable'})
+                record = step3_revisions.load_revisions(Path(name).stem)
+                return self.output(200, {'chapter_id': Path(name).stem, 'revisions': record})
+            if url.path == '/api/step4/visual-options':
+                args = parse_qs(url.query)
+                topic = args.get('topic', [''])[0]
+                try:
+                    from step4 import visual_options as step4_visual_options
+                except ImportError:
+                    return self.output(503, {'error': 'Step 4 visual options module unavailable'})
+                if topic:
+                    return self.output(200, {
+                        'topic': topic,
+                        'options': step4_visual_options.get_visual_candidates(topic),
+                        'decision': step4_visual_options.get_decision(topic),
+                    })
+                return self.output(200, {
+                    'topics': step4_visual_options.get_all_candidates(),
+                    'decisions': step4_visual_options.load_decisions(),
+                })
+            if url.path == '/api/step5/state':
+                gate = _get_step5_module()
+                if gate is None:
+                    return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})
+                book_path = PROJECT / gate.BOOK_REL
+                book_sha = gate._sha256_file(book_path) if book_path.is_file() else None
+                manifest_results, manifest_reasons = gate._check_manifest(PROJECT)
+                checker_detail, checker_reasons = gate._check_checkers(PROJECT)
+                owner_state, owner_detail, owner_reasons = gate._check_owner(PROJECT, book_sha)
+                rejected_reasons = manifest_reasons + checker_reasons + (owner_reasons if owner_state == 'rejected' else [])
+                held_reasons = owner_reasons if owner_state == 'held' else []
+                verdict = gate.REJECTED if rejected_reasons else (gate.HELD_STEP3 if held_reasons else gate.ACCEPTED)
+                reasons = rejected_reasons or held_reasons
+                return self.output(200, {
+                    'verdict': verdict,
+                    'reasons': reasons,
+                    'book': {'path': gate.BOOK_REL, 'sha256': book_sha, 'exists': book_path.is_file()},
+                    'manifest': {'path': gate.MANIFEST_REL, 'artifacts': manifest_results, 'exists': (PROJECT / gate.MANIFEST_REL).is_file()},
+                    'checkers': checker_detail,
+                    'owner': owner_detail,
+                    'persisted_verdict': store.read(PROJECT / gate.VERDICT_REL, None),
+                })
             if url.path == '/api/ai/status':
-                # Return AI service status: models available, free/paid status, vault status
-                vault_info = vault_status()
-                model_options = free_model_options()
+                vault_info = store.vault_info() if hasattr(store, 'vault_info') else vault_status()
+                extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
+                model_options = free_model_options(extra)
+                ai_cfg = store.read(RUNTIME / 'ai_config.json', {'auto': True, 'provider': None, 'model': None})
                 return self.output(200, dict(
                     vault=vault_info,
                     models=model_options,
+                    ai_config=ai_cfg,
                     external_ai=False,
                     acceptance=False,
                     step3_status='HELD'
                 ))
             if url.path == '/api/ai-review/models':
-                # Return available models for AI review (free only)
-                model_options = free_model_options()
+                extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
+                model_options = free_model_options(extra)
                 return self.output(200, dict(
                     models=model_options.get('models', []),
                     configured=model_options.get('configured', False),
@@ -1323,11 +1760,53 @@ def build_handler(store):
                 return self.output(403, {'error': 'Invalid same-origin request token'})
             try:
                 length = int(self.headers.get('Content-Length', '0'))
-                if not 0 < length < 12000:
+                if self.path == '/api/step0/ingest':
+                    max_upload = 104857600
+                    if not 0 < length <= max_upload:
+                        return self.output(413, {'error': 'Upload size out of range (max 100 MB)'})
+                    ctype = self.headers.get('Content-Type', '')
+                    if 'multipart/form-data' not in ctype.lower():
+                        return self.output(400, {'error': 'Expected multipart/form-data upload'})
+                    raw_body = self.rfile.read(length)
+                    msg = BytesParser(policy=email_policy).parsebytes(
+                        b'Content-Type: ' + ctype.encode('latin-1', errors='replace') + b'\r\n\r\n' + raw_body
+                    )
+                    if not msg.is_multipart():
+                        return self.output(400, {'error': 'Invalid multipart payload'})
+                    subject = ''
+                    upload_filename = ''
+                    upload_bytes = None
+                    for part in msg.iter_parts():
+                        if part.get_content_disposition() != 'form-data':
+                            continue
+                        field_name = part.get_param('name', header='content-disposition')
+                        if field_name == 'subject':
+                            subject = (part.get_payload(decode=True) or b'').decode('utf-8', errors='replace').strip()
+                        elif field_name == 'file':
+                            upload_filename = part.get_filename() or 'upload.pdf'
+                            upload_bytes = part.get_payload(decode=True)
+                    if not upload_bytes:
+                        return self.output(400, {'error': 'No file was uploaded'})
+                    lower_name = upload_filename.lower()
+                    if lower_name.endswith('.md') or lower_name.endswith('.txt'):
+                        note_text = upload_bytes.decode('utf-8', errors='replace')
+                        title = Path(upload_filename).stem or 'note'
+                        res = ingest_note_text(note_text, title, subject or None, PROJECT)
+                        return self.output(200 if res.get('ok') else 400, res)
+                    res = ingest_save_stream(io.BytesIO(upload_bytes), upload_filename, subject or None, PROJECT, max_bytes=max_upload)
+                    if res.get('ok'):
+                        res['scan'] = store.scan()
+                    return self.output(200 if res.get('ok') else 400, res)
+
+                json_limit = 524288 if self.path in ('/api/step0/note', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check') else 12000
+                if not 0 < length < json_limit:
                     return self.output(413, {'error': 'Request body too large'})
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
                     raise ValueError('Expected object')
+                if self.path == '/api/step0/note':
+                    res = ingest_note_text(data.get('text', ''), data.get('title', ''), data.get('subject') or None, PROJECT)
+                    return self.output(200 if res.get('ok') else 400, res)
                 if self.path == '/api/scan':
                     return self.output(200, store.scan())
                 if self.path == '/api/check-images':
@@ -1339,7 +1818,8 @@ def build_handler(store):
                     result = store.batch_start(data.get('book_ids'), data.get('action', 'convert'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2))
                     return self.output(202, result)
                 if self.path == '/api/ai-diff-check':
-                    return self.output(200, store.ai_diff_check(data.get('book_id')))
+                    preferred = data.get('preferred_model') or data.get('model')
+                    return self.output(200, store.ai_diff_check(data.get('book_id'), preferred=preferred))
                 if self.path == '/api/queue-size':
                     return self.output(200, store.set_queue_size(data.get('size')))
                 if self.path == '/api/settings':
@@ -1450,16 +1930,59 @@ def build_handler(store):
                         return self.output(409, {'error': 'build or export already running'})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
+                if self.path == '/api/step2/run-build':
+                    svc, BusyError, GateError = _get_step2_service()
+                    if svc is None:
+                        return self.output(503, {'error': 'Step 2 service unavailable'})
+                    book_id = data.get('book_id')
+                    try:
+                        if hasattr(store, 'stage_step2_book') and isinstance(book_id, str) and book_id:
+                            store.stage_step2_book(book_id)
+                        result = svc.run_build(
+                            book_id,
+                            node_ids=data.get('node_ids') if isinstance(data.get('node_ids'), list) else None,
+                            book_ids=data.get('book_ids') if isinstance(data.get('book_ids'), list) else None,
+                        )
+                        return self.output(200, result)
+                    except GateError as e:
+                        return self.output(400, {'error': str(e)})
+                    except BusyError:
+                        return self.output(409, {'error': 'build or export already running'})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
                 if self.path == '/api/step2/ai-place':
                     svc, BusyError, GateError = _get_step2_service()
                     if svc is None:
                         return self.output(503, {'error': 'Step 2 service unavailable'})
+                    LaneAError, LaneBError = _get_step2_errors()
                     try:
-                        proposal = svc.run_ai_map(data.get('book_id'), data.get('lane'), data.get('prompt', ''))
+                        proposal = svc.run_ai_map(
+                            data.get('book_id'),
+                            data.get('lane'),
+                            data.get('prompt_text') or data.get('prompt') or '',
+                            node_excerpts=data.get('node_excerpts') if isinstance(data.get('node_excerpts'), list) else [],
+                            disclosure_approved=bool(data.get('disclosure_approved')),
+                            preferred_model=data.get('preferred_model'),
+                            node_id=str(data.get('node_id') or ''),
+                            mode=str(data.get('mode') or 'file'),
+                            target=str(data.get('target') or ''),
+                            prompt_kind=str(data.get('prompt_kind') or 'step2-placement'),
+                            note=str(data.get('note') or ''),
+                        )
                         return self.output(200, proposal)
-                    except GateError as e:
+                    except (GateError, LaneAError, LaneBError, ValueError) as e:
                         return self.output(400, {'error': str(e)})
-                    except ValueError as e:
+                if self.path == '/api/step2/apply-ai':
+                    svc, BusyError, GateError = _get_step2_service()
+                    if svc is None:
+                        return self.output(503, {'error': 'Step 2 service unavailable'})
+                    proposal_ids = data.get('proposal_ids')
+                    if not isinstance(proposal_ids, list):
+                        return self.output(400, {'error': 'proposal_ids must be a list'})
+                    try:
+                        res = svc.apply_ai_maps(data.get('book_id'), [str(x) for x in proposal_ids])
+                        return self.output(200, res)
+                    except (GateError, ValueError) as e:
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/step2/export':
                     svc, BusyError, GateError = _get_step2_service()
@@ -1497,6 +2020,226 @@ def build_handler(store):
                         return self.output(400, {'error': str(e)})
                     except Exception as e:
                         return self.output(500, {'error': 'Vault initialization failed'})
+                if self.path == '/api/vault/unlock':
+                    vault_path = PROJECT / 'secrets.enc'
+                    try:
+                        res = store.unlock_vault(
+                            passphrase=data.get('passphrase'),
+                            slot_answer=data.get('slot_answer'),
+                            slot_id=data.get('slot_id'),
+                            vault_path=vault_path,
+                        )
+                        return self.output(200, dict(res, acceptance=False, step3_status='HELD'))
+                    except VaultError as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/vault/lock':
+                    res = store.lock_vault(PROJECT / 'secrets.enc')
+                    return self.output(200, dict(res, acceptance=False, step3_status='HELD'))
+                if self.path == '/api/step3/generate':
+                    writer_mod, _ = _get_step3_modules()
+                    if writer_mod is None:
+                        return self.output(503, {'error': 'Step 3 writer unavailable'})
+                    chapter_data = data.get('chapter_data')
+                    book_id = data.get('book_id')
+                    if chapter_data is None and book_id:
+                        if not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', str(book_id)):
+                            return self.output(400, {'error': 'Invalid book_id'})
+                        our_path = PROJECT / 'runtime' / 'step2' / 'books' / str(book_id) / 'our_data.json'
+                        if not our_path.is_file():
+                            return self.output(400, {'error': 'Run Step 2 deterministic build first (our_data.json not found).'})
+                        our_data = json.loads(our_path.read_text(encoding='utf-8'))
+                        chapter_data = _chapters_from_our_data(our_data, book_id=str(book_id))
+                    if chapter_data is None:
+                        return self.output(400, {'error': 'Provide book_id or chapter_data'})
+                    out_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    written = writer_mod.write_chapters(chapter_data, out_dir=str(out_dir))
+                    checker_res = store.read(PROJECT / 'runtime' / 'step3' / 'checker_results.json', None)
+                    return self.output(200, {
+                        'ok': True,
+                        'generated': [Path(wp).name for wp in written],
+                        'checker_results': checker_res,
+                        'acceptance': False,
+                    })
+                if self.path == '/api/step3/check':
+                    _, run_all_mod = _get_step3_modules()
+                    if run_all_mod is None:
+                        return self.output(503, {'error': 'Step 3 checkers unavailable'})
+                    run_all_fn = getattr(run_all_mod, 'run_all_checkers', run_all_mod)
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    chapter_data = data.get('chapter_data') if isinstance(data.get('chapter_data'), dict) else None
+                    name = data.get('name')
+                    if name is not None:
+                        if not re.fullmatch(r'[A-Za-z0-9_.-]+\.html', str(name)):
+                            return self.output(400, {'error': 'Invalid chapter file name'})
+                        target = (chapters_dir / str(name)).resolve()
+                        if not target.is_relative_to(chapters_dir.resolve()) or not target.is_file():
+                            return self.output(404, {'error': 'Chapter not found'})
+                        res = run_all_fn(
+                            chapter_data=chapter_data or {'chapter_id': target.stem, 'title': target.stem, 'sections': [{'type': 'text', 'content': 'chapter'}]},
+                            html_path=target,
+                            runtime_dir=PROJECT / 'runtime',
+                        )
+                        return self.output(200, res)
+                    if chapter_data is not None:
+                        res = run_all_fn(chapter_data=chapter_data, runtime_dir=PROJECT / 'runtime')
+                        return self.output(200, res)
+                    html_files = [f for f in sorted(chapters_dir.glob('*.html')) if not f.name.endswith('.exam_companion.html')] if chapters_dir.is_dir() else []
+                    if not html_files:
+                        return self.output(400, {'error': 'No Step 3 chapter HTML files found. Generate chapters first.'})
+                    all_reports = []
+                    for hf in html_files:
+                        r = run_all_fn(
+                            chapter_data={'chapter_id': hf.stem, 'title': hf.stem, 'sections': [{'type': 'text', 'content': hf.read_text(encoding='utf-8')}]},
+                            html_path=hf,
+                        )
+                        r['chapter_id'] = hf.stem
+                        all_reports.append(r)
+                    merged = {}
+                    for r in all_reports:
+                        for c in r.get('checkers', []):
+                            cname = c.get('name')
+                            prev = merged.get(cname)
+                            if prev is None or (prev.get('ok') and not c.get('ok')):
+                                merged[cname] = dict(c)
+                    payload = {
+                        'ok': all(r.get('ok') for r in all_reports) and all(c.get('ok') for c in merged.values()),
+                        'checkers': list(merged.values()),
+                        'chapters': all_reports,
+                    }
+                    atomic_json(PROJECT / 'runtime' / 'step3' / 'checker_results.json', payload)
+                    return self.output(200, payload)
+                if self.path == '/api/step4/assemble':
+                    assemble_mod, _ = _get_step4_modules()
+                    if assemble_mod is None:
+                        return self.output(503, {'error': 'Step 4 assembler unavailable'})
+                    book_title = str(data.get('book_title') or 'MPPSC Book').strip()[:160] or 'MPPSC Book'
+                    if '\u2014' in book_title or '\u2013' in book_title:
+                        return self.output(400, {'error': 'book_title must not contain em-dash or en-dash'})
+                    try:
+                        out_path = assemble_mod.build_book(
+                            input_dir=PROJECT / 'runtime' / 'step3' / 'chapters',
+                            output_path=PROJECT / 'runtime' / 'step4' / 'book.html',
+                            book_title=book_title,
+                        )
+                        raw = out_path.read_bytes()
+                        return self.output(200, {
+                            'ok': True,
+                            'book_title': book_title,
+                            'bytes': len(raw),
+                            'sha256': hashlib.sha256(raw).hexdigest(),
+                        })
+                    except (FileNotFoundError, ValueError) as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step4/pdf-proof':
+                    _, pdf_mod = _get_step4_modules()
+                    if pdf_mod is None:
+                        return self.output(503, {'error': 'Step 4 PDF proof module unavailable'})
+                    try:
+                        out_pdf = pdf_mod.build_proof_pdf(
+                            book_html_path=PROJECT / 'runtime' / 'step4' / 'book.html',
+                            output_pdf_path=PROJECT / 'runtime' / 'step4' / 'book_proof.pdf',
+                            intermediate_html_path=PROJECT / 'runtime' / 'step4' / 'book_proof.html',
+                        )
+                        return self.output(200, {'ok': True, 'bytes': out_pdf.stat().st_size})
+                    except pdf_mod.PdfEngineUnavailable as e:
+                        return self.output(400, {'ok': False, 'engine_available': False, 'error': str(e)})
+                    except (FileNotFoundError, ValueError) as e:
+                        return self.output(400, {'ok': False, 'error': str(e)})
+                if self.path == '/api/step3/revise':
+                    try:
+                        from step3 import revisions as step3_revisions
+                    except ImportError:
+                        return self.output(503, {'error': 'Step 3 revisions module unavailable'})
+                    name = data.get('name') or data.get('chapter_id')
+                    if not name or not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', str(name)):
+                        return self.output(400, {'error': 'chapter_id is required'})
+                    chapter_data = data.get('chapter_data')
+                    if not isinstance(chapter_data, dict):
+                        chapter_data = {'chapter_id': str(name), 'title': str(name)}
+                    chapter_data.setdefault('chapter_id', str(name))
+                    owner_comment = str(data.get('owner_comment') or '')
+                    round_raw = data.get('round')
+                    round_no = None
+                    if round_raw is not None:
+                        try:
+                            round_no = int(round_raw)
+                        except (TypeError, ValueError):
+                            return self.output(400, {'error': 'round must be an integer between 1 and 4'})
+                    status = data.get('status', 'draft')
+                    if status not in ('draft', 'held', 'revised', 'accepted'):
+                        status = 'draft'
+                    try:
+                        result = step3_revisions.revise_chapter(
+                            chapter_id=str(name),
+                            chapter_data=chapter_data,
+                            owner_comment=owner_comment,
+                            round_no=round_no,
+                            status=status,
+                        )
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                    return self.output(200, {'ok': True, 'revision': result})
+                if self.path == '/api/step4/select-visuals':
+                    try:
+                        from step4 import visual_options as step4_visual_options
+                    except ImportError:
+                        return self.output(503, {'error': 'Step 4 visual options module unavailable'})
+                    topic_id = data.get('topic_id')
+                    if not topic_id:
+                        return self.output(400, {'error': 'topic_id is required'})
+                    selected_ids = data.get('selected_ids')
+                    comment = data.get('comment', '')
+                    mode = data.get('mode', 'pick')
+                    try:
+                        decision = step4_visual_options.select_visual_options(
+                            str(topic_id), selected_ids, str(comment or ''), mode=str(mode or 'pick')
+                        )
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                    return self.output(200, {'ok': True, 'decision': decision})
+                if self.path == '/api/step5/manifest':
+                    gate = _get_step5_module()
+                    if gate is None:
+                        return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})
+                    book_path = PROJECT / gate.BOOK_REL
+                    if not book_path.is_file():
+                        return self.output(400, {'error': 'Assemble runtime/step4/book.html before building the release manifest.'})
+                    manifest = {gate.BOOK_REL: gate._sha256_file(book_path)}
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    if chapters_dir.is_dir():
+                        for cf in sorted(chapters_dir.glob('*.html')):
+                            if cf.is_file() and not cf.is_symlink():
+                                rel = cf.resolve().relative_to(PROJECT.resolve()).as_posix()
+                                manifest[rel] = gate._sha256_file(cf)
+                    atomic_json(PROJECT / gate.MANIFEST_REL, manifest)
+                    return self.output(200, gate.evaluate(PROJECT))
+                if self.path == '/api/step5/sign-off':
+                    gate = _get_step5_module()
+                    if gate is None:
+                        return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})
+                    owner_path = PROJECT / gate.OWNER_REL
+                    if data.get('revoke') is True or data.get('action') == 'revoke':
+                        if owner_path.exists():
+                            owner_path.unlink()
+                        return self.output(200, gate.evaluate(PROJECT))
+                    signed_by = str(data.get('signed_by') or '').strip()
+                    if not signed_by or len(signed_by) > 120:
+                        return self.output(400, {'error': 'signed_by is required for explicit owner acceptance'})
+                    book_path = PROJECT / gate.BOOK_REL
+                    if not book_path.is_file():
+                        return self.output(400, {'error': 'Cannot sign acceptance before runtime/step4/book.html exists'})
+                    atomic_json(owner_path, {
+                        'status': 'signed',
+                        'artifact_sha256': gate._sha256_file(book_path),
+                        'signed_by': signed_by,
+                        'signed_at': now(),
+                    })
+                    return self.output(200, gate.evaluate(PROJECT))
+                if self.path == '/api/step5/evaluate':
+                    gate = _get_step5_module()
+                    if gate is None:
+                        return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})
+                    return self.output(200, gate.evaluate(PROJECT))
                 if self.path == '/api/ai/config':
                     # POST /api/ai/config - Configure AI provider/model settings
                     # Store configuration in runtime/ai_config.json

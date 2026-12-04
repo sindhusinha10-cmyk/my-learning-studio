@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  BookOpen, FileText, Layers, PenTool, Image, CheckCircle, 
-  Settings, Menu, X, Activity, Cpu, Lock, Unlock, Upload,
-  ChevronRight, RefreshCw, Play, AlertCircle, Check, Clock
+import {
+  BookOpen, FileText, Layers, PenTool, BookCheck, ShieldCheck,
+  Settings, Cpu, Lock, Unlock, RefreshCw
 } from 'lucide-react';
 import Step0View from './views/Step0View.jsx';
 import Step1View from './views/Step1View.jsx';
@@ -15,109 +14,172 @@ import SettingsDrawer from './components/SettingsDrawer.jsx';
 import { api, ApiContext } from './lib/api.js';
 
 const TABS = [
-  { id: 'step0', label: 'Step 0: Intake', icon: BookOpen },
-  { id: 'step1', label: 'Step 1: TOC', icon: Layers },
-  { id: 'step2', label: 'Step 2: Place', icon: FileText },
-  { id: 'step3', label: 'Step 3: Teach', icon: PenTool },
-  { id: 'step4', label: 'Step 4: Visuals', icon: Image },
-  { id: 'step5', label: 'Step 5: Final', icon: CheckCircle },
+  { id: 'step0', label: 'Step 0: Intake & OCR', icon: BookOpen },
+  { id: 'step1', label: 'Step 1: TOC & Skeleton', icon: Layers },
+  { id: 'step2', label: 'Step 2: Evidence & Place', icon: FileText },
+  { id: 'step3', label: 'Step 3: Teach & Check', icon: PenTool },
+  { id: 'step4', label: 'Step 4: Book & Proof', icon: BookCheck },
+  { id: 'step5', label: 'Step 5: Release Gate', icon: ShieldCheck },
 ];
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('step0');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [state, setState] = useState(null);
+  const [aiInfo, setAiInfo] = useState(null);
   const [aiStatus, setAiStatus] = useState({ status: 'idle', model: '', task: '' });
-  const [vaultUnlocked, setVaultUnlocked] = useState(false);
 
   const refresh = useCallback(async () => {
     try {
       const s = await api('/api/state');
       setState(s);
-    } catch (e) { console.error(e); }
+    } catch (e) {
+      console.error('Failed to load /api/state:', e);
+    }
+  }, []);
+
+  const refreshAiStatus = useCallback(async () => {
+    try {
+      const info = await api('/api/ai/status');
+      setAiInfo(info);
+    } catch (e) {
+      console.error('Failed to load /api/ai/status:', e);
+    }
   }, []);
 
   useEffect(() => {
     refresh();
+    refreshAiStatus();
     const iv = setInterval(refresh, 5000);
     return () => clearInterval(iv);
-  }, [refresh]);
+  }, [refresh, refreshAiStatus]);
 
-  const ctx = { state, refresh, aiStatus, setAiStatus, vaultUnlocked, setVaultUnlocked };
+  const vaultUnlocked = Boolean(aiInfo?.vault?.unlocked);
+  const vaultConfigured = Boolean(aiInfo?.vault?.configured);
 
-  const ActiveView = { step0: Step0View, step1: Step1View, step2: Step2View, step3: Step3View, step4: Step4View, step5: Step5View }[activeTab];
+  const ctx = {
+    state,
+    refresh,
+    aiInfo,
+    refreshAiStatus,
+    aiStatus,
+    setAiStatus,
+    vaultUnlocked,
+    activeTab,
+    setActiveTab,
+    openSettings: () => setDrawerOpen(true),
+  };
+
+  const ActiveView = {
+    step0: Step0View,
+    step1: Step1View,
+    step2: Step2View,
+    step3: Step3View,
+    step4: Step4View,
+    step5: Step5View,
+  }[activeTab];
 
   return (
     <ApiContext.Provider value={ctx}>
       <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
-        {/* Top bar */}
-        <header className="flex items-center justify-between px-6 py-3 border-b" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
-          <div className="flex items-center gap-3">
+        <header className="flex items-center justify-between gap-3 flex-wrap px-6 py-3 border-b" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
+          <div className="flex items-center gap-3 flex-wrap">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'var(--accent)' }}>
               <Cpu size={18} color="white" />
             </div>
-            <h1 className="text-lg font-semibold tracking-tight">MPPSC Factory Studio</h1>
-            <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--surface-2)', color: 'var(--muted)' }}>v1 pipeline</span>
+            <h1 className="text-lg font-semibold tracking-tight m-0">MPPSC Factory Studio</h1>
+            {state && (
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="badge badge-ok">{state.books_with_md_count || 0}/{state.total_books || 0} MDs</span>
+                {(state.running_count > 0 || state.queued_count > 0) && (
+                  <span className="badge badge-accent">
+                    {state.running_count || 0} running · {state.queued_count || 0} queued
+                  </span>
+                )}
+              </div>
+            )}
           </div>
-          <div className="flex items-center gap-4">
-            {/* AI Processing Indicator */}
+
+          <div className="flex items-center gap-3 flex-wrap">
             <AnimatePresence>
               {aiStatus.status === 'running' && (
                 <motion.div
                   initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full text-sm"
-                  style={{ background: 'rgba(99,102,241,0.15)', color: 'var(--accent-2)' }}
+                  className="flex items-center gap-2 px-3 py-1 rounded-full text-xs"
+                  style={{ background: 'rgba(99,102,241,0.18)', color: 'var(--accent-2)' }}
                 >
                   <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}>
-                    <RefreshCw size={14} />
+                    <RefreshCw size={13} />
                   </motion.div>
                   <span>{aiStatus.model || 'AI'}: {aiStatus.task || 'Processing...'}</span>
                 </motion.div>
               )}
             </AnimatePresence>
-            <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--muted)' }}>
-              {vaultUnlocked ? <Unlock size={14} color="var(--success)" /> : <Lock size={14} />}
-              <span>{vaultUnlocked ? 'AI Unlocked' : 'AI Locked'}</span>
-            </div>
-            <button onClick={() => setDrawerOpen(true)} className="p-2 rounded-lg hover:opacity-80" style={{ background: 'var(--surface-2)' }}>
-              <Settings size={18} />
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="btn"
+              style={{ padding: '5px 10px', fontSize: 12 }}
+              title="Manage encrypted secret vault"
+            >
+              {vaultUnlocked ? <Unlock size={14} color="var(--success)" /> : <Lock size={14} color={vaultConfigured ? 'var(--warn)' : 'var(--muted)'} />}
+              <span>{vaultUnlocked ? 'Vault Unlocked' : vaultConfigured ? 'Vault Locked' : 'Vault Unconfigured'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="btn"
+              aria-label="Open Settings & AI Tools"
+              title="Settings, Vault, Queue & Tests"
+              style={{ padding: '7px 10px' }}
+            >
+              <Settings size={16} />
+              <span className="hidden sm:inline">Settings</span>
             </button>
           </div>
         </header>
 
-        {/* Tab bar */}
-        <nav className="flex gap-1 px-6 py-2 border-b overflow-x-auto" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
+        <nav aria-label="Pipeline Steps" className="flex gap-1.5 px-6 py-2 border-b overflow-x-auto" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
           {TABS.map(tab => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => setActiveTab(tab.id)}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap relative"
-                style={{ color: active ? 'white' : 'var(--muted)', background: active ? 'var(--accent)' : 'transparent' }}
+                className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap relative"
+                style={{
+                  color: active ? '#fff' : 'var(--muted)',
+                  background: active ? 'var(--accent)' : 'transparent',
+                  border: 'none',
+                  cursor: 'pointer',
+                }}
               >
-                <Icon size={16} />
-                {tab.label}
-                {active && <motion.div layoutId="tab-indicator" className="absolute inset-0 rounded-lg" style={{ background: 'var(--accent)', zIndex: -1 }} />}
+                <Icon size={15} />
+                <span>{tab.label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Main content */}
         <main className="flex-1 p-6 overflow-auto">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ActiveView />
-            </motion.div>
-          </AnimatePresence>
+          <div style={{ maxWidth: 1320, margin: '0 auto' }}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.16 }}
+              >
+                <ActiveView />
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </main>
 
         <SettingsDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />

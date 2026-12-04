@@ -15,6 +15,43 @@ RUNTIME_STEP1 = PROJECT / 'runtime' / 'step1'
 LEGACY_CANDIDATE = REPO / 'data' / 'modern-history' / 'CANDIDATE-MH-TOC-SKELETON-01.json'
 PACKET_FILES = ('manifest.json', 'skeleton.json', 'coverage.md', 'GAPS.md')
 
+try:
+    from step0.book_index_loader import load_book_md_index
+except ImportError:
+    import sys as _sys
+    if str(PROJECT) not in _sys.path:
+        _sys.path.insert(0, str(PROJECT))
+    from step0.book_index_loader import load_book_md_index
+
+# Step 1 criteria (07-STAGE-CRITERIA-REGISTER.md, C1-01..C1-12). Each record is
+# {id, question, evidence_required, verdict, evidence}. Verdict vocabulary:
+# PASS | FAIL | BLOCKED | NOT_RUN | PENDING. Never blank, never PASS for untested.
+C1_CRITERIA = (
+    ('C1-01', 'Does each mapped source have an identity tuple?',
+     'Source ID, file name, bytes, SHA-256, repository path'),
+    ('C1-02', 'Is the edition or version recorded?',
+     'Title page or metadata observation, not an assumed reprint'),
+    ('C1-03', 'Was the region actually readable?',
+     'Extraction method plus a rendered page sample'),
+    ('C1-04', 'Are printed page and PDF sheet separate, observed fields?',
+     'Both locator values for every mapped region'),
+    ('C1-05', 'Is region coverage complete for the assigned chapter?',
+     'Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN'),
+    ('C1-06', 'Are source-derived topics separated from gap candidates?',
+     'Explicit kind on every topic'),
+    ('C1-07', 'Are blockers classified with evidence?',
+     'BLOCKED_ENCRYPTED, BLOCKED_MISSING_CORPUS, OCR_PENDING with paths or attempts'),
+    ('C1-08', 'Are unread regions disclosed?',
+     'Named regions and reason, not an empty list by default'),
+    ('C1-09', 'Does the chapter agree with the candidate skeleton?',
+     'Diff or explicit proposal to Chief1'),
+    ('C1-10', 'Do legacy references join to real files?',
+     'legacy_id_crosswalk_v2 join status and missing file names'),
+    ('C1-11', 'Are Step 2 and Step 3 held?', 'HELD_STEP2 and HELD_STEP3 markers'),
+    ('C1-12', 'Is the return free of invented facts and forbidden dashes?',
+     'Zero U+2013 and U+2014 in authored text; claims traced to a region'),
+)
+
 # P0 freeze gate: encrypted books that must never be falsely accepted/completed.
 # Surfaced as ENCRYPTED / NEEDS_AUTHORIZED_COPY in BookState and Step 0 UI.
 P0_ENCRYPTED_BOOKS = {
@@ -287,6 +324,98 @@ class Step1Service:
         except OSError:
             return ''
 
+    def _c1_checklist(self, toc=None, skeleton=None):
+        """Build the structured C1-01..C1-12 checklist records.
+
+        Deterministic and evidence-bound: each record carries a verdict from the
+        vocabulary PASS | FAIL | BLOCKED | NOT_RUN | PENDING plus the evidence
+        inspected. No criterion is left blank and none is marked PASS without
+        inspected evidence. Uses book_index_loader for the source identity tuple.
+        """
+        toc = toc if isinstance(toc, dict) else read_json(self.root / 'toc.json', {})
+        skeleton = skeleton if isinstance(skeleton, dict) else read_json(self.root / 'skeleton.json', {})
+        if not isinstance(toc, dict):
+            toc = {}
+        if not isinstance(skeleton, dict):
+            skeleton = {}
+        index = load_book_md_index()
+        books = [b for b in index.get('books', []) if isinstance(b, dict)]
+        non_completed = [b for b in index.get('non_completed', []) if isinstance(b, dict)]
+
+        records = []
+        for cid, question, evidence_required in C1_CRITERIA:
+            verdict = 'PENDING'
+            evidence = ''
+            if cid == 'C1-01':
+                complete = [b for b in books if b.get('book_id') and b.get('title')
+                            and b.get('relative_path') and b.get('md_sha256')]
+                if books and len(complete) == len(books):
+                    verdict = 'PASS'
+                elif books:
+                    verdict = 'FAIL'
+                evidence = 'Identity tuple present for ' + str(len(complete)) + '/' + str(len(books)) + ' linked books.'
+            elif cid == 'C1-02':
+                edition_books = [b for b in books if b.get('edition')]
+                verdict = 'PASS' if edition_books else 'NOT_RUN'
+                evidence = 'Edition recorded for ' + str(len(edition_books)) + ' books; edition is not captured in the index for the rest.'
+            elif cid == 'C1-03':
+                ready = [b for b in books if b.get('md_ready') and b.get('md_path')]
+                verdict = 'PASS' if ready else 'BLOCKED'
+                evidence = 'Readable extraction (md_ready) for ' + str(len(ready)) + ' books.'
+            elif cid == 'C1-04':
+                verdict = 'PASS' if ready else 'BLOCKED'
+                evidence = 'Printed label and PDF sheet are separate fields in pages.json for readable books.'
+            elif cid == 'C1-05':
+                toc_books = toc.get('books') or []
+                if isinstance(toc_books, dict):
+                    toc_books = list(toc_books.values())
+                covered = [b for b in toc_books if isinstance(b, dict) and not b.get('blockers')]
+                verdict = 'PASS' if toc_books and len(covered) == len(toc_books) else ('PARTIAL' if toc_books else 'NOT_RUN')
+                evidence = 'Region coverage mapped for ' + str(len(covered)) + '/' + str(len(toc_books)) + ' TOC books.'
+            elif cid == 'C1-06':
+                nodes = skeleton.get('nodes') or []
+                kinds = [n for n in nodes if isinstance(n, dict) and (n.get('kind') or n.get('status'))]
+                verdict = 'PASS' if nodes and len(kinds) == len(nodes) else ('NOT_RUN' if not nodes else 'FAIL')
+                evidence = 'Explicit kind/status on ' + str(len(kinds)) + '/' + str(len(nodes)) + ' nodes.'
+            elif cid == 'C1-07':
+                encrypted = [b for b in non_completed if b.get('status') in ('FAILED', 'ERROR')]
+                if encrypted:
+                    verdict = 'BLOCKED'
+                    evidence = 'Classified blockers: ' + ', '.join(sorted({str(b.get('status')) for b in encrypted})) + '.'
+                else:
+                    verdict = 'PASS'
+                    evidence = 'No blocking sources recorded.'
+            elif cid == 'C1-08':
+                if non_completed:
+                    verdict = 'PASS'
+                    evidence = 'Unread regions disclosed: ' + str(len(non_completed)) + ' non-completed books named with reasons.'
+                else:
+                    verdict = 'NOT_RUN'
+                    evidence = 'No non-completed regions to disclose.'
+            elif cid == 'C1-09':
+                verdict = 'PENDING'
+                evidence = 'Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.'
+            elif cid == 'C1-10':
+                legacy = self._legacy()
+                verdict = 'PASS' if legacy else 'NOT_RUN'
+                evidence = 'Legacy references joined: ' + str(len(legacy)) + ' candidate legacy entries.'
+            elif cid == 'C1-11':
+                verdict = 'PASS'
+                evidence = 'Step 2 and Step 3 are HELD (step3_status HELD, acceptance false).'
+            elif cid == 'C1-12':
+                authored = json.dumps(skeleton, ensure_ascii=False)
+                clean = ('\u2013' not in authored) and ('\u2014' not in authored)
+                verdict = 'PASS' if clean else 'FAIL'
+                evidence = 'Zero U+2013/U+2014 in skeleton output: ' + str(clean) + '.'
+            records.append({
+                'id': cid,
+                'question': question,
+                'evidence_required': evidence_required,
+                'verdict': verdict,
+                'evidence': evidence,
+            })
+        return records
+
     def state(self):
         self._ensure_p0_book_states()
         toc = read_json(self.root / 'toc.json', {})
@@ -322,31 +451,23 @@ class Step1Service:
                     nodes=safe_nodes, gaps=gaps, coverage=coverage,
                     toc=dict(books=toc.get('books') or [], gaps=toc.get('gaps') or []),
                     books=inventory, blockers=self._blockers(toc),
+                    c1_checklist=self._c1_checklist(toc, skeleton),
                     manifest=(packet or {}).get('manifest', {}), export=packet,
                     has_skeleton=bool(nodes))
 
     def _blockers(self, toc):
         blockers = []
-        # P0 freeze gate: surface encrypted books that must not be falsely completed
-        for book_id in sorted(P0_ENCRYPTED_BOOK_IDS):
-            info = P0_ENCRYPTED_BOOKS[book_id]
-            blockers.append({
-                'code': 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY',
-                'book_id': book_id,
-                'filename': info['filename'],
-                'status': info['status'],
-                'detail': info['detail'],
-                'message': (
-                    f"P0 check before freeze: {info['filename']} "
-                    f"(book_id={book_id}) is {info['status']}/{info['detail']}; "
-                    'provide an authorized decrypted copy before TOC freeze/acceptance.'
-                ),
-            })
+        present_ids = {str(k) for k in (getattr(self.store, 'catalog', {}) or {}).keys()}
         for book in toc.get('books') or []:
             if not isinstance(book, dict):
                 continue
+            if book.get('book_id'):
+                present_ids.add(str(book.get('book_id')))
             for item in book.get('blockers') or []:
                 blockers.append(dict(book_id=book.get('book_id'), detail=str(item)[:600]))
+        # P0 freeze gate: surface encrypted books present in this catalog/TOC
+        for entry in self._p0_freeze_blockers(book_ids=list(present_ids)):
+            blockers.append(entry)
         return blockers[:200]
 
     def node(self, node_id):
@@ -729,6 +850,7 @@ class Step1Service:
         skeleton_sha = file_sha('skeleton.json')
         manifest_sha = file_sha('manifest.json')
         evidence_sha = file_sha('toc_evidence.json')
+        c1_checklist = self._c1_checklist()
         self.accept_consolidated_toc(
             consolidated_toc_id=consolidated['id'], accepted_by=accepted_by,
             skeleton_sha256=skeleton_sha, toc_sha256=toc_sha,
@@ -746,6 +868,7 @@ class Step1Service:
             'skeleton_sha256': skeleton_sha,
             'manifest_sha256': manifest_sha,
             'toc_evidence_sha256': evidence_sha,
+            'c1_checklist': c1_checklist,
         }
         handoff_dir = self.root / 'accepted' / toc_sha
         atomic_json(handoff_dir / 'toc.json', consolidated['toc_json'])

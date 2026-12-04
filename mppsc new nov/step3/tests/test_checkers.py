@@ -8,6 +8,7 @@ from checkers import missing_facts
 from checkers import current_facts
 from checkers import mp_coverage
 from checkers import image_provenance
+from checkers.run_all import run_all_checkers
 
 
 def test_check_missing_facts_basic():
@@ -67,6 +68,38 @@ def test_check_image_provenance_generic_alt():
     report = image_provenance.check_image_provenance(specs)
     assert report["ok"] is False
     assert any(v["reason"] == "generic alt_text (not text-equivalent)" for v in report["violations"])
+
+
+def test_run_all_checkers_extracts_fact_texts_and_images(tmp_path):
+    data = {
+        "chapter_id": "ch_mp",
+        "title": "Madhya Pradesh Monuments",
+        "sections": [
+            {"type": "text", "content": "Sanchi stupa in Madhya Pradesh was built as of 2024 preservation."},
+            {"type": "image", "src": "https://example.org/sanchi.png", "source": "ASI", "alt_text": "Stone gateway at Sanchi", "factual_fit": "yes"},
+        ],
+    }
+    html = "<article><h1>Madhya Pradesh Monuments</h1></article><section class='exam-companion-boundary'>Notes</section>"
+    res = run_all_checkers(chapter_data=data, chapter_html=html, runtime_dir=tmp_path)
+    by_name = {c["name"]: c for c in res["checkers"]}
+    assert by_name["current_facts"]["ok"] is True
+    assert by_name["image_provenance"]["ok"] is True
+    assert by_name["mp_coverage"]["ok"] is True
+    assert by_name["missing_facts"]["ok"] is True
+    assert (tmp_path / "step3" / "checker_results.json").is_file()
+
+
+def test_run_all_checkers_catches_invalid_image_section():
+    data = {
+        "chapter_id": "ch_img_bad",
+        "title": "Madhya Pradesh",
+        "sections": [
+            {"type": "image", "src": "data:image/png;base64,abc", "source": "", "alt_text": "image", "factual_fit": "yes"},
+        ],
+    }
+    res = run_all_checkers(chapter_data=data)
+    by_name = {c["name"]: c for c in res["checkers"]}
+    assert by_name["image_provenance"]["ok"] is False
 
 
 if __name__ == "__main__":

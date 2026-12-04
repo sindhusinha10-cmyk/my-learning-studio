@@ -16,7 +16,7 @@ export async function api(path, body, isForm = false) {
   const csrf = getCsrfToken();
   if (csrf) opts.headers['X-Step0-Token'] = csrf;
   if (body !== undefined) {
-    if (isForm) {
+    if (isForm || (typeof FormData !== 'undefined' && body instanceof FormData)) {
       opts.body = body;
     } else {
       opts.headers['Content-Type'] = 'application/json';

@@ -1,64 +1,485 @@
-import React from 'react';
+import React, { useState, useEffect, useContext } from 'react';
+import {
+  RefreshCw, PenTool, CheckCircle, AlertTriangle, Download,
+  ArrowRight, Play, ShieldCheck, X, FileCode
+} from 'lucide-react';
+import { api, ApiContext } from '../lib/api.js';
 
 const EXTENDED_SCOPE = [
   {
     title: '2020-2024 + Post-2024 Current Affairs',
-    detail:
-      'Include 2020-2024 basic current affairs and post-2024-to-today comprehensive current affairs.',
+    detail: 'Include 2020-2024 basic current affairs and post-2024-to-today comprehensive current affairs.',
   },
   {
     title: 'MP Facts and MP Current Affairs',
-    detail:
-      'Include MP-related facts and MP current affairs wherever the chapter context requires local grounding.',
+    detail: 'Include MP-related facts and MP current affairs wherever chapter context requires local grounding.',
   },
   {
     title: 'SVG & 6-Part Image Blueprints',
-    detail:
-      'Design Step 3 SVG and 6-part image blueprints before Step 4 assembly.',
+    detail: 'Design Step 3 SVG and 6-part image blueprints cleanly separated from core chapter text.',
+  },
+  {
+    title: 'Section 10 Exam Companion Boundary',
+    detail: 'Strictly isolate .exam-companion-boundary / .exam_companion.html from core chapter teaching HTML.',
   },
 ];
 
-const CHECKLIST = [
-  'Explained teaching view with static, accessible HTML output.',
-  'Validation checks and missing facts surfaced before finalization.',
-  'MP coverage tracked alongside national and global context.',
-  '3-4 modification rounds completed before finalizing the chapter.',
-];
-
 export default function Step3View() {
+  const ctx = useContext(ApiContext);
+  const setActiveTab = ctx?.setActiveTab;
+
+  const [state, setState] = useState(null);
+  const [selectedBook, setSelectedBook] = useState('');
+  const [customMode, setCustomMode] = useState(false);
+  const [customJson, setCustomJson] = useState(
+    JSON.stringify({
+      chapter_id: 'ch01_sample',
+      title: 'Sample Chapter: MP Heritage',
+      summary: 'Teaching chapter overview for Madhya Pradesh culture and history.',
+      sections: [
+        { type: 'text', title: 'Core Context', content: 'Sanchi and Khajuraho in Madhya Pradesh represent UNESCO heritage traditions.' },
+        { type: 'story', title: 'Teaching Narrative', content: 'Follow factual progression across Mauryan and Chandela periods.' },
+      ],
+      exam_companion: { notes: ['Verify prelims dates against primary source tables.'] },
+    }, null, 2)
+  );
+
+  const [selectedChapter, setSelectedChapter] = useState('');
+  const [previewHtml, setPreviewHtml] = useState('');
+  const [previewBytes, setPreviewBytes] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [banner, setBanner] = useState(null);
+
+  /* Revision rounds (Round 1..4) */
+  const [revisions, setRevisions] = useState(null);
+  const [ownerComment, setOwnerComment] = useState('');
+  const [revisionRound, setRevisionRound] = useState(1);
+  const [submitting, setSubmitting] = useState(false);
+
+  const loadRevisions = async (name) => {
+    if (!name) return;
+    try {
+      const res = await api.get(`/api/step3/revise?name=${encodeURIComponent(name)}`);
+      setRevisions(res.revisions || null);
+    } catch (e) {
+      setRevisions(null);
+    }
+  };
+
+  const parseRevisionChapterData = () => {
+    if (customMode) {
+      try { return JSON.parse(customJson); } catch { return null; }
+    }
+    return { chapter_id: selectedChapter, title: selectedChapter, sections: [] };
+  };
+
+  const submitRevision = async () => {
+    if (!selectedChapter) {
+      setBanner({ type: 'warn', text: 'Select or generate a chapter first.' });
+      return;
+    }
+    const chapter_data = parseRevisionChapterData();
+    if (!chapter_data) {
+      setBanner({ type: 'error', text: 'Invalid custom chapter JSON.' });
+      return;
+    }
+    setSubmitting(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step3/revise', {
+        name: selectedChapter,
+        chapter_data,
+        owner_comment: ownerComment.trim(),
+        round: revisionRound,
+        status: 'draft',
+      });
+      setBanner({ type: 'ok', text: `Revision ${res.revision.round} (${res.revision.label}) recorded. Checkers ${res.revision.checker_results.ok ? 'passed' : 'held'}.` });
+      await loadRevisions(selectedChapter);
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const loadState = async () => {
+    setLoading(true);
+    try {
+      const st = await api.get('/api/step3/state');
+      setState(st);
+      const ready = st?.step2_ready_books || [];
+      if (ready.length && !selectedBook) setSelectedBook(ready[0]);
+      const chaps = st?.chapters || [];
+      if (chaps.length && !selectedChapter) setSelectedChapter(chaps[0].name);
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { loadState(); }, []);
+
+  useEffect(() => {
+    if (!selectedChapter) {
+      setPreviewHtml('');
+      setPreviewBytes(0);
+      return;
+    }
+    api.get(`/api/step3/chapter?name=${encodeURIComponent(selectedChapter)}`)
+      .then((res) => {
+        setPreviewHtml(res.html || '');
+        setPreviewBytes(res.bytes || 0);
+      })
+      .catch(() => {
+        setPreviewHtml('');
+        setPreviewBytes(0);
+      });
+    loadRevisions(selectedChapter);
+  }, [selectedChapter]);
+
+  const handleGenerate = async () => {
+    setLoading(true);
+    setBanner(null);
+    try {
+      let payload;
+      if (customMode) {
+        let parsed;
+        try {
+          parsed = JSON.parse(customJson);
+        } catch (err) {
+          setBanner({ type: 'error', text: 'Invalid JSON in custom chapter_data: ' + err.message });
+          setLoading(false);
+          return;
+        }
+        payload = { chapter_data: parsed };
+      } else {
+        if (!selectedBook) {
+          setBanner({ type: 'warn', text: 'Select a Step-2 built book or switch to Custom Chapter JSON.' });
+          setLoading(false);
+          return;
+        }
+        payload = { book_id: selectedBook };
+      }
+      const res = await api.post('/api/step3/generate', payload);
+      const names = res.generated || [];
+      setBanner({ type: 'ok', text: `Generated ${names.length} file(s): ${names.join(', ')}` });
+      await loadState();
+      if (names.length) setSelectedChapter(names[0]);
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRunCheckers = async (chapterName = null) => {
+    setLoading(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step3/check', chapterName ? { name: chapterName } : {});
+      setBanner({
+        type: res.ok ? 'ok' : 'warn',
+        text: res.ok
+          ? 'All Step 3 quality checkers passed!'
+          : 'Step 3 checkers completed with held/failed items. Inspect checklist below.',
+      });
+      await loadState();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const chapters = state?.chapters || [];
+  const step2ReadyBooks = state?.step2_ready_books || [];
+  const checkerResults = state?.checker_results;
+  const checkersList = checkerResults?.checkers || [];
+
   return (
-    <section style={{ padding: 24, background: 'var(--surface)', minHeight: 400 }}>
-      <header style={{ marginBottom: 20 }}>
-        <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: '0.04em', color: 'var(--muted)', textTransform: 'uppercase' }}>
-          Step 3
-        </p>
-        <h2 style={{ margin: '4px 0 8px', fontSize: 24, fontWeight: 600 }}>Teaching HTML</h2>
-        <p style={{ margin: 0, color: 'var(--muted)', maxWidth: 760 }}>
-          Build explained teaching chapters with validation checks, missing facts, MP coverage,
-          and 3-4 modification rounds before finalizing.
-        </p>
-      </header>
+    <section>
+      <div className="page-head">
+        <div>
+          <div className="eyebrow">Step 3 · Teaching HTML Generation &amp; 5-Checker Validation</div>
+          <h2 style={{ margin: '6px 0 4px', fontSize: 24, fontWeight: 700 }}>Teaching Chapters &amp; Quality Checkers</h2>
+          <p className="muted" style={{ margin: 0 }}>
+            Generate zero-script static teaching HTML chapters from Step 2 placements, validate against 5 deterministic checkers, and preview safely.
+          </p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn" onClick={loadState} disabled={loading}>
+            <RefreshCw size={14} /> Refresh
+          </button>
+          <button type="button" className="btn btn-primary" onClick={() => handleRunCheckers()} disabled={loading || chapters.length === 0}>
+            <ShieldCheck size={14} /> Run All Checkers
+          </button>
+          {chapters.length > 0 && setActiveTab && (
+            <button type="button" className="btn btn-success" onClick={() => setActiveTab('step4')}>
+              Proceed to Step 4 <ArrowRight size={14} />
+            </button>
+          )}
+        </div>
+      </div>
 
-      <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
-        <article style={{ padding: 16, border: '1px solid var(--border)', borderRadius: 12, background: 'var(--surface-2)' }}>
-          <h3 style={{ margin: '0 0 10px', fontSize: 16 }}>Step 3 Extended Scope</h3>
-          <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 10 }}>
-            {EXTENDED_SCOPE.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}:</strong> {item.detail}
-              </li>
-            ))}
-          </ul>
-        </article>
+      {banner && (
+        <div className={`alert alert-${banner.type}`} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>{banner.text}</span>
+          <button type="button" onClick={() => setBanner(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }} aria-label="Dismiss">
+            <X size={15} />
+          </button>
+        </div>
+      )}
 
-        <article style={{ padding: 16, border: '1px solid var(--border)', borderRadius: 12, background: 'var(--surface-2)' }}>
-          <h3 style={{ margin: '0 0 10px', fontSize: 16 }}>Step 3 Checklist</h3>
-          <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 10 }}>
-            {CHECKLIST.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </article>
+      {/* Generator & Checker Summary Row */}
+      <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', marginBottom: 16 }}>
+        <div className="card" style={{ padding: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <h3 style={{ margin: 0, fontSize: 16 }}><PenTool size={15} style={{ verticalAlign: 'middle', marginRight: 6 }} />Generate Chapters</h3>
+            <label style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <input type="checkbox" checked={customMode} onChange={(e) => setCustomMode(e.target.checked)} />
+              Custom JSON
+            </label>
+          </div>
+          {!customMode ? (
+            <div style={{ display: 'grid', gap: 10 }}>
+              <label style={{ fontSize: 12 }}>
+                Step 2 Built Book
+                <select className="field" value={selectedBook} onChange={(e) => setSelectedBook(e.target.value)} style={{ width: '100%', marginTop: 4 }}>
+                  <option value="">-- Select Step-2 ready book ({step2ReadyBooks.length}) --</option>
+                  {step2ReadyBooks.map((bid) => <option key={bid} value={bid}>{bid}</option>)}
+                </select>
+              </label>
+              {step2ReadyBooks.length === 0 && (
+                <div className="muted" style={{ fontSize: 12 }}>
+                  No Step-2 builds found yet. Run a Deterministic Build in Step 2 or toggle "Custom JSON" to test chapter rendering.
+                </div>
+              )}
+              <div>
+                <button type="button" className="btn btn-primary" onClick={handleGenerate} disabled={loading || !selectedBook}>
+                  <Play size={14} /> Generate Teaching HTML
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gap: 10 }}>
+              <textarea
+                className="field"
+                rows={7}
+                value={customJson}
+                onChange={(e) => setCustomJson(e.target.value)}
+                style={{ fontFamily: 'monospace', fontSize: 12, width: '100%' }}
+              />
+              <div>
+                <button type="button" className="btn btn-primary" onClick={handleGenerate} disabled={loading}>
+                  <FileCode size={14} /> Generate from JSON
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Checkers Panel */}
+        <div className="card" style={{ padding: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <h3 style={{ margin: 0, fontSize: 16 }}>Checker Results</h3>
+            {checkerResults ? (
+              <span className={`badge ${checkerResults.ok ? 'badge-ok' : 'badge-danger'}`}>
+                {checkerResults.ok ? 'ALL CHECKS PASSED' : 'HOLD / ISSUES FOUND'}
+              </span>
+            ) : (
+              <span className="badge">Not Run Yet</span>
+            )}
+          </div>
+          {checkersList.length === 0 ? (
+            <p className="muted" style={{ fontSize: 13 }}>
+              No persisted checker run found in <code>runtime/step3/checker_results.json</code>. Generate chapters and click "Run All Checkers".
+            </p>
+          ) : (
+            <div style={{ display: 'grid', gap: 8 }}>
+              {checkersList.map((chk, idx) => (
+                <div key={chk.name || idx} className="card-2" style={{ padding: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: 13 }}>{chk.name || chk.checker}</div>
+                    {chk.reason || chk.error || (chk.missing_facts?.length ? `${chk.missing_facts.length} missing` : '') ? (
+                      <div className="muted" style={{ fontSize: 11 }}>{chk.reason || chk.error || `${chk.missing_facts?.length} missing facts`}</div>
+                    ) : null}
+                  </div>
+                  <span className={`badge ${chk.ok ? 'badge-ok' : 'badge-danger'}`}>
+                    {chk.ok ? <><CheckCircle size={11} /> OK</> : <><AlertTriangle size={11} /> FAIL</>}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Chapter Explorer & Sandboxed Preview */}
+      <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'minmax(250px, 320px) 1fr', marginBottom: 16 }}>
+        <div className="card" style={{ padding: 14 }}>
+          <div style={{ fontWeight: 600, marginBottom: 10 }}>Generated Chapters ({chapters.length})</div>
+          {chapters.length === 0 ? (
+            <p className="muted" style={{ fontSize: 12 }}>No chapters generated in <code>runtime/step3/chapters</code>.</p>
+          ) : (
+            <div style={{ display: 'grid', gap: 8, maxHeight: 500, overflow: 'auto' }}>
+              {chapters.map((ch) => {
+                const active = ch.name === selectedChapter;
+                return (
+                  <div
+                    key={ch.name}
+                    className="card-2"
+                    style={{
+                      padding: 10,
+                      borderColor: active ? 'var(--accent)' : 'var(--border)',
+                      background: active ? 'rgba(99,102,241,0.14)' : 'var(--surface-2)',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSelectedChapter(ch.name)}
+                      style={{ background: 'none', border: 'none', color: 'var(--text)', fontWeight: 600, fontSize: 13, padding: 0, cursor: 'pointer', textAlign: 'left', width: '100%' }}
+                    >
+                      {ch.name}
+                    </button>
+                    <div className="muted" style={{ fontSize: 11, marginTop: 3 }}>
+                      {(ch.bytes / 1024).toFixed(1)} KB {ch.has_exam_companion ? '· +Exam Companion' : ''}
+                    </div>
+                    <div style={{ display: 'flex', gap: 6, marginTop: 6, flexWrap: 'wrap' }}>
+                      <button type="button" className="btn" style={{ padding: '3px 7px', fontSize: 11 }} onClick={() => handleRunCheckers(ch.name)}>Check</button>
+                      <a className="btn" style={{ padding: '3px 7px', fontSize: 11, textDecoration: 'none' }} href={`/api/step3/chapter?name=${encodeURIComponent(ch.name)}&download=1`} download={ch.name}>
+                        <Download size={11} /> HTML
+                      </a>
+                      {ch.has_exam_companion && ch.exam_companion_name && (
+                        <button type="button" className="btn" style={{ padding: '3px 7px', fontSize: 11 }} onClick={() => setSelectedChapter(ch.exam_companion_name)}>
+                          Companion
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="card" style={{ padding: 14, display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
+            <strong>{selectedChapter ? `Preview: ${selectedChapter} (${(previewBytes / 1024).toFixed(1)} KB)` : 'Chapter HTML Preview'}</strong>
+            {selectedChapter && (
+              <a className="btn" style={{ padding: '4px 10px', fontSize: 12, textDecoration: 'none' }} href={`/api/step3/chapter?name=${encodeURIComponent(selectedChapter)}&raw=1`} target="_blank" rel="noreferrer">
+                Open Static Tab
+              </a>
+            )}
+          </div>
+          {!previewHtml ? (
+            <div className="muted" style={{ padding: 40, textAlign: 'center', border: '1px dashed var(--border)', borderRadius: 8 }}>
+              Select or generate a chapter on the left to preview rendered teaching HTML.
+            </div>
+          ) : (
+            <iframe
+              title={selectedChapter}
+              sandbox=""
+              srcDoc={previewHtml}
+              style={{ width: '100%', height: 520, border: '1px solid var(--border)', borderRadius: 8, background: '#fff' }}
+            />
+          )}
+        </div>
+      </div>
+
+      {/* Revision Rounds (Round 1-4) */}
+      <div className="card" style={{ padding: 16, marginTop: 14 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
+          <h3 style={{ margin: 0, fontSize: 15 }}>Revision Rounds - {selectedChapter || 'Select a chapter'}</h3>
+          <span className={`badge ${revisions ? (revisions.rounds.length ? 'badge-ok' : 'badge-warn') : 'badge-warn'}`}>
+            {revisions ? revisions.rounds.length : 0} / 4 rounds
+          </span>
+        </div>
+        <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', marginBottom: 10 }}>
+          {[1, 2, 3, 4].map((n) => {
+            const roundEntry = revisions?.rounds?.find((r) => r.round === n);
+            return (
+              <div key={n} className="card-2" style={{ padding: 10, fontSize: 12, textAlign: 'center', opacity: roundEntry ? 1 : 0.45 }}>
+                <div style={{ fontWeight: 700, marginBottom: 4 }}>{'Round ' + n}</div>
+                {roundEntry ? (
+                  <>
+                    <div className={`badge ${roundEntry.status === 'accepted' ? 'badge-ok' : roundEntry.status === 'held' ? 'badge-danger' : 'badge-accent'}`} style={{ fontSize: 10, marginBottom: 4 }}>
+                      {roundEntry.status}
+                    </div>
+                    <div className="muted" style={{ fontSize: 11 }}>{(roundEntry.checker_summary?.ok ? 'checkers ok' : 'checkers held')} &middot; {roundEntry.checker_summary?.count ?? 0} checkers</div>
+                    <div className="muted" style={{ fontSize: 10, marginTop: 4 }}>{roundEntry.created_at}</div>
+                  </>
+                ) : (
+                  <div className="muted" style={{ fontSize: 11 }}>Not recorded yet</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div style={{ display: 'grid', gap: 8, gridTemplateColumns: '1fr 220px' }}>
+          <div>
+            <label style={{ display: 'block', fontSize: 12, marginBottom: 6, fontWeight: 600 }}>Owner Comment</label>
+            <textarea
+              className="field"
+              rows={3}
+              value={ownerComment}
+              onChange={(e) => setOwnerComment(e.target.value)}
+              placeholder="Owner feedback for this round (required before accepting)..."
+              style={{ width: '100%', fontSize: 12 }}
+            />
+            <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>
+              Round{' '}
+              <select className="field" value={revisionRound} onChange={(e) => setRevisionRound(Number(e.target.value))} style={{ width: 70, marginLeft: 6 }}>
+                {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{'Round ' + n}</option>)}
+              </select>
+            </div>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <button type="button" className="btn btn-primary" onClick={submitRevision} disabled={submitting || !selectedChapter || !ownerComment.trim()}>
+              {submitting ? 'Recording...' : `Submit Revision Round ${revisionRound}`}
+            </button>
+            <button type="button" className="btn" onClick={() => setRevisionRound(Math.max(1, revisionRound - 1))} disabled={submitting || revisionRound <= 1} style={{ fontSize: 11, padding: '4px 8px' }}>
+              Prev Round
+            </button>
+            <button type="button" className="btn" onClick={() => setRevisionRound(Math.min(4, revisionRound + 1))} disabled={submitting || revisionRound >= 4} style={{ fontSize: 11, padding: '4px 8px' }}>
+              Next Round
+            </button>
+          </div>
+        </div>
+        {revisions && revisions.rounds.length > 0 && (
+          <div style={{ marginTop: 10, borderTop: '1px solid var(--border)', paddingTop: 10 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Revision History</div>
+            <div style={{ display: 'grid', gap: 6, fontSize: 12 }}>
+              {[...revisions.rounds].reverse().map((r) => (
+                <div key={r.round} className="card-2" style={{ padding: 8, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontWeight: 600 }}>{r.label} &middot; {r.status}</div>
+                    {r.owner_comment ? <div className="muted" style={{ marginTop: 2 }}>&ldquo;{r.owner_comment}&rdquo;</div> : null}
+                    <div className="muted" style={{ marginTop: 2, fontSize: 11 }}>
+                      {r.created_at} &middot; {r.checker_deltas?.improved?.length ?? 0} improved / {r.checker_deltas?.regressed?.length ?? 0} regressed checkers
+                    </div>
+                  </div>
+                  <span className={`badge ${r.checker_summary?.ok ? 'badge-ok' : 'badge-danger'}`}>
+                    {r.checker_summary?.ok ? 'OK' : 'HELD'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Extended Scope Checklist */}
+      <div className="card" style={{ padding: 16 }}>
+        <h3 style={{ marginTop: 0, fontSize: 15 }}>Step 3 Extended Scope Reference</h3>
+        <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+          {EXTENDED_SCOPE.map((item) => (
+            <div key={item.title} className="card-2" style={{ padding: 10, fontSize: 12 }}>
+              <div style={{ fontWeight: 600, marginBottom: 4 }}>{item.title}</div>
+              <div className="muted">{item.detail}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

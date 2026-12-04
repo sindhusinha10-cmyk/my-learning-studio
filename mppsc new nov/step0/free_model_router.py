@@ -10,9 +10,33 @@ import json
 import os
 import random
 import re
+import threading
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+_RUNTIME_SECRETS_LOCK = threading.Lock()
+_RUNTIME_SECRETS = {}
+
+
+def set_runtime_secrets(values):
+    with _RUNTIME_SECRETS_LOCK:
+        _RUNTIME_SECRETS.clear()
+        for name, value in (values or {}).items():
+            key = str(name).strip()
+            secret = str(value or '').strip()
+            if key in KEY_ENVS and secret:
+                _RUNTIME_SECRETS[key] = secret
+
+
+def clear_runtime_secrets():
+    with _RUNTIME_SECRETS_LOCK:
+        _RUNTIME_SECRETS.clear()
+
+
+def get_runtime_secrets():
+    with _RUNTIME_SECRETS_LOCK:
+        return dict(_RUNTIME_SECRETS)
 
 SECRETS_FILE = Path(__file__).resolve().parent.parent / 'runtime' / 'secrets.env'
 KEY_ENVS = ('OPENROUTER_API_KEY', 'GROQ_API_KEY', 'GEMINI_API_KEY')
@@ -72,9 +96,12 @@ def _secrets_file_values():
 def load_keys(extra=None):
     """Return {env_name: key}. Unlocked RAM secrets win, then environment, then the secrets file."""
     keys = {}
+    runtime_keys = get_runtime_secrets()
     file_values = None
     for name in KEY_ENVS:
         value = str((extra or {}).get(name) or '').strip()
+        if not value:
+            value = str(runtime_keys.get(name) or '').strip()
         if not value:
             value = os.environ.get(name, '').strip()
         if not value:
@@ -286,9 +313,9 @@ def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
         return _completion('error', reason='Free model routing failed unexpectedly.')
 
 
-def route_free_check(prompt, extra_keys=None):
+def route_free_check(prompt, extra_keys=None, preferred=None):
     """Ask one verified free model. Never raises; returns a dict with status and reason."""
-    routed = route_free_completion(prompt, extra_keys)
+    routed = route_free_completion(prompt, extra_keys, preferred=preferred)
     if routed['status'] != 'ok':
         return _result(routed['status'], provider=routed['provider'], model_used=routed['model_used'], reason=routed['reason'])
     summary, differences = parse_reply(routed['text'])

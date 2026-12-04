@@ -1,67 +1,406 @@
-import React, { useState, useEffect } from 'react';
-import { AlertTriangle, CheckCircle, GitMerge, RefreshCw, ShieldAlert } from 'lucide-react';
-import { api } from '../lib/api.js';
+import React, { useState, useEffect, useContext, useMemo } from 'react';
+import {
+  AlertTriangle, CheckCircle, GitMerge, RefreshCw, ShieldAlert,
+  Hammer, Download, ArrowRight, Search, ChevronRight, X
+} from 'lucide-react';
+import { api, ApiContext } from '../lib/api.js';
 
 export default function Step1View() {
+  const ctx = useContext(ApiContext);
+  const setActiveTab = ctx?.setActiveTab;
+  const aiInfo = ctx?.aiInfo;
+
   const [data, setData] = useState(null);
+  const [acceptance, setAcceptance] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [err, setErr] = useState('');
-  const load = async () => { setLoading(true); setErr(''); try { setData(await api.get('/api/step1/state')); } catch(e){ setErr(e.message); } finally { setLoading(false); } };
-  useEffect(() => { load(); }, []);
-  const merge = async () => { setLoading(true); try { await api.post('/api/step1/toc/merge', {}); await load(); } catch(e){ setErr(e.message); } finally { setLoading(false); } };
-  const blockers = data?.blockers || [];
-  const p0Blockers = blockers.filter(b => b && b.code === 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY');
-  const accept = async () => {
-    if (p0Blockers.length) { setErr(p0Blockers[0].message || 'P0 check before freeze failed.'); return; }
-    if(!window.confirm('Accept consolidated TOC? This advances Station 1.')) return;
-    setLoading(true);
-    try { await api.post('/api/step1/toc/accept', {accepted_by:'Owner'}); await load(); }
-    catch(e){ setErr(e.message); }
-    finally { setLoading(false); }
+  const [banner, setBanner] = useState(null);
+
+  const [selectedBookId, setSelectedBookId] = useState('');
+  const [includeAi, setIncludeAi] = useState(false);
+  const [model, setModel] = useState('');
+  const [acceptedBy, setAcceptedBy] = useState('Owner');
+  const [nodeSearch, setNodeSearch] = useState('');
+  const [c1Done, setC1Done] = useState(new Set());
+
+  const C1_ITEMS = [
+    { id: 'C1-01', text: 'Source PDFs ingested in Step 0' },
+    { id: 'C1-02', text: 'TOC extracted for every book' },
+    { id: 'C1-03', text: 'Skeleton nodes mapped to the syllabus' },
+    { id: 'C1-04', text: 'Uncovered skeleton gaps identified' },
+    { id: 'C1-05', text: 'Review packet exported' },
+    { id: 'C1-06', text: 'Nodes checked for conflicts' },
+    { id: 'C1-07', text: 'Claims extracted per node' },
+    { id: 'C1-08', text: 'Deterministic (AI-free) build verified' },
+    { id: 'C1-09', text: 'Coverage targets met' },
+    { id: 'C1-10', text: 'TOC merged into consolidated skeleton' },
+    { id: 'C1-11', text: 'Owner / reviewer name entered' },
+    { id: 'C1-12', text: 'TOC explicitly accepted (M4 freeze gate)' },
+  ];
+
+  const toggleC1 = (id) => {
+    const next = new Set(c1Done);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    setC1Done(next);
   };
+
+  const c1DoneCount = C1_ITEMS.filter((i) => c1Done.has(i.id)).length;
+
+  const load = async () => {
+    setLoading(true);
+    try {
+      const [st, acc] = await Promise.all([
+        api.get('/api/step1/state'),
+        api.get('/api/step1/acceptance-status').catch(() => null),
+      ]);
+      setData(st);
+      setAcceptance(acc);
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { load(); }, []);
+
+  const blockers = data?.blockers || [];
+  const p0Blockers = blockers.filter((b) => b && b.code === 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY');
+  const isAccepted = Boolean(acceptance?.is_accepted || acceptance?.acceptance_status === 'ACCEPTED_M4');
+  const books = data?.books || [];
+  const nodes = data?.nodes || [];
+  const gaps = data?.gaps || [];
+  const coverage = data?.coverage || {};
+  const packetFiles = data?.export?.files || [];
+  const availableModels = aiInfo?.models?.models || [];
+
+  const filteredNodes = useMemo(() => {
+    const q = nodeSearch.trim().toLowerCase();
+    if (!q) return nodes;
+    return nodes.filter((n) => `${n.id || ''} ${n.title || ''}`.toLowerCase().includes(q));
+  }, [nodes, nodeSearch]);
+
+  const runBuild = async () => {
+    setLoading(true);
+    setBanner(null);
+    try {
+      const payload = { include_ai: includeAi };
+      if (selectedBookId) payload.book_id = selectedBookId;
+      if (includeAi && model) payload.model = model;
+      const st = await api.post('/api/step1/build', payload);
+      setData(st);
+      const acc = await api.get('/api/step1/acceptance-status').catch(() => null);
+      setAcceptance(acc);
+      setBanner({
+        type: 'ok',
+        text: `Built Step 1 skeleton: ${st.nodes?.length || 0} nodes, ${st.gaps?.length || 0} gap(s).`,
+      });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const merge = async () => {
+    setLoading(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step1/toc/merge', {});
+      setBanner({ type: 'ok', text: `Merged TOC (#${res.consolidated_id}). Review nodes & gaps, then accept.` });
+      await load();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const exportPacket = async () => {
+    setLoading(true);
+    setBanner(null);
+    try {
+      const pkt = await api.post('/api/step1/export', {});
+      setBanner({ type: 'ok', text: `Exported review packet (${(pkt.files || []).length} files).` });
+      await load();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const accept = async () => {
+    if (p0Blockers.length) {
+      setBanner({ type: 'error', text: p0Blockers[0].message || 'P0 freeze check failed.' });
+      return;
+    }
+    const actor = acceptedBy.trim();
+    if (!actor) {
+      setBanner({ type: 'warn', text: 'Enter Owner / reviewer name before accepting TOC.' });
+      return;
+    }
+    if (!window.confirm(`Record explicit acceptance by "${actor}"? This unlocks Step 2 Evidence & Placement.`)) return;
+    setLoading(true);
+    setBanner(null);
+    try {
+      await api.post('/api/step1/toc/accept', { accepted_by: actor });
+      setBanner({ type: 'ok', text: `Consolidated TOC accepted by ${actor}. Step 2 unlocked.` });
+      await load();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <section>
-      <div className='page-head'>
-        <div><div className='eyebrow'>Step 1</div><h1 style={{ margin: '8px 0 0' }}>TOC Builder</h1></div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <button className='btn' onClick={load} disabled={loading} style={btn('var(--surface-2)')}><RefreshCw size={14}/> Refresh</button>
-          <button className='btn' onClick={merge} disabled={loading} style={btn('var(--accent)')}><GitMerge size={14}/> Merge TOC</button>
-          <button className='btn' onClick={accept} disabled={loading || p0Blockers.length > 0} title={p0Blockers.length ? p0Blockers[0].message : 'Accept consolidated TOC'} style={btn(p0Blockers.length ? 'var(--surface-3, #555)' : 'var(--ok)')}><CheckCircle size={14}/> Accept TOC</button>
+      <div className="page-head">
+        <div>
+          <div className="eyebrow">Step 1 · TOC Extraction, Merge &amp; M4 Freeze Gate</div>
+          <h2 style={{ margin: '6px 0 4px', fontSize: 24, fontWeight: 700 }}>TOC &amp; Master Skeleton Builder</h2>
+          <p className="muted" style={{ margin: 0 }}>
+            Extract book TOCs, map them to the syllabus skeleton, export the review packet, and explicitly freeze TOC acceptance for Step 2.
+          </p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn" onClick={load} disabled={loading}>
+            <RefreshCw size={14} /> Refresh
+          </button>
+          {isAccepted && setActiveTab && (
+            <button type="button" className="btn btn-success" onClick={() => setActiveTab('step2')}>
+              Proceed to Step 2 <ArrowRight size={14} />
+            </button>
+          )}
         </div>
       </div>
-      {err && <div className='error'>{err}</div>}
-      {p0Blockers.length > 0 && (
-        <div className='card' style={{ padding: 16, marginBottom: 12, border: '1px solid var(--warn, #c97)', background: 'rgba(180,120,40,0.08)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, marginBottom: 8 }}>
-            <ShieldAlert size={16} /> P0 check before freeze
-          </div>
-          {p0Blockers.map((b, i) => (
-            <div key={i} className='muted' style={{ marginBottom: 6 }}>
-              <strong>{b.filename}</strong> ({b.book_id}) is <strong>{b.status} / {b.detail}</strong>. {b.message}
-            </div>
-          ))}
-          <div className='muted'>TOC freeze/acceptance is blocked until an authorized decrypted copy is provided. This book must not be falsely completed.</div>
+
+      {banner && (
+        <div className={`alert alert-${banner.type}`} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>{banner.text}</span>
+          <button type="button" onClick={() => setBanner(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }} aria-label="Dismiss">
+            <X size={15} />
+          </button>
         </div>
       )}
-      <div className='card' style={{ padding: 16 }}>
-        <h3 style={{ marginTop: 0 }}>Acceptance Status</h3>
-        <div className='muted'>{data ? `Status: ${data.acceptance_status || 'unknown'} | TOC: ${data.has_toc ? 'yes' : 'no'} | Blockers: ${blockers.length}` : 'Loading...'}</div>
-        {blockers.length > 0 && (
-          <div style={{ marginTop: 12 }}>
-            {blockers.map((b, i) => (
-              <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '8px 0', borderTop: '1px solid var(--border)' }}>
-                <AlertTriangle size={14} style={{ marginTop: 2, flexShrink: 0 }} />
-                <div className='muted' style={{ fontSize: 13 }}>
-                  {b.code ? <><strong>{b.code}</strong>{b.book_id ? ` [${b.book_id}]` : ''}: </> : null}
-                  {b.message || b.detail || JSON.stringify(b)}
+
+      {/* P0 Freeze Gate Alert */}
+      {p0Blockers.length > 0 && (
+        <div className="alert alert-warn" style={{ padding: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, marginBottom: 6 }}>
+            <ShieldAlert size={16} /> P0 Freeze Blocker Active
+          </div>
+          {p0Blockers.map((b, i) => (
+            <div key={i} style={{ fontSize: 13, marginBottom: 4 }}>
+              <strong>{b.filename}</strong> ({b.book_id}) · {b.status}/{b.detail}: {b.message}
+            </div>
+          ))}
+          <div className="muted" style={{ fontSize: 12 }}>
+            TOC acceptance remains blocked until an authorized decrypted copy replaces encrypted P0 books.
+          </div>
+        </div>
+      )}
+
+      {/* Status & Actions */}
+      <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', marginBottom: 16 }}>
+        <div className="card" style={{ padding: 16 }}>
+          <div className="muted" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Workflow Status</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
+            <span className={`badge ${isAccepted ? 'badge-ok' : 'badge-warn'}`} style={{ fontSize: 12 }}>
+              {isAccepted ? 'ACCEPTED_M4 · Step 2 Unlocked' : (acceptance?.acceptance_status || data?.acceptance_status || 'PENDING_M4_REVIEW')}
+            </span>
+          </div>
+          <div className="muted" style={{ fontSize: 12, marginTop: 8 }}>
+            {books.length} Step-0 book(s) ready · {nodes.length} skeleton node(s) · {gaps.length} gap(s) ·{' '}
+            Coverage: {coverage.nodes_covered ?? 0}/{coverage.nodes_total ?? nodes.length}
+          </div>
+          {acceptance?.accepted_by && (
+            <div style={{ fontSize: 12, marginTop: 6, color: 'var(--success)' }}>
+              Accepted by <strong>{acceptance.accepted_by}</strong> on {acceptance.accepted_at}
+            </div>
+          )}
+        </div>
+
+        {/* Step 1 Build Controls */}
+        <div className="card" style={{ padding: 16 }}>
+          <div style={{ fontWeight: 600, marginBottom: 8 }}>1. Build TOC &amp; Skeleton</div>
+          <div style={{ display: 'grid', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <select className="field" value={selectedBookId} onChange={(e) => setSelectedBookId(e.target.value)} style={{ flex: 1, minWidth: 160 }}>
+                <option value="">All completed Step-0 books ({books.length})</option>
+                {books.map((b) => (
+                  <option key={b.book_id} value={b.book_id}>{b.title || b.book_id}</option>
+                ))}
+              </select>
+            </div>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
+              <input type="checkbox" checked={includeAi} onChange={(e) => setIncludeAi(e.target.checked)} />
+              Include free AI skeleton refinement pass
+            </label>
+            {includeAi && (
+              <select className="field" value={model} onChange={(e) => setModel(e.target.value)}>
+                <option value="">Auto-select verified free model</option>
+                {availableModels.map((m) => (
+                  <option key={m.id || m.model} value={m.id || m.model}>{m.label || m.id || m.model}</option>
+                ))}
+              </select>
+            )}
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button type="button" className="btn btn-primary" onClick={runBuild} disabled={loading || books.length === 0}>
+                <Hammer size={14} /> Build Skeleton
+              </button>
+              <button type="button" className="btn" onClick={merge} disabled={loading || nodes.length === 0}>
+                <GitMerge size={14} /> Merge TOC
+              </button>
+              <button type="button" className="btn" onClick={exportPacket} disabled={loading || !data?.has_skeleton}>
+                <Download size={14} /> Export Packet
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Owner Acceptance Gate */}
+        <div className="card" style={{ padding: 16 }}>
+          <div style={{ fontWeight: 600, marginBottom: 8 }}>2. Explicit Owner Freeze Acceptance</div>
+          <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
+            Inspect nodes, gaps, and exported coverage before freezing. Never auto-accepted.
+          </div>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <input
+              type="text"
+              className="field"
+              value={acceptedBy}
+              onChange={(e) => setAcceptedBy(e.target.value)}
+              placeholder="Reviewer name"
+              style={{ flex: 1, minWidth: 120 }}
+            />
+            <button
+              type="button"
+              className="btn btn-success"
+              onClick={accept}
+              disabled={loading || p0Blockers.length > 0 || !acceptance?.has_consolidated}
+              title={!acceptance?.has_consolidated ? 'Run Build or Merge TOC first' : p0Blockers.length ? p0Blockers[0].message : 'Freeze consolidated TOC'}
+            >
+              <CheckCircle size={14} /> Accept TOC
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Packet downloads */}
+      {packetFiles.length > 0 && (
+        <div className="card" style={{ padding: 14, marginBottom: 16 }}>
+          <div style={{ fontWeight: 600, marginBottom: 8 }}>Exported Review Packet ({data?.export?.export_dir || 'runtime/step1/export'})</div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {packetFiles.map((f) => (
+              <a key={f.name} className="btn" href={f.url} download={f.name} style={{ textDecoration: 'none', fontSize: 12 }}>
+                <Download size={13} /> {f.name} ({f.bytes} B)
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Blockers & Gaps */}
+      {(blockers.length > 0 || gaps.length > 0) && (
+        <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', marginBottom: 16 }}>
+          {blockers.length > 0 && (
+            <div className="card" style={{ padding: 14 }}>
+              <h3 style={{ marginTop: 0, fontSize: 15 }}>Blockers ({blockers.length})</h3>
+              <div style={{ display: 'grid', gap: 8 }}>
+                {blockers.map((b, i) => (
+                  <div key={i} className="card-2" style={{ padding: 10, fontSize: 12 }}>
+                    <AlertTriangle size={13} style={{ verticalAlign: 'middle', color: 'var(--warn)', marginRight: 6 }} />
+                    <strong>{b.code || 'BLOCKER'}</strong>{b.book_id ? ` [${b.book_id}]` : ''}: {b.message || b.detail}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {gaps.length > 0 && (
+            <div className="card" style={{ padding: 14 }}>
+              <h3 style={{ marginTop: 0, fontSize: 15 }}>Uncovered Skeleton Gaps ({gaps.length})</h3>
+              <div style={{ maxHeight: 240, overflow: 'auto', display: 'grid', gap: 6 }}>
+                {gaps.map((g, i) => (
+                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12 }}>
+                    <strong>{g.node_id || g.id}</strong> · {g.title || g.reason || JSON.stringify(g)}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+        )}
+      {/* Skeleton Node Explorer */}
+      <div className="card" style={{ padding: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
+          <h3 style={{ margin: 0, fontSize: 16 }}>Skeleton Nodes ({filteredNodes.length} / {nodes.length})</h3>
+          <div style={{ position: 'relative' }}>
+            <Search size={14} style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)' }} />
+            <input
+              type="search"
+              className="field"
+              value={nodeSearch}
+              onChange={(e) => setNodeSearch(e.target.value)}
+              placeholder="Filter nodes..."
+              style={{ paddingLeft: 28, width: 220 }}
+            />
+          </div>
+        </div>
+        {nodes.length === 0 ? (
+          <p className="muted" style={{ margin: 0 }}>
+            {books.length === 0
+              ? 'Complete at least one book extraction in Step 0 first, then return here to build the skeleton.'
+              : 'Click "Build Skeleton" above to extract TOC headings and generate syllabus nodes.'}
+          </p>
+        ) : (
+          <div style={{ maxHeight: 420, overflow: 'auto', display: 'grid', gap: 6 }}>
+            {filteredNodes.map((n) => (
+              <div key={n.id} className="card-2" style={{ padding: '8px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                <div style={{ paddingLeft: Math.max(0, ((n.level || 1) - 1) * 16), minWidth: 0 }}>
+                  <div style={{ fontSize: 13, fontWeight: 600 }}>
+                    <ChevronRight size={13} style={{ verticalAlign: 'middle', color: 'var(--muted)' }} /> {n.title || n.id}
+                  </div>
+                  <div className="muted" style={{ fontSize: 11 }}>
+                    id: {n.id} · level {n.level || 1} · mapped sources: {(n.source_map || []).length}
+                  </div>
                 </div>
+                <span className={`badge ${n.status === 'COVERED' ? 'badge-ok' : n.status === 'AI_DRAFT' ? 'badge-accent' : 'badge-warn'}`}>
+                  {n.status || 'GAP'}
+                </span>
               </div>
             ))}
           </div>
         )}
-        {data && <pre style={{ background: 'var(--bg)', padding: 12, borderRadius: 8, overflow: 'auto', maxHeight: 420, marginTop: 12 }}>{JSON.stringify({ acceptance_status: data.acceptance_status, books: data.books?.length, blockers: data.blockers, manifest: data.manifest }, null, 2)}</pre>}
+      </div>
+
+      {/* Step 1 Checklist C1-01 .. C1-12 */}
+      <div className="card" style={{ padding: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 }}>
+          <h3 style={{ margin: 0, fontSize: 15 }}>Step 1 Checklist</h3>
+          <span className={`badge ${c1DoneCount === C1_ITEMS.length ? 'badge-ok' : 'badge-warn'}`}>
+            {c1DoneCount} / {C1_ITEMS.length}
+          </span>
+        </div>
+        <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>
+          {C1_ITEMS.map((item) => {
+            const done = c1Done.has(item.id);
+            return (
+              <label
+                key={item.id}
+                className="card-2"
+                style={{ padding: 8, display: 'flex', gap: 8, alignItems: 'center', cursor: 'pointer', fontSize: 12 }}
+                onClick={() => toggleC1(item.id)}
+              >
+                <input type="checkbox" checked={done} readOnly />
+                <div style={{ flex: 1, opacity: done ? 0.6 : 1 }}>
+                  {item.id} &middot; {item.text}
+                </div>
+              </label>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
-function btn(bg){ return { display:'inline-flex', alignItems:'center', gap:6, padding:'6px 12px', borderRadius:8, border:'1px solid var(--border)', background:bg, color:'#fff', cursor:'pointer' }; }

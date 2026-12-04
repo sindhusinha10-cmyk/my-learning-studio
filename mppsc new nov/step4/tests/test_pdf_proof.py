@@ -1,4 +1,4 @@
-"""Tests for step4 pdf_proof: missing-engine error and TOC helper."""
+"""Tests for step4 pdf_proof: engine selection, fallback behavior and TOC helper."""
 import sys
 from pathlib import Path
 
@@ -21,21 +21,39 @@ BOOK = """<!DOCTYPE html><html><head><title>Book</title></head><body>
 </body></html>"""
 
 
-def test_missing_weasyprint_raises_clear_error_and_writes_nothing(tmp_path, monkeypatch):
+def test_missing_weasyprint_falls_back_to_edge_and_writes_pdf(tmp_path, monkeypatch):
+    """Without weasyprint, headless Edge (msedge --print-to-pdf) renders the proof PDF."""
     book = tmp_path / "book.html"
     book.write_text(BOOK, encoding="utf-8")
     out_pdf = tmp_path / "proof.pdf"
     inter = tmp_path / "proof.html"
-    # A None entry in sys.modules makes "import weasyprint" raise ImportError.
     monkeypatch.setitem(sys.modules, "weasyprint", None)
+    edge = (
+        pdf_proof.shutil.which("msedge")
+        or r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+        or r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"
+    )
+    if not edge or not Path(edge).is_file():
+        pytest.skip("msedge not installed on this machine")
+    out = build_proof_pdf(book, out_pdf, inter)
+    assert out == out_pdf
+    assert out_pdf.is_file() and out_pdf.stat().st_size > 0
+    assert inter.is_file()
 
+
+def test_no_engine_at_all_raises_and_writes_nothing(tmp_path, monkeypatch):
+    """Without weasyprint and with Edge unavailable, no PDF is produced."""
+    book = tmp_path / "book.html"
+    book.write_text(BOOK, encoding="utf-8")
+    out_pdf = tmp_path / "proof.pdf"
+    inter = tmp_path / "proof.html"
+    monkeypatch.setitem(sys.modules, "weasyprint", None)
+    monkeypatch.setattr(pdf_proof.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(OSError("no edge")))
     with pytest.raises(PdfEngineUnavailable) as info:
         build_proof_pdf(book, out_pdf, inter)
-
     message = str(info.value)
-    assert "WeasyPrint is not installed" in message
-    assert "pip install weasyprint" in message
-    assert not out_pdf.exists(), "no PDF may be produced without the engine"
+    assert "weasyprint" in message.lower() or "edge" in message.lower()
+    assert not out_pdf.exists(), "no PDF may be produced without any engine"
 
 
 def test_missing_input_raises_file_not_found(tmp_path):

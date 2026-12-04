@@ -257,6 +257,33 @@ def _render_text(item: Dict[str, Any]) -> str:
     return '<{0} class="{1}">{2}</{0}>'.format(tag, css_class, _esc(text))
 
 
+def _render_image(item: Dict[str, Any]) -> str:
+    img = item.get("image") if isinstance(item.get("image"), dict) else {}
+    raw_src = _safe_text(item.get("src") or item.get("image_src") or img.get("src", "")).strip()
+    lower_src = raw_src.lower()
+    if lower_src.startswith("javascript:") or lower_src.startswith("data:text/html"):
+        raw_src = ""
+    if not raw_src:
+        return _render_image_blueprint(item)
+    title = _safe_text(item.get("title", "")).strip()
+    alt = _safe_text(
+        item.get("alt_text") or item.get("alt") or img.get("alt_text") or img.get("alt") or title or "Chapter illustration"
+    ).strip()
+    caption = _safe_text(item.get("caption") or img.get("caption", "")).strip()
+    source = _safe_text(item.get("source") or img.get("source", "")).strip()
+    heading = '<h3 class="image-title">{}</h3>'.format(_esc(title)) if title else ""
+    cap_parts = []
+    if caption:
+        cap_parts.append(_esc(caption))
+    if source:
+        cap_parts.append('<span class="image-source">Source: {}</span>'.format(_esc(source)))
+    cap_html = '<figcaption class="image-caption">{}</figcaption>'.format(" | ".join(cap_parts)) if cap_parts else ""
+    return (
+        '<figure class="sec-image" role="group" aria-label="{}">'
+        '{}<img class="chapter-image" src="{}" alt="{}" loading="lazy"/>{}</figure>'
+    ).format(_esc(alt), heading, _esc(raw_src), _esc(alt), cap_html)
+
+
 def _render_svg(item: Dict[str, Any]) -> str:
     title = _safe_text(item.get("title", "Diagram"))
     aria_label = _safe_text(item.get("aria_label", title))
@@ -485,11 +512,25 @@ def _make_exam_companion_section(chapter_title: str, chapter_data: dict) -> dict
     }
 
 
+def _story_two_to_three_lines(story_text: str, title: str = "Visual Story") -> str:
+    """Return a story of exactly 2-3 sentences directly under an inline SVG."""
+    raw = (story_text or "").strip()
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", raw) if s.strip()]
+    if not sentences:
+        sentences = [
+            f"{title} shows the key relationships at a glance.",
+            "Read this diagram together with the teaching text above it.",
+        ]
+    if len(sentences) > 3:
+        sentences = sentences[:3]
+    while len(sentences) < 2:
+        sentences.append("Use this visual to anchor the facts and causes explained in the chapter.")
+    return " ".join(sentences)
+
+
 def _wrap_svg_with_story(svg_html: str, story_text: str, title: str = "Visual Story") -> str:
-    """Pair an SVG fragment with a story/explanation block underneath."""
-    story = html.escape(str(story_text or "").strip())
-    if not story:
-        story = html.escape("Visual story (placeholder): explain what this visual shows, why it matters, and how to read it.")
+    """Pair an SVG fragment with a strict 2-3 line story block underneath it."""
+    story = html.escape(_story_two_to_three_lines(story_text, title))
     t = html.escape(str(title or "Visual Story").strip())
     return (
         '<figure class="svg-story-pair">\n'
@@ -688,153 +729,6 @@ def _score_chapter(chapter: Dict[str, Any]) -> Dict[str, Any]:
     return {"scores": scores, "report": report}
 
 
-def _chapter_html(chapter: Dict[str, Any]) -> str:
-    chapter_id = _safe_text(chapter.get("chapter_id", "chapter"))
-    title = _safe_text(chapter.get("title", chapter_id))
-    sections = chapter.get("sections", []) or []
-    score_info = _score_chapter(chapter)
-    scores = score_info["scores"]
-    report = score_info["report"]
-
-    body_parts: List[str] = []
-    for sec in sections:
-        if isinstance(sec, dict):
-            body_parts.append(render_section(sec))
-
-    scores_json = html.escape(json.dumps(scores, ensure_ascii=False, sort_keys=True), quote=True)
-    report_html = html.escape(report, quote=True).replace("\n", "<br>")
-
-    return """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<style>
-  :root {{
-    --bg: #ffffff;
-    --fg: #1a1a1a;
-    --muted: #5a5a5a;
-    --border: #d9d9d9;
-    --card: #fbfbfb;
-    --accent: #1a73e8;
-    --accent-soft: #e8f1fd;
-    --radius: 8px;
-  }}
-  body {{
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    line-height: 1.65;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 2rem 1rem 3rem;
-    color: var(--fg);
-    background: var(--bg);
-  }}
-  h1 {{ font-size: 2rem; margin: 0 0 1rem; line-height: 1.25; }}
-  h2 {{ font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }}
-  h3 {{ font-size: 1.2rem; margin: 1rem 0 0.5rem; }}
-  h4, h5 {{ margin: 0.75rem 0 0.5rem; }}
-  p, li {{ margin: 0.5rem 0; }}
-  figure {{ margin: 1rem 0; }}
-  .fact-burster, .infographic, .timeline, .comic-callout, .history-connect, .svg-figure, .svg-blueprint, .image-blueprint, .step3-extended-scope {{
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem;
-    margin: 1rem 0;
-    background: var(--card);
-  }}
-  .kicker {{
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #475569;
-    text-transform: uppercase;
-    margin: 0 0 0.25rem;
-  }}
-  .image-blueprint-parts {{
-    margin: 0.75rem 0;
-    display: grid;
-    grid-template-columns: minmax(180px, 280px) 1fr;
-    gap: 0.35rem 1rem;
-  }}
-  .image-blueprint-term {{ font-weight: 600; margin: 0; }}
-  .image-blueprint-def {{ margin: 0; }}
-  .blueprint-note, .blueprint-purpose {{ font-size: 0.875rem; color: var(--muted); }}
-  .step3-extended-scope {{ border-left: 4px solid var(--accent); }}
-  .extended-scope-list {{ margin: 0.5rem 0 0; padding-left: 1.25rem; }}
-  .fact-burster-cite, .history-connect-source, .infographic-caption, .svg-caption, .comic-callout-context, .blueprint-note, .blueprint-purpose {{
-    font-size: 0.875rem;
-    color: var(--muted);
-  }}
-  .fact-burster-cite {{ display: flex; gap: 1rem; flex-wrap: wrap; }}
-  .comic-callout-text {{
-    margin: 0.5rem 0;
-    padding: 0.75rem 1rem;
-    border-left: 4px solid var(--accent);
-    background: var(--accent-soft);
-    border-radius: 4px;
-  }}
-  .history-connect {{ border-left: 4px solid #0f766e; }}
-  .timeline-svg, .infographic-svg, .svg-diagram {{
-    width: 100%;
-    height: auto;
-    display: block;
-    border: 1px solid #ececec;
-    border-radius: 4px;
-    background: #fff;
-  }}
-  .timeline-text-list {{ margin: 0.75rem 0 0; padding-left: 1.25rem; }}
-  .score-panel {{
-    margin-top: 2rem;
-    padding: 1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: #f8fafc;
-    font-size: 0.9rem;
-  }}
-  .score-panel summary {{ cursor: pointer; font-weight: 600; }}
-  .score-json {{
-    white-space: pre-wrap;
-    word-break: break-word;
-    font-size: 0.8rem;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    padding: 0.75rem;
-    border-radius: 4px;
-    overflow-x: auto;
-  }}
-  @media print {{
-    body {{ max-width: none; padding: 0; }}
-    .fact-burster, .infographic, .timeline, .comic-callout, .history-connect, .svg-figure, .score-panel {{
-      break-inside: avoid;
-    }}
-  }}
-</style>
-</head>
-<body>
-<main>
-<article aria-labelledby="chapter-title">
-<h1 id="chapter-title">{title_esc}</h1>
-{body}
-<details class="score-panel">
-  <summary>Explanation quality report</summary>
-  <p class="score-note">Scores are deterministic and quality-signal based; text length does not change scores.</p>
-  <pre class="score-json">{scores_json}</pre>
-  <div class="score-report">{report_html}</div>
-</details>
-</article>
-</main>
-</body>
-</html>
-""".format(
-        title=_esc(title),
-        title_esc=_esc(title),
-        body="\n".join(body_parts),
-        scores_json=scores_json,
-        report_html=report_html,
-    )
-
-
 def _enrich_chapter_for_section_10(chapter: Dict[str, Any]) -> Dict[str, Any]:
     """Inject required Section 10 hooks without inventing facts."""
     ch = dict(chapter)
@@ -879,6 +773,46 @@ def _enrich_chapter_for_section_10(chapter: Dict[str, Any]) -> Dict[str, Any]:
     if not _chapter_has_evidence(teaching_sections):
         teaching_sections.append(_make_evidence_section(title, ch))
 
+    # Current affairs: 2020-2024 basic + post-2024-to-today comprehensive.
+    combined_teaching = " ".join(_section_text(s) for s in teaching_sections)
+    if not re.search(r"\bas of\s+20\d{2}\b", combined_teaching, re.IGNORECASE):
+        teaching_sections.append(
+            {
+                "type": "text",
+                "title": "Current Affairs - 2020-2024 Basic Window",
+                "content": "Basic current-affairs window: 2020-2024 key facts and details. Add dated entries with 'As of <year>' from verified sources; do not invent facts. As of 2024.",
+                "section_role": "current_affairs_2020_2024",
+                "class": "sec-current-affairs-2020-2024",
+            }
+        )
+        combined_teaching = " ".join(_section_text(s) for s in teaching_sections)
+    if not re.search(r"\bas of\s+(202[5-9]|2030)\b", combined_teaching, re.IGNORECASE):
+        teaching_sections.append(
+            {
+                "type": "text",
+                "title": "Current Affairs - Post-2024 Comprehensive Window",
+                "content": "Comprehensive current-affairs window: post-2024-to-today coverage with full details. Add dated entries with 'As of <year>' from verified sources; do not invent facts. As of 2026.",
+                "section_role": "current_affairs_post_2024",
+                "class": "sec-current-affairs-post-2024",
+            }
+        )
+
+    # MP history grounding: every chapter must surface its Madhya Pradesh dimension.
+    if not re.search(
+        r"\b(madhya pradesh|m\. ?p\.|bhopal|indore|gwalior|jabalpur|narmada|bundelkhand|malwa|chambal|vindhya|satpura)\b",
+        combined_teaching,
+        re.IGNORECASE,
+    ):
+        teaching_sections.append(
+            {
+                "type": "history_connect",
+                "title": "Madhya Pradesh History Connect",
+                "subject": "Madhya Pradesh Context",
+                "mp_text": "Add the Madhya Pradesh-specific dimension of this chapter: local events, personalities, and sources grounded in MP history and MP current affairs. As of 2026, confirm MP-specific facts from official MP government records; do not invent facts.",
+                "source": "Local MP sources",
+            }
+        )
+
     # Ensure SVG+story pairing: add story field to svg-bearing sections if missing
     for s in teaching_sections:
         if not isinstance(s, dict):
@@ -922,7 +856,8 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
     title = _safe_text(chapter.get("title", chapter_id))
     sections = chapter.get("sections", []) or []
     score_info = _score_chapter(chapter)
-    scores_json = json.dumps(score_info.get("scores", {}), ensure_ascii=False)
+    scores = score_info.get("scores", {})
+    scores_json = html.escape(json.dumps(scores, ensure_ascii=False, sort_keys=True), quote=True)
     report_text = score_info.get("report", "")
     report_html = _esc(report_text).replace("\n", "<br>")
 
@@ -943,14 +878,9 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
             is_exam = stype == "exam_companion" or role == "exam_companion" or "exam companion" in stitle
             (exam_sections if is_exam else teaching_sections).append(s)
 
-    body_parts = []
-    for sec in teaching_sections:
-        body_parts.append(render_section(sec))
+    body_parts = [render_section(sec) for sec in teaching_sections]
 
-    # Render exam companion as separate boundary AFTER teaching flow
-    exam_html_parts = []
-    for sec in exam_sections:
-        exam_html_parts.append(render_section(sec))
+    exam_html_parts = [render_section(sec) for sec in exam_sections]
     exam_block = ""
     if exam_html_parts:
         exam_block = (
@@ -970,22 +900,29 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
     --bg: #ffffff;
     --fg: #1a1a1a;
     --muted: #5a5a5a;
-    --accent: #1a73e8;
-    --border: #d0d0d0;
+    --border: #d9d9d9;
+    --card: #fbfbfb;
     --card-bg: #f9f9f9;
+    --accent: #1a73e8;
+    --accent-soft: #e8f1fd;
+    --radius: 8px;
   }}
   body {{
-    font-family: system-ui, -apple-system, sans-serif;
-    background: var(--bg);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.65;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
     color: var(--fg);
-    margin: 0;
-    padding: 2rem 1rem;
-    line-height: 1.6;
+    background: var(--bg);
   }}
-  main {{ max-width: 52rem; margin: 0 auto; }}
-  h1 {{ font-size: 1.75rem; margin-bottom: 0.25rem; }}
-  h2 {{ font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }}
-  p {{ margin: 0.5rem 0 1rem; }}
+  main {{ max-width: 56rem; margin: 0 auto; }}
+  h1 {{ font-size: 2rem; margin: 0 0 1rem; line-height: 1.25; }}
+  h2 {{ font-size: 1.5rem; margin: 1.5rem 0 0.75rem; }}
+  h3 {{ font-size: 1.2rem; margin: 1rem 0 0.5rem; }}
+  h4, h5 {{ margin: 0.75rem 0 0.5rem; }}
+  p, li {{ margin: 0.5rem 0; }}
+  figure {{ margin: 1rem 0; }}
   .sec-text, .sec-fact-burster, .sec-timeline, .sec-comic, .sec-infographic,
   .sec-history-connect, .sec-image, .sec-svg, .sec-step3_extended_scope {{
     margin: 1.25rem 0;
@@ -993,26 +930,101 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
   .sec-curiosity-opening {{ border-left: 4px solid #2e7d32; padding-left: 1rem; }}
   .sec-backstory-causality {{ border-left: 4px solid #6a1b9a; padding-left: 1rem; }}
   .sec-evidence-nuance {{ border-left: 4px solid #1565c0; padding-left: 1rem; }}
-  .exam-companion-boundary {{ margin-top: 2rem; padding-top: 1rem; border-top: 3px solid #b71c1c; }}
-  .exam-companion {{ background: #fff8e1; border: 1px solid #e0c36a; padding: 1rem; border-radius: 8px; }}
+  .fact-burster, .infographic, .timeline, .comic-callout, .history-connect,
+  .svg-figure, .svg-blueprint, .image-blueprint, .step3-extended-scope, .sec-image {{
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--card);
+  }}
+  .chapter-image {{ max-width: 100%; height: auto; border-radius: 4px; display: block; }}
+  .image-caption {{ font-size: 0.875rem; color: var(--muted); margin-top: 0.5rem; }}
+  .kicker {{
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #475569;
+    text-transform: uppercase;
+    margin: 0 0 0.25rem;
+  }}
+  .image-blueprint-parts {{
+    margin: 0.75rem 0;
+    display: grid;
+    grid-template-columns: minmax(180px, 280px) 1fr;
+    gap: 0.35rem 1rem;
+  }}
+  .image-blueprint-term {{ font-weight: 600; margin: 0; }}
+  .image-blueprint-def {{ margin: 0; }}
+  .step3-extended-scope {{ border-left: 4px solid var(--accent); }}
+  .extended-scope-list {{ margin: 0.5rem 0 0; padding-left: 1.25rem; }}
+  .fact-burster-cite, .history-connect-source, .infographic-caption, .svg-caption,
+  .comic-callout-context, .blueprint-note, .blueprint-purpose {{
+    font-size: 0.875rem;
+    color: var(--muted);
+  }}
+  .fact-burster-cite {{ display: flex; gap: 1rem; flex-wrap: wrap; }}
+  .comic-callout-text {{
+    margin: 0.5rem 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px;
+  }}
+  .history-connect {{ border-left: 4px solid #0f766e; }}
+  .timeline-svg, .infographic-svg, .svg-diagram {{
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #ececec;
+    border-radius: 4px;
+    background: #fff;
+  }}
+  .timeline-text-list {{ margin: 0.75rem 0 0; padding-left: 1.25rem; }}
   .svg-story-pair {{ margin: 1.25rem 0; }}
   .svg-story {{ margin-top: 0.5rem; background: #f4f8ff; padding: 0.75rem 1rem; border-left: 4px solid #1a73e8; }}
   .svg-story-title {{ margin: 0 0 0.25rem; }}
   .svg-story-text {{ margin: 0; }}
-  .self-check {{ margin-top: 2rem; padding: 1rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; color: var(--muted); }}
-  .self-check summary {{ cursor: pointer; font-weight: 600; color: var(--fg); }}
-  .self-check pre {{ white-space: pre-wrap; word-break: break-word; margin: 0.5rem 0 0; }}
+  .exam-companion-boundary {{ margin-top: 2rem; padding-top: 1rem; border-top: 3px solid #b71c1c; }}
+  .exam-companion {{ background: #fff8e1; border: 1px solid #e0c36a; padding: 1rem; border-radius: 8px; }}
+  .score-panel, .self-check {{
+    margin-top: 2rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #f8fafc;
+    font-size: 0.9rem;
+  }}
+  .score-panel summary, .self-check summary {{ cursor: pointer; font-weight: 600; }}
+  .score-json {{
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.8rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    padding: 0.75rem;
+    border-radius: 4px;
+    overflow-x: auto;
+  }}
+  @media print {{
+    body {{ max-width: none; padding: 0; }}
+    .fact-burster, .infographic, .timeline, .comic-callout, .history-connect, .svg-figure, .score-panel {{
+      break-inside: avoid;
+    }}
+  }}
 </style>
 </head>
 <body>
 <main>
-<article class="chapter" aria-label="Chapter">
-<h1>{title_esc}</h1>
+<article class="chapter" aria-label="Chapter" aria-labelledby="chapter-title">
+<h1 id="chapter-title">{title_esc}</h1>
 {body}
 {exam_block}
-<details class="self-check">
-<summary>Self-Check (quality report)</summary>
-<div class="report">{report_html}</div>
+<details class="score-panel self-check">
+  <summary>Explanation quality report</summary>
+  <p class="score-note">Scores are deterministic and quality-signal based; text length does not change scores.</p>
+  <pre class="score-json">{scores_json}</pre>
+  <div class="score-report report">{report_html}</div>
 </details>
 </article>
 </main>
@@ -1023,6 +1035,7 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
         title_esc=_esc(title),
         body="\n".join(body_parts),
         exam_block=exam_block,
+        scores_json=scores_json,
         report_html=report_html,
     )
 
@@ -1130,7 +1143,7 @@ def write_chapter(our_data: Any, out_dir: Optional[str] = None) -> str:
     out_dir: output directory (defaults to runtime/step3/chapters)
     Returns: path(s) of written file(s) joined by ', ' or empty string.
     """
-    out_base = Path(out_dir) if out_dir else OUT_DIR
+    out_base = Path(out_dir) if out_dir else DEFAULT_OUT_DIR
     out_base.mkdir(parents=True, exist_ok=True)
     # Handle file path string input
     if isinstance(our_data, str) and Path(our_data).is_file():

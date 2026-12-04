@@ -80,14 +80,12 @@ def test_write_chapter_score_integration(tmp_path):
     assert "Explanation quality report" in html
     assert "score-json" in html
     assert "score-report" in html
-    # Scores should be present as JSON (at minimum an object)
     import re, html as html_mod
     m = re.search(r'<pre class="score-json">(.*?)</pre>', html, re.DOTALL)
     assert m, "score-json pre not found"
     payload = html_mod.unescape(m.group(1).strip())
     parsed = json.loads(payload)
     assert isinstance(parsed, dict)
-    # With rich data, we should get dimension keys
     expected_dims = {
         "conceptual_clarity", "causal_depth", "learner_question_coverage",
         "svg_accuracy", "image_captioning", "teaching_style",
@@ -107,6 +105,42 @@ def test_write_chapter_all_asset_types(tmp_path):
     assert "history-connect" in html
     assert "Narmada river valley" in html
     assert "Check for understanding" in html
+
+
+def test_render_image_section_safe_and_blueprint():
+    safe_img = render_section({
+        "type": "image",
+        "title": "Sanchi Torana",
+        "src": "https://example.org/sanchi.png",
+        "alt_text": "Northern gateway at Sanchi",
+        "caption": "Built in 1st century BCE",
+    })
+    assert "<img" in safe_img
+    assert "https://example.org/sanchi.png" in safe_img
+    assert "Northern gateway at Sanchi" in safe_img
+
+    unsafe_img = render_section({
+        "type": "image",
+        "title": "Blocked",
+        "src": "javascript:alert(1)",
+        "alt_text": "Blocked image",
+    })
+    assert "javascript:" not in unsafe_img
+    assert "<img" not in unsafe_img
+
+
+def test_write_chapter_preserves_exam_companion_boundary(tmp_path):
+    data = {
+        **_sample_data("With Companion"),
+        "chapter_id": "ch_comp",
+        "exam_companion": {"notes": ["Verify prelims facts."]},
+    }
+    out = write_chapter(data, out_dir=str(tmp_path))
+    assert (tmp_path / "ch_comp.html").is_file()
+    assert (tmp_path / "ch_comp.exam_companion.html").is_file()
+    html = (tmp_path / "ch_comp.html").read_text(encoding="utf-8")
+    assert "exam-companion-boundary" in html
+    assert "score-panel" in html
 
 
 def test_write_chapters_wrapper(tmp_path):

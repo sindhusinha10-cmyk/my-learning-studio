@@ -69,14 +69,20 @@ def list_targets():
 def _context(store, book_id, node_id, note):
     values = {}
     if book_id:
-        book = store.catalog.get(book_id)
-        if not book:
-            raise ValueError('Unknown book id')
-        values.update(BOOK_ID=book_id, BOOK_TITLE=_clean(book.get('title'), 300),
-                      MD_FILE=_clean(book.get('relative_path'), 300), PAGE_COUNT=str(book.get('pages') or ''))
+        if store is not None:
+            book = (getattr(store, 'catalog', None) or {}).get(book_id)
+            if not book:
+                raise ValueError('Unknown book id')
+            values.update(BOOK_ID=book_id, BOOK_TITLE=_clean(book.get('title'), 300),
+                          MD_FILE=_clean(book.get('relative_path'), 300), PAGE_COUNT=str(book.get('pages') or ''))
+        else:
+            values.update(BOOK_ID=book_id)
     if node_id:
-        node = store.step1().node(node_id)
-        values['TOC_SEED'] = _clean(json.dumps(node, ensure_ascii=False, sort_keys=True), 4000)
+        if store is not None and hasattr(store, 'step1'):
+            node = store.step1().node(node_id)
+            values['TOC_SEED'] = _clean(json.dumps(node, ensure_ascii=False, sort_keys=True), 4000)
+        else:
+            values['TOC_SEED'] = _clean(node_id, 200)
     if note:
         values['DETERMINISTIC_FINDINGS'] = _clean(note, MAX_NOTE)
     return values

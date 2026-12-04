@@ -180,6 +180,8 @@ class _HTMLProbe(HTMLParser):
     def handle_data(self, data: str) -> None:
         if not data:
             return
+        if any(s["tag"] in {"style", "script", "head", "noscript"} for s in self._stack):
+            return
         self._text_chunks.append(data)
         # attach to current heading if inside one
         for i in range(len(self._stack) - 1, -1, -1):

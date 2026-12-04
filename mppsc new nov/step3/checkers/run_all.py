@@ -53,27 +53,59 @@ def run_all_checkers(
         except Exception:
             chapter_html = chapter_html or ""
 
-    # Build text for mp_coverage
+    # Build text for mp_coverage and current_facts, plus image specs for image_provenance.
     text_parts: list[str] = []
+    fact_texts: list[str] = []
+    image_specs: list[dict[str, Any]] = []
+
     for k in ("title", "summary", "content", "text", "html"):
         v = chapter_data.get(k)
         if isinstance(v, str) and v.strip():
             text_parts.append(v)
+            if k != "html":
+                fact_texts.append(v.strip())
     if isinstance(chapter_html, str) and chapter_html.strip():
         text_parts.append(chapter_html)
+
+    if isinstance(chapter_data.get("image"), dict):
+        image_specs.append(chapter_data["image"])
+    for key in ("images", "image_specs"):
+        raw_imgs = chapter_data.get(key)
+        if isinstance(raw_imgs, list):
+            for item in raw_imgs:
+                if isinstance(item, dict):
+                    image_specs.append(item)
+
     sections = chapter_data.get("sections")
     if isinstance(sections, list):
         for s in sections:
-            if isinstance(s, dict):
-                for k in ("title", "content", "text", "body", "summary", "caption", "story"):
-                    v = s.get(k)
-                    if isinstance(v, str) and v.strip():
-                        text_parts.append(v)
+            if not isinstance(s, dict):
+                continue
+            for k in ("title", "content", "text", "body", "summary", "caption", "story", "mp_text", "context"):
+                v = s.get(k)
+                if isinstance(v, str) and v.strip():
+                    text_parts.append(v)
+                    fact_texts.append(v.strip())
+            if isinstance(s.get("points"), list):
+                for pt in s["points"]:
+                    if isinstance(pt, str) and pt.strip():
+                        text_parts.append(pt)
+                        fact_texts.append(pt.strip())
+            if isinstance(s.get("image"), dict):
+                image_specs.append(s["image"])
+            elif str(s.get("type", "")).lower().strip() == "image" or s.get("image_src") or s.get("src"):
+                image_specs.append({
+                    "source": s.get("source") or "",
+                    "alt_text": s.get("alt_text") or s.get("alt") or "",
+                    "caption": s.get("caption") or "",
+                    "factual_fit": s.get("factual_fit") or "",
+                })
     combined_text = "\n".join(text_parts)
 
     # mp_text may be nested
     if isinstance(chapter_data.get("mp_text"), str) and chapter_data["mp_text"].strip():
         combined_text = combined_text + "\n" + chapter_data["mp_text"]
+        fact_texts.append(chapter_data["mp_text"].strip())
 
     results: list[dict[str, Any]] = []
 
@@ -86,7 +118,7 @@ def run_all_checkers(
 
     # current_facts
     try:
-        r = check_current_facts(chapter_data)
+        r = check_current_facts(fact_texts)
     except Exception as e:
         r = {"ok": False, "error": str(e)}
     results.append(_as_dict(r, "current_facts"))
@@ -100,7 +132,7 @@ def run_all_checkers(
 
     # image_provenance
     try:
-        r = check_image_provenance(chapter_data)
+        r = check_image_provenance(image_specs)
     except Exception as e:
         r = {"ok": False, "error": str(e)}
     results.append(_as_dict(r, "image_provenance"))
@@ -168,8 +200,9 @@ def main() -> int:
         output_path=args.output,
     )
     print(json.dumps(payload, ensure_ascii=False, indent=2))
-    return 0 if payload["ok"] else 1
+    return 0 if payload.get("ok") else 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    sys.exit(main())

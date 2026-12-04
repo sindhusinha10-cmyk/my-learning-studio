@@ -744,3 +744,106 @@ def write_chapter_markdown(our_data: dict, output_path: Path) -> None:
     lines.append('')
 
     output.write_text('\n'.join(lines), encoding='utf-8', newline='\n')
+
+
+def _html_escape(text) -> str:
+    """Escape text for safe HTML embedding (quotes included)."""
+    value = '' if text is None else str(text)
+    return (value.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+            .replace('"', '&quot;').replace("'", '&#39;'))
+
+
+def render_ourdata_html(our_data: dict) -> str:
+    """Render our_data.json as a self-contained, static HTML document.
+
+    The output is deterministic, needs no JavaScript, and preserves every
+    quoted passage verbatim inside <pre> blocks. All dynamic text is escaped.
+    Only ASCII hyphens appear in the authored template; no en-dash or em-dash
+    characters are introduced.
+    """
+    counts = our_data.get('counts', {}) if isinstance(our_data, dict) else {}
+    claims = our_data.get('claims', []) if isinstance(our_data, dict) else []
+    conflicts = our_data.get('conflicts', []) if isinstance(our_data, dict) else []
+    omissions = our_data.get('omissions', []) if isinstance(our_data, dict) else []
+
+    claims_by_node = {}
+    for claim in claims:
+        if isinstance(claim, dict):
+            claims_by_node.setdefault(claim.get('node_id', ''), []).append(claim)
+
+    parts = []
+    parts.append('<!DOCTYPE html>')
+    parts.append('<html lang="en">')
+    parts.append('<head>')
+    parts.append('<meta charset="utf-8">')
+    parts.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
+    parts.append('<title>Chapter Placement - Our Data</title>')
+    parts.append('<style>')
+    parts.append('body{font-family:system-ui,Arial,sans-serif;line-height:1.5;margin:2rem;max-width:60rem;}')
+    parts.append('h1{font-size:1.6rem;}h2{font-size:1.25rem;margin-top:2rem;}h3{font-size:1.05rem;}')
+    parts.append('pre{background:#f4f4f4;padding:.75rem;overflow:auto;white-space:pre-wrap;word-break:break-word;}')
+    parts.append('table{border-collapse:collapse;width:100%;margin:1rem 0;}')
+    parts.append('th,td{border:1px solid #999;padding:.35rem .5rem;text-align:left;font-size:.9rem;}')
+    parts.append('.meta{color:#333;font-size:.9rem;}')
+    parts.append('</style>')
+    parts.append('</head>')
+    parts.append('<body>')
+    parts.append('<h1>Chapter Placement - Our Data</h1>')
+    parts.append('<p class="meta">Status: PENDING_M4_REVIEW - Not Accepted</p>')
+    parts.append('<p class="meta">schema_version: ' + _html_escape(our_data.get('schema_version', '')) + '</p>')
+    parts.append('<ul class="meta">')
+    for key in ('total_claims', 'total_mentions', 'total_tables', 'total_figures',
+                'total_conflicts', 'total_omissions'):
+        parts.append('<li>' + _html_escape(key) + ': ' + _html_escape(counts.get(key, 0)) + '</li>')
+    parts.append('</ul>')
+    parts.append('<p class="meta">All quoted passage text below is verbatim from the source; '
+                 'the authoritative bytes remain the JSON blocks in our_data.json.</p>')
+
+    for node_id in sorted(claims_by_node.keys(), key=lambda value: str(value)):
+        parts.append('<h2>Node ' + _html_escape(node_id) + '</h2>')
+        for claim in claims_by_node[node_id]:
+            parts.append('<h3>Block ' + _html_escape(claim.get('block_id', '')) + '</h3>')
+            parts.append('<p class="meta">page: ' + _html_escape(claim.get('page')) +
+                         ' | sheet_range: ' + _html_escape(claim.get('sheet_range_start')) +
+                         ' - ' + _html_escape(claim.get('sheet_range_end')) +
+                         ' | text_hash: ' + _html_escape(claim.get('text_hash')) + '</p>')
+            parts.append('<pre>' + _html_escape(claim.get('text_span', '')) + '</pre>')
+
+    parts.append('<h2>Conflict Register</h2>')
+    if not conflicts:
+        parts.append('<p>No conflicts recorded.</p>')
+    else:
+        parts.append('<table>')
+        parts.append('<thead><tr><th>conflict_id</th><th>claim_id_1</th><th>claim_id_2</th>'
+                     '<th>field</th><th>value_1</th><th>value_2</th><th>page_1</th><th>page_2</th></tr></thead>')
+        parts.append('<tbody>')
+        for conflict in conflicts:
+            if not isinstance(conflict, dict):
+                continue
+            parts.append('<tr>' + ''.join(
+                '<td>' + _html_escape(conflict.get(field, '')) + '</td>'
+                for field in ('conflict_id', 'claim_id_1', 'claim_id_2', 'conflicting_field',
+                              'value_1', 'value_2', 'page_1', 'page_2')) + '</tr>')
+        parts.append('</tbody>')
+        parts.append('</table>')
+
+    parts.append('<h2>Omission Register</h2>')
+    if not omissions:
+        parts.append('<p>No omissions recorded.</p>')
+    else:
+        parts.append('<table>')
+        parts.append('<thead><tr><th>omission_id</th><th>type</th><th>block_id</th>'
+                     '<th>node_id</th><th>reason</th></tr></thead>')
+        parts.append('<tbody>')
+        for omission in omissions:
+            if not isinstance(omission, dict):
+                continue
+            parts.append('<tr>' + ''.join(
+                '<td>' + _html_escape(omission.get(field, '')) + '</td>'
+                for field in ('omission_id', 'type', 'block_id', 'node_id', 'reason')) + '</tr>')
+        parts.append('</tbody>')
+        parts.append('</table>')
+
+    parts.append('</body>')
+    parts.append('</html>')
+    return '\n'.join(parts) + '\n'

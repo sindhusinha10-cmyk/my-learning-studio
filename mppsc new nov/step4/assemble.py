@@ -89,7 +89,10 @@ def build_book(input_dir: Path | str = DEFAULT_INPUT,
     input_dir = Path(input_dir)
     output_path = Path(output_path)
 
-    files = sorted(input_dir.glob("*.html"))
+    files = [
+        p for p in sorted(input_dir.glob("*.html"))
+        if not p.name.endswith(".exam_companion.html")
+    ]
     if not files:
         raise FileNotFoundError(f"no chapter HTML files in {input_dir}")
 

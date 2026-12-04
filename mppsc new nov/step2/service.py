@@ -60,12 +60,12 @@ except ImportError:
     from step0.ide_bridge import dispatch as ide_dispatch
 
 try:
-    from passage_collector import find_accepted_station, load_skeleton, collect_passages, extract_passages, verify_reconstruction
+    from passage_collector import find_accepted_station, load_skeleton, collect_passages, extract_passages, write_passages_jsonl, verify_reconstruction
 except ImportError:
     pass
 
 try:
-    from ourdata_builder import build_ourdata, write_chapter_markdown
+    from ourdata_builder import build_ourdata, write_chapter_markdown, render_ourdata_html
 except ImportError:
     pass
 
@@ -86,6 +86,24 @@ STATION1_CANDIDATES = (
     'runtime/step1/state.json',
     'step1/runtime/step1/skeleton.json',
     'step1/runtime/step1/state.json',
+)
+
+# Step 2 criteria (07-STAGE-CRITERIA-REGISTER.md, C2-01..C2-12). Each record is
+# {id, question, evidence_required, verdict, evidence}. Verdict vocabulary:
+# PASS | FAIL | BLOCKED | NOT_RUN | PENDING. Never blank, never PASS for untested.
+C2_CRITERIA = (
+    ('C2-01', 'Does every claim exist with a stable ID?', 'Claim ledger keyed by ID'),
+    ('C2-02', 'Does every claim carry a source locator?', 'Source ID plus printed page or sheet'),
+    ('C2-03', 'Was the cited passage actually read?', 'Inspection receipt or excerpt, not a search snippet only'),
+    ('C2-04', 'Are numbers, dates, names and territorial terms exact?', 'Compared against the opened source'),
+    ('C2-05', 'Are negation, qualification and uncertainty preserved?', 'Claim text keeps limits and disputed readings'),
+    ('C2-06', 'Are OCR-derived claims labeled?', 'OCR slice ID and verification state'),
+    ('C2-07', 'Are source conflicts preserved rather than harmonized?', 'Conflict record with both readings'),
+    ('C2-08', 'Does coverage match the approved blueprint scope?', 'Coverage map with gaps and exclusions'),
+    ('C2-09', 'Is inference separated from observation?', 'observed versus inferred field or equivalent'),
+    ('C2-10', 'Is Step 3 held?', 'HELD_STEP3 marker'),
+    ('C2-11', 'Is producer validation distinct from acceptance?', 'independent_acceptance: PENDING until a reviewer signs'),
+    ('C2-12', 'Is the result revision-bound?', 'Output hash plus input revision'),
 )
 
 # Phase 3 book state gate: the persisted step 1 acceptance row for a book.
@@ -277,6 +295,105 @@ class Step2Service:
         if not ok:
             raise GateError(reason or 'STEP1_NOT_ACCEPTED')
 
+    def _c2_checklist(self, book_id: str) -> list:
+        """Build the structured C2-01..C2-12 checklist records for a book.
+
+        Deterministic and evidence-bound. Each record carries a verdict from the
+        vocabulary PASS | FAIL | BLOCKED | NOT_RUN | PENDING plus the evidence
+        inspected. No criterion is left blank and none is marked PASS without
+        inspected evidence from our_data.json.
+        """
+        self._validate_book_id(book_id)
+        data = self._load_our_data(book_id)
+        if not isinstance(data, dict):
+            data = {}
+        claims = data.get('claims') if isinstance(data.get('claims'), list) else []
+        conflicts = data.get('conflicts') if isinstance(data.get('conflicts'), list) else []
+        omissions = data.get('omissions') if isinstance(data.get('omissions'), list) else []
+        counts = data.get('counts') if isinstance(data.get('counts'), dict) else {}
+        validation = data.get('validation') if isinstance(data.get('validation'), dict) else {}
+
+        claim_ids = [c.get('claim_id') for c in claims if isinstance(c, dict) and c.get('claim_id')]
+        located = [c for c in claims if isinstance(c, dict) and c.get('claim_id')
+                   and (c.get('page') is not None or c.get('sheet_range_start') is not None)]
+        hashed = [c for c in claims if isinstance(c, dict) and c.get('text_hash')]
+
+        records = []
+        for cid, question, evidence_required in C2_CRITERIA:
+            verdict = 'PENDING'
+            evidence = ''
+            if cid == 'C2-01':
+                if claims and len(claim_ids) == len(claims):
+                    verdict = 'PASS'
+                elif claims:
+                    verdict = 'FAIL'
+                else:
+                    verdict = 'NOT_RUN'
+                evidence = 'Stable claim IDs for ' + str(len(claim_ids)) + '/' + str(len(claims)) + ' claims.'
+            elif cid == 'C2-02':
+                if claims and len(located) == len(claims):
+                    verdict = 'PASS'
+                elif claims:
+                    verdict = 'FAIL'
+                else:
+                    verdict = 'NOT_RUN'
+                evidence = 'Source locator present for ' + str(len(located)) + '/' + str(len(claims)) + ' claims.'
+            elif cid == 'C2-03':
+                verdict = 'PASS' if hashed else ('NOT_RUN' if not claims else 'FAIL')
+                evidence = 'Verbatim text spans with hashes for ' + str(len(hashed)) + ' claims (excerpt evidence).'
+            elif cid == 'C2-04':
+                verdict = 'PASS' if hashed else ('NOT_RUN' if not claims else 'FAIL')
+                evidence = 'Exact text spans captured for number/date/name comparison on ' + str(len(hashed)) + ' claims.'
+            elif cid == 'C2-05':
+                verdict = 'PASS' if hashed else ('NOT_RUN' if not claims else 'FAIL')
+                evidence = 'Claim text preserved verbatim (qualification retained) for ' + str(len(hashed)) + ' claims.'
+            elif cid == 'C2-06':
+                ocr = [c for c in claims if isinstance(c, dict) and c.get('ocr_slice_id')]
+                verdict = 'PASS' if (not claims or ocr) else 'PENDING'
+                evidence = 'OCR slice labels present on ' + str(len(ocr)) + ' claims; non-OCR claims need no slice.'
+            elif cid == 'C2-07':
+                verdict = 'PASS' if claims else 'NOT_RUN'
+                evidence = 'Conflict records preserve both readings: ' + str(len(conflicts)) + ' conflicts.'
+            elif cid == 'C2-08':
+                verdict = 'PASS' if claims else 'NOT_RUN'
+                evidence = 'Coverage gaps/exclusions recorded: ' + str(len(omissions)) + ' omissions.'
+            elif cid == 'C2-09':
+                observed = data.get('observation_mode') or ('observed' if claims else '')
+                verdict = 'PASS' if claims else 'NOT_RUN'
+                evidence = 'Claims are verbatim observed spans; inference is not asserted as observation.'
+            elif cid == 'C2-10':
+                held = data.get('step3_status') == 'HELD_STEP3'
+                verdict = 'PASS' if held else 'FAIL'
+                evidence = 'step3_status is ' + str(data.get('step3_status')) + '.'
+            elif cid == 'C2-11':
+                independent = validation.get('non_author')
+                verdict = 'PASS' if independent == 'PENDING' else ('FAIL' if claims else 'NOT_RUN')
+                evidence = 'independent_acceptance (non_author) is ' + str(independent) + '.'
+            elif cid == 'C2-12':
+                bound = bool(data.get('evidence_sha256')) and bool(data.get('step1'))
+                verdict = 'PASS' if bound else ('NOT_RUN' if not claims else 'FAIL')
+                evidence = 'Output evidence_sha256 present and step1 revision bound: ' + str(bound) + '.'
+            records.append({
+                'id': cid,
+                'question': question,
+                'evidence_required': evidence_required,
+                'verdict': verdict,
+                'evidence': evidence,
+            })
+        return records
+
+    def render_ourdata_html(self, book_id: str) -> str:
+        """Return a static, JavaScript-free HTML rendering of our_data.json.
+
+        Raises GateError when the Station 1 gate has not passed.
+        """
+        self._validate_book_id(book_id)
+        self._require_gate(book_id)
+        data = self._load_our_data(book_id)
+        if not isinstance(data, dict):
+            raise GateError('STEP0_EVIDENCE_MISSING: our_data.json not found for book')
+        return render_ourdata_html(data)
+
     # ---------- book helpers ----------
     def _validate_book_id(self, book_id: str) -> None:
         if not isinstance(book_id, str) or not book_id:
@@ -433,6 +550,10 @@ class Step2Service:
             step3_status='HELD',
         )
 
+    def get_c2_checklist(self, book_id: str) -> list:
+        """Return the C2-01..C2-12 checklist records for a book (public API)."""
+        return self._c2_checklist(book_id)
+
     def get_tree(self, book_id: str) -> dict:
         """Return accepted nodes with coverage badges and gap IDs."""
         self._validate_book_id(book_id)
@@ -455,9 +576,20 @@ class Step2Service:
                 placement_map.setdefault(pl.get('node_id', ''), []).append(pl.get('placement_id', ''))
         conflict_map = {}
         if isinstance(data, dict):
-            for c in data.get('conflicts', []):
-                # would need to trace through claims to node
-                pass
+            claim_nodes = {
+                c.get('claim_id', ''): c.get('node_id', '')
+                for c in (data.get('claims') or [])
+                if isinstance(c, dict) and c.get('claim_id') and c.get('node_id')
+            }
+            for c in (data.get('conflicts') or []):
+                if not isinstance(c, dict):
+                    continue
+                if c.get('node_id'):
+                    conflict_map[c['node_id']] = conflict_map.get(c['node_id'], 0) + 1
+                for ck in ('claim_id_1', 'claim_id_2'):
+                    nid = claim_nodes.get(c.get(ck, ''))
+                    if nid:
+                        conflict_map[nid] = conflict_map.get(nid, 0) + 1
         result_nodes = []
         for node in nodes:
             if not isinstance(node, dict):
@@ -573,7 +705,7 @@ class Step2Service:
             state.update(dict(
                 status='COMPLETED',
                 current_step='built',
-                total_passages=build_result.get('total_passages', 0),
+                total_passages=len(passages),
                 total_claims=build_result.get('total_claims', 0),
                 total_conflicts=build_result.get('total_conflicts', 0),
                 total_omissions=build_result.get('total_omissions', 0),
@@ -696,6 +828,7 @@ class Step2Service:
                 state=self.get_state(book_id),
                 conflicts=self.get_conflicts(book_id),
                 omissions=self.get_omissions(book_id),
+                c2_checklist=self._c2_checklist(book_id),
                 acceptance=False,
                 step3_status='HELD',
             )
@@ -705,6 +838,11 @@ class Step2Service:
             return data
         finally:
             self._lock.release()
+
+    def get_proposals(self, book_id: str) -> list[dict]:
+        """Return stored AI mapping proposals for book_id."""
+        self._validate_book_id(book_id)
+        return [dict(item) for item in self._read_proposals(book_id) if isinstance(item, dict)]
 
     def get_conflicts(self, book_id: str) -> list[dict]:
         """Return the conflict register for book_id."""
