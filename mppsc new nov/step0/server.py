@@ -215,11 +215,11 @@ def _chapters_from_our_data(our_data, book_id=''):
         cid = re.sub(r'[^a-zA-Z0-9_-]', '_', f'{book_id}_{nid}' if book_id else nid)
         sections = []
         for pl in bucket['placements'][:20]:
-            excerpt = _scrub_dashes(pl.get('text') or pl.get('excerpt') or pl.get('snippet') or '')
+            excerpt = _scrub_dashes(pl.get('source_text') or pl.get('text') or pl.get('excerpt') or pl.get('snippet') or '')
             if excerpt:
                 sections.append({'type': 'text', 'title': _scrub_dashes(pl.get('heading') or title), 'content': excerpt[:2500]})
         for cl in bucket['claims'][:10]:
-            statement = _scrub_dashes(cl.get('statement') or cl.get('text') or '')
+            statement = _scrub_dashes(cl.get('text_span') or cl.get('statement') or cl.get('text') or '')
             if statement:
                 sections.append({
                     'type': 'fact_burster',
@@ -427,6 +427,28 @@ AI_MD_MAX_BYTES = 2000000
 AI_PDF_SAMPLE_CHARS = 6000
 AI_MD_EXCERPT_CHARS = 3000
 SHEET_MARKER = re.compile(r'^## PDF sheet ([0-9]{1,6})[ \t]*$', re.M)
+
+# Watermark / boilerplate-only text that does not count as substantive book content.
+WATERMARK_RE = re.compile(
+    r'(Join\s+Our\s+Telegram\s+Channel|t\.me/UPSCMaterials|For\s+Instant\s+Updates|^\s*<!--\s*page\s+\d+\s*-->\s*$)',
+    re.M | re.I,
+)
+_URL_RE = re.compile(r'https?://')
+
+
+def _md_has_substantive_content(md_path: Path) -> bool:
+    """Return True only when book.md contains real non-watermark text beyond page markers/URLs."""
+    try:
+        text = md_path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    if not text or len(text.strip()) < 200:
+        return False
+    cleaned = WATERMARK_RE.sub("", text)
+    cleaned = _URL_RE.sub("", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    # Substantive = at least 100 chars of non-watermark, non-URL, non-page-marker text.
+    return len(cleaned) >= 100
 
 
 def _get_step2_service_instance():
@@ -762,6 +784,16 @@ class Store:
                 valid = False
             if not valid:
                 output.update(md_ready=False, status='ERROR', error='Generated MD is missing or its checksum changed. Inspect storage; regenerate a new version.')
+            # Fail-close: ERROR run status or watermark-only MD means md_ready must be False.
+            if state.get('status') == 'ERROR' or not _md_has_substantive_content(md_path):
+                state['md_ready'] = False
+                state['status'] = 'ERROR'
+                state['error'] = 'No substantive non-watermark book content found; md_ready fail-closed.'
+                try:
+                    atomic_json(run / 'state.json', state)
+                except OSError:
+                    pass
+                output.update(md_ready=False, status='ERROR', error=state['error'])
         routes = {}
         pages_raw = state.get('pages')
         for page in (pages_raw if isinstance(pages_raw, list) else []):
@@ -846,7 +878,8 @@ class Store:
                 run_dir = latest.get('run_dir', '')
                 if run_dir:
                     state = self.read(Path(run_dir) / 'state.json', {})
-                    if state.get('md_ready') or (Path(run_dir) / 'book.md').is_file():
+                    md_path = Path(run_dir) / (state.get('md_file') or 'book.md')
+                    if state.get('md_ready') and state.get('status') != 'ERROR' and _md_has_substantive_content(md_path):
                         self._md_ready_books.add(bid)
             queued = sum(1 for j in jobs if j.get('status') == 'QUEUED')
             running = sum(1 for j in jobs if j.get('status') == 'RUNNING')

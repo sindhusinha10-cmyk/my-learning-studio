@@ -428,8 +428,9 @@ def check_section_10(
         if _DASH_RE.search(line):
             dash_hits.append({"line": i, "snippet": line.strip()[:120]})
     if dash_hits:
-        failures.append(f"contains em/en dash (U+2013/U+2014): {len(dash_hits)} occurrence(s)")
+        failures.append("X-01 no-dash: contains em/en dash (U+2013/U+2014): " + str(len(dash_hits)) + " occurrence(s)")
     details["dash_hits"] = dash_hits[:20]
+    details["dash_rule"] = "X-01"
 
     # parse
     probe = _HTMLProbe()
@@ -448,8 +449,9 @@ def check_section_10(
     opening = _slice_opening(text, probe)
     has_curiosity = _has_marker(opening, CURIOSITY_MARKERS)
     if not has_curiosity:
-        failures.append("missing curiosity/stakes opening")
+        failures.append("X-02 curiosity-opening: missing curiosity/stakes opening")
     details["curiosity_opening"] = has_curiosity
+    details["curiosity_rule"] = "X-02"
 
     # 3. Flat textbook flow
     has_causal = _has_marker(low_text, CAUSAL_MARKERS)
@@ -459,8 +461,9 @@ def check_section_10(
     heading_count = len(probe.headings)
     flow_signals = sum([has_causal, has_narrative, has_evidence, section_count >= 2, heading_count >= 2])
     if flow_signals < 2:
-        failures.append("flat textbook flow: missing causal/narrative/evidence structure")
+        failures.append("X-03 flow: flat textbook flow: missing causal/narrative/evidence structure")
     details["flow"] = {
+        "flow_rule": "X-03",
         "has_causal": has_causal,
         "has_narrative": has_narrative,
         "has_evidence": has_evidence,
@@ -496,6 +499,7 @@ def check_section_10(
         failures.extend(svg_failures)
     details["svg_count"] = len(probe.svgs)
     details["svg_issues"] = svg_failures
+    details["svg_rule"] = "X-04"
 
     # 5. Decorative image without explanatory role
     image_failures: list[str] = []
@@ -506,6 +510,7 @@ def check_section_10(
         failures.extend(image_failures)
     details["image_count"] = len(probe.images)
     details["image_issues"] = image_failures
+    details["image_rule"] = "X-05"
 
     # 6. Exam companion separation
     exam = _find_exam_companion(html, probe)
@@ -514,6 +519,7 @@ def check_section_10(
     elif exam["inline_risk"]:
         failures.append("exam companion appears inline/mixed into teaching flow (missing separated boundary)")
     details["exam_companion"] = exam
+    details["exam_companion_rule"] = "X-06"
 
     # 7. Manifest/data dash check (if provided)
     manifest_dash_hits: list[str] = []

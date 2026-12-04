@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -26,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 TEMPLATE_DIR = HERE / "templates"
 DEFAULT_INPUT = HERE.parent / "runtime" / "step3" / "chapters"
 DEFAULT_OUTPUT = HERE.parent / "runtime" / "step4" / "book.html"
+VISUAL_DECISIONS_PATH = HERE.parent / "runtime" / "step4" / "visual_decisions.json"
 
 # Forbidden punctuation (AGENTS.md section 2): em dash and en dash.
 DASHES = re.compile("[\u2014\u2013]")
@@ -78,16 +80,62 @@ def _load_template(name: str) -> str:
     return (TEMPLATE_DIR / name).read_text(encoding="utf-8")
 
 
+def _load_visual_decisions() -> dict:
+    """Load approved visual decisions from runtime/step4/visual_decisions.json."""
+    try:
+        data = json.loads(VISUAL_DECISIONS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _visual_html(decision: dict) -> str:
+    """Render approved visual options as figure elements for a chapter."""
+    if not decision:
+        return ""
+    options = decision.get("selected_options") or []
+    if not options:
+        return ""
+    figures = []
+    for opt in options:
+        src = html.escape(str(opt.get("src") or ""))
+        caption = html.escape(str(opt.get("caption") or ""))
+        kind = html.escape(str(opt.get("kind") or "visual"))
+        title = html.escape(str(opt.get("title") or "Visual"))
+        if kind == "svg":
+            figures.append(
+                f'<figure class="visual-approved" data-kind="{kind}">'
+                f'<img src="{src}" alt="{title}" loading="lazy"/>'
+                f'<figcaption>{caption}</figcaption></figure>'
+            )
+        else:
+            figures.append(
+                f'<figure class="visual-approved" data-kind="{kind}">'
+                f'<img src="{src}" alt="{title}" loading="lazy"/>'
+                f'<figcaption>{caption}</figcaption></figure>'
+            )
+    mode = decision.get("mode", "pick")
+    count = decision.get("selected_ids", [])
+    note = f"Approved visual{'s' if len(options) != 1 else ''} ({mode}, {len(options)} option(s)): "
+    note += ", ".join(html.escape(str(o.get("title") or "")) for o in options)
+    return f'<div class="visual-decisions" aria-label="{html.escape(note)}">{"".join(figures)}</div>'
+
+
 def build_book(input_dir: Path | str = DEFAULT_INPUT,
                output_path: Path | str = DEFAULT_OUTPUT,
                book_title: str = "MPPSC Book") -> Path:
     """Assemble all chapter HTML files in input_dir into one book file.
+
+    Approved Step 4 visual decisions (runtime/step4/visual_decisions.json) are
+    injected into their matching chapter sections (topic_id == chapter stem).
 
     Raises FileNotFoundError if there are no chapters, and ValueError if the
     generated page still contains an em dash or en dash.
     """
     input_dir = Path(input_dir)
     output_path = Path(output_path)
+
+    visual_decisions = _load_visual_decisions()
 
     files = [
         p for p in sorted(input_dir.glob("*.html"))
@@ -102,10 +150,12 @@ def build_book(input_dir: Path | str = DEFAULT_INPUT,
         title, body = _chapter_parts(path)
         anchor = _slug(path.stem, index)
         entries.append((anchor, title))
+        decision = visual_decisions.get(path.stem)
+        visual_block = _visual_html(decision)
         sections.append(
             f'<section class="chapter" id="{anchor}" aria-labelledby="{anchor}-title">\n'
             f'<p class="chapter-source">Source file: {html.escape(path.name)}</p>\n'
-            f"{body}\n</section>"
+            f"{visual_block}\n{body}\n</section>"
         )
 
     header = (

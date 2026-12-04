@@ -66,12 +66,46 @@ export default function Step3View() {
     }
   };
 
-  const parseRevisionChapterData = () => {
+  const parseRevisionChapterData = async () => {
     if (customMode) {
       try { return JSON.parse(customJson); } catch { return null; }
     }
-    return { chapter_id: selectedChapter, title: selectedChapter, sections: [] };
+    // Strip .html from chapter_id and preserve existing sections when revising.
+    const chapter_id = selectedChapter.replace(/\.html$/, '');
+    const existing = await loadExistingChapterSections(chapter_id);
+    return {
+      chapter_id,
+      title: selectedChapter.replace(/\.html$/, ''),
+      sections: existing || [],
+    };
   };
+
+  const loadExistingChapterSections = async (chapter_id) => {
+    try {
+      const res = await api.get(`/api/step3/chapter?name=${encodeURIComponent(chapter_id)}.html`);
+      const html = res.html || '';
+      if (!html) return [];
+      // Extract section contents from rendered HTML for round-trip revision.
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const sections = [];
+      doc.querySelectorAll('.chapter-section, .sec-current-affairs-2020-2024, .sec-current-affairs-post-2024').forEach((el) => {
+        const titleEl = el.querySelector('h3, h4');
+        const content = el.textContent.trim();
+        if (content) {
+          sections.push({ type: 'text', title: titleEl ? titleEl.textContent.trim() : 'Section', content });
+        }
+      });
+      // Also grab history_connect
+      doc.querySelectorAll('.history-connect, .mp-history-connect').forEach((el) => {
+        const content = el.textContent.trim();
+        if (content) sections.push({ type: 'history_connect', title: 'Madhya Pradesh History Connect', content });
+      });
+      return sections.length ? sections : null;
+    } catch {
+      return null;
+    }
+  };
+
 
   const submitRevision = async () => {
     if (!selectedChapter) {

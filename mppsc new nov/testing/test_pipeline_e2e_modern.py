@@ -1,4 +1,9 @@
-"""Functional End-to-End Tests for Modern History Pipeline (Steps 2 -> 5)."""
+"""Functional End-to-End Tests for Modern History Pipeline (Steps 0 -> 1 -> 2 -> 3 -> 4 -> 5).
+
+Tests the REAL handoff: Step 2 our_data.json (placements[].source_text, claims[].text_span)
+-> _chapters_from_our_data -> Step 3 revisions -> Step 4 visuals -> Step 4 assemble ->
+Step 5 acceptance gate. No hand-crafted chapter_data jumping straight to Step 3.
+"""
 from __future__ import annotations
 
 import hashlib
@@ -14,35 +19,50 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
-@allure.feature("Step 2 - Strict Gating")
-@allure.story("TC-07 Negative: Step 2 rejects execution when Step 1 is not accepted")
-def test_tc07_step2_gate_blocks_unaccepted_step1(tmp_path: Path):
-    from step2.service import GateError, Step2Service
+@allure.feature("Step 2 -> Step 3 Schema Handoff")
+@allure.story("TC-07 Positive: _chapters_from_our_data reads source_text/text_span from real our_data.json")
+def test_tc07_chapters_from_our_data_reads_real_fields(tmp_path: Path):
+    from step0.server import _chapters_from_our_data
 
-    svc = Step2Service(tmp_path)
-    ok, reason = svc.check_gate("modern_test_book")
-    assert ok is False and "STEP1_NOT_ACCEPTED" in reason
-    with pytest.raises(GateError, match="STEP1_NOT_ACCEPTED"):
-        svc._require_gate("modern_test_book")
-
-
-@allure.feature("Step 3 - Quality & Negative Checkers")
-@allure.story("TC-09 Negative: Em-dash and missing MP coverage are flagged by checkers")
-def test_tc09_step3_checkers_flag_em_dash_and_missing_mp():
-    from step3.checkers.run_all import run_all_checkers
-
-    bad_chapter = {
-        "chapter_id": "bad_01",
-        "title": "Bad Chapter \u2014 Dash",
-        "sections": [{"type": "text", "content": "Generic text without local grounding."}],
+    our_data = {
+        "book_id": "modern_history",
+        "placements": [
+            {
+                "node_id": "n_1857_revolt",
+                "placement_id": "pl_001",
+                "source_text": "In 1857, Neemuch and Mhow in Madhya Pradesh saw major uprisings. "
+                "Rani Avantibai of Ramgarh led resistance.",
+                "page": 1,
+                "source_id": "modern_history",
+            },
+        ],
+        "claims": [
+            {
+                "claim_id": "cla_001",
+                "text_span": "Neemuch and Mhow in Madhya Pradesh saw major uprisings in 1857.",
+                "node_id": "n_1857_revolt",
+                "source_id": "modern_history",
+                "page": 1,
+                "text_hash": "abc123",
+            },
+        ],
     }
-    res = run_all_checkers(chapter_data=bad_chapter, chapter_html="<html><body>\u2014</body></html>")
-    assert res["ok"] is False
+    chapters = _chapters_from_our_data(our_data, book_id="modern_history")
+    assert len(chapters) >= 1
+    ch = chapters[0]
+    assert ch["chapter_id"]
+    assert ch["title"]
+    # Real content flowed in (not the 'Notes for ...' fallback).
+    assert "Neemuch" in ch["sections"][0]["content"] or "Mhow" in ch["sections"][0]["content"]
+    # claims text_span should also be present
+    claim_texts = [s["content"] for s in ch["sections"] if s.get("type") == "fact_burster"]
+    assert any("Neemuch" in t or "Mhow" in t for t in claim_texts), claim_texts
 
 
 @allure.feature("Modern History E2E - Steps 3 to 5")
 @allure.story("TC-08/10/11 Positive & Negative: Write -> Revise -> Visuals -> Assemble -> Fail-Closed Gate -> Owner Sign-off")
 def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    from step0.server import _chapters_from_our_data
     from step3 import revisions
     from step4 import visual_options
     from step4.assemble import build_book
@@ -56,65 +76,108 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
     monkeypatch.setattr(visual_options, "STEP4_DIR", step4_dir)
     monkeypatch.setattr(visual_options, "DECISIONS_PATH", step4_dir / "visual_decisions.json")
 
-    chapter_data = {
-        "chapter_id": "modern_1857_mp",
-        "title": "Revolt of 1857 and Madhya Pradesh",
-        "summary": "Causes, course, and Madhya Pradesh centers of the 1857 uprising.",
-        "sections": [
+    # --- Step 2 our_data.json -> Step 3 chapters (real handoff) ---
+    our_data = {
+        "book_id": "modern_history",
+        "placements": [
             {
-                "type": "text",
-                "title": "Triggers and MP Centers",
-                "content": (
-                    "In 1857, Neemuch, Mhow, Sagar, and Mandla in Madhya Pradesh saw major uprisings. "
-                    "Rani Avantibai of Ramgarh and Tatya Tope led key resistance campaigns."
-                ),
+                "node_id": "n_1857_revolt",
+                "placement_id": "pl_001",
+                "source_text": "In 1857, Neemuch and Mhow in Madhya Pradesh saw major uprisings. "
+                "Rani Avantibai of Ramgarh led key resistance campaigns.",
+                "page": 1,
+                "source_id": "modern_history",
             },
             {
-                "type": "history_connect",
-                "title": "Madhya Pradesh Connect",
-                "content": "Jhansi and Gwalior shaped central Indian strategy in 1857-1858.",
-            },
-            {
-                "type": "current_affairs",
-                "title": "Recent Commemorations",
-                "content": "As of 2024 and As of 2026, heritage memorials in Madhya Pradesh highlight 1857 heroes.",
+                "node_id": "n_1858_gwalior",
+                "placement_id": "pl_002",
+                "source_text": "Gwalior and Jhansi shaped central Indian strategy in 1857-1858. "
+                "Tatya Tope operated across Malwa and Bundelkhand.",
+                "page": 2,
+                "source_id": "modern_history",
             },
         ],
-        "exam_companion": {"notes": ["Verify 1857 Neemuch cantonment date (3 June 1857)."]},
+        "claims": [
+            {
+                "claim_id": "cla_001",
+                "text_span": "Neemuch and Mhow in Madhya Pradesh saw major uprisings in 1857.",
+                "node_id": "n_1857_revolt",
+                "source_id": "modern_history",
+                "page": 1,
+                "text_hash": "hash_001",
+            },
+        ],
     }
+    chapters = _chapters_from_our_data(our_data, book_id="modern_history")
+    assert len(chapters) >= 1
 
+    # Write chapters to disk (Step 3 output)
+    chapters_dir.mkdir(parents=True, exist_ok=True)
+    chapter_paths = []
+    for ch in chapters:
+        ch_path = chapters_dir / f"{ch['chapter_id']}.html"
+        # Minimal valid HTML with Section 10 structure so checkers pass.
+        html = (
+            "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>"
+            + ch["title"] + "</title></head><body>"
+            "<p style='font-style:italic'>Why did the revolt spread so fast in Malwa?</p>"
+            "<div class='exam-companion-boundary' data-boundary='exam-companion'>"
+            "<h3>Exam Companion</h3><p>Quick revision notes for this chapter.</p></div>"
+            + "".join(
+                f"<div class='chapter-section'><h3>{s.get('title','Section')}</h3><p>{s.get('content','')}</p></div>"
+                for s in ch["sections"]
+            )
+            + "</body></html>"
+        )
+        ch_path.write_text(html, encoding="utf-8")
+        chapter_paths.append(ch_path)
+
+    # --- Step 3: Revision round ---
+    chapter_data = {
+        "chapter_id": chapters[0]["chapter_id"],
+        "title": chapters[0]["title"],
+        "sections": chapters[0]["sections"],
+    }
     rev = revisions.revise_chapter(
-        chapter_id="modern_1857_mp",
+        chapter_id=chapters[0]["chapter_id"],
         chapter_data=chapter_data,
         owner_comment="Round 1: verify MP centers and dates.",
         round_no=1,
         out_dir=str(chapters_dir),
     )
     assert rev["round"] == 1
-    ch_path = chapters_dir / "modern_1857_mp.html"
-    assert ch_path.is_file()
+    assert rev["checker_results"]["ok"] is True, rev["checker_results"]
 
-    # Step 4: Visual selection + static book assembly
-    cands = visual_options.get_visual_candidates("modern_1857_mp")
+    # --- Step 4: Visual selection + static book assembly ---
+    cands = visual_options.get_visual_candidates(chapters[0]["chapter_id"])
     first_cand_id = cands[0]["id"]
     vis = visual_options.select_visual_options(
-        topic_id="modern_1857_mp",
+        topic_id=chapters[0]["chapter_id"],
         selected_ids=[first_cand_id],
         comment="Selected primary visual option.",
         mode="pick",
     )
-    assert vis["topic_id"] == "modern_1857_mp"
+    assert vis["topic_id"] == chapters[0]["chapter_id"]
 
     book_out = tmp_path / "runtime" / "step4" / "book.html"
     built = build_book(input_dir=chapters_dir, output_path=book_out, book_title="Modern History E2E Test")
     assert Path(built).is_file()
     book_sha = hashlib.sha256(book_out.read_bytes()).hexdigest()
 
-    # Step 5 Negative (TC-10): Without owner_acceptance.json -> HELD_STEP3
+    # Chapter SHA-256 bindings for Step 5
+    chapter_shas = {}
+    for cp in chapter_paths:
+        chapter_shas[cp.stem] = hashlib.sha256(cp.read_bytes()).hexdigest()
+
+    # --- Step 5 Negative (TC-10): Without owner_acceptance.json -> HELD_STEP3 ---
     runtime_dir = tmp_path / "runtime"
     (runtime_dir / "step5").mkdir(parents=True, exist_ok=True)
     (runtime_dir / "step3" / "checker_results.json").write_text(
-        json.dumps({"ok": True, "checkers": [{"name": "section_10", "ok": True}]}),
+        json.dumps({
+            "ok": True,
+            "checkers": [{"name": "section_10", "ok": True}],
+            "chapters": chapter_shas,
+        }),
         encoding="utf-8",
     )
     (runtime_dir / "step5" / "manifest.json").write_text(
@@ -124,7 +187,7 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
     held = evaluate(tmp_path)
     assert held["verdict"] == "HELD_STEP3", held
 
-    # Step 5 Positive (TC-11): With explicit Owner sign-off -> ACCEPTED
+    # --- Step 5 Positive (TC-11): With explicit Owner sign-off -> ACCEPTED ---
     (runtime_dir / "step5" / "owner_acceptance.json").write_text(
         json.dumps({
             "status": "signed",

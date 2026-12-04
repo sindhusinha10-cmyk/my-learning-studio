@@ -677,16 +677,24 @@ class Step2Service:
             if not book_md.is_file() or not pages_json.is_file():
                 raise GateError('STEP0_EVIDENCE_MISSING: book.md or pages.json not found for book')
 
+            # Read Step 0 provenance from available evidence (fail to safe defaults, never fabricate).
+            pages_meta = read_json_file(pages_json, {}) or {}
+            source_pdf_sha256 = pages_meta.get('source_sha256') or ''
+            book_state = self._read_state(book_id) or {}
+            step0_job_id = str(book_state.get('step0_job_id') or book_id[:12] or 'unknown')
+            acceptance = self._load_acceptance() or {}
+            book_title = str(acceptance.get('consolidated_id') or book_id or 'Unknown')
+
             passages = extract_passages(
                 load_skeleton(station_dir),
                 book_md,
                 pages_json,
                 source_id=book_id,
-                step0_job_id='unknown',
-                book_title='Unknown',
+                step0_job_id=step0_job_id,
+                book_title=book_title,
                 edition=None,
                 edition_status='UNVERIFIED',
-                source_pdf_sha256='',
+                source_pdf_sha256=source_pdf_sha256,
                 book_md_sha256=sha256_bytes(book_md.read_bytes()),
                 pages_sha256=sha256_bytes(pages_json.read_bytes()),
             )

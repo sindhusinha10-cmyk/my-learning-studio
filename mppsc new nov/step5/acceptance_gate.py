@@ -140,8 +140,35 @@ def _check_checkers(root: Path) -> tuple[dict, list[str]]:
     failed = [name for name, ok in pairs if ok is not True]
     if failed:
         reasons.append(f"checkers not ok: {', '.join(failed)}")
+
+    # Bind checker results to current chapter SHA-256 hashes.
+    chapters_dir = root / "runtime" / "step3" / "chapters"
+    chapter_bindings: list[dict] = []
+    chapters = data.get("chapters") if isinstance(data, dict) else None
+    if isinstance(chapters, dict) and chapters_dir.is_dir():
+        for chapter_id, expected_sha in sorted(chapters.items()):
+            if not isinstance(expected_sha, str) or not expected_sha:
+                chapter_bindings.append({"chapter_id": chapter_id, "ok": False,
+                                         "error": "missing sha256"})
+                reasons.append(f"checker chapter binding missing sha256: {chapter_id}")
+                continue
+            chapter_file = chapters_dir / f"{chapter_id}.html"
+            if not chapter_file.is_file():
+                chapter_bindings.append({"chapter_id": chapter_id, "ok": False,
+                                         "error": "chapter file missing"})
+                reasons.append(f"checker chapter binding file missing: {chapter_id}")
+                continue
+            actual = _sha256_file(chapter_file)
+            ok = actual == expected_sha.strip().lower()
+            chapter_bindings.append({"chapter_id": chapter_id, "ok": ok,
+                                     "expected_sha256": expected_sha,
+                                     "actual_sha256": actual})
+            if not ok:
+                failed.append(f"chapter:{chapter_id}")
+                reasons.append(f"checker chapter sha256 mismatch: {chapter_id}")
+
     return {"path": CHECKER_REL, "ok": not failed, "count": len(pairs),
-            "failed": failed}, reasons
+            "failed": failed, "chapter_bindings": chapter_bindings}, reasons
 
 
 def _check_owner(root: Path, book_sha: str | None) -> tuple[str, dict, list[str]]:
