@@ -66,6 +66,8 @@ export default function Step0View() {
   const [expandedBookId, setExpandedBookId] = useState('');
   const [pipelineStatus, setPipelineStatus] = useState(null);
   const [allureSummary, setAllureSummary] = useState(null);
+  const [validating, setValidating] = useState(false);
+  const [validationReport, setValidationReport] = useState(null);
 
   // Batch / Job execution parameters
   const [action, setAction] = useState('convert');
@@ -149,11 +151,18 @@ export default function Step0View() {
 
   const counts = useMemo(() => {
     const scopeBooks = subjectFilter === 'all' ? books : books.filter((b) => getBookSubject(b) === subjectFilter);
-    const c = { all: scopeBooks.length, completed: 0, inspected: 0, not_started: 0, in_progress: 0, error: 0, interrupted: 0, not_completed: 0 };
+    const c = {
+      all: scopeBooks.length, completed: 0, inspected: 0, not_started: 0, in_progress: 0,
+      error: 0, interrupted: 0, not_completed: 0, validated: 0, not_validated: 0, tested: 0, not_tested: 0,
+    };
     for (const b of scopeBooks) {
       const st = getBookState(b);
       if (c[st] !== undefined) c[st] += 1;
       if (st !== 'completed') c.not_completed += 1;
+      if (b.validation?.ok) c.validated += 1;
+      else c.not_validated += 1;
+      if (b.testing?.ok) c.tested += 1;
+      else c.not_tested += 1;
     }
     return c;
   }, [books, subjectFilter]);
@@ -164,7 +173,11 @@ export default function Step0View() {
       if (subjectFilter !== 'all' && getBookSubject(b) !== subjectFilter) return false;
       const st = getBookState(b);
       if (filter === 'not_completed' && st === 'completed') return false;
-      if (filter !== 'all' && filter !== 'not_completed' && st !== filter) return false;
+      else if (filter === 'validated' && !b.validation?.ok) return false;
+      else if (filter === 'not_validated' && b.validation?.ok) return false;
+      else if (filter === 'tested' && !b.testing?.ok) return false;
+      else if (filter === 'not_tested' && b.testing?.ok) return false;
+      else if (!['all', 'not_completed', 'validated', 'not_validated', 'tested', 'not_tested'].includes(filter) && st !== filter) return false;
       if (q) {
         const hay = `${b.title || ''} ${b.relative_path || ''} ${b.id || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -192,9 +205,76 @@ export default function Step0View() {
       setBanner({ type: 'ok', text: `Queued ${res.started?.length || subjEntry.pendingIds.length} pending/failed book(s) in ${subjEntry.subject} for Markdown extraction.` });
       await loadBooks(true);
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const runStep0Validation = async (bookIds, mode = 'deterministic', force = false) => {
+    setValidating(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step0/validate-books', {
+        book_ids: bookIds,
+        mode,
+        force,
+      });
+      setValidationReport(res);
+      const cacheNote = res.cache_hits ? ` (${res.cache_hits}/${res.total} from cache)` : ' (fresh run)';
+      setBanner({
+        type: res.accepted_90 ? 'ok' : 'warn',
+        text: `Step 0 Validation (${mode}): ${res.passed}/${res.total} passed (${res.percent}%)${cacheNote} in ${res.duration_ms || 0} ms.`,
+      });
+      await loadBooks(true);
+    } catch (e) {
+      setValidationReport(null);
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setValidating(false);
+    }
+  };
+
+  const runStep0Tests = async (bookIds, force = false) => {
+    setValidating(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step0/test-books', {
+        book_ids: bookIds,
+        force,
+      });
+      setValidationReport(res);
+      const cacheNote = res.cache_hits ? ` (${res.cache_hits}/${res.total} from cache)` : ' (fresh run)';
+      setBanner({
+        type: res.accepted_90 ? 'ok' : 'warn',
+        text: `Step 0 Testing: ${res.passed}/${res.total} passed (${res.percent}%)${cacheNote} in ${res.duration_ms || 0} ms.`,
+      });
+      await loadBooks(true);
+    } catch (e) {
+      setValidationReport(null);
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setValidating(false);
+    }
+  };
+
+  const openAuditLogs = async () => {
+    try {
+      const res = await api.get('/api/logs/recent?limit=150');
+      const lines = (res.logs || []).map((l) => {
+        const ms = l.duration_ms !== undefined ? ` (${l.duration_ms} ms)` : '';
+        const det = l.detail ? ` | ${JSON.stringify(l.detail)}` : '';
+        return `[${l.ts}] [${l.status}] [${l.category}] ${l.action}${ms}${det}`;
+      });
+      setModal({
+        title: 'Factory Studio Audit Logs',
+        subtitle: `${res.count || 0} recent entries from ${res.log_file || 'runtime/logs/factory_audit.jsonl'}`,
+        kind: 'text',
+        text: lines.length ? lines.join('\n') : '(No audit log entries recorded yet.)',
+      });
+    } catch (e) {
+      setBanner({ type: 'error', text: 'Failed to load audit logs: ' + (e.message || e) });
     }
   };
 
@@ -220,11 +300,14 @@ export default function Step0View() {
       await loadBooks(true);
       refreshGlobal?.();
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setLoading(false);
     }
   };
+
+
 
   const handleTextOnly = async (dryRun) => {
     if (!dryRun && !window.confirm('Queue conversion for all eligible text-only PDFs without existing MDs?')) return;
@@ -244,11 +327,14 @@ export default function Step0View() {
         refreshGlobal?.();
       }
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setLoading(false);
     }
   };
+
+
 
   const handleBatchStart = async () => {
     const bookIds = Array.from(selectedBooks);
@@ -271,11 +357,14 @@ export default function Step0View() {
       await loadBooks(true);
       refreshGlobal?.();
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setLoading(false);
     }
   };
+
+
 
   const handleSingleStart = async (book, jobAction) => {
     setBusyBookId(book.id);
@@ -292,6 +381,7 @@ export default function Step0View() {
       await loadBooks(true);
       refreshGlobal?.();
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setBusyBookId('');
@@ -322,6 +412,7 @@ export default function Step0View() {
         checkImages: res,
       });
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setBusyBookId('');
@@ -341,6 +432,7 @@ export default function Step0View() {
         aiDiff: res,
       });
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setBusyBookId('');
@@ -437,6 +529,7 @@ export default function Step0View() {
       setNoteText('');
       setTextAnalysis(null);
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setSavingNote(false);
@@ -459,6 +552,7 @@ export default function Step0View() {
       setPdfPathInput('');
       await loadBooks(true);
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setAddingPath(false);
@@ -515,6 +609,7 @@ export default function Step0View() {
       setSelectedSubtopics(initial);
       setBanner({ type: 'ok', text: `Discovered ${initial.length} subtopics for "${res.topic}" (subject: ${res.subject}, mode: ${res.mode}).` });
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setDiscoveringTopic(false);
@@ -545,6 +640,7 @@ export default function Step0View() {
       });
       await loadBooks(true);
     } catch (e) {
+      setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setDraftingTopic(false);
@@ -555,6 +651,10 @@ export default function Step0View() {
     { key: 'all', label: 'All', count: counts.all },
     { key: 'completed', label: 'Ready', count: counts.completed },
     { key: 'not_completed', label: 'Not Ready', count: counts.not_completed },
+    { key: 'validated', label: 'Validated', count: counts.validated },
+    { key: 'not_validated', label: 'Not Validated', count: counts.not_validated },
+    { key: 'tested', label: 'Tested', count: counts.tested },
+    { key: 'not_tested', label: 'Not Tested', count: counts.not_tested },
     { key: 'not_started', label: 'Not Started', count: counts.not_started },
     { key: 'inspected', label: 'Inspected', count: counts.inspected },
     { key: 'in_progress', label: 'Running/Queued', count: counts.in_progress },
@@ -582,11 +682,20 @@ export default function Step0View() {
           <button type="button" className="btn btn-primary" onClick={() => handleTextOnly(false)} disabled={loading}>
             <Play size={14} /> Convert Text-Only
           </button>
-          {counts.completed > 0 && setActiveTab && (
-            <button type="button" className="btn btn-success" onClick={() => setActiveTab('step1')}>
-              Continue to Step 1 <ArrowRight size={14} />
-            </button>
-          )}
+          {counts.completed > 0 && setActiveTab && (() => {
+            const detOk = counts.validated > 0 && (counts.validated / Math.max(1, counts.all)) >= 0.9;
+            return (
+              <button
+                type="button"
+                className="btn btn-success"
+                disabled={!detOk}
+                title={detOk ? 'Deterministic validation >=90% passed. Ready for Step 1.' : 'Run Validate (Det) to >=90% passed before proceeding to Step 1.'}
+                onClick={() => setActiveTab('step1')}
+              >
+                Continue to Step 1 <ArrowRight size={14} />
+              </button>
+            );
+          })()}
         </div>
       </div>
 
@@ -612,6 +721,13 @@ export default function Step0View() {
               </div>
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              <span className={`badge ${aiInfo?.models?.configured ? 'badge-ok' : 'badge-warn'}`}>
+                {aiInfo?.models?.configured
+                  ? 'AI Vault: Unlocked'
+                  : aiInfo?.vault?.configured
+                    ? 'AI Vault: Locked (Unlock in Settings)'
+                    : 'AI Vault: Not Configured'}
+              </span>
               {allureSummary?.allure?.total !== undefined && (
                 <span className="badge badge-ok">
                   Allure: {allureSummary.allure.passed || 0} passed / {allureSummary.allure.failed || 0} failed / {allureSummary.allure.skipped || 0} skipped
@@ -622,6 +738,9 @@ export default function Step0View() {
                   Open Allure Report
                 </a>
               )}
+              <button type="button" className="btn" style={{ fontSize: 12 }} onClick={openAuditLogs}>
+                View Audit Logs
+              </button>
               {pipelineStatus.resume_step && setActiveTab && (
                 <button type="button" className="btn btn-primary" style={{ fontSize: 12 }} onClick={() => setActiveTab(pipelineStatus.resume_step)}>
                   Resume at {pipelineStatus.resume_step.toUpperCase()} <ArrowRight size={13} />
@@ -833,7 +952,74 @@ export default function Step0View() {
               <button type="button" className="btn btn-primary" onClick={handleBatchStart} disabled={loading}>
                 <Play size={14} /> Run Batch ({selectedBooks.size})
               </button>
+              <button type="button" className="btn" onClick={() => runStep0Validation(Array.from(selectedBooks), 'deterministic', false)} disabled={validating}>
+                <CheckCircle size={14} /> {validating ? 'Working...' : 'Validate (Det)'}
+              </button>
+              <button type="button" className="btn" onClick={() => runStep0Validation(Array.from(selectedBooks), 'deterministic', true)} disabled={validating} title="Bypass cache and re-run deterministic validation">
+                <RefreshCw size={14} /> Revalidate
+              </button>
+              <button type="button" className="btn" onClick={() => runStep0Validation(Array.from(selectedBooks), 'both', false)} disabled={validating}>
+                <Cpu size={14} /> Validate (Det + AI)
+              </button>
+              <button type="button" className="btn" onClick={() => runStep0Tests(Array.from(selectedBooks), false)} disabled={validating}>
+                <CheckCircle size={14} /> Test Selected
+              </button>
+              <button type="button" className="btn" onClick={() => runStep0Tests(Array.from(selectedBooks), true)} disabled={validating} title="Bypass cache and re-run tests">
+                <RefreshCw size={14} /> Retest
+              </button>
             </div>
+          </div>
+          {banner && (
+            <div className={`alert alert-${banner.type}`} style={{ marginTop: 10, marginBottom: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+              <span>{banner.text}</span>
+              <button type="button" onClick={() => setBanner(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }} aria-label="Dismiss message">
+                <X size={15} />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {validationReport && (
+        <div className="card" style={{ padding: 14, marginBottom: 12, borderColor: validationReport.accepted_90 ? 'var(--success)' : 'var(--warn)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+            <div style={{ fontWeight: 700, fontSize: 13 }}>
+              Step 0 {validationReport.kind === 'testing' ? 'Testing' : 'Validation'} Report ({validationReport.mode}): {validationReport.passed}/{validationReport.total} Passed ({validationReport.percent}%) · {validationReport.duration_ms || 0} ms
+              {validationReport.cache_hits > 0 && ` · ${validationReport.cache_hits} from cache`}
+            </div>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <span className={`badge ${validationReport.accepted_90 ? 'badge-ok' : 'badge-warn'}`}>
+                {validationReport.accepted_90 ? 'Accepted (>=90%)' : 'Needs Attention (<90%)'}
+              </span>
+              <button type="button" className="btn" style={{ padding: '2px 8px', fontSize: 11 }} onClick={openAuditLogs}>
+                View Audit Logs
+              </button>
+              <button type="button" className="btn" style={{ padding: '2px 8px', fontSize: 11 }} onClick={() => setValidationReport(null)}>
+                Dismiss
+              </button>
+            </div>
+          </div>
+          {validationReport.failed > 0 && (
+            <div style={{ fontSize: 12, marginBottom: 8 }}>
+              <strong>Failed books ({validationReport.failed}):</strong>
+              <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+                {(validationReport.results || []).filter((r) => !r.ok).map((r) => (
+                  <li key={r.book_id}>
+                    <strong>{r.title}</strong>: {(r.reasons || []).join('; ')}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div style={{ maxHeight: 190, overflow: 'auto', border: '1px solid var(--border)', borderRadius: 8, padding: 8, fontSize: 11, background: 'var(--surface-2)' }}>
+            {(validationReport.results || []).map((r) => (
+              <div key={r.book_id} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '3px 0', borderBottom: '1px solid var(--border)' }}>
+                <span style={{ fontWeight: 600 }}>{r.title}</span>
+                <span className="muted">
+                  {r.status} · {r.from_cache ? 'FROM CACHE' : 'FRESH'} · {fmtBytes(r.bytes)} · {r.duration_ms || 0} ms
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       )}
@@ -926,6 +1112,22 @@ export default function Step0View() {
 
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
                     <span className={`badge ${statusBadge.cls}`}>{statusBadge.text}</span>
+                    {book.validation && (
+                      <span
+                        className={`badge ${book.validation.ok ? 'badge-ok' : 'badge-danger'}`}
+                        title={`Mode: ${book.validation.mode} | At: ${book.validation.ts}`}
+                      >
+                        {book.validation.ok ? 'Validated' : 'Val Failed'}{book.validation.from_cache ? ' (Cached)' : ''}
+                      </span>
+                    )}
+                    {book.testing && (
+                      <span
+                        className={`badge ${book.testing.ok ? 'badge-ok' : 'badge-danger'}`}
+                        title={`Tested at: ${book.testing.ts}`}
+                      >
+                        {book.testing.ok ? 'Tested' : 'Test Failed'}{book.testing.from_cache ? ' (Cached)' : ''}
+                      </span>
+                    )}
                     {book.missing && <span className="badge badge-danger">Source Missing</span>}
                     {book.source_changed && !book.missing && <span className="badge badge-warn">Source Changed</span>}
                     {book.prior_md_stale && <span className="badge badge-warn">Stale MD</span>}
@@ -989,6 +1191,12 @@ export default function Step0View() {
                     </button>
                     {expandedBookId === book.id && (
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', width: '100%', paddingTop: 4, borderTop: '1px dashed var(--border)' }}>
+                        <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={validating} onClick={() => runStep0Validation([book.id], 'deterministic', true)}>
+                          <CheckCircle size={11} /> Revalidate
+                        </button>
+                        <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={validating} onClick={() => runStep0Tests([book.id], true)}>
+                          <RefreshCw size={11} /> Retest
+                        </button>
                         <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={busyBookId === book.id || book.missing} onClick={() => handleSingleStart(book, 'inspect')}>
                           <Eye size={11} /> Inspect
                         </button>

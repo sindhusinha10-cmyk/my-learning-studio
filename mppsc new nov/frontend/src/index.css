@@ -8,27 +8,27 @@
   --surface: #21201d;
   --surface-2: #2a2824;
   --border: #36332e;
-  --text: #eceae4;
-  --muted: #9e998e;
-  --accent: #d97757;
-  --accent-2: #e68f72;
-  --success: #529e74;
-  --warn: #c49346;
-  --danger: #cc6666;
+  --text: #eae7df;
+  --muted: #a8a296;
+  --accent: #b86548;
+  --accent-2: #cf7d5e;
+  --success: #467d5e;
+  --warn: #9e7839;
+  --danger: #a34d4d;
 }
 
 [data-theme="light"] {
-  --bg: #faf9f5;
-  --surface: #ffffff;
-  --surface-2: #f3f1ea;
-  --border: #e5e2d8;
-  --text: #1f1e1b;
-  --muted: #6b675e;
-  --accent: #d97757;
-  --accent-2: #c05e3e;
-  --success: #387a57;
-  --warn: #9c6f26;
-  --danger: #b04a4a;
+  --bg: #f6f4ee;
+  --surface: #fcfbf7;
+  --surface-2: #edeae0;
+  --border: #d8d3c5;
+  --text: #1c1b18;
+  --muted: #5a564d;
+  --accent: #9c4d32;
+  --accent-2: #7e3b24;
+  --success: #2f5e44;
+  --warn: #7c5820;
+  --danger: #853636;
 }
 
 body {
@@ -122,21 +122,39 @@ a:focus-visible {
 }
 
 .btn-success {
-  background: rgba(34, 197, 94, 0.18);
-  border-color: var(--success);
-  color: #bbf7d0;
+  background: #23382c;
+  border-color: #3f6d52;
+  color: #d5e8dc;
 }
 
 .btn-warn {
-  background: rgba(245, 158, 11, 0.16);
-  border-color: var(--warn);
-  color: #fde68a;
+  background: #382e1e;
+  border-color: #7c6030;
+  color: #ede0c4;
 }
 
 .btn-danger {
-  background: rgba(239, 68, 68, 0.16);
-  border-color: var(--danger);
-  color: #fecaca;
+  background: #3a2323;
+  border-color: #7d4040;
+  color: #f0d4d4;
+}
+
+[data-theme="light"] .btn-success {
+  background: #e3ede6;
+  border-color: #8cb399;
+  color: #1a3b28;
+}
+
+[data-theme="light"] .btn-warn {
+  background: #f2eadb;
+  border-color: #bfa16b;
+  color: #4d350f;
+}
+
+[data-theme="light"] .btn-danger {
+  background: #f2e1e1;
+  border-color: #c28888;
+  color: #5c1c1c;
 }
 
 .field {
@@ -162,27 +180,51 @@ a:focus-visible {
 }
 
 .badge-ok {
-  background: rgba(34, 197, 94, 0.14);
-  border-color: rgba(34, 197, 94, 0.45);
-  color: #86efac;
+  background: #23382c;
+  border-color: #3f6d52;
+  color: #d5e8dc;
 }
 
 .badge-warn {
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(245, 158, 11, 0.45);
-  color: #fcd34d;
+  background: #382e1e;
+  border-color: #7c6030;
+  color: #ede0c4;
 }
 
 .badge-danger {
-  background: rgba(239, 68, 68, 0.14);
-  border-color: rgba(239, 68, 68, 0.45);
-  color: #fca5a5;
+  background: #3a2323;
+  border-color: #7d4040;
+  color: #f0d4d4;
 }
 
 .badge-accent {
-  background: rgba(99, 102, 241, 0.18);
-  border-color: rgba(129, 140, 248, 0.5);
-  color: #c7d2fe;
+  background: #382822;
+  border-color: #875542;
+  color: #edd7cf;
+}
+
+[data-theme="light"] .badge-ok {
+  background: #e3ede6;
+  border-color: #8cb399;
+  color: #1a3b28;
+}
+
+[data-theme="light"] .badge-warn {
+  background: #f2eadb;
+  border-color: #bfa16b;
+  color: #4d350f;
+}
+
+[data-theme="light"] .badge-danger {
+  background: #f2e1e1;
+  border-color: #c28888;
+  color: #5c1c1c;
+}
+
+[data-theme="light"] .badge-accent {
+  background: #f0e4df;
+  border-color: #c79a89;
+  color: #692b17;
 }
 
 .alert {
@@ -197,21 +239,41 @@ a:focus-visible {
 }
 
 .alert-error {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.45);
-  color: #fecaca;
+  background: #3a2323;
+  border-color: #7d4040;
+  color: #f0d4d4;
 }
 
 .alert-warn {
-  background: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.45);
-  color: #fde68a;
+  background: #382e1e;
+  border-color: #7c6030;
+  color: #ede0c4;
 }
 
-.alert-success {
-  background: rgba(34, 197, 94, 0.12);
-  border-color: rgba(34, 197, 94, 0.45);
-  color: #bbf7d0;
+.alert-success,
+.alert-ok {
+  background: #23382c;
+  border-color: #3f6d52;
+  color: #d5e8dc;
+}
+
+[data-theme="light"] .alert-error {
+  background: #f2e1e1;
+  border-color: #c28888;
+  color: #5c1c1c;
+}
+
+[data-theme="light"] .alert-warn {
+  background: #f2eadb;
+  border-color: #bfa16b;
+  color: #4d350f;
+}
+
+[data-theme="light"] .alert-success,
+[data-theme="light"] .alert-ok {
+  background: #e3ede6;
+  border-color: #8cb399;
+  color: #1a3b28;
 }
 
 @media (prefers-reduced-motion: reduce) {

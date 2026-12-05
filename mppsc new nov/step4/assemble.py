@@ -121,13 +121,21 @@ def _visual_html(decision: dict) -> str:
     return f'<div class="visual-decisions" aria-label="{html.escape(note)}">{"".join(figures)}</div>'
 
 
+def _is_sample_or_test_chapter(name: str) -> bool:
+    low = name.lower()
+    return low == "sample_chapter.html" or low.startswith("test-")
+
+
 def build_book(input_dir: Path | str = DEFAULT_INPUT,
                output_path: Path | str = DEFAULT_OUTPUT,
-               book_title: str = "MPPSC Book") -> Path:
+               book_title: str = "MPPSC Book",
+               include_samples: bool = False) -> Path:
     """Assemble all chapter HTML files in input_dir into one book file.
 
     Approved Step 4 visual decisions (runtime/step4/visual_decisions.json) are
     injected into their matching chapter sections (topic_id == chapter stem).
+    Excludes sample_chapter.html and test-*.html when real chapters exist unless
+    include_samples is True.
 
     Raises FileNotFoundError if there are no chapters, and ValueError if the
     generated page still contains an em dash or en dash.
@@ -137,10 +145,15 @@ def build_book(input_dir: Path | str = DEFAULT_INPUT,
 
     visual_decisions = _load_visual_decisions()
 
-    files = [
+    all_files = [
         p for p in sorted(input_dir.glob("*.html"))
         if not p.name.endswith(".exam_companion.html")
     ]
+    if not include_samples:
+        real_files = [p for p in all_files if not _is_sample_or_test_chapter(p.name)]
+        files = real_files if real_files else all_files
+    else:
+        files = all_files
     if not files:
         raise FileNotFoundError(f"no chapter HTML files in {input_dir}")
 

@@ -38,6 +38,13 @@ from topic_intake import (
     discover_topic_subtopics,
     draft_topic_material,
 )
+from audit_log import log_event, read_recent
+from step0_status_store import (
+    file_fingerprint,
+    get_cached_entry,
+    load_all as load_per_book_status,
+    update_entries as update_per_book_status,
+)
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -971,6 +978,7 @@ class Store:
                     idx_by_id = {e['book_id']: e for e in idx_raw.get('books', []) if isinstance(e, dict) and e.get('book_id')}
                 except Exception:
                     idx_by_id = {}
+            per_book = load_per_book_status(self.storage)
             books = []
             for book in self.catalog.values():
                 try:
@@ -991,9 +999,11 @@ class Store:
                     md = None
                 latest = bj[-1] if bj else None
                 inspected = next((j for j in reversed(bj) if j.get('inspection') and j['id'] in valid_ids), None)
+                b_status = per_book.get(book['id'], {})
                 books.append({k: book[k] for k in ['id', 'title', 'relative_path', 'bytes', 'language', 'missing']} |
                              dict(latest=latest, md=md, inspected=inspected if not source_changed else None, missing=source_missing or book['missing'], source_changed=source_changed,
-                                  prior_md_stale=any(j.get('md_ready') for j in bj) and not md, linked_md=linked.get(book['id'])))
+                                  prior_md_stale=any(j.get('md_ready') for j in bj) and not md, linked_md=linked.get(book['id']),
+                                  validation=b_status.get('validation'), testing=b_status.get('testing')))
             return dict(books=books, jobs=jobs, roots=[str(r) for r in self.roots], max_book_workers=self.max_books,
                         active_book_processes=len(self.processes), active_page_processes=sum(j['active_page_processes'] for j in jobs),
                         queued=sum(j.get('status') == 'QUEUED' for j in jobs), updated_at=now(), external_ai=False,
@@ -1313,6 +1323,11 @@ def build_handler(store):
             return False
 
         def output(self, code, body, mime='application/json; charset=utf-8', attachment=None, csp=None):
+            if getattr(self, 'command', '') == 'POST' and getattr(self, 'path', '') != '/api/step0/validate-books':
+                try:
+                    log_event(RUNTIME, 'api_post', self.path, 'OK' if code < 400 else 'FAIL', {'http_status': code})
+                except Exception:
+                    pass
             if not isinstance(body, bytes):
                 body = json.dumps(body).encode()
             self.send_response(code)
@@ -1933,6 +1948,15 @@ def build_handler(store):
                     'resume_step': resume_target['step'] if resume_target else None,
                     'resume_reason': f"{resume_target['label']} ({resume_target['detail']})" if resume_target else 'All steps done',
                 })
+            if url.path == '/api/logs/recent':
+                args = parse_qs(url.query)
+                try:
+                    limit = max(1, min(500, int((args.get('limit') or ['150'])[0])))
+                except ValueError:
+                    limit = 150
+                cat = (args.get('category') or [None])[0]
+                entries = read_recent(RUNTIME, limit=limit, category=cat)
+                return self.output(200, {'ok': True, 'count': len(entries), 'logs': entries, 'log_file': 'runtime/logs/factory_audit.jsonl'})
             if url.path == '/api/ide/targets':
                 # GET /api/ide/targets - List available IDE targets (for validation prompt dispatch)
                 return self.output(200, list_targets())
@@ -2034,6 +2058,262 @@ def build_handler(store):
                         project_root=PROJECT,
                     )
                     return self.output(200 if res.get('ok') else 400, res)
+                if self.path == '/api/step0/validate-books':
+                    t_start = time.perf_counter()
+                    mode = str(data.get('mode') or 'deterministic').lower()
+                    force = bool(data.get('force', False))
+                    if mode in ('ai', 'both'):
+                        extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
+                        model_opts = free_model_options(extra)
+                        vault_info = store.vault_info() if hasattr(store, 'vault_info') else vault_status()
+                        if not model_opts.get('configured'):
+                            msg = model_opts.get('reason') or (
+                                'Encrypted AI vault is locked. Unlock the vault in Settings / AI Review first.'
+                                if vault_info.get('configured') and not vault_info.get('unlocked')
+                                else 'AI vault/keys not configured. Configure or unlock the encrypted AI vault in Settings / AI Review.'
+                            )
+                            log_event(RUNTIME, 'step0_validation', f'batch_validate:{mode}', 'FAIL', {
+                                'reason': msg, 'vault_unlocked': bool(vault_info.get('unlocked')),
+                            })
+                            return self.output(400, {
+                                'ok': False,
+                                'error': msg,
+                                'vault_locked': bool(vault_info.get('configured') and not vault_info.get('unlocked')),
+                                'vault_configured': bool(vault_info.get('configured')),
+                            })
+                    book_ids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else []
+                    snap = store.snapshot()
+                    target_books = [b for b in snap.get('books', []) if not book_ids or b.get('id') in book_ids]
+                    idx_by_id = {}
+                    idx_file = store.storage / 'book_md_index.json'
+                    if idx_file.is_file():
+                        try:
+                            idx_raw = json.loads(idx_file.read_text(encoding='utf-8'))
+                            idx_by_id = {e['book_id']: e for e in idx_raw.get('books', []) if isinstance(e, dict) and e.get('book_id')}
+                        except Exception:
+                            idx_by_id = {}
+                    all_status = load_per_book_status(store.storage)
+                    fresh_updates = {}
+                    results = []
+                    passed = 0
+                    cache_hits = 0
+                    for b in target_books:
+                        bt0 = time.perf_counter()
+                        bid = b.get('id')
+                        title = b.get('title') or bid
+                        md_info = b.get('md') or {}
+                        linked_info = b.get('linked_md') or {}
+                        md_path = None
+                        if md_info.get('id') and md_info['id'] in store.jobs:
+                            md_path = Path(store.jobs[md_info['id']]['run_dir']) / 'book.md'
+                        elif idx_by_id.get(bid, {}).get('md_path'):
+                            md_path = Path(idx_by_id[bid]['md_path'])
+                        elif linked_info.get('relative_path'):
+                            md_path = REPO / linked_info['relative_path']
+
+                        fp = file_fingerprint(md_path)
+                        if not force and fp:
+                            cached = get_cached_entry(all_status, bid, 'validation', fp, mode=mode)
+                            if cached is not None:
+                                cache_hits += 1
+                                if cached.get('ok'):
+                                    passed += 1
+                                results.append(cached)
+                                log_event(RUNTIME, 'step0_validation', f'validate_cache:{title}', cached.get('status', 'PASS'), {
+                                    'book_id': bid, 'from_cache': True, 'cached_ts': cached.get('ts'),
+                                }, duration_ms=0.0)
+                                continue
+
+                        reasons = []
+                        checks_run = ['md_path_exists', 'substantive_content', 'dash_check']
+                        md_bytes = 0
+                        dash_count = 0
+                        if md_path is None or not md_path.is_file():
+                            reasons.append('No book.md or linked_md file found on disk')
+                        else:
+                            try:
+                                md_bytes = md_path.stat().st_size
+                                if not _md_has_substantive_content(md_path):
+                                    reasons.append('book.md has no substantive non-watermark text')
+                                sample_txt = md_path.read_text(encoding='utf-8', errors='replace')[:262144]
+                                dash_count = sample_txt.count('\u2014') + sample_txt.count('\u2013')
+                            except OSError as exc:
+                                reasons.append(f'Cannot read MD file: {exc}')
+
+                        if b.get('missing'):
+                            reasons.append('Source PDF missing on disk')
+                        ai_diff = None
+                        if mode in ('ai', 'both') and not reasons and len(results) < 5:
+                            checks_run.append('ai_diff_check')
+                            try:
+                                ai_diff = store.ai_diff_check(bid)
+                                if isinstance(ai_diff, dict) and ai_diff.get('status') not in ('OK', 'PASS', 'MATCH'):
+                                    reasons.append(f"AI check {ai_diff.get('status')}: {ai_diff.get('reason') or ai_diff.get('summary') or 'failed'}")
+                            except Exception as exc:
+                                ai_diff = {'status': 'ERROR', 'reason': str(exc)}
+                                reasons.append(f'AI check error: {exc}')
+                        ok = len(reasons) == 0
+                        if ok:
+                            passed += 1
+                        b_ms = round((time.perf_counter() - bt0) * 1000, 1)
+                        row = {
+                            'book_id': bid,
+                            'title': title,
+                            'mode': mode,
+                            'fingerprint': fp,
+                            'from_cache': False,
+                            'ok': ok,
+                            'status': 'PASS' if ok else 'FAIL',
+                            'bytes': md_bytes,
+                            'dash_count': dash_count,
+                            'checks_run': checks_run,
+                            'duration_ms': b_ms,
+                            'reasons': reasons,
+                            'ai_diff': ai_diff,
+                        }
+                        results.append(row)
+                        fresh_updates[bid] = row
+                        log_event(RUNTIME, 'step0_validation', f'validate:{title}', row['status'], {
+                            'book_id': bid, 'from_cache': False, 'bytes': md_bytes, 'dash_count': dash_count, 'reasons': reasons,
+                        }, duration_ms=b_ms)
+
+                    update_per_book_status(store.storage, fresh_updates, 'validation')
+                    total = len(results)
+                    pct = round((passed / total) * 100, 1) if total else 0.0
+                    total_ms = round((time.perf_counter() - t_start) * 1000, 1)
+                    report = {
+                        'ok': True,
+                        'kind': 'validation',
+                        'mode': mode,
+                        'force': force,
+                        'cache_hits': cache_hits,
+                        'from_cache': cache_hits == total and total > 0,
+                        'total': total,
+                        'passed': passed,
+                        'failed': total - passed,
+                        'percent': pct,
+                        'accepted_90': pct >= 90.0,
+                        'duration_ms': total_ms,
+                        'results': results,
+                    }
+                    rep_dir = RUNTIME / 'validation_reports'
+                    rep_dir.mkdir(parents=True, exist_ok=True)
+                    atomic_json(rep_dir / 'latest_step0_validation.json', report)
+                    log_event(RUNTIME, 'step0_validation', f'batch_validate:{mode}', 'PASS' if report['accepted_90'] else 'WARN', {
+                        'passed': passed, 'total': total, 'percent': pct, 'cache_hits': cache_hits, 'force': force,
+                    }, duration_ms=total_ms)
+                    return self.output(200, report)
+                if self.path == '/api/step0/test-books':
+                    t_start = time.perf_counter()
+                    force = bool(data.get('force', False))
+                    book_ids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else []
+                    snap = store.snapshot()
+                    target_books = [b for b in snap.get('books', []) if not book_ids or b.get('id') in book_ids]
+                    idx_by_id = {}
+                    idx_file = store.storage / 'book_md_index.json'
+                    if idx_file.is_file():
+                        try:
+                            idx_raw = json.loads(idx_file.read_text(encoding='utf-8'))
+                            idx_by_id = {e['book_id']: e for e in idx_raw.get('books', []) if isinstance(e, dict) and e.get('book_id')}
+                        except Exception:
+                            idx_by_id = {}
+                    all_status = load_per_book_status(store.storage)
+                    fresh_updates = {}
+                    results = []
+                    passed = 0
+                    cache_hits = 0
+                    for b in target_books:
+                        bt0 = time.perf_counter()
+                        bid = b.get('id')
+                        title = b.get('title') or bid
+                        md_info = b.get('md') or {}
+                        linked_info = b.get('linked_md') or {}
+                        md_path = None
+                        if md_info.get('id') and md_info['id'] in store.jobs:
+                            md_path = Path(store.jobs[md_info['id']]['run_dir']) / 'book.md'
+                        elif idx_by_id.get(bid, {}).get('md_path'):
+                            md_path = Path(idx_by_id[bid]['md_path'])
+                        elif linked_info.get('relative_path'):
+                            md_path = REPO / linked_info['relative_path']
+
+                        fp = file_fingerprint(md_path)
+                        if not force and fp:
+                            cached = get_cached_entry(all_status, bid, 'testing', fp)
+                            if cached is not None:
+                                cache_hits += 1
+                                if cached.get('ok'):
+                                    passed += 1
+                                results.append(cached)
+                                log_event(RUNTIME, 'step0_testing', f'test_cache:{title}', cached.get('status', 'PASS'), {
+                                    'book_id': bid, 'from_cache': True, 'cached_ts': cached.get('ts'),
+                                }, duration_ms=0.0)
+                                continue
+
+                        reasons = []
+                        checks_run = ['md_exists_nonempty', 'substantive_non_watermark', 'utf8_clean_ratio', 'structure_markers_present']
+                        md_bytes = 0
+                        if md_path is None or not md_path.is_file():
+                            reasons.append('No book.md or linked_md file found on disk')
+                        else:
+                            try:
+                                md_bytes = md_path.stat().st_size
+                                if md_bytes < 200 or not _md_has_substantive_content(md_path):
+                                    reasons.append('Empty or watermark-only Markdown')
+                                sample_txt = md_path.read_text(encoding='utf-8', errors='replace')[:262144]
+                                bad_chars = sample_txt.count('\ufffd') + sum(1 for ch in sample_txt if ord(ch) < 32 and ch not in '\n\r\t')
+                                if sample_txt and (bad_chars / len(sample_txt)) > 0.02:
+                                    reasons.append(f'High garbled/control-char ratio ({bad_chars} chars)')
+                                if not any(tok in sample_txt for tok in ('<!-- page', '## ', '# ')):
+                                    reasons.append('Missing page markers or Markdown headings')
+                            except OSError as exc:
+                                reasons.append(f'Cannot read MD file: {exc}')
+
+                        ok = len(reasons) == 0
+                        if ok:
+                            passed += 1
+                        b_ms = round((time.perf_counter() - bt0) * 1000, 1)
+                        row = {
+                            'book_id': bid,
+                            'title': title,
+                            'mode': 'deterministic_test',
+                            'fingerprint': fp,
+                            'from_cache': False,
+                            'ok': ok,
+                            'status': 'PASS' if ok else 'FAIL',
+                            'bytes': md_bytes,
+                            'checks_run': checks_run,
+                            'duration_ms': b_ms,
+                            'reasons': reasons,
+                        }
+                        results.append(row)
+                        fresh_updates[bid] = row
+                        log_event(RUNTIME, 'step0_testing', f'test:{title}', row['status'], {
+                            'book_id': bid, 'from_cache': False, 'bytes': md_bytes, 'reasons': reasons,
+                        }, duration_ms=b_ms)
+
+                    update_per_book_status(store.storage, fresh_updates, 'testing')
+                    total = len(results)
+                    pct = round((passed / total) * 100, 1) if total else 0.0
+                    total_ms = round((time.perf_counter() - t_start) * 1000, 1)
+                    report = {
+                        'ok': True,
+                        'kind': 'testing',
+                        'mode': 'deterministic_test',
+                        'force': force,
+                        'cache_hits': cache_hits,
+                        'from_cache': cache_hits == total and total > 0,
+                        'total': total,
+                        'passed': passed,
+                        'failed': total - passed,
+                        'percent': pct,
+                        'accepted_90': pct >= 90.0,
+                        'duration_ms': total_ms,
+                        'results': results,
+                    }
+                    log_event(RUNTIME, 'step0_testing', 'batch_test', 'PASS' if report['accepted_90'] else 'WARN', {
+                        'passed': passed, 'total': total, 'percent': pct, 'cache_hits': cache_hits, 'force': force,
+                    }, duration_ms=total_ms)
+                    return self.output(200, report)
                 if self.path == '/api/scan':
                     return self.output(200, store.scan())
                 if self.path == '/api/check-images':
@@ -2311,7 +2591,9 @@ def build_handler(store):
                         ch_html = data.get('chapter_html') if isinstance(data.get('chapter_html'), str) else None
                         res = run_all_fn(chapter_data=chapter_data, chapter_html=ch_html, runtime_dir=PROJECT / 'runtime')
                         return self.output(200, res)
-                    html_files = [f for f in sorted(chapters_dir.glob('*.html')) if not f.name.endswith('.exam_companion.html')] if chapters_dir.is_dir() else []
+                    all_html = [f for f in sorted(chapters_dir.glob('*.html')) if not f.name.endswith('.exam_companion.html')] if chapters_dir.is_dir() else []
+                    real_html = [f for f in all_html if f.name.lower() != 'sample_chapter.html' and not f.name.lower().startswith('test-')]
+                    html_files = real_html if real_html else all_html
                     if not html_files:
                         return self.output(400, {'error': 'No Step 3 chapter HTML files found. Generate chapters first.'})
                     all_reports = []
@@ -2348,6 +2630,7 @@ def build_handler(store):
                             input_dir=PROJECT / 'runtime' / 'step3' / 'chapters',
                             output_path=PROJECT / 'runtime' / 'step4' / 'book.html',
                             book_title=book_title,
+                            include_samples=bool(data.get('include_samples', False)),
                         )
                         raw = out_path.read_bytes()
                         return self.output(200, {
