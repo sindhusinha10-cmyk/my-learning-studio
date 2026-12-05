@@ -40,7 +40,7 @@ def test_build_book_contains_each_chapter(tmp_path):
     assert text.count('href="#ch-') == 2
 
 
-def test_build_book_excludes_exam_companion_boundary_files(tmp_path):
+def test_build_book_separates_exam_companion_boundary_files(tmp_path):
     src = _make_chapters(tmp_path)
     (src / "a_alpha.exam_companion.html").write_text(
         "<!DOCTYPE html><html><body><h1>Companion Notes Only</h1></body></html>",
@@ -49,8 +49,9 @@ def test_build_book_excludes_exam_companion_boundary_files(tmp_path):
     out = build_book(src, tmp_path / "book.html", "Filtered Book")
     text = out.read_text(encoding="utf-8")
     assert text.count('class="chapter"') == 2
-    assert "Companion Notes Only" not in text
-    assert "a_alpha.exam_companion.html" not in text
+    assert 'class="exam-companion-module"' in text
+    assert 'class="exam-companion-boundary"' in text
+    assert "Companion Notes Only" in text
 
 
 def test_build_book_inlines_print_css(tmp_path):
