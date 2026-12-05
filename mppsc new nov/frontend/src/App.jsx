@@ -25,6 +25,7 @@ const TABS = [
 export default function App() {
   const [activeTab, setActiveTab] = useState('step0');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerMode, setDrawerMode] = useState('ai');
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem('mppsc_theme') || 'dark';
@@ -79,7 +80,10 @@ export default function App() {
     vaultUnlocked,
     activeTab,
     setActiveTab,
-    openSettings: () => setDrawerOpen(true),
+    openSettings: (mode = 'ai') => {
+      setDrawerMode(mode);
+      setDrawerOpen(true);
+    },
   };
 
   const ActiveView = {
@@ -142,21 +146,21 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setDrawerOpen(true)}
+              onClick={() => { setDrawerMode('ai'); setDrawerOpen(true); }}
               className="btn"
               style={{ padding: '6px 11px', fontSize: 12 }}
-              title="Open AI Vault & Settings"
+              title="Configure AI Vault, API keys & Free Models"
             >
               {vaultUnlocked ? <Unlock size={14} color="var(--success)" /> : <Lock size={14} color={vaultConfigured ? 'var(--warn)' : 'var(--muted)'} />}
-              <span>{vaultUnlocked ? 'Vault Unlocked' : vaultConfigured ? 'Vault Locked' : 'AI Vault & Settings'}</span>
+              <span>{vaultUnlocked ? 'AI Vault: Unlocked' : vaultConfigured ? 'AI Vault: Locked' : 'AI Vault'}</span>
             </button>
 
             <button
               type="button"
-              onClick={() => setDrawerOpen(true)}
+              onClick={() => { setDrawerMode('settings'); setDrawerOpen(true); }}
               className="btn"
-              aria-label="Open Settings & AI Tools"
-              title="Settings, Vault, Queue & Tests"
+              aria-label="Open Settings"
+              title="Worker Queue, IDE Bridge & Regression Tests"
               style={{ padding: '7px 10px' }}
             >
               <Settings size={16} />
@@ -206,7 +210,7 @@ export default function App() {
           </div>
         </main>
 
-        <SettingsDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+        <SettingsDrawer open={drawerOpen} mode={drawerMode} onClose={() => setDrawerOpen(false)} />
       </div>
     </ApiContext.Provider>
   );

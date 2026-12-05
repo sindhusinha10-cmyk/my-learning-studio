@@ -17,9 +17,13 @@ const PROVIDER_PRESETS = [
   { key: 'CUSTOM_AI_API_KEY', label: 'Custom / Manual Provider', endpoint: '' },
 ];
 
-export default function SettingsDrawer({ open, onClose }) {
+export default function SettingsDrawer({ open, mode = 'ai', onClose }) {
   const ctx = useContext(ApiContext) || {};
   const { state, refresh, aiInfo, refreshAiStatus } = ctx;
+  const [panel, setPanel] = useState(mode);
+  useEffect(() => {
+    if (open) setPanel(mode || 'ai');
+  }, [open, mode]);
 
   const [unlockMode, setUnlockMode] = useState('passphrase');
   const [pass, setPass] = useState('');
@@ -219,17 +223,40 @@ export default function SettingsDrawer({ open, onClose }) {
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div className="drawer-panel">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <div>
-            <div className="eyebrow">Control Panel</div>
-            <h3 style={{ margin: '2px 0 0', fontSize: 18 }}>Settings, Vault &amp; Diagnostics</h3>
+            <div className="eyebrow">{panel === 'ai' ? 'AI Configuration' : 'System Settings'}</div>
+            <h3 style={{ margin: '2px 0 0', fontSize: 18 }}>
+              {panel === 'ai' ? 'AI Vault & Free Models' : 'Queue, IDE & Tests'}
+            </h3>
           </div>
           <button type="button" className="btn" onClick={onClose} aria-label="Close settings" style={{ padding: 6 }}><X size={16} /></button>
+        </div>
+
+        <div style={{ display: 'flex', gap: 6, marginBottom: 14 }}>
+          <button
+            type="button"
+            className={`btn ${panel === 'ai' ? 'btn-primary' : ''}`}
+            style={{ flex: 1, fontSize: 12 }}
+            onClick={() => setPanel('ai')}
+          >
+            <KeyRound size={13} /> AI Vault
+          </button>
+          <button
+            type="button"
+            className={`btn ${panel === 'settings' ? 'btn-primary' : ''}`}
+            style={{ flex: 1, fontSize: 12 }}
+            onClick={() => setPanel('settings')}
+          >
+            <Sliders size={13} /> Settings
+          </button>
         </div>
 
         {err && <div className="alert alert-error">{err}</div>}
         {msg && <div className="alert alert-success">{msg}</div>}
 
+        {panel === 'ai' && (
+          <div className="panel-animate">
         {/* Secret Vault */}
         <section className="card-2" style={{ marginBottom: 14 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
@@ -437,7 +464,11 @@ export default function SettingsDrawer({ open, onClose }) {
             Save AI Preference
           </button>
         </section>
+          </div>
+        )}
 
+        {panel === 'settings' && (
+          <div className="panel-animate">
         {/* Queue Workers */}
         <section className="card-2" style={{ marginBottom: 14 }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 8 }}>
@@ -494,6 +525,8 @@ export default function SettingsDrawer({ open, onClose }) {
             </div>
           )}
         </section>
+          </div>
+        )}
       </div>
     </div>
   );
