@@ -2,6 +2,21 @@ import React, { useState, useEffect, useContext } from 'react';
 import { X, Lock, Unlock, Cpu, RefreshCw, Play, Terminal, Sliders, KeyRound } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 
+const PROVIDER_PRESETS = [
+  { key: 'OPENROUTER_API_KEY', label: 'OpenRouter', endpoint: 'https://openrouter.ai/api/v1/chat/completions' },
+  { key: 'GROQ_API_KEY', label: 'Groq', endpoint: 'https://api.groq.com/openai/v1/chat/completions' },
+  { key: 'GEMINI_API_KEY', label: 'Google Gemini', endpoint: 'https://generativelanguage.googleapis.com/v1beta/models' },
+  { key: 'COARENA_API_KEY', label: 'Coarena', endpoint: 'https://coarena.ai/api/v1/chat/completions' },
+  { key: 'COMETAPI_API_KEY', label: 'CometAPI', endpoint: 'https://api.cometapi.com/v1/chat/completions' },
+  { key: 'ORCAROUTER_API_KEY', label: 'OrcaRouter', endpoint: 'https://api.orcarouter.ai/v1/chat/completions' },
+  { key: 'OPENCODE_API_KEY', label: 'OpenCode', endpoint: 'https://opencode.ai/inference/openai/v1/chat/completions' },
+  { key: 'FREEPI_API_KEY', label: 'FreePi', endpoint: 'https://api.freepi.ai/v1/chat/completions' },
+  { key: 'CLINE_API_KEY', label: 'Cline', endpoint: '' },
+  { key: 'DEEPAI_API_KEY', label: 'DeepAI', endpoint: '' },
+  { key: 'RUNCRATE_API_KEY', label: 'RunCrate', endpoint: '' },
+  { key: 'CUSTOM_AI_API_KEY', label: 'Custom / Manual Provider', endpoint: '' },
+];
+
 export default function SettingsDrawer({ open, onClose }) {
   const ctx = useContext(ApiContext) || {};
   const { state, refresh, aiInfo, refreshAiStatus } = ctx;
@@ -11,13 +26,15 @@ export default function SettingsDrawer({ open, onClose }) {
   const [slotId, setSlotId] = useState('');
   const [slotAnswer, setSlotAnswer] = useState('');
 
-  const [showInit, setShowInit] = useState(false);
+  const [showInit, setShowInit] = useState(true);
   const [initPass, setInitPass] = useState('');
   const [openrouterKey, setOpenrouterKey] = useState('');
   const [groqKey, setGroqKey] = useState('');
   const [geminiKey, setGeminiKey] = useState('');
   const [extraKeys, setExtraKeys] = useState({});
   const [providerPick, setProviderPick] = useState('OPENROUTER_API_KEY');
+  const [providerEndpoint, setProviderEndpoint] = useState('https://openrouter.ai/api/v1/chat/completions');
+  const [customModel, setCustomModel] = useState('');
   const [providerKeyInput, setProviderKeyInput] = useState('');
   const [questionSlots, setQuestionSlots] = useState([
     { question_id: 'q1', prompt_label: '', answer: '' },
@@ -108,6 +125,10 @@ export default function SettingsDrawer({ open, onClose }) {
       if (String(v || '').trim()) values[k] = String(v).trim();
     }
     if (providerKeyInput.trim()) values[providerPick] = providerKeyInput.trim();
+    if (providerPick === 'CUSTOM_AI_API_KEY') {
+      if (providerEndpoint.trim()) values.CUSTOM_AI_ENDPOINT = providerEndpoint.trim();
+      if (customModel.trim()) values.CUSTOM_AI_MODEL = customModel.trim();
+    }
     if (!Object.keys(values).length) {
       setErr('Add at least one provider API key.');
       return;
@@ -293,23 +314,38 @@ export default function SettingsDrawer({ open, onClose }) {
                     + Add Another Question
                   </button>
 
-                  <div style={{ fontSize: 12, fontWeight: 700, marginTop: 2 }}>3. Add API Keys by Provider</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, marginTop: 2 }}>3. Configure AI Provider (auto-fills endpoint, or choose Custom / Manual)</div>
                   <div style={{ display: 'grid', gap: 6 }}>
-                    <select className="field" value={providerPick} onChange={e => setProviderPick(e.target.value)}>
-                      {[
-                        ['OPENROUTER_API_KEY', 'OpenRouter (OPENROUTER_API_KEY)'],
-                        ['GROQ_API_KEY', 'Groq (GROQ_API_KEY)'],
-                        ['GEMINI_API_KEY', 'Google Gemini (GEMINI_API_KEY)'],
-                        ['COARENA_API_KEY', 'Coarena (COARENA_API_KEY)'],
-                        ['COMETAPI_API_KEY', 'CometAPI (COMETAPI_API_KEY)'],
-                        ['ORCAROUTER_API_KEY', 'OrcaRouter (ORCAROUTER_API_KEY)'],
-                        ['OPENCODE_API_KEY', 'OpenCode (OPENCODE_API_KEY)'],
-                        ['FREEPI_API_KEY', 'FreePi (FREEPI_API_KEY)'],
-                        ['CLINE_API_KEY', 'Cline (CLINE_API_KEY)'],
-                        ['DEEPAI_API_KEY', 'DeepAI (DEEPAI_API_KEY)'],
-                        ['RUNCRATE_API_KEY', 'RunCrate (RUNCRATE_API_KEY)'],
-                      ].map(([k, lbl]) => <option key={k} value={k}>{lbl}</option>)}
+                    <select
+                      className="field"
+                      value={providerPick}
+                      onChange={e => {
+                        const nextKey = e.target.value;
+                        setProviderPick(nextKey);
+                        const preset = PROVIDER_PRESETS.find(p => p.key === nextKey);
+                        setProviderEndpoint(preset ? preset.endpoint : '');
+                      }}
+                    >
+                      {PROVIDER_PRESETS.map(p => (
+                        <option key={p.key} value={p.key}>{p.label} ({p.key})</option>
+                      ))}
                     </select>
+                    <input
+                      type="text"
+                      className="field"
+                      value={providerEndpoint}
+                      onChange={e => setProviderEndpoint(e.target.value)}
+                      placeholder="Endpoint URL (auto-filled for known providers, or enter manually)"
+                    />
+                    {providerPick === 'CUSTOM_AI_API_KEY' && (
+                      <input
+                        type="text"
+                        className="field"
+                        value={customModel}
+                        onChange={e => setCustomModel(e.target.value)}
+                        placeholder="Custom Model ID (optional, e.g., llama-3.3-70b)"
+                      />
+                    )}
                     <div style={{ display: 'flex', gap: 6 }}>
                       <input
                         type="password"
@@ -324,7 +360,12 @@ export default function SettingsDrawer({ open, onClose }) {
                         className="btn"
                         disabled={!providerKeyInput.trim()}
                         onClick={() => {
-                          setExtraKeys(prev => ({ ...prev, [providerPick]: providerKeyInput.trim() }));
+                          const next = { ...extraKeys, [providerPick]: providerKeyInput.trim() };
+                          if (providerPick === 'CUSTOM_AI_API_KEY') {
+                            if (providerEndpoint.trim()) next.CUSTOM_AI_ENDPOINT = providerEndpoint.trim();
+                            if (customModel.trim()) next.CUSTOM_AI_MODEL = customModel.trim();
+                          }
+                          setExtraKeys(next);
                           setProviderKeyInput('');
                         }}
                       >

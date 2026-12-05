@@ -49,6 +49,9 @@ PROVIDER_KEYS = (
     "CLINE_API_KEY",
     "DEEPAI_API_KEY",
     "RUNCRATE_API_KEY",
+    "CUSTOM_AI_ENDPOINT",
+    "CUSTOM_AI_API_KEY",
+    "CUSTOM_AI_MODEL",
 )
 KDF = dict(name="scrypt", n=16384, r=8, p=1, dklen=64)
 STREAM_LABEL = b"step0-vault-stream-v1"

@@ -55,6 +55,7 @@ export default function Step0View() {
   const ctx = useContext(ApiContext);
   const refreshGlobal = ctx?.refresh;
   const setActiveTab = ctx?.setActiveTab;
+  const openSettings = ctx?.openSettings;
   const aiInfo = ctx?.aiInfo;
 
   const [books, setBooks] = useState([]);
@@ -213,6 +214,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setLoading(false);
     }
@@ -237,6 +239,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setValidating(false);
     }
@@ -260,6 +263,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setValidating(false);
     }
@@ -308,6 +312,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setLoading(false);
     }
@@ -335,6 +340,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setLoading(false);
     }
@@ -365,6 +371,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setLoading(false);
     }
@@ -389,6 +396,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setBusyBookId('');
     }
@@ -420,6 +428,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setBusyBookId('');
     }
@@ -440,6 +449,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setBusyBookId('');
     }
@@ -537,6 +547,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setSavingNote(false);
     }
@@ -560,6 +571,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setAddingPath(false);
     }
@@ -617,6 +629,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setDiscoveringTopic(false);
     }
@@ -648,6 +661,7 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
+      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setDraftingTopic(false);
     }
