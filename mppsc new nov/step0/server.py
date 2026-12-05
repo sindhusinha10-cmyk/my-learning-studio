@@ -1931,15 +1931,29 @@ def build_handler(store):
                         'step0_done': pct >= 90.0 and val_pct >= 90.0 and test_pct >= 90.0,
                     })
 
-                # Overall Steps 0-5 status & strict sequential gate
+                # Overall Steps 0-5 status & strict sequential validation/testing gate
                 s1_svc_cls, _ = _get_step1_service()
                 s1_state = s1_svc_cls(store, root=PROJECT / 'runtime' / 'step1').state() if s1_svc_cls else {}
-                s1_ok = bool(s1_state.get('is_accepted_toc'))
-                s2_ready = (PROJECT / 'runtime' / 'step2' / 'books').is_dir()
-                s3_chaps = list((PROJECT / 'runtime' / 'step3' / 'chapters').glob('*.html')) if (PROJECT / 'runtime' / 'step3' / 'chapters').is_dir() else []
+                s1_ok = bool(s1_state.get('is_accepted_toc')) and len(s1_state.get('gaps') or []) == 0
+
+                s2_books_dir = PROJECT / 'runtime' / 'step2' / 'books'
+                s2_our_files = list(s2_books_dir.glob('*/our_data.json')) if s2_books_dir.is_dir() else []
+                s2_ready = len(s2_our_files) > 0
+
+                s3_chaps_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                s3_chaps = [
+                    p for p in (sorted(s3_chaps_dir.glob('*.html')) if s3_chaps_dir.is_dir() else [])
+                    if not p.name.endswith('.exam_companion.html')
+                    and p.name.lower() != 'sample_chapter.html'
+                    and not p.name.lower().startswith('test-')
+                ]
                 s3_chk = store.read(PROJECT / 'runtime' / 'step3' / 'checker_results.json', {})
                 s3_ok = bool(s3_chaps) and bool(s3_chk.get('ok'))
-                s4_ok = (PROJECT / 'runtime' / 'step4' / 'book.html').is_file()
+
+                s4_book = PROJECT / 'runtime' / 'step4' / 'book.html'
+                s4_pdf = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
+                s4_ok = s4_book.is_file() and s4_book.stat().st_size > 0 and s4_pdf.is_file() and s4_pdf.stat().st_size > 0
+
                 gate_mod = _get_step5_module()
                 s5_verdict = gate_mod.evaluate(PROJECT) if gate_mod else store.read(PROJECT / 'runtime' / 'step5' / 'verdict.json', {})
                 s5_ok = s5_verdict.get('verdict') == 'ACCEPTED'
