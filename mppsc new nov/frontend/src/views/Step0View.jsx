@@ -223,6 +223,13 @@ export default function Step0View() {
   const runStep0Validation = async (bookIds, mode = 'deterministic', force = false) => {
     setValidating(true);
     setBanner(null);
+    if (ctx?.setAiStatus) {
+      ctx.setAiStatus({
+        status: 'running',
+        model: mode === 'both' || mode === 'ai' ? 'Det + AI' : 'Validator',
+        task: `Validating ${bookIds.length || 'all'} book(s)...`,
+      });
+    }
     try {
       const res = await api.post('/api/step0/validate-books', {
         book_ids: bookIds,
@@ -242,12 +249,20 @@ export default function Step0View() {
       if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setValidating(false);
+      if (ctx?.setAiStatus) ctx.setAiStatus({ status: 'idle', model: '', task: '' });
     }
   };
 
   const runStep0Tests = async (bookIds, force = false) => {
     setValidating(true);
     setBanner(null);
+    if (ctx?.setAiStatus) {
+      ctx.setAiStatus({
+        status: 'running',
+        model: 'Step 0 Tests',
+        task: `Testing ${bookIds.length || 'all'} book(s)...`,
+      });
+    }
     try {
       const res = await api.post('/api/step0/test-books', {
         book_ids: bookIds,
@@ -263,9 +278,9 @@ export default function Step0View() {
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
-      if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setValidating(false);
+      if (ctx?.setAiStatus) ctx.setAiStatus({ status: 'idle', model: '', task: '' });
     }
   };
 

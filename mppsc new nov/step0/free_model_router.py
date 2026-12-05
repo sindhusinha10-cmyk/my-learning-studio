@@ -347,13 +347,24 @@ def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
                     break
             if selected is None:
                 return _completion('error', reason='The selected model is not in the verified zero-cost pool. Choose Auto or refresh the model list.')
-        provider, model_id = selected if selected else random.choice(pool)
-        try:
-            reply = _ask(provider, keys[provider['key_env']], model_id, text, system)
-        except ProviderError as error:
-            return _completion('error', provider=provider['name'], model_used=model_id,
-                               reason=provider['name'] + ' call failed (' + str(error) + ')')
-        return _completion('ok', provider=provider['name'], model_used=model_id, text=_scrub(reply, secrets))
+        if selected:
+            candidates = [selected]
+        else:
+            candidates = list(pool)
+            random.shuffle(candidates)
+            candidates = candidates[:3]
+        last_err = ''
+        last_prov = ''
+        last_model = ''
+        for provider, model_id in candidates:
+            last_prov = provider['name']
+            last_model = model_id
+            try:
+                reply = _ask(provider, keys[provider['key_env']], model_id, text, system)
+                return _completion('ok', provider=provider['name'], model_used=model_id, text=_scrub(reply, secrets))
+            except ProviderError as error:
+                last_err = provider['name'] + ' call failed (' + str(error) + ')'
+        return _completion('error', provider=last_prov, model_used=last_model, reason=last_err or 'Free model call failed.')
     except Exception:
         return _completion('error', reason='Free model routing failed unexpectedly.')
 

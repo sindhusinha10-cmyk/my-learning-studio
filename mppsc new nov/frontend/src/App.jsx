@@ -11,6 +11,7 @@ import Step3View from './views/Step3View.jsx';
 import Step4View from './views/Step4View.jsx';
 import Step5View from './views/Step5View.jsx';
 import SettingsDrawer from './components/SettingsDrawer.jsx';
+import ActivityConsole from './components/ActivityConsole.jsx';
 import { api, ApiContext } from './lib/api.js';
 
 const TABS = [
@@ -36,6 +37,11 @@ export default function App() {
   const [state, setState] = useState(null);
   const [aiInfo, setAiInfo] = useState(null);
   const [aiStatus, setAiStatus] = useState({ status: 'idle', model: '', task: '' });
+  const [activityOpen, setActivityOpen] = useState(false);
+
+  useEffect(() => {
+    if (aiStatus?.status === 'running') setActivityOpen(true);
+  }, [aiStatus]);
 
   const refresh = useCallback(async () => {
     try {
@@ -210,6 +216,7 @@ export default function App() {
           </div>
         </main>
 
+        <ActivityConsole open={activityOpen} onToggle={() => setActivityOpen(o => !o)} aiStatus={aiStatus} />
         <SettingsDrawer open={drawerOpen} mode={drawerMode} onClose={() => setDrawerOpen(false)} />
       </div>
     </ApiContext.Provider>

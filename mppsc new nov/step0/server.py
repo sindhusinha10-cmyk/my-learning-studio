@@ -2155,6 +2155,9 @@ def build_handler(store):
                     book_ids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else []
                     snap = store.snapshot()
                     target_books = [b for b in snap.get('books', []) if not book_ids or b.get('id') in book_ids]
+                    log_event(RUNTIME, 'step0_validation', f'batch_validate_start:{mode}', 'RUNNING', {
+                        'books': len(target_books), 'force': force, 'mode': mode,
+                    })
                     idx_by_id = {}
                     idx_file = store.storage / 'book_md_index.json'
                     if idx_file.is_file():
@@ -2236,13 +2239,28 @@ def build_handler(store):
                         ai_diff = None
                         if mode in ('ai', 'both') and not reasons and len(results) < 5:
                             checks_run.append('ai_diff_check')
+                            log_event(RUNTIME, 'ai_activity', f'ai_diff_start:{title}', 'RUNNING', {
+                                'step': 'step0', 'book_id': bid, 'mode': mode,
+                            })
                             try:
                                 ai_diff = store.ai_diff_check(bid)
-                                if isinstance(ai_diff, dict) and ai_diff.get('status') not in ('OK', 'PASS', 'MATCH'):
+                                ai_status = str(ai_diff.get('status') or '').upper() if isinstance(ai_diff, dict) else 'ERROR'
+                                log_event(RUNTIME, 'ai_activity', f'ai_diff_done:{title}', 'PASS' if ai_status in ('OK', 'PASS', 'MATCH') else 'FAIL', {
+                                    'step': 'step0',
+                                    'book_id': bid,
+                                    'provider': ai_diff.get('provider') if isinstance(ai_diff, dict) else '',
+                                    'model': ai_diff.get('model_used') if isinstance(ai_diff, dict) else '',
+                                    'summary': str((ai_diff.get('summary') if isinstance(ai_diff, dict) else '') or '')[:220],
+                                    'reason': str((ai_diff.get('reason') if isinstance(ai_diff, dict) else '') or '')[:220],
+                                }, duration_ms=round((time.perf_counter() - bt0) * 1000, 1))
+                                if isinstance(ai_diff, dict) and ai_status not in ('OK', 'PASS', 'MATCH'):
                                     reasons.append(f"AI check {ai_diff.get('status')}: {ai_diff.get('reason') or ai_diff.get('summary') or 'failed'}")
                             except Exception as exc:
                                 ai_diff = {'status': 'ERROR', 'reason': str(exc)}
                                 reasons.append(f'AI check error: {exc}')
+                                log_event(RUNTIME, 'ai_activity', f'ai_diff_error:{title}', 'FAIL', {
+                                    'step': 'step0', 'book_id': bid, 'reason': str(exc)[:220],
+                                }, duration_ms=round((time.perf_counter() - bt0) * 1000, 1))
                         ok = len(reasons) == 0
                         if ok:
                             passed += 1
@@ -2304,6 +2322,9 @@ def build_handler(store):
                     book_ids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else []
                     snap = store.snapshot()
                     target_books = [b for b in snap.get('books', []) if not book_ids or b.get('id') in book_ids]
+                    log_event(RUNTIME, 'step0_validation', f'batch_validate_start:{mode}', 'RUNNING', {
+                        'books': len(target_books), 'force': force, 'mode': mode,
+                    })
                     idx_by_id = {}
                     idx_file = store.storage / 'book_md_index.json'
                     if idx_file.is_file():
@@ -2577,10 +2598,15 @@ def build_handler(store):
                     if svc is None:
                         return self.output(503, {'error': 'Step 2 service unavailable'})
                     LaneAError, LaneBError = _get_step2_errors()
+                    s2_bid = data.get('book_id')
+                    s2_lane = data.get('lane')
+                    log_event(RUNTIME, 'ai_activity', f'step2_ai_place_start:{s2_bid}', 'RUNNING', {
+                        'step': 'step2', 'book_id': s2_bid, 'lane': s2_lane, 'model': data.get('preferred_model') or 'auto',
+                    })
                     try:
                         proposal = svc.run_ai_map(
-                            data.get('book_id'),
-                            data.get('lane'),
+                            s2_bid,
+                            s2_lane,
                             data.get('prompt_text') or data.get('prompt') or '',
                             node_excerpts=data.get('node_excerpts') if isinstance(data.get('node_excerpts'), list) else [],
                             disclosure_approved=bool(data.get('disclosure_approved')),
@@ -2591,8 +2617,16 @@ def build_handler(store):
                             prompt_kind=str(data.get('prompt_kind') or 'step2-placement'),
                             note=str(data.get('note') or ''),
                         )
+                        log_event(RUNTIME, 'ai_activity', f'step2_ai_place_done:{s2_bid}', 'PASS', {
+                            'step': 'step2', 'book_id': s2_bid, 'lane': s2_lane,
+                            'provider': proposal.get('provider') if isinstance(proposal, dict) else '',
+                            'model': proposal.get('model_used') if isinstance(proposal, dict) else '',
+                        })
                         return self.output(200, proposal)
                     except (GateError, LaneAError, LaneBError, ValueError) as e:
+                        log_event(RUNTIME, 'ai_activity', f'step2_ai_place_fail:{s2_bid}', 'FAIL', {
+                            'step': 'step2', 'book_id': s2_bid, 'reason': str(e)[:220],
+                        })
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/step2/apply-ai':
                     svc, BusyError, GateError = _get_step2_service()
@@ -2674,8 +2708,14 @@ def build_handler(store):
                     if chapter_data is None:
                         return self.output(400, {'error': 'Provide book_id or chapter_data'})
                     out_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    log_event(RUNTIME, 'ai_activity', f'step3_generate_start:{book_id or "custom"}', 'RUNNING', {
+                        'step': 'step3', 'book_id': book_id or 'custom',
+                    })
                     written = writer_mod.write_chapters(chapter_data, out_dir=str(out_dir))
                     checker_res = store.read(PROJECT / 'runtime' / 'step3' / 'checker_results.json', None)
+                    log_event(RUNTIME, 'ai_activity', f'step3_generate_done:{book_id or "custom"}', 'PASS', {
+                        'step': 'step3', 'generated_count': len(written),
+                    })
                     return self.output(200, {
                         'ok': True,
                         'generated': [Path(wp).name for wp in written],
@@ -2865,7 +2905,12 @@ def build_handler(store):
                     gate = _get_step5_module()
                     if gate is None:
                         return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})
-                    return self.output(200, gate.evaluate(PROJECT))
+                    log_event(RUNTIME, 'ai_activity', 'step5_evaluate_start', 'RUNNING', {'step': 'step5'})
+                    ev = gate.evaluate(PROJECT)
+                    log_event(RUNTIME, 'ai_activity', 'step5_evaluate_done', 'PASS' if ev.get('accepted') else 'WARN', {
+                        'step': 'step5', 'accepted': bool(ev.get('accepted')),
+                    })
+                    return self.output(200, ev)
                 if self.path == '/api/ai/config':
                     # POST /api/ai/config - Configure AI provider/model settings
                     # Store configuration in runtime/ai_config.json
