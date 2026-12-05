@@ -17,6 +17,11 @@ export default function SettingsDrawer({ open, onClose }) {
   const [groqKey, setGroqKey] = useState('');
   const [geminiKey, setGeminiKey] = useState('');
   const [extraKeys, setExtraKeys] = useState({});
+  const [providerPick, setProviderPick] = useState('OPENROUTER_API_KEY');
+  const [providerKeyInput, setProviderKeyInput] = useState('');
+  const [questionSlots, setQuestionSlots] = useState([
+    { question_id: 'q1', prompt_label: '', answer: '' },
+  ]);
 
   const [modelsData, setModelsData] = useState(null);
   const [selectedModel, setSelectedModel] = useState('');
@@ -102,20 +107,34 @@ export default function SettingsDrawer({ open, onClose }) {
     for (const [k, v] of Object.entries(extraKeys)) {
       if (String(v || '').trim()) values[k] = String(v).trim();
     }
+    if (providerKeyInput.trim()) values[providerPick] = providerKeyInput.trim();
     if (!Object.keys(values).length) {
-      setErr('Enter at least one provider API key.');
+      setErr('Add at least one provider API key.');
       return;
     }
+    const questionsPayload = questionSlots
+      .map((q, idx) => ({
+        question_id: `q${idx + 1}`,
+        prompt_label: String(q.prompt_label || '').trim(),
+        answer: String(q.answer || ''),
+      }))
+      .filter((q) => q.prompt_label && q.answer);
     setBusy(true);
     try {
-      await api.post('/api/vault/init', { passphrase: initPass, values });
+      await api.post('/api/vault/init', {
+        passphrase: initPass,
+        values,
+        questions: questionsPayload.length ? questionsPayload : undefined,
+      });
       setInitPass('');
       setOpenrouterKey('');
       setGroqKey('');
       setGeminiKey('');
       setExtraKeys({});
+      setProviderKeyInput('');
+      setQuestionSlots([{ question_id: 'q1', prompt_label: '', answer: '' }]);
       setShowInit(false);
-      setMsg('Vault initialized (secrets.enc). Now unlock it with your passphrase.');
+      setMsg('Vault initialized (secrets.enc). Now unlock it with any Security Question or your passphrase.');
       if (refreshAiStatus) await refreshAiStatus();
     } catch (error) {
       setErr(error.message || 'Vault initialization failed');
@@ -242,31 +261,85 @@ export default function SettingsDrawer({ open, onClose }) {
                 {showInit ? 'Cancel Setup' : 'Initialize secrets.enc'}
               </button>
               {showInit && (
-                <form onSubmit={handleInitVault} style={{ display: 'grid', gap: 8, marginTop: 10 }}>
-                  <input type="password" className="field" value={initPass} onChange={e => setInitPass(e.target.value)} placeholder="New passphrase (min 8 chars)" minLength={8} required />
-                  <input type="password" className="field" value={openrouterKey} onChange={e => setOpenrouterKey(e.target.value)} placeholder="OPENROUTER_API_KEY (optional)" />
-                  <input type="password" className="field" value={groqKey} onChange={e => setGroqKey(e.target.value)} placeholder="GROQ_API_KEY (optional)" />
-                  <input type="password" className="field" value={geminiKey} onChange={e => setGeminiKey(e.target.value)} placeholder="GEMINI_API_KEY (optional)" />
-                  {[
-                    'COARENA_API_KEY',
-                    'COMETAPI_API_KEY',
-                    'ORCAROUTER_API_KEY',
-                    'OPENCODE_API_KEY',
-                    'FREEPI_API_KEY',
-                    'CLINE_API_KEY',
-                    'DEEPAI_API_KEY',
-                    'RUNCRATE_API_KEY',
-                  ].map((k) => (
-                    <input
-                      key={k}
-                      type="password"
-                      className="field"
-                      value={extraKeys[k] || ''}
-                      onChange={e => setExtraKeys(prev => ({ ...prev, [k]: e.target.value }))}
-                      placeholder={`${k} (optional)`}
-                    />
+                <form onSubmit={handleInitVault} style={{ display: 'grid', gap: 10, marginTop: 10 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700 }}>1. Master Passphrase</div>
+                  <input type="password" className="field" value={initPass} onChange={e => setInitPass(e.target.value)} placeholder="New master passphrase (min 8 chars)" minLength={8} required />
+
+                  <div style={{ fontSize: 12, fontWeight: 700, marginTop: 2 }}>2. Security Questions (answer any 1 to unlock all keys)</div>
+                  {questionSlots.map((q, idx) => (
+                    <div key={q.question_id} style={{ display: 'grid', gap: 6, padding: 8, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }}>
+                      <input
+                        type="text"
+                        className="field"
+                        value={q.prompt_label}
+                        onChange={e => setQuestionSlots(prev => prev.map((it, i) => (i === idx ? { ...it, prompt_label: e.target.value } : it)))}
+                        placeholder={`Question ${idx + 1} (e.g., First school name?)`}
+                      />
+                      <input
+                        type="password"
+                        className="field"
+                        value={q.answer}
+                        onChange={e => setQuestionSlots(prev => prev.map((it, i) => (i === idx ? { ...it, answer: e.target.value } : it)))}
+                        placeholder={`Answer ${idx + 1} (encryption key)`}
+                      />
+                    </div>
                   ))}
-                  <button type="submit" className="btn btn-success" disabled={busy}>Seal Vault</button>
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ fontSize: 11, padding: '4px 8px' }}
+                    onClick={() => setQuestionSlots(prev => [...prev, { question_id: `q${prev.length + 1}`, prompt_label: '', answer: '' }])}
+                  >
+                    + Add Another Question
+                  </button>
+
+                  <div style={{ fontSize: 12, fontWeight: 700, marginTop: 2 }}>3. Add API Keys by Provider</div>
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    <select className="field" value={providerPick} onChange={e => setProviderPick(e.target.value)}>
+                      {[
+                        ['OPENROUTER_API_KEY', 'OpenRouter (OPENROUTER_API_KEY)'],
+                        ['GROQ_API_KEY', 'Groq (GROQ_API_KEY)'],
+                        ['GEMINI_API_KEY', 'Google Gemini (GEMINI_API_KEY)'],
+                        ['COARENA_API_KEY', 'Coarena (COARENA_API_KEY)'],
+                        ['COMETAPI_API_KEY', 'CometAPI (COMETAPI_API_KEY)'],
+                        ['ORCAROUTER_API_KEY', 'OrcaRouter (ORCAROUTER_API_KEY)'],
+                        ['OPENCODE_API_KEY', 'OpenCode (OPENCODE_API_KEY)'],
+                        ['FREEPI_API_KEY', 'FreePi (FREEPI_API_KEY)'],
+                        ['CLINE_API_KEY', 'Cline (CLINE_API_KEY)'],
+                        ['DEEPAI_API_KEY', 'DeepAI (DEEPAI_API_KEY)'],
+                        ['RUNCRATE_API_KEY', 'RunCrate (RUNCRATE_API_KEY)'],
+                      ].map(([k, lbl]) => <option key={k} value={k}>{lbl}</option>)}
+                    </select>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <input
+                        type="password"
+                        className="field"
+                        style={{ flex: 1 }}
+                        value={providerKeyInput}
+                        onChange={e => setProviderKeyInput(e.target.value)}
+                        placeholder={`Paste ${providerPick}`}
+                      />
+                      <button
+                        type="button"
+                        className="btn"
+                        disabled={!providerKeyInput.trim()}
+                        onClick={() => {
+                          setExtraKeys(prev => ({ ...prev, [providerPick]: providerKeyInput.trim() }));
+                          setProviderKeyInput('');
+                        }}
+                      >
+                        Add Key
+                      </button>
+                    </div>
+                    {Object.keys(extraKeys).length > 0 && (
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        {Object.keys(extraKeys).map(k => (
+                          <span key={k} className="badge badge-ok">{k}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <button type="submit" className="btn btn-success" disabled={busy}>Seal Vault (secrets.enc)</button>
                 </form>
               )}
             </div>
@@ -287,6 +360,26 @@ export default function SettingsDrawer({ open, onClose }) {
           <p className="muted" style={{ fontSize: 12, margin: '0 0 8px' }}>
             {modelsData?.reason || `${(modelsData?.models || []).length} verified zero-cost model(s) ready.`}
           </p>
+          {(() => {
+            const grouped = {};
+            for (const m of (modelsData?.models || [])) {
+              const prov = m.provider || (m.selector ? m.selector.split('::')[0] : 'unknown');
+              if (!grouped[prov]) grouped[prov] = [];
+              grouped[prov].push(m);
+            }
+            const provList = Object.entries(grouped);
+            if (!provList.length) return null;
+            return (
+              <div style={{ display: 'grid', gap: 6, marginBottom: 8, maxHeight: 150, overflow: 'auto', padding: 8, borderRadius: 8, border: '1px solid var(--border)', background: 'var(--bg)' }}>
+                {provList.map(([prov, items]) => (
+                  <div key={prov} style={{ fontSize: 11 }}>
+                    <strong style={{ textTransform: 'uppercase' }}>{prov}</strong> ({items.length} free):{' '}
+                    <span className="muted">{items.slice(0, 6).map(x => x.model || x.label || x.selector).join(', ')}{items.length > 6 ? ` (+${items.length - 6} more)` : ''}</span>
+                  </div>
+                ))}
+              </div>
+            );
+          })()}
           <select className="field" style={{ width: '100%', marginBottom: 8 }} value={selectedModel} onChange={e => setSelectedModel(e.target.value)}>
             <option value="">Auto-select verified free model</option>
             {(modelsData?.models || []).map(m => (
