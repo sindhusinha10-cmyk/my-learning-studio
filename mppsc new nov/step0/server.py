@@ -1897,7 +1897,7 @@ def build_handler(store):
                         subj = 'Language'
                     else:
                         subj = 'Other'
-                    entry = by_subject.setdefault(subj, {'subject': subj, 'total': 0, 'ready': 0, 'error': 0, 'pending_ids': []})
+                    entry = by_subject.setdefault(subj, {'subject': subj, 'total': 0, 'ready': 0, 'validated': 0, 'tested': 0, 'error': 0, 'pending_ids': []})
                     is_ready = bool(b.get('md') or b.get('linked_md') or (b.get('latest') or {}).get('status') == 'COMPLETED')
                     is_enc = (
                         not is_ready
@@ -1913,21 +1913,29 @@ def build_handler(store):
                         entry['pending_ids'].append(b.get('id'))
                         if (b.get('latest') or {}).get('status') == 'ERROR':
                             entry['error'] += 1
+                    if not is_enc and isinstance(b.get('validation'), dict) and b['validation'].get('ok'):
+                        entry['validated'] += 1
+                    if not is_enc and isinstance(b.get('testing'), dict) and b['testing'].get('ok'):
+                        entry['tested'] += 1
                 subjects_summary = []
                 for subj, entry in sorted(by_subject.items()):
                     pct = round((entry['ready'] / entry['total']) * 100, 1) if entry['total'] else 0.0
+                    val_pct = round((entry['validated'] / entry['total']) * 100, 1) if entry['total'] else 0.0
+                    test_pct = round((entry['tested'] / entry['total']) * 100, 1) if entry['total'] else 0.0
                     subjects_summary.append({
                         **entry,
                         'percent': pct,
-                        'accepted_90': pct >= 90.0,
-                        'step0_done': entry['ready'] == entry['total'] and entry['total'] > 0,
+                        'validated_percent': val_pct,
+                        'tested_percent': test_pct,
+                        'accepted_90': pct >= 90.0 and val_pct >= 90.0 and test_pct >= 90.0,
+                        'step0_done': pct >= 90.0 and val_pct >= 90.0 and test_pct >= 90.0,
                     })
 
-                # Overall Steps 0-5 status & resume point
+                # Overall Steps 0-5 status & strict sequential gate
                 s1_svc_cls, _ = _get_step1_service()
                 s1_state = s1_svc_cls(store, root=PROJECT / 'runtime' / 'step1').state() if s1_svc_cls else {}
                 s1_ok = bool(s1_state.get('is_accepted_toc'))
-                s2_ready = s1_ok and (PROJECT / 'runtime' / 'step2' / 'books').is_dir()
+                s2_ready = (PROJECT / 'runtime' / 'step2' / 'books').is_dir()
                 s3_chaps = list((PROJECT / 'runtime' / 'step3' / 'chapters').glob('*.html')) if (PROJECT / 'runtime' / 'step3' / 'chapters').is_dir() else []
                 s3_chk = store.read(PROJECT / 'runtime' / 'step3' / 'checker_results.json', {})
                 s3_ok = bool(s3_chaps) and bool(s3_chk.get('ok'))
@@ -1937,15 +1945,57 @@ def build_handler(store):
                 s5_ok = s5_verdict.get('verdict') == 'ACCEPTED'
 
                 total_ready = sum(x['ready'] for x in subjects_summary)
+                total_validated = sum(x['validated'] for x in subjects_summary)
+                total_tested = sum(x['tested'] for x in subjects_summary)
                 total_books = sum(x['total'] for x in subjects_summary)
                 step0_pct = round((total_ready / total_books) * 100, 1) if total_books else 0.0
+                val_pct = round((total_validated / total_books) * 100, 1) if total_books else 0.0
+                test_pct = round((total_tested / total_books) * 100, 1) if total_books else 0.0
+
+                step0_done = total_books > 0 and step0_pct >= 90.0 and val_pct >= 90.0 and test_pct >= 90.0
+                step1_done = step0_done and s1_ok
+                step2_done = step1_done and s2_ready
+                step3_done = step2_done and s3_ok
+                step4_done = step3_done and s4_ok
+                step5_done = step4_done and s5_ok
+
                 steps = [
-                    {'step': 'step0', 'label': 'Step 0: Extract & Validate', 'status': 'DONE' if step0_pct >= 90.0 else 'PENDING', 'detail': f'{total_ready}/{total_books} ({step0_pct}%)'},
-                    {'step': 'step1', 'label': 'Step 1: TOC & Accept', 'status': 'DONE' if s1_ok else 'PENDING', 'detail': s1_state.get('acceptance_status', 'PENDING')},
-                    {'step': 'step2', 'label': 'Step 2: Evidence & Place', 'status': 'DONE' if s2_ready else 'PENDING', 'detail': 'Ready for Step 3' if s2_ready else 'Waiting for Step 1'},
-                    {'step': 'step3', 'label': 'Step 3: Chapters & Checkers', 'status': 'DONE' if s3_ok else ('FAILED' if s3_chaps and s3_chk else 'PENDING'), 'detail': f'{len(s3_chaps)} HTML file(s)'},
-                    {'step': 'step4', 'label': 'Step 4: Book & PDF Proof', 'status': 'DONE' if s4_ok else 'PENDING', 'detail': 'book.html built' if s4_ok else 'Not built'},
-                    {'step': 'step5', 'label': 'Step 5: Acceptance Gate', 'status': 'DONE' if s5_ok else ('FAILED' if s5_verdict.get('verdict') == 'REJECTED' else 'PENDING'), 'detail': s5_verdict.get('verdict', 'PENDING')},
+                    {
+                        'step': 'step0',
+                        'label': 'Step 0: Extract & Validate',
+                        'status': 'DONE' if step0_done else 'PENDING',
+                        'detail': f'MD {total_ready}/{total_books} ({step0_pct}%), Val {total_validated}, Test {total_tested}',
+                    },
+                    {
+                        'step': 'step1',
+                        'label': 'Step 1: TOC & Accept',
+                        'status': 'LOCKED' if not step0_done else ('DONE' if step1_done else 'PENDING'),
+                        'detail': 'Blocked until Step 0 is >=90% validated & tested' if not step0_done else s1_state.get('acceptance_status', 'PENDING'),
+                    },
+                    {
+                        'step': 'step2',
+                        'label': 'Step 2: Evidence & Place',
+                        'status': 'LOCKED' if not step1_done else ('DONE' if step2_done else 'PENDING'),
+                        'detail': 'Blocked until Step 1 TOC accepted' if not step1_done else ('Ready for Step 3' if s2_ready else 'Pending build'),
+                    },
+                    {
+                        'step': 'step3',
+                        'label': 'Step 3: Chapters & Checkers',
+                        'status': 'LOCKED' if not step2_done else ('DONE' if step3_done else ('FAILED' if s3_chaps and s3_chk else 'PENDING')),
+                        'detail': 'Blocked until Step 2 is done' if not step2_done else f'{len(s3_chaps)} HTML file(s)',
+                    },
+                    {
+                        'step': 'step4',
+                        'label': 'Step 4: Book & PDF Proof',
+                        'status': 'LOCKED' if not step3_done else ('DONE' if step4_done else 'PENDING'),
+                        'detail': 'Blocked until Step 3 is done' if not step3_done else ('book.html built' if s4_ok else 'Not built'),
+                    },
+                    {
+                        'step': 'step5',
+                        'label': 'Step 5: Acceptance Gate',
+                        'status': 'LOCKED' if not step4_done else ('DONE' if step5_done else ('FAILED' if s5_verdict.get('verdict') == 'REJECTED' else 'PENDING')),
+                        'detail': 'Blocked until Step 4 is done' if not step4_done else s5_verdict.get('verdict', 'PENDING'),
+                    },
                 ]
                 resume_target = next((st for st in steps if st['status'] != 'DONE'), None)
                 return self.output(200, {

@@ -704,13 +704,13 @@ export default function Step0View() {
           </button>
           {counts.completed > 0 && setActiveTab && (() => {
             const eligible = Math.max(1, counts.all - counts.encrypted);
-            const detOk = counts.validated > 0 && (counts.validated / eligible) >= 0.9;
+            const detOk = counts.validated > 0 && counts.tested > 0 && (counts.validated / eligible) >= 0.9 && (counts.tested / eligible) >= 0.9;
             return (
               <button
                 type="button"
                 className="btn btn-success"
                 disabled={!detOk}
-                title={detOk ? 'Deterministic validation >=90% passed. Ready for Step 1.' : 'Run Validate (Det) to >=90% passed before proceeding to Step 1.'}
+                title={detOk ? 'Deterministic validation & testing >=90% passed. Ready for Step 1.' : 'Complete Validate (Det) AND Test Selected (>=90% passed) before proceeding to Step 1.'}
                 onClick={() => setActiveTab('step1')}
               >
                 Continue to Step 1 <ArrowRight size={14} />
@@ -774,11 +774,18 @@ export default function Step0View() {
               <button
                 key={st.step}
                 type="button"
-                onClick={() => setActiveTab && setActiveTab(st.step)}
+                onClick={() => {
+                  if (st.status === 'LOCKED') {
+                    setBanner({ type: 'warn', text: `${st.label} is locked: ${st.detail}` });
+                  } else if (setActiveTab) {
+                    setActiveTab(st.step);
+                  }
+                }}
                 className="card-2"
                 style={{
                   textAlign: 'left',
-                  cursor: 'pointer',
+                  cursor: st.status === 'LOCKED' ? 'not-allowed' : 'pointer',
+                  opacity: st.status === 'LOCKED' ? 0.72 : 1,
                   padding: '8px 10px',
                   borderColor: st.status === 'DONE' ? 'var(--success)' : st.status === 'FAILED' ? 'var(--danger)' : 'var(--border)',
                 }}
