@@ -496,7 +496,7 @@ def check_section_10(
         if not _svg_has_nearby_story(html, idx):
             svg_failures.append(f"{label} missing story-under-svg")
     if svg_failures:
-        failures.extend(svg_failures)
+        failures.extend([f"X-04 svg: {msg}" for msg in svg_failures])
     details["svg_count"] = len(probe.svgs)
     details["svg_issues"] = svg_failures
     details["svg_rule"] = "X-04"
@@ -507,7 +507,7 @@ def check_section_10(
         for issue in _check_image_explanatory(img):
             image_failures.append(f"image[{idx}]: {issue}")
     if image_failures:
-        failures.extend(image_failures)
+        failures.extend([f"X-05 image: {msg}" for msg in image_failures])
     details["image_count"] = len(probe.images)
     details["image_issues"] = image_failures
     details["image_rule"] = "X-05"
@@ -515,9 +515,9 @@ def check_section_10(
     # 6. Exam companion separation
     exam = _find_exam_companion(html, probe)
     if not exam["found"]:
-        failures.append("missing exam companion block/file boundary")
+        failures.append("X-06 exam-companion: missing exam companion block/file boundary")
     elif exam["inline_risk"]:
-        failures.append("exam companion appears inline/mixed into teaching flow (missing separated boundary)")
+        failures.append("X-06 exam-companion: exam companion appears inline/mixed into teaching flow (missing separated boundary)")
     details["exam_companion"] = exam
     details["exam_companion_rule"] = "X-06"
 

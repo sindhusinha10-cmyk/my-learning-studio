@@ -33,3 +33,6 @@ _temp/
 work/mailboxes/deepai-avd/listener.log
 work/mailboxes/deepai-avd/listener.pid
 work/mailboxes/deepai-avd/NEW-MAIL
+
+# Local embedded Python runtime
+mppsc new nov/Python/

@@ -15,8 +15,9 @@ import allure
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for p in (str(ROOT), str(ROOT / "step0")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 
 @allure.feature("Step 2 -> Step 3 Schema Handoff")
@@ -199,3 +200,14 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
     )
     accepted = evaluate(tmp_path)
     assert accepted["verdict"] == "ACCEPTED", accepted
+
+    # --- Negative: Tampered chapter invalidates Step 5 checker SHA-256 binding ---
+    chapter_paths[0].write_text(chapter_paths[0].read_text(encoding="utf-8") + "\n<!-- edited -->", encoding="utf-8")
+    stale = evaluate(tmp_path)
+    assert stale["verdict"] == "REJECTED", stale
+
+    # --- Negative: Watermark-only book.md fails _md_has_substantive_content ---
+    from step0.server import _md_has_substantive_content
+    wm_md = tmp_path / "watermark_only.md"
+    wm_md.write_text("\n".join(f"<!-- page {i} -->\n@TestChannel https://t.me/test" for i in range(1, 50)), encoding="utf-8")
+    assert _md_has_substantive_content(wm_md) is False

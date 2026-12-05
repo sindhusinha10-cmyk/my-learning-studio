@@ -4,38 +4,44 @@
 
 :root,
 [data-theme="dark"] {
-  --bg: #15171c;
-  --surface: #1c1f26;
-  --surface-2: #242832;
-  --border: #2f3543;
-  --text: #d9dde6;
-  --muted: #8f98a8;
-  --accent: #4c647d;
-  --accent-2: #7693b0;
-  --success: #4a8c6b;
-  --warn: #b38945;
-  --danger: #b25c5c;
+  --bg: #181715;
+  --surface: #21201d;
+  --surface-2: #2a2824;
+  --border: #36332e;
+  --text: #eceae4;
+  --muted: #9e998e;
+  --accent: #d97757;
+  --accent-2: #e68f72;
+  --success: #529e74;
+  --warn: #c49346;
+  --danger: #cc6666;
 }
 
 [data-theme="light"] {
-  --bg: #ebe8e1;
-  --surface: #f4f1ea;
-  --surface-2: #e3dfd6;
-  --border: #cfc9bd;
-  --text: #272b33;
-  --muted: #616773;
-  --accent: #3d5a73;
-  --accent-2: #2f4960;
-  --success: #356e52;
-  --warn: #946b28;
-  --danger: #994646;
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --surface-2: #f3f1ea;
+  --border: #e5e2d8;
+  --text: #1f1e1b;
+  --muted: #6b675e;
+  --accent: #d97757;
+  --accent-2: #c05e3e;
+  --success: #387a57;
+  --warn: #9c6f26;
+  --danger: #b04a4a;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.015em;
 }
 
 * { box-sizing: border-box; }

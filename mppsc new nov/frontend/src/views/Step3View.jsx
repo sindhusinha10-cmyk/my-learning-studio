@@ -112,7 +112,7 @@ export default function Step3View() {
       setBanner({ type: 'warn', text: 'Select or generate a chapter first.' });
       return;
     }
-    const chapter_data = parseRevisionChapterData();
+    const chapter_data = await parseRevisionChapterData();
     if (!chapter_data) {
       setBanner({ type: 'error', text: 'Invalid custom chapter JSON.' });
       return;

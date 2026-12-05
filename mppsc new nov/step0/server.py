@@ -32,6 +32,12 @@ from free_model_router import (
 from secret_vault import seal, status as vault_status, unlock, VaultError
 from ide_bridge import list_targets, dispatch
 from notes_ingest import save_stream as ingest_save_stream, ingest_text as ingest_note_text
+from topic_intake import (
+    add_pdf_by_path,
+    classify_text_subject,
+    discover_topic_subtopics,
+    draft_topic_material,
+)
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -433,22 +439,42 @@ WATERMARK_RE = re.compile(
     r'(Join\s+Our\s+Telegram\s+Channel|t\.me/UPSCMaterials|For\s+Instant\s+Updates|^\s*<!--\s*page\s+\d+\s*-->\s*$)',
     re.M | re.I,
 )
-_URL_RE = re.compile(r'https?://')
+_URL_RE = re.compile(r'(?:https?://\S+|@[A-Za-z0-9_]+)')
+
+
+_MD_CONTENT_CACHE: dict[tuple[str, int, int], bool] = {}
 
 
 def _md_has_substantive_content(md_path: Path) -> bool:
     """Return True only when book.md contains real non-watermark text beyond page markers/URLs."""
     try:
-        text = md_path.read_text(encoding="utf-8", errors="replace")
+        st = md_path.stat()
+    except OSError:
+        return False
+    if st.st_size < 200:
+        return False
+    cache_key = (str(md_path), st.st_mtime_ns, st.st_size)
+    cached = _MD_CONTENT_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    try:
+        # Read up to 64 KB to keep catalog/state calls sub-50ms across 200+ books.
+        with md_path.open("r", encoding="utf-8", errors="replace") as fh:
+            text = fh.read(65536)
     except OSError:
         return False
     if not text or len(text.strip()) < 200:
+        _MD_CONTENT_CACHE[cache_key] = False
         return False
-    cleaned = WATERMARK_RE.sub("", text)
+    cleaned = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
+    cleaned = WATERMARK_RE.sub("", cleaned)
     cleaned = _URL_RE.sub("", cleaned)
+    cleaned = re.sub(r"^\s*#+\s*.*$", "", cleaned, flags=re.MULTILINE)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     # Substantive = at least 100 chars of non-watermark, non-URL, non-page-marker text.
-    return len(cleaned) >= 100
+    result = len(cleaned) >= 100
+    _MD_CONTENT_CACHE[cache_key] = result
+    return result
 
 
 def _get_step2_service_instance():
@@ -753,7 +779,7 @@ class Store:
                     atomic_json(self.storage / 'jobs.json', self.jobs)
             time.sleep(.3)
 
-    def public_job(self, job):
+    def public_job(self, job, compact=False):
         run = Path(job['run_dir'])
         state = self.read(run / 'state.json', {})
         fields = ['id', 'book_id', 'action', 'status', 'phase', 'pid', 'started_at', 'finished_at', 'page_count', 'pages_done',
@@ -761,16 +787,24 @@ class Store:
                   'md_file', 'md_sha256', 'md_backup_verified', 'engine', 'language', 'worker_limit', 'completed_pages', 'error', 'errors',
                   'figures', 'figures_skipped', 'native_engine', 'layout_page_count', 'warnings', 'engine_used']
         output = {k: state[k] for k in fields if k in state}
+        if compact:
+            if isinstance(output.get('inspection'), dict) and 'pages' in output['inspection']:
+                insp = {k: v for k, v in output['inspection'].items() if k != 'pages'}
+                insp['page_summary_count'] = len(output['inspection']['pages'])
+                output['inspection'] = insp
+            output.pop('figures', None)
+            output.pop('completed_pages', None)
         output.update(id=job['id'], book_id=job['book_id'], created_at=job.get('created_at', ''))
         # Status follows a real worker state; QUEUED -> RUNNING launch race is explicit.
         if output.get('status') == 'QUEUED' and job['id'] in self.processes:
             output['phase'] = 'Python process launched; awaiting first worker event'
         workers = []
-        for p in sorted((run / 'ocr').glob('*.json')):
-            ps = self.read(p, {})
-            if output.get('status') in TERMINAL and ps.get('status') == 'RUNNING':
-                ps = {**ps, 'status': 'UNKNOWN', 'error': 'Supervisor ended before this page returned; process is not assumed live.'}
-            workers.append(ps)
+        if not (compact and output.get('status') in TERMINAL):
+            for p in sorted((run / 'ocr').glob('*.json')):
+                ps = self.read(p, {})
+                if output.get('status') in TERMINAL and ps.get('status') == 'RUNNING':
+                    ps = {**ps, 'status': 'UNKNOWN', 'error': 'Supervisor ended before this page returned; process is not assumed live.'}
+                workers.append(ps)
         if output.get('md_ready') and state.get('md_file'):
             md_path = run / state['md_file']
             try:
@@ -795,17 +829,24 @@ class Store:
                     pass
                 output.update(md_ready=False, status='ERROR', error=state['error'])
         routes = {}
-        pages_raw = state.get('pages')
-        for page in (pages_raw if isinstance(pages_raw, list) else []):
-            if isinstance(page, dict) and page.get('page') is not None and page.get('route'):
-                routes[page['page']] = page['route']
-        for worker in workers:
-            route = routes.get(worker.get('page'))
-            if route:
-                worker['route'] = route
-        output['page_workers'] = workers
-        output.update(self.progress(output, routes, workers))
-        output['active_page_processes'] = len({w.get('pid') for w in workers if w.get('status') == 'RUNNING'})
+        if not (compact and output.get('status') in TERMINAL):
+            pages_raw = state.get('pages')
+            for page in (pages_raw if isinstance(pages_raw, list) else []):
+                if isinstance(page, dict) and page.get('page') is not None and page.get('route'):
+                    routes[page['page']] = page['route']
+            for worker in workers:
+                route = routes.get(worker.get('page'))
+                if route:
+                    worker['route'] = route
+            output['page_workers'] = workers
+            output.update(self.progress(output, routes, workers))
+            output['active_page_processes'] = len({w.get('pid') for w in workers if w.get('status') == 'RUNNING'})
+        else:
+            output['active_page_processes'] = 0
+            output['progress'] = {
+                'done': int(output.get('pages_done') or 0),
+                'total': int(output.get('total_pages') or output.get('page_count') or 0),
+            }
         output['active_book_process'] = job['id'] in self.processes
         return output
 
@@ -919,7 +960,7 @@ class Store:
 
     def snapshot(self):
         with self.lock:
-            jobs = [self.public_job(j) for j in self.jobs.values()]
+            jobs = [self.public_job(j, compact=True) for j in self.jobs.values()]
             preconverted = self._preconverted_locked()
             linked = self.linked_md
             idx_by_id = {}
@@ -941,10 +982,10 @@ class Store:
                 bj = [j for j in jobs if j['book_id'] == book['id']]
                 matching = [j for j in self.jobs.values() if j['book_id'] == book['id'] and j.get('source_stat') in (None, book['source_stat'])]
                 valid_ids = {j['id'] for j in matching}
-                md = next((j for j in reversed(bj) if j.get('md_ready') and j['id'] in valid_ids and (Path(self.jobs[j['id']]['run_dir']) / 'book.md').is_file()), None)
+                md = next((j for j in reversed(bj) if j.get('md_ready') and j.get('status') != 'ERROR' and j['id'] in valid_ids and (Path(self.jobs[j['id']]['run_dir']) / 'book.md').is_file() and _md_has_substantive_content(Path(self.jobs[j['id']]['run_dir']) / 'book.md')), None)
                 if md is None and not source_changed:
                     idx_entry = idx_by_id.get(book['id'])
-                    if idx_entry and idx_entry.get('md_ready') and idx_entry.get('md_path') and Path(idx_entry['md_path']).is_file():
+                    if idx_entry and idx_entry.get('md_ready') and idx_entry.get('md_path') and Path(idx_entry['md_path']).is_file() and _md_has_substantive_content(Path(idx_entry['md_path'])):
                         md = {'id': idx_entry.get('book_id'), 'book_id': book['id'], 'status': 'COMPLETED', 'md_ready': True, 'md_file': 'book.md', 'md_sha256': idx_entry.get('md_sha256')}
                 if source_changed:
                     md = None
@@ -1305,6 +1346,17 @@ def build_handler(store):
                 return False
             if not str(target).startswith(str(dist_resolved)):
                 return False
+            def _inject_csrf(data):
+                token = csrf.encode()
+                data = data.replace(b'__CSRF_TOKEN__', token)
+                if token not in data:
+                    tag = b'<meta name="csrf-token" content="' + token + b'">'
+                    if b'</head>' in data:
+                        data = data.replace(b'</head>', tag + b'</head>', 1)
+                    elif b'<body' in data:
+                        data = data.replace(b'<body', tag + b'<body', 1)
+                return data
+
             if target.is_file():
                 ext = target.suffix.lower()
                 mime = {
@@ -1320,17 +1372,6 @@ def build_handler(store):
                     '.woff2': 'font/woff2',
                     '.ico': 'image/x-icon',
                 }.get(ext, 'application/octet-stream')
-                def _inject_csrf(data):
-                    token = csrf.encode()
-                    data = data.replace(b'__CSRF_TOKEN__', token)
-                    if token not in data:
-                        tag = b'<meta name="csrf-token" content="' + token + b'">'
-                        if b'</head>' in data:
-                            data = data.replace(b'</head>', tag + b'</head>', 1)
-                        elif b'<body' in data:
-                            data = data.replace(b'<body', tag + b'<body', 1)
-                    return data
-
                 data = target.read_bytes()
                 if ext == '.html':
                     data = _inject_csrf(data)
@@ -1805,6 +1846,93 @@ def build_handler(store):
                 except OSError:
                     return self.output(500, {'error': 'Test report could not be read'})
                 return self.output(200, xml_content, 'application/xml; charset=utf-8')
+            if url.path == '/api/testing/allure-summary':
+                summary_path = RUNTIME / 'testing' / 'latest_summary.json'
+                val_path = RUNTIME / 'step0' / 'validation_reports' / 'modern_validation_summary.json'
+                allure_data = store.read(summary_path, {}) if summary_path.is_file() else {}
+                val_data = store.read(val_path, {}) if val_path.is_file() else {}
+                return self.output(200, {
+                    'ok': True,
+                    'allure': allure_data,
+                    'step0_validation': val_data,
+                    'allure_html_url': '/allure-summary.html' if (RUNTIME / 'testing' / 'allure-summary.html').is_file() else None,
+                })
+            if url.path == '/allure-summary.html':
+                html_path = RUNTIME / 'testing' / 'allure-summary.html'
+                if not html_path.is_file() or html_path.is_symlink():
+                    return self.output(404, {'error': 'Allure summary HTML not generated yet.'})
+                return self.output(200, html_path.read_bytes(), 'text/html; charset=utf-8')
+            if url.path == '/api/pipeline/status':
+                snap = store.snapshot()
+                books_list = snap.get('books', [])
+                by_subject = {}
+                for b in books_list:
+                    rel = str(b.get('relative_path') or '').lower()
+                    if 'modern' in rel:
+                        subj = 'Modern History'
+                    elif 'ancient' in rel:
+                        subj = 'Ancient History'
+                    elif 'medieval' in rel:
+                        subj = 'Medieval History'
+                    elif 'polity' in rel:
+                        subj = 'Polity'
+                    elif 'economy' in rel:
+                        subj = 'Economy'
+                    elif 'language' in rel or 'hindi' in rel or 'english' in rel:
+                        subj = 'Language'
+                    else:
+                        subj = 'Other'
+                    entry = by_subject.setdefault(subj, {'subject': subj, 'total': 0, 'ready': 0, 'error': 0, 'pending_ids': []})
+                    entry['total'] += 1
+                    is_ready = bool(b.get('md') or b.get('linked_md') or (b.get('latest') or {}).get('status') == 'COMPLETED')
+                    if is_ready:
+                        entry['ready'] += 1
+                    else:
+                        entry['pending_ids'].append(b.get('id'))
+                        if (b.get('latest') or {}).get('status') == 'ERROR':
+                            entry['error'] += 1
+                subjects_summary = []
+                for subj, entry in sorted(by_subject.items()):
+                    pct = round((entry['ready'] / entry['total']) * 100, 1) if entry['total'] else 0.0
+                    subjects_summary.append({
+                        **entry,
+                        'percent': pct,
+                        'accepted_90': pct >= 90.0,
+                        'step0_done': entry['ready'] == entry['total'] and entry['total'] > 0,
+                    })
+
+                # Overall Steps 0-5 status & resume point
+                s1_svc_cls, _ = _get_step1_service()
+                s1_state = s1_svc_cls(store, root=PROJECT / 'runtime' / 'step1').state() if s1_svc_cls else {}
+                s1_ok = bool(s1_state.get('is_accepted_toc'))
+                s2_ready = s1_ok and (PROJECT / 'runtime' / 'step2' / 'books').is_dir()
+                s3_chaps = list((PROJECT / 'runtime' / 'step3' / 'chapters').glob('*.html')) if (PROJECT / 'runtime' / 'step3' / 'chapters').is_dir() else []
+                s3_chk = store.read(PROJECT / 'runtime' / 'step3' / 'checker_results.json', {})
+                s3_ok = bool(s3_chaps) and bool(s3_chk.get('ok'))
+                s4_ok = (PROJECT / 'runtime' / 'step4' / 'book.html').is_file()
+                gate_mod = _get_step5_module()
+                s5_verdict = gate_mod.evaluate(PROJECT) if gate_mod else store.read(PROJECT / 'runtime' / 'step5' / 'verdict.json', {})
+                s5_ok = s5_verdict.get('verdict') == 'ACCEPTED'
+
+                total_ready = sum(x['ready'] for x in subjects_summary)
+                total_books = sum(x['total'] for x in subjects_summary)
+                step0_pct = round((total_ready / total_books) * 100, 1) if total_books else 0.0
+                steps = [
+                    {'step': 'step0', 'label': 'Step 0: Extract & Validate', 'status': 'DONE' if step0_pct >= 90.0 else 'PENDING', 'detail': f'{total_ready}/{total_books} ({step0_pct}%)'},
+                    {'step': 'step1', 'label': 'Step 1: TOC & Accept', 'status': 'DONE' if s1_ok else 'PENDING', 'detail': s1_state.get('acceptance_status', 'PENDING')},
+                    {'step': 'step2', 'label': 'Step 2: Evidence & Place', 'status': 'DONE' if s2_ready else 'PENDING', 'detail': 'Ready for Step 3' if s2_ready else 'Waiting for Step 1'},
+                    {'step': 'step3', 'label': 'Step 3: Chapters & Checkers', 'status': 'DONE' if s3_ok else ('FAILED' if s3_chaps and s3_chk else 'PENDING'), 'detail': f'{len(s3_chaps)} HTML file(s)'},
+                    {'step': 'step4', 'label': 'Step 4: Book & PDF Proof', 'status': 'DONE' if s4_ok else 'PENDING', 'detail': 'book.html built' if s4_ok else 'Not built'},
+                    {'step': 'step5', 'label': 'Step 5: Acceptance Gate', 'status': 'DONE' if s5_ok else ('FAILED' if s5_verdict.get('verdict') == 'REJECTED' else 'PENDING'), 'detail': s5_verdict.get('verdict', 'PENDING')},
+                ]
+                resume_target = next((st for st in steps if st['status'] != 'DONE'), None)
+                return self.output(200, {
+                    'ok': True,
+                    'subjects': subjects_summary,
+                    'steps': steps,
+                    'resume_step': resume_target['step'] if resume_target else None,
+                    'resume_reason': f"{resume_target['label']} ({resume_target['detail']})" if resume_target else 'All steps done',
+                })
             if url.path == '/api/ide/targets':
                 # GET /api/ide/targets - List available IDE targets (for validation prompt dispatch)
                 return self.output(200, list_targets())
@@ -1857,7 +1985,7 @@ def build_handler(store):
                         res['scan'] = store.scan()
                     return self.output(200 if res.get('ok') else 400, res)
 
-                json_limit = 524288 if self.path in ('/api/step0/note', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check') else 12000
+                json_limit = 524288 if self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check') else 12000
                 if not 0 < length < json_limit:
                     return self.output(413, {'error': 'Request body too large'})
                 data = json.loads(self.rfile.read(length))
@@ -1865,6 +1993,46 @@ def build_handler(store):
                     raise ValueError('Expected object')
                 if self.path == '/api/step0/note':
                     res = ingest_note_text(data.get('text', ''), data.get('title', ''), data.get('subject') or None, PROJECT)
+                    return self.output(200 if res.get('ok') else 400, res)
+                if self.path == '/api/step0/analyze-text':
+                    text = str(data.get('text') or '')
+                    if not text.strip():
+                        return self.output(400, {'error': 'text is required'})
+                    return self.output(200, classify_text_subject(text, str(data.get('title') or '')))
+                if self.path == '/api/step0/topic-discover':
+                    extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
+                    res = discover_topic_subtopics(
+                        topic=str(data.get('topic') or ''),
+                        user_subtopics=data.get('subtopics') if isinstance(data.get('subtopics'), list) else [],
+                        depth=str(data.get('depth') or 'comprehensive'),
+                        exam_context=str(data.get('exam_context') or 'MPPSC / UPSC'),
+                        extra_keys=extra,
+                        preferred_model=data.get('model'),
+                    )
+                    return self.output(200, res)
+                if self.path == '/api/step0/topic-draft':
+                    extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
+                    res = draft_topic_material(
+                        topic=str(data.get('topic') or ''),
+                        approved_subtopics=data.get('subtopics') if isinstance(data.get('subtopics'), list) else [],
+                        depth=str(data.get('depth') or 'comprehensive'),
+                        exam_context=str(data.get('exam_context') or 'MPPSC / UPSC'),
+                        subject=data.get('subject'),
+                        extra_keys=extra,
+                        preferred_model=data.get('model'),
+                        save=bool(data.get('save', True)),
+                        project_root=PROJECT,
+                    )
+                    if res.get('saved') and res['saved'].get('ok'):
+                        store.scan()
+                    return self.output(200, res)
+                if self.path == '/api/step0/add-pdf-path':
+                    res = add_pdf_by_path(
+                        file_path=str(data.get('path') or ''),
+                        subject=data.get('subject') or 'auto',
+                        store=store,
+                        project_root=PROJECT,
+                    )
                     return self.output(200 if res.get('ok') else 400, res)
                 if self.path == '/api/scan':
                     return self.output(200, store.scan())

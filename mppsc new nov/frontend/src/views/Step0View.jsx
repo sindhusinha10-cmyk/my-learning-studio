@@ -21,11 +21,22 @@ const SUBJECTS = [
 function getBookState(book) {
   const s = book?.latest?.status || '';
   if (s === 'QUEUED' || s === 'RUNNING') return 'in_progress';
+  if (book?.md || book?.linked_md || s === 'COMPLETED') return 'completed';
   if (s === 'INTERRUPTED') return 'interrupted';
   if (s === 'ERROR') return 'error';
-  if (s === 'COMPLETED' || book?.md || book?.linked_md) return 'completed';
   if (s === 'INSPECTED' || book?.inspected) return 'inspected';
   return 'not_started';
+}
+
+function getBookSubject(book) {
+  const rel = String(book?.relative_path || '').toLowerCase();
+  if (rel.includes('modern')) return 'Modern History';
+  if (rel.includes('ancient')) return 'Ancient History';
+  if (rel.includes('medieval')) return 'Medieval History';
+  if (rel.includes('polity')) return 'Polity';
+  if (rel.includes('economy')) return 'Economy';
+  if (rel.includes('language') || rel.includes('hindi') || rel.includes('english')) return 'Language';
+  return 'Other';
 }
 
 function fmtBytes(n) {
@@ -47,8 +58,14 @@ export default function Step0View() {
   const [banner, setBanner] = useState(null); // { type: 'ok'|'error'|'warn', text }
 
   const [filter, setFilter] = useState('all');
+  const [subjectFilter, setSubjectFilter] = useState('all');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(0);
+  const PAGE_SIZE = 24;
   const [selectedBooks, setSelectedBooks] = useState(new Set());
+  const [expandedBookId, setExpandedBookId] = useState('');
+  const [pipelineStatus, setPipelineStatus] = useState(null);
+  const [allureSummary, setAllureSummary] = useState(null);
 
   // Batch / Job execution parameters
   const [action, setAction] = useState('convert');
@@ -60,9 +77,22 @@ export default function Step0View() {
   const [subject, setSubject] = useState('modern');
   const [uploading, setUploading] = useState(false);
   const fileRef = useRef(null);
+  const [pdfPathInput, setPdfPathInput] = useState('');
+  const [addingPath, setAddingPath] = useState(false);
   const [noteTitle, setNoteTitle] = useState('');
   const [noteText, setNoteText] = useState('');
   const [savingNote, setSavingNote] = useState(false);
+  const [textAnalysis, setTextAnalysis] = useState(null);
+
+  // StudyForge Topic -> Subtopics -> Multi-Prompt Draft
+  const [topicName, setTopicName] = useState('');
+  const [seedSubtopics, setSeedSubtopics] = useState('');
+  const [topicDepth, setTopicDepth] = useState('comprehensive');
+  const [discoveringTopic, setDiscoveringTopic] = useState(false);
+  const [draftingTopic, setDraftingTopic] = useState(false);
+  const [topicScope, setTopicScope] = useState(null);
+  const [selectedSubtopics, setSelectedSubtopics] = useState([]);
+  const [topicDraftResult, setTopicDraftResult] = useState(null);
 
   // Inspection / Artifact modal
   const [modal, setModal] = useState(null); // { title, subtitle, kind, text, figures, jobId, checkImages, aiDiff, downloadUrl }
@@ -71,9 +101,15 @@ export default function Step0View() {
   const loadBooks = async (silent = false) => {
     if (!silent) setLoading(true);
     try {
-      const data = await api.get('/api/catalog');
+      const [data, pipeRes, allureRes] = await Promise.all([
+        api.get('/api/catalog'),
+        api.get('/api/pipeline/status').catch(() => null),
+        api.get('/api/testing/allure-summary').catch(() => null),
+      ]);
       setBooks(data.books || []);
       setPreconverted(data.preconverted_mds || []);
+      if (pipeRes) setPipelineStatus(pipeRes);
+      if (allureRes) setAllureSummary(allureRes);
     } catch (e) {
       setBanner({ type: 'error', text: 'Failed to load catalog: ' + (e.message || e) });
     } finally {
@@ -93,19 +129,39 @@ export default function Step0View() {
     return () => clearInterval(id);
   }, [hasRunning]);
 
-  const counts = useMemo(() => {
-    const c = { all: books.length, completed: 0, inspected: 0, not_started: 0, in_progress: 0, error: 0, interrupted: 0, not_completed: 0 };
+  const subjectStats = useMemo(() => {
+    const map = {};
     for (const b of books) {
+      const subj = getBookSubject(b);
+      const st = getBookState(b);
+      if (!map[subj]) map[subj] = { subject: subj, total: 0, ready: 0, pendingIds: [] };
+      map[subj].total += 1;
+      if (st === 'completed') map[subj].ready += 1;
+      else map[subj].pendingIds.push(b.id);
+    }
+    return Object.values(map)
+      .map((x) => {
+        const pct = x.total ? Math.round((x.ready / x.total) * 100) : 0;
+        return { ...x, pct, accepted90: pct >= 90 };
+      })
+      .sort((a, b) => a.subject.localeCompare(b.subject));
+  }, [books]);
+
+  const counts = useMemo(() => {
+    const scopeBooks = subjectFilter === 'all' ? books : books.filter((b) => getBookSubject(b) === subjectFilter);
+    const c = { all: scopeBooks.length, completed: 0, inspected: 0, not_started: 0, in_progress: 0, error: 0, interrupted: 0, not_completed: 0 };
+    for (const b of scopeBooks) {
       const st = getBookState(b);
       if (c[st] !== undefined) c[st] += 1;
       if (st !== 'completed') c.not_completed += 1;
     }
     return c;
-  }, [books]);
+  }, [books, subjectFilter]);
 
   const filteredBooks = useMemo(() => {
     const q = search.trim().toLowerCase();
     return books.filter((b) => {
+      if (subjectFilter !== 'all' && getBookSubject(b) !== subjectFilter) return false;
       const st = getBookState(b);
       if (filter === 'not_completed' && st === 'completed') return false;
       if (filter !== 'all' && filter !== 'not_completed' && st !== filter) return false;
@@ -115,7 +171,36 @@ export default function Step0View() {
       }
       return true;
     });
-  }, [books, filter, search]);
+  }, [books, filter, subjectFilter, search]);
+
+  useEffect(() => {
+    setPage(0);
+  }, [filter, subjectFilter, search]);
+
+  const processSubjectPending = async (subjEntry) => {
+    if (!subjEntry?.pendingIds?.length) return;
+    setLoading(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/batch-start', {
+        book_ids: subjEntry.pendingIds,
+        action: 'convert',
+        engine: 'auto',
+        language: 'eng',
+        workers: 2,
+      });
+      setBanner({ type: 'ok', text: `Queued ${res.started?.length || subjEntry.pendingIds.length} pending/failed book(s) in ${subjEntry.subject} for Markdown extraction.` });
+      await loadBooks(true);
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const totalPages = Math.max(1, Math.ceil(filteredBooks.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages - 1);
+  const pagedBooks = filteredBooks.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
 
   const selectedFilteredCount = filteredBooks.filter((b) => selectedBooks.has(b.id)).length;
 
@@ -350,10 +435,119 @@ export default function Step0View() {
       setBanner({ type: 'ok', text: `Saved note (${res.bytes || noteText.length} bytes) to ${res.relative_path || 'sources/notes'}.` });
       setNoteTitle('');
       setNoteText('');
+      setTextAnalysis(null);
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setSavingNote(false);
+    }
+  };
+
+  const addPdfByPath = async () => {
+    if (!pdfPathInput.trim()) {
+      setBanner({ type: 'warn', text: 'Enter a local PDF, MD, or TXT file path.' });
+      return;
+    }
+    setAddingPath(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step0/add-pdf-path', {
+        path: pdfPathInput.trim(),
+        subject: subject || 'auto',
+      });
+      setBanner({ type: 'ok', text: `Added ${res.filename} (${res.subject}) to ${res.relative_path} and rescanned catalog.` });
+      setPdfPathInput('');
+      await loadBooks(true);
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setAddingPath(false);
+    }
+  };
+
+  const analyzeNoteText = async () => {
+    if (!noteText.trim()) {
+      setBanner({ type: 'warn', text: 'Paste text first to auto-detect subject and key topics.' });
+      return;
+    }
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step0/analyze-text', { text: noteText, title: noteTitle });
+      setTextAnalysis(res);
+      if (res.subject && SUBJECTS.some(([val]) => val === res.subject)) {
+        setSubject(res.subject);
+      }
+      if (!noteTitle.trim() && res.suggested_title) {
+        setNoteTitle(res.suggested_title);
+      }
+      setBanner({ type: 'ok', text: `Detected subject: ${res.subject} (confidence ${Math.round((res.confidence || 0) * 100)}%).` });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    }
+  };
+
+  const discoverTopic = async () => {
+    if (!topicName.trim()) {
+      setBanner({ type: 'warn', text: 'Enter a topic name first.' });
+      return;
+    }
+    setDiscoveringTopic(true);
+    setBanner(null);
+    setTopicDraftResult(null);
+    try {
+      const seeds = seedSubtopics.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+      const res = await api.post('/api/step0/topic-discover', {
+        topic: topicName.trim(),
+        subtopics: seeds,
+        depth: topicDepth,
+        exam_context: 'MPPSC / UPSC',
+      });
+      setTopicScope(res);
+      if (res.subject && SUBJECTS.some(([val]) => val === res.subject)) {
+        setSubject(res.subject);
+      }
+      const sc = res.scope || {};
+      const initial = [
+        ...(sc.guaranteed_topics || []),
+        ...(sc.suggested_essential || []),
+        ...(sc.current_topics || []),
+      ].map((x) => x.title).filter(Boolean);
+      setSelectedSubtopics(initial);
+      setBanner({ type: 'ok', text: `Discovered ${initial.length} subtopics for "${res.topic}" (subject: ${res.subject}, mode: ${res.mode}).` });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setDiscoveringTopic(false);
+    }
+  };
+
+  const toggleSubtopic = (title) => {
+    setSelectedSubtopics((prev) => (prev.includes(title) ? prev.filter((t) => t !== title) : [...prev, title]));
+  };
+
+  const draftTopic = async () => {
+    if (!topicName.trim()) return;
+    setDraftingTopic(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step0/topic-draft', {
+        topic: topicName.trim(),
+        subtopics: selectedSubtopics,
+        depth: topicDepth,
+        exam_context: 'MPPSC / UPSC',
+        subject: topicScope?.subject || subject,
+        save: true,
+      });
+      setTopicDraftResult(res);
+      setBanner({
+        type: 'ok',
+        text: `Drafted ${res.subtopics?.length || 0} subtopics (${res.mode}) and saved to ${res.saved?.relative_path || 'sources/notes'}.`,
+      });
+      await loadBooks(true);
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setDraftingTopic(false);
     }
   };
 
@@ -402,6 +596,124 @@ export default function Step0View() {
           <button type="button" onClick={() => setBanner(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }} aria-label="Dismiss message">
             <X size={15} />
           </button>
+        </div>
+      )}
+
+      {/* Pipeline & Allure Validation Tracker */}
+      {pipelineStatus && (
+        <div className="card" style={{ padding: 14, marginBottom: 14 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 10 }}>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: 14 }}>Pipeline Validation &amp; Testing Status (Steps 0 to 5)</div>
+              <div className="muted" style={{ fontSize: 12 }}>
+                {pipelineStatus.resume_step
+                  ? `Next / Resume Point: ${pipelineStatus.resume_reason}`
+                  : 'All Steps 0 to 5 validated and accepted.'}
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              {allureSummary?.allure?.total !== undefined && (
+                <span className="badge badge-ok">
+                  Allure: {allureSummary.allure.passed || 0} passed / {allureSummary.allure.failed || 0} failed / {allureSummary.allure.skipped || 0} skipped
+                </span>
+              )}
+              {allureSummary?.allure_html_url && (
+                <a className="btn" href={allureSummary.allure_html_url} target="_blank" rel="noreferrer" style={{ textDecoration: 'none', fontSize: 12 }}>
+                  Open Allure Report
+                </a>
+              )}
+              {pipelineStatus.resume_step && setActiveTab && (
+                <button type="button" className="btn btn-primary" style={{ fontSize: 12 }} onClick={() => setActiveTab(pipelineStatus.resume_step)}>
+                  Resume at {pipelineStatus.resume_step.toUpperCase()} <ArrowRight size={13} />
+                </button>
+              )}
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
+            {(pipelineStatus.steps || []).map((st) => (
+              <button
+                key={st.step}
+                type="button"
+                onClick={() => setActiveTab && setActiveTab(st.step)}
+                className="card-2"
+                style={{
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  padding: '8px 10px',
+                  borderColor: st.status === 'DONE' ? 'var(--success)' : st.status === 'FAILED' ? 'var(--danger)' : 'var(--border)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
+                  <span style={{ fontSize: 11, fontWeight: 700 }}>{st.label}</span>
+                  <span className={`badge ${st.status === 'DONE' ? 'badge-ok' : st.status === 'FAILED' ? 'badge-danger' : ''}`} style={{ fontSize: 10 }}>
+                    {st.status}
+                  </span>
+                </div>
+                <div className="muted" style={{ fontSize: 11, marginTop: 3 }}>{st.detail}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Subject Filter & Step 0 >=90% Gate */}
+      {subjectStats.length > 0 && (
+        <div className="card" style={{ padding: 12, marginBottom: 12 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+            <span style={{ fontSize: 12, fontWeight: 700 }}>Filter by Subject (Finish one subject at a time, 90%+ accepted)</span>
+            {subjectFilter !== 'all' && (() => {
+              const cur = subjectStats.find((s) => s.subject === subjectFilter);
+              if (!cur) return null;
+              return (
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <span className={`badge ${cur.accepted90 ? 'badge-ok' : 'badge-warn'}`}>
+                    {cur.subject}: {cur.ready}/{cur.total} ({cur.pct}%) {cur.accepted90 ? '- Step 0 Accepted (>=90%)' : '- Needs Extraction'}
+                  </span>
+                  {cur.pendingIds.length > 0 && (
+                    <button type="button" className="btn btn-primary" style={{ padding: '4px 10px', fontSize: 12 }} onClick={() => processSubjectPending(cur)} disabled={loading}>
+                      <Play size={12} /> Process Remaining {cur.pendingIds.length} in {cur.subject}
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
+          </div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => setSubjectFilter('all')}
+              style={{
+                padding: '4px 10px',
+                fontSize: 12,
+                background: subjectFilter === 'all' ? 'var(--accent)' : 'var(--surface-2)',
+                color: subjectFilter === 'all' ? '#fff' : 'var(--text)',
+                borderColor: subjectFilter === 'all' ? 'var(--accent)' : 'var(--border)',
+              }}
+            >
+              All Subjects ({books.length})
+            </button>
+            {subjectStats.map((s) => {
+              const active = subjectFilter === s.subject;
+              return (
+                <button
+                  key={s.subject}
+                  type="button"
+                  className="btn"
+                  onClick={() => setSubjectFilter(s.subject)}
+                  style={{
+                    padding: '4px 10px',
+                    fontSize: 12,
+                    background: active ? 'var(--accent)' : 'var(--surface-2)',
+                    color: active ? '#fff' : 'var(--text)',
+                    borderColor: active ? 'var(--accent)' : s.accepted90 ? 'var(--success)' : 'var(--border)',
+                  }}
+                >
+                  {s.subject} ({s.ready}/{s.total} · {s.pct}%)
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -537,8 +849,25 @@ export default function Step0View() {
               : 'No books match the current filter/search.'}
           </p>
         ) : (
+          <>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, fontSize: 12 }} className="muted">
+            <span>
+              Showing {safePage * PAGE_SIZE + 1}-{Math.min((safePage + 1) * PAGE_SIZE, filteredBooks.length)} of {filteredBooks.length} books
+            </span>
+            {totalPages > 1 && (
+              <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                <button type="button" className="btn" style={{ padding: '4px 10px', fontSize: 12 }} disabled={safePage === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>
+                  Prev
+                </button>
+                <span>Page {safePage + 1} / {totalPages}</span>
+                <button type="button" className="btn" style={{ padding: '4px 10px', fontSize: 12 }} disabled={safePage >= totalPages - 1} onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}>
+                  Next
+                </button>
+              </div>
+            )}
+          </div>
           <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))' }}>
-            {filteredBooks.map((book) => {
+            {pagedBooks.map((book) => {
               const st = getBookState(book);
               const isSelected = selectedBooks.has(book.id);
               const progress = book.latest?.progress;
@@ -615,59 +944,82 @@ export default function Step0View() {
                     </div>
                   )}
 
-                  {book.latest?.error && (
+                  {st !== 'completed' && book.latest?.error && (
                     <div style={{ fontSize: 11, color: 'var(--danger)', wordBreak: 'break-word' }}>
                       {book.latest.error.slice(0, 140)}
                     </div>
                   )}
 
-                  {/* Per-book actions */}
+                  {/* Per-book actions (simplified primary actions + More toggle) */}
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 'auto', paddingTop: 4 }} onClick={(e) => e.stopPropagation()}>
                     {st === 'in_progress' && activeJobId ? (
                       <button type="button" className="btn btn-warn" style={{ padding: '4px 8px', fontSize: 11 }} onClick={() => handleCancel(activeJobId, book.title || book.id)}>
                         <Square size={11} /> Cancel
                       </button>
+                    ) : st === 'completed' ? (
+                      <>
+                        {hasGeneratedMd && (
+                          <button type="button" className="btn btn-primary" style={{ padding: '4px 9px', fontSize: 11 }} onClick={() => openArtifact(book, 'md')}>
+                            View Markdown
+                          </button>
+                        )}
+                        {!hasGeneratedMd && hasLinkedMd && (
+                          <button type="button" className="btn btn-primary" style={{ padding: '4px 9px', fontSize: 11 }} onClick={() => openArtifact(book, 'linked_md')}>
+                            View Markdown
+                          </button>
+                        )}
+                      </>
                     ) : (
-                      <>
-                        <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={busyBookId === book.id || book.missing} onClick={() => handleSingleStart(book, 'inspect')}>
-                          <Eye size={11} /> Inspect
-                        </button>
-                        <button type="button" className="btn btn-primary" style={{ padding: '4px 8px', fontSize: 11 }} disabled={busyBookId === book.id || book.missing} onClick={() => handleSingleStart(book, 'convert')}>
-                          <Play size={11} /> Convert
-                        </button>
-                      </>
-                    )}
-                    <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={busyBookId === book.id || book.missing} onClick={() => handleCheckImages(book)}>
-                      <ImageIcon size={11} /> Images
-                    </button>
-                    {(hasGeneratedMd || hasLinkedMd) && (
-                      <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={busyBookId === book.id} onClick={() => handleAiDiffCheck(book)} title="Compare PDF sample against Markdown using configured free model">
-                        <Cpu size={11} /> AI Diff
+                      <button type="button" className="btn btn-primary" style={{ padding: '4px 9px', fontSize: 11 }} disabled={busyBookId === book.id || book.missing} onClick={() => handleSingleStart(book, 'convert')}>
+                        <Play size={11} /> {st === 'error' || st === 'interrupted' ? 'Resume Extraction' : 'Extract to Markdown'}
                       </button>
-                    )}
-                    {hasGeneratedMd && (
-                      <>
-                        <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} onClick={() => openArtifact(book, 'md')}>MD</button>
-                        <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} onClick={() => openArtifact(book, 'pages')}>Pages</button>
-                        <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} onClick={() => openArtifact(book, 'figures')}>Figures</button>
-                      </>
-                    )}
-                    {!hasGeneratedMd && hasLinkedMd && (
-                      <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} onClick={() => openArtifact(book, 'linked_md')}>Linked MD</button>
-                    )}
-                    {activeJobId && (
-                      <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} onClick={() => openArtifact(book, 'log')}>Log</button>
                     )}
                     {!book.missing && (
                       <a className="btn" style={{ padding: '4px 8px', fontSize: 11, textDecoration: 'none' }} href={`/api/book-pdf?book_id=${encodeURIComponent(book.id)}`} target="_blank" rel="noreferrer">
                         PDF
                       </a>
                     )}
+                    <button
+                      type="button"
+                      className="btn"
+                      style={{ padding: '4px 8px', fontSize: 11 }}
+                      onClick={() => setExpandedBookId((prev) => (prev === book.id ? '' : book.id))}
+                    >
+                      {expandedBookId === book.id ? 'Less' : 'More'}
+                    </button>
+                    {expandedBookId === book.id && (
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', width: '100%', paddingTop: 4, borderTop: '1px dashed var(--border)' }}>
+                        <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={busyBookId === book.id || book.missing} onClick={() => handleSingleStart(book, 'inspect')}>
+                          <Eye size={11} /> Inspect
+                        </button>
+                        <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={busyBookId === book.id || book.missing} onClick={() => handleSingleStart(book, 'convert')}>
+                          <RefreshCw size={11} /> Re-extract
+                        </button>
+                        <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={busyBookId === book.id || book.missing} onClick={() => handleCheckImages(book)}>
+                          <ImageIcon size={11} /> Images
+                        </button>
+                        {(hasGeneratedMd || hasLinkedMd) && (
+                          <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} disabled={busyBookId === book.id} onClick={() => handleAiDiffCheck(book)}>
+                            <Cpu size={11} /> AI Diff
+                          </button>
+                        )}
+                        {hasGeneratedMd && (
+                          <>
+                            <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} onClick={() => openArtifact(book, 'pages')}>Pages</button>
+                            <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} onClick={() => openArtifact(book, 'figures')}>Figures</button>
+                          </>
+                        )}
+                        {activeJobId && (
+                          <button type="button" className="btn" style={{ padding: '4px 8px', fontSize: 11 }} onClick={() => openArtifact(book, 'log')}>Log</button>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               );
             })}
           </div>
+          </>
         )}
       </div>
 
@@ -690,12 +1042,27 @@ export default function Step0View() {
                 <Upload size={14} /> {uploading ? 'Uploading...' : 'Upload & Rescan'}
               </button>
             </div>
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 10, marginTop: 4, display: 'grid', gap: 8 }}>
+              <div className="muted" style={{ fontSize: 12, fontWeight: 600 }}>Or Choose PDF / Note by Local File Path</div>
+              <input
+                type="text"
+                className="field"
+                value={pdfPathInput}
+                onChange={(e) => setPdfPathInput(e.target.value)}
+                placeholder="e.g., C:\\Users\\...\\Modern_History.pdf"
+              />
+              <div>
+                <button type="button" className="btn" onClick={addPdfByPath} disabled={addingPath || !pdfPathInput.trim()}>
+                  {addingPath ? 'Adding...' : 'Add PDF by Path & Rescan'}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
         <div className="card" style={{ padding: 18 }}>
           <h3 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <FileText size={16} /> Paste Coaching Note
+            <FileText size={16} /> Paste Text (Auto-Detect Subject &amp; Save)
           </h3>
           <div style={{ display: 'grid', gap: 10 }}>
             <input
@@ -703,23 +1070,116 @@ export default function Step0View() {
               className="field"
               value={noteTitle}
               onChange={(e) => setNoteTitle(e.target.value)}
-              placeholder="Note title (optional, defaults to subject_note)"
+              placeholder="Note title (optional, auto-suggested on detect)"
             />
             <textarea
               className="field"
               value={noteText}
               onChange={(e) => setNoteText(e.target.value)}
               rows={5}
-              placeholder="Paste coaching notes, factual tables, or errata..."
+              placeholder="Paste coaching notes, factual tables, or study text..."
               style={{ width: '100%', resize: 'vertical' }}
             />
-            <div>
+            {textAnalysis && (
+              <div className="card-2" style={{ padding: 10, fontSize: 12 }}>
+                <strong>Detected:</strong> {textAnalysis.subject} ({Math.round((textAnalysis.confidence || 0) * 100)}%)
+                {textAnalysis.key_topics?.length > 0 && (
+                  <div className="muted" style={{ marginTop: 4 }}>Key topics: {textAnalysis.key_topics.join(', ')}</div>
+                )}
+                {textAnalysis.year_markers?.length > 0 && (
+                  <div className="muted" style={{ marginTop: 2 }}>Years: {textAnalysis.year_markers.join(', ')}</div>
+                )}
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button type="button" className="btn" onClick={analyzeNoteText} disabled={!noteText.trim()}>
+                <Search size={14} /> Auto-Detect Subject &amp; Topics
+              </button>
               <button type="button" className="btn btn-primary" onClick={saveNote} disabled={savingNote || !noteText.trim()}>
                 {savingNote ? 'Saving...' : 'Save Note to Sources'}
               </button>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* StudyForge Topic -> Auto Subtopics -> Multi-Prompt Draft */}
+      <div className="card" style={{ padding: 18, marginTop: 16 }}>
+        <h3 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Cpu size={16} /> Topic to Subtopics &amp; Multi-Prompt Study Material (StudyForge Pattern)
+        </h3>
+        <p className="muted" style={{ fontSize: 13, marginTop: 0 }}>
+          Enter any topic to automatically discover essential/optional/current subtopics (`AI_01A`) and draft structured source material using multi-prompt expansion (`AI_01B`, `MP_CONNECT`, `CURRENT_AFFAIRS`).
+        </p>
+        <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+          <input
+            type="text"
+            className="field"
+            value={topicName}
+            onChange={(e) => setTopicName(e.target.value)}
+            placeholder="Topic (e.g., Revolt of 1857 in MP, National Income)"
+          />
+          <input
+            type="text"
+            className="field"
+            value={seedSubtopics}
+            onChange={(e) => setSeedSubtopics(e.target.value)}
+            placeholder="Optional seed subtopics (comma-separated)"
+          />
+          <select className="field" value={topicDepth} onChange={(e) => setTopicDepth(e.target.value)}>
+            <option value="comprehensive">Depth: Comprehensive</option>
+            <option value="medium">Depth: Medium</option>
+            <option value="concise">Depth: Concise</option>
+          </select>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+          <button type="button" className="btn btn-primary" onClick={discoverTopic} disabled={discoveringTopic || !topicName.trim()}>
+            {discoveringTopic ? 'Discovering...' : 'Discover Subtopics & Prompts'}
+          </button>
+          {topicScope && (
+            <button type="button" className="btn btn-success" onClick={draftTopic} disabled={draftingTopic || selectedSubtopics.length === 0}>
+              {draftingTopic ? 'Drafting...' : `Draft & Save Material (${selectedSubtopics.length} subtopics)`}
+            </button>
+          )}
+        </div>
+        {topicScope && (
+          <div className="card-2" style={{ padding: 12, marginTop: 12 }}>
+            <div style={{ fontSize: 12, marginBottom: 8 }}>
+              <strong>Subject:</strong> {topicScope.subject} | <strong>Mode:</strong> {topicScope.mode}
+            </div>
+            <div style={{ display: 'grid', gap: 6 }}>
+              {[
+                ...(topicScope.scope?.guaranteed_topics || []).map((x) => ({ ...x, tier: 'Guaranteed' })),
+                ...(topicScope.scope?.suggested_essential || []).map((x) => ({ ...x, tier: 'Essential' })),
+                ...(topicScope.scope?.suggested_optional || []).map((x) => ({ ...x, tier: 'Optional' })),
+                ...(topicScope.scope?.current_topics || []).map((x) => ({ ...x, tier: 'Current' })),
+              ].map((item, idx) => (
+                <label key={`${item.title}-${idx}`} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13, cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={selectedSubtopics.includes(item.title)}
+                    onChange={() => toggleSubtopic(item.title)}
+                    style={{ marginTop: 3 }}
+                  />
+                  <span>
+                    <strong>[{item.tier}] {item.title}</strong>
+                    {item.reason && <span className="muted"> - {item.reason}</span>}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+        {topicDraftResult && (
+          <div className="card-2" style={{ padding: 12, marginTop: 12 }}>
+            <div style={{ fontSize: 12, marginBottom: 6 }}>
+              <strong>Saved:</strong> {topicDraftResult.saved?.relative_path || 'Draft preview'} | <strong>Prompts:</strong> {(topicDraftResult.prompts_used || []).join(', ')}
+            </div>
+            <pre style={{ margin: 0, maxHeight: 220, overflow: 'auto', fontSize: 12, whiteSpace: 'pre-wrap' }}>
+              {topicDraftResult.content}
+            </pre>
+          </div>
+        )}
       </div>
 
       {/* Inspection / Artifact Preview Modal */}
