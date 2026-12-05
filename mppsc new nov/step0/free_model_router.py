@@ -55,8 +55,10 @@ ZERO_PATTERN = re.compile(r'0(?:\.0+)?')
 PROVIDERS = (
     dict(name='openrouter', key_env='OPENROUTER_API_KEY', catalog='https://openrouter.ai/api/v1/models',
          chat='https://openrouter.ai/api/v1/chat/completions', auth='bearer'),
-    dict(name='groq', key_env='GROQ_API_KEY', catalog='https://api.groq.com/openai/v1/models', chat=None, auth='bearer'),
-    dict(name='gemini', key_env='GEMINI_API_KEY', catalog='https://generativelanguage.googleapis.com/v1beta/models', chat=None, auth='header'),
+    dict(name='groq', key_env='GROQ_API_KEY', catalog='https://api.groq.com/openai/v1/models',
+         chat='https://api.groq.com/openai/v1/chat/completions', auth='bearer'),
+    dict(name='gemini', key_env='GEMINI_API_KEY', catalog='https://generativelanguage.googleapis.com/v1beta/models',
+         chat='https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', auth='header'),
 )
 
 SYSTEM_PROMPT = ('You compare a Markdown conversion of a book with a sample of the original PDF. Reply with only one JSON object: '
@@ -201,8 +203,26 @@ def verified_free(models):
 
 
 def _ask(provider, key, model, prompt, system=None):
-    body = {'model': model, 'messages': [{'role': 'system', 'content': system or SYSTEM_PROMPT}, {'role': 'user', 'content': prompt}],
-            'temperature': 0, 'max_tokens': 1600}
+    sys_text = system or SYSTEM_PROMPT
+    if provider['name'] == 'gemini':
+        model_slug = model if str(model).startswith('models/') else f'models/{model}'
+        url = f'https://generativelanguage.googleapis.com/v1beta/{model_slug}:generateContent'
+        body = {
+            'systemInstruction': {'parts': [{'text': sys_text}]},
+            'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+            'generationConfig': {'temperature': 0, 'maxOutputTokens': 2400},
+        }
+        data = _request_json(url, _headers(provider, key), body, CHAT_TIMEOUT, CHAT_MAX_BYTES)
+        cands = data.get('candidates') if isinstance(data, dict) else None
+        first = cands[0] if isinstance(cands, list) and cands else None
+        parts = ((first.get('content') or {}).get('parts') if isinstance(first, dict) else None) or []
+        content = ''.join(str(p.get('text') or '') for p in parts if isinstance(p, dict))
+        if not content.strip():
+            raise ProviderError('empty reply')
+        return content
+
+    body = {'model': model, 'messages': [{'role': 'system', 'content': sys_text}, {'role': 'user', 'content': prompt}],
+            'temperature': 0, 'max_tokens': 2400}
     data = _request_json(provider['chat'], _headers(provider, key), body, CHAT_TIMEOUT, CHAT_MAX_BYTES)
     choices = data.get('choices') if isinstance(data, dict) else None
     first = choices[0] if isinstance(choices, list) and choices else None
