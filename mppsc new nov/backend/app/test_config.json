@@ -1,0 +1,12 @@
+{
+  "id": "MH-SYLLABUS-001-CONV-001",
+  "book_id": "MH-SYLLABUS-001",
+  "action": "convert",
+  "engine": "auto",
+  "language": "eng",
+  "workers": 2,
+  "source": "F:/Code by Akshat/mppsc-kilo/history/resource/modern/2.ModernHistory-syllabus (1).pdf",
+  "source_stat": [331552, 0],
+  "run_dir": "F:/Code by Akshat/mppsc-kilo/mppsc new nov/backend/app/backend/runtime/step0/runs/MH-SYLLABUS-001/MH-SYLLABUS-001-CONV-001",
+  "storage": "F:/Code by Akshat/mppsc-kilo/mppsc new nov/backend/app/backend/runtime/step0"
+}

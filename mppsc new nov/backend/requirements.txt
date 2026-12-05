@@ -1,0 +1,12 @@
+fastapi>=0.104.0
+uvicorn>=0.24.0
+sqlalchemy>=2.0.0
+alembic>=1.12.0
+pydantic>=2.0.0
+python-multipart>=0.0.6
+
+# Optional OCR dependencies (install separately on approved hosts):
+# pypdf>=3.0.0
+# pypdfium2>=4.0.0
+# Pillow>=10.0.0
+# rapidocr_onnxruntime>=1.4.4
