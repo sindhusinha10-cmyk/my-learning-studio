@@ -39,7 +39,19 @@ def get_runtime_secrets():
         return dict(_RUNTIME_SECRETS)
 
 SECRETS_FILE = Path(__file__).resolve().parent.parent / 'runtime' / 'secrets.env'
-KEY_ENVS = ('OPENROUTER_API_KEY', 'GROQ_API_KEY', 'GEMINI_API_KEY')
+KEY_ENVS = (
+    'OPENROUTER_API_KEY',
+    'GROQ_API_KEY',
+    'GEMINI_API_KEY',
+    'COARENA_API_KEY',
+    'COMETAPI_API_KEY',
+    'ORCAROUTER_API_KEY',
+    'OPENCODE_API_KEY',
+    'FREEPI_API_KEY',
+    'CLINE_API_KEY',
+    'DEEPAI_API_KEY',
+    'RUNCRATE_API_KEY',
+)
 CATALOG_TIMEOUT = 20
 CHAT_TIMEOUT = 60
 CATALOG_MAX_BYTES = 4000000
@@ -59,6 +71,16 @@ PROVIDERS = (
          chat='https://api.groq.com/openai/v1/chat/completions', auth='bearer'),
     dict(name='gemini', key_env='GEMINI_API_KEY', catalog='https://generativelanguage.googleapis.com/v1beta/models',
          chat='https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', auth='header'),
+    dict(name='coarena', key_env='COARENA_API_KEY', catalog='https://coarena.ai/api/v1/models',
+         chat='https://coarena.ai/api/v1/chat/completions', auth='bearer'),
+    dict(name='cometapi', key_env='COMETAPI_API_KEY', catalog='https://api.cometapi.com/v1/models',
+         chat='https://api.cometapi.com/v1/chat/completions', auth='bearer'),
+    dict(name='orcarouter', key_env='ORCAROUTER_API_KEY', catalog='https://api.orcarouter.ai/v1/models',
+         chat='https://api.orcarouter.ai/v1/chat/completions', auth='bearer'),
+    dict(name='opencode', key_env='OPENCODE_API_KEY', catalog='https://opencode.ai/inference/openai/v1/models',
+         chat='https://opencode.ai/inference/openai/v1/chat/completions', auth='bearer'),
+    dict(name='freepi', key_env='FREEPI_API_KEY', catalog='https://api.freepi.ai/v1/models',
+         chat='https://api.freepi.ai/v1/chat/completions', auth='bearer'),
 )
 
 SYSTEM_PROMPT = ('You compare a Markdown conversion of a book with a sample of the original PDF. Reply with only one JSON object: '

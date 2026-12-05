@@ -16,6 +16,7 @@ export default function SettingsDrawer({ open, onClose }) {
   const [openrouterKey, setOpenrouterKey] = useState('');
   const [groqKey, setGroqKey] = useState('');
   const [geminiKey, setGeminiKey] = useState('');
+  const [extraKeys, setExtraKeys] = useState({});
 
   const [modelsData, setModelsData] = useState(null);
   const [selectedModel, setSelectedModel] = useState('');
@@ -98,6 +99,9 @@ export default function SettingsDrawer({ open, onClose }) {
     if (openrouterKey.trim()) values.OPENROUTER_API_KEY = openrouterKey.trim();
     if (groqKey.trim()) values.GROQ_API_KEY = groqKey.trim();
     if (geminiKey.trim()) values.GEMINI_API_KEY = geminiKey.trim();
+    for (const [k, v] of Object.entries(extraKeys)) {
+      if (String(v || '').trim()) values[k] = String(v).trim();
+    }
     if (!Object.keys(values).length) {
       setErr('Enter at least one provider API key.');
       return;
@@ -109,6 +113,7 @@ export default function SettingsDrawer({ open, onClose }) {
       setOpenrouterKey('');
       setGroqKey('');
       setGeminiKey('');
+      setExtraKeys({});
       setShowInit(false);
       setMsg('Vault initialized (secrets.enc). Now unlock it with your passphrase.');
       if (refreshAiStatus) await refreshAiStatus();
@@ -242,6 +247,25 @@ export default function SettingsDrawer({ open, onClose }) {
                   <input type="password" className="field" value={openrouterKey} onChange={e => setOpenrouterKey(e.target.value)} placeholder="OPENROUTER_API_KEY (optional)" />
                   <input type="password" className="field" value={groqKey} onChange={e => setGroqKey(e.target.value)} placeholder="GROQ_API_KEY (optional)" />
                   <input type="password" className="field" value={geminiKey} onChange={e => setGeminiKey(e.target.value)} placeholder="GEMINI_API_KEY (optional)" />
+                  {[
+                    'COARENA_API_KEY',
+                    'COMETAPI_API_KEY',
+                    'ORCAROUTER_API_KEY',
+                    'OPENCODE_API_KEY',
+                    'FREEPI_API_KEY',
+                    'CLINE_API_KEY',
+                    'DEEPAI_API_KEY',
+                    'RUNCRATE_API_KEY',
+                  ].map((k) => (
+                    <input
+                      key={k}
+                      type="password"
+                      className="field"
+                      value={extraKeys[k] || ''}
+                      onChange={e => setExtraKeys(prev => ({ ...prev, [k]: e.target.value }))}
+                      placeholder={`${k} (optional)`}
+                    />
+                  ))}
                   <button type="submit" className="btn btn-success" disabled={busy}>Seal Vault</button>
                 </form>
               )}

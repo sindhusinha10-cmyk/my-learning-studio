@@ -37,7 +37,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 VAULT_PATH = Path(__file__).resolve().parent.parent / "secrets.enc"
-PROVIDER_KEYS = ("OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY")
+PROVIDER_KEYS = (
+    "OPENROUTER_API_KEY",
+    "GROQ_API_KEY",
+    "GEMINI_API_KEY",
+    "COARENA_API_KEY",
+    "COMETAPI_API_KEY",
+    "ORCAROUTER_API_KEY",
+    "OPENCODE_API_KEY",
+    "FREEPI_API_KEY",
+    "CLINE_API_KEY",
+    "DEEPAI_API_KEY",
+    "RUNCRATE_API_KEY",
+)
 KDF = dict(name="scrypt", n=16384, r=8, p=1, dklen=64)
 STREAM_LABEL = b"step0-vault-stream-v1"
 TAG_LABEL = b"step0-vault-tag-v1"
