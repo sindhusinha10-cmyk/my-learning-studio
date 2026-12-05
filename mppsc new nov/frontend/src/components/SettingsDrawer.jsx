@@ -37,7 +37,9 @@ export default function SettingsDrawer({ open, onClose }) {
   const [customModel, setCustomModel] = useState('');
   const [providerKeyInput, setProviderKeyInput] = useState('');
   const [questionSlots, setQuestionSlots] = useState([
-    { question_id: 'q1', prompt_label: '', answer: '' },
+    { question_id: 'q1', prompt_label: 'What is your first school name?', answer: '' },
+    { question_id: 'q2', prompt_label: 'What is your birth city?', answer: '' },
+    { question_id: 'q3', prompt_label: 'What is your favorite childhood book or pet?', answer: '' },
   ]);
 
   const [modelsData, setModelsData] = useState(null);
