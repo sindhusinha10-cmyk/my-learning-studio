@@ -1898,11 +1898,18 @@ def build_handler(store):
                     else:
                         subj = 'Other'
                     entry = by_subject.setdefault(subj, {'subject': subj, 'total': 0, 'ready': 0, 'error': 0, 'pending_ids': []})
-                    entry['total'] += 1
                     is_ready = bool(b.get('md') or b.get('linked_md') or (b.get('latest') or {}).get('status') == 'COMPLETED')
+                    is_enc = (
+                        not is_ready
+                        and 'encrypt' in str((b.get('latest') or {}).get('error') or '').lower()
+                    )
+                    if is_enc:
+                        entry['encrypted'] = entry.get('encrypted', 0) + 1
+                    else:
+                        entry['total'] += 1
                     if is_ready:
                         entry['ready'] += 1
-                    else:
+                    elif not is_enc:
                         entry['pending_ids'].append(b.get('id'))
                         if (b.get('latest') or {}).get('status') == 'ERROR':
                             entry['error'] += 1
@@ -2097,10 +2104,30 @@ def build_handler(store):
                     results = []
                     passed = 0
                     cache_hits = 0
+                    encrypted_skipped = 0
                     for b in target_books:
                         bt0 = time.perf_counter()
                         bid = b.get('id')
                         title = b.get('title') or bid
+                        err_text = str((b.get('latest') or {}).get('error') or '').lower()
+                        has_md_any = bool(b.get('md') or b.get('linked_md'))
+                        if not has_md_any and 'encrypt' in err_text:
+                            encrypted_skipped += 1
+                            results.append({
+                                'book_id': bid,
+                                'title': title,
+                                'mode': mode,
+                                'from_cache': False,
+                                'ok': True,
+                                'skipped_encrypted': True,
+                                'status': 'SKIPPED_ENCRYPTED',
+                                'bytes': 0,
+                                'dash_count': 0,
+                                'checks_run': ['encrypted_pdf_ignored'],
+                                'duration_ms': 0.0,
+                                'reasons': ['Encrypted PDF ignored for further steps'],
+                            })
+                            continue
                         md_info = b.get('md') or {}
                         linked_info = b.get('linked_md') or {}
                         md_path = None
@@ -2179,7 +2206,8 @@ def build_handler(store):
 
                     update_per_book_status(store.storage, fresh_updates, 'validation')
                     total = len(results)
-                    pct = round((passed / total) * 100, 1) if total else 0.0
+                    eligible_total = total - encrypted_skipped
+                    pct = round((passed / eligible_total) * 100, 1) if eligible_total else 0.0
                     total_ms = round((time.perf_counter() - t_start) * 1000, 1)
                     report = {
                         'ok': True,
@@ -2187,10 +2215,12 @@ def build_handler(store):
                         'mode': mode,
                         'force': force,
                         'cache_hits': cache_hits,
-                        'from_cache': cache_hits == total and total > 0,
+                        'from_cache': cache_hits == eligible_total and eligible_total > 0,
                         'total': total,
+                        'eligible_total': eligible_total,
+                        'encrypted_skipped': encrypted_skipped,
                         'passed': passed,
-                        'failed': total - passed,
+                        'failed': eligible_total - passed,
                         'percent': pct,
                         'accepted_90': pct >= 90.0,
                         'duration_ms': total_ms,
@@ -2222,10 +2252,30 @@ def build_handler(store):
                     results = []
                     passed = 0
                     cache_hits = 0
+                    encrypted_skipped = 0
                     for b in target_books:
                         bt0 = time.perf_counter()
                         bid = b.get('id')
                         title = b.get('title') or bid
+                        err_text = str((b.get('latest') or {}).get('error') or '').lower()
+                        has_md_any = bool(b.get('md') or b.get('linked_md'))
+                        if not has_md_any and 'encrypt' in err_text:
+                            encrypted_skipped += 1
+                            results.append({
+                                'book_id': bid,
+                                'title': title,
+                                'mode': mode,
+                                'from_cache': False,
+                                'ok': True,
+                                'skipped_encrypted': True,
+                                'status': 'SKIPPED_ENCRYPTED',
+                                'bytes': 0,
+                                'dash_count': 0,
+                                'checks_run': ['encrypted_pdf_ignored'],
+                                'duration_ms': 0.0,
+                                'reasons': ['Encrypted PDF ignored for further steps'],
+                            })
+                            continue
                         md_info = b.get('md') or {}
                         linked_info = b.get('linked_md') or {}
                         md_path = None

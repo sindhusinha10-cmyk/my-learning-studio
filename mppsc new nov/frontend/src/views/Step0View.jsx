@@ -28,6 +28,11 @@ function getBookState(book) {
   return 'not_started';
 }
 
+function isEncryptedBook(book) {
+  const hasMd = Boolean(book?.md || book?.linked_md || book?.latest?.status === 'COMPLETED');
+  if (hasMd) return false;
+  return String(book?.latest?.error || '').toLowerCase().includes('encrypt');
+}
 function getBookSubject(book) {
   const rel = String(book?.relative_path || '').toLowerCase();
   if (rel.includes('modern')) return 'Modern History';
@@ -153,16 +158,17 @@ export default function Step0View() {
     const scopeBooks = subjectFilter === 'all' ? books : books.filter((b) => getBookSubject(b) === subjectFilter);
     const c = {
       all: scopeBooks.length, completed: 0, inspected: 0, not_started: 0, in_progress: 0,
-      error: 0, interrupted: 0, not_completed: 0, validated: 0, not_validated: 0, tested: 0, not_tested: 0,
+      error: 0, interrupted: 0, not_completed: 0, validated: 0, not_validated: 0, tested: 0, not_tested: 0, encrypted: 0,
     };
     for (const b of scopeBooks) {
       const st = getBookState(b);
+      if (isEncryptedBook(b)) c.encrypted += 1;
       if (c[st] !== undefined) c[st] += 1;
       if (st !== 'completed') c.not_completed += 1;
       if (b.validation?.ok) c.validated += 1;
-      else c.not_validated += 1;
+      else if (!isEncryptedBook(b)) c.not_validated += 1;
       if (b.testing?.ok) c.tested += 1;
-      else c.not_tested += 1;
+      else if (!isEncryptedBook(b)) c.not_tested += 1;
     }
     return c;
   }, [books, subjectFilter]);
@@ -683,7 +689,8 @@ export default function Step0View() {
             <Play size={14} /> Convert Text-Only
           </button>
           {counts.completed > 0 && setActiveTab && (() => {
-            const detOk = counts.validated > 0 && (counts.validated / Math.max(1, counts.all)) >= 0.9;
+            const eligible = Math.max(1, counts.all - counts.encrypted);
+            const detOk = counts.validated > 0 && (counts.validated / eligible) >= 0.9;
             return (
               <button
                 type="button"
