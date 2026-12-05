@@ -192,10 +192,10 @@ export default function SettingsDrawer({ open, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-label="Settings and AI Tools"
+      className="drawer-backdrop"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.55)', display: 'flex', justifyContent: 'flex-end', zIndex: 50 }}
     >
-      <div style={{ width: 460, maxWidth: '100%', background: 'var(--surface)', borderLeft: '1px solid var(--border)', padding: 20, overflowY: 'auto' }}>
+      <div className="drawer-panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
           <div>
             <div className="eyebrow">Control Panel</div>
