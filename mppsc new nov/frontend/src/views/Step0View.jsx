@@ -1383,6 +1383,21 @@ export default function Step0View() {
                 </label>
               ))}
             </div>
+            {topicScope.prompts && (
+              <details style={{ marginTop: 10, fontSize: 12 }}>
+                <summary style={{ cursor: 'pointer', fontWeight: 600 }}>
+                  Inspect Rendered Multi-Prompts ({Object.keys(topicScope.prompts).join(', ')})
+                </summary>
+                <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
+                  {Object.entries(topicScope.prompts).map(([k, v]) => (
+                    <div key={k}>
+                      <div style={{ fontWeight: 700, fontSize: 11 }}>{k}</div>
+                      <pre style={{ margin: '4px 0 0', maxHeight: 140, overflow: 'auto', background: 'var(--bg)', padding: 8, borderRadius: 6, whiteSpace: 'pre-wrap' }}>{v}</pre>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            )}
           </div>
         )}
         {topicDraftResult && (

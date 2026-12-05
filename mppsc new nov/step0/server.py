@@ -2235,6 +2235,7 @@ def build_handler(store):
                     return self.output(200, report)
                 if self.path == '/api/step0/test-books':
                     t_start = time.perf_counter()
+                    mode = 'deterministic_test'
                     force = bool(data.get('force', False))
                     book_ids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else []
                     snap = store.snapshot()

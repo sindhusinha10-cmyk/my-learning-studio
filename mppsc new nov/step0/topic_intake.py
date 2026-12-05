@@ -149,25 +149,71 @@ def classify_text_subject(text: str, title: str = "") -> dict[str, Any]:
     }
 
 
-def _build_multi_prompts(topic: str, subtopics: list[str], depth: str, exam_context: str) -> dict[str, str]:
+SYSTEM_PROMPT_SCOPE = (
+    "You are the MPPSC/UPSC Educational Content Intelligence System. "
+    "Design focused, accurate, exam-relevant study scopes for competitive exams (MPPSC Prelims/Mains and UPSC CSE). "
+    "Never invent sources, dates, or statistics. Use ordinary ASCII hyphens (-) only; never use em-dash or en-dash."
+)
+
+SYSTEM_PROMPT_EXPOSITION = (
+    "You are a skilled, accurate MPPSC/UPSC teacher explaining to an independent learner. "
+    "Provide necessary background, clear mechanisms, causal relationships where supported, concrete Indian and Madhya Pradesh examples, "
+    "and explicit qualifications or scholarly limits. Never use banned templates (phase-trigger, phase-mech, phase-outcome, phase-trap). "
+    "Use ordinary ASCII hyphens (-) only; never use em-dash (U+2014) or en-dash (U+2013)."
+)
+
+
+def _build_multi_prompts(
+    topic: str,
+    subtopics: list[str],
+    depth: str,
+    exam_context: str,
+    subject: str = "general",
+) -> dict[str, str]:
     sub_json = json.dumps(subtopics, ensure_ascii=False)
     return {
         "AI_01A_SCOPE": _scrub(
-            f"TASK: Expand the study scope before source material is drafted.\n"
-            f"Main topic: {topic}\nUser-entered sub-topics: {sub_json}\n"
-            f"Requested depth: {depth}\nExam context: {exam_context}\n"
-            f"Identify guaranteed_topics, suggested_essential, suggested_optional, and current_topics."
+            "TASK: Expand the study scope before source material is drafted.\n\n"
+            f"Main topic:\n{topic}\n\n"
+            f"Detected or target subject:\n{subject}\n\n"
+            f"User-entered sub-topics:\n{sub_json}\n\n"
+            f"Requested depth:\n{depth}\n\n"
+            f"Exam or learning context:\n{exam_context}\n\n"
+            "Rules:\n"
+            '1. Every user-entered sub-topic is guaranteed. Put every one of them in "guaranteed_topics" exactly once.\n'
+            "2. Identify only related sub-topics that are genuinely needed to understand the main topic at the requested depth.\n"
+            '3. Separate additions into "suggested_essential" and "suggested_optional".\n'
+            '4. Identify relevant recent developments, statutory updates, or policy debates in "current_topics" only when genuinely applicable.\n'
+            "5. Give a concise reason for every suggested item so the user can decide whether to include it.\n"
+            "6. Do not draft full notes yet; return only the structured JSON scope proposal:\n"
+            '{\n  "guaranteed_topics": [{"title": "", "reason": ""}],\n'
+            '  "suggested_essential": [{"title": "", "reason": ""}],\n'
+            '  "suggested_optional": [{"title": "", "reason": ""}],\n'
+            '  "current_topics": [{"title": "", "reason": ""}],\n'
+            '  "scope_notes": [""]\n}'
         ),
         "AI_01B_EXPOSITION": _scrub(
-            f"TASK: Draft exhaustive textbook-grade study material for {topic}.\n"
-            f"Approved sub-topics: {sub_json}\nDepth: {depth}\nExam context: {exam_context}\n"
-            f"Include formal definitions, historical/statutory context, causal mechanics, examples, and qualifications."
+            "TASK: Draft complete, exhaustive, textbook-grade study material before it enters the Step 1-5 pipeline.\n\n"
+            f"Main topic:\n{topic}\n\n"
+            f"Subject:\n{subject}\n\n"
+            f"Approved sub-topics (every item below must be covered in full):\n{sub_json}\n\n"
+            f"Requested depth:\n{depth}\n\n"
+            f"Exam or learning context:\n{exam_context}\n\n"
+            "Requirements:\n"
+            "1. EXHAUSTIVE TEXTBOOK DEPTH: Generate deep, analytical study material (target 2,500-4,000+ words when depth is comprehensive). Do not output a brief outline.\n"
+            "2. FULL SUBTOPIC EXPOSITION: Dedicate complete multi-paragraph subsections to EVERY approved subtopic, including formal definitions, historical/constitutional/economic context, causal mechanics, concrete case examples, and explicit limits/qualifications.\n"
+            "3. LOGICAL HEADING HIERARCHY: Use clear Markdown headings (# for Main Topic, ## for Approved Subtopics, ### for Sub-sections).\n"
+            "4. ANALYTICAL RIGOR: Maintain competitive-exam accuracy suitable for MPPSC Mains/Prelims and UPSC CSE. Mark uncertain or contested claims explicitly.\n"
+            "5. TYPOGRAPHY: Never use em-dash (U+2014) or en-dash (U+2013); use ordinary hyphens (-), colons (:), or parentheses."
         ),
         "MP_CONNECT": _scrub(
-            f"TASK: Map {topic} specifically to Madhya Pradesh history, geography, polity, economy, and MPPSC Mains/Prelims relevance."
+            f"TASK: Map '{topic}' ({subject}) specifically to Madhya Pradesh.\n"
+            "Cover: (a) MP-specific historical centers, personalities, statutes, or economic/geographic data; "
+            "(b) MPPSC Prelims factual hooks; and (c) MPPSC Mains analytical framing with verified dates and limits."
         ),
         "CURRENT_AFFAIRS": _scrub(
-            f"TASK: Identify verified 2020-2024 and post-2024 developments, policy changes, or debates linked to {topic}."
+            f"TASK: Identify verified 2020-2024 basic updates and post-2024 comprehensive developments linked to '{topic}' ({subject}).\n"
+            "Label each dated entry clearly with 'As of <year>' and state scope/uncertainty if official current data is unavailable."
         ),
     }
 
@@ -200,18 +246,15 @@ def discover_topic_subtopics(
     seeds = [_scrub(s).strip() for s in (user_subtopics or []) if str(s).strip()]
     cls = classify_text_subject(topic, title=topic)
     subject = cls["subject"]
-    prompts = _build_multi_prompts(topic, seeds, depth, exam_context)
+    prompts = _build_multi_prompts(topic, seeds, depth, exam_context, subject=subject)
 
     ai_status = "deterministic_fallback"
     ai_model = ""
     scope_data: dict[str, Any] | None = None
 
     # Try configured free AI route first
-    ai_prompt = (
-        prompts["AI_01A_SCOPE"]
-        + '\nReturn JSON with keys: "guaranteed_topics", "suggested_essential", "suggested_optional", "current_topics", "scope_notes".'
-    )
-    ai_resp = route_free_completion(ai_prompt, extra_keys=extra_keys, preferred=preferred_model)
+    ai_prompt = prompts["AI_01A_SCOPE"]
+    ai_resp = route_free_completion(ai_prompt, extra_keys=extra_keys, system=SYSTEM_PROMPT_SCOPE, preferred=preferred_model)
     if ai_resp.get("status") == "OK" and ai_resp.get("text"):
         parsed = _extract_json_block(ai_resp["text"])
         if parsed:
@@ -285,14 +328,15 @@ def draft_topic_material(
     if not subject or subject == "auto":
         subject = classify_text_subject(topic, title=topic)["subject"]
 
-    prompts = _build_multi_prompts(topic, subtopics, depth, exam_context)
+    prompts = _build_multi_prompts(topic, subtopics, depth, exam_context, subject=subject)
     ai_status = "deterministic_template"
     ai_model = ""
     draft_md = ""
 
     ai_resp = route_free_completion(
-        prompts["AI_01B_EXPOSITION"] + "\n\n" + prompts["MP_CONNECT"] + "\nReturn clean Markdown only.",
+        prompts["AI_01B_EXPOSITION"] + "\n\n" + prompts["MP_CONNECT"] + "\n\n" + prompts["CURRENT_AFFAIRS"] + "\n\nReturn clean Markdown only.",
         extra_keys=extra_keys,
+        system=SYSTEM_PROMPT_EXPOSITION,
         preferred=preferred_model,
     )
     if ai_resp.get("status") == "OK" and len((ai_resp.get("text") or "").strip()) >= 120:
