@@ -605,6 +605,7 @@ def build_ourdata(
     # Build the canonical payload for evidence_sha256 (without the field itself)
     our_data_payload = {
         'schema_version': SCHEMA_VERSION,
+        'book_id': passages[0].get('source_id', '') if passages else '',
         'generated_at': None,  # will be filled
         'acceptance_status': 'PENDING_M4_REVIEW',
         'is_accepted': False,
@@ -639,6 +640,18 @@ def build_ourdata(
 
     from datetime import datetime, timezone
     our_data_payload['generated_at'] = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+
+    # Strip forbidden dashes (U+2013/U+2014) from all string values before computing hashes.
+    def _strip_dashes(obj):
+        if isinstance(obj, str):
+            return obj.replace('\u2013', '-').replace('\u2014', '-')
+        if isinstance(obj, list):
+            return [_strip_dashes(item) for item in obj]
+        if isinstance(obj, dict):
+            return {k: _strip_dashes(v) for k, v in obj.items()}
+        return obj
+
+    our_data_payload = _strip_dashes(our_data_payload)
 
     # Compute evidence_sha256 from canonical payload without the field
     evidence_sha256 = sha256_text(canonical_json(our_data_payload))

@@ -36,3 +36,10 @@ work/mailboxes/deepai-avd/NEW-MAIL
 
 # Local embedded Python runtime
 mppsc new nov/Python/
+
+# Stray root temp artifacts (agent scratch files, not authored content)
+_tmp_*
+run_*.bat
+.tmp_*
+nodash_out.txt
+pytest.ini

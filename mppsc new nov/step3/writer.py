@@ -101,9 +101,9 @@ def _render_fact_burster(item: Dict[str, Any]) -> str:
     global _FACT_BURSTER_SEQ
     _FACT_BURSTER_SEQ += 1
     tmpl = _load_template("fact_burster.html")
-    block_id = _safe_text(item.get("id") or _FACT_BURSTER_SEQ)
+    fact_id = _safe_text(item.get("id") or f"fact-{_FACT_BURSTER_SEQ}")
     mapping = {
-        "id": block_id,
+        "fact_id": fact_id,
         "title": _safe_text(item.get("title", "Fact")),
         "content": _safe_text(item.get("content", "")),
         "source": _safe_text(item.get("source", "Unknown")),
@@ -112,11 +112,12 @@ def _render_fact_burster(item: Dict[str, Any]) -> str:
     if tmpl:
         return _strip_template_styles(_simple_replace(tmpl, mapping))
     return (
-        '<section class="fact-burster" role="region" aria-label="Fact">'
-        '<h3 class="fact-burster-title">{}</h3>'
-        '<p class="fact-burster-text">{}</p>'
-        '<footer class="fact-burster-cite"><span class="fact-burster-source">Source: {}</span>'
-        ' <span class="fact-burster-date">{}</span></footer>'
+        '<section class="fact-burster" role="region" aria-labelledby="fact-title-{{ fact_id }}">'
+        '<p class="fact-burster-kicker">Fact Burster</p>'
+        '<h3 class="fact-burster-title" id="fact-title-{{ fact_id }}">{{ title or "Fact" }}</h3>'
+        '<p class="fact-burster-text">{{ content or "" }}</p>'
+        '<footer class="fact-burster-cite"><span class="fact-burster-source">Source: {{ source or "Unknown" }}</span>'
+        ' <span class="fact-burster-date">{{ date or "" }}</span></footer>'
         '</section>'
     ).format(_esc(mapping["title"]), _esc(mapping["content"]), _esc(mapping["source"]), _esc(mapping["date"]))
 
