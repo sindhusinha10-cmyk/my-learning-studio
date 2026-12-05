@@ -144,23 +144,11 @@ export default function App() {
               type="button"
               onClick={() => setDrawerOpen(true)}
               className="btn"
-              style={{ padding: '5px 10px', fontSize: 12 }}
-              title="Manage encrypted secret vault"
+              style={{ padding: '6px 11px', fontSize: 12 }}
+              title="Open AI Vault & Settings"
             >
               {vaultUnlocked ? <Unlock size={14} color="var(--success)" /> : <Lock size={14} color={vaultConfigured ? 'var(--warn)' : 'var(--muted)'} />}
-              <span>{vaultUnlocked ? 'Vault Unlocked' : vaultConfigured ? 'Vault Locked' : 'Vault Unconfigured'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
-              className="btn"
-              aria-label="Toggle Light/Dark Matte Theme"
-              title={theme === 'dark' ? 'Switch to Matte Light mode' : 'Switch to Matte Dark mode'}
-              style={{ padding: '7px 10px' }}
-            >
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-              <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+              <span>{vaultUnlocked ? 'Vault Unlocked' : vaultConfigured ? 'Vault Locked' : 'AI Vault & Settings'}</span>
             </button>
 
             <button
