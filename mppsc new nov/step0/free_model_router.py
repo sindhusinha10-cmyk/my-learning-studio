@@ -325,6 +325,16 @@ def free_model_options(extra_keys=None):
         return dict(models=[], auto=True, configured=True, reason='The free-model catalog could not be read.')
 
 
+def _emit_ai_event(action, status, detail=None, duration_ms=None):
+    """Best-effort live AI trace event to runtime/logs/factory_audit.jsonl."""
+    try:
+        from audit_log import log_event
+        runtime_dir = Path(__file__).resolve().parent.parent / 'runtime'
+        log_event(runtime_dir, 'ai_activity', action, status, detail or {}, duration_ms=duration_ms)
+    except Exception:
+        pass
+
+
 def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
     """Ask one verified free model and return its raw text. Never raises, never rotates accounts."""
     keys = load_keys(extra_keys)
@@ -356,14 +366,29 @@ def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
         last_err = ''
         last_prov = ''
         last_model = ''
-        for provider, model_id in candidates:
+        for idx, (provider, model_id) in enumerate(candidates):
             last_prov = provider['name']
             last_model = model_id
+            _emit_ai_event(
+                f"ai_model_trying:{last_prov}/{last_model}",
+                'RUNNING',
+                {'provider': last_prov, 'model': last_model, 'attempt': idx + 1, 'of': len(candidates)},
+            )
             try:
                 reply = _ask(provider, keys[provider['key_env']], model_id, text, system)
+                _emit_ai_event(
+                    f"ai_model_ok:{last_prov}/{last_model}",
+                    'PASS',
+                    {'provider': last_prov, 'model': last_model, 'attempt': idx + 1, 'of': len(candidates)},
+                )
                 return _completion('ok', provider=provider['name'], model_used=model_id, text=_scrub(reply, secrets))
             except ProviderError as error:
                 last_err = provider['name'] + ' call failed (' + str(error) + ')'
+                _emit_ai_event(
+                    f"ai_model_fail:{last_prov}/{last_model}",
+                    'FAIL',
+                    {'provider': last_prov, 'model': last_model, 'attempt': idx + 1, 'of': len(candidates), 'reason': str(error)[:220]},
+                )
         return _completion('error', provider=last_prov, model_used=last_model, reason=last_err or 'Free model call failed.')
     except Exception:
         return _completion('error', reason='Free model routing failed unexpectedly.')

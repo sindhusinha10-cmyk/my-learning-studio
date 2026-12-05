@@ -1048,7 +1048,8 @@ export default function Step0View() {
               <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
                 {(validationReport.results || []).filter((r) => !r.ok).map((r) => (
                   <li key={r.book_id}>
-                    <strong>{r.title}</strong>: {(r.reasons || []).join('; ')}
+                    <strong>{r.title}</strong>
+                    {r.ai_diff?.model_used ? ` [${[r.ai_diff.provider, r.ai_diff.model_used].filter(Boolean).join(' / ')}]` : ''}: {(r.reasons || []).join('; ')}
                   </li>
                 ))}
               </ul>
@@ -1059,7 +1060,9 @@ export default function Step0View() {
               <div key={r.book_id} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '3px 0', borderBottom: '1px solid var(--border)' }}>
                 <span style={{ fontWeight: 600 }}>{r.title}</span>
                 <span className="muted">
-                  {r.status} · {r.from_cache ? 'FROM CACHE' : 'FRESH'} · {fmtBytes(r.bytes)} · {r.duration_ms || 0} ms
+                  {r.status}
+                  {r.ai_diff?.model_used ? ` · AI: ${[r.ai_diff.provider, r.ai_diff.model_used].filter(Boolean).join('/')}` : ''}
+                  {' · '}{r.from_cache ? 'FROM CACHE' : 'FRESH'} · {fmtBytes(r.bytes)} · {r.duration_ms || 0} ms
                 </span>
               </div>
             ))}
