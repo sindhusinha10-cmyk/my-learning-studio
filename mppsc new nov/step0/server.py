@@ -1966,7 +1966,8 @@ def build_handler(store):
                 val_pct = round((total_validated / total_books) * 100, 1) if total_books else 0.0
                 test_pct = round((total_tested / total_books) * 100, 1) if total_books else 0.0
 
-                step0_done = total_books > 0 and step0_pct >= 90.0 and val_pct >= 90.0 and test_pct >= 90.0
+                accepted_subjects = [x['subject'] for x in subjects_summary if x['accepted_90']]
+                step0_done = bool(accepted_subjects) or (total_books > 0 and step0_pct >= 90.0 and val_pct >= 90.0 and test_pct >= 90.0)
                 step1_done = step0_done and s1_ok
                 step2_done = step1_done and s2_ready
                 step3_done = step2_done and s3_ok
@@ -1978,7 +1979,11 @@ def build_handler(store):
                         'step': 'step0',
                         'label': 'Step 0: Extract & Validate',
                         'status': 'DONE' if step0_done else 'PENDING',
-                        'detail': f'MD {total_ready}/{total_books} ({step0_pct}%), Val {total_validated}, Test {total_tested}',
+                        'detail': (
+                            f"Ready subjects: {', '.join(accepted_subjects)} | Total MD {total_ready}/{total_books} ({step0_pct}%)"
+                            if accepted_subjects
+                            else f'MD {total_ready}/{total_books} ({step0_pct}%), Val {total_validated}, Test {total_tested}'
+                        ),
                     },
                     {
                         'step': 'step1',
@@ -2487,12 +2492,23 @@ def build_handler(store):
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
                     svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    s1_bid = data.get('book_id')
+                    s1_ai = bool(data.get('include_ai', False))
+                    s1_model = data.get('model')
+                    log_event(RUNTIME, 'step1_build', f"step1_build_start:{s1_bid or 'all'}", 'RUNNING', {
+                        'step': 'step1', 'book_id': s1_bid or 'all', 'include_ai': s1_ai, 'model': s1_model or 'auto',
+                    })
                     try:
-                        state = svc.build(data.get('book_id'), data.get('include_ai', False), data.get('model'))
+                        state = svc.build(s1_bid, s1_ai, s1_model)
+                        log_event(RUNTIME, 'step1_build', f"step1_build_done:{s1_bid or 'all'}", 'PASS', {
+                            'step': 'step1', 'nodes': len(state.get('nodes') or []), 'gaps': len(state.get('gaps') or []),
+                        })
                         return self.output(200, state)
                     except Step1Busy as e:
+                        log_event(RUNTIME, 'step1_build', f"step1_build_busy:{s1_bid or 'all'}", 'WARN', {'step': 'step1', 'reason': str(e)})
                         return self.output(409, {'error': str(e)})
                     except ValueError as e:
+                        log_event(RUNTIME, 'step1_build', f"step1_build_fail:{s1_bid or 'all'}", 'FAIL', {'step': 'step1', 'reason': str(e)})
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/step1/export':
                     Step1Service, Step1Busy = _get_step1_service()
@@ -2515,9 +2531,13 @@ def build_handler(store):
                     book_ids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else None
                     try:
                         consolidated_id = svc.merge_toc(book_ids)
+                        log_event(RUNTIME, 'step1_build', 'step1_toc_merge', 'PASS', {
+                            'step': 'step1', 'consolidated_id': consolidated_id,
+                        })
                         return self.output(200, {'status': 'merged', 'consolidated_id': consolidated_id,
                                                  'acceptance_status': 'PENDING_M4_REVIEW'})
                     except ValueError as e:
+                        log_event(RUNTIME, 'step1_build', 'step1_toc_merge', 'FAIL', {'step': 'step1', 'reason': str(e)})
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/step1/toc/accept':
                     # POST /api/step1/toc/accept - explicit Owner acceptance; writes the Step 2 handoff file

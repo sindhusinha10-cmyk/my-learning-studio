@@ -82,6 +82,13 @@ export default function Step1View() {
   const runBuild = async () => {
     setLoading(true);
     setBanner(null);
+    if (ctx?.setAiStatus) {
+      ctx.setAiStatus({
+        status: 'running',
+        model: includeAi ? (model || 'Step 1 AI') : 'Step 1 Builder',
+        task: `Building Step 1 TOC (${selectedBookId || 'all ready books'})...`,
+      });
+    }
     try {
       const payload = { include_ai: includeAi };
       if (selectedBookId) payload.book_id = selectedBookId;
@@ -98,6 +105,7 @@ export default function Step1View() {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setLoading(false);
+      if (ctx?.setAiStatus) ctx.setAiStatus({ status: 'idle', model: '', task: '' });
     }
   };
 
