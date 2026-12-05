@@ -41,9 +41,9 @@ export default function SettingsDrawer({ open, mode = 'ai', onClose }) {
   const [customModel, setCustomModel] = useState('');
   const [providerKeyInput, setProviderKeyInput] = useState('');
   const [questionSlots, setQuestionSlots] = useState([
-    { question_id: 'q1', prompt_label: 'What is your first school name?', answer: '' },
-    { question_id: 'q2', prompt_label: 'What is your birth city?', answer: '' },
-    { question_id: 'q3', prompt_label: 'What is your favorite childhood book or pet?', answer: '' },
+    { question_id: 'q1', prompt_label: 'Who is your best friend?', answer: '' },
+    { question_id: 'q2', prompt_label: 'Who is your trusted office colleague?', answer: '' },
+    { question_id: 'q3', prompt_label: 'What is your favorite city or hobby?', answer: '' },
   ]);
 
   const [modelsData, setModelsData] = useState(null);
@@ -68,7 +68,10 @@ export default function SettingsDrawer({ open, mode = 'ai', onClose }) {
       setAutoModel(aiInfo.ai_config.auto !== false);
       setSelectedModel(aiInfo.ai_config.model || '');
     }
-    if (questions.length && !slotId) setSlotId(questions[0].slot_id);
+    if (questions.length && !slotId) {
+      setSlotId(questions[0].slot_id);
+      setUnlockMode('slot');
+    }
     api.get('/api/ai-review/models').then(setModelsData).catch(() => {});
     api.get('/api/ide/targets').then(res => setIdeTargets(res.targets || res || [])).catch(() => {});
   }, [open, state?.max_book_workers]);
@@ -312,8 +315,8 @@ export default function SettingsDrawer({ open, mode = 'ai', onClose }) {
               </button>
               {showInit && (
                 <form onSubmit={handleInitVault} style={{ display: 'grid', gap: 10, marginTop: 10 }}>
-                  <div style={{ fontSize: 12, fontWeight: 700 }}>1. Master Passphrase</div>
-                  <input type="password" className="field" value={initPass} onChange={e => setInitPass(e.target.value)} placeholder="New master passphrase (min 8 chars)" minLength={8} required />
+                  <div style={{ fontSize: 12, fontWeight: 700 }}>1. Backup Master Passphrase (fallback if you forget answers)</div>
+                  <input type="password" className="field" value={initPass} onChange={e => setInitPass(e.target.value)} placeholder="Backup master passphrase (min 8 chars)" minLength={8} required />
 
                   <div style={{ fontSize: 12, fontWeight: 700, marginTop: 2 }}>2. Security Questions (answer any 1 to unlock all keys)</div>
                   {questionSlots.map((q, idx) => (
