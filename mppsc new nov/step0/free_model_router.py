@@ -84,6 +84,12 @@ PROVIDERS = (
          chat='https://opencode.ai/inference/openai/v1/chat/completions', auth='bearer'),
     dict(name='freepi', key_env='FREEPI_API_KEY', catalog='https://api.freepi.ai/v1/models',
          chat='https://api.freepi.ai/v1/chat/completions', auth='bearer'),
+    dict(name='cline', key_env='CLINE_API_KEY', catalog='https://api.cline.bot/api/v1/ai/cline/models',
+         chat='https://api.cline.bot/api/v1/chat/completions', auth='bearer'),
+    dict(name='deepai', key_env='DEEPAI_API_KEY', catalog='https://api.deepai.org/deepai_code/models',
+         chat='https://api.deepai.org/deepai_code/chat/completions', auth='api-key'),
+    dict(name='runcrate', key_env='RUNCRATE_API_KEY', catalog='https://www.runcrate.ai/api/models/catalog',
+         chat='https://api.runcrate.ai/v1/chat/completions', auth='bearer'),
 )
 
 SYSTEM_PROMPT = ('You compare a Markdown conversion of a book with a sample of the original PDF. Reply with only one JSON object: '
@@ -169,6 +175,8 @@ def _result(status, provider='', model_used='', summary='', differences=None, re
 def _headers(provider, key):
     if provider['auth'] == 'header':
         return {'x-goog-api-key': key, 'Accept': 'application/json'}
+    if provider['auth'] == 'api-key':
+        return {'Api-Key': key, 'Accept': 'application/json', 'Content-Type': 'application/json'}
     return {'Authorization': 'Bearer ' + key, 'Accept': 'application/json', 'Content-Type': 'application/json'}
 
 
@@ -246,6 +254,32 @@ def _ask(provider, key, model, prompt, system=None):
             raise ProviderError('empty reply')
         return content
 
+    if provider['name'] == 'cline':
+        body = {'model': model, 'messages': [{'role': 'system', 'content': sys_text}, {'role': 'user', 'content': prompt}],
+                'temperature': 0, 'max_tokens': 2400}
+        data = _request_json(provider['chat'], _headers(provider, key), body, CHAT_TIMEOUT, CHAT_MAX_BYTES)
+        if isinstance(data, dict) and 'data' in data:
+            data = data['data']
+        choices = data.get('choices') if isinstance(data, dict) else None
+        first = choices[0] if isinstance(choices, list) and choices else None
+        message = first.get('message') if isinstance(first, dict) else None
+        content = message.get('content') if isinstance(message, dict) else None
+        if not isinstance(content, str) or not content.strip():
+            raise ProviderError('empty reply')
+        return content
+
+    if provider['name'] == 'deepai':
+        body = {'model': model, 'messages': [{'role': 'system', 'content': sys_text}, {'role': 'user', 'content': prompt}],
+                'temperature': 0, 'max_tokens': 2400}
+        data = _request_json(provider['chat'], _headers(provider, key), body, CHAT_TIMEOUT, CHAT_MAX_BYTES)
+        choices = data.get('choices') if isinstance(data, dict) else None
+        first = choices[0] if isinstance(choices, list) and choices else None
+        message = first.get('message') if isinstance(first, dict) else None
+        content = message.get('content') if isinstance(message, dict) else None
+        if not isinstance(content, str) or not content.strip():
+            raise ProviderError('empty reply')
+        return content
+
     body = {'model': model, 'messages': [{'role': 'system', 'content': sys_text}, {'role': 'user', 'content': prompt}],
             'temperature': 0, 'max_tokens': 2400}
     data = _request_json(provider['chat'], _headers(provider, key), body, CHAT_TIMEOUT, CHAT_MAX_BYTES)
@@ -295,6 +329,70 @@ def _free_pool(keys):
         models = []
         if isinstance(catalog, dict):
             models = catalog.get('data') or catalog.get('models') or []
+        elif isinstance(catalog, list):
+            models = catalog
+        # Provider-specific parsing for non-standard catalog formats
+        if provider['name'] == 'deepai':
+            # DeepAI returns list of models with theosPerRequest (0 = free)
+            # verified_free expects pricing dict, so we transform
+            transformed = []
+            for m in models:
+                if not isinstance(m, dict):
+                    continue
+                model_id = m.get('id')
+                theos = m.get('theosPerRequest')
+                if model_id and theos is not None:
+                    pricing = {'prompt': '0' if theos == 0 else '1', 'completion': '0' if theos == 0 else '1'}
+                    transformed.append({'id': model_id, 'pricing': pricing})
+            models = transformed
+        elif provider['name'] == 'runcrate':
+            # RunCrate catalog returns {'models': [...]} with price_input/price_output as numbers
+            if isinstance(catalog, dict):
+                models = catalog.get('models') or []
+            transformed = []
+            for m in models:
+                if not isinstance(m, dict):
+                    continue
+                model_id = m.get('id')
+                price_in = m.get('price_input')
+                price_out = m.get('price_output')
+                if model_id is not None and price_in is not None and price_out is not None:
+                    pricing = {'prompt': str(price_in), 'completion': str(price_out)}
+                    transformed.append({'id': model_id, 'pricing': pricing})
+            models = transformed
+        elif provider['name'] == 'cline':
+            # Cline returns list directly with pricing.prompt/completion as strings
+            if isinstance(catalog, list):
+                models = catalog
+        elif provider['name'] == 'opencode':
+            # Opencode returns {"object":"list","data":[...]} with cost.text.input.price / cost.text.output.price
+            if isinstance(catalog, dict):
+                models = catalog.get('data') or []
+            elif isinstance(catalog, list):
+                models = catalog
+            else:
+                models = []
+            transformed = []
+            for m in models:
+                if not isinstance(m, dict):
+                    continue
+                model_id = m.get('id')
+                cost = m.get('cost')
+                if not isinstance(cost, dict):
+                    continue
+                text_cost = cost.get('text')
+                if not isinstance(text_cost, dict):
+                    continue
+                input_cost = text_cost.get('input')
+                output_cost = text_cost.get('output')
+                if not isinstance(input_cost, dict) or not isinstance(output_cost, dict):
+                    continue
+                prompt_price = input_cost.get('price')
+                completion_price = output_cost.get('price')
+                if model_id is not None and prompt_price is not None and completion_price is not None:
+                    pricing = {'prompt': str(prompt_price), 'completion': str(completion_price)}
+                    transformed.append({'id': model_id, 'pricing': pricing})
+            models = transformed
         ids, reason = verified_free(models if isinstance(models, list) else [])
         if ids and provider['chat']:
             pool.extend((provider, model_id) for model_id in ids)
@@ -314,15 +412,22 @@ def free_model_options(extra_keys=None):
     keys = load_keys(extra_keys)
     if not keys:
         return dict(models=[], auto=True, configured=False,
-                    reason='No free-model key is available. Unlock the vault in the AI Review tab.')
+                    reason='No free-model key is available. Unlock the vault in the AI Review tab.',
+                    provider_counts={}, skip_reasons=[])
     try:
         pool, notes = _free_pool(keys)
+        # Count models per provider
+        provider_counts = {}
+        for provider, model_id in pool:
+            provider_counts[provider['name']] = provider_counts.get(provider['name'], 0) + 1
         models = [dict(provider=provider['name'], id=model_id, label=provider['name'] + ' / ' + model_id,
                        selector=provider['name'] + '::' + model_id, selected=False) for provider, model_id in pool]
         return dict(models=models, auto=True, configured=True,
-                    reason='' if models else 'No verified zero-cost model is available. ' + '; '.join(notes))
+                    reason='' if models else 'No verified zero-cost model is available. ' + '; '.join(notes),
+                    provider_counts=provider_counts, skip_reasons=notes)
     except Exception:
-        return dict(models=[], auto=True, configured=True, reason='The free-model catalog could not be read.')
+        return dict(models=[], auto=True, configured=True, reason='The free-model catalog could not be read.',
+                    provider_counts={}, skip_reasons=[])
 
 
 def _emit_ai_event(action, status, detail=None, duration_ms=None):
@@ -340,7 +445,7 @@ def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
     keys = load_keys(extra_keys)
     secrets = list(keys.values())
     if not keys:
-        return _completion('unconfigured', reason='No free-model key is available. Unlock the vault in the AI Review tab, or set OPENROUTER_API_KEY, GROQ_API_KEY or GEMINI_API_KEY on the server.')
+        return _completion('unconfigured', reason='No free-model key is available. Unlock the vault in the AI Review tab, or set OPENROUTER_API_KEY, GROQ_API_KEY, GEMINI_API_KEY, COARENA_API_KEY, COMETAPI_API_KEY, ORCAROUTER_API_KEY, OPENCODE_API_KEY, FREEPI_API_KEY, CLINE_API_KEY, DEEPAI_API_KEY, or RUNCRATE_API_KEY on the server.')
     try:
         text = str(prompt or '')[:PROMPT_MAX_CHARS]
         if not text.strip():

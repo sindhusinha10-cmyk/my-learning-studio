@@ -255,7 +255,7 @@ def discover_topic_subtopics(
     # Try configured free AI route first
     ai_prompt = prompts["AI_01A_SCOPE"]
     ai_resp = route_free_completion(ai_prompt, extra_keys=extra_keys, system=SYSTEM_PROMPT_SCOPE, preferred=preferred_model)
-    if ai_resp.get("status") == "OK" and ai_resp.get("text"):
+    if str(ai_resp.get("status") or "").lower() == "ok" and ai_resp.get("text"):
         parsed = _extract_json_block(ai_resp["text"])
         if parsed:
             scope_data = parsed
@@ -339,7 +339,7 @@ def draft_topic_material(
         system=SYSTEM_PROMPT_EXPOSITION,
         preferred=preferred_model,
     )
-    if ai_resp.get("status") == "OK" and len((ai_resp.get("text") or "").strip()) >= 120:
+    if str(ai_resp.get("status") or "").lower() == "ok" and len((ai_resp.get("text") or "").strip()) >= 120:
         draft_md = _scrub(ai_resp["text"].strip())
         ai_status = "ai_generated"
         ai_model = ai_resp.get("model_used", "")

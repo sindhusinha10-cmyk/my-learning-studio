@@ -50,6 +50,11 @@ export default function Step3View() {
   const [loading, setLoading] = useState(false);
   const [banner, setBanner] = useState(null);
 
+  /* AI Status & Critique */
+  const [aiStatus, setAiStatus] = useState({ configured: false, models: [] });
+  const [critique, setCritique] = useState(null);
+  const [critiquing, setCritiquing] = useState(false);
+
   /* Revision rounds (Round 1..4) */
   const [revisions, setRevisions] = useState(null);
   const [ownerComment, setOwnerComment] = useState('');
@@ -139,8 +144,12 @@ export default function Step3View() {
   const loadState = async () => {
     setLoading(true);
     try {
-      const st = await api.get('/api/step3/state');
+      const [st, ai] = await Promise.all([
+        api.get('/api/step3/state'),
+        api.get('/api/ai/status').catch(() => ({ configured: false, models: [] })),
+      ]);
       setState(st);
+      setAiStatus(ai);
       const ready = st?.step2_ready_books || [];
       if (ready.length && !selectedBook) setSelectedBook(ready[0]);
       const chaps = st?.chapters || [];
@@ -186,14 +195,14 @@ export default function Step3View() {
           setLoading(false);
           return;
         }
-        payload = { chapter_data: parsed };
+        payload = { chapter_data: parsed, include_ai: aiStatus.configured };
       } else {
         if (!selectedBook) {
-          setBanner({ type: 'warn', text: 'Select a Step-2 built book or switch to Custom Chapter JSON.' });
+          setBanner({ type: 'warn', text: 'Select a Step-2 built book or switch to Custom JSON.' });
           setLoading(false);
           return;
         }
-        payload = { book_id: selectedBook };
+        payload = { book_id: selectedBook, include_ai: aiStatus.configured };
       }
       const res = await api.post('/api/step3/generate', payload);
       const names = res.generated || [];
@@ -226,6 +235,31 @@ export default function Step3View() {
     }
   };
 
+  const runCritique = async () => {
+    if (!selectedChapter) {
+      setBanner({ type: 'warn', text: 'Select or generate a chapter first.' });
+      return;
+    }
+    if (!aiStatus.configured || !aiStatus.models?.length) {
+      setBanner({ type: 'error', text: 'AI vault not configured or no free models available.' });
+      return;
+    }
+    setCritiquing(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step3/critique', { chapter_data: { chapter_id: selectedChapter.replace(/\.html$/, '') } });
+      setCritique(res.critique_result);
+      setBanner({
+        type: res.critique_result?.status === 'ok' ? 'ok' : 'warn',
+        text: res.critique_result?.critique?.ok ? 'Critique passed' : 'Critique found issues',
+      });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setCritiquing(false);
+    }
+  };
+
   const chapters = state?.chapters || [];
   const step2ReadyBooks = state?.step2_ready_books || [];
   const checkerResults = state?.checker_results;
@@ -247,6 +281,9 @@ export default function Step3View() {
           </button>
           <button type="button" className="btn btn-primary" onClick={() => handleRunCheckers()} disabled={loading || chapters.length === 0}>
             <ShieldCheck size={14} /> Run All Checkers
+          </button>
+          <button type="button" className="btn" onClick={runCritique} disabled={loading || critiquing || !aiStatus.configured}>
+            <ShieldCheck size={14} /> Run Non-Author Critique
           </button>
           {chapters.length > 0 && setActiveTab && (
             <button type="button" className="btn btn-success" onClick={() => setActiveTab('step4')}>
@@ -349,6 +386,75 @@ export default function Step3View() {
         </div>
       </div>
 
+      {/* AI Status & Non-Author Critique */}
+      <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', marginBottom: 16 }}>
+        <div className="card" style={{ padding: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <h3 style={{ margin: 0, fontSize: 15 }}>AI Vault Status</h3>
+            <span className={`badge ${aiStatus.configured ? 'badge-ok' : 'badge-warn'}`}>
+              {aiStatus.configured ? 'UNLOCKED' : 'LOCKED / NOT CONFIGURED'}
+            </span>
+          </div>
+          <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
+            {aiStatus.configured 
+              ? `${aiStatus.models?.length || 0} free model(s) available for AI-assisted generation & critique.`
+              : 'Initialize secrets.enc via AI Vault to unlock free model access.'}
+          </div>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12 }}>
+            {aiStatus.models?.slice(0, 5).map((m) => (
+              <li key={m.id || m.model} style={{ marginBottom: 4 }}>
+                <strong>{m.label || m.id || m.model}</strong> ({m.provider || 'unknown'})
+              </li>
+            ))}
+            {aiStatus.models?.length > 5 && <li style={{ color: 'var(--muted)' }}>...and {aiStatus.models.length - 5} more</li>}
+          </ul>
+        </div>
+        
+        <div className="card" style={{ padding: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+            <h3 style={{ margin: 0, fontSize: 15 }}>Non-Author Critique</h3>
+            <span className={`badge ${critique?.critique?.ok ? 'badge-ok' : critique ? 'badge-danger' : 'badge-warn'}`}>
+              {critique?.critique?.ok ? 'CRITIQUE PASSED' : critique?.critique?.ok === false ? 'ISSUES FOUND' : 'NOT RUN'}
+            </span>
+          </div>
+          {critique ? (
+            <div style={{ display: 'grid', gap: 8 }}>
+              <div className="card-2" style={{ padding: 10, borderLeft: `4px solid ${critique.critique?.ok ? 'var(--success)' : 'var(--error)'}` }}>
+                <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase' }}>Overall Verdict</div>
+                <div style={{ fontSize: 12, marginTop: 2 }}>
+                  {critique.critique?.ok ? 'All quality gates passed.' : `Issues found: ${critique.critique?.issues?.length || 0}`}
+                </div>
+                <div style={{ marginTop: 6 }}>
+                  <span className={`badge ${critique.critique?.ok ? 'badge-ok' : 'badge-danger'}`}>
+                    {critique.critique?.ok ? 'PASS' : 'FAIL'}
+                  </span>
+                </div>
+              </div>
+              {critique.critique?.issues?.length && (
+                <div style={{ display: 'grid', gap: 6 }}>
+                  {critique.critique.issues.map((issue, i) => (
+                    <div key={i} className="card-2" style={{ padding: 8, fontSize: 11, borderLeft: `4px solid ${issue.severity === 'error' ? 'var(--error)' : 'var(--warn)'}` }}>
+                      <div style={{ fontWeight: 600, fontSize: 10, textTransform: 'uppercase' }}>
+                        {issue.severity?.toUpperCase() || 'ISSUE'} at {issue.location || 'unknown'}
+                      </div>
+                      <div style={{ fontSize: 11, marginTop: 2 }}>{issue.detail}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>
+                Critique generated at: {critique.generated_at || 'unknown'}
+              </div>
+            </div>
+          ) : (
+            <p className="muted" style={{ fontSize: 12 }}>
+              Run Non-Author Critique to get an independent review of generated chapters.
+              Requires AI vault to be unlocked with free model access.
+            </p>
+          )}
+        </div>
+      </div>
+      
       {/* Chapter Explorer & Sandboxed Preview */}
       <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'minmax(250px, 320px) 1fr', marginBottom: 16 }}>
         <div className="card" style={{ padding: 14 }}>

@@ -416,6 +416,231 @@ class Step1Service:
             })
         return records
 
+    def _validate_deterministic(self, toc=None, skeleton=None):
+        """Run deterministic validation checks on the TOC and skeleton.
+
+        Returns a report dict with ok, checks, and details.
+        """
+        toc = toc if isinstance(toc, dict) else read_json(self.root / 'toc.json', {})
+        skeleton = skeleton if isinstance(skeleton, dict) else read_json(self.root / 'skeleton.json', {})
+        if not isinstance(toc, dict):
+            toc = {}
+        if not isinstance(skeleton, dict):
+            skeleton = {}
+
+        checks = []
+        ok = True
+
+        # Check 1: TOC nodes exist and have required fields
+        toc_books = toc.get('books') or []
+        if isinstance(toc_books, dict):
+            toc_books = list(toc_books.values())
+        nodes_found = 0
+        nodes_missing = 0
+        for book in toc_books:
+            if not isinstance(book, dict):
+                continue
+            nodes_found += len(book.get('nodes') or [])
+            for node in book.get('nodes') or []:
+                if not isinstance(node, dict):
+                    nodes_missing += 1
+                    continue
+                if not node.get('id') or not node.get('title'):
+                    nodes_missing += 1
+
+        if nodes_found == 0:
+            ok = False
+            checks.append({'check': 'toc_nodes_exist', 'ok': False, 'detail': 'No TOC nodes found in any book'})
+        elif nodes_missing > 0:
+            ok = False
+            checks.append({'check': 'toc_nodes_complete', 'ok': False, 'detail': f'{nodes_missing} of {nodes_found} TOC nodes missing id or title'})
+        else:
+            checks.append({'check': 'toc_nodes_complete', 'ok': True, 'detail': f'All {nodes_found} TOC nodes have id and title'})
+
+        # Check 2: Skeleton nodes exist and have required fields
+        skeleton_nodes = skeleton.get('nodes') or []
+        skel_ok = True
+        skel_missing = 0
+        for node in skeleton_nodes:
+            if not isinstance(node, dict):
+                continue
+            if not node.get('id') or not node.get('title') or not node.get('level'):
+                skel_ok = False
+                skel_missing += 1
+        if not skeleton_nodes:
+            ok = False
+            checks.append({'check': 'skeleton_nodes_exist', 'ok': False, 'detail': 'No skeleton nodes generated'})
+        elif not skel_ok:
+            ok = False
+            checks.append({'check': 'skeleton_nodes_complete', 'ok': False, 'detail': f'{skel_missing} skeleton nodes missing id, title, or level'})
+        else:
+            checks.append({'check': 'skeleton_nodes_complete', 'ok': True, 'detail': f'All {len(skeleton_nodes)} skeleton nodes have id, title, and level'})
+
+        # Check 3: Duplicate node IDs
+        seen_ids = set()
+        dup_ids = set()
+        for node in skeleton.get('nodes', []):
+            if not isinstance(node, dict):
+                continue
+            nid = node.get('id')
+            if nid in seen_ids:
+                dup_ids.add(nid)
+            seen_ids.add(nid)
+        if dup_ids:
+            ok = False
+            checks.append({'check': 'duplicate_node_ids', 'ok': False, 'detail': f'Duplicate node IDs: {sorted(dup_ids)}'})
+        else:
+            checks.append({'check': 'duplicate_node_ids', 'ok': True, 'detail': 'No duplicate node IDs'})
+
+        # Check 4: P0 blockers
+        blockers = self._blockers(toc)
+        p0_blockers = [b for b in blockers if b.get('code') == 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY']
+        if p0_blockers:
+            ok = False
+            checks.append({'check': 'p0_blockers', 'ok': False, 'detail': f'{len(p0_blockers)} P0 encrypted books require authorized copies'})
+        else:
+            checks.append({'check': 'p0_blockers', 'ok': True, 'detail': 'No P0 encrypted blockers'})
+
+        # Check 5: Gap coverage
+        gaps = skeleton.get('gaps') or []
+        if isinstance(gaps, dict):
+            gaps = list(gaps.values())
+        gap_count = len(gaps) if isinstance(gaps, list) else 0
+        if gap_count > 0:
+            checks.append({'check': 'gap_coverage', 'ok': True, 'detail': f'{gap_count} skeleton gaps documented (not a validation failure)'})
+        else:
+            checks.append({'check': 'gap_coverage', 'ok': True, 'detail': 'No skeleton gaps'})
+
+        # Check 6: Coverage map
+        coverage = skeleton.get('coverage') if isinstance(skeleton.get('coverage'), dict) else {}
+        cov_nodes = coverage.get('nodes_covered', 0)
+        cov_total = coverage.get('nodes_total', 0)
+        if cov_total > 0:
+            pct = round((cov_nodes / cov_total) * 100, 1)
+            checks.append({'check': 'coverage_map', 'ok': True, 'detail': f'Coverage: {cov_nodes}/{cov_total} nodes ({pct}%)'})
+        else:
+            checks.append({'check': 'coverage_map', 'ok': True, 'detail': 'Coverage map not populated'})
+
+        # Check 7: Forbidden dashes
+        skeleton_json = json.dumps(skeleton, ensure_ascii=False)
+        has_dash = '\u2013' in skeleton_json or '\u2014' in skeleton_json
+        if has_dash:
+            ok = False
+            checks.append({'check': 'forbidden_dashes', 'ok': False, 'detail': 'Skeleton contains forbidden U+2013/U+2014 dashes'})
+        else:
+            checks.append({'check': 'forbidden_dashes', 'ok': True, 'detail': 'No forbidden dashes (U+2013/U+2014) in skeleton'})
+
+        return {'ok': ok, 'checks': checks, 'checked_at': utc_now()}
+
+    def _run_unit_tests(self):
+        """Run Step 1 unit/integration tests and return a report."""
+        import subprocess
+        import sys
+        project_root = PROJECT
+        test_files = [
+            'step1/tests/test_toc_extractor.py',
+            'step1/tests/test_skeleton_builder.py',
+            'step1/tests/test_service.py',
+            'step1/tests/test_toc_handoff.py',
+        ]
+        results = []
+        all_ok = True
+        for tf in test_files:
+            test_path = PROJECT / tf
+            if not test_path.is_file():
+                results.append({'file': tf, 'ok': False, 'error': 'test file not found'})
+                continue
+            try:
+                proc = subprocess.run(
+                    [sys.executable, '-m', 'pytest', tf, '-v', '--tb=short'],
+                    cwd=project_root,
+                    capture_output=True,
+                    text=True,
+                    timeout=120,
+                )
+                ok = proc.returncode == 0
+                if not ok:
+                    all_ok = False
+                results.append({'file': tf, 'ok': ok, 'stdout': proc.stdout[-2000:], 'stderr': proc.stderr[-1000:]})
+            except subprocess.TimeoutExpired:
+                all_ok = False
+                results.append({'file': tf, 'ok': False, 'error': 'timeout'})
+            except Exception as e:
+                all_ok = False
+                results.append({'file': tf, 'ok': False, 'error': str(e)})
+        return {'ok': all_ok, 'tests': results, 'tested_at': utc_now()}
+
+    def validate(self):
+        """Run deterministic validation and return report."""
+        state = self.state()
+        toc = read_json(self.root / 'toc.json', {})
+        skeleton = read_json(self.root / 'skeleton.json', {})
+        report = self._validate_deterministic(toc, skeleton)
+        report['schema_version'] = 'step1.validation.v1'
+        report['subject'] = self._detect_subject()
+        # Persist report
+        RUNTIME_STEP1 = PROJECT / 'runtime' / 'step1'
+        RUNTIME_STEP1.mkdir(parents=True, exist_ok=True)
+        atomic_json(RUNTIME_STEP1 / 'latest_step1_validation.json', report)
+        return report
+
+    def test(self):
+        """Run Step 1 tests and return report."""
+        report = self._run_unit_tests()
+        report['schema_version'] = 'step1.testing.v1'
+        report['subject'] = self._detect_subject()
+        RUNTIME_STEP1 = PROJECT / 'runtime' / 'step1'
+        RUNTIME_STEP1.mkdir(parents=True, exist_ok=True)
+        atomic_json(RUNTIME_STEP1 / 'latest_step1_testing.json', report)
+        return report
+
+    def _detect_subject(self):
+        toc = read_json(self.root / 'toc.json', {})
+        books = toc.get('books') or []
+        if isinstance(books, dict):
+            books = list(books.values())
+        subjects = {}
+        for b in books:
+            if not isinstance(b, dict):
+                continue
+            rel = str(b.get('relative_path') or '').lower()
+            if 'modern' in rel:
+                subj = 'Modern History'
+            elif 'ancient' in rel:
+                subj = 'Ancient History'
+            elif 'medieval' in rel:
+                subj = 'Medieval History'
+            elif 'polity' in rel:
+                subj = 'Polity'
+            elif 'economy' in rel:
+                subj = 'Economy'
+            elif 'language' in rel or 'hindi' in rel or 'english' in rel:
+                subj = 'Language'
+            else:
+                subj = 'Other'
+            subjects[subj] = subjects.get(subj, 0) + 1
+        if not subjects:
+            return 'unknown'
+        return max(subjects, key=subjects.get)
+
+    def _db_acceptance_status(self):
+        """Read latest consolidated TOC acceptance from the DB, if available."""
+        try:
+            Session, _, ConsolidatedToc, Step1Acceptance, _ = _get_db_models()
+            session = Session()
+            try:
+                latest = session.query(ConsolidatedToc).order_by(ConsolidatedToc.id.desc()).first()
+                if not latest:
+                    return None, None
+                acceptance = session.query(Step1Acceptance).filter(
+                    Step1Acceptance.consolidated_toc_id == latest.id
+                ).first()
+                return latest.id, (acceptance or latest)
+            finally:
+                session.close()
+        except Exception:
+            return None, None
+
     def state(self):
         self._ensure_p0_book_states()
         toc = read_json(self.root / 'toc.json', {})
@@ -446,10 +671,13 @@ class Step1Service:
             copy['source_map'] = maps
             safe_nodes.append(copy)
         packet = self._packet()
+        consolidated_id, acceptance_row = self._db_acceptance_status()
+        is_accepted = bool(acceptance_row is not None and getattr(acceptance_row, 'is_accepted_toc', getattr(acceptance_row, 'is_accepted', False)))
+        acceptance_status = getattr(acceptance_row, 'acceptance_status', 'PENDING_M4_REVIEW') if acceptance_row is not None else 'PENDING_M4_REVIEW'
         return dict(schema_version='step1.state.v1', generated_at=skeleton.get('generated_at') or toc.get('generated_at') or '',
-                    acceptance_status='PENDING_M4_REVIEW', is_accepted_toc=False,
+                    acceptance_status=acceptance_status, is_accepted_toc=is_accepted, consolidated_id=consolidated_id,
                     nodes=safe_nodes, gaps=gaps, coverage=coverage,
-                    toc=dict(books=toc.get('books') or [], gaps=toc.get('gaps') or []),
+                    toc=dict(books=toc.get('books') or [], gaps=toc.get('gaps') or [], consolidated_id=consolidated_id),
                     books=inventory, blockers=self._blockers(toc),
                     c1_checklist=self._c1_checklist(toc, skeleton),
                     manifest=(packet or {}).get('manifest', {}), export=packet,
@@ -837,9 +1065,17 @@ class Step1Service:
         accepted_by = (accepted_by or '').strip()
         if not accepted_by:
             raise ValueError('accepted_by is required')
+        low_actor = accepted_by.lower()
+        if any(tok in low_actor for tok in ('livedriver', 'auto', 'bot', 'agent')):
+            raise ValueError(f'Automated actor "{accepted_by}" cannot accept Step 1 TOC; Owner sign-off required.')
         consolidated = self.load_consolidated_toc(consolidated_id)
         if not consolidated:
             raise ValueError('No consolidated TOC found. Run Step 1 merge first.')
+        c1_checklist = self._c1_checklist(consolidated.get('toc_json'))
+        bad_c1 = [row for row in (c1_checklist or []) if str(row.get('status') or '').upper() in ('FAIL', 'NOT_RUN')]
+        if bad_c1:
+            summary = ', '.join(f"{r.get('id')}:{r.get('status')}" for r in bad_c1[:6])
+            raise ValueError(f'Step 1 C1 checklist must pass before acceptance ({summary}).')
         toc_bytes = json.dumps(consolidated['toc_json'], sort_keys=True, ensure_ascii=False).encode('utf-8')
         toc_sha = hashlib.sha256(toc_bytes).hexdigest()
 
@@ -850,7 +1086,6 @@ class Step1Service:
         skeleton_sha = file_sha('skeleton.json')
         manifest_sha = file_sha('manifest.json')
         evidence_sha = file_sha('toc_evidence.json')
-        c1_checklist = self._c1_checklist()
         self.accept_consolidated_toc(
             consolidated_toc_id=consolidated['id'], accepted_by=accepted_by,
             skeleton_sha256=skeleton_sha, toc_sha256=toc_sha,

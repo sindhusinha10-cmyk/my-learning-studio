@@ -42,9 +42,10 @@ export default function Step2View() {
   const [banner, setBanner] = useState(null);
   const [rightTab, setRightTab] = useState('node'); // node | conflicts | omissions | ai
   const [c2Done, setC2Done] = useState(new Set());
-  const [fullHtmlPreview, setFullHtmlPreview] = useState(false);
-  const [step2Html, setStep2Html] = useState('');
-  const [htmlPreviewLoading, setHtmlPreviewLoading] = useState(false);
+  const [validation, setValidation] = useState(null);
+  const [testing, setTesting] = useState(null);
+  const [validating, setValidating] = useState(false);
+  const [testingStep2, setTestingStep2] = useState(false);
 
   const C2_ITEMS = [
     { id: 'C2-01', text: 'Step 1 TOC acceptance gate passed' },
@@ -79,6 +80,42 @@ export default function Step2View() {
       setBanner({ type: 'error', text: 'Full HTML preview unavailable: ' + (e.message || String(e)) });
     } finally {
       setHtmlPreviewLoading(false);
+    }
+  };
+
+  const runValidate = async () => {
+    if (!bookId) return;
+    setValidating(true);
+    setBanner(null);
+    try {
+      const report = await api.post('/api/step2/validate', { book_id: bookId });
+      setValidation(report);
+      setBanner({
+        type: report.ok ? 'ok' : 'warn',
+        text: `Step 2 validation ${report.ok ? 'passed' : 'failed'} (${report.checks?.length || 0} checks).`,
+      });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setValidating(false);
+    }
+  };
+
+  const runTest = async () => {
+    if (!bookId) return;
+    setTestingStep2(true);
+    setBanner(null);
+    try {
+      const report = await api.post('/api/step2/test', { book_id: bookId });
+      setTesting(report);
+      setBanner({
+        type: report.ok ? 'ok' : 'warn',
+        text: `Step 2 tests ${report.ok ? 'passed' : 'failed'} (${report.tests?.length || 0} test files).`,
+      });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setTestingStep2(false);
     }
   };
 
@@ -268,6 +305,12 @@ export default function Step2View() {
           </button>
           <button type="button" className="btn btn-primary" onClick={runDeterministicBuild} disabled={loading || !bookId || Boolean(gateBlocked)}>
             <Play size={14} /> Run Deterministic Build
+          </button>
+          <button type="button" className="btn" onClick={runValidate} disabled={loading || validating || !builtReady}>
+            <RefreshCw size={14} /> Validate
+          </button>
+          <button type="button" className="btn" onClick={runTest} disabled={loading || testingStep2 || !builtReady}>
+            <CheckCircle size={14} /> Test
           </button>
           <button type="button" className="btn" onClick={() => { setFullHtmlPreview(!fullHtmlPreview); if (!fullHtmlPreview) loadHtmlPreview(); }} disabled={loading || !bookId || !builtReady}>
             {fullHtmlPreview ? 'Hide' : 'Full HTML Preview'}
@@ -621,7 +664,7 @@ export default function Step2View() {
         {fullHtmlPreview && bookId && (
           <div className="card" style={{ padding: 0, marginBottom: 16 }}>
             <div style={{ padding: 10, borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <strong>Full HTML Preview — Step 2 Evidence ({bookId})</strong>
+              <strong>Full HTML Preview - Step 2 Evidence ({bookId})</strong>
               <button type="button" className="btn" onClick={loadHtmlPreview} disabled={htmlPreviewLoading} style={{ fontSize: 11, padding: '4px 8px' }}>
                 {htmlPreviewLoading ? 'Loading...' : 'Refresh Preview'}
               </button>
@@ -643,6 +686,48 @@ export default function Step2View() {
           </div>
         )}
 
+        {/* Step 2 Validation & Testing Report */}
+        {(validation || testing) && (
+          <div className="card" style={{ padding: 16, marginBottom: 16 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8 }}>
+              <h3 style={{ margin: 0, fontSize: 15 }}>Validation &amp; Testing Report</h3>
+              <span className={`badge ${(validation?.ok && testing?.ok) ? 'badge-ok' : 'badge-warn'}`}>
+                {(validation?.ok ? 'Validation Passed' : 'Validation Failed')} · {(testing?.ok ? 'Tests Passed' : 'Tests Failed')}
+              </span>
+            </div>
+            {validation && (
+              <div style={{ marginBottom: 12, padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
+                <div style={{ fontWeight: 600, marginBottom: 8 }}>Validation Results ({validation.checks?.length || 0} checks)</div>
+                <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+                  {validation.checks?.map((check, i) => (
+                    <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--error)'}` }}>
+                      <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase' }}>{check.check}</div>
+                      <div style={{ fontSize: 11, marginTop: 2 }}>{check.detail}</div>
+                      <div className={`badge ${check.ok ? 'badge-ok' : 'badge-error'}`} style={{ fontSize: 10, marginTop: 4, alignSelf: 'flex-start' }}>
+                        {check.ok ? 'PASS' : 'FAIL'}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {testing && (
+              <div style={{ padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
+                <div style={{ fontWeight: 600, marginBottom: 8 }}>Test Results ({testing.tests?.length || 0} test files)</div>
+                <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+                  {testing.tests?.map((test, i) => (
+                    <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${test.ok ? 'var(--success)' : 'var(--error)'}` }}>
+                      <div style={{ fontWeight: 600, fontSize: 11 }}>{test.file}</div>
+                      <div style={{ fontSize: 11, marginTop: 2, color: test.ok ? 'var(--success)' : 'var(--error)' }}>
+                        {test.ok ? 'PASSED' : `FAILED: ${test.error || test.stderr?.slice(0, 100) || 'unknown error'}`}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
         {/* Step 2 Checklist C2-01 .. C2-12 */}
         <div className="card" style={{ padding: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 }}>

@@ -19,8 +19,10 @@ export default function Step1View() {
   const [includeAi, setIncludeAi] = useState(false);
   const [model, setModel] = useState('');
   const [acceptedBy, setAcceptedBy] = useState('Owner');
-  const [nodeSearch, setNodeSearch] = useState('');
-  const [c1Done, setC1Done] = useState(new Set());
+  const [validation, setValidation] = useState(null);
+  const [testing, setTesting] = useState(null);
+  const [validating, setValidating] = useState(false);
+  const [testingStep1, setTestingStep1] = useState(false);
 
   const C1_ITEMS = [
     { id: 'C1-01', text: 'Source PDFs ingested in Step 0' },
@@ -134,6 +136,40 @@ export default function Step1View() {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const runValidate = async () => {
+    setValidating(true);
+    setBanner(null);
+    try {
+      const report = await api.post('/api/step1/validate', {});
+      setValidation(report);
+      setBanner({
+        type: report.ok ? 'ok' : 'warn',
+        text: `Step 1 validation ${report.ok ? 'passed' : 'failed'} (${report.checks?.length || 0} checks).`,
+      });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setValidating(false);
+    }
+  };
+
+  const runTest = async () => {
+    setTestingStep1(true);
+    setBanner(null);
+    try {
+      const report = await api.post('/api/step1/test', {});
+      setTesting(report);
+      setBanner({
+        type: report.ok ? 'ok' : 'warn',
+        text: `Step 1 tests ${report.ok ? 'passed' : 'failed'} (${report.tests?.length || 0} test files).`,
+      });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setTestingStep1(false);
     }
   };
 
@@ -263,6 +299,12 @@ export default function Step1View() {
               <button type="button" className="btn" onClick={exportPacket} disabled={loading || !data?.has_skeleton}>
                 <Download size={14} /> Export Packet
               </button>
+              <button type="button" className="btn" onClick={runValidate} disabled={loading || validating}>
+                <RefreshCw size={14} /> Validate
+              </button>
+              <button type="button" className="btn" onClick={runTest} disabled={loading || testingStep1}>
+                <CheckCircle size={14} /> Test
+              </button>
             </div>
           </div>
         </div>
@@ -382,8 +424,49 @@ export default function Step1View() {
         )}
       </div>
 
-      {/* Step 1 Checklist C1-01 .. C1-12 */}
-      <div className="card" style={{ padding: 16 }}>
+      {/* Step 1 Validation & Testing Report */}
+      {(validation || testing) && (
+        <div className="card" style={{ padding: 16, marginBottom: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8 }}>
+            <h3 style={{ margin: 0, fontSize: 15 }}>Validation &amp; Testing Report</h3>
+            <span className={`badge ${(validation?.ok && testing?.ok) ? 'badge-ok' : 'badge-warn'}`}>
+              {(validation?.ok ? 'Validation Passed' : 'Validation Failed')} · {(testing?.ok ? 'Tests Passed' : 'Tests Failed')}
+            </span>
+          </div>
+          {validation && (
+            <div style={{ marginBottom: 12, padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
+              <div style={{ fontWeight: 600, marginBottom: 8 }}>Validation Results ({validation.checks?.length || 0} checks)</div>
+              <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+                {validation.checks?.map((check, i) => (
+                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--error)'}` }}>
+                    <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase' }}>{check.check}</div>
+                    <div style={{ fontSize: 11, marginTop: 2 }}>{check.detail}</div>
+                    <div className={`badge ${check.ok ? 'badge-ok' : 'badge-error'}`} style={{ fontSize: 10, marginTop: 4, alignSelf: 'flex-start' }}>
+                      {check.ok ? 'PASS' : 'FAIL'}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {testing && (
+            <div style={{ padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
+              <div style={{ fontWeight: 600, marginBottom: 8 }}>Test Results ({testing.tests?.length || 0} test files)</div>
+              <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+                {testing.tests?.map((test, i) => (
+                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${test.ok ? 'var(--success)' : 'var(--error)'}` }}>
+                    <div style={{ fontWeight: 600, fontSize: 11 }}>{test.file}</div>
+                    <div style={{ fontSize: 11, marginTop: 2, color: test.ok ? 'var(--success)' : 'var(--error)' }}>
+                      {test.ok ? 'PASSED' : `FAILED: ${test.error || test.stderr?.slice(0, 100) || 'unknown error'}`}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="card" style={{ padding: 14, marginTop: 12 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 }}>
           <h3 style={{ margin: 0, fontSize: 15 }}>Step 1 Checklist</h3>
           <span className={`badge ${c1DoneCount === C1_ITEMS.length ? 'badge-ok' : 'badge-warn'}`}>
@@ -409,6 +492,6 @@ export default function Step1View() {
           })}
         </div>
       </div>
-    </section>
+     </section>
   );
 }

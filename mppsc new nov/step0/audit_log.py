@@ -67,3 +67,81 @@ def read_recent(runtime_dir: Path, limit: int = 150, category: str | None = None
         if len(out) >= limit:
             break
     return out
+
+
+def save_report(
+    runtime_dir: Path,
+    step: str,
+    kind: str,
+    report: dict[str, Any],
+) -> dict[str, Any]:
+    """Persist a timestamped, SHA-256-bound report under runtime/reports/ and update index.json."""
+    import hashlib
+    reports_dir = runtime_dir / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    ts_slug = ts.replace(":", "").replace("-", "")
+    safe_step = "".join(c for c in str(step) if c.isalnum() or c in ("_", "-")) or "step"
+    safe_kind = "".join(c for c in str(kind) if c.isalnum() or c in ("_", "-")) or "report"
+    body_bytes = json.dumps(report, ensure_ascii=False, indent=2, default=str).encode("utf-8")
+    sha256 = hashlib.sha256(body_bytes).hexdigest()
+    rid = f"{ts_slug}_{safe_step}_{safe_kind}_{sha256[:8]}"
+    fname = f"{rid}.json"
+    (reports_dir / fname).write_bytes(body_bytes)
+
+    ok_flag = bool(
+        report.get("ok")
+        if "ok" in report
+        else (report.get("accepted_90") if "accepted_90" in report else report.get("verdict") == "ACCEPTED")
+    )
+    meta = {
+        "id": rid,
+        "ts": ts,
+        "step": safe_step,
+        "kind": safe_kind,
+        "ok": ok_flag,
+        "sha256": sha256,
+        "filename": fname,
+        "bytes": len(body_bytes),
+    }
+    idx_path = reports_dir / "index.json"
+    with _LOCK:
+        try:
+            existing = json.loads(idx_path.read_text(encoding="utf-8")) if idx_path.is_file() else []
+            if not isinstance(existing, list):
+                existing = []
+        except Exception:
+            existing = []
+        existing.insert(0, meta)
+        idx_path.write_text(json.dumps(existing[:200], ensure_ascii=False, indent=2), encoding="utf-8")
+    return meta
+
+
+def list_reports(runtime_dir: Path, step: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
+    """List saved reports (newest first)."""
+    idx_path = runtime_dir / "reports" / "index.json"
+    if not idx_path.is_file():
+        return []
+    try:
+        items = json.loads(idx_path.read_text(encoding="utf-8"))
+        if not isinstance(items, list):
+            return []
+    except Exception:
+        return []
+    if step:
+        items = [x for x in items if isinstance(x, dict) and x.get("step") == step]
+    return items[:limit]
+
+
+def get_report(runtime_dir: Path, report_id: str) -> dict[str, Any] | None:
+    """Load one saved report JSON by id."""
+    safe_id = "".join(c for c in str(report_id) if c.isalnum() or c in ("_", "-"))
+    if not safe_id:
+        return None
+    target = runtime_dir / "reports" / f"{safe_id}.json"
+    if not target.is_file():
+        return None
+    try:
+        return json.loads(target.read_text(encoding="utf-8"))
+    except Exception:
+        return None

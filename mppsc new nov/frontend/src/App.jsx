@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen, FileText, Layers, PenTool, BookCheck, ShieldCheck,
-  Settings, Cpu, Lock, Unlock, RefreshCw, Sun, Moon
+  Settings, Cpu, Lock, Unlock, RefreshCw, Sun, Moon, FileCheck2
 } from 'lucide-react';
 import Step0View from './views/Step0View.jsx';
 import Step1View from './views/Step1View.jsx';
@@ -12,6 +12,7 @@ import Step4View from './views/Step4View.jsx';
 import Step5View from './views/Step5View.jsx';
 import SettingsDrawer from './components/SettingsDrawer.jsx';
 import ActivityConsole from './components/ActivityConsole.jsx';
+import ReportsModal from './components/ReportsModal.jsx';
 import { api, ApiContext } from './lib/api.js';
 
 const TABS = [
@@ -38,6 +39,7 @@ export default function App() {
   const [aiInfo, setAiInfo] = useState(null);
   const [aiStatus, setAiStatus] = useState({ status: 'idle', model: '', task: '' });
   const [activityOpen, setActivityOpen] = useState(false);
+  const [reportsOpen, setReportsOpen] = useState(false);
 
   useEffect(() => {
     if (aiStatus?.status === 'running') setActivityOpen(true);
@@ -152,6 +154,17 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => setReportsOpen(true)}
+              className="btn"
+              style={{ padding: '6px 11px', fontSize: 12 }}
+              title="Inspect and download durable Step 0-5 reports"
+            >
+              <FileCheck2 size={14} />
+              <span>Reports</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => { setDrawerMode('ai'); setDrawerOpen(true); }}
               className="btn"
               style={{ padding: '6px 11px', fontSize: 12 }}
@@ -218,6 +231,7 @@ export default function App() {
 
         <ActivityConsole open={activityOpen} onToggle={() => setActivityOpen(o => !o)} aiStatus={aiStatus} />
         <SettingsDrawer open={drawerOpen} mode={drawerMode} onClose={() => setDrawerOpen(false)} />
+        <ReportsModal open={reportsOpen} onClose={() => setReportsOpen(false)} />
       </div>
     </ApiContext.Provider>
   );

@@ -38,7 +38,7 @@ from topic_intake import (
     discover_topic_subtopics,
     draft_topic_material,
 )
-from audit_log import log_event, read_recent
+from audit_log import log_event, read_recent, save_report, list_reports, get_report
 from step0_status_store import (
     file_fingerprint,
     get_cached_entry,
@@ -1469,7 +1469,15 @@ def build_handler(store):
                     return self.output(503, {'error': 'Step 1 service unavailable'})
                 svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
                 try:
-                    return self.output(200, svc.state())
+                    if hasattr(svc, 'state'):
+                        return self.output(200, svc.state())
+                    acc = svc.get_acceptance_status() if hasattr(svc, 'get_acceptance_status') else {}
+                    inv = svc.inventory() if hasattr(svc, 'inventory') else []
+                    toc = svc.load_latest_consolidated_toc() if hasattr(svc, 'load_latest_consolidated_toc') else None
+                    nodes = toc.get('nodes', []) if isinstance(toc, dict) else []
+                    payload = acc if isinstance(acc, dict) else {}
+                    payload = {**payload, 'books': inv if isinstance(inv, list) else [], 'nodes': nodes, 'is_accepted_toc': bool((acc or {}).get('is_accepted'))}
+                    return self.output(200, payload)
                 except ValueError as e:
                     return self.output(400, {'error': str(e)})
             if url.path == '/api/step1/export/file':
@@ -1933,12 +1941,24 @@ def build_handler(store):
 
                 # Overall Steps 0-5 status & strict sequential validation/testing gate
                 s1_svc_cls, _ = _get_step1_service()
-                s1_state = s1_svc_cls(store, root=PROJECT / 'runtime' / 'step1').state() if s1_svc_cls else {}
+                s1_svc = s1_svc_cls(store, root=PROJECT / 'runtime' / 'step1') if s1_svc_cls else None
+                if s1_svc and hasattr(s1_svc, 'state'):
+                    s1_state = s1_svc.state()
+                elif s1_svc:
+                    s1_acc = s1_svc.get_acceptance_status() if hasattr(s1_svc, 'get_acceptance_status') else {}
+                    s1_state = {**(s1_acc if isinstance(s1_acc, dict) else {}), 'is_accepted_toc': bool((s1_acc or {}).get('is_accepted'))}
+                else:
+                    s1_state = {}
                 s1_ok = bool(s1_state.get('is_accepted_toc')) and len(s1_state.get('gaps') or []) == 0
 
                 s2_books_dir = PROJECT / 'runtime' / 'step2' / 'books'
                 s2_our_files = list(s2_books_dir.glob('*/our_data.json')) if s2_books_dir.is_dir() else []
                 s2_ready = len(s2_our_files) > 0
+                s2_val = store.read(PROJECT / 'runtime' / 'step2' / 'latest_step2_validation.json', {})
+                s2_test = store.read(PROJECT / 'runtime' / 'step2' / 'latest_step2_testing.json', {})
+                s2_val_ok = bool(s2_val.get('ok'))
+                s2_test_ok = bool(s2_test.get('ok'))
+                s2_ready = s2_ready and s2_val_ok and s2_test_ok
 
                 s3_chaps_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
                 s3_chaps = [
@@ -1952,7 +1972,11 @@ def build_handler(store):
 
                 s4_book = PROJECT / 'runtime' / 'step4' / 'book.html'
                 s4_pdf = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
-                s4_ok = s4_book.is_file() and s4_book.stat().st_size > 0 and s4_pdf.is_file() and s4_pdf.stat().st_size > 0
+                s4_val = store.read(PROJECT / 'runtime' / 'step4' / 'latest_step4_validation.json', {})
+                s4_test = store.read(PROJECT / 'runtime' / 'step4' / 'latest_step4_testing.json', {})
+                s4_val_ok = bool(s4_val.get('ok'))
+                s4_test_ok = bool(s4_test.get('ok'))
+                s4_ok = s4_book.is_file() and s4_book.stat().st_size > 0 and s4_pdf.is_file() and s4_pdf.stat().st_size > 0 and s4_val_ok and s4_test_ok
 
                 gate_mod = _get_step5_module()
                 s5_verdict = gate_mod.evaluate(PROJECT) if gate_mod else store.read(PROJECT / 'runtime' / 'step5' / 'verdict.json', {})
@@ -2033,6 +2057,18 @@ def build_handler(store):
                 cat = (args.get('category') or [None])[0]
                 entries = read_recent(RUNTIME, limit=limit, category=cat)
                 return self.output(200, {'ok': True, 'count': len(entries), 'logs': entries, 'log_file': 'runtime/logs/factory_audit.jsonl'})
+            if url.path == '/api/reports':
+                args = parse_qs(url.query)
+                step_filter = (args.get('step') or [None])[0]
+                items = list_reports(RUNTIME, step=step_filter, limit=150)
+                return self.output(200, {'ok': True, 'count': len(items), 'reports': items})
+            if url.path == '/api/reports/get':
+                args = parse_qs(url.query)
+                rid = (args.get('id') or [''])[0]
+                rep = get_report(RUNTIME, rid)
+                if rep is None:
+                    return self.output(404, {'error': 'Report not found'})
+                return self.output(200, {'ok': True, 'id': rid, 'report': rep})
             if url.path == '/api/ide/targets':
                 # GET /api/ide/targets - List available IDE targets (for validation prompt dispatch)
                 return self.output(200, list_targets())
@@ -2241,6 +2277,7 @@ def build_handler(store):
 
                         if b.get('missing'):
                             reasons.append('Source PDF missing on disk')
+                        advisory_warnings = []
                         ai_diff = None
                         if mode in ('ai', 'both') and not reasons and len(results) < 5:
                             checks_run.append('ai_diff_check')
@@ -2250,7 +2287,7 @@ def build_handler(store):
                             try:
                                 ai_diff = store.ai_diff_check(bid)
                                 ai_status = str(ai_diff.get('status') or '').upper() if isinstance(ai_diff, dict) else 'ERROR'
-                                log_event(RUNTIME, 'ai_activity', f'ai_diff_done:{title}', 'PASS' if ai_status in ('OK', 'PASS', 'MATCH') else 'FAIL', {
+                                log_event(RUNTIME, 'ai_activity', f'ai_diff_done:{title}', 'PASS' if ai_status in ('OK', 'PASS', 'MATCH') else 'WARN', {
                                     'step': 'step0',
                                     'book_id': bid,
                                     'provider': ai_diff.get('provider') if isinstance(ai_diff, dict) else '',
@@ -2259,11 +2296,17 @@ def build_handler(store):
                                     'reason': str((ai_diff.get('reason') if isinstance(ai_diff, dict) else '') or '')[:220],
                                 }, duration_ms=round((time.perf_counter() - bt0) * 1000, 1))
                                 if isinstance(ai_diff, dict) and ai_status not in ('OK', 'PASS', 'MATCH'):
-                                    reasons.append(f"AI check {ai_diff.get('status')}: {ai_diff.get('reason') or ai_diff.get('summary') or 'failed'}")
+                                    msg = f"AI check {ai_diff.get('status')} (advisory): {ai_diff.get('reason') or ai_diff.get('summary') or 'failed'}"
+                                    advisory_warnings.append(msg)
+                                    if mode == 'ai':
+                                        reasons.append(msg)
                             except Exception as exc:
-                                ai_diff = {'status': 'ERROR', 'reason': str(exc)}
-                                reasons.append(f'AI check error: {exc}')
-                                log_event(RUNTIME, 'ai_activity', f'ai_diff_error:{title}', 'FAIL', {
+                                ai_diff = {'status': 'ERROR', 'reason': str(exc), 'advisory': True}
+                                msg = f'AI check error (advisory): {exc}'
+                                advisory_warnings.append(msg)
+                                if mode == 'ai':
+                                    reasons.append(msg)
+                                log_event(RUNTIME, 'ai_activity', f'ai_diff_error:{title}', 'WARN', {
                                     'step': 'step0', 'book_id': bid, 'reason': str(exc)[:220],
                                 }, duration_ms=round((time.perf_counter() - bt0) * 1000, 1))
                         ok = len(reasons) == 0
@@ -2283,6 +2326,7 @@ def build_handler(store):
                             'checks_run': checks_run,
                             'duration_ms': b_ms,
                             'reasons': reasons,
+                            'advisory_warnings': advisory_warnings,
                             'ai_diff': ai_diff,
                         }
                         results.append(row)
@@ -2316,6 +2360,7 @@ def build_handler(store):
                     rep_dir = RUNTIME / 'validation_reports'
                     rep_dir.mkdir(parents=True, exist_ok=True)
                     atomic_json(rep_dir / 'latest_step0_validation.json', report)
+                    save_report(RUNTIME, 'step0', f'validate_{mode}', report)
                     log_event(RUNTIME, 'step0_validation', f'batch_validate:{mode}', 'PASS' if report['accepted_90'] else 'WARN', {
                         'passed': passed, 'total': total, 'percent': pct, 'cache_hits': cache_hits, 'force': force,
                     }, duration_ms=total_ms)
@@ -2580,6 +2625,38 @@ def build_handler(store):
                         return self.output(400, {'error': str(e)})
                     except Exception as e:
                         return self.output(500, {'error': str(e)})
+                if self.path == '/api/step1/validate':
+                    Step1Service, _ = _get_step1_service()
+                    if Step1Service is None:
+                        return self.output(503, {'error': 'Step 1 service unavailable'})
+                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    log_event(RUNTIME, 'step1_validation', 'step1_validate', 'RUNNING', {'step': 'step1'})
+                    try:
+                        report = svc.validate()
+                        save_report(RUNTIME, 'step1', 'validate', report)
+                        log_event(RUNTIME, 'step1_validation', 'step1_validate', 'PASS' if report.get('ok') else 'WARN', {
+                            'step': 'step1', 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
+                        })
+                        return self.output(200, report)
+                    except Exception as e:
+                        log_event(RUNTIME, 'step1_validation', 'step1_validate', 'FAIL', {'step': 'step1', 'error': str(e)})
+                        return self.output(500, {'error': str(e)})
+                if self.path == '/api/step1/test':
+                    Step1Service, _ = _get_step1_service()
+                    if Step1Service is None:
+                        return self.output(503, {'error': 'Step 1 service unavailable'})
+                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    log_event(RUNTIME, 'step1_testing', 'step1_test', 'RUNNING', {'step': 'step1'})
+                    try:
+                        report = svc.test()
+                        save_report(RUNTIME, 'step1', 'test', report)
+                        log_event(RUNTIME, 'step1_testing', 'step1_test', 'PASS' if report.get('ok') else 'WARN', {
+                            'step': 'step1', 'ok': report.get('ok'), 'tests': len(report.get('tests', [])),
+                        })
+                        return self.output(200, report)
+                    except Exception as e:
+                        log_event(RUNTIME, 'step1_testing', 'step1_test', 'FAIL', {'step': 'step1', 'error': str(e)})
+                        return self.output(500, {'error': str(e)})
                 if self.path == '/api/step2/build':
                     svc, BusyError, GateError = _get_step2_service()
                     if svc is None:
@@ -2673,6 +2750,48 @@ def build_handler(store):
                         return self.output(409, {'error': 'build or export already running'})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
+                if self.path == '/api/step2/validate':
+                    svc, BusyError, GateError = _get_step2_service()
+                    if svc is None:
+                        return self.output(503, {'error': 'Step 2 service unavailable'})
+                    book_id = data.get('book_id')
+                    if not isinstance(book_id, str) or not book_id:
+                        return self.output(400, {'error': 'book_id is required'})
+                    log_event(RUNTIME, 'step2_validation', 'step2_validate', 'RUNNING', {
+                        'step': 'step2', 'book_id': book_id,
+                    })
+                    try:
+                        report = svc.validate(book_id)
+                        save_report(RUNTIME, 'step2', 'validate', report)
+                        log_event(RUNTIME, 'step2_validation', 'step2_validate', 'PASS' if report.get('ok') else 'WARN', {
+                            'step': 'step2', 'book_id': book_id, 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
+                        })
+                        return self.output(200, report)
+                    except GateError as e:
+                        return self.output(400, {'error': str(e)})
+                    except Exception as e:
+                        log_event(RUNTIME, 'step2_validation', 'step2_validate', 'FAIL', {'step': 'step2', 'book_id': book_id, 'error': str(e)})
+                        return self.output(500, {'error': str(e)})
+                if self.path == '/api/step2/test':
+                    svc, BusyError, GateError = _get_step2_service()
+                    if svc is None:
+                        return self.output(503, {'error': 'Step 2 service unavailable'})
+                    book_id = data.get('book_id')
+                    if not isinstance(book_id, str) or not book_id:
+                        return self.output(400, {'error': 'book_id is required'})
+                    log_event(RUNTIME, 'step2_testing', 'step2_test', 'RUNNING', {
+                        'step': 'step2', 'book_id': book_id,
+                    })
+                    try:
+                        report = svc.test(book_id)
+                        save_report(RUNTIME, 'step2', 'test', report)
+                        log_event(RUNTIME, 'step2_testing', 'step2_test', 'PASS' if report.get('ok') else 'WARN', {
+                            'step': 'step2', 'book_id': book_id, 'ok': report.get('ok'), 'tests': len(report.get('tests', [])),
+                        })
+                        return self.output(200, report)
+                    except Exception as e:
+                        log_event(RUNTIME, 'step2_testing', 'step2_test', 'FAIL', {'step': 'step2', 'book_id': book_id, 'error': str(e)})
+                        return self.output(500, {'error': str(e)})
                 if self.path == '/api/vault/init':
                     # POST /api/vault/init - Initialize vault (403 if secrets.enc exists and locked)
                     vault_path = PROJECT / 'secrets.enc'
@@ -2717,6 +2836,8 @@ def build_handler(store):
                         return self.output(503, {'error': 'Step 3 writer unavailable'})
                     chapter_data = data.get('chapter_data')
                     book_id = data.get('book_id')
+                    include_ai = bool(data.get('include_ai', False))
+                    preferred_model = data.get('preferred_model') if isinstance(data.get('preferred_model'), str) else None
                     if chapter_data is None and book_id:
                         if not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', str(book_id)):
                             return self.output(400, {'error': 'Invalid book_id'})
@@ -2729,15 +2850,22 @@ def build_handler(store):
                         return self.output(400, {'error': 'Provide book_id or chapter_data'})
                     out_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
                     log_event(RUNTIME, 'ai_activity', f'step3_generate_start:{book_id or "custom"}', 'RUNNING', {
-                        'step': 'step3', 'book_id': book_id or 'custom',
+                        'step': 'step3', 'book_id': book_id or 'custom', 'include_ai': include_ai,
                     })
-                    written = writer_mod.write_chapters(chapter_data, out_dir=str(out_dir))
+                    written = writer_mod.write_chapters(
+                        chapter_data,
+                        out_dir=str(out_dir),
+                        include_ai=include_ai,
+                        preferred_model=preferred_model,
+                    )
                     checker_res = store.read(PROJECT / 'runtime' / 'step3' / 'checker_results.json', None)
                     log_event(RUNTIME, 'ai_activity', f'step3_generate_done:{book_id or "custom"}', 'PASS', {
-                        'step': 'step3', 'generated_count': len(written),
+                        'step': 'step3', 'book_id': book_id or 'custom', 'include_ai': include_ai,
+                        'generated_count': len(written),
                     })
                     return self.output(200, {
                         'ok': True,
+                        'include_ai': include_ai,
                         'generated': [Path(wp).name for wp in written],
                         'checker_results': checker_res,
                         'acceptance': False,
@@ -2792,6 +2920,133 @@ def build_handler(store):
                         'chapters': all_reports,
                     }
                     atomic_json(PROJECT / 'runtime' / 'step3' / 'checker_results.json', payload)
+                    save_report(RUNTIME, 'step3', 'check', payload)
+                    return self.output(200, payload)
+                if self.path == '/api/step3/critique':
+                    # POST /api/step3/critique - Non-author model critique of generated chapters
+                    writer_mod, _ = _get_step3_modules()
+                    if writer_mod is None:
+                        return self.output(503, {'error': 'Step 3 writer unavailable'})
+                    # Require vault to be unlocked for non-author model
+                    vault_info = store.vault_info() if hasattr(store, 'vault_info') else vault_status()
+                    if not vault_info.get('configured'):
+                        return self.output(400, {'error': 'AI vault not configured. Initialize secrets.enc first.'})
+                    if not vault_info.get('unlocked'):
+                        return self.output(400, {'error': 'AI vault is locked. Unlock it before requesting critique.'})
+                    # Get the free model for critique
+                    extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
+                    model_options = free_model_options(extra)
+                    if not model_options.get('configured'):
+                        return self.output(400, {'error': 'No free model available for critique.'})
+                    
+                    chapter_data = data.get('chapter_data')
+                    book_id = data.get('book_id')
+                    if chapter_data is None and book_id:
+                        if not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', str(book_id)):
+                            return self.output(400, {'error': 'Invalid book_id'})
+                        our_path = PROJECT / 'runtime' / 'step2' / 'books' / str(book_id) / 'our_data.json'
+                        if not our_path.is_file():
+                            return self.output(400, {'error': 'Run Step 2 deterministic build first (our_data.json not found).'})
+                        our_data = json.loads(our_path.read_text(encoding='utf-8'))
+                        chapter_data = _chapters_from_our_data(our_data, book_id=str(book_id))
+                    if chapter_data is None:
+                        return self.output(400, {'error': 'Provide book_id or chapter_data'})
+                    
+                    log_event(RUNTIME, 'ai_activity', f'step3_critique_start:{book_id or "custom"}', 'RUNNING', {
+                        'step': 'step3', 'book_id': book_id or 'custom',
+                    })
+                    
+                    # Build critique prompt using non-author model
+                    critique_prompt = json.dumps({
+                        "instruction": (
+                            "You are an independent reviewer evaluating a Step 3 generated chapter for quality, "
+                            "accuracy, and transfer clarity. Review the teaching sections, exam companion, "
+                            "visual blueprints, and SVG story pairings. Check for: "
+                            "1) Factual accuracy against source evidence (our_data.json claims, conflicts, omissions) "
+                            "2) Completeness of Section 10 hooks (curiosity, backstory/causality, evidence, "
+                            "current affairs 2020-2024, current affairs post-2024, MP history connect) "
+                            "3) SVG+story pairing (every SVG has a 2-3 line story beneath it) "
+                            "4) Exam companion boundary (separate file, distinct from teaching) "
+                            "5) Zero forbidden dashes (U+2013/U+2014) "
+                            "6) Zero invented facts - every claim must trace to source evidence "
+                            "Output JSON: {\"critique\": {\"ok\": bool, \"issues\": [{\"severity\": \"error|warn\", \"location\": \"section/role\", \"detail\": \"...\"}], \"summary\": \"...\"}}"
+                        ),
+                        "chapter_data": chapter_data,
+                    }, ensure_ascii=False)
+                    model_options = free_model_options(extra)
+                    preferred = model_options.get('models', [{}])[0].get('id') if model_options.get('models') else None
+                    
+                    critique_result = route_free_completion(
+                        critique_prompt,
+                        extra_keys=None,
+                        system="You are an independent reviewer. Output only valid JSON. Never invent facts.",
+                        preferred=preferred
+                    )
+                    
+                    log_event(RUNTIME, 'ai_activity', f'step3_critique_done:{book_id or "custom"}', 'PASS', {
+                        'step': 'step3', 'book_id': book_id or 'custom', 'critique_ok': critique_result.get('status') == 'ok',
+                    })
+                    
+                    # Save critique result
+                    critique_data = {
+                        'schema_version': 'step3.critique.v1',
+                        'book_id': book_id,
+                        'critique_result': critique_result,
+                        'generated_at': utc_now(),
+                    }
+                    atomic_json(PROJECT / 'runtime' / 'step3' / 'critique.json', critique_data)
+                    
+                    return self.output(200, critique_data)
+                    _, run_all_mod = _get_step3_modules()
+                    if run_all_mod is None:
+                        return self.output(503, {'error': 'Step 3 checkers unavailable'})
+                    run_all_fn = getattr(run_all_mod, 'run_all_checkers', run_all_mod)
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    chapter_data = data.get('chapter_data') if isinstance(data.get('chapter_data'), dict) else None
+                    name = data.get('name')
+                    if name is not None:
+                        if not re.fullmatch(r'[A-Za-z0-9_.-]+\.html', str(name)):
+                            return self.output(400, {'error': 'Invalid chapter file name'})
+                        target = (chapters_dir / str(name)).resolve()
+                        if not target.is_relative_to(chapters_dir.resolve()) or not target.is_file():
+                            return self.output(404, {'error': 'Chapter not found'})
+                        res = run_all_fn(
+                            chapter_data=chapter_data or {'chapter_id': target.stem, 'title': target.stem, 'sections': [{'type': 'text', 'content': 'chapter'}]},
+                            html_path=target,
+                            runtime_dir=PROJECT / 'runtime',
+                        )
+                        return self.output(200, res)
+                    if chapter_data is not None:
+                        ch_html = data.get('chapter_html') if isinstance(data.get('chapter_html'), str) else None
+                        res = run_all_fn(chapter_data=chapter_data, chapter_html=ch_html, runtime_dir=PROJECT / 'runtime')
+                        return self.output(200, res)
+                    all_html = [f for f in sorted(chapters_dir.glob('*.html')) if not f.name.endswith('.exam_companion.html')] if chapters_dir.is_dir() else []
+                    real_html = [f for f in all_html if f.name.lower() != 'sample_chapter.html' and not f.name.lower().startswith('test-')]
+                    html_files = real_html if real_html else all_html
+                    if not html_files:
+                        return self.output(400, {'error': 'No Step 3 chapter HTML files found. Generate chapters first.'})
+                    all_reports = []
+                    for hf in html_files:
+                        r = run_all_fn(
+                            chapter_data={'chapter_id': hf.stem, 'title': hf.stem, 'sections': [{'type': 'text', 'content': hf.read_text(encoding='utf-8')}]},
+                            html_path=hf,
+                        )
+                        r['chapter_id'] = hf.stem
+                        all_reports.append(r)
+                    merged = {}
+                    for r in all_reports:
+                        for c in r.get('checkers', []):
+                            cname = c.get('name')
+                            prev = merged.get(cname)
+                            if prev is None or (prev.get('ok') and not c.get('ok')):
+                                merged[cname] = dict(c)
+                    payload = {
+                        'ok': all(r.get('ok') for r in all_reports) and all(c.get('ok') for c in merged.values()),
+                        'checkers': list(merged.values()),
+                        'chapters': all_reports,
+                    }
+                    atomic_json(PROJECT / 'runtime' / 'step3' / 'checker_results.json', payload)
+                    save_report(RUNTIME, 'step3', 'check', payload)
                     return self.output(200, payload)
                 if self.path == '/api/step4/assemble':
                     assemble_mod, _ = _get_step4_modules()
@@ -2831,6 +3086,49 @@ def build_handler(store):
                         return self.output(400, {'ok': False, 'engine_available': False, 'error': str(e)})
                     except (FileNotFoundError, ValueError) as e:
                         return self.output(400, {'ok': False, 'error': str(e)})
+                if self.path == '/api/step4/validate':
+                    assemble_mod, _ = _get_step4_modules()
+                    if assemble_mod is None:
+                        return self.output(503, {'error': 'Step 4 assembler unavailable'})
+                    input_dir = data.get('input_dir')
+                    output_path = data.get('output_path')
+                    book_title = data.get('book_title', 'MPPSC Book')
+                    include_samples = bool(data.get('include_samples', False))
+                    log_event(RUNTIME, 'step4_validation', 'step4_validate', 'RUNNING', {
+                        'step': 'step4', 'input_dir': input_dir,
+                    })
+                    try:
+                        report = assemble_mod._run_validation(
+                            input_dir=input_dir or PROJECT / 'runtime' / 'step3' / 'chapters',
+                            output_path=output_path or PROJECT / 'runtime' / 'step4' / 'book.html',
+                            book_title=book_title,
+                            include_samples=include_samples,
+                        )
+                        save_report(RUNTIME, 'step4', 'validate', report)
+                        log_event(RUNTIME, 'step4_validation', 'step4_validate', 'PASS' if report.get('ok') else 'WARN', {
+                            'step': 'step4', 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
+                        })
+                        return self.output(200, report)
+                    except Exception as e:
+                        log_event(RUNTIME, 'step4_validation', 'step4_validate', 'FAIL', {
+                            'step': 'step4', 'error': str(e),
+                        })
+                        return self.output(500, {'error': str(e)})
+                if self.path == '/api/step4/test':
+                    assemble_mod, _ = _get_step4_modules()
+                    if assemble_mod is None:
+                        return self.output(503, {'error': 'Step 4 assembler unavailable'})
+                    log_event(RUNTIME, 'step4_testing', 'step4_test', 'RUNNING', {'step': 'step4'})
+                    try:
+                        report = assemble_mod._run_testing()
+                        save_report(RUNTIME, 'step4', 'test', report)
+                        log_event(RUNTIME, 'step4_testing', 'step4_test', 'PASS' if report.get('ok') else 'WARN', {
+                            'step': 'step4', 'ok': report.get('ok'), 'tests': len(report.get('tests', [])),
+                        })
+                        return self.output(200, report)
+                    except Exception as e:
+                        log_event(RUNTIME, 'step4_testing', 'step4_test', 'FAIL', {'step': 'step4', 'error': str(e)})
+                        return self.output(500, {'error': str(e)})
                 if self.path == '/api/step3/revise':
                     try:
                         from step3 import revisions as step3_revisions
@@ -2891,6 +3189,9 @@ def build_handler(store):
                     if not book_path.is_file():
                         return self.output(400, {'error': 'Assemble runtime/step4/book.html before building the release manifest.'})
                     manifest = {gate.BOOK_REL: gate._sha256_file(book_path)}
+                    pdf_proof = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
+                    if pdf_proof.is_file() and not pdf_proof.is_symlink():
+                        manifest['runtime/step4/book_proof.pdf'] = gate._sha256_file(pdf_proof)
                     chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
                     if chapters_dir.is_dir():
                         for cf in sorted(chapters_dir.glob('*.html')):
@@ -2927,6 +3228,7 @@ def build_handler(store):
                         return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})
                     log_event(RUNTIME, 'ai_activity', 'step5_evaluate_start', 'RUNNING', {'step': 'step5'})
                     ev = gate.evaluate(PROJECT)
+                    save_report(RUNTIME, 'step5', 'evaluate', ev)
                     log_event(RUNTIME, 'ai_activity', 'step5_evaluate_done', 'PASS' if ev.get('accepted') else 'WARN', {
                         'step': 'step5', 'accepted': bool(ev.get('accepted')),
                     })

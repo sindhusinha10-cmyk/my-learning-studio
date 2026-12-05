@@ -6,6 +6,8 @@ Deterministic, stdlib-only.
 from __future__ import annotations
 
 import json
+import re
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -146,6 +148,22 @@ def run_all_checkers(
     # also provide X-0 alias in details/name for gate compatibility
     d.setdefault("aliases", ["X-0", "x0", "section_10"])
     results.append(d)
+
+    # duplicate_ids
+    try:
+        html_src = chapter_html or ""
+        ids = re.findall(r'\bid\s*=\s*["\']([^"\']+)["\']', html_src, flags=re.IGNORECASE)
+        dups = sorted(k for k, cnt in Counter(ids).items() if cnt > 1)
+        dup_res = {
+            "name": "duplicate_ids",
+            "checker": "duplicate_ids",
+            "ok": len(dups) == 0,
+            "duplicate_ids": dups,
+            "failures": [f"Duplicate HTML id: {d}" for d in dups],
+        }
+    except Exception as e:
+        dup_res = {"name": "duplicate_ids", "checker": "duplicate_ids", "ok": False, "error": str(e)}
+    results.append(dup_res)
 
     overall_ok = all(bool(r.get("ok")) for r in results)
     payload = {

@@ -15,6 +15,12 @@ export default function Step4View() {
   const [loading, setLoading] = useState(false);
   const [banner, setBanner] = useState(null);
 
+  /* Validation & Testing */
+  const [validation, setValidation] = useState(null);
+  const [testing, setTesting] = useState(null);
+  const [validating, setValidating] = useState(false);
+  const [testingStep4, setTestingStep4] = useState(false);
+
   /* Multi-option SVG / image approval */
   const [visualTopics, setVisualTopics] = useState({});
   const [visualDecisions, setVisualDecisions] = useState({});

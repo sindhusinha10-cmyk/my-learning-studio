@@ -19,6 +19,25 @@ try:
 except ImportError:
     import explanation_scorer
 
+# Import audit log for model choice logging
+try:
+    from step0.audit_log import log_event
+except ImportError:
+    try:
+        from ..step0.audit_log import log_event
+    except ImportError:
+        def log_event(*args, **kwargs):
+            pass
+
+# Import free model router for AI-assisted synthesis
+try:
+    from step0.free_model_router import route_free_completion
+except ImportError:
+    try:
+        from ..step0.free_model_router import route_free_completion
+    except ImportError:
+        route_free_completion = None
+
 
 TEMPLATE_DIR = Path(__file__).parent / "templates"
 DEFAULT_OUT_DIR = Path(__file__).resolve().parents[1] / "runtime" / "step3" / "chapters"
@@ -75,9 +94,16 @@ def _strip_template_styles(html_text: str) -> str:
     return re.sub(r"<style[\s\S]*?</style>", "", html_text, flags=re.IGNORECASE).strip()
 
 
+_FACT_BURSTER_SEQ = 0
+
+
 def _render_fact_burster(item: Dict[str, Any]) -> str:
+    global _FACT_BURSTER_SEQ
+    _FACT_BURSTER_SEQ += 1
     tmpl = _load_template("fact_burster.html")
+    block_id = _safe_text(item.get("id") or _FACT_BURSTER_SEQ)
     mapping = {
+        "id": block_id,
         "title": _safe_text(item.get("title", "Fact")),
         "content": _safe_text(item.get("content", "")),
         "source": _safe_text(item.get("source", "Unknown")),
@@ -851,6 +877,177 @@ def _enrich_chapter_for_section_10(chapter: Dict[str, Any]) -> Dict[str, Any]:
     return ch
 
 
+# =============================================================================
+# AI-assisted synthesis (Wave 3)
+# =============================================================================
+
+_SYSTEM_PROMPT_TEACHING = (
+    "You are a skilled, accurate teacher writing a chapter section for an independent learner. "
+    "Your task is to synthesize teaching content from source evidence (our_data.json claims, passages, "
+    "conflicts, omissions) into clear, factual prose. Do NOT invent facts, dialogue, motives, or "
+    "historical scenes. Use only the provided evidence. "
+    "If evidence is insufficient, state that clearly as a limitation. "
+    "Output must be JSON with keys: 'sections' (list of section objects with 'type', 'title', 'content', 'section_role'). "
+    "No markdown, no bold, no em-dash (U+2014), no en-dash (U+2013). Use plain text with hyphens for dashes."
+)
+
+_SYSTEM_PROMPT_EXAM_COMPANION = (
+    "You are creating a compact exam revision companion for a chapter. "
+    "Based on the provided teaching content, produce a concise list of 5-8 high-yield exam points. "
+    "Each point must be factual, traceable to the teaching content, and suitable for quick revision. "
+    "Output must be JSON with key 'points' (list of strings). "
+    "No markdown, no bold, no em-dash (U+2014), no en-dash (U+2013). Use plain text with hyphens for dashes."
+)
+
+
+def _build_teaching_prompt(chapter: Dict[str, Any]) -> str:
+    """Build a prompt for AI-assisted teaching synthesis from our_data.json."""
+    book_id = chapter.get("book_id") or chapter.get("chapter_id") or "unknown"
+    title = chapter.get("title") or chapter.get("chapter_id") or "Chapter"
+    
+    # Collect evidence from our_data.json
+    claims = []
+    conflicts = []
+    omissions = []
+    if "claims" in chapter and isinstance(chapter.get("claims"), list):
+        for c in chapter.get("claims", []):
+            if isinstance(c, dict):
+                claims.append({
+                    "claim_id": c.get("claim_id"),
+                    "text": c.get("text_span") or c.get("text") or "",
+                    "page": c.get("page"),
+                    "sheet_range": f"{c.get('sheet_range_start', '')}-{c.get('sheet_range_end', '')}".strip("-"),
+                })
+    if "conflicts" in chapter and isinstance(chapter.get("conflicts"), list):
+        for c in chapter.get("conflicts", []):
+            if isinstance(c, dict):
+                conflicts.append({
+                    "conflict_id": c.get("conflict_id"),
+                    "field": c.get("conflicting_field"),
+                    "value_1": c.get("value_1"),
+                    "value_2": c.get("value_2"),
+                })
+    if "omissions" in chapter and isinstance(chapter.get("omissions"), list):
+        for o in chapter.get("omissions", []):
+            if isinstance(o, dict):
+                omissions.append({
+                    "omission_id": o.get("omission_id"),
+                    "type": o.get("type"),
+                    "reason": o.get("reason"),
+                })
+
+    evidence_summary = {
+        "chapter_title": title,
+        "book_id": book_id,
+        "claims": claims[:20],  # Limit to avoid token overflow
+        "conflicts": conflicts[:10],
+        "omissions": omissions[:10],
+    }
+
+    return json.dumps({
+        "instruction": _SYSTEM_PROMPT_TEACHING,
+        "evidence": evidence_summary,
+    }, ensure_ascii=False)
+
+
+def _build_exam_companion_prompt(chapter: Dict[str, Any], teaching_sections: List[Dict[str, Any]]) -> str:
+    """Build a prompt for AI-assisted exam companion generation."""
+    title = chapter.get("title") or chapter.get("chapter_id") or "Chapter"
+    teaching_text = " ".join(
+        _safe_text(s.get("content") or s.get("text", "")) 
+        for s in teaching_sections 
+        if isinstance(s, dict)
+    )[:8000]
+
+    return json.dumps({
+        "instruction": _SYSTEM_PROMPT_EXAM_COMPANION,
+        "chapter_title": title,
+        "teaching_content": teaching_text,
+    }, ensure_ascii=False)
+
+
+def _ai_generate_sections(prompt: str, system: str = None, preferred_model: Optional[str] = None) -> Optional[List[Dict[str, Any]]]:
+    """Call free model router to generate sections from a prompt."""
+    if route_free_completion is None:
+        return None
+    try:
+        system_prompt = system or _SYSTEM_PROMPT_TEACHING
+        result = route_free_completion(prompt, system=system_prompt, preferred=preferred_model)
+        if str(result.get("status") or "").lower() == "ok" and result.get("text"):
+            text = result["text"].strip()
+            try:
+                parsed = json.loads(text)
+                if isinstance(parsed, dict) and "sections" in parsed:
+                    return parsed["sections"]
+                if isinstance(parsed, list):
+                    return parsed
+            except json.JSONDecodeError:
+                pass
+        return None
+    except Exception:
+        return None
+
+
+def _ai_generate_exam_companion(prompt: str, preferred_model: Optional[str] = None) -> Optional[List[str]]:
+    """Call free model router to generate exam companion points."""
+    if route_free_completion is None:
+        return None
+    try:
+        system_prompt = _SYSTEM_PROMPT_EXAM_COMPANION
+        result = route_free_completion(prompt, system=system_prompt, preferred=preferred_model)
+        if str(result.get("status") or "").lower() == "ok" and result.get("text"):
+            text = result["text"].strip()
+            try:
+                parsed = json.loads(text)
+                if isinstance(parsed, dict) and "points" in parsed:
+                    return parsed["points"]
+                if isinstance(parsed, list):
+                    return parsed
+            except json.JSONDecodeError:
+                pass
+        return None
+    except Exception:
+        return None
+
+
+def _enrich_with_ai(chapter: Dict[str, Any], include_ai: bool = True, preferred_model: Optional[str] = None) -> Dict[str, Any]:
+    """Enrich chapter with AI-assisted sections if enabled and free model available."""
+    if not include_ai:
+        return chapter
+    
+    ch = dict(chapter)
+    sections = list(ch.get("sections") or [])
+    sections = [dict(s) if isinstance(s, dict) else s for s in sections]
+    
+    if not route_free_completion:
+        return ch
+    
+    try:
+        prompt = _build_teaching_prompt(chapter)
+        ai_sections = _ai_generate_sections(prompt, preferred_model=preferred_model)
+        if ai_sections and isinstance(ai_sections, list):
+            valid_sections = [dict(s, _ai_generated=True) for s in ai_sections if isinstance(s, dict)]
+            if valid_sections:
+                insert_idx = len(sections)
+                for i, s in enumerate(sections):
+                    if isinstance(s, dict):
+                        stype = str(s.get("type", "")).lower()
+                        role = str(s.get("section_role", "")).lower()
+                        is_exam = (
+                            stype == "exam_companion"
+                            or role == "exam_companion"
+                            or "exam companion" in str(s.get("title", "")).lower()
+                        )
+                        if not is_exam:
+                            insert_idx = i + 1
+                sections[insert_idx:insert_idx] = valid_sections
+                ch["sections"] = sections
+    except Exception:
+        pass
+    
+    return ch
+
+
 def _chapter_html(chapter: Dict[str, Any]) -> str:
     chapter_id = _safe_text(chapter.get("chapter_id", "chapter"))
     title = _safe_text(chapter.get("title", chapter_id))
@@ -1132,7 +1329,7 @@ def _write_checker_results(out_base: Path, chapters: List[Dict[str, Any]], writt
             pass
 
 
-def write_chapter(our_data: Any, out_dir: Optional[str] = None) -> str:
+def write_chapter(our_data: Any, out_dir: Optional[str] = None, include_ai: bool = False, preferred_model: Optional[str] = None) -> str:
     """
     Render our_data into static HTML chapter(s).
 
@@ -1141,6 +1338,8 @@ def write_chapter(our_data: Any, out_dir: Optional[str] = None) -> str:
       - dict representing a single chapter (has 'chapter_id' or 'sections')
       - list of chapter dicts
     out_dir: output directory (defaults to runtime/step3/chapters)
+    include_ai: when True, run AI teaching enrichment via free_model_router
+    preferred_model: optional model identifier for AI enrichment
     Returns: path(s) of written file(s) joined by ', ' or empty string.
     """
     out_base = Path(out_dir) if out_dir else DEFAULT_OUT_DIR
@@ -1163,7 +1362,8 @@ def write_chapter(our_data: Any, out_dir: Optional[str] = None) -> str:
     for ch in chapters:
         if not isinstance(ch, dict):
             continue
-        enriched = _enrich_chapter_for_section_10(ch)
+        ai_ch = _enrich_with_ai(ch, include_ai=include_ai, preferred_model=preferred_model) if include_ai else ch
+        enriched = _enrich_chapter_for_section_10(ai_ch)
         enriched_chapters.append(enriched)
         cid = enriched.get("chapter_id") or enriched.get("id") or f"chapter_{len(written) + 1}"
         safe_id = re.sub(r"[^a-zA-Z0-9_-]", "_", str(cid))
@@ -1184,9 +1384,9 @@ def write_chapter(our_data: Any, out_dir: Optional[str] = None) -> str:
     return ", ".join(written) if written else ""
 
 
-def write_chapters(our_data: Any, out_dir: Optional[str] = None) -> List[str]:
+def write_chapters(our_data: Any, out_dir: Optional[str] = None, include_ai: bool = False, preferred_model: Optional[str] = None) -> List[str]:
     """Convenience wrapper returning a list of written paths."""
-    result = write_chapter(our_data, out_dir=out_dir)
+    result = write_chapter(our_data, out_dir=out_dir, include_ai=include_ai, preferred_model=preferred_model)
     if not result:
         return []
     return [p.strip() for p in result.split(",") if p.strip()]

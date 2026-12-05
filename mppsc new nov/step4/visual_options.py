@@ -34,34 +34,68 @@ def _safe_topic(topic_id: str) -> str:
     return _TOPIC_SLUG_RE.sub("_", str(topic_id)).strip("._") or "topic"
 
 
+def _ensure_default_svg(path: Path, title: str, subtitle: str) -> None:
+    """Materialize a minimal valid SVG diagram on disk if missing."""
+    if path.is_file():
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    import html as _html
+    t = _html.escape(title[:60])
+    s = _html.escape(subtitle[:90])
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" '
+        f'aria-label="{t}">'
+        '<rect x="4" y="4" width="632" height="192" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>'
+        '<rect x="28" y="34" width="170" height="60" rx="6" fill="#e2e8f0" stroke="#475569"/>'
+        '<rect x="235" y="34" width="170" height="60" rx="6" fill="#e2e8f0" stroke="#475569"/>'
+        '<rect x="442" y="34" width="170" height="60" rx="6" fill="#e2e8f0" stroke="#475569"/>'
+        '<line x1="198" y1="64" x2="235" y2="64" stroke="#334155" stroke-width="2"/>'
+        '<line x1="405" y1="64" x2="442" y2="64" stroke="#334155" stroke-width="2"/>'
+        f'<text x="320" y="135" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">{t}</text>'
+        f'<text x="320" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">{s}</text>'
+        '</svg>\n'
+    )
+    path.write_text(svg, encoding="utf-8")
+
+
 def _default_options(topic_id: str) -> List[Dict[str, Any]]:
     """Built-in candidate options when no visual_candidates.json exists."""
+    slug = _safe_topic(topic_id)
+    opt_a_rel = f"runtime/step4/visuals/{slug}-a.svg"
+    opt_b_rel = f"runtime/step4/visuals/{slug}-b.svg"
+    opt_c_rel = f"runtime/step4/visuals/{slug}-c.svg"
+    _ensure_default_svg(PROJECT / opt_a_rel, f"{topic_id}: Diagram", "Structural diagram showing main components and relationships.")
+    _ensure_default_svg(PROJECT / opt_b_rel, f"{topic_id}: Context Map", "Grounded historical and regional context diagram.")
+    _ensure_default_svg(PROJECT / opt_c_rel, f"{topic_id}: Timeline", "Chronological timeline and key statistics for revision.")
     return [
         {
-            "id": f"{_safe_topic(topic_id)}-opt-1",
+            "id": f"{slug}-opt-1",
             "topic_id": topic_id,
             "kind": "svg",
             "title": "Diagram Option A",
-            "src": f"runtime/step4/visuals/{_safe_topic(topic_id)}-a.svg",
+            "src": opt_a_rel,
             "caption": "Structural diagram showing the main components and their relationships.",
-            "note": "Clean text-free SVG; pairs with the Step 3 story block.",
+            "text_twin": "Accessible text equivalent: Structural diagram showing main components and relationships.",
+            "note": "Clean inline SVG with accessible text twin.",
         },
         {
-            "id": f"{_safe_topic(topic_id)}-opt-2",
+            "id": f"{slug}-opt-2",
             "topic_id": topic_id,
-            "kind": "image",
-            "title": "Illustration Option B",
-            "src": f"runtime/step4/visuals/{_safe_topic(topic_id)}-b.jpg",
-            "caption": "Period-appropriate illustration grounded in MP/local visual history.",
-            "note": "Rights-checked raster image with explanatory alt text.",
+            "kind": "svg",
+            "title": "Context Diagram Option B",
+            "src": opt_b_rel,
+            "caption": "Period-appropriate diagram grounded in MP/local visual history.",
+            "text_twin": "Accessible text equivalent: Period-appropriate diagram grounded in MP/local visual history.",
+            "note": "Grounded diagram with explanatory alt text.",
         },
         {
-            "id": f"{_safe_topic(topic_id)}-opt-3",
+            "id": f"{slug}-opt-3",
             "topic_id": topic_id,
             "kind": "infographic",
             "title": "Infographic Option C",
-            "src": f"runtime/step4/visuals/{_safe_topic(topic_id)}-c.svg",
+            "src": opt_c_rel,
             "caption": "Data-rich infographic with timeline and statistics for quick revision.",
+            "text_twin": "Accessible text equivalent: Chronological timeline and key statistics for revision.",
             "note": "Best for exam-companion recall; keeps text minimal inside the visual.",
         },
     ]

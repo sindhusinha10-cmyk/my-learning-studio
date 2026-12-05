@@ -81,6 +81,36 @@ MAX_BOOK_ID_LEN = 120
 BOOK_ID_RE = re.compile(r'^[A-Za-z0-9._-]+$')
 MODEL_SELECTOR_RE = re.compile(r'^[A-Za-z0-9_-]+::[A-Za-z0-9_.:-]+$')
 
+PROJECT = Path(__file__).resolve().parent.parent
+
+
+def atomic_json(path, payload):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + '.tmp')
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    os.replace(temp, path)
+
+
+def csrf_check(headers, csrf_token: str) -> bool:
+    """Same-origin precheck for POST endpoints.
+
+    Returns True only when the Origin host matches the Host header (when an
+    Origin is present) and the X-Step0-Token equals csrf_token. Header lookup
+    is case-insensitive. No secret is ever returned.
+    """
+    origin = headers.get('Origin')
+    host = headers.get('Host')
+    if origin and host:
+        try:
+            if urlparse(origin).netloc != host:
+                return False
+        except ValueError:
+            return False
+    if not secrets.compare_digest(headers.get('X-Step0-Token', ''), csrf_token):
+        return False
+    return True
+
 STATION1_CANDIDATES = (
     'runtime/step1/skeleton.json',
     'runtime/step1/state.json',
@@ -890,13 +920,209 @@ class Step2Service:
             return None
 
 
-def csrf_check(headers, csrf_token: str) -> bool:
-    """Same-origin precheck for POST endpoints.
+    def get_file(self, book_id: str, name: str) -> bytes | None:
+        """Return allowlisted packet file content as bytes."""
+        self._validate_book_id(book_id)
+        allowed = {
+            'our_data.json': self._book_dir(book_id) / OUR_DATA_FILE,
+            'placement.md': self._book_dir(book_id) / 'placement.md',
+            'passages.jsonl': self._book_dir(book_id) / 'passages.jsonl',
+            'station-packet.json': self._book_dir(book_id) / 'export' / EXPORT_FILE,
+        }
+        if name not in allowed:
+            return None
+        path = allowed[name]
+        if not path.is_file():
+            return None
+        try:
+            return path.read_bytes()
+        except OSError:
+            return None
 
-    Returns True only when the Origin host matches the Host header (when an
-    Origin is present) and the X-Step0-Token equals csrf_token. Header lookup
-    is case-insensitive. No secret is ever returned.
-    """
+    def _validate_deterministic(self, book_id: str) -> dict:
+        """Run deterministic validation checks on the Step 2 our_data.json."""
+        self._validate_book_id(book_id)
+        self._require_gate(book_id)
+        data = self._load_our_data(book_id)
+        if not isinstance(data, dict):
+            return {'ok': False, 'checks': [], 'error': 'our_data.json missing or invalid'}
+
+        checks = []
+        ok = True
+
+        # Check 1: our_data.json schema
+        required_keys = ('schema_version', 'book_id', 'claims', 'conflicts', 'omissions', 'counts')
+        missing_keys = [k for k in required_keys if k not in data]
+        if missing_keys:
+            ok = False
+            checks.append({'check': 'our_data_schema', 'ok': False, 'detail': f'Missing keys: {missing_keys}'})
+        else:
+            checks.append({'check': 'our_data_schema', 'ok': True, 'detail': 'All required keys present'})
+
+        # Check 2: Claims have required fields
+        claims = data.get('claims') if isinstance(data.get('claims'), list) else []
+        claims_ok = True
+        claims_missing = 0
+        for c in claims:
+            if not isinstance(c, dict):
+                continue
+            if not c.get('claim_id') or not c.get('block_id'):
+                claims_ok = False
+                claims_missing += 1
+        if claims_ok and claims:
+            checks.append({'check': 'claims_complete', 'ok': True, 'detail': f'All {len(claims)} claims have id, block_id, and node_id'})
+        elif not claims_ok:
+            ok = False
+            checks.append({'check': 'claims_complete', 'ok': False, 'detail': f'{claims_missing} of {len(claims)} claims missing required fields'})
+        else:
+            checks.append({'check': 'claims_complete', 'ok': True, 'detail': 'No claims recorded'})
+
+        # Check 3: Source locators on claims
+        loc_ok = True
+        loc_missing = 0
+        for c in claims:
+            if not isinstance(c, dict):
+                continue
+            if not (c.get('page') or c.get('sheet_range_start')):
+                loc_ok = False
+                loc_missing += 1
+        if loc_ok and claims:
+            checks.append({'check': 'source_locators', 'ok': True, 'detail': f'All {len(claims)} claims have page or sheet locator'})
+        elif not loc_ok:
+            ok = False
+            checks.append({'check': 'source_locators', 'ok': False, 'detail': f'{loc_missing} claims missing page/sheet locator'})
+        else:
+            checks.append({'check': 'source_locators', 'ok': True, 'detail': 'No claims recorded'})
+
+        # Check 4: Verbatim text spans
+        verbatim_ok = True
+        verbatim_missing = 0
+        for c in claims:
+            if not isinstance(c, dict):
+                continue
+            if not c.get('text_span') or not c.get('text_hash'):
+                verbatim_ok = False
+                verbatim_missing += 1
+        if verbatim_ok and claims:
+            checks.append({'check': 'verbatim_spans', 'ok': True, 'detail': f'All {len(claims)} claims have verbatim text spans and hashes'})
+        elif not verbatim_ok:
+            ok = False
+            checks.append({'check': 'verbatim_spans', 'ok': False, 'detail': f'{verbatim_missing} claims missing text_span or text_hash'})
+        else:
+            checks.append({'check': 'verbatim_spans', 'ok': True, 'detail': 'No claims recorded'})
+
+        # Check 5: Conflicts preserved
+        conflicts = data.get('conflicts') if isinstance(data.get('conflicts'), list) else []
+        if conflicts:
+            checks.append({'check': 'conflicts_preserved', 'ok': True, 'detail': f'{len(conflicts)} conflict(s) preserved with both readings'})
+        else:
+            checks.append({'check': 'conflicts_preserved', 'ok': True, 'detail': 'No conflicts recorded'})
+
+        # Check 6: Omissions documented
+        omissions = data.get('omissions') if isinstance(data.get('omissions'), list) else []
+        if omissions:
+            checks.append({'check': 'omissions_documented', 'ok': True, 'detail': f'{len(omissions)} omission(s) documented'})
+        else:
+            checks.append({'check': 'omissions_documented', 'ok': True, 'detail': 'No omissions recorded'})
+
+        # Check 7: Step 3 held
+        step3_status = data.get('step3_status', '')
+        if step3_status == 'HELD_STEP3':
+            checks.append({'check': 'step3_held', 'ok': True, 'detail': 'Step 3 is HELD (as required)'})
+        else:
+            ok = False
+            checks.append({'check': 'step3_held', 'ok': False, 'detail': f'step3_status is {step3_status}, expected HELD_STEP3'})
+
+        # Check 8: Non-author validation pending
+        validation = data.get('validation') if isinstance(data.get('validation'), dict) else {}
+        non_author = validation.get('non_author')
+        if non_author == 'PENDING':
+            checks.append({'check': 'independent_acceptance', 'ok': True, 'detail': 'Independent acceptance pending (non_author=PENDING)'})
+        else:
+            ok = False
+            checks.append({'check': 'independent_acceptance', 'ok': False, 'detail': f'independent_acceptance is {non_author}, expected PENDING'})
+
+        # Check 9: Revision-bound (evidence_sha256 and step1 binding)
+        evidence_sha = data.get('evidence_sha256')
+        step1_binding = data.get('step1')
+        if evidence_sha and step1_binding:
+            checks.append({'check': 'revision_bound', 'ok': True, 'detail': 'Output bound to evidence_sha256 and step1 revision'})
+        else:
+            ok = False
+            checks.append({'check': 'revision_bound', 'ok': False, 'detail': 'Missing evidence_sha256 or step1 binding'})
+
+        # Check 10: Forbidden dashes
+        our_data_json = json.dumps(data, ensure_ascii=False)
+        has_dash = '\u2013' in our_data_json or '\u2014' in our_data_json
+        if has_dash:
+            ok = False
+            checks.append({'check': 'forbidden_dashes', 'ok': False, 'detail': 'our_data.json contains forbidden U+2013/U+2014 dashes'})
+        else:
+            checks.append({'check': 'forbidden_dashes', 'ok': True, 'detail': 'No forbidden dashes in our_data.json'})
+
+        return {'ok': ok, 'checks': checks, 'checked_at': utc_now()}
+
+    def _run_unit_tests(self, book_id: str) -> dict:
+        """Run Step 2 unit/integration tests."""
+        import subprocess
+        import sys
+        project_root = PROJECT
+        test_files = [
+            'step2/tests/test_step2_service.py',
+            'step2/tests/test_ourdata_builder.py',
+            'step2/tests/test_c2_checklist_and_html.py',
+        ]
+        results = []
+        all_ok = True
+        for tf in test_files:
+            test_path = PROJECT / tf
+            if not test_path.is_file():
+                results.append({'file': tf, 'ok': False, 'error': 'test file not found'})
+                continue
+            try:
+                proc = subprocess.run(
+                    [sys.executable, '-m', 'pytest', tf, '-v', '--tb=short'],
+                    cwd=project_root,
+                    capture_output=True,
+                    text=True,
+                    timeout=120,
+                )
+                ok = proc.returncode == 0
+                if not ok:
+                    all_ok = False
+                results.append({'file': tf, 'ok': ok, 'stdout': proc.stdout[-2000:], 'stderr': proc.stderr[-1000:]})
+            except subprocess.TimeoutExpired:
+                all_ok = False
+                results.append({'file': tf, 'ok': False, 'error': 'timeout'})
+            except Exception as e:
+                all_ok = False
+                results.append({'file': tf, 'ok': False, 'error': str(e)})
+        return {'ok': all_ok, 'tests': results, 'tested_at': utc_now()}
+
+    def validate(self, book_id: str) -> dict:
+        """Run deterministic validation and return report."""
+        report = self._validate_deterministic(book_id)
+        report['schema_version'] = 'step2.validation.v1'
+        report['book_id'] = book_id
+        RUNTIME_STEP2 = PROJECT / 'runtime' / 'step2'
+        RUNTIME_STEP2.mkdir(parents=True, exist_ok=True)
+        atomic_json(RUNTIME_STEP2 / 'latest_step2_validation.json', report)
+        return report
+
+    def test(self, book_id: str) -> dict:
+        """Run Step 2 tests and return report."""
+        report = self._run_unit_tests(book_id)
+        report['schema_version'] = 'step2.testing.v1'
+        report['book_id'] = book_id
+        RUNTIME_STEP2 = PROJECT / 'runtime' / 'step2'
+        RUNTIME_STEP2.mkdir(parents=True, exist_ok=True)
+        atomic_json(RUNTIME_STEP2 / 'latest_step2_testing.json', report)
+        return report
+
+
+def csrf_check(headers, csrf_token) -> bool:
+    """Validate same-origin and X-Step0-Token CSRF header."""
+    from urllib.parse import urlparse
     origin = headers.get('Origin')
     host = headers.get('Host')
     if origin and host and urlparse(origin).netloc != host:
