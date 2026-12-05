@@ -121,40 +121,54 @@ a:focus-visible {
   color: #ffffff;
 }
 
-.btn-success {
-  background: #23382c;
-  border-color: #3f6d52;
-  color: #d5e8dc;
+.btn-success,
+.badge-ok,
+.alert-success,
+.alert-ok {
+  background: #1c3b29;
+  border-color: #2f6b47;
+  color: #dcfce7;
 }
 
-.btn-warn {
-  background: #382e1e;
-  border-color: #7c6030;
-  color: #ede0c4;
+.btn-warn,
+.badge-warn,
+.alert-warn {
+  background: #423015;
+  border-color: #8f6524;
+  color: #fef3c7;
 }
 
-.btn-danger {
-  background: #3a2323;
-  border-color: #7d4040;
-  color: #f0d4d4;
+.btn-danger,
+.badge-danger,
+.alert-error {
+  background: #4a1f1f;
+  border-color: #b91c1c;
+  color: #fee2e2;
 }
 
-[data-theme="light"] .btn-success {
-  background: #e3ede6;
-  border-color: #8cb399;
-  color: #1a3b28;
+[data-theme="light"] .btn-success,
+[data-theme="light"] .badge-ok,
+[data-theme="light"] .alert-success,
+[data-theme="light"] .alert-ok {
+  background: #d8ecdf;
+  border-color: #3f7a56;
+  color: #0f3d22;
 }
 
-[data-theme="light"] .btn-warn {
-  background: #f2eadb;
-  border-color: #bfa16b;
-  color: #4d350f;
+[data-theme="light"] .btn-warn,
+[data-theme="light"] .badge-warn,
+[data-theme="light"] .alert-warn {
+  background: #f5e6c8;
+  border-color: #9e7023;
+  color: #4d3007;
 }
 
-[data-theme="light"] .btn-danger {
-  background: #f2e1e1;
-  border-color: #c28888;
-  color: #5c1c1c;
+[data-theme="light"] .btn-danger,
+[data-theme="light"] .badge-danger,
+[data-theme="light"] .alert-error {
+  background: #f7d8d8;
+  border-color: #b91c1c;
+  color: #7f1d1d;
 }
 
 .field {
