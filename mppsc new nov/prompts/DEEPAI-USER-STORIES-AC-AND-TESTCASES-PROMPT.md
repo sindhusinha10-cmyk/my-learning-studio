@@ -13,7 +13,7 @@ In a fresh DeepAI session, build and verify a **complete, uniform User Story + A
 - Work only on your assigned branch (`arena/deepai-master-factory`). Never switch branches or force-push.
 - **Zero U+2014 (em-dash) and zero U+2013 (en-dash)** in all authored files. Verify with `python tools/verify_zero_dash.py`.
 - Respect human **Owner Gates** at Step 1 (`accept_toc`) and Step 5 (`sign-off`).
-- Use free models only (`Claude Haiku` / `GPT Luna` for writing/rubrics; `DeepSeek` / `Qwen` / `GLM Flash` for code/tests/SVGs). Never print or expose secrets.
+- Use free models only (`Claude Sonnet` / `Claude Haiku` / `GPT Luna` for searching, writing, research & rubrics; `DeepSeek` / `Qwen` / `GLM Flash` for code/tests/SVGs). Never print or expose secrets.
 - An author/fixer subagent must **never** validate its own output; always use a separate independent validation/testing subagent.
 
 ## 0.5 Current Project Context (Do Not Redo Completed Work)

@@ -33,8 +33,8 @@ Your mission is to run a complete, subject-scoped, evidence-bound pipeline from 
 You must delegate implementation, fixing, and independent testing/validation to **separate subagents** with explicit, non-overlapping file ownership. **An author subagent must never validate its own output.**
 
 ### Model Routing Matrix
-1. **Writing, Explanations, Teaching Narrative & Exam Companion (`Step 3` prose):**
-   - Route to **free `Claude Haiku`** or **`GPT Luna`** (via DeepAI free tier / `free_model_router.py`).
+1. **Writing, Explanations, Searching, Research & Exam Companion (`Step 3` prose):**
+   - Route to **free `Claude Sonnet`**, **`Claude Haiku`**, or **`GPT Luna`** (via DeepAI free tier / `free_model_router.py`).
 2. **SVGs, Visual Diagrams, Code, Parsers, Checkers & Assembly (`Step 0`, `Step 1`, `Step 2`, `Step 3 SVGs`, `Step 4`):**
    - Route to **free `DeepSeek`**, **`Qwen`**, or **`GLM Flash`**.
 3. **Raster Images (`Step 3` / `Step 4`):**
