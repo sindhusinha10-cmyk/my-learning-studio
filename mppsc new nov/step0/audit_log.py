@@ -286,13 +286,25 @@ def list_reports(runtime_dir: Path, step: str | None = None, limit: int = 100) -
     return items[:limit]
 
 
-def get_report(runtime_dir: Path, report_id: str) -> dict[str, Any] | None:
-    """Load one saved report JSON by id."""
+def _report_path(runtime_dir: Path, report_id: str) -> Path | None:
+    """Resolve a report id to its JSON file, including subject scoped reports."""
     safe_id = "".join(c for c in str(report_id) if c.isalnum() or c in ("_", "-"))
     if not safe_id:
         return None
-    target = runtime_dir / "reports" / f"{safe_id}.json"
-    if not target.is_file():
+    reports_dir = runtime_dir / "reports"
+    direct = reports_dir / f"{safe_id}.json"
+    if direct.is_file():
+        return direct
+    scoped = sorted((reports_dir / "subjects").glob(f"*/*/*/{safe_id}.json"))
+    if scoped:
+        return scoped[0]
+    return None
+
+
+def get_report(runtime_dir: Path, report_id: str) -> dict[str, Any] | None:
+    """Load one saved report JSON by id, whether it is run wide or subject scoped."""
+    target = _report_path(runtime_dir, report_id)
+    if target is None:
         return None
     try:
         return json.loads(target.read_text(encoding="utf-8"))

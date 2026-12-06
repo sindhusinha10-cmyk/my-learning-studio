@@ -66,6 +66,7 @@ RUNTIME = PROJECT / 'runtime'
 PRECONVERTED_RESEARCH = REPO / 'economy' / 'research'
 PRECONVERTED_MAINS = REPO / 'polity' / 'resource' / 'mains365-2025'
 PRECONVERTED_MIN_BYTES = 25 * 1024
+PRECONVERTED_LINKS = Path(__file__).resolve().parent / 'preconverted_links.json'
 PRECONVERTED_TTL = 30.0
 TOKEN_STOPLIST = frozenset({'ias', 'upsc', 'mppsc', 'cse', 'the', 'and', 'for', 'with', 'from', 'book', 'books', 'pdf', 'md',
                               'notes', 'note', 'new', 'old', 'part', 'vol', 'volume', 'extract', 'extracts', 'updated', 'update',
@@ -407,6 +408,25 @@ def safe_markdown(path):
     return real
 
 
+def resolve_report_html(reports_dir, report_id='', step=''):
+    """Map a report id or step to its Allure HTML path, including subject scoped reports."""
+    reports_dir = Path(reports_dir)
+    if report_id:
+        safe_id = re.sub(r'[^a-zA-Z0-9_.-]+', '_', str(report_id)).strip('._')
+        if not safe_id:
+            return None
+        direct = reports_dir / f'{safe_id}.html'
+        if direct.is_file():
+            return direct
+        scoped = sorted((reports_dir / 'subjects').glob(f'*/*/*/{safe_id}.html'))
+        return scoped[0] if scoped else direct
+    if step:
+        safe_step = re.sub(r'[^a-zA-Z0-9_-]+', '_', str(step)).strip('._')
+        if safe_step:
+            return reports_dir / f'latest_{safe_step}.html'
+    return None
+
+
 def discover_preconverted(books, roots=()):
     """Pure discovery: returns (entries, allowlist, links) for repository Markdown."""
     entries = {}
@@ -471,8 +491,42 @@ def discover_preconverted(books, roots=()):
     return ordered, allowlist, link_preconverted(books, ordered)
 
 
+def verified_preconverted_links(books, entries):
+    """Load reviewed MD to book bindings and keep only pairs whose recorded source file matches."""
+    if not PRECONVERTED_LINKS.is_file():
+        return {}
+    try:
+        raw = json.loads(PRECONVERTED_LINKS.read_text(encoding='utf-8'))
+    except Exception:
+        return {}
+    pairs = raw.get('links') if isinstance(raw, dict) else raw
+    if not isinstance(pairs, list):
+        return {}
+    by_id = {b['id']: b for b in books if isinstance(b, dict) and b.get('id')}
+    by_md = {e['relative_path']: e for e in entries}
+    links = {}
+    used = set()
+    for pair in pairs:
+        if not isinstance(pair, dict):
+            continue
+        book = by_id.get(str(pair.get('book_id') or ''))
+        entry = by_md.get(str(pair.get('md') or ''))
+        if not book or not entry or entry['relative_path'] in used or book['id'] in links:
+            continue
+        recorded = str(pair.get('source_file') or '').strip().lower()
+        book_file = Path(str(book.get('relative_path') or '')).name.lower()
+        if not recorded or recorded not in book_file:
+            # The recorded source of the MD must match the book file. Otherwise stay unbound.
+            continue
+        used.add(entry['relative_path'])
+        entry['book_id'] = book['id']
+        links[book['id']] = dict(relative_path=entry['relative_path'], bytes=entry['bytes'], kind=entry['kind'],
+                                 verified='source-file-match')
+    return links
+
+
 def link_preconverted(books, entries):
-    """Attach at most one MD per book and one book per MD. Exact same stem wins."""
+    """Attach at most one MD per book. Exact same stem and reviewed pairs win; no fuzzy guessing."""
     catalog = {}
     for book in books:
         if isinstance(book, dict) and book.get('id'):
@@ -493,31 +547,13 @@ def link_preconverted(books, entries):
             used.add(entry['relative_path'])
             entry['book_id'] = book['id']
             links[book['id']] = dict(relative_path=entry['relative_path'], bytes=entry['bytes'], kind=entry['kind'])
-    pool = {relative: tokenize(Path(relative).stem) for relative in by_path if relative not in used}
-    candidates = []
-    for book_id, book in catalog.items():
-        if book_id in links:
+    for book_id, link in verified_preconverted_links(list(catalog.values()), entries).items():
+        if book_id in links or link['relative_path'] in used:
             continue
-        relative = book.get('relative_path') if isinstance(book.get('relative_path'), str) else ''
-        title_text = str(book.get('title') or '')
-        space = tokenize(title_text + ' ' + Path(relative).stem)
-        for md_relative, md_tokens in pool.items():
-            shared = space & md_tokens
-            if not shared:
-                continue
-            score = sum(len(token) for token in shared)
-            # Short acronyms such as AKS only count when they appear upper-cased in the title.
-            acronym = any(token.isalpha() and re.search(r'\b' + re.escape(token.upper()) + r'\b', title_text) for token in shared)
-            if not score or (max(len(token) for token in shared) < 5 and len(shared) < 2 and not acronym):
-                continue
-            candidates.append((-score, md_relative, relative, book_id))
-    for _, md_relative, _, book_id in sorted(candidates):
-        if book_id in links or md_relative in used:
-            continue
-        entry = by_path[md_relative]
-        used.add(md_relative)
+        entry = by_path[link['relative_path']]
+        used.add(link['relative_path'])
         entry['book_id'] = book_id
-        links[book_id] = dict(relative_path=md_relative, bytes=entry['bytes'], kind=entry['kind'])
+        links[book_id] = link
     return links
 
 
@@ -1127,11 +1163,35 @@ class Store:
                 'summary': True,
             }
 
+    def _source_signature(self):
+        """Cheap per-book source stat plus generated MD stat, used to invalidate the snapshot cache."""
+        sig = {}
+        for book in self.catalog.values():
+            try:
+                st = Path(book['path']).stat()
+                sig[book['id']] = [st.st_size, st.st_mtime_ns]
+            except OSError:
+                sig[book['id']] = None
+        md_sig = {}
+        for job in self.jobs.values():
+            bid = job.get('book_id')
+            if bid not in sig or not job.get('run_dir'):
+                continue
+            try:
+                st = (Path(job['run_dir']) / (job.get('md_file') or 'book.md')).stat()
+                md_sig[bid] = [st.st_size, st.st_mtime_ns]
+            except OSError:
+                continue
+        return sig, md_sig
+
     def snapshot(self):
         # Local name must not shadow the imported now() helper used further down.
         mono = time.monotonic()
         with self.lock:
-            if self._snapshot_cache is not None and mono - self._snapshot_cache_time < 5.0:
+            sig, md_sig = self._source_signature()
+            if (self._snapshot_cache is not None and mono - self._snapshot_cache_time < 5.0
+                    and getattr(self, '_snapshot_sig', None) == sig
+                    and getattr(self, '_snapshot_md_sig', None) == md_sig):
                 return self._snapshot_cache
             jobs = [self.public_job(j, compact=True) for j in self.jobs.values()]
             preconverted = self._preconverted_locked()
@@ -1147,12 +1207,12 @@ class Store:
             per_book = load_per_book_status(self.storage)
             books = []
             for book in self.catalog.values():
-                try:
-                    st = Path(book['path']).stat()
-                    source_changed = [st.st_size, st.st_mtime_ns] != book['source_stat']
-                    source_missing = False
-                except OSError:
+                stat_now = sig.get(book['id'])
+                if stat_now is None:
                     source_changed, source_missing = True, True
+                else:
+                    source_changed = stat_now != book['source_stat']
+                    source_missing = False
                 bj = [j for j in jobs if j['book_id'] == book['id']]
                 matching = [j for j in self.jobs.values() if j['book_id'] == book['id'] and j.get('source_stat') in (None, book['source_stat'])]
                 valid_ids = {j['id'] for j in matching}
@@ -1160,7 +1220,16 @@ class Store:
                 if md is None and not source_changed:
                     idx_entry = idx_by_id.get(book['id'])
                     if idx_entry and idx_entry.get('md_ready') and idx_entry.get('md_path') and Path(idx_entry['md_path']).is_file() and _md_has_substantive_content(Path(idx_entry['md_path'])):
-                        md = {'id': idx_entry.get('book_id'), 'book_id': book['id'], 'status': 'COMPLETED', 'md_ready': True, 'md_file': 'book.md', 'md_sha256': idx_entry.get('md_sha256')}
+                        md = {'id': idx_entry.get('book_id'), 'book_id': book['id'], 'status': 'COMPLETED', 'md_ready': True, 'md_file': 'book.md', 'md_sha256': idx_entry.get('md_sha256'), 'md_path': idx_entry['md_path']}
+                if md is not None:
+                    # A generated MD counts only while its bytes still match the recorded hash.
+                    try:
+                        from worker import sha as _md_sha
+                        _md_path = Path(md['md_path']) if md.get('md_path') else (Path(self.jobs[md['id']]['run_dir']) / (md.get('md_file') or 'book.md'))
+                        if not md.get('md_sha256') or _md_sha(_md_path) != md['md_sha256']:
+                            md = None
+                    except Exception:
+                        md = None
                 if source_changed:
                     md = None
                 latest = bj[-1] if bj else None
@@ -1178,6 +1247,8 @@ class Store:
                         preconverted_mds=[{k: v for k, v in entry.items() if k != 'path'} for entry in preconverted])
             self._snapshot_cache = result
             self._snapshot_cache_time = mono
+            self._snapshot_sig = sig
+            self._snapshot_md_sig = md_sig
             return result
 
     def _check_md(self, book_id):
@@ -2185,16 +2256,7 @@ def build_handler(store):
                 args = parse_qs(url.query)
                 rid = (args.get('id') or [''])[0]
                 step_q = (args.get('step') or [''])[0]
-                reports_dir = RUNTIME / 'reports'
-                html_path = None
-                if rid:
-                    safe_id = re.sub(r'[a-zA-Z0-9_.-]+', '_', str(rid)).strip('._')
-                    if safe_id:
-                        html_path = reports_dir / f'{safe_id}.html'
-                elif step_q:
-                    safe_step = re.sub(r'[a-zA-Z0-9_-]+', '_', str(step_q)).strip('._')
-                    if safe_step:
-                        html_path = reports_dir / f'latest_{safe_step}.html'
+                html_path = resolve_report_html(RUNTIME / 'reports', rid, step_q)
                 if html_path is None or not html_path.is_file():
                     return self.output(404, {'error': 'Allure HTML report not generated yet.'})
                 return self.output(200, html_path.read_bytes(), 'text/html; charset=utf-8')

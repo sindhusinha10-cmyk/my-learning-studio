@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "note": "Reviewed MD to book bindings. A pair binds only when the File field recorded inside the Markdown equals the book file name. Partial coverage extracts stay unbound.",
+  "links": [
+    {
+      "book_id": "efd702bb9dd272edf3fdef72",
+      "md": "economy/research/01-ramesh-singh.md",
+      "source_file": "Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf"
+    },
+    {
+      "book_id": "8de924d110d7fa3385844ca4",
+      "md": "economy/research/02-sanjiv-verma.md",
+      "source_file": "The Indian Economy by Sanjiv Verma (z-lib.org).pdf"
+    },
+    {
+      "book_id": "4d06819d4b2d0b257ba1c300",
+      "md": "economy/research/03-srirangam.md",
+      "source_file": "Indian Economy Principles, Policies and Progress by Srirangam Sri Ram (z-lib.org).pdf"
+    },
+    {
+      "book_id": "e6f73a7c8c4baa6e0b0e99a6",
+      "md": "economy/research/06-mrunal-pcb5.md",
+      "source_file": "FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf"
+    },
+    {
+      "book_id": "8d2dd0e9b9feffdd51fa30ad",
+      "md": "economy/research/07-mrunal-pcb9.md",
+      "source_file": "EF7_HDT_MicroEconomics_PCB9.pdf"
+    },
+    {
+      "book_id": "ed3d1deb71517eaea135e10c",
+      "md": "economy/research/08-onlyias.md",
+      "source_file": "OnlyIAS - PRAHAAR - Economy.pdf"
+    },
+    {
+      "book_id": "d5691de4e44a0a331f6cd748",
+      "md": "economy/research/09-vision-ias.md",
+      "source_file": "VISION IAS MAINS 365 ECONOMY 2020.pdf"
+    },
+    {
+      "book_id": "694ec25c756753435c8ae103",
+      "md": "economy/research/10-aks-ias.md",
+      "source_file": "Indian Economy Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "3ece2544b183c684d0c7b3b0",
+      "md": "economy/research/11-thorpe.md",
+      "source_file": "General Studies for Civil Services Preliminary Examination Vol II Indian Polity and Economy by Edgar Thorpe, Showick Thorpe (z-lib.org).pdf"
+    },
+    {
+      "book_id": "8db71e46f765ffaef6c8b84c",
+      "md": "economy/research/13-afreen-updated.md",
+      "source_file": "Economics_Updated_Notes_by_Afreen Mam(@yoursmahboob).pdf"
+    },
+    {
+      "book_id": "307a54d785e91f4966badb11",
+      "md": "economy/research/14-afreen.md",
+      "source_file": "Economics By Afreen Ma'am.pdf"
+    }
+  ]
+}
