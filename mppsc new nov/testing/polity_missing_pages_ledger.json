@@ -1,0 +1,321 @@
+{
+  "polity_total": 41,
+  "with_pages_json": 6,
+  "missing": [
+    {
+      "book_id": "c0eb0027dcdf81474e1ea5e0",
+      "title": "22.)  Polity Part-1  (Vision-2021)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c0eb0027dcdf81474e1ea5e0\\3f9c55db6bcfdda47a8b2448",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c0eb0027dcdf81474e1ea5e0\\db892bbe450a41c48016869e"
+      ]
+    },
+    {
+      "book_id": "8ea0a6a00a9be7e434c3227c",
+      "title": "23.)  Polity Part-2    (VISION-2021)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\8ea0a6a00a9be7e434c3227c\\c0969a75179b762fc9d25fd9",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\8ea0a6a00a9be7e434c3227c\\0b386acab4ae42428d4b27c6"
+      ]
+    },
+    {
+      "book_id": "323729517b34af4a17a8794d",
+      "title": "25.)  Polity Part-4   (VISION-2021)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\323729517b34af4a17a8794d\\3922cf3a5ae074db1229006f",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\323729517b34af4a17a8794d\\c896ccd1aa0a43bcb7b7a526"
+      ]
+    },
+    {
+      "book_id": "67c0932dba67b52bf1e4a8c7",
+      "title": "7. Polity complete Hand Written",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\67c0932dba67b52bf1e4a8c7\\9ceae349c3fb18bb0af563b8",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\67c0932dba67b52bf1e4a8c7\\900ee6e2163a4a7ca85f5cf7"
+      ]
+    },
+    {
+      "book_id": "b1ae75c6a4b53a7af964037a",
+      "title": "Ghatna Chakra Preview Purvavlokan Polity 2026 Indian Polity and Governance (Ghatna Chakra) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b1ae75c6a4b53a7af964037a\\00afa60c505581284f77c0a0",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b1ae75c6a4b53a7af964037a\\a7286b98468945f79d2e680d"
+      ]
+    },
+    {
+      "book_id": "52305784c24542e2fd8a5188",
+      "title": "Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\52305784c24542e2fd8a5188\\4ecdf06c836cff655876afa7",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\52305784c24542e2fd8a5188\\626b6532cadb436d83ded736"
+      ]
+    },
+    {
+      "book_id": "28213f581e1df2a88c20539b",
+      "title": "Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\28213f581e1df2a88c20539b\\dc6cb3295767cd9d1fc4d6c7",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\28213f581e1df2a88c20539b\\d508090ea00249db864e8d8a"
+      ]
+    },
+    {
+      "book_id": "b0f854cccbcfcca76ced0a5f",
+      "title": "Indian Polity (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b0f854cccbcfcca76ced0a5f\\c2a7c63f7a778f43720880ea",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b0f854cccbcfcca76ced0a5f\\563abeb4d1264e23ba531906"
+      ]
+    },
+    {
+      "book_id": "50f7292a80dcf17840fec1d2",
+      "title": "INDIAN POLITY HINDI NOTES BY IAS NETWORK",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\50f7292a80dcf17840fec1d2\\1dd65fae76d2f8c8753b5d2f",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\50f7292a80dcf17840fec1d2\\4b364f2eeef744e0aa76aff8"
+      ]
+    },
+    {
+      "book_id": "6e5a1938f61ed0b4173aa913",
+      "title": "Indian Polity Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6e5a1938f61ed0b4173aa913\\17713c4f1331c3483a91e480",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6e5a1938f61ed0b4173aa913\\a90c4414f11a4df095fff97b"
+      ]
+    },
+    {
+      "book_id": "058e211a44e013c064e64ede",
+      "title": "Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\058e211a44e013c064e64ede\\123864552a701c989afa150d",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\058e211a44e013c064e64ede\\f52fa8d4ee564212b4387b4c"
+      ]
+    },
+    {
+      "book_id": "6360e274f9b83ed9a595fe4f",
+      "title": "Introduction to the Constitution of India by D D Basu (z-lib.org)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6360e274f9b83ed9a595fe4f\\e353d418e1289faa14f88675",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6360e274f9b83ed9a595fe4f\\f6a93c1c90984c80af060e40"
+      ]
+    },
+    {
+      "book_id": "1307f2201fea6637d62961de",
+      "title": "JN Pandey - constitution (JN Pandey) (Z-Library)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1307f2201fea6637d62961de\\0042474419b5a0fc9274955a",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1307f2201fea6637d62961de\\0eb9f2fc83fb4467b03d74ce"
+      ]
+    },
+    {
+      "book_id": "72ba2ad8e1a75625bf89ed9d",
+      "title": "Khan sir_Polity",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\72ba2ad8e1a75625bf89ed9d\\5a8588e61ca6b35958bc4f88",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\72ba2ad8e1a75625bf89ed9d\\1dfbf9250dc040c0bc7fa3da"
+      ]
+    },
+    {
+      "book_id": "ea5452a94bd40c8f595bc155",
+      "title": "Laxmikant 8th edition (M. Laxmikant) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ea5452a94bd40c8f595bc155\\b2fe0471dd8b273cc844df3e",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ea5452a94bd40c8f595bc155\\4578d0e32a8c49ff8d8ccc7f"
+      ]
+    },
+    {
+      "book_id": "45c647ad8fd1b4c50be0bad8",
+      "title": "M.Laxmikant Polity Notes By Raj holkar",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\45c647ad8fd1b4c50be0bad8\\a2ac95dae30161046d671f3c",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\45c647ad8fd1b4c50be0bad8\\e9b75f7f9a8e49c493d2ce04"
+      ]
+    },
+    {
+      "book_id": "477ef4224c6582c17d001e1b",
+      "title": "Polity  Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\477ef4224c6582c17d001e1b\\9b793f38301f6686556b3391",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\477ef4224c6582c17d001e1b\\5762ac290f3d48188953cfea"
+      ]
+    },
+    {
+      "book_id": "c6b3721719781697104ac805",
+      "title": "Polity Notes Manuj Jindal AIR 53",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c6b3721719781697104ac805\\41671ee6ba4b27f54c446d93",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c6b3721719781697104ac805\\4037036e8b994048bef2cced"
+      ]
+    },
+    {
+      "book_id": "b15037a07071dda11884d161",
+      "title": "SAMPOORNA INDIAN POLITY AND CONSTITUTION 1 (onlyIAS) (Z-Library)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b15037a07071dda11884d161\\7b27cbfa62a982932150415b",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b15037a07071dda11884d161\\364c3275f7c04f20aeb8797b"
+      ]
+    },
+    {
+      "book_id": "49f717bb600644c2e84867e0",
+      "title": "SAMPOORNA INDIAN POLITY AND CONSTITUTION 2 (onlyIAS) (Z-Library)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\49f717bb600644c2e84867e0\\cf053d06fc5d8f522a70ddf2",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\49f717bb600644c2e84867e0\\a8c92ffddde44f89b6228be4"
+      ]
+    },
+    {
+      "book_id": "e392b65e506e49cf4809c47b",
+      "title": "The Polity  Governance Compendium for IAS Prelims General Studies CSAT Paper 1, UPSC  State PSC (Disha Experts) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e392b65e506e49cf4809c47b\\2bc3f44063b4c9f062985e23",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e392b65e506e49cf4809c47b\\44974a9fcb684118a9ab1477"
+      ]
+    },
+    {
+      "book_id": "2b347d0e6cf32f3a9511dbe5",
+      "title": "UPSC 2026 Udaan 500+ Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\2b347d0e6cf32f3a9511dbe5\\d5efbad7d5583260d0a032c5",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\2b347d0e6cf32f3a9511dbe5\\203d1b889eeb43b78a3f3324"
+      ]
+    },
+    {
+      "book_id": "aac0e26b87630a961351857b",
+      "title": "UPSC CSE Smash Mains 2026 X-Factor Notes Indian Polity (CivilsDaily IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\aac0e26b87630a961351857b\\be01bb2886d26e4c3ebafe7c",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\aac0e26b87630a961351857b\\b55f64ec1d4d4c9892c2fae2"
+      ]
+    },
+    {
+      "book_id": "e291db530823594ef96c8531",
+      "title": "UPSC Mindmap Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e291db530823594ef96c8531\\d875366f735b509d45bb8a3a",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e291db530823594ef96c8531\\15a1b53ab2b149aea8bff169"
+      ]
+    },
+    {
+      "book_id": "49c7613c4f9c8216ed63e573",
+      "title": "UPSC Prelims 2026 Magnum CA Yearly Polity and Governance (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\49c7613c4f9c8216ed63e573\\3ef24f91c12c510a020342a1",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\49c7613c4f9c8216ed63e573\\f89cd0f0b729448092ee82e2"
+      ]
+    },
+    {
+      "book_id": "a680fe945b9ab1457f927aac",
+      "title": "UPSC Udaan 2026 Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a680fe945b9ab1457f927aac\\f4346606f1aec0ea6b3c3498",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a680fe945b9ab1457f927aac\\6f2f9977917b42b88541052d"
+      ]
+    },
+    {
+      "book_id": "e9827b7d3bb6a114c448ed5a",
+      "title": "22.)  Polity Part-1  (Vision-2021)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e9827b7d3bb6a114c448ed5a\\dcd610b9bc17988106ca6bbe",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e9827b7d3bb6a114c448ed5a\\13952ba127c446cb89e0a5f4"
+      ]
+    },
+    {
+      "book_id": "1ac7b5ef63d41cf38914f195",
+      "title": "23.)  Polity Part-2    (VISION-2021)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1ac7b5ef63d41cf38914f195\\3a8a43f46190838877d37215",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1ac7b5ef63d41cf38914f195\\7e52b25320bd4c69abf68227"
+      ]
+    },
+    {
+      "book_id": "58033227e2d13b0e2d79f4f4",
+      "title": "25.)  Polity Part-4   (VISION-2021)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\58033227e2d13b0e2d79f4f4\\afae9dd6f56ceb364a65efab",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\58033227e2d13b0e2d79f4f4\\294aa39b8a9e44a993af4af8"
+      ]
+    },
+    {
+      "book_id": "e60f01d6c2d7acf9aed81074",
+      "title": "Polity  Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e60f01d6c2d7acf9aed81074\\e46c5eb7302c8b124e964a19",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e60f01d6c2d7acf9aed81074\\2506013c6b0e4e629f0ee175"
+      ]
+    },
+    {
+      "book_id": "ce650bd90c248a77604c3dd8",
+      "title": "VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ce650bd90c248a77604c3dd8\\fd2db79bf5e0c8ed7d11a718",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ce650bd90c248a77604c3dd8\\15e02264e1304a0ebd1dfe8e"
+      ]
+    },
+    {
+      "book_id": "393955fe70ad39bd73997f30",
+      "title": "Vision Polity 2021 (1)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\393955fe70ad39bd73997f30\\ca13d3731d01dd66d5cbc6ef",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\393955fe70ad39bd73997f30\\f676aa74021345f1a3f394cb"
+      ]
+    },
+    {
+      "book_id": "054d5bee03a129878f337a3f",
+      "title": "VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\054d5bee03a129878f337a3f\\a24bec8a22fc320cd16805c3",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\054d5bee03a129878f337a3f\\377bf2112f5148e08c4df7fa"
+      ]
+    },
+    {
+      "book_id": "a28fcdc1c45405c0e08e0bcd",
+      "title": "Vision Polity 2021 (1)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a28fcdc1c45405c0e08e0bcd\\6feb19e9cc555a2030c414e5",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a28fcdc1c45405c0e08e0bcd\\40d448a85dc44d348af6927c"
+      ]
+    },
+    {
+      "book_id": "f0c78ea155c30b5aa4792941",
+      "title": "General Studies for Civil Services Preliminary Examination Vol II Indian Polity and Economy by Edgar Thorpe, Showick Thorpe (z-lib.org)",
+      "n_jobs": 2,
+      "run_dirs": [
+        "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f0c78ea155c30b5aa4792941\\bc5c74a965fc0e760c3bd0dc",
+        "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f0c78ea155c30b5aa4792941\\64b707aa68cd4418bca71f49"
+      ]
+    }
+  ]
+}

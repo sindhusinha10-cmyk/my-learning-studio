@@ -89,15 +89,20 @@ class PipelineRunner:
             if str(PROJECT / "step0") not in sys.path:
                 sys.path.insert(0, str(PROJECT / "step0"))
             from step0.server import Store, ENCRYPTED_BOOK_IDS
+            from step0.subject_pipeline import SubjectPipeline
             roots = [p for p in (PROJECT.parent / "history", PROJECT.parent / "economy", PROJECT.parent / "polity", PROJECT.parent / "data") if p.is_dir()]
             store = Store(roots, RUNTIME / "step0")
             if not store.catalog:
                 store.scan()
             snap = store.snapshot()
-            books = snap.get("books", [])
+            # Scope validation to this subject: a failing book in another subject
+            # must not block this subject's gate (and vice versa).
+            pipe = SubjectPipeline(RUNTIME)
+            books = [b for b in pipe.annotate_books(snap.get("books", []))
+                     if b.get("subject_id") == self.subject]
             results.append(self._run_substep(0, "catalog_scan", lambda: {
                 "ok": bool(books),
-                "checks": [{"ok": bool(books), "detail": "%d catalog entries" % len(books)}],
+                "checks": [{"ok": bool(books), "detail": "%d %s catalog entries" % (len(books), self.subject)}],
             }))
             # Durable fallback index: the live server keeps job history in
             # memory, and snapshot md entries can be absent when the jobs
@@ -289,7 +294,27 @@ class PipelineRunner:
         return self._close_step(5, results, gate="OWNER_GATE_FINAL_SIGNOFF")
 
     # ---- orchestration ---------------------------------------------------
+    def _critic(self, step_no: int, results: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Per-step critic (Owner direction 2026-12-06): grade the step output
+        against the teaching/storytelling spec and the SVG+image requirement.
+        Deterministic, free-model-optional; it records issues, never blocks the
+        pipeline on its own, and never approves Owner gates."""
+        try:
+            import sys
+            if str(PROJECT) not in sys.path:
+                sys.path.insert(0, str(PROJECT))
+            from step4 import step_critic
+            report = step_critic.criticize(self.subject, step_no, results)
+        except Exception as exc:  # noqa: BLE001
+            report = {"ok": False, "issues": ["critic unavailable: %s" % exc], "score": 0.0}
+        return {"step": step_no, "substep": "critic", "status": "CRITIQUE",
+                "score": report.get("score", 0.0), "started_at": _now(),
+                "finished_at": _now(), "result_summary": report}
+
     def _close_step(self, step_no: int, results: List[Dict[str, Any]], gate: Optional[str] = None) -> Dict[str, Any]:
+        # The critic runs after the deterministic substeps and is recorded but
+        # does not change the pass/fail verdict (it is advisory improvement).
+        results = list(results) + [self._critic(step_no, results)]
         scored = [r for r in results if r.get("status") in ("PASS", "FAIL")]
         avg = round(sum(r.get("score", 0) for r in scored) / len(scored), 1) if scored else 0.0
         all_pass = all(r.get("status") == "PASS" for r in scored) and len(scored) > 0

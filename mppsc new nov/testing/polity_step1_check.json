@@ -1,0 +1,204 @@
+{
+  "has_skeleton": true,
+  "node_count": 12061,
+  "gap_count": 11976,
+  "blocker_count": 38,
+  "books_in_inventory": 159,
+  "blockers": [
+    {
+      "book_id": "054d5bee03a129878f337a3f",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "058e211a44e013c064e64ede",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "1307f2201fea6637d62961de",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "1ac7b5ef63d41cf38914f195",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "28213f581e1df2a88c20539b",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "2b347d0e6cf32f3a9511dbe5",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "323729517b34af4a17a8794d",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "393955fe70ad39bd73997f30",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "45c647ad8fd1b4c50be0bad8",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "477ef4224c6582c17d001e1b",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "49c7613c4f9c8216ed63e573",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "49f717bb600644c2e84867e0",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "50f7292a80dcf17840fec1d2",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "52305784c24542e2fd8a5188",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "58033227e2d13b0e2d79f4f4",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "60ff3a2b3ef2eeeb44b1d4ce",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "6360e274f9b83ed9a595fe4f",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "67c0932dba67b52bf1e4a8c7",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "6e5a1938f61ed0b4173aa913",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "72ba2ad8e1a75625bf89ed9d",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "8ea0a6a00a9be7e434c3227c",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "a28fcdc1c45405c0e08e0bcd",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "a680fe945b9ab1457f927aac",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "aac0e26b87630a961351857b",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "b0f854cccbcfcca76ced0a5f",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "b15037a07071dda11884d161",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "b19bde51386eb678fa5acefc",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "b1ae75c6a4b53a7af964037a",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "c0eb0027dcdf81474e1ea5e0",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "c6b3721719781697104ac805",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "ce650bd90c248a77604c3dd8",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "d7f39a8f153df0fe2068e35f",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "e291db530823594ef96c8531",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "e392b65e506e49cf4809c47b",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "e60f01d6c2d7acf9aed81074",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "e9827b7d3bb6a114c448ed5a",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "ea5452a94bd40c8f595bc155",
+      "detail": "pages.json is missing"
+    },
+    {
+      "book_id": "f0c78ea155c30b5aa4792941",
+      "detail": "pages.json is missing"
+    }
+  ],
+  "polity_book_ids": [
+    "c0eb0027dcdf81474e1ea5e0",
+    "8ea0a6a00a9be7e434c3227c",
+    "d7f39a8f153df0fe2068e35f",
+    "323729517b34af4a17a8794d",
+    "67c0932dba67b52bf1e4a8c7",
+    "fe8bbdbf8784f5e44f997e24",
+    "b1ae75c6a4b53a7af964037a",
+    "52305784c24542e2fd8a5188",
+    "28213f581e1df2a88c20539b",
+    "b0f854cccbcfcca76ced0a5f",
+    "50f7292a80dcf17840fec1d2",
+    "6e5a1938f61ed0b4173aa913",
+    "02c5f602c7e030ee7a1f27bc",
+    "058e211a44e013c064e64ede",
+    "6360e274f9b83ed9a595fe4f",
+    "1307f2201fea6637d62961de",
+    "72ba2ad8e1a75625bf89ed9d",
+    "ea5452a94bd40c8f595bc155",
+    "45c647ad8fd1b4c50be0bad8",
+    "477ef4224c6582c17d001e1b",
+    "cb1ea93a7ffecc4d0541d37c",
+    "c6b3721719781697104ac805",
+    "b15037a07071dda11884d161",
+    "49f717bb600644c2e84867e0",
+    "e392b65e506e49cf4809c47b",
+    "2b347d0e6cf32f3a9511dbe5",
+    "aac0e26b87630a961351857b",
+    "e291db530823594ef96c8531",
+    "49c7613c4f9c8216ed63e573",
+    "a680fe945b9ab1457f927aac",
+    "e9827b7d3bb6a114c448ed5a",
+    "1ac7b5ef63d41cf38914f195",
+    "b19bde51386eb678fa5acefc",
+    "58033227e2d13b0e2d79f4f4",
+    "e60f01d6c2d7acf9aed81074",
+    "ce650bd90c248a77604c3dd8",
+    "393955fe70ad39bd73997f30",
+    "60ff3a2b3ef2eeeb44b1d4ce",
+    "054d5bee03a129878f337a3f",
+    "a28fcdc1c45405c0e08e0bcd",
+    "f0c78ea155c30b5aa4792941"
+  ]
+}
