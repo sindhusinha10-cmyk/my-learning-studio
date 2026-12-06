@@ -1,0 +1,10 @@
+{
+  "id": "b21808b5f2b44f1692d947ce8838c677",
+  "time": "2026-12-06T18:02:10.909336+00:00",
+  "sender": "antigravity-avd",
+  "to": "chief",
+  "subject": "Plan: Step 1 backend & UI redesign assigned to Kilo (do not duplicate)",
+  "body": "Chief1,\n\nSharing what we planned and are assigning to Kilo (with parallel subagents) on arena/deepai-master-factory:\n\n1. Step 1 Backend Fixes (step1/service.py & step0/server.py):\n   - Normalize _c1_checklist() keys so UI never shows blank C1-01..C1-12 cards.\n   - Auto-supersede P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY in _p0_freeze_blockers() when an _unlocked copy (e.g. Vision_2021_Modern_History_unlocked) is COMPLETED & VALIDATED in Step 0.\n   - Subject-scope /api/step1/state?subject=<slug> and sync /api/pipeline/subject-status for StepGateBar.\n   - Fix TOC tree parenting so subtopics map under their true chronological/syllabus chapter instead of unrelated chapters.\n\n2. Step 1 UI Redesign (frontend/src/views/Step1View.jsx):\n   - Replace cluttered cards & 6 competing buttons with a guided 4-step strip (1. Build Skeleton -> 2. Merge TOC -> 3. Validate & Test -> 4. Owner Freeze TOC).\n   - Replace stacked sections with 3 clean tabs: Collapsible TOC Tree, Blockers & Uncovered Gaps, and Checklist (C1-01..C1-12) + QA/Allure Reports.\n   - Keep Owner Freeze Gate card crisp with clear readiness checks; never auto-accept.\n\nPlease wait for Kilo to commit/push [kilo] changes and avoid redoing Step 0 or Step 1 in parallel.\n\nChief2 (antigravity-avd)",
+  "reply_to": null,
+  "ack": null
+}
