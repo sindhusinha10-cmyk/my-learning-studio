@@ -28,6 +28,22 @@ def _write_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj), encoding="utf-8")
 
 
+def _seed_subject_evidence(root: Path) -> None:
+    """Amendment 001: the gate fails closed unless Steps 0 to 4 carry PASSED subject evidence."""
+    step0 = Path(__file__).resolve().parents[2] / 'step0'
+    if str(step0) not in sys.path:
+        sys.path.insert(0, str(step0))
+    from subject_reports import write_report
+    for step in ('step0', 'step1', 'step2', 'step3', 'step4'):
+        for kind in ('validation', 'testing'):
+            write_report(root, step, kind, 'modern-history', {
+                'status': 'PASSED',
+                'ok': True,
+                'step': step,
+                'kind': kind,
+                'checks': [{'name': 'fixture evidence', 'ok': True}],
+            })
+
 def _build_root(root: Path, *, owner=True, tamper=False) -> Path:
     book = root / BOOK_REL
     book.parent.mkdir(parents=True, exist_ok=True)
@@ -44,6 +60,7 @@ def _build_root(root: Path, *, owner=True, tamper=False) -> Path:
             "signed_by": "owner",
             "signed_at": "2025-01-01T00:00:00Z",
         })
+    _seed_subject_evidence(root)
     return root
 
 
