@@ -427,7 +427,7 @@ export default function Step1View() {
           {[
             { key: 'toc', label: 'Syllabus & Book TOC Tree', icon: Layers },
             { key: 'blockers', label: `Blockers & Gaps (${p0Blockers.length + gaps.length})`, icon: AlertCircle },
-            { key: 'checklist', label: 'Checklist (C1-01\u2013C1-12) & QA', icon: ClipboardList },
+            { key: 'checklist', label: 'Checklist (C1-01 to C1-12) & QA', icon: ClipboardList },
           ].map((tab) => (
             <button
               key={tab.key}
@@ -656,7 +656,7 @@ export default function Step1View() {
               <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
                 <h3 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 600 }}>Step 1 Readiness Summary</h3>
                 <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-                  <ReadinessItem label="C1-01\u2013C1-12" value={data?.c1_checklist ? (() => {
+                  <ReadinessItem label="C1-01 to C1-12" value={data?.c1_checklist ? (() => {
                     const list = data.c1_checklist;
                     const passed = list.filter(c => String(c.status || c.verdict || '').toUpperCase() === 'PASS').length;
                     return passed === list.length ? 'All PASS' : `${passed}/${list.length} PASS`;
@@ -675,7 +675,7 @@ export default function Step1View() {
       {/* Owner Freeze Gate Card */}
       <div className="card" style={{ padding: 16, marginTop: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
-          <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Owner Freeze Gate \u2014 Accept TOC & Unlock Step 2</h3>
+          <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Owner Freeze Gate: Accept TOC & Unlock Step 2</h3>
           <span className={`badge ${isAccepted ? 'badge-ok' : p0Blockers.length ? 'badge-error' : 'badge-warn'}`}>
             {isAccepted ? 'ACCEPTED_M4' : p0Blockers.length ? 'BLOCKED' : 'PENDING'}
           </span>
