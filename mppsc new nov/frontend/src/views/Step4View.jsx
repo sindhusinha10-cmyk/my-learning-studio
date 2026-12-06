@@ -4,6 +4,7 @@ import {
   AlertTriangle, CheckCircle, X, Layers
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
+import StepGateBar from '../components/StepGateBar.jsx';
 
 export default function Step4View() {
   const ctx = useContext(ApiContext);
@@ -146,6 +147,7 @@ export default function Step4View() {
 
   return (
     <section>
+      <StepGateBar step="step4" />
       <div className="page-head">
         <div>
           <div className="eyebrow">Step 4 · Deterministic Book Assembly &amp; PDF Proof</div>

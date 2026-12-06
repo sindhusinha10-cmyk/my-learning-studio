@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  BookOpen, FileText, Layers, PenTool, BookCheck, ShieldCheck,
-  Settings, Cpu, Lock, Unlock, RefreshCw, Sun, Moon, FileCheck2
+  BookOpen, FileText, Layers, PenTool, BookCheck, ShieldCheck, Home,
+  Settings, Cpu, Lock, Unlock, RefreshCw, Sun, Moon, FileCheck2, ChevronRight, Eye,
 } from 'lucide-react';
+import HomeView from './views/HomeView.jsx';
 import Step0View from './views/Step0View.jsx';
 import Step1View from './views/Step1View.jsx';
 import Step2View from './views/Step2View.jsx';
@@ -14,6 +15,9 @@ import SettingsDrawer from './components/SettingsDrawer.jsx';
 import ActivityConsole from './components/ActivityConsole.jsx';
 import ReportsModal from './components/ReportsModal.jsx';
 import { api, ApiContext } from './lib/api.js';
+import {
+  STEPS, gateForStep, subjectLabel, subjectSteps, summarizeSubjects,
+} from './lib/subjects.js';
 
 const TABS = [
   { id: 'step0', label: 'Step 0: Intake & OCR', icon: BookOpen },
@@ -24,15 +28,27 @@ const TABS = [
   { id: 'step5', label: 'Step 5: Release Gate', icon: ShieldCheck },
 ];
 
+const SUBJECT_KEY = 'mppsc_selected_subject';
+
+function readStoredSubject() {
+  try {
+    return localStorage.getItem(SUBJECT_KEY) || null;
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
+  const [showHome, setShowHome] = useState(true);
   const [activeTab, setActiveTab] = useState('step0');
+  const [selectedSubject, setSelectedSubjectState] = useState(readStoredSubject);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState('ai');
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('mppsc_theme') || 'dark';
+      return localStorage.getItem('mppsc_theme') || 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
   const [state, setState] = useState(null);
@@ -40,6 +56,11 @@ export default function App() {
   const [aiStatus, setAiStatus] = useState({ status: 'idle', model: '', task: '' });
   const [activityOpen, setActivityOpen] = useState(false);
   const [reportsOpen, setReportsOpen] = useState(false);
+  const [reportsStep, setReportsStep] = useState('');
+  const [books, setBooks] = useState([]);
+  const [subjectCatalogLoaded, setSubjectCatalogLoaded] = useState(false);
+  const [pipelinePayload, setPipelinePayload] = useState(null);
+  const [inspectLocked, setInspectLocked] = useState({});
 
   useEffect(() => {
     if (aiStatus?.status === 'running') setActivityOpen(true);
@@ -63,6 +84,39 @@ export default function App() {
     }
   }, []);
 
+  /**
+   * Per-subject data. /api/pipeline/subject-status is the contract described in
+   * step0/subject_pipeline.py. It is not served yet, so a 404 falls back to
+   * book counts only and steps 1 to 5 stay NOT_TRACKED.
+   */
+  const refreshSubjectData = useCallback(async () => {
+    try {
+      const catalog = await api.get('/api/catalog');
+      setBooks(Array.isArray(catalog?.books) ? catalog.books : []);
+    } catch (e) {
+      console.error('Failed to load /api/catalog:', e);
+    } finally {
+      setSubjectCatalogLoaded(true);
+    }
+    try {
+      const payload = await api.get('/api/pipeline/subject-status');
+      if (payload && payload.subjects) setPipelinePayload(payload);
+    } catch {
+      setPipelinePayload(null);
+    }
+  }, []);
+
+  const setSelectedSubject = useCallback((id) => {
+    setSelectedSubjectState(id || null);
+    try {
+      if (id) localStorage.setItem(SUBJECT_KEY, id);
+      else localStorage.removeItem(SUBJECT_KEY);
+    } catch {
+      // Storage may be unavailable; the in-memory selection still applies.
+    }
+    setInspectLocked({});
+  }, []);
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try { localStorage.setItem('mppsc_theme', theme); } catch {}
@@ -71,12 +125,40 @@ export default function App() {
   useEffect(() => {
     refresh();
     refreshAiStatus();
+    refreshSubjectData();
     const iv = setInterval(refresh, 5000);
-    return () => clearInterval(iv);
-  }, [refresh, refreshAiStatus]);
+    const subjectIv = setInterval(refreshSubjectData, 15000);
+    return () => { clearInterval(iv); clearInterval(subjectIv); };
+  }, [refresh, refreshAiStatus, refreshSubjectData]);
+
+  // Rows follow the backend subject registry once /api/pipeline/subject-status
+  // answers, so a subject created from Smart Intake shows up immediately.
+  const subjects = useMemo(() => summarizeSubjects(books, pipelinePayload), [books, pipelinePayload]);
+
+  const subjectData = useMemo(() => {
+    const byId = {};
+    for (const summary of subjects) byId[summary.id] = subjectSteps(summary, pipelinePayload);
+    return { byId, source: pipelinePayload ? 'pipeline' : 'derived' };
+  }, [subjects, pipelinePayload]);
+
+  const selectedSummary = subjects.find((s) => s.id === selectedSubject) || null;
+  const selectedSteps = selectedSubject ? subjectData.byId[selectedSubject]?.steps || [] : [];
+  const selectedSource = selectedSubject ? subjectData.byId[selectedSubject]?.source || 'derived' : 'derived';
 
   const vaultUnlocked = Boolean(aiInfo?.vault?.unlocked);
   const vaultConfigured = Boolean(aiInfo?.vault?.configured);
+
+  const goHome = useCallback(() => setShowHome(true), []);
+
+  const openStep = useCallback((id) => {
+    setActiveTab(id);
+    setShowHome(false);
+  }, []);
+
+  const openReports = useCallback((stepId) => {
+    setReportsStep(stepId || '');
+    setReportsOpen(true);
+  }, []);
 
   const ctx = {
     state,
@@ -87,7 +169,18 @@ export default function App() {
     setAiStatus,
     vaultUnlocked,
     activeTab,
-    setActiveTab,
+    setActiveTab: openStep,
+    setSelectedSubject,
+    selectedSubject,
+    selectedSummary,
+    subjects,
+    subjectCatalogLoaded,
+    subjectData,
+    subjectSteps: selectedSteps,
+    subjectStepsSource: selectedSource,
+    refreshSubjectData,
+    goHome,
+    openReports,
     openSettings: (mode = 'ai') => {
       setDrawerMode(mode);
       setDrawerOpen(true);
@@ -101,30 +194,80 @@ export default function App() {
     step3: Step3View,
     step4: Step4View,
     step5: Step5View,
-  }[activeTab];
+  }[activeTab] || Step0View;
+
+  const gate = selectedSubject ? gateForStep(selectedSteps, activeTab) : null;
+  const stepLocked = Boolean(!showHome && selectedSubject && gate && gate.locked && !inspectLocked[activeTab]);
+  const headerReady = selectedSummary ? selectedSummary.ready : (state?.books_with_md_count || 0);
+  const headerEligible = selectedSummary ? selectedSummary.eligible : (state?.total_books || 0);
+  const headerJobs = selectedSummary
+    ? selectedSummary.running + selectedSummary.queued
+    : (state?.running_count || 0) + (state?.queued_count || 0);
+  const activeStepIndex = STEPS.findIndex((s) => s.id === activeTab);
 
   return (
     <ApiContext.Provider value={ctx}>
       <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
         <header className="flex items-center justify-between gap-3 flex-wrap px-6 py-3 border-b" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
           <div className="flex items-center gap-3 flex-wrap">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'var(--accent)' }}>
+            <button
+              type="button"
+              onClick={goHome}
+              className="w-8 h-8 rounded-lg flex items-center justify-center"
+              style={{ background: 'var(--accent)', border: 'none', cursor: 'pointer' }}
+              aria-label="Go to Home"
+              title="Home"
+            >
               <Cpu size={18} color="white" />
-            </div>
+            </button>
             <h1 className="text-lg font-semibold tracking-tight m-0">MPPSC Factory Studio</h1>
-            {state && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="badge badge-ok">{state.books_with_md_count || 0}/{state.total_books || 0} MDs</span>
-                {(state.running_count > 0 || state.queued_count > 0) && (
-                  <span className="badge badge-accent">
-                    {state.running_count || 0} running · {state.queued_count || 0} queued
-                  </span>
-                )}
-              </div>
-            )}
+
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5" style={{ fontSize: 12, color: 'var(--muted)' }}>
+              <button
+                type="button"
+                onClick={goHome}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: showHome ? 'var(--text)' : 'var(--accent-2)', padding: 0, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12 }}
+              >
+                <Home size={12} /> Home
+              </button>
+              {!showHome && selectedSubject && (
+                <>
+                  <ChevronRight size={12} />
+                  <span style={{ fontWeight: 600, color: 'var(--text)' }}>{subjectLabel(selectedSubject)}</span>
+                  <ChevronRight size={12} />
+                  <span>{STEPS[activeStepIndex]?.short || activeTab}</span>
+                </>
+              )}
+            </nav>
           </div>
 
           <div className="flex items-center gap-3 flex-wrap">
+            <select
+              className="field"
+              value={selectedSubject || ''}
+              onChange={(e) => setSelectedSubject(e.target.value || null)}
+              aria-label="Switch subject"
+              title="Every step view reads only the selected subject"
+              style={{ maxWidth: 190, padding: '5px 8px', fontSize: 12 }}
+            >
+              <option value="">All subjects (unscoped)</option>
+              {subjects.map((s) => (
+                <option key={s.id} value={s.id}>{s.label}</option>
+              ))}
+            </select>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className={"badge " + (selectedSubject ? 'badge-ok' : '')}>
+                {headerReady}/{headerEligible} MDs
+              </span>
+              {headerJobs > 0 && (
+                <span className="badge badge-accent">{headerJobs} active</span>
+              )}
+              {!selectedSubject && (
+                <span className="badge badge-warn">unscoped total</span>
+              )}
+            </div>
+
             <AnimatePresence>
               {aiStatus.status === 'running' && (
                 <motion.div
@@ -154,7 +297,7 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setReportsOpen(true)}
+              onClick={() => openReports('')}
               className="btn"
               style={{ padding: '6px 11px', fontSize: 12 }}
               title="Inspect and download durable Step 0-5 reports"
@@ -189,24 +332,37 @@ export default function App() {
         </header>
 
         <nav aria-label="Pipeline Steps" className="flex gap-1.5 px-6 py-2 border-b overflow-x-auto" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
+          <button
+            type="button"
+            aria-current={showHome ? 'page' : undefined}
+            onClick={goHome}
+            className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap"
+            style={{ color: showHome ? '#fff' : 'var(--muted)', background: showHome ? 'var(--accent)' : 'transparent', border: 'none', cursor: 'pointer' }}
+          >
+            <Home size={15} />
+            <span>Home</span>
+          </button>
           {TABS.map(tab => {
             const Icon = tab.icon;
-            const active = activeTab === tab.id;
+            const active = !showHome && activeTab === tab.id;
+            const tabGate = selectedSubject ? gateForStep(selectedSteps, tab.id) : null;
+            const tabLocked = Boolean(selectedSubject && tabGate && tabGate.locked);
             return (
               <button
                 key={tab.id}
                 type="button"
                 aria-current={active ? 'page' : undefined}
-                onClick={() => setActiveTab(tab.id)}
-                className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap relative"
+                onClick={() => openStep(tab.id)}
+                title={tabLocked ? tabGate.reason : tab.label}
+                className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
                 style={{
-                  color: active ? '#fff' : 'var(--muted)',
+                  color: active ? '#fff' : tabLocked ? 'var(--muted)' : 'var(--muted)',
                   background: active ? 'var(--accent)' : 'transparent',
-                  border: 'none',
+                  border: tabLocked && !active ? '1px dashed var(--border)' : '1px solid transparent',
                   cursor: 'pointer',
                 }}
               >
-                <Icon size={15} />
+                {tabLocked ? <Lock size={14} /> : <Icon size={15} />}
                 <span>{tab.label}</span>
               </button>
             );
@@ -215,15 +371,38 @@ export default function App() {
 
         <main className="flex-1 p-6 overflow-auto">
           <div style={{ maxWidth: 1320, margin: '0 auto' }}>
+            {stepLocked && (
+              <div className="alert alert-warn" style={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+                <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                  <Lock size={15} />
+                  <span>
+                    <strong>{gate.reason}</strong>
+                    {gate.missing && gate.missing.length > 0 && (
+                      <span> for {subjectLabel(selectedSubject)}. Missing: {gate.missing.map((k) => k.label).join(', ')}.</span>
+                    )}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ padding: '4px 10px', fontSize: 12 }}
+                  onClick={() => setInspectLocked((prev) => ({ ...prev, [activeTab]: true }))}
+                >
+                  <Eye size={13} /> Inspect anyway (read only)
+                </button>
+              </div>
+            )}
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeTab}
+                key={showHome ? 'home' : activeTab + ':' + (selectedSubject || 'all')}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.16 }}
+                className={stepLocked ? 'step-locked' : undefined}
+                aria-disabled={stepLocked || undefined}
               >
-                <ActiveView />
+                {showHome ? <HomeView /> : <ActiveView />}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -231,7 +410,12 @@ export default function App() {
 
         <ActivityConsole open={activityOpen} onToggle={() => setActivityOpen(o => !o)} aiStatus={aiStatus} />
         <SettingsDrawer open={drawerOpen} mode={drawerMode} onClose={() => setDrawerOpen(false)} />
-        <ReportsModal open={reportsOpen} onClose={() => setReportsOpen(false)} />
+        <ReportsModal
+          open={reportsOpen}
+          onClose={() => setReportsOpen(false)}
+          initialStep={reportsStep}
+          subject={selectedSubject}
+        />
       </div>
     </ApiContext.Provider>
   );

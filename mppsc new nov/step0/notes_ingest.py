@@ -55,6 +55,7 @@ FILENAME_WEIGHT = 3
 PDF_MAGIC = b"%PDF-"
 PDF_HEADER_WINDOW = 1024
 BACKSLASH = chr(92)
+CUSTOM_SUBJECT_RE = re.compile(r'^[a-z][a-z0-9-]{1,47}$')
 
 SUBJECT_KEYWORDS = {
     'modern': (
@@ -133,12 +134,19 @@ def _fail(reason, **extra):
     return payload
 
 
-def _normalize_subject(value):
-    """Return a known subject key in lower case, or None when it is not known."""
+def _normalize_subject(value, allow_custom=False):
+    """Return a known subject key in lower case, or None when it is not known.
+
+    allow_custom accepts a safe lower-case slug so an operator-created subject
+    can still be stored under its own directory. The slug is still bounded by
+    CUSTOM_SUBJECT_RE and is never used as a free path.
+    """
     if value is None:
         return None
     candidate = str(value).strip().lower()
     if candidate in SUBJECTS:
+        return candidate
+    if allow_custom and CUSTOM_SUBJECT_RE.fullmatch(candidate):
         return candidate
     return None
 
@@ -194,13 +202,13 @@ def detect_subject(filename='', text='', explicit=None):
     return 'other'
 
 
-def subject_pdf_dir(subject, project_root):
+def subject_pdf_dir(subject, project_root, allow_custom=False):
     """Return <project_root>/sources/pdfs/<subject> without creating it.
 
     An unknown or missing subject falls back to other. The path is built from
-    fixed parts plus a subject key from SUBJECTS, so it cannot escape the root.
+    fixed parts plus a validated subject slug, so it cannot escape the root.
     """
-    chosen = _normalize_subject(subject) or 'other'
+    chosen = _normalize_subject(subject, allow_custom=allow_custom) or 'other'
     return Path(project_root).joinpath(*(PDF_ROOT + (chosen,)))
 
 
@@ -356,7 +364,7 @@ def _looks_like_pdf(path):
     return PDF_MAGIC in head
 
 
-def save_stream(stream, filename, subject, project_root, max_bytes=None):
+def save_stream(stream, filename, subject, project_root, max_bytes=None, allow_custom_subject=False):
     """Stream an uploaded PDF into sources/pdfs/<subject> and hash it.
 
     The stream is copied in 1 MiB reads to a temporary file inside the
@@ -379,8 +387,8 @@ def save_stream(stream, filename, subject, project_root, max_bytes=None):
         root_real = root.resolve()
     except OSError:
         return _fail('project root is not usable')
-    chosen = _normalize_subject(subject) or detect_subject(filename=str(filename or ''))
-    dest_dir = subject_pdf_dir(chosen, root_real)
+    chosen = _normalize_subject(subject, allow_custom=allow_custom_subject) or detect_subject(filename=str(filename or ''))
+    dest_dir = subject_pdf_dir(chosen, root_real, allow_custom=allow_custom_subject)
     name = _safe_pdf_filename(filename)
     try:
         dest_dir.mkdir(parents=True, exist_ok=True)
@@ -447,7 +455,7 @@ def _atomic_write_bytes(path, data):
             pass
 
 
-def ingest_text(text, title, subject, project_root):
+def ingest_text(text, title, subject, project_root, allow_custom_subject=False):
     """Store pasted text or Markdown as UTF-8 under sources/notes/<subject>.
 
     Line endings are normalized to LF with str.splitlines and one trailing
@@ -464,7 +472,7 @@ def ingest_text(text, title, subject, project_root):
     except OSError:
         return _fail('project root is not usable')
     clean = '\n'.join(text.splitlines()) + '\n'
-    chosen = _normalize_subject(subject) or detect_subject(filename=str(title or ''), text=clean)
+    chosen = _normalize_subject(subject, allow_custom=allow_custom_subject) or detect_subject(filename=str(title or ''), text=clean)
     safe_title = ' '.join(str(title or '').split()) or 'note'
     name = slugify(safe_title) + '.md'
     dest_dir = root_real.joinpath(*(NOTES_ROOT + (chosen,)))

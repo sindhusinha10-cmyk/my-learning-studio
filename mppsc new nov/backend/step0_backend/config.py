@@ -54,6 +54,7 @@ class Settings:
     token: str = ""
     max_preview_bytes: int = 65536
     max_page_size: int = 200
+    runtime_dir: Path = field(default_factory=lambda: PROJECT_DIR / "runtime" / "step0")
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -65,6 +66,8 @@ class Settings:
         if os.environ.get("STEP0_TRANSCRIPT_ROOTS"):
             s.transcript_roots = _parse_roots(os.environ["STEP0_TRANSCRIPT_ROOTS"])
         s.token = os.environ.get("STEP0_TOKEN", "")
+        if os.environ.get("STEP0_RUNTIME"):
+            s.runtime_dir = Path(os.environ["STEP0_RUNTIME"]).resolve()
         return s
 
     @property

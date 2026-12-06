@@ -4,6 +4,8 @@ import {
   RefreshCw, Search, Play, Eye, Image as ImageIcon, Cpu, ArrowRight, Square
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
+import StepGateBar from '../components/StepGateBar.jsx';
+import { bookState as getBookState, bucketByKey, isEncryptedBook, subjectFromPath, subjectLabel } from '../lib/subjects.js';
 
 const SUBJECTS = [
   ['modern', 'Modern History'],
@@ -18,30 +20,10 @@ const SUBJECTS = [
   ['other', 'Other'],
 ];
 
-function getBookState(book) {
-  const s = book?.latest?.status || '';
-  if (s === 'QUEUED' || s === 'RUNNING') return 'in_progress';
-  if (book?.md || book?.linked_md || s === 'COMPLETED') return 'completed';
-  if (s === 'INTERRUPTED') return 'interrupted';
-  if (s === 'ERROR') return 'error';
-  if (s === 'INSPECTED' || book?.inspected) return 'inspected';
-  return 'not_started';
-}
-
-function isEncryptedBook(book) {
-  const hasMd = Boolean(book?.md || book?.linked_md || book?.latest?.status === 'COMPLETED');
-  if (hasMd) return false;
-  return String(book?.latest?.error || '').toLowerCase().includes('encrypt');
-}
+// Subject derivation is shared with Home and the header so counts cannot drift.
+// subjectFromPath returns a bucket id; getBookSubject keeps the id contract.
 function getBookSubject(book) {
-  const rel = String(book?.relative_path || '').toLowerCase();
-  if (rel.includes('modern')) return 'Modern History';
-  if (rel.includes('ancient')) return 'Ancient History';
-  if (rel.includes('medieval')) return 'Medieval History';
-  if (rel.includes('polity')) return 'Polity';
-  if (rel.includes('economy')) return 'Economy';
-  if (rel.includes('language') || rel.includes('hindi') || rel.includes('english')) return 'Language';
-  return 'Other';
+  return subjectFromPath(book?.relative_path || book?.path || book?.id || '');
 }
 
 function fmtBytes(n) {
@@ -64,7 +46,12 @@ export default function Step0View() {
   const [banner, setBanner] = useState(null); // { type: 'ok'|'error'|'warn', text }
 
   const [filter, setFilter] = useState('all');
-  const [subjectFilter, setSubjectFilter] = useState('all');
+  // Scoped to the subject selected on Home or in the header. There is no
+  // local override, so this view can never show another subject's state.
+  const subjectFilter = ctx?.selectedSubject || 'all';
+  const setSubjectFilter = (value) => {
+    if (ctx?.setSelectedSubject) ctx.setSelectedSubject(value === 'all' ? null : value);
+  };
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
   const PAGE_SIZE = 24;
@@ -83,7 +70,13 @@ export default function Step0View() {
   const [workers, setWorkers] = useState(2);
 
   // Upload & note form
-  const [subject, setSubject] = useState('modern');
+  // Upload target follows the selected subject so a file cannot silently land
+  // in a different subject than the one being worked on.
+  const [subject, setSubject] = useState(() => bucketByKey(subjectFilter)?.key || 'modern');
+  useEffect(() => {
+    const key = bucketByKey(subjectFilter)?.key;
+    if (key) setSubject(key);
+  }, [subjectFilter]);
   const [uploading, setUploading] = useState(false);
   const fileRef = useRef(null);
   const [pdfPathInput, setPdfPathInput] = useState('');
@@ -227,7 +220,7 @@ export default function Step0View() {
         language: 'eng',
         workers: 2,
       });
-      setBanner({ type: 'ok', text: `Queued ${res.started?.length || subjEntry.pendingIds.length} pending/failed book(s) in ${subjEntry.subject} for Markdown extraction.` });
+      setBanner({ type: 'ok', text: `Queued ${res.started?.length || subjEntry.pendingIds.length} pending/failed book(s) in ${subjectLabel(subjEntry.subject)} for Markdown extraction.` });
       await loadBooks(true);
     } catch (e) {
       setValidationReport(null);
@@ -759,6 +752,7 @@ export default function Step0View() {
 
   return (
     <section>
+      <StepGateBar step="step0" />
       <div className="page-head">
         <div>
           <div className="eyebrow">Step 0 · Local Intake &amp; Extraction</div>
@@ -796,7 +790,7 @@ export default function Step0View() {
       </div>
 
       {step0Latest.loaded && (
-        <section style={{ margin: '18px 0 10px', padding: '16px', border: '1px solid #e2e8f0', borderRadius: 10, background: '#f8fafc' }}>
+        <section style={{ margin: '18px 0 10px', padding: '16px', border: '1px solid var(--border)', borderRadius: 10, background: 'var(--surface)' }}>
           <div className="eyebrow" style={{ fontSize: 12, marginBottom: 8 }}>Step 0 - Latest Persisted Reports (auto-loaded on mount)</div>
           <h3 style={{ margin: '0 0 10px', fontSize: 17, fontWeight: 700 }}>Validation (Det + AI) &amp; Testing</h3>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 10 }}>
@@ -820,11 +814,15 @@ export default function Step0View() {
         <div className="card" style={{ padding: 14, marginBottom: 14 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 10 }}>
             <div>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>Pipeline Validation &amp; Testing Status (Steps 0 to 5)</div>
+              <div style={{ fontWeight: 700, fontSize: 14 }}>
+                Pipeline Validation &amp; Testing Status (run-wide, all subjects){subjectFilter !== 'all' ? ' - hidden for the selected subject' : ''}
+              </div>
               <div className="muted" style={{ fontSize: 12 }}>
-                {pipelineStatus.resume_step
-                  ? `Next / Resume Point: ${pipelineStatus.resume_reason}`
-                  : 'All Steps 0 to 5 validated and accepted.'}
+                {subjectFilter !== 'all'
+                  ? `Hidden while ${subjectLabel(subjectFilter)} is selected: /api/pipeline/status computes one global step state, so it says nothing about this subject. Choose All Subjects to inspect the run-wide view.`
+                  : pipelineStatus.resume_step
+                    ? `Next / Resume Point: ${pipelineStatus.resume_reason}`
+                    : 'The run-wide tracker reports no pending resume point.'}
               </div>
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -848,13 +846,14 @@ export default function Step0View() {
               <button type="button" className="btn" style={{ fontSize: 12 }} onClick={openAuditLogs}>
                 View Audit Logs
               </button>
-              {pipelineStatus.resume_step && setActiveTab && (
+              {subjectFilter === 'all' && pipelineStatus.resume_step && setActiveTab && (
                 <button type="button" className="btn btn-primary" style={{ fontSize: 12 }} onClick={() => setActiveTab(pipelineStatus.resume_step)}>
                   Resume at {pipelineStatus.resume_step.toUpperCase()} <ArrowRight size={13} />
                 </button>
               )}
             </div>
           </div>
+          {subjectFilter === 'all' && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
             {(pipelineStatus.steps || []).map((st) => (
               <button
@@ -886,6 +885,7 @@ export default function Step0View() {
               </button>
             ))}
           </div>
+          )}
         </div>
       )}
 
@@ -900,11 +900,11 @@ export default function Step0View() {
               return (
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                   <span className={`badge ${cur.accepted90 ? 'badge-ok' : 'badge-warn'}`}>
-                    {cur.subject}: {cur.ready}/{cur.total} ({cur.pct}%) {cur.accepted90 ? '- Step 0 Accepted (>=90%)' : '- Needs Extraction'}
+                    {subjectLabel(cur.subject)}: {cur.ready}/{cur.total} ({cur.pct}%) {cur.accepted90 ? '- Step 0 Accepted (>=90%)' : '- Needs Extraction'}
                   </span>
                   {cur.pendingIds.length > 0 && (
                     <button type="button" className="btn btn-primary" style={{ padding: '4px 10px', fontSize: 12 }} onClick={() => processSubjectPending(cur)} disabled={loading}>
-                      <Play size={12} /> Process Remaining {cur.pendingIds.length} in {cur.subject}
+                      <Play size={12} /> Process Remaining {cur.pendingIds.length} in {subjectLabel(cur.subject)}
                     </button>
                   )}
                 </div>
@@ -942,7 +942,7 @@ export default function Step0View() {
                     borderColor: active ? 'var(--accent)' : s.accepted90 ? 'var(--success)' : 'var(--border)',
                   }}
                 >
-                  {s.subject} ({s.ready}/{s.total} · {s.pct}%)
+                  {subjectLabel(s.subject)} ({s.ready}/{s.total} · {s.pct}%)
                 </button>
               );
             })}

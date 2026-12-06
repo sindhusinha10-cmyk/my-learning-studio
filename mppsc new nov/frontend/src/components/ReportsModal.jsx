@@ -1,8 +1,9 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { X, FileCheck2, RefreshCw, Download, CheckCircle, AlertTriangle } from 'lucide-react';
 import { api } from '../lib/api.js';
+import { subjectLabel } from '../lib/subjects.js';
 
-export default function ReportsModal({ open, onClose }) {
+export default function ReportsModal({ open, onClose, initialStep, subject }) {
   const [reports, setReports] = useState([]);
   const [stepFilter, setStepFilter] = useState('all');
   const [selected, setSelected] = useState(null);
@@ -20,6 +21,12 @@ export default function ReportsModal({ open, onClose }) {
       setLoading(false);
     }
   }, [stepFilter]);
+
+  useEffect(() => {
+    if (!open) return;
+    setStepFilter(initialStep || 'all');
+    setSelected(null);
+  }, [open, initialStep]);
 
   useEffect(() => {
     if (open) loadReports();
@@ -96,6 +103,10 @@ export default function ReportsModal({ open, onClose }) {
           ))}
         </div>
 
+        <p className="muted" style={{ fontSize: 11, margin: '0 0 8px' }}>
+          Stored report entries carry step, kind, timestamp and SHA-256 only. They contain no subject field, so a report listed here is run-wide evidence, not proof for {subject ? subjectLabel(subject) : 'a single subject'}. The authoritative per-subject status is the report ledger behind /api/pipeline/subject-status, which is what the step badges above the views read.
+        </p>
+
         <div style={{ display: 'grid', gridTemplateColumns: selected ? '1fr 1.2fr' : '1fr', gap: 12, flex: 1, minHeight: 0 }}>
           <div style={{ overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 8, padding: 8, maxHeight: '60vh' }}>
             {reports.length === 0 ? (
@@ -119,6 +130,9 @@ export default function ReportsModal({ open, onClose }) {
                   <div className="flex items-center justify-between gap-2">
                     <span style={{ fontWeight: 700, fontSize: 12 }}>
                       [{String(r.step || '').toUpperCase()}] {r.kind}
+                      <span className="badge" style={{ fontSize: 9, marginLeft: 6 }}>
+                        {r.subject_id ? subjectLabel(r.subject_id) : 'run-wide' }
+                      </span>
                     </span>
                     <span className={`badge ${r.ok ? 'badge-ok' : 'badge-warn'}`} style={{ fontSize: 10 }}>
                       {r.ok ? <CheckCircle size={10} style={{ display: 'inline', marginRight: 3 }} /> : <AlertTriangle size={10} style={{ display: 'inline', marginRight: 3 }} />}

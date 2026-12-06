@@ -4,6 +4,7 @@ import {
   ArrowRight, Play, ShieldCheck, X, FileCode
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
+import StepGateBar from '../components/StepGateBar.jsx';
 
 const EXTENDED_SCOPE = [
   {
@@ -267,6 +268,7 @@ export default function Step3View() {
 
   return (
     <section>
+      <StepGateBar step="step3" />
       <div className="page-head">
         <div>
           <div className="eyebrow">Step 3 · Teaching HTML Generation &amp; 5-Checker Validation</div>

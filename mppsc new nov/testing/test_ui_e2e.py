@@ -5,7 +5,21 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-import allure
+try:
+    import allure
+except ModuleNotFoundError:  # allure reporting is optional; the tests must still run without it
+    class _AllureStandIn:
+        """Minimal decorator stand-in used when allure-python is not installed."""
+
+        def __getattr__(self, _name):
+            def _decorator(*args, **kwargs):
+                if len(args) == 1 and callable(args[0]) and not kwargs:
+                    return args[0]
+                return lambda fn: fn
+
+            return _decorator
+
+    allure = _AllureStandIn()
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]

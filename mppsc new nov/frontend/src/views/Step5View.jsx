@@ -4,6 +4,7 @@ import {
   FileCheck2, UserCheck, X, ShieldAlert
 } from 'lucide-react';
 import { api } from '../lib/api.js';
+import StepGateBar from '../components/StepGateBar.jsx';
 
 export default function Step5View() {
   const [state, setState] = useState(null);
@@ -101,6 +102,7 @@ export default function Step5View() {
 
   return (
     <section>
+      <StepGateBar step="step5" />
       <div className="page-head">
         <div>
           <div className="eyebrow">Step 5 · Fail-Closed Release Acceptance Gate</div>

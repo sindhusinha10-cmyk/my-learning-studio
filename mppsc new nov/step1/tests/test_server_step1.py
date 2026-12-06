@@ -30,6 +30,16 @@ class FakeStore:
         except (OSError, ValueError):
             return fallback
 
+    def snapshot(self, *args, **kwargs):
+        # server._pipeline_payload calls store.snapshot(); the double must expose the same
+        # shape as step0.server.Store.snapshot so per subject pipeline routes stay testable.
+        books = []
+        for book_id, book in self.catalog.items():
+            row = dict(book)
+            row.setdefault('id', book_id)
+            books.append(row)
+        return {'books': books}
+
     def step1(self):
         return self.service
 

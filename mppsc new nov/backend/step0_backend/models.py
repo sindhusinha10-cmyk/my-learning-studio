@@ -90,7 +90,7 @@ class TocNode(Base):
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    book_id: Mapped[str] = mapped_column(ForeignKey("books.id"), nullable=False)
+    book_id: Mapped[str] = mapped_column(ForeignKey("books.id"), nullable=False, index=True)
     node_id: Mapped[str] = mapped_column(String(64), nullable=False)  # stable ID from extractor
     title: Mapped[str] = mapped_column(String(512), nullable=False)
     level: Mapped[int] = mapped_column(Integer, nullable=False)  # 1=chapter, 2=section, etc.

@@ -213,6 +213,7 @@ def save_report(
     step: str,
     kind: str,
     report: dict[str, Any],
+    subject_id: str | None = None,
 ) -> dict[str, Any]:
     """Persist a timestamped, SHA-256-bound JSON + Allure HTML report under runtime/reports/."""
     import hashlib
@@ -222,11 +223,17 @@ def save_report(
     ts_slug = ts.replace(":", "").replace("-", "")
     safe_step = "".join(c for c in str(step) if c.isalnum() or c in ("_", "-")) or "step"
     safe_kind = "".join(c for c in str(kind) if c.isalnum() or c in ("_", "-")) or "report"
+    safe_subject = "".join(c for c in str(subject_id or "") if c.isalnum() or c in ("_", "-")) or None
     body_bytes = json.dumps(report, ensure_ascii=False, indent=2, default=str).encode("utf-8")
     sha256 = hashlib.sha256(body_bytes).hexdigest()
     rid = f"{ts_slug}_{safe_step}_{safe_kind}_{sha256[:8]}"
     fname = f"{rid}.json"
-    (reports_dir / fname).write_bytes(body_bytes)
+    if safe_subject:
+        target_dir = reports_dir / "subjects" / safe_subject / safe_step / safe_kind
+        target_dir.mkdir(parents=True, exist_ok=True)
+    else:
+        target_dir = reports_dir
+    (target_dir / fname).write_bytes(body_bytes)
 
     ok_flag = bool(
         report.get("ok")
@@ -238,6 +245,7 @@ def save_report(
         "ts": ts,
         "step": safe_step,
         "kind": safe_kind,
+        "subject_id": safe_subject,
         "ok": ok_flag,
         "sha256": sha256,
         "filename": fname,
@@ -245,8 +253,9 @@ def save_report(
         "bytes": len(body_bytes),
     }
     html_text = render_allure_html(meta, report)
-    (reports_dir / f"{rid}.html").write_text(html_text, encoding="utf-8")
-    (reports_dir / f"latest_{safe_step}.html").write_text(html_text, encoding="utf-8")
+    (target_dir / f"{rid}.html").write_text(html_text, encoding="utf-8")
+    if not safe_subject:
+        (reports_dir / f"latest_{safe_step}.html").write_text(html_text, encoding="utf-8")
 
     idx_path = reports_dir / "index.json"
     with _LOCK:

@@ -4,6 +4,8 @@ import {
   Hammer, Download, ArrowRight, Search, ChevronRight, X
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
+import StepGateBar from '../components/StepGateBar.jsx';
+import { subjectFromPath } from '../lib/subjects.js';
 
 export default function Step1View() {
   const ctx = useContext(ApiContext);
@@ -71,6 +73,11 @@ export default function Step1View() {
   const p0Blockers = blockers.filter((b) => b && b.code === 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY');
   const isAccepted = Boolean(acceptance?.is_accepted || acceptance?.acceptance_status === 'ACCEPTED_M4');
   const books = data?.books || [];
+  // Only books routed to the selected subject are offered here.
+  const subjectScope = ctx?.selectedSubject || null;
+  const scopedBooks = subjectScope
+    ? books.filter((b) => subjectFromPath(b.book_id || b.relative_path || b.title || '') === subjectScope)
+    : books;
   const nodes = data?.nodes || [];
   const gaps = data?.gaps || [];
   const coverage = data?.coverage || {};
@@ -201,6 +208,7 @@ export default function Step1View() {
 
   return (
     <section>
+      <StepGateBar step="step1" />
       <div className="page-head">
         <div>
           <div className="eyebrow">Step 1 · TOC Extraction, Merge &amp; M4 Freeze Gate</div>
@@ -257,7 +265,7 @@ export default function Step1View() {
             </span>
           </div>
           <div className="muted" style={{ fontSize: 12, marginTop: 8 }}>
-            {books.length} Step-0 book(s) ready · {nodes.length} skeleton node(s) · {gaps.length} gap(s) ·{' '}
+            {scopedBooks.length} Step-0 book(s) ready in this subject · {nodes.length} skeleton node(s) · {gaps.length} gap(s) ·{' '}
             Coverage: {coverage.nodes_covered ?? 0}/{coverage.nodes_total ?? nodes.length}
           </div>
           {acceptance?.accepted_by && (
@@ -273,8 +281,8 @@ export default function Step1View() {
           <div style={{ display: 'grid', gap: 8 }}>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <select className="field" value={selectedBookId} onChange={(e) => setSelectedBookId(e.target.value)} style={{ flex: 1, minWidth: 160 }}>
-                <option value="">All completed Step-0 books ({books.length})</option>
-                {books.map((b) => (
+                <option value="">All completed Step-0 books ({scopedBooks.length})</option>
+                {scopedBooks.map((b) => (
                   <option key={b.book_id} value={b.book_id}>{b.title || b.book_id}</option>
                 ))}
               </select>

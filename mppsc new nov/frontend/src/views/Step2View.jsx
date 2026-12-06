@@ -4,6 +4,8 @@ import {
   ArrowRight, AlertTriangle, X, Layers, CheckCircle
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
+import StepGateBar from '../components/StepGateBar.jsx';
+import { subjectFromPath } from '../lib/subjects.js';
 
 export default function Step2View() {
   const ctx = useContext(ApiContext);
@@ -17,6 +19,24 @@ export default function Step2View() {
   const [state, setState] = useState(null);
   const [tree, setTree] = useState([]);
   const [gateBlocked, setGateBlocked] = useState('');
+
+  // Book options are limited to the subject selected on Home or in the header.
+  const subjectScope = ctx?.selectedSubject || null;
+  const scopedBooks = useMemo(() => {
+    if (!subjectScope) return books;
+    return books.filter((b) => subjectFromPath(b.book_id || b.relative_path || b.title || '') === subjectScope);
+  }, [books, subjectScope]);
+
+  // A book outside the selected subject must not stay loaded.
+  useEffect(() => {
+    if (!subjectScope || !bookId) return;
+    if (scopedBooks.some((b) => b.book_id === bookId)) return;
+    setBookId('');
+    setState(null);
+    setTree([]);
+    setSelectedNodeId('');
+    setNodeData(null);
+  }, [subjectScope, scopedBooks, bookId]);
 
   const [selectedNodeId, setSelectedNodeId] = useState('');
   const [nodeData, setNodeData] = useState(null);
@@ -79,6 +99,13 @@ export default function Step2View() {
   }, [state, c2Done]);
   const c2Total = c2List.length;
   const c2PassCount = c2List.filter((i) => String(i.status || '').toUpperCase() === 'PASS').length;
+
+  // Pre-existing defect: the Full HTML Preview toggle was rendered without
+  // ever declaring this state, so rendering Step 2 threw a ReferenceError and
+  // unmounted the whole app. Declared here together with its data holders.
+  const [fullHtmlPreview, setFullHtmlPreview] = useState(false);
+  const [htmlPreviewLoading, setHtmlPreviewLoading] = useState(false);
+  const [step2Html, setStep2Html] = useState('');
 
   const loadHtmlPreview = async () => {
     if (!bookId) return;
@@ -143,7 +170,10 @@ export default function Step2View() {
       setAcceptance(acc);
       setIdeTargets(ide || { tool_available: false, targets: [] });
       setModelOptions(mods?.models || aiInfo?.models?.models || []);
-      const firstId = bookId || bookList[0]?.book_id || '';
+      const scopedList = subjectScope
+        ? bookList.filter((b) => subjectFromPath(b.book_id || b.relative_path || b.title || '') === subjectScope)
+        : bookList;
+      const firstId = bookId || scopedList[0]?.book_id || '';
       if (firstId && !bookId) setBookId(firstId);
       if (firstId) await loadBookData(firstId);
     } catch (e) {
@@ -297,6 +327,7 @@ export default function Step2View() {
 
   return (
     <section>
+      <StepGateBar step="step2" />
       <div className="page-head">
         <div>
           <div className="eyebrow">Step 2 · Deterministic Extraction, Placement &amp; Registers</div>
@@ -308,7 +339,7 @@ export default function Step2View() {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
           <select className="field" value={bookId} onChange={(e) => setBookId(e.target.value)} aria-label="Select book">
             <option value="">-- Select completed Step-0 book --</option>
-            {books.map((b) => (
+            {scopedBooks.map((b) => (
               <option key={b.book_id} value={b.book_id}>{b.title || b.book_id}</option>
             ))}
           </select>
@@ -366,7 +397,7 @@ export default function Step2View() {
       {!bookId && (
         <div className="card" style={{ padding: 24, textAlign: 'center' }}>
           <p className="muted" style={{ margin: 0 }}>
-            {books.length === 0
+            {scopedBooks.length === 0
               ? 'No completed Step 0 books found. Complete Step 0 extraction and Step 1 TOC acceptance first.'
               : 'Select a book above to inspect its Step 2 extraction state.'}
           </p>

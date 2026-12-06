@@ -4,15 +4,19 @@ Operations not yet implemented return HTTP 501 NOT_IMPLEMENTED; they never retur
 """
 from __future__ import annotations
 
+import base64
 import hmac
+import io
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Iterator
 
 from alembic import command
 from alembic.config import Config
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
+from pydantic import BaseModel, Field
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy import create_engine, event, select
@@ -20,9 +24,17 @@ from sqlalchemy.orm import Session, sessionmaker
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import __version__
-from .config import BACKEND_DIR, Settings
+from .config import BACKEND_DIR, PROJECT_DIR, Settings
 from .inventory import PathRefused, record_event, safe_file, scan_books, scan_transcripts, sha256_file
 from .models import Book, ImportEvent, Transcript, TranscriptVersion
+
+STEP0_DIR = PROJECT_DIR / "step0"
+if str(STEP0_DIR) not in sys.path:
+    sys.path.insert(0, str(STEP0_DIR))
+
+from intake_assist import extract_sample_bytes, suggest_subject  # noqa: E402
+from notes_ingest import ingest_text, save_stream  # noqa: E402
+from subject_pipeline import REPORT_KINDS, STEPS, SubjectPipeline, pipeline_status  # noqa: E402
 
 PREFIX = "/api/v1/step0"
 MILESTONE = 1
@@ -51,6 +63,39 @@ class ApiError(Exception):
         self.status, self.code, self.message = status, code, message
 
 
+class SubjectCreate(BaseModel):
+    subject_id: str | None = None
+    id: str | None = None
+    label: str
+    description: str = ""
+
+
+class ReportCreate(BaseModel):
+    subject_id: str
+    step: str
+    kind: str
+    status: str | None = None
+    report: dict = Field(default_factory=dict)
+
+
+class SuggestRequest(BaseModel):
+    text: str = ""
+    title: str = ""
+    filename: str = ""
+    pdf_base64: str | None = None
+
+
+class AssignRequest(BaseModel):
+    subject_id: str
+    book_id: str | None = None
+    text: str = ""
+    title: str = ""
+    filename: str = ""
+    pdf_base64: str | None = None
+    label: str = ""
+    description: str = ""
+
+
 def _norm_name(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", Path(name).stem.lower())
 
@@ -75,6 +120,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         cur.close()
 
     cfg = Config(str(BACKEND_DIR / "alembic.ini"))
+    cfg.set_main_option("script_location", str(BACKEND_DIR / "migrations"))
     cfg.set_main_option("sqlalchemy.url", settings.database_url)
     command.upgrade(cfg, "head")
     SessionLocal = sessionmaker(bind=engine, expire_on_commit=False)
@@ -110,6 +156,35 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     api = f"{PREFIX}"
 
+    def _pipe() -> SubjectPipeline:
+        return SubjectPipeline(settings.runtime_dir)
+
+    def _catalog_books(session: Session) -> list[dict]:
+        rows = session.scalars(select(Book)).all()
+        bound = {
+            t.bound_book_id: t for t in session.scalars(
+                select(Transcript).where(Transcript.bound_book_id.is_not(None))
+            ).all()
+            if t.utf8_valid and t.state != "MISSING"
+        }
+        items = []
+        for b in rows:
+            item = {
+                "id": b.id,
+                "title": Path(b.filename).stem.replace("_", " "),
+                "subject_id": b.subject,
+                "relative_path": str(b.subject) + "/" + str(b.relpath),
+                "latest": {"status": b.status},
+            }
+            transcript = bound.get(b.id)
+            if transcript is not None:
+                item["md"] = {"id": transcript.id}
+            items.append(item)
+        return items
+
+    def _status(session: Session, subject_id: str | None = None) -> dict:
+        return pipeline_status(settings.runtime_dir, _catalog_books(session), subject_id or None)
+
     # ---- health and capabilities ---------------------------------------
     @app.get(f"{api}/health", tags=["health"])
     def health(session: Session = Depends(get_session)):
@@ -126,7 +201,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                              ("GET", "/transcripts"), ("GET", "/transcripts/{transcript_id}"),
                              ("GET", "/transcripts/{transcript_id}/preview"),
                              ("GET", "/transcripts/{transcript_id}/download"),
-                             ("POST", "/imports/scan"), ("GET", "/imports/events")]],
+                             ("POST", "/imports/scan"), ("GET", "/imports/events"),
+                             ("POST", "/subjects"), ("GET", "/pipeline/status"), ("GET", "/pipeline/subject-status"),
+                             ("GET", "/pipeline/gates"), ("GET", "/pipeline/reports"),
+                             ("POST", "/pipeline/reports"), ("POST", "/intake/suggest-subject"),
+                             ("POST", "/intake/assign")]],
             "planned": [{"method": m, "path": p, "milestone": ms} for m, p, ms in PLANNED],
             "conversion": {"native_extraction": "not in milestone 1", "ocr": "not in milestone 1",
                            "hindi_ocr": "unavailable: no qualified engine verified"},
@@ -149,7 +228,140 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         counts: dict[str, int] = {}
         for b in rows:
             counts[b.subject] = counts.get(b.subject, 0) + 1
-        return {"items": [{"subject": k, "book_count": v} for k, v in sorted(counts.items())]}
+        status = _status(session)
+        items = []
+        for raw, count in sorted(counts.items()):
+            resolved = _pipe().registry.resolve(raw)
+            sid = resolved["subject_id"] if resolved else raw
+            items.append({"subject": raw, "subject_id": sid, "label": resolved["label"] if resolved else raw,
+                          "book_count": count, "pipeline": status["subjects"].get(sid)})
+        return {"items": items, "subjects": status["subjects"], "subject_order": status["subject_order"],
+                "selected_subject_id": status.get("selected_subject_id")}
+
+    @app.post(f"{api}/subjects", status_code=201, dependencies=[Depends(require_token)])
+    def create_subject(req: SubjectCreate):
+        pipe = _pipe()
+        try:
+            created = pipe.registry.create(req.subject_id or req.id or req.label, req.label, req.description)
+        except ValueError as error:
+            code = "SUBJECT_EXISTS" if "already exists" in str(error) else "INVALID_SUBJECT"
+            raise ApiError(409 if code == "SUBJECT_EXISTS" else 400, code, str(error))
+        return {"subject": created, "subjects": pipe.registry.all()}
+
+    @app.get(f"{api}/pipeline/status", dependencies=[Depends(require_token)])
+    @app.get(f"{api}/pipeline/subject-status", dependencies=[Depends(require_token)])
+    def pipeline_state(subject_id: str | None = None, session: Session = Depends(get_session)):
+        try:
+            status = _status(session, subject_id)
+        except ValueError as error:
+            raise ApiError(404, "SUBJECT_NOT_FOUND", str(error))
+        if subject_id and not status.get("selected_subject_id"):
+            raise ApiError(404, "SUBJECT_NOT_FOUND", "Unknown subject")
+        return status
+
+    @app.get(f"{api}/pipeline/gates", dependencies=[Depends(require_token)])
+    def pipeline_gates(subject_id: str | None = None):
+        pipe = _pipe()
+        if subject_id:
+            resolved = pipe.registry.resolve(subject_id)
+            if not resolved:
+                raise ApiError(404, "SUBJECT_NOT_FOUND", "Unknown subject")
+            gate = pipe.ledger.subject_gate(resolved["subject_id"])
+            gate["subject_label"] = resolved["label"]
+            return gate
+        gates = []
+        for item in pipe.registry.all():
+            gate = pipe.ledger.subject_gate(item["subject_id"])
+            gate["subject_label"] = item["label"]
+            gates.append(gate)
+        return {"items": gates, "count": len(gates)}
+
+    @app.get(f"{api}/pipeline/reports", dependencies=[Depends(require_token)])
+    def pipeline_reports(subject_id: str | None = None, step: str | None = None, kind: str | None = None):
+        if step and step not in STEPS:
+            raise ApiError(400, "INVALID_STEP", "step must be step0 through step5")
+        if kind and kind not in REPORT_KINDS:
+            raise ApiError(400, "INVALID_KIND", "kind must be implementation, testing, or validation")
+        pipe = _pipe()
+        if subject_id:
+            resolved = pipe.registry.resolve(subject_id)
+            if not resolved:
+                raise ApiError(404, "SUBJECT_NOT_FOUND", "Unknown subject")
+            subject_ids = [resolved["subject_id"]]
+        else:
+            subject_ids = [item["subject_id"] for item in pipe.registry.all()]
+        reports = []
+        for sid in subject_ids:
+            for st in ([step] if step else STEPS):
+                for rk in ([kind] if kind else REPORT_KINDS):
+                    item = pipe.ledger.read(sid, st, rk)
+                    item.update({"subject_id": sid, "step": st})
+                    reports.append(item)
+        return {"items": reports, "reports": reports, "count": len(reports)}
+
+    @app.post(f"{api}/pipeline/reports", status_code=201, dependencies=[Depends(require_token)])
+    def record_report(req: ReportCreate):
+        pipe = _pipe()
+        resolved = pipe.registry.resolve(req.subject_id)
+        if not resolved:
+            raise ApiError(404, "SUBJECT_NOT_FOUND", "Unknown subject")
+        try:
+            recorded = pipe.ledger.record(resolved["subject_id"], req.step, req.kind, req.report, status=req.status)
+        except ValueError as error:
+            raise ApiError(400, "INVALID_REPORT", str(error))
+        return {"report": recorded, "gate": pipe.ledger.subject_gate(resolved["subject_id"])}
+
+    @app.post(f"{api}/intake/suggest-subject", dependencies=[Depends(require_token)])
+    def suggest_intake(req: SuggestRequest):
+        text = req.text
+        title = req.title
+        if req.pdf_base64:
+            try:
+                payload = base64.b64decode(req.pdf_base64, validate=True)
+            except Exception:
+                raise ApiError(400, "INVALID_BASE64", "pdf_base64 is not valid base64")
+            sample = extract_sample_bytes(payload, req.filename or "upload.pdf")
+            text = sample.get("text") or ""
+            title = title or Path(req.filename or "upload.pdf").stem
+            if not sample.get("ok") and not text.strip():
+                raise ApiError(400, "UNREADABLE_PDF", sample.get("reason") or "Could not read PDF")
+        if not text.strip() and not title.strip():
+            raise ApiError(400, "INPUT_REQUIRED", "text, title, or pdf_base64 is required")
+        return suggest_subject(text, title, _pipe().registry)
+
+    @app.post(f"{api}/intake/assign", dependencies=[Depends(require_token)])
+    def assign_intake(req: AssignRequest, session: Session = Depends(get_session)):
+        pipe = _pipe()
+        resolved = pipe.registry.resolve(req.subject_id)
+        if resolved is None and req.label.strip():
+            try:
+                resolved = pipe.registry.create(req.subject_id or req.label.strip(), req.label.strip(), req.description.strip())
+            except ValueError as error:
+                raise ApiError(400, "INVALID_SUBJECT", str(error))
+        if resolved is None:
+            raise ApiError(404, "SUBJECT_NOT_FOUND", "Unknown subject and no label supplied")
+        sid = resolved["subject_id"]
+        if req.book_id:
+            book = session.get(Book, req.book_id)
+            if book is None:
+                raise ApiError(404, "BOOK_NOT_FOUND", "No such book")
+            book.subject = sid
+            session.commit()
+            return {"subject": resolved, "book_id": book.id, "kind": "catalog_binding"}
+        if req.pdf_base64:
+            try:
+                payload = base64.b64decode(req.pdf_base64, validate=True)
+            except Exception:
+                raise ApiError(400, "INVALID_BASE64", "pdf_base64 is not valid base64")
+            result = save_stream(io.BytesIO(payload), req.filename or "upload.pdf", sid, PROJECT_DIR,
+                                 max_bytes=104857600, allow_custom_subject=True)
+        elif req.text.strip():
+            result = ingest_text(req.text, req.title or "note", sid, PROJECT_DIR, allow_custom_subject=True)
+        else:
+            raise ApiError(400, "INPUT_REQUIRED", "book_id, text, or pdf_base64 is required")
+        if not result.get("ok"):
+            raise ApiError(400, "INGEST_FAILED", result.get("error") or "Could not store the artifact")
+        return {"subject": resolved, "artifact": result}
 
     @app.get(f"{api}/books", dependencies=[Depends(require_token)])
     def list_books(subject: str | None = None, status: str | None = None,

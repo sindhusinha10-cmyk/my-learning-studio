@@ -25,6 +25,7 @@ import shutil
 from worker import atomic_json, capabilities, now
 from free_model_router import (
     route_free_check,
+    route_free_completion,
     free_model_options,
     set_runtime_secrets,
     clear_runtime_secrets,
@@ -39,6 +40,13 @@ from topic_intake import (
     draft_topic_material,
 )
 from audit_log import log_event, read_recent, save_report, list_reports, get_report
+from subject_pipeline import (
+    SubjectPipeline,
+    pipeline_status,
+    STEPS,
+    REPORT_KINDS,
+)
+from intake_assist import extract_sample_bytes, suggest_subject
 from step0_status_store import (
     file_fingerprint,
     get_cached_entry,
@@ -49,6 +57,10 @@ from step0_status_store import (
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 REPO = PROJECT.parent
+
+# Module level so every helper resolves the same exclusion set. It used to live only as a
+# class attribute, which left the disk scan helpers raising NameError.
+_EXCLUDED_DIRS = frozenset({'.git', '.kilo', 'node_modules', '.cache', 'work'})
 
 RUNTIME = PROJECT / 'runtime'
 PRECONVERTED_RESEARCH = REPO / 'economy' / 'research'
@@ -180,6 +192,89 @@ def _get_step5_module():
 
 def _scrub_dashes(val):
     return str(val or '').replace('\u2014', '-').replace('\u2013', '-')
+
+
+def _pipeline():
+    """Build a file-backed pipeline facade for the current runtime directory."""
+    return SubjectPipeline(RUNTIME)
+
+
+def _subject_ref(url):
+    args = parse_qs(url.query)
+    return (args.get('subject_id', [''])[0] or args.get('subject', [''])[0] or '').strip()
+
+
+def _parse_multipart_form(ctype, raw_body):
+    """Return simple text fields and uploaded file bytes from one multipart body."""
+    msg = BytesParser(policy=email_policy).parsebytes(
+        b'Content-Type: ' + ctype.encode('latin-1', errors='replace') + b'\r\n\r\n' + raw_body
+    )
+    fields = {}
+    files = {}
+    if not msg.is_multipart():
+        return fields, files
+    for part in msg.iter_parts():
+        if part.get_content_disposition() != 'form-data':
+            continue
+        name = part.get_param('name', header='content-disposition')
+        filename = part.get_filename()
+        payload = part.get_payload(decode=True) or b''
+        if filename:
+            files[name or 'file'] = (filename, payload)
+        else:
+            fields[name or ''] = payload.decode('utf-8', errors='replace').strip()
+    return fields, files
+
+
+def _assign_intake(store, subject_ref, text='', title='', file_data=None, filename='', label='', description=''):
+    """Attach a PDF, pasted text, or note to an existing or newly created subject."""
+    pipe = _pipeline()
+    resolved = pipe.registry.resolve(subject_ref)
+    if resolved is None and str(label or '').strip():
+        try:
+            resolved = pipe.registry.create(str(subject_ref or label or '').strip(), str(label).strip(), str(description or '').strip())
+        except ValueError as error:
+            return 409, {'ok': False, 'error': str(error), 'existing_subjects': pipe.registry.all()}
+    if resolved is None:
+        return 404, {'ok': False, 'error': 'Unknown subject. Pass an existing subject_id or a new label.', 'existing_subjects': pipe.registry.all()}
+    sid = resolved['subject_id']
+    if file_data:
+        res = ingest_save_stream(io.BytesIO(file_data), filename or 'upload.pdf', sid, PROJECT, max_bytes=104857600, allow_custom_subject=True)
+    elif str(text or '').strip():
+        res = ingest_note_text(str(text), title or 'note', sid, PROJECT, allow_custom_subject=True)
+    else:
+        return 400, {'ok': False, 'error': 'A PDF file, pdf_base64, or text is required'}
+    if res.get('ok'):
+        res['scan'] = store.scan()
+        log_event(RUNTIME, 'intake', 'assign:' + sid, 'PASS', {
+            'subject_id': sid, 'kind': res.get('kind'), 'relative_path': res.get('relative_path'),
+        })
+        return 200, {'ok': True, 'subject_id': sid, 'subject': resolved, 'artifact': res, 'existing_subjects': pipe.registry.all()}
+    return 400, res
+
+
+def _pipeline_payload(payload, store, url):
+    """Attach per-subject gate state to any existing step response."""
+    body = dict(payload) if isinstance(payload, dict) else {'value': payload}
+    ref = _subject_ref(url)
+    books = store.snapshot().get('books') or []
+    try:
+        status = pipeline_status(RUNTIME, books, ref or None)
+    except ValueError as error:
+        body.update({'ok': False, 'error': str(error), 'subjects': {}, 'subject_order': [], 'steps': []})
+        return body
+    selected = status.get('selected_subject_id')
+    body['subject_id'] = selected
+    body['pipeline'] = status
+    body['steps'] = status.get('steps') or []
+    if selected:
+        entry = status['subjects'].get(selected)
+        body['subject'] = entry
+        if entry:
+            body['subject_label'] = entry.get('label')
+    else:
+        body['subjects'] = status.get('subjects') or {}
+    return body
 
 
 def _step2_register_path(book_id):
@@ -346,9 +441,13 @@ def discover_preconverted(books, roots=()):
         try:
             if not Path(root).is_dir():
                 continue
-            for path in Path(root).rglob('*'):
-                if path.suffix.lower() == '.pdf' and not path.is_symlink():
-                    pdfs[str(path.resolve()).lower()] = path
+            for dirpath, dirnames, filenames in os.walk(root):
+                # Prune excluded directories so os.walk() does not descend into them
+                dirnames[:] = [d for d in dirnames if d not in _EXCLUDED_DIRS]
+                for filename in filenames:
+                    path = Path(dirpath) / filename
+                    if path.suffix.lower() == '.pdf' and not path.is_symlink():
+                        pdfs[str(path.resolve()).lower()] = path
         except OSError:
             continue
     for pdf in pdfs.values():
@@ -565,6 +664,8 @@ class Store:
         self.jobs = self.read(self.storage / 'jobs.json', {})
         # Never rerun an uncertain job after a server restart.
         self._md_ready_books = set()
+        self._snapshot_cache = None
+        self._snapshot_cache_time = 0.0
         self._preconverted_cache = {'at': 0.0, 'entries': [], 'roots': (), 'count': 0}
         self._vault_lock = Lock()
         self._vault_secrets = {}
@@ -617,6 +718,11 @@ class Store:
             atomic_json(self.storage / 'settings.json', {'max_books': size})
         return dict(max_book_workers=size, applies='next scheduling pass')
 
+    def _is_excluded(self, path: Path) -> bool:
+        """Return True if any path component matches an excluded directory."""
+        parts = set(path.parts)
+        return bool(parts & _EXCLUDED_DIRS)
+
     def scan(self):
         found = {}
         skipped = 0
@@ -629,6 +735,9 @@ class Store:
                     continue
                 real = path.resolve()
                 if real.is_relative_to(self.storage):
+                    continue
+                if self._is_excluded(real):
+                    skipped += 1
                     continue
                 key = hashlib.sha256(str(real).encode()).hexdigest()[:24]
                 if key in found:
@@ -644,6 +753,7 @@ class Store:
                 found[key] = {**old, 'missing': True}
         with self.lock:
             self.catalog = found
+            self._snapshot_cache = None
             atomic_json(self.storage / 'catalog.json', found)
         return dict(books_found=sum(not b['missing'] for b in found.values()), missing=sum(b['missing'] for b in found.values()), skipped_symlinks=skipped)
 
@@ -689,6 +799,7 @@ class Store:
         atomic_json(run / 'config.json', job)
         atomic_json(run / 'state.json', {**job, 'phase': 'Waiting for a free book worker', 'md_ready': False})
         self.jobs[job_id] = job
+        self._snapshot_cache = None
         book['language'] = language
         atomic_json(self.storage / 'jobs.json', self.jobs)
         atomic_json(self.storage / 'catalog.json', self.catalog)
@@ -737,12 +848,14 @@ class Store:
                 state.update(id=job_id, book_id=job['book_id'], status='INTERRUPTED', phase='Cancelled by owner', md_ready=False, finished_at=now())
                 atomic_json(run / 'state.json', state)
                 job['status'] = 'INTERRUPTED'
+                self._snapshot_cache = None
                 atomic_json(self.storage / 'jobs.json', self.jobs)
                 return dict(job_id=job_id, status='INTERRUPTED', cancelled=True, removed=False)
             phase = 'Cancelled by owner before launch' if status == 'QUEUED' else 'Cancelled by owner'
             state.update(id=job_id, book_id=job['book_id'], status='INTERRUPTED', phase=phase, md_ready=False, finished_at=now())
             atomic_json(run / 'state.json', state)
             del self.jobs[job_id]
+            self._snapshot_cache = None
             atomic_json(self.storage / 'jobs.json', self.jobs)
             return dict(job_id=job_id, status='INTERRUPTED', cancelled=True, removed=True)
 
@@ -1015,7 +1128,11 @@ class Store:
             }
 
     def snapshot(self):
+        # Local name must not shadow the imported now() helper used further down.
+        mono = time.monotonic()
         with self.lock:
+            if self._snapshot_cache is not None and mono - self._snapshot_cache_time < 5.0:
+                return self._snapshot_cache
             jobs = [self.public_job(j, compact=True) for j in self.jobs.values()]
             preconverted = self._preconverted_locked()
             linked = self.linked_md
@@ -1053,12 +1170,15 @@ class Store:
                              dict(latest=latest, md=md, inspected=inspected if not source_changed else None, missing=source_missing or book['missing'], source_changed=source_changed,
                                   prior_md_stale=any(j.get('md_ready') for j in bj) and not md, linked_md=linked.get(book['id']),
                                   validation=b_status.get('validation'), testing=b_status.get('testing')))
-            return dict(books=books, jobs=jobs, roots=[str(r) for r in self.roots], max_book_workers=self.max_books,
+            result = dict(books=books, jobs=jobs, roots=[str(r) for r in self.roots], max_book_workers=self.max_books,
                         active_book_processes=len(self.processes), active_page_processes=sum(j['active_page_processes'] for j in jobs),
                         queued=sum(j.get('status') == 'QUEUED' for j in jobs), updated_at=now(), external_ai=False,
                         total_books=len(books), books_with_md_count=sum(1 for b in books if b.get('md')),
                         linked_md_count=sum(1 for b in books if b.get('linked_md')),
                         preconverted_mds=[{k: v for k, v in entry.items() if k != 'path'} for entry in preconverted])
+            self._snapshot_cache = result
+            self._snapshot_cache_time = mono
+            return result
 
     def _check_md(self, book_id):
         """MD for the AI diff check: latest completed generated MD, else the linked pre-existing MD."""
@@ -1460,10 +1580,101 @@ def build_handler(store):
                 if url.path == '/':
                     body = (HERE / 'index.html').read_text(encoding='utf-8').replace('__CSRF_TOKEN__', csrf)
                     return self.output(200, body.encode(), 'text/html; charset=utf-8')
+            if url.path == '/api/subjects':
+                pipe = _pipeline()
+                books = pipe.annotate_books(store.snapshot().get('books') or [])
+                subjects = pipe.build(books)
+                return self.output(200, {
+                    'ok': True,
+                    'count': len(subjects),
+                    'subjects': list(subjects.values()),
+                    'subject_order': [item['subject_id'] for item in pipe.registry.all() if item['subject_id'] in subjects],
+                })
+            if url.path == '/api/pipeline/gates':
+                pipe = _pipeline()
+                ref = _subject_ref(url)
+                if ref:
+                    resolved = pipe.registry.resolve(ref)
+                    if not resolved:
+                        return self.output(404, {'error': 'Unknown subject'})
+                    gate = pipe.ledger.subject_gate(resolved['subject_id'])
+                    gate['subject_label'] = resolved['label']
+                    return self.output(200, dict(gate, ok=True))
+                all_gates = []
+                for item in pipe.registry.all():
+                    gate = pipe.ledger.subject_gate(item['subject_id'])
+                    gate['subject_label'] = item['label']
+                    all_gates.append(gate)
+                return self.output(200, {'ok': True, 'count': len(all_gates), 'gates': all_gates})
+            if url.path == '/api/pipeline/reports':
+                args = parse_qs(url.query)
+                pipe = _pipeline()
+                ref = _subject_ref(url)
+                step = (args.get('step') or [''])[0]
+                kind = (args.get('kind') or [''])[0]
+                if step and step not in STEPS:
+                    return self.output(400, {'error': 'step must be step0 through step5'})
+                if kind and kind not in REPORT_KINDS:
+                    return self.output(400, {'error': 'kind must be implementation, testing, or validation'})
+                if ref:
+                    resolved = pipe.registry.resolve(ref)
+                    if not resolved:
+                        return self.output(404, {'error': 'Unknown subject'})
+                    subject_ids = [resolved['subject_id']]
+                else:
+                    subject_ids = [item['subject_id'] for item in pipe.registry.all()]
+                reports = []
+                for sid in subject_ids:
+                    for st in ([step] if step else STEPS):
+                        for rk in ([kind] if kind else REPORT_KINDS):
+                            item = pipe.ledger.read(sid, st, rk)
+                            item.update({'subject_id': sid, 'step': st})
+                            reports.append(item)
+                return self.output(200, {'ok': True, 'count': len(reports), 'reports': reports, 'items': reports})
             if url.path == '/api/state':
-                return self.output(200, store.summary())
+                summary = store.summary()
+                pipe = _pipeline()
+                books = pipe.annotate_books(store.snapshot().get('books') or [])
+                try:
+                    status = pipeline_status(RUNTIME, books, _subject_ref(url) or None)
+                except ValueError as error:
+                    return self.output(404, {'ok': False, 'error': str(error)})
+                summary['subjects'] = status['subjects']
+                summary['subject_order'] = status['subject_order']
+                summary['pipeline'] = status
+                summary['steps'] = status['steps']
+                summary['resume_step'] = status['resume_step']
+                summary['resume_reason'] = status['resume_reason']
+                summary['selected_subject_id'] = status.get('selected_subject_id')
+                selected = status.get('selected_subject_id')
+                if selected:
+                    entry = status['subjects'].get(selected) or {}
+                    book_ids = set(entry.get('book_ids') or [])
+                    summary.update({
+                        'total_books': entry.get('books_total', 0),
+                        'books_with_md_count': entry.get('books_with_md', 0),
+                        'queued_count': entry.get('queued_count', 0),
+                        'running_count': entry.get('running_count', 0),
+                        'subject': entry,
+                        'scoped': True,
+                    })
+                    summary['jobs'] = [j for j in summary.get('jobs', []) if j.get('book_id') in book_ids]
+                return self.output(200, summary)
             if url.path == '/api/catalog':
-                return self.output(200, store.snapshot())
+                snap = store.snapshot()
+                pipe = _pipeline()
+                snap['books'] = pipe.annotate_books(snap.get('books') or [])
+                ref = _subject_ref(url)
+                if ref:
+                    resolved = pipe.registry.resolve(ref)
+                    if not resolved:
+                        return self.output(404, {'error': 'Unknown subject'})
+                    sid = resolved['subject_id']
+                    snap['books'] = [b for b in snap['books'] if b.get('subject_id') == sid]
+                    ids = {b.get('id') for b in snap['books']}
+                    snap['jobs'] = [j for j in snap.get('jobs', []) if j.get('book_id') in ids]
+                    snap['subject_id'] = sid
+                return self.output(200, snap)
             if url.path == '/api/tools':
                 return self.output(200, capabilities() | {'password_protected': bool(password), 'offline': True})
             if url.path == '/api/book-pdf':
@@ -1519,14 +1730,14 @@ def build_handler(store):
                 svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
                 try:
                     if hasattr(svc, 'state'):
-                        return self.output(200, svc.state())
+                        return self.output(200, _pipeline_payload(svc.state(), store, url))
                     acc = svc.get_acceptance_status() if hasattr(svc, 'get_acceptance_status') else {}
                     inv = svc.inventory() if hasattr(svc, 'inventory') else []
                     toc = svc.load_latest_consolidated_toc() if hasattr(svc, 'load_latest_consolidated_toc') else None
                     nodes = toc.get('nodes', []) if isinstance(toc, dict) else []
                     payload = acc if isinstance(acc, dict) else {}
                     payload = {**payload, 'books': inv if isinstance(inv, list) else [], 'nodes': nodes, 'is_accepted_toc': bool((acc or {}).get('is_accepted'))}
-                    return self.output(200, payload)
+                    return self.output(200, _pipeline_payload(payload, store, url))
                 except ValueError as e:
                     return self.output(400, {'error': str(e)})
             if url.path == '/api/step1/export/file':
@@ -1588,7 +1799,7 @@ def build_handler(store):
                     svc = _get_step2_service_instance()
                     if svc is None:
                         return self.output(503, {'error': 'Step 2 service unavailable'})
-                    return self.output(200, svc.get_state(args.get('book_id', [''])[0]))
+                    return self.output(200, _pipeline_payload(svc.get_state(args.get('book_id', [''])[0]), store, url))
                 except ValueError as e:
                     return self.output(400, {'error': str(e)})
             if url.path in ('/api/step2/tree', '/api/step2/model-options', '/api/step2/file') or url.path.startswith('/api/step2/node'):
@@ -1661,12 +1872,12 @@ def build_handler(store):
                         if bdir.is_dir() and (bdir / 'our_data.json').is_file():
                             step2_books.append(bdir.name)
                 checkers = store.read(checker_path, None)
-                return self.output(200, {
+                return self.output(200, _pipeline_payload({
                     'chapters': chapters,
                     'checker_results': checkers,
                     'step2_ready_books': step2_books,
                     'acceptance': False,
-                })
+                }, store, url))
             if url.path == '/api/step3/chapter':
                 args = parse_qs(url.query)
                 name = args.get('name', [''])[0]
@@ -1711,7 +1922,7 @@ def build_handler(store):
                     'updated_at': datetime.fromtimestamp(pdf_path.stat().st_mtime, tz=timezone.utc).isoformat().replace('+00:00', 'Z') if pdf_path.is_file() else None,
                     'engine_available': importlib.util.find_spec('weasyprint') is not None,
                 }
-                return self.output(200, {'chapter_count': chapter_count, 'book': book_info, 'pdf': pdf_info})
+                return self.output(200, _pipeline_payload({'chapter_count': chapter_count, 'book': book_info, 'pdf': pdf_info}, store, url))
             if url.path == '/api/step4/book':
                 args = parse_qs(url.query)
                 book_path = PROJECT / 'runtime' / 'step4' / 'book.html'
@@ -1863,7 +2074,7 @@ def build_handler(store):
                 held_reasons = owner_reasons if owner_state == 'held' else []
                 verdict = gate.REJECTED if rejected_reasons else (gate.HELD_STEP3 if held_reasons else gate.ACCEPTED)
                 reasons = rejected_reasons or held_reasons
-                return self.output(200, {
+                return self.output(200, _pipeline_payload({
                     'verdict': verdict,
                     'reasons': reasons,
                     'book': {'path': gate.BOOK_REL, 'sha256': book_sha, 'exists': book_path.is_file()},
@@ -1871,7 +2082,7 @@ def build_handler(store):
                     'checkers': checker_detail,
                     'owner': owner_detail,
                     'persisted_verdict': store.read(PROJECT / gate.VERDICT_REL, None),
-                })
+                }, store, url))
             if url.path == '/api/ai/status':
                 vault_info = store.vault_info() if hasattr(store, 'vault_info') else vault_status()
                 extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
@@ -1934,169 +2145,21 @@ def build_handler(store):
                 if not html_path.is_file() or html_path.is_symlink():
                     return self.output(404, {'error': 'Allure summary HTML not generated yet.'})
                 return self.output(200, html_path.read_bytes(), 'text/html; charset=utf-8')
-            if url.path == '/api/pipeline/status':
+            if url.path in ('/api/pipeline/status', '/api/pipeline/subject-status'):
                 snap = store.snapshot()
-                books_list = snap.get('books', [])
-                by_subject = {}
-                for b in books_list:
-                    rel = str(b.get('relative_path') or '').lower()
-                    if 'modern' in rel:
-                        subj = 'Modern History'
-                    elif 'ancient' in rel:
-                        subj = 'Ancient History'
-                    elif 'medieval' in rel:
-                        subj = 'Medieval History'
-                    elif 'polity' in rel:
-                        subj = 'Polity'
-                    elif 'economy' in rel:
-                        subj = 'Economy'
-                    elif 'language' in rel or 'hindi' in rel or 'english' in rel:
-                        subj = 'Language'
-                    else:
-                        subj = 'Other'
-                    entry = by_subject.setdefault(subj, {'subject': subj, 'total': 0, 'ready': 0, 'validated': 0, 'tested': 0, 'error': 0, 'pending_ids': []})
-                    is_ready = bool(b.get('md') or b.get('linked_md') or (b.get('latest') or {}).get('status') == 'COMPLETED')
-                    is_enc = (
-                        not is_ready
-                        and 'encrypt' in str((b.get('latest') or {}).get('error') or '').lower()
-                    )
-                    if is_enc:
-                        entry['encrypted'] = entry.get('encrypted', 0) + 1
-                    else:
-                        entry['total'] += 1
-                    if is_ready:
-                        entry['ready'] += 1
-                    elif not is_enc:
-                        entry['pending_ids'].append(b.get('id'))
-                        if (b.get('latest') or {}).get('status') == 'ERROR':
-                            entry['error'] += 1
-                    if not is_enc and isinstance(b.get('validation'), dict) and b['validation'].get('ok'):
-                        entry['validated'] += 1
-                    if not is_enc and isinstance(b.get('testing'), dict) and b['testing'].get('ok'):
-                        entry['tested'] += 1
-                subjects_summary = []
-                for subj, entry in sorted(by_subject.items()):
-                    pct = round((entry['ready'] / entry['total']) * 100, 1) if entry['total'] else 0.0
-                    val_pct = round((entry['validated'] / entry['total']) * 100, 1) if entry['total'] else 0.0
-                    test_pct = round((entry['tested'] / entry['total']) * 100, 1) if entry['total'] else 0.0
-                    subjects_summary.append({
-                        **entry,
-                        'percent': pct,
-                        'validated_percent': val_pct,
-                        'tested_percent': test_pct,
-                        'accepted_90': pct >= 90.0 and val_pct >= 90.0 and test_pct >= 90.0,
-                        'step0_done': pct >= 90.0 and val_pct >= 90.0 and test_pct >= 90.0,
-                    })
-
-                # Overall Steps 0-5 status & strict sequential validation/testing gate
-                s1_svc_cls, _ = _get_step1_service()
-                s1_svc = s1_svc_cls(store, root=PROJECT / 'runtime' / 'step1') if s1_svc_cls else None
-                if s1_svc and hasattr(s1_svc, 'state'):
-                    s1_state = s1_svc.state()
-                elif s1_svc:
-                    s1_acc = s1_svc.get_acceptance_status() if hasattr(s1_svc, 'get_acceptance_status') else {}
-                    s1_state = {**(s1_acc if isinstance(s1_acc, dict) else {}), 'is_accepted_toc': bool((s1_acc or {}).get('is_accepted'))}
-                else:
-                    s1_state = {}
-                s1_ok = bool(s1_state.get('is_accepted_toc'))
-
-                s2_books_dir = PROJECT / 'runtime' / 'step2' / 'books'
-                s2_our_files = list(s2_books_dir.glob('*/our_data.json')) if s2_books_dir.is_dir() else []
-                s2_ready = len(s2_our_files) > 0
-                s2_val = store.read(PROJECT / 'runtime' / 'step2' / 'latest_step2_validation.json', {})
-                s2_test = store.read(PROJECT / 'runtime' / 'step2' / 'latest_step2_testing.json', {})
-                s2_val_ok = bool(s2_val.get('ok'))
-                s2_test_ok = bool(s2_test.get('ok'))
-                s2_ready = s2_ready and s2_val_ok and s2_test_ok
-
-                s3_chaps_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
-                s3_chaps = [
-                    p for p in (sorted(s3_chaps_dir.glob('*.html')) if s3_chaps_dir.is_dir() else [])
-                    if not p.name.endswith('.exam_companion.html')
-                    and p.name.lower() != 'sample_chapter.html'
-                    and not p.name.lower().startswith('test-')
-                ]
-                s3_chk = store.read(PROJECT / 'runtime' / 'step3' / 'checker_results.json', {})
-                s3_ok = bool(s3_chaps) and bool(s3_chk.get('ok'))
-
-                s4_book = PROJECT / 'runtime' / 'step4' / 'book.html'
-                s4_pdf = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
-                s4_val = store.read(PROJECT / 'runtime' / 'step4' / 'latest_step4_validation.json', {})
-                s4_test = store.read(PROJECT / 'runtime' / 'step4' / 'latest_step4_testing.json', {})
-                s4_val_ok = bool(s4_val.get('ok'))
-                s4_test_ok = bool(s4_test.get('ok'))
-                s4_ok = s4_book.is_file() and s4_book.stat().st_size > 0 and s4_pdf.is_file() and s4_pdf.stat().st_size > 0 and s4_val_ok and s4_test_ok
-
-                gate_mod = _get_step5_module()
-                s5_verdict = gate_mod.evaluate(PROJECT) if gate_mod else store.read(PROJECT / 'runtime' / 'step5' / 'verdict.json', {})
-                s5_ok = s5_verdict.get('verdict') == 'ACCEPTED'
-
-                total_ready = sum(x['ready'] for x in subjects_summary)
-                total_validated = sum(x['validated'] for x in subjects_summary)
-                total_tested = sum(x['tested'] for x in subjects_summary)
-                total_books = sum(x['total'] for x in subjects_summary)
-                step0_pct = round((total_ready / total_books) * 100, 1) if total_books else 0.0
-                val_pct = round((total_validated / total_books) * 100, 1) if total_books else 0.0
-                test_pct = round((total_tested / total_books) * 100, 1) if total_books else 0.0
-
-                accepted_subjects = [x['subject'] for x in subjects_summary if x['accepted_90']]
-                step0_done = bool(accepted_subjects) or (total_books > 0 and step0_pct >= 90.0 and val_pct >= 90.0 and test_pct >= 90.0)
-                step1_done = step0_done and s1_ok
-                step2_done = step1_done and s2_ready
-                step3_done = step2_done and s3_ok
-                step4_done = step3_done and s4_ok
-                step5_done = step4_done and s5_ok
-
-                steps = [
-                    {
-                        'step': 'step0',
-                        'label': 'Step 0: Extract & Validate',
-                        'status': 'DONE' if step0_done else 'PENDING',
-                        'detail': (
-                            f"Ready subjects: {', '.join(accepted_subjects)} | Total MD {total_ready}/{total_books} ({step0_pct}%)"
-                            if accepted_subjects
-                            else f'MD {total_ready}/{total_books} ({step0_pct}%), Val {total_validated}, Test {total_tested}'
-                        ),
-                    },
-                    {
-                        'step': 'step1',
-                        'label': 'Step 1: TOC & Accept',
-                        'status': 'LOCKED' if not step0_done else ('DONE' if step1_done else 'PENDING'),
-                        'detail': 'Blocked until Step 0 is >=90% validated & tested' if not step0_done else s1_state.get('acceptance_status', 'PENDING'),
-                    },
-                    {
-                        'step': 'step2',
-                        'label': 'Step 2: Evidence & Place',
-                        'status': 'LOCKED' if not step1_done else ('DONE' if step2_done else 'PENDING'),
-                        'detail': 'Blocked until Step 1 TOC accepted' if not step1_done else ('Ready for Step 3' if s2_ready else 'Pending build'),
-                    },
-                    {
-                        'step': 'step3',
-                        'label': 'Step 3: Chapters & Checkers',
-                        'status': 'LOCKED' if not step2_done else ('DONE' if step3_done else ('FAILED' if s3_chaps and s3_chk else 'PENDING')),
-                        'detail': 'Blocked until Step 2 is done' if not step2_done else f'{len(s3_chaps)} HTML file(s)',
-                    },
-                    {
-                        'step': 'step4',
-                        'label': 'Step 4: Book & PDF Proof',
-                        'status': 'LOCKED' if not step3_done else ('DONE' if step4_done else 'PENDING'),
-                        'detail': 'Blocked until Step 3 is done' if not step3_done else ('book.html built' if s4_ok else 'Not built'),
-                    },
-                    {
-                        'step': 'step5',
-                        'label': 'Step 5: Acceptance Gate',
-                        'status': 'LOCKED' if not step4_done else ('DONE' if step5_done else ('FAILED' if s5_verdict.get('verdict') == 'REJECTED' else 'PENDING')),
-                        'detail': 'Blocked until Step 4 is done' if not step4_done else s5_verdict.get('verdict', 'PENDING'),
-                    },
-                ]
-                resume_target = next((st for st in steps if st['status'] != 'DONE'), None)
-                return self.output(200, {
-                    'ok': True,
-                    'subjects': subjects_summary,
-                    'steps': steps,
-                    'resume_step': resume_target['step'] if resume_target else None,
-                    'resume_reason': f"{resume_target['label']} ({resume_target['detail']})" if resume_target else 'All steps done',
-                })
+                pipe = _pipeline()
+                books = pipe.annotate_books(snap.get('books') or [])
+                try:
+                    status = pipeline_status(RUNTIME, books, _subject_ref(url) or None)
+                except ValueError as error:
+                    return self.output(404, {'ok': False, 'error': str(error)})
+                values = list(status.get('subjects', {}).values())
+                status['subject_count'] = len(values)
+                status['books_total'] = sum(int(v.get('books_total') or 0) for v in values)
+                status['books_with_md_count'] = sum(int(v.get('books_with_md') or 0) for v in values)
+                status['running_count'] = sum(int(v.get('running_count') or 0) for v in values)
+                status['queued_count'] = sum(int(v.get('queued_count') or 0) for v in values)
+                return self.output(200, status)
             if url.path == '/api/logs/recent':
                 args = parse_qs(url.query)
                 try:
@@ -2141,7 +2204,7 @@ def build_handler(store):
                 test_path = RUNTIME / 'validation_reports' / 'latest_step0_testing.json'
                 validation = store.read(val_path, None)
                 testing = store.read(test_path, None)
-                return self.output(200, {
+                return self.output(200, _pipeline_payload({
                     'ok': True,
                     'kind': 'latest_reports',
                     'step': 'step0',
@@ -2149,7 +2212,7 @@ def build_handler(store):
                     'testing': testing,
                     'has_validation': validation is not None,
                     'has_testing': testing is not None,
-                })
+                }, store, url))
             if url.path == '/api/ide/targets':
                 # GET /api/ide/targets - List available IDE targets (for validation prompt dispatch)
                 return self.output(200, list_targets())
@@ -2164,6 +2227,30 @@ def build_handler(store):
                 return self.output(403, {'error': 'Invalid same-origin request token'})
             try:
                 length = int(self.headers.get('Content-Length', '0'))
+                ctype = self.headers.get('Content-Type', '')
+                if self.path in ('/api/intake/suggest-subject', '/api/intake/assign') and 'multipart/form-data' in ctype.lower():
+                    max_upload = 104857600
+                    if not 0 < length <= max_upload:
+                        return self.output(413, {'error': 'Upload size out of range (max 100 MB)'})
+                    fields, files = _parse_multipart_form(ctype, self.rfile.read(length))
+                    file_name, file_bytes = next(iter(files.values()), ('', b''))
+                    if self.path == '/api/intake/suggest-subject':
+                        sample = extract_sample_bytes(file_bytes, file_name) if file_bytes else {'ok': True, 'text': fields.get('text', ''), 'pages_read': 0}
+                        text = fields.get('text', '') or sample.get('text', '')
+                        if not text.strip():
+                            return self.output(400, {'error': sample.get('reason') or 'A PDF file or text is required'})
+                        title = fields.get('title', '') or (Path(file_name).stem if file_name else '')
+                        extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
+                        result = suggest_subject(text, title, _pipeline().registry, router=route_free_completion, extra_keys=extra)
+                        log_event(RUNTIME, 'intake', 'suggest_subject', 'PASS' if result.get('ok') else 'WARN', {
+                            'suggested_subject': result.get('suggested_subject'), 'method': result.get('method'), 'confidence': result.get('confidence'),
+                        })
+                        return self.output(200 if result.get('ok') else 400, result)
+                    status, result = _assign_intake(
+                        store, fields.get('subject_id', '') or fields.get('subject', '') or fields.get('suggested_subject', ''), text=fields.get('text', ''), title=fields.get('title', ''),
+                        file_data=file_bytes, filename=file_name, label=fields.get('label', ''), description=fields.get('description', ''),
+                    )
+                    return self.output(status, result)
                 if self.path == '/api/step0/ingest':
                     max_upload = 104857600
                     if not 0 < length <= max_upload:
@@ -2202,12 +2289,92 @@ def build_handler(store):
                         res['scan'] = store.scan()
                     return self.output(200 if res.get('ok') else 400, res)
 
-                json_limit = 524288 if self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check') else 12000
+                if self.path in ('/api/intake/suggest-subject', '/api/intake/assign'):
+                    json_limit = 16777216
+                elif self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports'):
+                    json_limit = 524288
+                else:
+                    json_limit = 12000
                 if not 0 < length < json_limit:
                     return self.output(413, {'error': 'Request body too large'})
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
                     raise ValueError('Expected object')
+                if self.path == '/api/subjects':
+                    pipe = _pipeline()
+                    try:
+                        created = pipe.registry.create(
+                            str(data.get('subject_id') or data.get('id') or data.get('label') or ''),
+                            str(data.get('label') or ''),
+                            str(data.get('description') or ''),
+                        )
+                    except ValueError as error:
+                        code = 409 if 'already exists' in str(error) else 400
+                        return self.output(code, {'ok': False, 'error': str(error), 'subjects': pipe.registry.all()})
+                    log_event(RUNTIME, 'intake', 'subject_created:' + created['subject_id'], 'PASS', {'label': created['label']})
+                    return self.output(201, {'ok': True, 'subject': created, 'subjects': pipe.registry.all()})
+                if self.path == '/api/pipeline/reports':
+                    pipe = _pipeline()
+                    subject_ref = str(data.get('subject_id') or data.get('subject') or '').strip()
+                    step = str(data.get('step') or '').strip()
+                    kind = str(data.get('kind') or '').strip()
+                    report = data.get('report') if isinstance(data.get('report'), dict) else data.get('body')
+                    if not isinstance(report, dict):
+                        report = {k: v for k, v in data.items() if k not in ('subject_id', 'subject', 'step', 'kind', 'status')}
+                    if not subject_ref or not step or not kind:
+                        return self.output(400, {'error': 'subject_id, step, and kind are required'})
+                    resolved = pipe.registry.resolve(subject_ref)
+                    if not resolved:
+                        return self.output(404, {'error': 'Unknown subject', 'existing_subjects': pipe.registry.all()})
+                    sid = resolved['subject_id']
+                    try:
+                        recorded = pipe.ledger.record(sid, step, kind, report, status=data.get('status'))
+                    except ValueError as error:
+                        return self.output(400, {'error': str(error)})
+                    gate = pipe.ledger.subject_gate(sid)
+                    log_event(RUNTIME, 'gate', 'report:' + sid + ':' + step + ':' + kind, recorded['status'], {
+                        'subject_id': sid, 'step': step, 'kind': kind, 'sha256': recorded.get('sha256'),
+                    })
+                    return self.output(201, {'ok': True, 'subject_id': sid, 'report': recorded, 'gate': gate})
+                if self.path == '/api/intake/suggest-subject':
+                    text = str(data.get('text') or '')
+                    title = str(data.get('title') or '')
+                    filename = str(data.get('filename') or '')
+                    encoded = data.get('pdf_base64')
+                    if encoded:
+                        try:
+                            payload = base64.b64decode(str(encoded), validate=True)
+                        except Exception:
+                            return self.output(400, {'error': 'pdf_base64 is not valid base64'})
+                        sample = extract_sample_bytes(payload, filename or 'upload.pdf')
+                        text = sample.get('text') or ''
+                        if not sample.get('ok') and not text.strip():
+                            return self.output(400, {'error': sample.get('reason') or 'Could not read PDF'})
+                        title = title or Path(filename or 'upload.pdf').stem
+                    if not text.strip() and not title.strip():
+                        return self.output(400, {'error': 'text, title, a PDF file, or pdf_base64 is required'})
+                    extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
+                    result = suggest_subject(text, title, _pipeline().registry, router=route_free_completion, extra_keys=extra)
+                    log_event(RUNTIME, 'intake', 'suggest_subject', 'PASS' if result.get('ok') else 'WARN', {
+                        'suggested_subject': result.get('suggested_subject'), 'method': result.get('method'), 'confidence': result.get('confidence'),
+                    })
+                    return self.output(200 if result.get('ok') else 400, result)
+                if self.path == '/api/intake/assign':
+                    subject_ref = str(data.get('subject_id') or data.get('subject') or data.get('suggested_subject') or '').strip()
+                    text = str(data.get('text') or '')
+                    title = str(data.get('title') or '')
+                    filename = str(data.get('filename') or '')
+                    file_data = None
+                    if data.get('pdf_base64'):
+                        try:
+                            file_data = base64.b64decode(str(data.get('pdf_base64')), validate=True)
+                        except Exception:
+                            return self.output(400, {'error': 'pdf_base64 is not valid base64'})
+                    status, result = _assign_intake(
+                        store, subject_ref, text=text, title=title, file_data=file_data, filename=filename,
+                        label=str(data.get('label') or ''), description=str(data.get('description') or ''),
+                    )
+                    return self.output(status, result)
                 if self.path == '/api/step0/note':
                     res = ingest_note_text(data.get('text', ''), data.get('title', ''), data.get('subject') or None, PROJECT)
                     return self.output(200 if res.get('ok') else 400, res)

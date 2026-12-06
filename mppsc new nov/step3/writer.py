@@ -388,6 +388,15 @@ def _render_image_blueprint(item: Dict[str, Any]) -> str:
             )
     if not rows:
         rows.append('<dt class="image-blueprint-term">Status</dt><dd class="image-blueprint-def">No 6-part image brief provided.</dd>')
+    # Section 3.2 of AGENTS.md: generated imagery is illustration, not evidence,
+    # and an existing image is not automatically authentic. Both statements are
+    # carried by the brief itself so a reviewer cannot miss them.
+    artefact_class = _safe_text(item.get("artefact_class") or
+                                 "Generated illustration. Illustration, not evidence.")
+    rights = _safe_text(item.get("rights") or item.get("provenance") or
+                        "NOT_RECORDED: rights and provenance not yet verified.")
+    rows.append('<dt class="image-blueprint-term">Artefact Class</dt><dd class="image-blueprint-def">{}</dd>'.format(_esc(artefact_class)))
+    rows.append('<dt class="image-blueprint-term">Rights and Provenance</dt><dd class="image-blueprint-def">{}</dd>'.format(_esc(rights)))
     return (
         '<section class="image-blueprint" role="region" aria-label="{}">'
         '<p class="kicker">Step 3 6-Part Image Blueprint</p>'

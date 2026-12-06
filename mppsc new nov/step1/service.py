@@ -425,6 +425,49 @@ class Step1Service:
                     entry['evidence'] = book.get('edition_evidence')
         return editions
 
+    def _ledger_gap(self, book):
+        """Return a reason string when a readable book's page ledger lacks evidence.
+
+        C1-04 measures the ledger itself: every readable book needs a pages.json
+        whose sheet records each carry both locator fields, an integer PDF sheet
+        number and a printed page label. Returns None when both fields are
+        observed for every sheet, and a short reason otherwise.
+        """
+        md = str(book.get('md_path') or '').strip()
+        if not md:
+            return 'no md_path to locate pages.json from'
+        md_path = Path(md)
+        candidates = [md_path.parent / 'pages.json']
+        if not md_path.is_absolute():
+            candidates.append(self.root / md_path.parent / 'pages.json')
+        ledger = None
+        for candidate in candidates:
+            data = read_json(candidate, None)
+            if isinstance(data, dict):
+                ledger = data
+                break
+        if ledger is None:
+            return 'pages.json ledger missing or unreadable at ' + candidates[0].name
+        pages = [p for p in (ledger.get('pages') or []) if isinstance(p, dict)]
+        if not pages:
+            return 'pages.json ledger carries no sheet records'
+        with_both = [p for p in pages
+                     if isinstance(p.get('page'), int) and str(p.get('printed_label') or '').strip()]
+        if len(with_both) != len(pages):
+            return ('printed label or PDF sheet missing on ' + str(len(pages) - len(with_both))
+                    + '/' + str(len(pages)) + ' sheets')
+        return None
+
+    def _legacy_source_exists(self, name):
+        """True when a declared legacy source_file resolves to a real file on disk."""
+        if not name:
+            return False
+        candidate = Path(name)
+        if candidate.is_absolute():
+            return candidate.is_file()
+        bases = [LEGACY_CANDIDATE.parent, PROJECT / 'step1', PROJECT, self.root]
+        return any((base / candidate).is_file() for base in bases)
+
     def _c1_checklist(self, toc=None, skeleton=None):
         """Build the structured C1-01..C1-12 checklist records.
 
@@ -473,7 +516,8 @@ class Step1Service:
                 if scope_ids and len(observed) == len(scope_ids):
                     verdict = 'PASS'
                 elif observed:
-                    verdict = 'PARTIAL'
+                    # The register vocabulary allows only PASS, FAIL, BLOCKED, NOT_RUN and PENDING.
+                    verdict = 'FAIL'
                 else:
                     verdict = 'NOT_RUN'
                 sample = editions.get(sorted(observed)[0], {}) if observed else {}
@@ -486,8 +530,27 @@ class Step1Service:
                 verdict = 'PASS' if ready else 'BLOCKED'
                 evidence = 'Readable extraction (md_ready) for ' + str(len(ready)) + ' books.'
             elif cid == 'C1-04':
-                verdict = 'PASS' if ready else 'BLOCKED'
-                evidence = 'Printed label and PDF sheet are separate fields in pages.json for readable books.'
+                if not books:
+                    verdict = 'NOT_RUN'
+                    evidence = 'No books in scope; pages.json ledgers were not inspected.'
+                elif not ready:
+                    verdict = 'BLOCKED'
+                    evidence = 'No readable book in scope; pages.json ledgers were not inspected.'
+                else:
+                    broken = []
+                    for book in ready:
+                        reason = self._ledger_gap(book)
+                        if reason:
+                            broken.append(str(book.get('book_id') or '<unnamed>') + ' (' + reason + ')')
+                    if not broken:
+                        verdict = 'PASS'
+                        evidence = ('Printed label and PDF sheet are separate observed fields for all '
+                                    + str(len(ready)) + ' readable books in scope: ' + scope['label'] + '.')
+                    else:
+                        verdict = 'FAIL'
+                        evidence = ('Printed label or PDF sheet not observed in pages.json for '
+                                    + str(len(broken)) + '/' + str(len(ready)) + ' readable books: '
+                                    + ', '.join(broken[:4]) + '.')
             elif cid == 'C1-05':
                 stored = read_json(self.root / 'toc.json', {})
                 raw_books = stored.get('books') if isinstance(stored, dict) else None
@@ -497,14 +560,28 @@ class Step1Service:
                 if not source_books:
                     source_books = [dict(book_id=book_id) for book_id in scope['ids']]
                 covered = [b for b in source_books if not b.get('blockers')]
-                verdict = 'PASS' if source_books and len(covered) == len(source_books) else ('PARTIAL' if source_books else 'NOT_RUN')
+                verdict = 'PASS' if source_books and len(covered) == len(source_books) else ('FAIL' if source_books else 'NOT_RUN')
                 evidence = ('Region coverage mapped without blockers for ' + str(len(covered)) + '/'
                             + str(len(source_books)) + ' TOC books.')
             elif cid == 'C1-06':
                 nodes = skeleton.get('nodes') or []
-                kinds = [n for n in nodes if isinstance(n, dict) and (n.get('kind') or n.get('status'))]
-                verdict = 'PASS' if nodes and len(kinds) == len(nodes) else ('NOT_RUN' if not nodes else 'FAIL')
-                evidence = 'Explicit kind/status on ' + str(len(kinds)) + '/' + str(len(nodes)) + ' nodes.'
+                kindless = []
+                for n in nodes:
+                    kind = n.get('kind') if isinstance(n, dict) else None
+                    if not (isinstance(kind, str) and kind.strip()):
+                        kindless.append(str(n.get('id') or '<unnamed>') if isinstance(n, dict) else '<unnamed>')
+                if not nodes:
+                    verdict = 'NOT_RUN'
+                    evidence = 'Skeleton carries no nodes; an explicit kind could not be checked.'
+                elif kindless:
+                    verdict = 'FAIL'
+                    evidence = ('Explicit kind missing on ' + str(len(kindless)) + '/' + str(len(nodes))
+                                + ' nodes; a status value does not substitute for kind: '
+                                + ', '.join(kindless[:6]) + '.')
+                else:
+                    verdict = 'PASS'
+                    evidence = ('Explicit non empty kind present on ' + str(len(nodes)) + '/'
+                                + str(len(nodes)) + ' nodes.')
             elif cid == 'C1-07':
                 def _reason(book):
                     return book.get('error') or book.get('detail') or book.get('reason') or ''
@@ -532,11 +609,51 @@ class Step1Service:
                 evidence = 'Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.'
             elif cid == 'C1-10':
                 legacy = self._legacy()
-                verdict = 'PASS' if legacy else 'NOT_RUN'
-                evidence = 'Legacy references joined: ' + str(len(legacy)) + ' candidate legacy entries.'
+                if not legacy:
+                    verdict = 'NOT_RUN'
+                    evidence = 'No candidate legacy entries; no file join to check.'
+                else:
+                    declared = sorted({str(e.get('source_file') or '').strip() for e in legacy
+                                       if isinstance(e, dict) and str(e.get('source_file') or '').strip()})
+                    missing = [name for name in declared if not self._legacy_source_exists(name)]
+                    if not declared:
+                        verdict = 'NOT_RUN'
+                        evidence = ('Legacy reference join check: ' + str(len(legacy))
+                                    + ' candidate entries declare no source_file; no file join could be verified.')
+                    elif missing:
+                        verdict = 'FAIL'
+                        evidence = ('Legacy reference join: ' + str(len(declared) - len(missing)) + '/'
+                                    + str(len(declared)) + ' declared source files resolve on disk; '
+                                    + 'missing files: ' + ', '.join(missing[:4]) + '.')
+                    else:
+                        verdict = 'PASS'
+                        evidence = ('Legacy reference join: all ' + str(len(declared))
+                                    + ' declared source files resolve on disk for ' + str(len(legacy))
+                                    + ' candidate legacy entries.')
             elif cid == 'C1-11':
-                verdict = 'PASS'
-                evidence = 'Step 2 and Step 3 are HELD (step3_status HELD, acceptance false).'
+                artifact_text = json.dumps(skeleton, ensure_ascii=False, sort_keys=True) if skeleton else ''
+                step2_marker = 'HELD_STEP2' in artifact_text
+                step3_marker = 'HELD_STEP3' in artifact_text
+                step3_status = str(skeleton.get('step3_status') or '').strip()
+                step3_held = step3_status in ('HELD', 'HELD_STEP3')
+                if not artifact_text:
+                    verdict = 'NOT_RUN'
+                    evidence = ('No skeleton artifact content to inspect; looked for HELD_STEP2 and '
+                                'HELD_STEP3 markers and a step3_status.')
+                elif step2_marker and step3_marker and step3_held:
+                    verdict = 'PASS'
+                    evidence = ('HELD_STEP2 and HELD_STEP3 markers are present in the artifact and '
+                                'step3_status is ' + step3_status + '.')
+                else:
+                    verdict = 'FAIL'
+                    absent = []
+                    if not step2_marker:
+                        absent.append('HELD_STEP2 marker')
+                    if not step3_marker:
+                        absent.append('HELD_STEP3 marker')
+                    if not step3_held:
+                        absent.append('step3_status HELD (observed: ' + (step3_status or 'absent') + ')')
+                    evidence = 'Step 2 and Step 3 are not both held; missing: ' + ' and '.join(absent) + '.'
             elif cid == 'C1-12':
                 authored = json.dumps(skeleton, ensure_ascii=False)
                 clean = ('\u2013' not in authored) and ('\u2014' not in authored)

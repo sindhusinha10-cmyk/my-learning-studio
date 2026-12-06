@@ -197,10 +197,8 @@ class Step0Tests(unittest.TestCase):
         image = self.root / 'image-fixture.pdf'
         native_pdf(native, 1)
         scan_pdf(image, 1)
-        page = PdfReader(str(image)).pages[0]
-        page.merge_page(PdfReader(str(native)).pages[0])
-        writer = PdfWriter()
-        writer.add_page(page)
+        writer = PdfWriter(clone_from=str(image))
+        writer.pages[0].merge_page(PdfReader(str(native)).pages[0])
         writer.add_blank_page(width=612, height=792)
         source = self.sources / 'mixed.pdf'
         with source.open('wb') as f:

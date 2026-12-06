@@ -1,11 +1,15 @@
 /* Print-safe styles for step4 book output. JS not required. */
 
+/* Matte Light monochrome palette. The reading surface uses paper #FAF8F5
+   with ink #1E293B; the print block below overrides both to save toner. */
 :root {
-  --fg: #111111;
-  --muted: #444444;
-  --border: #cccccc;
-  --bg: #ffffff;
-  --card: #ffffff;
+  --paper: #FAF8F5;
+  --ink: #1E293B;
+  --fg: #1E293B;
+  --muted: #475569;
+  --border: #CBD5E1;
+  --bg: #FAF8F5;
+  --card: #FAF8F5;
 }
 
 *,
