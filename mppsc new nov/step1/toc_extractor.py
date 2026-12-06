@@ -28,6 +28,10 @@ IGNORED_EXACT = {
     'untitled',
     '000',
     'fm',
+    'part iii',
+    'part ii',
+    'part iv',
+    'a b c d',
     'table of content',
     'table of contents',
     'list of contents',
@@ -134,6 +138,36 @@ def _ignored_title(title):
     return False
 
 
+
+
+GENERIC_CHAPTER_RE = re.compile(r'^Modern India Chapter\s+(\d+)$', re.I)
+
+
+def _enrich_generic_chapters(items):
+    """Give bare chapter headings a descriptive subtitle taken from their own body.
+
+    A heading such as 'Modern India Chapter 2' carries no meaning for a reader or
+    for the review packet. The first real subsection under it in the same book is
+    descriptive content, so it becomes the subtitle. Nothing is invented: when the
+    book offers no subsection, the heading is left exactly as found.
+    """
+    for index, item in enumerate(items):
+        title = ' '.join(str(item.get('title') or '').split())
+        match = GENERIC_CHAPTER_RE.match(title)
+        if not match:
+            continue
+        level = int(item.get('level') or 1)
+        for following in items[index + 1:]:
+            if int(following.get('level') or 1) <= level:
+                break
+            candidate = ' '.join(str(following.get('title') or '').split())
+            if not candidate or GENERIC_CHAPTER_RE.match(candidate) or _ignored_title(candidate):
+                continue
+            if 3 <= len(candidate) <= 120:
+                item['title'] = f'{title}: {candidate}'
+            break
+    return items
+
 def _parse_markdown(text, pages):
     lines = text.splitlines()
     items = []
@@ -196,6 +230,7 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
     pages_payload = read_json(pages_path, {}) if pages_path.is_file() else {}
     pages, pages_total = _page_ledger(pages_payload)
     items, markers = _parse_markdown(text, pages)
+    items = _enrich_generic_chapters(items)
     page_map = front_matter.page_texts(text)
     # A book whose only heading repeats its own title, or that has no heading at
     # all, carries no readable structure. Read its front matter instead of

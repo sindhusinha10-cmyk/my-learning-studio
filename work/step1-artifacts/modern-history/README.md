@@ -1,4 +1,4 @@
-﻿# Step 1 artifacts: Modern History (deterministic, no AI)
+# Step 1 artifacts: Modern History (deterministic, no AI)
 
 Status: PENDING_M4_REVIEW. The Owner Accept TOC gate was not touched and no acceptance was recorded.
 
@@ -32,13 +32,13 @@ The GAP causes differ. Some headings name books with no extracted MD on this hos
 
 | File | SHA-256 | Bytes |
 | :--- | :--- | :--- |
-| toc.json | 16ac5f4f68ce1e10fc79bb04999779d3aa2a3dfbfb805c77e99f7f9028d9870d | 84683 |
-| skeleton.json | 9000b8f9c1a07a138b6f8eca70a8f0f3a80b5c21213c2bb2c75bbac08e2f2915 | 32700 |
-| latest_step1_validation.json | f21d1fbfc58d08f1c890a4c0119c2782384fa26ddf5b3803c8512e0f15508038 | 2009 |
-| latest_step1_testing.json | 03ad99280dca2a19dfaa136d9bfe1a702a1f7db74bd5d056c6372127e5e97189 | 7658 |
-| latest_step1_validation.rollup.json | 822a7951a3f6159b0aa485b2757a43345569789bd11beb6a8ee0737fb1b2d162 | 1966 |
-| latest_step1_testing.rollup.json | 9b971ced695e76369057abf657bec78494d9c790cf6307c5a4676910960a8199 | 777 |
-| review-packet-manifest.json | db5eb24fbaa9df0df2cc36da15a293e84946bdf23bcfbc344db0cf04632ffc90 | 1229 |
+| toc.json | 90b89c40a83e46cf1d47edba943979cfbeb1001563d01f5574859ace8645335f | 84683 |
+| skeleton.json | b2630b4963253dd8a941d0cc96132a03e4da498bcc96ad3c587665a3211d6e02 | 32682 |
+| latest_step1_validation.json | 454eeb1aa973a6899184ea406f0ff0a75a4bbe1e9bb76e64195a6da4dd8659bf | 3801 |
+| latest_step1_testing.json | 3c6e0fc4e35927e508750bc5c01917742f7aae8d706172b63f39bc5d24c3fefa | 8735 |
+| latest_step1_validation.rollup.json | 31930450212e92c9a33d8b55d6a3f755e049986e97e08f2ec326b3d9c1a61de1 | 1910 |
+| latest_step1_testing.rollup.json | 9f0fbcbe1ecfde16839157bbdd3a2d8e7d61ff1ea755bf953ded843f1e1ee192 | 724 |
+| review-packet-manifest.json | e7988d400906dd708e118a9130aa0e5fb20e112aa8872cd7739a1c75ed54919d | 1229 |
 | coverage.md | 2c763ce16328ae840b778a73d32ab014f707c462876fff7464bf9d0fd438f796 | 437 |
 | GAPS.md | eb02d75def44b7f72a7218b5f083bdcfeedb4645c4c2b8134ca126ed6884c36a | 1089 |
 
@@ -48,8 +48,7 @@ From the repository root on a host that holds the Step 0 runs:
 
 ```
 python mppsc new nov/runtime/testing/_step1_build.py
-python work/step1-artifacts/tools/finalize.py
+python mppsc new nov/runtime/testing/_step1_persist.py
 ```
 
 The scripts call step1/service.py build, export, validate and test with include_ai=False.
-

@@ -7,7 +7,7 @@
     "passed": 1,
     "total": 1
   },
-  "generated_at": "2026-12-06T18:32:40Z",
+  "generated_at": "2026-12-06T20:05:18Z",
   "kind": "testing",
   "ok": true,
   "schema_version": "step1.testing.rollup.v1",
@@ -23,9 +23,9 @@
         "test_files_run": 5
       },
       "duration_ms": null,
-      "generated_at": null,
+      "generated_at": "2026-12-06T20:05:18Z",
       "ok": true,
-      "report_path": "runtime/step1/validation_reports/modern-history/latest_step1_testing.json",
+      "report_path": null,
       "status": "PASSED",
       "subject": "Modern History"
     }

@@ -50,7 +50,7 @@
     "passed": 1,
     "total": 1
   },
-  "generated_at": "2026-12-06T18:32:40Z",
+  "generated_at": "2026-12-06T20:05:18Z",
   "kind": "validation",
   "ok": true,
   "schema_version": "step1.validation.rollup.v1",
@@ -68,9 +68,9 @@
         "toc_rows": 40
       },
       "duration_ms": null,
-      "generated_at": null,
+      "generated_at": "2026-12-06T20:05:17Z",
       "ok": true,
-      "report_path": "runtime/step1/validation_reports/modern-history/latest_step1_validation.json",
+      "report_path": null,
       "status": "PASSED",
       "subject": "Modern History"
     }

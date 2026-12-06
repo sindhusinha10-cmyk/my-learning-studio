@@ -260,7 +260,7 @@
       "unparsed_page_count": 0
     }
   ],
-  "evidence_sha256": "ff19e9d0f1e386049278c6e321a90118597b7d0f49aacc08f4a6f29cfc97287f",
+  "evidence_sha256": "2f79a6a7407f1f281c0bb96b29f75d6c9bcf5fbc3f1337a8b3635fb8b6c44609",
   "gaps": [
     {
       "book_id": "1d687c3be4f438bbd85f41f4",
@@ -368,7 +368,7 @@
       "sheet": null
     }
   ],
-  "generated_at": "2026-12-06T18:18:33Z",
+  "generated_at": "2026-12-06T20:04:26Z",
   "schema_version": "step1.toc.v1",
   "sheets": [
     {

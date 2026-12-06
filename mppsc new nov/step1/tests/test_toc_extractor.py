@@ -56,6 +56,30 @@ def test_levels_ranges_and_stable_output(tmp_path):
     assert first['evidence_sha256']
 
 
+
+
+def test_boilerplate_part_and_letter_rows_are_ignored(tmp_path):
+    md, pages = _book(tmp_path, markdown=(
+        '# PART III\n'
+        '# A B C D\n'
+        '# Chapter One\n'
+    ), pages={'page_count': 1, 'pages': [{'page': 1}]})
+    toc = tx.extract_book(md, pages, 'b1', 'Book', generated_at=FIXED)
+    titles = [item['title'] for item in toc['toc']]
+    assert titles == ['Chapter One']
+
+
+def test_generic_chapter_gets_subtitle_from_its_own_body(tmp_path):
+    md, pages = _book(tmp_path, markdown=(
+        '# Modern India Chapter 2\n'
+        '## Major Approaches to Modern Indian History\n'
+        'body text\n'
+    ), pages={'page_count': 1, 'pages': [{'page': 1}]})
+    toc = tx.extract_book(md, pages, 'b1', 'Book', generated_at=FIXED)
+    titles = [item['title'] for item in toc['toc']]
+    assert titles[0] == 'Modern India Chapter 2: Major Approaches to Modern Indian History'
+
+
 def test_four_levels_and_deeper_headings_are_clamped(tmp_path):
     markdown = (
         '## PDF sheet 1\n'
