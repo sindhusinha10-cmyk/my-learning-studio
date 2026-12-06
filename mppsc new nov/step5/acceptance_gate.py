@@ -9,6 +9,11 @@ Inputs (relative to root_dir, which is the directory that contains runtime/):
   runtime/step5/manifest.json          {relative_path: sha256}
   runtime/step3/checker_results.json   all checkers must have ok=true
   runtime/step5/owner_acceptance.json  {status, artifact_sha256, signed_by, signed_at}
+  runtime/reports/subjects/<subject>/<step>/<pillar>.json
+                                       validation and testing for Steps 0 to 4, read
+                                       through step0/subject_reports.py; per pillar
+                                       fallback to the legacy tree
+                                       runtime/<step>/validation_reports/<subject>/
 
 Output:
   runtime/step5/verdict.json
@@ -39,80 +44,145 @@ BOOK_REL = "runtime/step4/book.html"
 # Amendment 001: every subject must carry deterministic validation and testing
 # reports for Steps 0 to 4. Gate state is never taken from AI advisory output.
 SUBJECT_STEPS = ("step0", "step1", "step2", "step3", "step4")
+SUBJECT_KINDS = ("validation", "testing")
 SUBJECT_PASS = "PASSED"
+SLUG_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+
+STEP0_DIR = Path(__file__).resolve().parent.parent / "step0"
 
 
-def _subject_rel(step: str, kind: str) -> str:
-    if step == "step0":
-        return "runtime/validation_reports/latest_step0_%s.json" % kind
-    return "runtime/%s/latest_%s_%s.json" % (step, step, kind)
+def _subject_reports_module():
+    """The one reader of the canonical report tree, step0/subject_reports.py."""
+    if str(STEP0_DIR) not in sys.path:
+        sys.path.insert(0, str(STEP0_DIR))
+    import subject_reports
+    return subject_reports
 
 
-def _check_subject_reports(root: Path) -> tuple[dict, list[str]]:
-    """Fail closed unless every discovered subject passes Steps 0 to 4."""
-    reasons: list[str] = []
-    step_status: dict[str, dict] = {}
-    discovered: set[str] = set()
+def _rel(root: Path, path: Path) -> str:
+    try:
+        return path.relative_to(root).as_posix()
+    except ValueError:
+        return path.as_posix()
 
-    for step in SUBJECT_STEPS:
-        for kind in ("validation", "testing"):
-            rel = _subject_rel(step, kind)
-            data, err = _load_json(root / rel)
-            if err is not None or not isinstance(data, dict):
-                reasons.append(f"subject rollup {rel} {err or 'is not an object'}")
-                step_status.setdefault(step, {})[kind] = {"status": "MISSING"}
-                continue
-            status = str(data.get("status") or "NOT_RUN")
-            subjects = data.get("subjects") if isinstance(data.get("subjects"), dict) else {}
-            step_status.setdefault(step, {})[kind] = {
-                "status": status,
-                "ok": bool(data.get("ok")),
-                "subjects": {slug: (entry or {}).get("status") for slug, entry in subjects.items()},
-            }
-            if not data.get("ok") or status != SUBJECT_PASS:
-                reasons.append(f"subject rollup {rel} status {status}")
-            if not subjects:
-                reasons.append(f"subject rollup {rel} has no subject reports")
-            for slug in subjects:
-                if re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(slug)):
-                    discovered.add(str(slug))
 
-    for step in SUBJECT_STEPS:
-        base = root / "runtime" / step / "validation_reports"
+def _discover_subjects(sr, root: Path, reasons: list[str]) -> set[str]:
+    """Subjects named by the canonical tree, plus any only the legacy tree still holds.
+
+    A directory whose name is not already a canonical slug is a named reason, never
+    silently skipped, so a report cannot hide under an alias or a malformed name.
+    """
+    discovered: set[str] = set(sr.read_index(root).keys())
+    bases = [("canonical", sr.reports_root(root) / "subjects")]
+    home = sr.runtime_home(root)
+    bases += [(step, home / step / "validation_reports") for step in SUBJECT_STEPS]
+    for label, base in bases:
         if not base.is_dir():
             continue
         for child in sorted(base.iterdir()):
             if not child.is_dir():
                 continue
-            slug = child.name
-            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
-                reasons.append(f"invalid subject report directory: {step}/{slug}")
+            name = child.name
+            try:
+                slug = sr.sanitize_slug(name)
+            except sr.SubjectError:
+                slug = None
+            if slug is None or slug != name or not SLUG_RE.fullmatch(name):
+                reasons.append(f"invalid subject report directory: {label}/{name}")
                 continue
-            discovered.add(slug)
+            if label == "canonical":
+                has_pillar = any((child / step / (kind + ".json")).is_file()
+                                 for step in SUBJECT_STEPS for kind in SUBJECT_KINDS)
+            else:
+                has_pillar = any((child / ("latest_%s_%s.json" % (label, kind))).is_file()
+                                 for kind in SUBJECT_KINDS)
+            if has_pillar:
+                discovered.add(slug)
+    return discovered
 
+
+def _read_pillar(sr, root: Path, step: str, kind: str, slug: str) -> tuple[str, str, str | None]:
+    """Return (status, source, reason) for one pillar. Canonical first, legacy per pillar.
+
+    A canonical file that exists but cannot be read is a failure in its own right; it
+    never falls back to an older legacy copy that might still say PASSED.
+    """
+    canonical = sr.report_path(root, step, kind, slug)
+    legacy = sr.legacy_report_path(root, step, kind, slug)
+    if canonical.is_file():
+        raw, err = _load_json(canonical)
+        if err is not None or not isinstance(raw, dict):
+            return "UNREADABLE", "canonical", (
+                f"subject {slug} {step} {kind} report unreadable: {_rel(root, canonical)}")
+        if not raw.get("report_sha256"):
+            return "UNSIGNED", "canonical", (
+                f"subject {slug} {step} {kind} report has no report_sha256: "
+                f"{_rel(root, canonical)}")
+        source = "canonical"
+    elif legacy.is_file():
+        raw, err = _load_json(legacy)
+        if err is not None or not isinstance(raw, dict):
+            return "UNREADABLE", "legacy", (
+                f"subject {slug} {step} {kind} report unreadable: {_rel(root, legacy)}")
+        source = "legacy"
+    else:
+        return "MISSING", "none", (
+            f"missing subject report {slug} {step} {kind}: "
+            f"{_rel(root, canonical)} (legacy {_rel(root, legacy)})")
+
+    data = sr.read_report(root, step, kind, slug)
+    if not isinstance(data, dict):
+        return "UNREADABLE", source, f"subject {slug} {step} {kind} report unreadable"
+    status = str(data.get("status") or "NOT_RUN")
+    if data.get("tampered"):
+        return status, source, (
+            f"subject {slug} {step} {kind} report tampered: body does not match report_sha256")
+    if status != SUBJECT_PASS or data.get("ok") is False:
+        return status, source, f"subject {slug} {step} {kind} status {status}"
+    return status, source, None
+
+
+def _check_subject_reports(root: Path) -> tuple[dict, list[str]]:
+    """Fail closed unless every discovered subject passes Steps 0 to 4.
+
+    Subjects and pillars are read through subject_reports (canonical tree under
+    runtime/reports/subjects), falling back per pillar to the pre canonical
+    runtime/<step>/validation_reports tree so an existing install keeps working.
+    """
+    reasons: list[str] = []
+    try:
+        sr = _subject_reports_module()
+    except Exception as exc:  # an unreadable reader is a reason, never a pass
+        reasons.append(f"subject report reader unavailable: {exc}")
+        return {"steps": {}, "subjects": {}, "sources": {}, "discovered": []}, reasons
+
+    discovered = _discover_subjects(sr, root, reasons)
     if not discovered:
         reasons.append("no subject-scoped validation/testing reports found")
 
     subject_detail: dict[str, dict] = {}
+    source_detail: dict[str, dict] = {}
+    step_status: dict[str, dict] = {}
     for slug in sorted(discovered):
-        entry = {}
+        entry: dict[str, dict] = {}
+        sources: dict[str, dict] = {}
         for step in SUBJECT_STEPS:
-            step_entry = {}
-            for kind in ("validation", "testing"):
-                rel = "runtime/%s/validation_reports/%s/latest_%s_%s.json" % (step, slug, step, kind)
-                data, err = _load_json(root / rel)
-                if err is not None or not isinstance(data, dict):
-                    step_entry[kind] = "MISSING"
-                    reasons.append(f"missing subject report {rel}")
-                    continue
-                status = str((data or {}).get("status") or "NOT_RUN")
-                step_entry[kind] = status
-                if status != SUBJECT_PASS:
-                    reasons.append(f"subject {slug} {step} {kind} status {status}")
-            entry[step] = step_entry
+            for kind in SUBJECT_KINDS:
+                status, source, reason = _read_pillar(sr, root, step, kind, slug)
+                entry.setdefault(step, {})[kind] = status
+                sources.setdefault(step, {})[kind] = source
+                if reason:
+                    reasons.append(reason)
+                roll = step_status.setdefault(step, {}).setdefault(
+                    kind, {"status": SUBJECT_PASS, "ok": True, "subjects": {}})
+                roll["subjects"][slug] = status
+                if status != SUBJECT_PASS or reason:
+                    roll["ok"] = False
+                    roll["status"] = status if roll["status"] == SUBJECT_PASS else roll["status"]
         subject_detail[slug] = entry
+        source_detail[slug] = sources
 
-    detail = {"steps": step_status, "subjects": subject_detail,
+    detail = {"steps": step_status, "subjects": subject_detail, "sources": source_detail,
               "discovered": sorted(discovered)}
     return detail, reasons
 
