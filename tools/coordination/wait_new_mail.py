@@ -43,7 +43,7 @@ def main() -> int:
     def emit(event):
         event['at'] = now()
         events.append(event)
-        line = json.dumps(event, ensure_ascii=False)
+        line = json.dumps(event, ensure_ascii=True)
         print(line, flush=True)
         if log_path:
             log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -61,7 +61,7 @@ def main() -> int:
                             for mail in fresh]))
         if fresh:
             emit(dict(event='received', cycle=index, count=len(fresh)))
-            print('RECEIVED ' + json.dumps(fresh, ensure_ascii=False))
+            print('RECEIVED ' + json.dumps(fresh, ensure_ascii=True))
             return 0
 
     emit(dict(event='manual_resume_required', cycles=args.cycles))
