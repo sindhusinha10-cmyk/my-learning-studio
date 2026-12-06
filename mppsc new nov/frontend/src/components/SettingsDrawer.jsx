@@ -94,7 +94,7 @@ export default function SettingsDrawer({ open, mode = 'ai', onClose }) {
     try {
       const payload = unlockMode === 'passphrase'
         ? { passphrase: pass }
-        : { slot_id: slotId, slot_answer: slotAnswer };
+        : { slot_id: slotId || questions[0]?.slot_id || 'q1', slot_answer: slotAnswer };
       const res = await api.post('/api/vault/unlock', payload);
       setPass('');
       setSlotAnswer('');
