@@ -2,7 +2,9 @@
 
 Status: PENDING_M4_REVIEW. The Owner Accept TOC gate was not touched and no acceptance was recorded.
 
-Built on 2026-12-06 from the Step 0 extraction runs present on this host. Only 10 of the 26 Modern History books carry book.md and pages.json here, so the TOC covers those 10 and 15 skeleton nodes stay GAP. The AVD host holds the full 227 MD set; a rebuild there will widen coverage.
+Built on 2026-12-06 from the Step 0 extraction runs present on this host. Only 10 of the 26 Modern History books carry book.md and pages.json here, so the TOC covers those 10 and 15 headings stay GAP.
+
+The GAP causes differ. Some headings name books with no extracted MD on this host (for example Themes in Indian History Part 3, Class 8th NCERT, Spectrum by Rajiv Ahir). Others name books that are already in the build but the extractor found no concrete page range for them (for example 14.TheRevoltof1857, 12.NewspapersandJournals, 13.reformers, Spectrum_Short_Notes, and the Hindi headings from MP CURRENT AFFAIRS 2023). Independent validation found 12 of the 15 GAP headings name sources already in the set, so an AVD rebuild must not be assumed to close them.
 
 ## Provenance
 
@@ -32,10 +34,10 @@ Built on 2026-12-06 from the Step 0 extraction runs present on this host. Only 1
 | :--- | :--- | :--- |
 | toc.json | 16ac5f4f68ce1e10fc79bb04999779d3aa2a3dfbfb805c77e99f7f9028d9870d | 84683 |
 | skeleton.json | 9000b8f9c1a07a138b6f8eca70a8f0f3a80b5c21213c2bb2c75bbac08e2f2915 | 32700 |
-| latest_step1_validation.json | 930306f3a29a5d70d1b75362778ab9515af9b87e28982bf071c3f43e7a6bfab4 | 1760 |
-| latest_step1_testing.json | a86b08eb254557706aa88bf46e3ec99996e9c10078ffef4d96833b8a095807a8 | 6912 |
-| latest_step1_validation.rollup.json | b9983e0f07ce92a91a5c990cec3ddb5d9d0f1be0d34478550d99bc38edf43cde | 1966 |
-| latest_step1_testing.rollup.json | 3e4b26f9162de91d24bd04c6f390c2295b3394ddfa14032f40f6dbdeef654196 | 701 |
+| latest_step1_validation.json | 10b948a6239fdb0ef423215c2c163dbc791609be0564ef3b2a6ab0680b5db8fd | 2787 |
+| latest_step1_testing.json | 79aa22ceb02784dffedb19c5593e00dcc4238a3d1cd3aeb0b8e57fa59139a899 | 1915 |
+| latest_step1_validation.rollup.json | 51397fe81cecb5f5d0116448dc30cc174b6553ce4a4160630651fe4a410e40a4 | 1984 |
+| latest_step1_testing.rollup.json | 48ab6bcd49294b8cf3cc1dca472e1fa0b29e1803b4ea157eb2011d3eb924c768 | 795 |
 | review-packet-manifest.json | db5eb24fbaa9df0df2cc36da15a293e84946bdf23bcfbc344db0cf04632ffc90 | 1229 |
 | coverage.md | 2c763ce16328ae840b778a73d32ab014f707c462876fff7464bf9d0fd438f796 | 437 |
 | GAPS.md | eb02d75def44b7f72a7218b5f083bdcfeedb4645c4c2b8134ca126ed6884c36a | 1089 |

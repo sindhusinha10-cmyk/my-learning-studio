@@ -7,7 +7,7 @@
     "passed": 1,
     "total": 1
   },
-  "generated_at": "2026-12-06T18:19:52Z",
+  "generated_at": "2026-12-06T18:26:03Z",
   "kind": "testing",
   "ok": true,
   "schema_version": "step1.testing.rollup.v1",
@@ -18,10 +18,12 @@
     "modern-history": {
       "counts": {
         "failed_files": 0,
-        "test_files": 5
+        "full_dir_tests_passed": 60,
+        "test_files_present": 9,
+        "test_files_run": 5
       },
       "duration_ms": null,
-      "generated_at": null,
+      "generated_at": "2026-12-06T18:19:52Z",
       "ok": true,
       "report_path": "runtime/step1/validation_reports/modern-history/latest_step1_testing.json",
       "status": "PASSED",

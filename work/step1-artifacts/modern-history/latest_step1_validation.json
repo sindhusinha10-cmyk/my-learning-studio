@@ -1,41 +1,47 @@
 {
   "acceptance_status": "PENDING_M4_REVIEW",
-  "checked_at": "2026-12-06T18:18:43Z",
   "checks": [
     {
       "check": "toc_nodes_complete",
       "detail": "All 40 TOC nodes have id and title",
-      "ok": true
+      "ok": true,
+      "subject": "modern-history"
     },
     {
       "check": "skeleton_nodes_complete",
       "detail": "All 60 skeleton nodes have id, title, and level",
-      "ok": true
+      "ok": true,
+      "subject": "modern-history"
     },
     {
       "check": "duplicate_node_ids",
       "detail": "No duplicate node IDs",
-      "ok": true
+      "ok": true,
+      "subject": "modern-history"
     },
     {
       "check": "p0_blockers",
       "detail": "No P0 encrypted blockers",
-      "ok": true
+      "ok": true,
+      "subject": "modern-history"
     },
     {
       "check": "gap_coverage",
       "detail": "15 skeleton gaps documented (not a validation failure)",
-      "ok": true
+      "ok": true,
+      "subject": "modern-history"
     },
     {
       "check": "coverage_map",
       "detail": "Coverage: 25/60 nodes (41.7%)",
-      "ok": true
+      "ok": true,
+      "subject": "modern-history"
     },
     {
       "check": "forbidden_dashes",
       "detail": "No forbidden dashes (U+2013/U+2014) in skeleton",
-      "ok": true
+      "ok": true,
+      "subject": "modern-history"
     }
   ],
   "counts": {
@@ -46,17 +52,37 @@
     "skeleton_nodes": 60,
     "toc_rows": 40
   },
+  "generated_at": "2026-12-06T18:19:52Z",
   "kind": "validation",
   "limitations": [
     "10 of 26 Modern History books carry book.md and pages.json on this host; the other 16 have no extracted artifact here",
-    "15 skeleton nodes remain GAP because their source books are not in the built set",
+    "15 skeleton headings remain GAP. For some the source book has no extracted MD on this host; for others the extractor found no concrete page range even though the book is in the built set. Independent validation confirmed 12 of the 15 name sources that are already in the build, so an AVD rebuild must not be assumed to close them",
     "Owner Accept TOC stays PENDING_M4_REVIEW by instruction"
   ],
   "ok": true,
   "report_path": "runtime/step1/validation_reports/modern-history/latest_step1_validation.json",
-  "schema_version": "step1.validation.v1",
+  "schema_version": "step1.validation.rollup.v1",
   "status": "PASSED",
   "step": "step1",
   "subject": "Modern History",
-  "subject_slug": "modern-history"
+  "subject_count": 1,
+  "subject_slug": "modern-history",
+  "subjects": {
+    "modern-history": {
+      "counts": {
+        "books_in_subject": 26,
+        "books_with_md": 10,
+        "coverage_nodes": 25,
+        "gaps": 15,
+        "skeleton_nodes": 60,
+        "toc_rows": 40
+      },
+      "duration_ms": null,
+      "generated_at": null,
+      "ok": true,
+      "report_path": "runtime/step1/validation_reports/modern-history/latest_step1_validation.json",
+      "status": "PASSED",
+      "subject": "Modern History"
+    }
+  }
 }
