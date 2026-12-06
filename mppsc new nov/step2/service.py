@@ -613,6 +613,17 @@ class Step2Service:
         """Return the C2-01..C2-12 checklist records for a book (public API)."""
         return self._c2_checklist(book_id)
 
+    def skeleton_nodes(self) -> list:
+        """Return the accepted Step 1 nodes, or an empty list when none is there."""
+        for relative in STATION1_CANDIDATES:
+            candidate = self.root / relative
+            if candidate.is_file():
+                skeleton = load_skeleton(candidate.parent)
+                if isinstance(skeleton, dict):
+                    return skeleton.get('nodes') or []
+                return []
+        return []
+
     def get_tree(self, book_id: str) -> dict:
         """Return accepted nodes with coverage badges and gap IDs."""
         self._validate_book_id(book_id)

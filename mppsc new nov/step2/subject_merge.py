@@ -110,6 +110,43 @@ def _merge_nodes(rows):
     return [nodes[node_id] for node_id in order]
 
 
+def _skeleton_nodes(skeleton_nodes, placements, claims, merged_nodes=None):
+    """Join the accepted skeleton to the merged placements.
+
+    The per-book register carries no node list of its own, so a merge that only
+    unions the registers reports zero chapters and Step 3 has nothing to write.
+    Each consolidated node is carried here with its coverage taken from the
+    placements and claims that were actually recorded for it.
+    """
+    existing = {str(node.get('id') or ''): node for node in (merged_nodes or []) if isinstance(node, dict)}
+    covered = {str(item.get('node_id')) for item in placements if item.get('node_id')}
+    covered |= {str(item.get('node_id')) for item in claims if item.get('node_id')}
+    books_by_node = {}
+    for item in placements:
+        node_id = str(item.get('node_id') or '')
+        if node_id:
+            books_by_node.setdefault(node_id, set()).add(str(item.get('book_id') or ''))
+    rows = []
+    for item in skeleton_nodes or []:
+        if not isinstance(item, dict):
+            continue
+        node_id = str(item.get('id') or item.get('node_id') or '')
+        if not node_id:
+            continue
+        row = dict(item)
+        row['id'] = node_id
+        row['status'] = 'COVERED' if node_id in covered else 'GAP'
+        books = sorted(book for book in books_by_node.get(node_id, set()) if book)
+        if books:
+            row['books'] = books
+        prior = existing.get(node_id) or {}
+        for counter in ('placement_count', 'claim_count', 'conflict_count', 'omission_count'):
+            if isinstance(prior.get(counter), int):
+                row[counter] = prior[counter]
+        rows.append(row)
+    return rows
+
+
 def _merge_mentions(rows):
     merged = {}
     for _book_id, item in rows:
@@ -145,7 +182,7 @@ def _merge_books(rows):
     return merged
 
 
-def merge_books(book_ids, books_dir, acceptance=None):
+def merge_books(book_ids, books_dir, acceptance=None, nodes=None):
     """Merge the our_data.json registers of book_ids into one subject register.
 
     Returns the merged payload. Raises SubjectMergeError when no book has a
@@ -204,6 +241,9 @@ def merge_books(book_ids, books_dir, acceptance=None):
             if isinstance(data.get('step1'), dict) and data['step1']:
                 payload['step1'] = dict(data['step1'])
                 break
+    if nodes:
+        payload['nodes'] = _skeleton_nodes(nodes, payload['placements'], payload['claims'],
+                                           _merge_nodes(rows_for('nodes')))
     payload['counts'] = {
         'total_books': len(payload['book_ids']),
         'total_books_missing': len(missing),

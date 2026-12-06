@@ -182,6 +182,40 @@ def _scrub_dashes(val):
     return str(val or '').replace('\u2014', '-').replace('\u2013', '-')
 
 
+def _step2_register_path(book_id):
+    """Step 2 register for one book, or for the merged subject when asked."""
+    if str(book_id) == 'subject':
+        return PROJECT / 'runtime' / 'step2' / 'subject' / 'our_data.json'
+    return PROJECT / 'runtime' / 'step2' / 'books' / str(book_id) / 'our_data.json'
+
+
+def _subject_chapters(our_data, chapters, book_id='subject'):
+    """Give every consolidated node a chapter, gap nodes included and labelled."""
+    produced = {str(chapter.get('chapter_id') or '') for chapter in chapters}
+    gap_chapters = []
+    for node in our_data.get('nodes') or []:
+        if not isinstance(node, dict):
+            continue
+        node_id = str(node.get('id') or '')
+        chapter_id = re.sub(r'[^a-zA-Z0-9_-]', '_', node_id)
+        if not chapter_id or chapter_id in produced:
+            continue
+        title = _scrub_dashes(str(node.get('title') or node_id))
+        produced.add(chapter_id)
+        gap_chapters.append({
+            'chapter_id': chapter_id,
+            'title': title,
+            'node_id': node_id,
+            'sections': [{
+                'type': 'text',
+                'content': _scrub_dashes(
+                    'This consolidated topic has no recorded passage in the accepted corpus.'
+                    ' It is listed here so the gap stays visible instead of being dropped.'),
+            }],
+        })
+    return list(chapters) + gap_chapters
+
+
 def _chapters_from_our_data(our_data, book_id=''):
     if isinstance(our_data, dict) and isinstance(our_data.get('chapters'), list) and our_data['chapters']:
         return our_data['chapters']
@@ -2815,7 +2849,8 @@ def build_handler(store):
                         svc._require_gate()
                         acceptance = svc._load_acceptance() or {}
                         payload = subject_merge_mod.merge_books(
-                            [str(item) for item in merge_ids], svc.books_dir, acceptance=acceptance)
+                            [str(item) for item in merge_ids], svc.books_dir, acceptance=acceptance,
+                            nodes=svc.skeleton_nodes())
                         subject_merge_mod.write_subject(
                             payload, svc.runtime / 'subject' / 'our_data.json')
                         log_event(RUNTIME, 'step2_build', 'step2_merge_subject', 'PASS', {
@@ -2883,11 +2918,15 @@ def build_handler(store):
                     if chapter_data is None and book_id:
                         if not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', str(book_id)):
                             return self.output(400, {'error': 'Invalid book_id'})
-                        our_path = PROJECT / 'runtime' / 'step2' / 'books' / str(book_id) / 'our_data.json'
+                        our_path = _step2_register_path(str(book_id))
                         if not our_path.is_file():
                             return self.output(400, {'error': 'Run Step 2 deterministic build first (our_data.json not found).'})
                         our_data = json.loads(our_path.read_text(encoding='utf-8'))
                         chapter_data = _chapters_from_our_data(our_data, book_id=str(book_id))
+                        if str(book_id) == 'subject' and isinstance(our_data.get('nodes'), list):
+                            # The merged subject register knows its consolidated nodes, so a
+                            # node without placements still becomes a named chapter.
+                            chapter_data = _subject_chapters(our_data, chapter_data, str(book_id))
                     if chapter_data is None:
                         return self.output(400, {'error': 'Provide book_id or chapter_data'})
                     out_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
@@ -2986,11 +3025,13 @@ def build_handler(store):
                     if chapter_data is None and book_id:
                         if not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', str(book_id)):
                             return self.output(400, {'error': 'Invalid book_id'})
-                        our_path = PROJECT / 'runtime' / 'step2' / 'books' / str(book_id) / 'our_data.json'
+                        our_path = _step2_register_path(str(book_id))
                         if not our_path.is_file():
                             return self.output(400, {'error': 'Run Step 2 deterministic build first (our_data.json not found).'})
                         our_data = json.loads(our_path.read_text(encoding='utf-8'))
                         chapter_data = _chapters_from_our_data(our_data, book_id=str(book_id))
+                        if str(book_id) == 'subject' and isinstance(our_data.get('nodes'), list):
+                            chapter_data = _subject_chapters(our_data, chapter_data, str(book_id))
                     if chapter_data is None:
                         return self.output(400, {'error': 'Provide book_id or chapter_data'})
                     

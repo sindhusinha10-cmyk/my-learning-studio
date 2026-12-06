@@ -41,14 +41,19 @@ DATE_PATTERNS = [
     re.compile(r'\b(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})\b'),
     re.compile(r'\b(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(\d{4})\b'),
     re.compile(r'\b(' + '|'.join(MONTHS) + r')\s+(\d{4})\b'),
-    re.compile(r'\b(19\d{2}|20\d{2})\b'),
+    # A bare year is a date, including the pre-1900 years these books discuss, so
+    # 1757 is compared as a date and not as a plain number.
+    re.compile(r'\b(1[0-9]{3}|20\d{2})\b'),
 ]
 
 # Two or more capitalized words on a single line, e.g. "Madhya Pradesh".
 # Single capitalized words (sentence starters, month names) are excluded to
 # keep the index deterministic and low-noise. Spaces only (no newlines) so a
 # name never spans line breaks.
-NAME_PATTERN = re.compile(r'\b[A-Z][a-z]+(?: +[A-Z][a-z]+)+')
+# A lowercase connector may sit inside a name ("Battle of Plassey", "Capture of
+# Delhi"), otherwise the two-word rule would miss the most common entity form in
+# these books.
+NAME_PATTERN = re.compile(r'\b[A-Z][a-z]+(?:(?: +)(?:of|the|and|in|de|van|bin) +[A-Z][a-z]+| +[A-Z][a-z]+)+')
 
 NUMBER_PATTERN = re.compile(r'\b\d+(?:\.\d+)?\b')
 
@@ -118,19 +123,30 @@ def _covered_node_entries(skeleton: dict) -> list:
                 'level': level,
                 'sheet_start': start,
                 'sheet_end': end,
+                'book_id': str(entry.get('book_id') or ''),
             })
     return entries
 
 
-def _deepest_covering_node(sheet_start: int, sheet_end: int, entries: list) -> str:
+def _deepest_covering_node(sheet_start: int, sheet_end: int, entries: list, book_id: str = '') -> str:
     """Return the deepest (max level) COVERED node id covering the range.
+
+    Sheet numbers are only meaningful inside one book, so a passage is compared
+    with the ranges recorded for its own book. Without that filter the wide ranges
+    of one book swallowed the passages of every other book and a whole subject
+    collapsed into a handful of nodes.
 
     Ties resolve to the first entry in skeleton order. Returns '' when no
     COVERED node covers the range.
     """
     best = None
     for entry in entries:
-        if entry['sheet_start'] <= sheet_start and sheet_end <= entry['sheet_end']:
+        if book_id and entry.get('book_id') and entry['book_id'] != book_id:
+            continue
+        # A block belongs to the node under its first sheet. Requiring the whole
+        # block to sit inside one node dropped every block that crossed a page
+        # boundary, which left most accepted nodes without any passage.
+        if entry['sheet_start'] <= sheet_start <= entry['sheet_end']:
             if best is None or entry['level'] > best['level']:
                 best = entry
     return best['node_id'] if best is not None else ''
@@ -164,7 +180,8 @@ def map_blocks_to_nodes(passages: list[dict], skeleton: dict) -> dict:
         if sheet_start is None or sheet_end is None:
             node_map[block_id] = ''
             continue
-        node_map[block_id] = _deepest_covering_node(sheet_start, sheet_end, entries)
+        book_id = str(passage.get('book_id') or passage.get('source_id') or '')
+        node_map[block_id] = _deepest_covering_node(sheet_start, sheet_end, entries, book_id)
     return node_map
 
 
@@ -322,47 +339,74 @@ def build_figure_refs(passages: list[dict]) -> list[dict]:
     return figures
 
 
+def _value_key(mention_text):
+    """Normalise a date or number mention so 1,857 and 1857 compare equal."""
+    return re.sub(r'[^0-9a-z]', '', str(mention_text or '').lower())
+
+
 def detect_conflicts(claims: list[dict]) -> list[dict]:
     """Detect conflicting claims without choosing a winner.
 
-    Two claims conflict when they mention the same entity (same normalized
-    mention text) but have different text_hash values. Each conflict records
-    both readings: conflict_id, claim_id_1, claim_id_2, conflicting_field,
-    value_1, value_2, page_1, page_2.
+    Two claims conflict when, inside the same skeleton node, they name the same
+    entity and give it different values (a date or a number). Naming the same
+    entity in two different sentences is agreement about the subject, not a
+    conflict, so nothing is reported for it. Without the node and value limits a
+    single book produced hundreds of thousands of meaningless pairs, because every
+    claim that mentioned a common name was paired with every other one.
+
+    Each conflict records both readings: conflict_id, claim_id_1, claim_id_2,
+    conflicting_field, value_1, value_2, entity, page_1, page_2.
     """
-    groups = {}
+    by_node = {}
     for claim in claims:
         claim_id = claim.get('claim_id', '')
-        text_hash = claim.get('text_hash')
-        page = claim.get('page')
-        for mention_type, mention_text, start, end in _extract_mentions(claim.get('text_span', '')):
-            norm = mention_text.strip().lower()
-            key = (mention_type, norm)
-            groups.setdefault(key, []).append({
-                'claim_id': claim_id,
-                'mention_text': mention_text,
-                'text_hash': text_hash,
-                'page': page,
-                'char_start': start,
-            })
+        node_id = str(claim.get('node_id') or '')
+        mentions = _extract_mentions(claim.get('text_span', ''))
+        names = {}
+        values = {}
+        for mention_type, mention_text, start, end in mentions:
+            if mention_type == 'name':
+                names[mention_text.strip().lower()] = mention_text
+            elif mention_type in ('date', 'number'):
+                key = _value_key(mention_text)
+                if key:
+                    values[key] = (mention_type, mention_text)
+        if not names or not values:
+            continue
+        entry = {'claim_id': claim_id, 'page': claim.get('page'), 'values': values}
+        for norm in sorted(names):
+            by_node.setdefault((node_id, norm), []).append(dict(entry, entity=names[norm]))
 
     conflicts = []
-    for key, members in groups.items():
-        members.sort(key=lambda item: (str(item['claim_id']), item['char_start']))
-        mention_type = key[0]
+    seen = set()
+    for (node_id, norm), members in by_node.items():
+        if len(members) < 2 or len(members) > 24:
+            continue
+        members.sort(key=lambda item: (str(item['claim_id']),))
         for i in range(len(members)):
             for j in range(i + 1, len(members)):
                 first = members[i]
                 second = members[j]
-                if first['text_hash'] == second['text_hash']:
+                if first['claim_id'] == second['claim_id']:
                     continue
+                if set(first['values']) & set(second['values']):
+                    continue
+                key = (first['claim_id'], second['claim_id'], norm)
+                if key in seen:
+                    continue
+                seen.add(key)
+                value_1 = sorted(first['values'].values())[0]
+                value_2 = sorted(second['values'].values())[0]
+                field = 'date' if 'date' in (value_1[0], value_2[0]) else 'number'
                 conflicts.append({
-                    'conflict_id': _det_id('cnf_', canonical_json([key, first['claim_id'], second['claim_id']])),
+                    'conflict_id': _det_id('cnf_', canonical_json([node_id, norm, first['claim_id']])),
                     'claim_id_1': first['claim_id'],
                     'claim_id_2': second['claim_id'],
-                    'conflicting_field': mention_type,
-                    'value_1': first['mention_text'],
-                    'value_2': second['mention_text'],
+                    'node_id': node_id,
+                    'entity': first['entity'],
+                    'conflicting_field': field,
+                    'value_1': value_1[1],
+                    'value_2': value_2[1],
                     'page_1': first['page'],
                     'page_2': second['page'],
                 })

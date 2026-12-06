@@ -75,6 +75,24 @@ def test_no_registers_at_all_is_an_error(tmp_path):
         raise AssertionError('an empty merge must not look like evidence')
 
 
+def test_accepted_skeleton_nodes_carry_coverage(tmp_path):
+    _write(tmp_path, 'book-a', _register(
+        'book-a',
+        [{'claim_id': 'c1', 'book_id': 'book-a', 'node_id': 'n1', 'page': 4}],
+        [{'placement_id': 'p1', 'book_id': 'book-a', 'node_id': 'n1'}],
+        []))
+    nodes = [{'id': 'n1', 'title': 'Plassey', 'level': 1},
+             {'id': 'n2', 'title': 'Revolt of 1857', 'level': 1}]
+    merged = sm.merge_books(['book-a'], tmp_path, nodes=nodes)
+    by_id = {node['id']: node for node in merged['nodes']}
+    assert by_id['n1']['status'] == 'COVERED'
+    assert by_id['n1']['books'] == ['book-a']
+    assert by_id['n1']['title'] == 'Plassey'
+    assert by_id['n2']['status'] == 'GAP'
+    assert merged['counts']['total_nodes'] == 2
+    assert merged['counts']['nodes_covered'] == 1
+
+
 def test_written_subject_round_trips_without_dashes(tmp_path):
     _write(tmp_path, 'book-a', _register('book-a', [], [], [{'id': 'n1', 'status': 'COVERED'}]))
     merged = sm.merge_books(['book-a'], tmp_path)

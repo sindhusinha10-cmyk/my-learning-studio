@@ -285,26 +285,35 @@ class TestBuildFigureRefs(unittest.TestCase):
 class TestDetectConflicts(unittest.TestCase):
     def test_finds_conflict_without_choosing_winner(self):
         claims = [
-            _claim('cla-a', 'blk-1', 'node-1', 'Chief Minister Shivraj Singh on 1 November 1956'),
-            _claim('cla-b', 'blk-2', 'node-1', 'Chief Minister Shivraj Singh on 1 November 1956. Extra note.'),
+            _claim('cla-a', 'blk-1', 'node-1', 'Battle of Plassey fought in 1757'),
+            _claim('cla-b', 'blk-2', 'node-1', 'Battle of Plassey fought in 1764'),
         ]
         conflicts = detect_conflicts(claims)
-        self.assertGreaterEqual(len(conflicts), 1)
-        for conflict in conflicts:
-            self.assertTrue(ID_RE.match(conflict['conflict_id']))
-            self.assertEqual(set(conflict.keys()),
-                             {'conflict_id', 'claim_id_1', 'claim_id_2', 'conflicting_field',
-                              'value_1', 'value_2', 'page_1', 'page_2'})
-            self.assertIn(conflict['conflicting_field'], MENTION_TYPES)
-            self.assertEqual({conflict['claim_id_1'], conflict['claim_id_2']}, {'cla-a', 'cla-b'})
-            # both readings recorded, no winner field present
-            self.assertNotIn('winner', conflict)
-            self.assertNotIn('resolution', conflict)
+        self.assertEqual(len(conflicts), 1)
+        conflict = conflicts[0]
+        self.assertTrue(ID_RE.match(conflict['conflict_id']))
+        self.assertEqual(set(conflict.keys()),
+                         {'conflict_id', 'claim_id_1', 'claim_id_2', 'node_id', 'entity',
+                          'conflicting_field', 'value_1', 'value_2', 'page_1', 'page_2'})
+        self.assertIn(conflict['conflicting_field'], MENTION_TYPES)
+        self.assertEqual(conflict['conflicting_field'], 'date')
+        self.assertEqual({conflict['claim_id_1'], conflict['claim_id_2']}, {'cla-a', 'cla-b'})
+        self.assertEqual({conflict['value_1'], conflict['value_2']}, {'1757', '1764'})
+        # both readings recorded, no winner field present
+        self.assertNotIn('winner', conflict)
+        self.assertNotIn('resolution', conflict)
 
-    def test_same_entity_same_hash_no_conflict(self):
+    def test_same_entity_same_value_no_conflict(self):
         claims = [
-            _claim('cla-a', 'blk-1', 'node-1', 'Madhya Pradesh 1947'),
-            _claim('cla-b', 'blk-2', 'node-1', 'Madhya Pradesh 1947'),
+            _claim('cla-a', 'blk-1', 'node-1', 'Madhya Pradesh formed in 1956'),
+            _claim('cla-b', 'blk-2', 'node-1', 'Madhya Pradesh was formed in 1956 after reorganisation'),
+        ]
+        self.assertEqual(detect_conflicts(claims), [])
+
+    def test_same_entity_across_nodes_no_conflict(self):
+        claims = [
+            _claim('cla-a', 'blk-1', 'node-1', 'Battle of Plassey fought in 1757'),
+            _claim('cla-b', 'blk-2', 'node-2', 'Battle of Plassey fought in 1764'),
         ]
         self.assertEqual(detect_conflicts(claims), [])
 
