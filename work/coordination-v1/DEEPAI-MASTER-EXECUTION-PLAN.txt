@@ -1,0 +1,1081 @@
+================================================================================
+MPPSC DIGITAL PUBLICATION & FACTORY STUDIO - DEEPAI MASTER EXECUTION PLAN
+================================================================================
+Target Subject   : Modern History (End-to-End: Steps 0 -> 5)
+Target Branch    : arena/deepai-master-factory (ONLY)
+Target Outputs   : Full Webapp (Steps 0-5 + Allure HTML) + book.html + book_proof.pdf
+Methodology      : GSD (Get Shit Done) + SpecKit + Parallel Subagents
+Operating Rules  : AGENTS.md + STARTER-GUIDE.txt (Zero U+2013/U+2014 dashes)
+Owner Gates      : NEVER auto-accept Step 1 accept_toc or Step 5 sign-off
+================================================================================
+
+--------------------------------------------------------------------------------
+SECTION 1: END-TO-END PIPELINE FLOWCHART (ASCII)
+--------------------------------------------------------------------------------
+
+  [START: Pull origin/arena/deepai-master-factory]
+       |
+       v
+  [Unlock AI Vault: secrets.enc via 'akshay' / 'mayank' / 'jabalpur']
+  [Verify Free Models: OpenRouter :free, OrcaRouter, DeepAI, Cloudflare]
+       |
+       v
+  +-------------------------------------------------------------------------+
+  | STEP 0: INTAKE, OCR & BOOK INSPECTION (100% DETERMINISTIC - NO AI)      |
+  |  Substeps: 0.1 Rescan -> 0.2 Extract MD -> 0.3 Validate -> 0.4 Test     |
+  |  Gate: 26/26 Modern History MDs READY + Validation PASS + Testing PASS  |
+  +-------------------------------------------------------------------------+
+       | (Allure HTML: /api/reports/html?step=step0&subject=modern-history)
+       v
+  +-------------------------------------------------------------------------+
+  | STEP 1: TOC EXTRACTION, MERGE & SKELETON (DETERMINISTIC - NO AI)        |
+  |  Substeps: 1.1 Fix Extractor/Parenting -> 1.2 Build Skeleton            |
+  |            1.3 Merge TOC -> 1.4 C1-01..C1-12 -> 1.5 Validate & Test     |
+  |  RETRY LOOP: If Validation/Test != PASS -> Fix & Re-run until PASS      |
+  +-------------------------------------------------------------------------+
+       | (Allure HTML: /api/reports/html?step=step1&subject=modern-history)
+       v
+  [OWNER GATE 1: Explicit Owner Click on 'Accept TOC' (PENDING_M4_REVIEW)]
+       | (NEVER auto-accept; notify Owner + wait)
+       v
+  +-------------------------------------------------------------------------+
+  | STEP 2: EVIDENCE PLACEMENT & OUR_DATA.JSON (DETERMINISTIC - NO AI)      |
+  |  Substeps: 2.1 Map MD Passages -> 2.2 Merge Subject our_data.json       |
+  |            2.3 C2 Conflict/Omission Check -> 2.4 Validate & Test        |
+  |  RETRY LOOP: If Validation/Test != PASS -> Fix & Re-run until PASS      |
+  +-------------------------------------------------------------------------+
+       | (Allure HTML: /api/reports/html?step=step2&subject=modern-history)
+       v
+  +-------------------------------------------------------------------------+
+  | STEP 3: TEACHING SYNTHESIS, CHECKERS & CRITIQUE (FREE AI + DET)         |
+  |  Substeps: 3.1 Write Chapters (H16-H26) + Exam Companion (Free AI)      |
+  |            3.2 Run 6 Deterministic Checkers                             |
+  |            3.3 Non-Author Critique (Separate Model/Session)             |
+  |            3.4 Fix Defects & Rotate Free Models until ALL PASS          |
+  +-------------------------------------------------------------------------+
+       | (Allure HTML: /api/reports/html?step=step3&subject=modern-history)
+       v
+  +-------------------------------------------------------------------------+
+  | STEP 4: SVGs, IMAGES, BOOK.HTML & BOOK_PROOF.PDF (DET + FREE IMAGE)     |
+  |  Substeps: 4.1 Inline SVGs + sr-only Text Twins (Deterministic)         |
+  |            4.2 Raster Illustrations (Cloudflare Workers AI / Auditor3)  |
+  |            4.3 Assemble book.html + Exam Companion + Print CSS          |
+  |            4.4 Generate book_proof.pdf + Validate & Test                |
+  +-------------------------------------------------------------------------+
+       | (Allure HTML: /api/reports/html?step=step4&subject=modern-history)
+       v
+  +-------------------------------------------------------------------------+
+  | STEP 5: RELEASE GATE & MANIFEST VERIFICATION (DETERMINISTIC)            |
+  |  Substeps: 5.1 Hash Binding -> 5.2 Gate Evaluate -> 5.3 Validate & Test |
+  +-------------------------------------------------------------------------+
+       | (Allure HTML: /api/reports/html?step=step5&subject=modern-history)
+       v
+  [OWNER GATE 2: Explicit Owner Click on 'Final Sign-Off' (ACCEPTED)]
+
+--------------------------------------------------------------------------------
+SECTION 2: MANDATORY OPERATING RULES & CREDENTIALS
+--------------------------------------------------------------------------------
+1. Branch Discipline:
+   - Work ONLY on `arena/deepai-master-factory`.
+   - Always run `git pull --rebase --autostash origin arena/deepai-master-factory` before starting.
+   - Never switch branches, create new branches, or force-push.
+
+2. Zero-Dash Rule (AGENTS.md Section 2):
+   - Strictly ZERO U+2013 (en-dash) and ZERO U+2014 (em-dash) in any code,
+     Markdown, HTML, SVG, JSON, or commit message.
+   - Always run `python tools/nodash.py "mppsc new nov"` before every commit.
+
+3. Vault & Free Models (`mppsc new nov/secrets.enc`):
+   - `secrets.enc` is sealed with 8 provider keys (`OPENROUTER_API_KEY`,
+     `COARENA_API_KEY`, `COMETAPI_API_KEY`, `ORCAROUTER_API_KEY`,
+     `OPENCODE_API_KEY`, `CLINE_API_KEY`, `DEEPAI_API_KEY`, `RUNCRATE_API_KEY`).
+   - Unlock in Factory Studio (`Settings -> AI Vault -> Question Slot`):
+       * q1 (`Who is your best friend?`): `akshay`
+       * q2 (`Who is your trusted office colleague?`): `mayank`
+       * q3 (`What is your favorite city or hobby?`): `jabalpur`
+   - Never print, log, or commit raw API keys or PATs.
+   - Check `pat avd` (`cloudfare.txt`, `openrouter.txt`, `deepai.txt`, etc.)
+     for available free-tier endpoints.
+
+4. Image Generation Strategy (Step 4):
+   - Primary: Deterministic inline SVGs + `sr-only` semantic text twins.
+   - Secondary (Raster Illustrations): Use Cloudflare Workers AI (`cloudfare.txt`)
+     or coordinate with Auditor3 (`kind=image` story pool). Never invent
+     historical scenes as factual evidence; label illustrations clearly.
+
+5. GSD + SpecKit + Parallel Subagent Execution:
+   - Use GSD (`gsd-planner`, `gsd-executor`, `gsd-verifier`, `gsd-code-reviewer`)
+     and SpecKit contracts for every phase.
+   - Spawn parallel subagents for independent chapters/checkers/tests.
+   - Never let an author role-play its own independent reviewer.
+
+--------------------------------------------------------------------------------
+SECTION 3: DETAILED STEP-BY-STEP EXECUTION & SUB-STEPS (STEPS 0 TO 5)
+--------------------------------------------------------------------------------
+
+=== STEP 0: INTAKE, OCR & BOOK INSPECTION [100% DETERMINISTIC (NO AI)] ===
+  0.1 Source Discovery & Catalog Sync:
+    - Scan `history/resource/modern/` and all subject resource folders.
+    - Verify `26/26` eligible Modern History PDFs have `book.md` and `pages.json`.
+    - Confirm `Vision_2021_Modern_History_unlocked.pdf` supersedes encrypted copy.
+    - Confirm `Modern_History_10000_MCQs.pdf` is `MD Ready` (449 KB `book.md`).
+  0.2 Deterministic Extraction & Checksum Verification:
+    - Verify SHA-256 of every `book.md` against `jobs.json`.
+    - Ensure zero missing/corrupted MD files.
+  0.3 Step 0 Validation (Deterministic):
+    - Run `POST /api/step0/validate-books` with `mode=det`, `subject=modern-history`.
+    - Persist `runtime/reports/subjects/modern-history/step0/validation.json`.
+  0.4 Step 0 Testing & Allure Report:
+    - Run `POST /api/step0/test-books` for `modern-history`.
+    - Run `pytest mppsc new nov/step0/test_server_routes.py mppsc new nov/step0/test_authorized_resources.py`.
+    - Persist `testing.json` + `latest.html` (`/api/reports/html?step=step0&subject=modern-history`).
+
+=== STEP 1: TOC EXTRACTION, MERGE & MASTER SKELETON [100% DETERMINISTIC (NO AI)] ===
+  1.1 Extractor & Parenting Cleanup:
+    - Filter boilerplate headings (`B`..`F`, `000`, `Untitled`, `FM`, `PART III`, `List of Contents`).
+    - Inspect MD content for generic `Modern India Chapter N` headings and append descriptive subtitles.
+    - Fix chronological/era parenting (no 1905/1942 topics under 18th-century Decline of Mughals).
+    - Exclude unrelated World History headings unless explicitly scoped.
+    - Resolve `13.reformers`, `12.NewspapersandJournals`, `Spectrum_Short_Notes`, `Udaan_Modern_History_2021`.
+  1.2 Build Skeleton & Merge TOC:
+    - Run `POST /api/step1/build` with `subject=modern-history`.
+    - Run `POST /api/step1/toc/merge` to consolidate all 26 books into `consolidated_toc.json`.
+    - Verify `source_map` (`book_id`, `section_title`, `page_range`) on every covered node.
+  1.3 Checklist C1-01..C1-12 & Export:
+    - Verify all `C1-01..C1-11` evaluate to `PASS` (`C1-12` stays `PENDING` for Owner).
+    - Verify `blockers == []` (`Vision_2021` in `superseded_books`).
+  1.4 Step 1 Validation, Testing & Auto-Retry:
+    - Run `POST /api/step1/validate` and `POST /api/step1/test`.
+    - Run `pytest mppsc new nov/step1 -v`.
+    - If ANY check or test fails: diagnose, fix `toc_extractor.py`/`skeleton_builder.py`/`service.py`, and retry until PASS.
+    - Persist Step 1 Allure HTML (`/api/reports/html?step=step1&subject=modern-history`).
+  1.5 Owner Freeze Gate (MANUAL ONLY):
+    - Notify Owner that Step 1 is ready for `Accept TOC`.
+    - STOP and wait for explicit Owner click (`PENDING_M4_REVIEW` -> `ACCEPTED_M4`).
+
+=== STEP 2: EVIDENCE PLACEMENT & SUBJECT OUR_DATA.JSON [100% DETERMINISTIC (NO AI REQUIRED)] ===
+  2.1 Evidence Placement Under Accepted TOC:
+    - Run `POST /api/step2/place` using frozen Step 1 `source_map`.
+    - Extract bounded MD passages with exact `book_id`, `edition`, `page_range`, and `sha256`.
+  2.2 Subject-Level our_data.json Merge:
+    - Run `POST /api/step2/merge-subject` for `modern-history`.
+    - Detect cross-book conflicts, chronological gaps, and contested claims.
+  2.3 C2 Checklist, Validation, Testing & Auto-Retry:
+    - Run `POST /api/step2/validate` and `POST /api/step2/test`.
+    - Run `pytest mppsc new nov/step2 -v`.
+    - If ANY check fails: repair placement/mapping and re-run until PASS.
+    - Persist Step 2 Allure HTML (`/api/reports/html?step=step2&subject=modern-history`).
+
+=== STEP 3: TEACHING SYNTHESIS, 6 CHECKERS & NON-AUTHOR CRITIQUE [FREE AI + DETERMINISTIC CHECKERS] ===
+  3.1 Chapter & Exam Companion Synthesis (Parallel Subagents):
+    - Use `Claude Sonnet` / `GPT Luna` / `DeepSeek Flash` (via DeepAI or unlocked `secrets.enc` free pool).
+    - Write clear, teacher-first prose for all Modern History chapters (H16-H26).
+    - BAN `phase-trigger`, `phase-mech`, `phase-outcome`, `phase-trap` templates.
+    - Generate separate `.exam_companion.html` for MPPSC/UPSC practice & model answers.
+  3.2 Run 6 Deterministic Checkers:
+    - 1. `missing_facts`: every claim in `our_data.json` covered.
+    - 2. `current_facts`: dated facts & constitutional/statutory references verified.
+    - 3. `mp_coverage`: Madhya Pradesh epicenters & regional contributions included.
+    - 4. `image_provenance`: every visual/SVG has verified provenance & caption.
+    - 5. `section_10`: zero banned templates, zero U+2013/U+2014 dashes.
+    - 6. `duplicate_ids`: unique fact-burster IDs across all chapters.
+  3.3 Independent Non-Author Critique & Model-Rotation Retry:
+    - Run `/api/step3/critique` using a DIFFERENT free model than the author.
+    - If any checker or critique fails: repair defects, rotate free model via `free_model_router`, and re-run until ALL PASS.
+  3.4 Step 3 Validation, Testing & Allure Report:
+    - Run `POST /api/step3/validate`, `POST /api/step3/test`, and `pytest mppsc new nov/step3 -v`.
+    - Persist Step 3 Allure HTML (`/api/reports/html?step=step3&subject=modern-history`).
+
+=== STEP 4: INLINE SVGs, IMAGES, BOOK.HTML & BOOK_PROOF.PDF [DETERMINISTIC + FREE IMAGE ROUTE] ===
+  4.1 Inline SVGs & Accessible Text Twins:
+    - Generate inline SVGs for maps, timelines, and causal diagrams.
+    - Pair every SVG with an `sr-only` semantic text twin.
+  4.2 Raster Illustrations (If Needed):
+    - Use Cloudflare Workers AI (`cloudfare.txt`) or Auditor3 (`kind=image`) for raster plates.
+    - Verify monochrome/print legibility and factual fit.
+  4.3 Assemble book.html & Generate book_proof.pdf:
+    - Assemble static, JS-free `book.html` with print-safe `print.css` and separate Exam Companion.
+    - Render A4 `book_proof.pdf` and verify non-zero size + clean page breaks.
+  4.4 Step 4 Validation, Testing & Allure Report:
+    - Run `POST /api/step4/validate`, `POST /api/step4/test`, and `pytest mppsc new nov/step4 -v`.
+    - Persist Step 4 Allure HTML (`/api/reports/html?step=step4&subject=modern-history`).
+
+=== STEP 5: RELEASE GATE & FINAL OWNER SIGN-OFF [100% DETERMINISTIC] ===
+  5.1 Manifest & Hash Binding:
+    - Run `step5/acceptance_gate.py` to bind `book.html`, `book_proof.pdf`, and all Step 3 chapters in `manifest.json`.
+    - Verify all Steps 0-4 canonical subject reports (`implementation`, `testing`, `validation`) are `PASSED`.
+  5.2 Step 5 Validation, Testing & Allure Report:
+    - Run `POST /api/step5/validate`, `POST /api/step5/test`, and `pytest mppsc new nov/step5 -v`.
+    - Persist Step 5 Allure HTML (`/api/reports/html?step=step5&subject=modern-history`).
+  5.3 Owner Final Sign-Off (MANUAL ONLY):
+    - Present `book.html`, `book_proof.pdf`, and all 6 Allure HTML reports to Owner.
+    - STOP and wait for explicit Owner sign-off (`ACCEPTED`).
+
+--------------------------------------------------------------------------------
+SECTION 4: COMPREHENSIVE TESTING & VALIDATION MATRIX
+--------------------------------------------------------------------------------
+
+  [T1. Unit & Module Tests (pytest)]
+    * Scope: step0, step1, step2, step3, step4, step5, backend/tests
+    * Substep T1.1: Run `pytest mppsc new nov/step0`
+    * Substep T1.2: Run `pytest mppsc new nov/step1`
+    * Substep T1.3: Run `pytest mppsc new nov/step2`
+    * Substep T1.4: Run `pytest mppsc new nov/step3`
+    * Substep T1.5: Run `pytest mppsc new nov/step4`
+    * Substep T1.6: Run `pytest mppsc new nov/step5`
+
+  [T2. API Contract & Route Tests]
+    * Scope: `test_server_routes.py`, `test_api_contract.py`, `test_authorized_resources.py`
+    * Substep T2.1: Verify `/api/pipeline/subject-status?subject=modern-history`
+    * Substep T2.2: Verify `/api/step0/latest-reports?subject=modern-history` & `polity` isolation
+    * Substep T2.3: Verify `/api/reports/html?step=stepX&subject=modern-history` returns 200 HTML
+    * Substep T2.4: Verify `/api/step5/sign-off` rejects automated actors (fail-closed)
+
+  [T3. E2E UI & Frontend Build Tests]
+    * Scope: `mppsc new nov/frontend` + `test_ui_e2e.py`
+    * Substep T3.1: Run `npm run build` in `mppsc new nov/frontend`
+    * Substep T3.2: Verify `frontend/dist/` is committed whenever `src/` changes
+    * Substep T3.3: Run `pytest mppsc new nov/testing/test_ui_e2e.py`
+
+  [T4. Content Quality & Typography Checks]
+    * Scope: `tools/nodash.py`, `test_webapp_content_quality.py`, 6 Step 3 checkers
+    * Substep T4.1: Run `python tools/nodash.py "mppsc new nov"` (zero U+2013/U+2014)
+    * Substep T4.2: Verify zero `phase-trigger`/`phase-mech`/`phase-outcome`/`phase-trap`
+    * Substep T4.3: Verify `book.html` works with JavaScript disabled
+
+  [T5. Allure HTML Report Persistence]
+    * Scope: `audit_log.save_report` + `subject_reports.write_report`
+    * Substep T5.1: Verify `runtime/reports/subjects/modern-history/stepX/{implementation,validation,testing}.json`
+    * Substep T5.2: Verify `runtime/reports/subjects/modern-history/stepX/latest.html`
+
+--------------------------------------------------------------------------------
+SECTION 5: AUTO-RETRY & MODEL-ROTATION PROTOCOL (NEVER STOP ON RED)
+--------------------------------------------------------------------------------
+1. If any deterministic check/test fails:
+   - Inspect exact failing assertion/log -> fix root cause -> re-run full step check.
+2. If any AI call fails (429/402/403/404/empty/low-quality):
+   - `free_model_router.py` caches failed models and rotates to next verified free model.
+   - Priority order: Claude Sonnet (DeepAI) -> GPT Luna (DeepAI free) -> DeepSeek Flash -> OpenRouter :free.
+3. Never mark a step PASSED with skipped/relaxed assertions or fabricated counts.
+
+--------------------------------------------------------------------------------
+SECTION 6: CHAPTER-BY-CHAPTER EXECUTION CHECKLIST (H16 TO H26)
+--------------------------------------------------------------------------------
+
+Chapter H16: Advent of Europeans & British Expansion (1498-1849)
+  [ ] H16 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H16 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H16 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H16 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H16 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H16 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H16 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H16 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H16 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H16 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H17: British Administrative System & Central Governance (1773-1857)
+  [ ] H17 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H17 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H17 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H17 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H17 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H17 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H17 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H17 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H17 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H17 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H18: Economic Impact, Land Revenue & Early Uprisings (1757-1856)
+  [ ] H18 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H18 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H18 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H18 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H18 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H18 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H18 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H18 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H18 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H18 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H19: The Great Revolt of 1857 (Pan-India & Madhya Pradesh)
+  [ ] H19 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H19 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H19 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H19 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H19 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H19 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H19 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H19 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H19 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H19 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H20: Socio-Religious Reform Movements & Moderate Phase (1858-1905)
+  [ ] H20 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H20 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H20 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H20 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H20 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H20 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H20 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H20 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H20 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H20 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H21: Militant Nationalism, Swadeshi & Home Rule (1905-1918)
+  [ ] H21 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H21 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H21 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H21 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H21 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H21 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H21 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H21 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H21 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H21 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H22: Gandhian Era: Champaran to Non-Cooperation (1915-1927)
+  [ ] H22 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H22 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H22 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H22 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H22 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H22 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H22 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H22 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H22 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H22 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H23: Simon Commission, Civil Disobedience & GOI Act 1935 (1927-1939)
+  [ ] H23 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H23 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H23 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H23 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H23 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H23 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H23 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H23 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H23 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H23 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H24: Quit India, INA, Subhas Chandra Bose & Independence (1939-1948)
+  [ ] H24 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H24 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H24 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H24 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H24 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H24 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H24 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H24 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H24 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H24 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H25: Evolution of Press, Education, Civil Services & Judiciary
+  [ ] H25 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H25 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H25 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H25 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H25 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H25 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H25 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H25 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H25 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H25 - Step 5: Verify SHA-256 hash in manifest.json
+
+Chapter H26: Madhya Pradesh Freedom Struggle & Subaltern Chronicle (1818-1956)
+  [ ] H26 - Step 1: Verify TOC nodes & source_map entries mapped to 26 Modern History MDs
+  [ ] H26 - Step 2: Verify our_data.json claims, dates, actors, and MP regional facts
+  [ ] H26 - Step 3A: Draft teaching prose (no banned templates, zero U+2013/U+2014)
+  [ ] H26 - Step 3B: Draft separate Exam Companion (MPPSC/UPSC practice & model answers)
+  [ ] H26 - Step 3C: Pass all 6 checkers (missing_facts, current_facts, mp_coverage, image_provenance, section_10, duplicate_ids)
+  [ ] H26 - Step 3D: Pass independent non-author critique (separate model)
+  [ ] H26 - Step 4A: Generate inline SVG(s) + sr-only semantic text twin(s)
+  [ ] H26 - Step 4B: Generate/verify any raster illustration via Cloudflare/Auditor3
+  [ ] H26 - Step 4C: Verify print.css & JS-disabled rendering in book.html + book_proof.pdf
+  [ ] H26 - Step 5: Verify SHA-256 hash in manifest.json
+
+--------------------------------------------------------------------------------
+SECTION 7: 26/26 MODERN HISTORY SOURCE BOOKS VERIFICATION CHECKLIST
+--------------------------------------------------------------------------------
+  Book 01: 1.MODERNHISTORYSlides (1).pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 02: 2.ModernHistory-syllabus (1).pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 03: 3.Governors1773-1828infographic.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 04: 4.GGofIndia1833-1856infographics.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 05: 5.Viceroys1858-1905.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 06: 6.Viceroys1905-1947.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 07: 7.ModeratePhase1858-1905.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 08: 8.ExtremistPhase1905-1918.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 09: 9.ModernHistory-1918-27supM.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 10: 10.ModernHistory-1927-35supM.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 11: 11.ModernHistory-1935-47supM.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 12: 12.NewspapersandJournals.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 13: 13.reformers.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 14: 14.TheRevoltof1857.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 15: 15.tribalandpeasantsrevolt.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 16: B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 17: Class_8th_NCERT_Our_Pasts_III.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 18: Modern_History_10000_MCQs.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 19: Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 20: Spectrum_Modern_India_2020_Edition.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 21: Spectrum_Revision_Notes_Ch1_to_Ch38.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 22: Spectrum_Short_Notes.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 23: Tamil_Nadu_Board_Class_12_History_Modern.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 24: Themes_in_Indian_History_Part_3.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 25: Udaan_Modern_History_2021.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+  Book 26: Vision_2021_Modern_History_unlocked.pdf
+    - Step 0: Verify book.md + pages.json + SHA-256 in jobs.json
+    - Step 0: Verify Validation PASS + Testing PASS
+    - Step 1: Verify headings extracted, boilerplate filtered, no generic titles
+    - Step 1: Verify era/theme parenting + source_map page_range
+    - Step 2: Verify passages placed into our_data.json with exact citations
+
+--------------------------------------------------------------------------------
+SECTION 8: GSD + SPECKIT + PARALLEL SUBAGENT DISPATCH PLAYBOOK
+--------------------------------------------------------------------------------
+
+  [Subagent A - Step 1 TOC & Skeleton Specialist]
+    -> Use `gsd-planner` + `gsd-executor` on `step1/toc_extractor.py` & `step1/skeleton_builder.py`.
+    -> Fix boilerplate, generic `Chapter N` subtitles, era parenting, and unmapped MDs.
+    -> Run `pytest mppsc new nov/step1 -v` until 100% PASS.
+
+  [Subagent B - Step 2 Deterministic Evidence Specialist]
+    -> Wait for Owner `Accept TOC` on Step 1.
+    -> Run `POST /api/step2/place` and `POST /api/step2/merge-subject` for `modern-history`.
+    -> Run `pytest mppsc new nov/step2 -v` and persist Step 2 Allure HTML.
+
+  [Subagent C - Step 3 Chapter Authoring Team (H16-H26)]
+    -> Unlock `secrets.enc` (`akshay` / `mayank` / `jabalpur`) and use Claude Sonnet / GPT Luna / DeepSeek Flash.
+    -> Author chapters in parallel batches (H16-H19, H20-H23, H24-H26).
+    -> Keep Exam Companion strictly separate in `.exam_companion.html`.
+
+  [Subagent D - Independent Non-Author Reviewer & Checkers]
+    -> Run all 6 checkers (`missing_facts`, `current_facts`, `mp_coverage`, `image_provenance`, `section_10`, `duplicate_ids`).
+    -> Run `/api/step3/critique` on a different free model than the author.
+    -> Rotate free models on any failure until 100% PASS.
+
+  [Subagent E - Step 4 Visuals, SVG, Image & PDF Proof]
+    -> Generate inline SVGs + `sr-only` text twins for every chapter.
+    -> Use Cloudflare Workers AI (`cloudfare.txt`) or Auditor3 for raster illustrations.
+    -> Assemble `book.html` + `book_proof.pdf` and verify JS-disabled + print.css.
+
+  [Subagent F - Step 5 Release Gate & Full Regression]
+    -> Run `step5/acceptance_gate.py` and verify `manifest.json` hashes.
+    -> Run full `pytest`, `npm run build`, and `tools/nodash.py "mppsc new nov"`.
+    -> Present final deliverables + 6 Allure HTML reports to Owner for Sign-Off.
+
+--------------------------------------------------------------------------------
+SECTION 9: API & REPORT CONTRACT REFERENCE (STEPS 0 TO 5)
+--------------------------------------------------------------------------------
+  GET  /api/pipeline/subject-status?subject=modern-history     | Subject gate & 3-pillar status
+  GET  /api/step0/latest-reports?subject=modern-history        | Step 0 persisted validation/testing
+  POST /api/step0/validate-books                               | Run Step 0 validation (mode=det or both)
+  POST /api/step0/test-books                                   | Run Step 0 testing
+  GET  /api/step1/state?subject=modern-history                 | Step 1 books, nodes, gaps, blockers, c1_checklist
+  POST /api/step1/build                                        | Build Step 1 TOC & skeleton
+  POST /api/step1/toc/merge                                    | Merge per-book TOCs
+  POST /api/step1/validate                                     | Run Step 1 validation
+  POST /api/step1/test                                         | Run Step 1 testing
+  POST /api/step1/toc/accept                                   | OWNER ONLY: Accept TOC (M4 freeze)
+  POST /api/step2/place                                        | Place MD passages under accepted TOC
+  POST /api/step2/merge-subject                                | Merge subject our_data.json
+  POST /api/step2/validate                                     | Run Step 2 validation
+  POST /api/step2/test                                         | Run Step 2 testing
+  POST /api/step3/write                                        | Write chapter + exam companion
+  POST /api/step3/critique                                     | Non-author critique
+  POST /api/step3/validate                                     | Run Step 3 validation & 6 checkers
+  POST /api/step3/test                                         | Run Step 3 testing
+  POST /api/step4/assemble                                     | Assemble book.html + book_proof.pdf
+  POST /api/step4/validate                                     | Run Step 4 validation
+  POST /api/step4/test                                         | Run Step 4 testing
+  POST /api/step5/evaluate                                     | Evaluate release gate
+  POST /api/step5/sign-off                                     | OWNER ONLY: Final release sign-off
+  GET  /api/reports/html?step=stepX&subject=modern-history     | Per-step Allure HTML report
+
+--------------------------------------------------------------------------------
+SECTION 10: GRANULAR VERIFICATION ASSERTIONS (PRE-RELEASE GATE)
+--------------------------------------------------------------------------------
+  Step 0 Verification Gate:
+    [S0-V01] Verify Step 0 assertion 01: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V02] Verify Step 0 assertion 02: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V03] Verify Step 0 assertion 03: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V04] Verify Step 0 assertion 04: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V05] Verify Step 0 assertion 05: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V06] Verify Step 0 assertion 06: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V07] Verify Step 0 assertion 07: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V08] Verify Step 0 assertion 08: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V09] Verify Step 0 assertion 09: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V10] Verify Step 0 assertion 10: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V11] Verify Step 0 assertion 11: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V12] Verify Step 0 assertion 12: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V13] Verify Step 0 assertion 13: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V14] Verify Step 0 assertion 14: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V15] Verify Step 0 assertion 15: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V16] Verify Step 0 assertion 16: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V17] Verify Step 0 assertion 17: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V18] Verify Step 0 assertion 18: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V19] Verify Step 0 assertion 19: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V20] Verify Step 0 assertion 20: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V21] Verify Step 0 assertion 21: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V22] Verify Step 0 assertion 22: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V23] Verify Step 0 assertion 23: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V24] Verify Step 0 assertion 24: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V25] Verify Step 0 assertion 25: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V26] Verify Step 0 assertion 26: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V27] Verify Step 0 assertion 27: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V28] Verify Step 0 assertion 28: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V29] Verify Step 0 assertion 29: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V30] Verify Step 0 assertion 30: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V31] Verify Step 0 assertion 31: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V32] Verify Step 0 assertion 32: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V33] Verify Step 0 assertion 33: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V34] Verify Step 0 assertion 34: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V35] Verify Step 0 assertion 35: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V36] Verify Step 0 assertion 36: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V37] Verify Step 0 assertion 37: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V38] Verify Step 0 assertion 38: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V39] Verify Step 0 assertion 39: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V40] Verify Step 0 assertion 40: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V41] Verify Step 0 assertion 41: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V42] Verify Step 0 assertion 42: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V43] Verify Step 0 assertion 43: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V44] Verify Step 0 assertion 44: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V45] Verify Step 0 assertion 45: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V46] Verify Step 0 assertion 46: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V47] Verify Step 0 assertion 47: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V48] Verify Step 0 assertion 48: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V49] Verify Step 0 assertion 49: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V50] Verify Step 0 assertion 50: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V51] Verify Step 0 assertion 51: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V52] Verify Step 0 assertion 52: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V53] Verify Step 0 assertion 53: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V54] Verify Step 0 assertion 54: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V55] Verify Step 0 assertion 55: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V56] Verify Step 0 assertion 56: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V57] Verify Step 0 assertion 57: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V58] Verify Step 0 assertion 58: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V59] Verify Step 0 assertion 59: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V60] Verify Step 0 assertion 60: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V61] Verify Step 0 assertion 61: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V62] Verify Step 0 assertion 62: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V63] Verify Step 0 assertion 63: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V64] Verify Step 0 assertion 64: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V65] Verify Step 0 assertion 65: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V66] Verify Step 0 assertion 66: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V67] Verify Step 0 assertion 67: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V68] Verify Step 0 assertion 68: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V69] Verify Step 0 assertion 69: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V70] Verify Step 0 assertion 70: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V71] Verify Step 0 assertion 71: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V72] Verify Step 0 assertion 72: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V73] Verify Step 0 assertion 73: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V74] Verify Step 0 assertion 74: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S0-V75] Verify Step 0 assertion 75: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+  Step 1 Verification Gate:
+    [S1-V01] Verify Step 1 assertion 01: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V02] Verify Step 1 assertion 02: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V03] Verify Step 1 assertion 03: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V04] Verify Step 1 assertion 04: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V05] Verify Step 1 assertion 05: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V06] Verify Step 1 assertion 06: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V07] Verify Step 1 assertion 07: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V08] Verify Step 1 assertion 08: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V09] Verify Step 1 assertion 09: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V10] Verify Step 1 assertion 10: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V11] Verify Step 1 assertion 11: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V12] Verify Step 1 assertion 12: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V13] Verify Step 1 assertion 13: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V14] Verify Step 1 assertion 14: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V15] Verify Step 1 assertion 15: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V16] Verify Step 1 assertion 16: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V17] Verify Step 1 assertion 17: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V18] Verify Step 1 assertion 18: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V19] Verify Step 1 assertion 19: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V20] Verify Step 1 assertion 20: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V21] Verify Step 1 assertion 21: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V22] Verify Step 1 assertion 22: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V23] Verify Step 1 assertion 23: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V24] Verify Step 1 assertion 24: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V25] Verify Step 1 assertion 25: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V26] Verify Step 1 assertion 26: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V27] Verify Step 1 assertion 27: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V28] Verify Step 1 assertion 28: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V29] Verify Step 1 assertion 29: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V30] Verify Step 1 assertion 30: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V31] Verify Step 1 assertion 31: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V32] Verify Step 1 assertion 32: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V33] Verify Step 1 assertion 33: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V34] Verify Step 1 assertion 34: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V35] Verify Step 1 assertion 35: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V36] Verify Step 1 assertion 36: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V37] Verify Step 1 assertion 37: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V38] Verify Step 1 assertion 38: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V39] Verify Step 1 assertion 39: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V40] Verify Step 1 assertion 40: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V41] Verify Step 1 assertion 41: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V42] Verify Step 1 assertion 42: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V43] Verify Step 1 assertion 43: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V44] Verify Step 1 assertion 44: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V45] Verify Step 1 assertion 45: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V46] Verify Step 1 assertion 46: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V47] Verify Step 1 assertion 47: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V48] Verify Step 1 assertion 48: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V49] Verify Step 1 assertion 49: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V50] Verify Step 1 assertion 50: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V51] Verify Step 1 assertion 51: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V52] Verify Step 1 assertion 52: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V53] Verify Step 1 assertion 53: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V54] Verify Step 1 assertion 54: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V55] Verify Step 1 assertion 55: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V56] Verify Step 1 assertion 56: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V57] Verify Step 1 assertion 57: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V58] Verify Step 1 assertion 58: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V59] Verify Step 1 assertion 59: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V60] Verify Step 1 assertion 60: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V61] Verify Step 1 assertion 61: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V62] Verify Step 1 assertion 62: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V63] Verify Step 1 assertion 63: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V64] Verify Step 1 assertion 64: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V65] Verify Step 1 assertion 65: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V66] Verify Step 1 assertion 66: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V67] Verify Step 1 assertion 67: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V68] Verify Step 1 assertion 68: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V69] Verify Step 1 assertion 69: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V70] Verify Step 1 assertion 70: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V71] Verify Step 1 assertion 71: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V72] Verify Step 1 assertion 72: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V73] Verify Step 1 assertion 73: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V74] Verify Step 1 assertion 74: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S1-V75] Verify Step 1 assertion 75: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+  Step 2 Verification Gate:
+    [S2-V01] Verify Step 2 assertion 01: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V02] Verify Step 2 assertion 02: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V03] Verify Step 2 assertion 03: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V04] Verify Step 2 assertion 04: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V05] Verify Step 2 assertion 05: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V06] Verify Step 2 assertion 06: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V07] Verify Step 2 assertion 07: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V08] Verify Step 2 assertion 08: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V09] Verify Step 2 assertion 09: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V10] Verify Step 2 assertion 10: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V11] Verify Step 2 assertion 11: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V12] Verify Step 2 assertion 12: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V13] Verify Step 2 assertion 13: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V14] Verify Step 2 assertion 14: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V15] Verify Step 2 assertion 15: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V16] Verify Step 2 assertion 16: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V17] Verify Step 2 assertion 17: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V18] Verify Step 2 assertion 18: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V19] Verify Step 2 assertion 19: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V20] Verify Step 2 assertion 20: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V21] Verify Step 2 assertion 21: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V22] Verify Step 2 assertion 22: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V23] Verify Step 2 assertion 23: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V24] Verify Step 2 assertion 24: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V25] Verify Step 2 assertion 25: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V26] Verify Step 2 assertion 26: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V27] Verify Step 2 assertion 27: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V28] Verify Step 2 assertion 28: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V29] Verify Step 2 assertion 29: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V30] Verify Step 2 assertion 30: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V31] Verify Step 2 assertion 31: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V32] Verify Step 2 assertion 32: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V33] Verify Step 2 assertion 33: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V34] Verify Step 2 assertion 34: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V35] Verify Step 2 assertion 35: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V36] Verify Step 2 assertion 36: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V37] Verify Step 2 assertion 37: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V38] Verify Step 2 assertion 38: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V39] Verify Step 2 assertion 39: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V40] Verify Step 2 assertion 40: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V41] Verify Step 2 assertion 41: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V42] Verify Step 2 assertion 42: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V43] Verify Step 2 assertion 43: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V44] Verify Step 2 assertion 44: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V45] Verify Step 2 assertion 45: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V46] Verify Step 2 assertion 46: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V47] Verify Step 2 assertion 47: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V48] Verify Step 2 assertion 48: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V49] Verify Step 2 assertion 49: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V50] Verify Step 2 assertion 50: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V51] Verify Step 2 assertion 51: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V52] Verify Step 2 assertion 52: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V53] Verify Step 2 assertion 53: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V54] Verify Step 2 assertion 54: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V55] Verify Step 2 assertion 55: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V56] Verify Step 2 assertion 56: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V57] Verify Step 2 assertion 57: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V58] Verify Step 2 assertion 58: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V59] Verify Step 2 assertion 59: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V60] Verify Step 2 assertion 60: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V61] Verify Step 2 assertion 61: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V62] Verify Step 2 assertion 62: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V63] Verify Step 2 assertion 63: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V64] Verify Step 2 assertion 64: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V65] Verify Step 2 assertion 65: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V66] Verify Step 2 assertion 66: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V67] Verify Step 2 assertion 67: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V68] Verify Step 2 assertion 68: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V69] Verify Step 2 assertion 69: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V70] Verify Step 2 assertion 70: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V71] Verify Step 2 assertion 71: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V72] Verify Step 2 assertion 72: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V73] Verify Step 2 assertion 73: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V74] Verify Step 2 assertion 74: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S2-V75] Verify Step 2 assertion 75: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+  Step 3 Verification Gate:
+    [S3-V01] Verify Step 3 assertion 01: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V02] Verify Step 3 assertion 02: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V03] Verify Step 3 assertion 03: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V04] Verify Step 3 assertion 04: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V05] Verify Step 3 assertion 05: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V06] Verify Step 3 assertion 06: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V07] Verify Step 3 assertion 07: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V08] Verify Step 3 assertion 08: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V09] Verify Step 3 assertion 09: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V10] Verify Step 3 assertion 10: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V11] Verify Step 3 assertion 11: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V12] Verify Step 3 assertion 12: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V13] Verify Step 3 assertion 13: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V14] Verify Step 3 assertion 14: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V15] Verify Step 3 assertion 15: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V16] Verify Step 3 assertion 16: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V17] Verify Step 3 assertion 17: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V18] Verify Step 3 assertion 18: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V19] Verify Step 3 assertion 19: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V20] Verify Step 3 assertion 20: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V21] Verify Step 3 assertion 21: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V22] Verify Step 3 assertion 22: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V23] Verify Step 3 assertion 23: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V24] Verify Step 3 assertion 24: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V25] Verify Step 3 assertion 25: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V26] Verify Step 3 assertion 26: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V27] Verify Step 3 assertion 27: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V28] Verify Step 3 assertion 28: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V29] Verify Step 3 assertion 29: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V30] Verify Step 3 assertion 30: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V31] Verify Step 3 assertion 31: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V32] Verify Step 3 assertion 32: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V33] Verify Step 3 assertion 33: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V34] Verify Step 3 assertion 34: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V35] Verify Step 3 assertion 35: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V36] Verify Step 3 assertion 36: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V37] Verify Step 3 assertion 37: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V38] Verify Step 3 assertion 38: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V39] Verify Step 3 assertion 39: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V40] Verify Step 3 assertion 40: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V41] Verify Step 3 assertion 41: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V42] Verify Step 3 assertion 42: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V43] Verify Step 3 assertion 43: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V44] Verify Step 3 assertion 44: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V45] Verify Step 3 assertion 45: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V46] Verify Step 3 assertion 46: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V47] Verify Step 3 assertion 47: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V48] Verify Step 3 assertion 48: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V49] Verify Step 3 assertion 49: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V50] Verify Step 3 assertion 50: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V51] Verify Step 3 assertion 51: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V52] Verify Step 3 assertion 52: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V53] Verify Step 3 assertion 53: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V54] Verify Step 3 assertion 54: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V55] Verify Step 3 assertion 55: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V56] Verify Step 3 assertion 56: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V57] Verify Step 3 assertion 57: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V58] Verify Step 3 assertion 58: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V59] Verify Step 3 assertion 59: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V60] Verify Step 3 assertion 60: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V61] Verify Step 3 assertion 61: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V62] Verify Step 3 assertion 62: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V63] Verify Step 3 assertion 63: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V64] Verify Step 3 assertion 64: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V65] Verify Step 3 assertion 65: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V66] Verify Step 3 assertion 66: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V67] Verify Step 3 assertion 67: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V68] Verify Step 3 assertion 68: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V69] Verify Step 3 assertion 69: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V70] Verify Step 3 assertion 70: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V71] Verify Step 3 assertion 71: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V72] Verify Step 3 assertion 72: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V73] Verify Step 3 assertion 73: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V74] Verify Step 3 assertion 74: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S3-V75] Verify Step 3 assertion 75: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+  Step 4 Verification Gate:
+    [S4-V01] Verify Step 4 assertion 01: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V02] Verify Step 4 assertion 02: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V03] Verify Step 4 assertion 03: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V04] Verify Step 4 assertion 04: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V05] Verify Step 4 assertion 05: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V06] Verify Step 4 assertion 06: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V07] Verify Step 4 assertion 07: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V08] Verify Step 4 assertion 08: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V09] Verify Step 4 assertion 09: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V10] Verify Step 4 assertion 10: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V11] Verify Step 4 assertion 11: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V12] Verify Step 4 assertion 12: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V13] Verify Step 4 assertion 13: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V14] Verify Step 4 assertion 14: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V15] Verify Step 4 assertion 15: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V16] Verify Step 4 assertion 16: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V17] Verify Step 4 assertion 17: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V18] Verify Step 4 assertion 18: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V19] Verify Step 4 assertion 19: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V20] Verify Step 4 assertion 20: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V21] Verify Step 4 assertion 21: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V22] Verify Step 4 assertion 22: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V23] Verify Step 4 assertion 23: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V24] Verify Step 4 assertion 24: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V25] Verify Step 4 assertion 25: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V26] Verify Step 4 assertion 26: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V27] Verify Step 4 assertion 27: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V28] Verify Step 4 assertion 28: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V29] Verify Step 4 assertion 29: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V30] Verify Step 4 assertion 30: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V31] Verify Step 4 assertion 31: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V32] Verify Step 4 assertion 32: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V33] Verify Step 4 assertion 33: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V34] Verify Step 4 assertion 34: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V35] Verify Step 4 assertion 35: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V36] Verify Step 4 assertion 36: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V37] Verify Step 4 assertion 37: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V38] Verify Step 4 assertion 38: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V39] Verify Step 4 assertion 39: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V40] Verify Step 4 assertion 40: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V41] Verify Step 4 assertion 41: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V42] Verify Step 4 assertion 42: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V43] Verify Step 4 assertion 43: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V44] Verify Step 4 assertion 44: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V45] Verify Step 4 assertion 45: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V46] Verify Step 4 assertion 46: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V47] Verify Step 4 assertion 47: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V48] Verify Step 4 assertion 48: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V49] Verify Step 4 assertion 49: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V50] Verify Step 4 assertion 50: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V51] Verify Step 4 assertion 51: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V52] Verify Step 4 assertion 52: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V53] Verify Step 4 assertion 53: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V54] Verify Step 4 assertion 54: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V55] Verify Step 4 assertion 55: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V56] Verify Step 4 assertion 56: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V57] Verify Step 4 assertion 57: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V58] Verify Step 4 assertion 58: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V59] Verify Step 4 assertion 59: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V60] Verify Step 4 assertion 60: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V61] Verify Step 4 assertion 61: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V62] Verify Step 4 assertion 62: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V63] Verify Step 4 assertion 63: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V64] Verify Step 4 assertion 64: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V65] Verify Step 4 assertion 65: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V66] Verify Step 4 assertion 66: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V67] Verify Step 4 assertion 67: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V68] Verify Step 4 assertion 68: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V69] Verify Step 4 assertion 69: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V70] Verify Step 4 assertion 70: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V71] Verify Step 4 assertion 71: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V72] Verify Step 4 assertion 72: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V73] Verify Step 4 assertion 73: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V74] Verify Step 4 assertion 74: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S4-V75] Verify Step 4 assertion 75: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+  Step 5 Verification Gate:
+    [S5-V01] Verify Step 5 assertion 01: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V02] Verify Step 5 assertion 02: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V03] Verify Step 5 assertion 03: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V04] Verify Step 5 assertion 04: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V05] Verify Step 5 assertion 05: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V06] Verify Step 5 assertion 06: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V07] Verify Step 5 assertion 07: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V08] Verify Step 5 assertion 08: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V09] Verify Step 5 assertion 09: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V10] Verify Step 5 assertion 10: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V11] Verify Step 5 assertion 11: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V12] Verify Step 5 assertion 12: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V13] Verify Step 5 assertion 13: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V14] Verify Step 5 assertion 14: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V15] Verify Step 5 assertion 15: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V16] Verify Step 5 assertion 16: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V17] Verify Step 5 assertion 17: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V18] Verify Step 5 assertion 18: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V19] Verify Step 5 assertion 19: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V20] Verify Step 5 assertion 20: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V21] Verify Step 5 assertion 21: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V22] Verify Step 5 assertion 22: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V23] Verify Step 5 assertion 23: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V24] Verify Step 5 assertion 24: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V25] Verify Step 5 assertion 25: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V26] Verify Step 5 assertion 26: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V27] Verify Step 5 assertion 27: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V28] Verify Step 5 assertion 28: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V29] Verify Step 5 assertion 29: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V30] Verify Step 5 assertion 30: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V31] Verify Step 5 assertion 31: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V32] Verify Step 5 assertion 32: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V33] Verify Step 5 assertion 33: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V34] Verify Step 5 assertion 34: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V35] Verify Step 5 assertion 35: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V36] Verify Step 5 assertion 36: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V37] Verify Step 5 assertion 37: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V38] Verify Step 5 assertion 38: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V39] Verify Step 5 assertion 39: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V40] Verify Step 5 assertion 40: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V41] Verify Step 5 assertion 41: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V42] Verify Step 5 assertion 42: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V43] Verify Step 5 assertion 43: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V44] Verify Step 5 assertion 44: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V45] Verify Step 5 assertion 45: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V46] Verify Step 5 assertion 46: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V47] Verify Step 5 assertion 47: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V48] Verify Step 5 assertion 48: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V49] Verify Step 5 assertion 49: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V50] Verify Step 5 assertion 50: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V51] Verify Step 5 assertion 51: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V52] Verify Step 5 assertion 52: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V53] Verify Step 5 assertion 53: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V54] Verify Step 5 assertion 54: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V55] Verify Step 5 assertion 55: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V56] Verify Step 5 assertion 56: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V57] Verify Step 5 assertion 57: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V58] Verify Step 5 assertion 58: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V59] Verify Step 5 assertion 59: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V60] Verify Step 5 assertion 60: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V61] Verify Step 5 assertion 61: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V62] Verify Step 5 assertion 62: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V63] Verify Step 5 assertion 63: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V64] Verify Step 5 assertion 64: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V65] Verify Step 5 assertion 65: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V66] Verify Step 5 assertion 66: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V67] Verify Step 5 assertion 67: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V68] Verify Step 5 assertion 68: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V69] Verify Step 5 assertion 69: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V70] Verify Step 5 assertion 70: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V71] Verify Step 5 assertion 71: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V72] Verify Step 5 assertion 72: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V73] Verify Step 5 assertion 73: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V74] Verify Step 5 assertion 74: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+    [S5-V75] Verify Step 5 assertion 75: schema, hash, subject_id, zero-dash, Allure HTML, and non-bypassable gate.
+
+================================================================================
+END OF DEEPAI MASTER EXECUTION PLAN
+================================================================================
