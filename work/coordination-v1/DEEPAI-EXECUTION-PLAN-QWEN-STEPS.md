@@ -289,6 +289,41 @@ Persist runtime/reports/subjects/modern-history/<step>/*.json and serve via
 6. Post-push: run one more git pull --rebase to confirm origin matches local, and
    mail Legion + Chief that the lane is pushed and ready to pull.
 
+## 2.5 DeepAI free models and vault route (Owner decision 2026-12-06)
+
+The Owner confirmed these models are UNMETERED (never consume Theos quota) and may
+be used as the free-model pool for Step 3 synthesis, critique rotation, validation,
+testing and image work. DeepAI will spawn them as subagents per task step:
+
+- Claude Haiku 5.5 (Anthropic)
+- GPT-6 Luna (OpenAI)
+- GLM 5.3 Flash (Z.ai)
+- DeepSeek V4.1 Flash 1017 (DeepSeek)
+- Qwen 3.8 Flash (Alibaba)
+- MiniMax M3.1 Flash (MiniMax)
+- Muse Ember (Meta)
+- MiMo 2.6 Pro (Xiaomi)
+- Inkling 2 Mini (Thinking Machines)
+- Glyph Cluster Stealth
+- DeepAI Cyber (DeepAI)
+
+Vault route: "mppsc new nov/secrets.enc" unlocks with the Owner security answers
+(q1 akshay / q2 mayank / q3 jabalpur) via Factory Studio Settings > AI Vault, and
+the pat folder at "C:\Users\AkshatSinha\Documents\avd\pat avd\" holds the free-tier
+endpoints (cloudfare.txt, deepai.txt, openrouter.txt, oracarouter.txt, cometapi.txt,
+corena.txt, muapi.txt, runcrate.txt, cline.txt, opencode.md, plus the GitHub PAT).
+Rules for DeepAI using this pool:
+1. Free models only. Never rotate or invent credentials; never print key values.
+2. Author model must differ from critique model (AGENTS.md 4.2).
+3. On 402/403/404 the router caches the failure and rotates; on empty/429 it retries
+   once (step0/free_model_router.py behaviour is the contract).
+4. Image creation lane: Perchance tool (tools/perchance_image.mjs) is primary for
+   raster illustrations; Cloudflare Workers AI (cloudfare.txt) is secondary and must
+   be wired before use. Every image gets a provenance record and an sr-only twin.
+5. Subagent delegation: DeepAI assigns each step's validation/testing/image task to
+   one of the unmetered models above, records which model ran what, and never
+   role-plays the independent reviewer.
+
 ## 3. Risk register
 
 - Perchance page structure can change: the script must fail loudly (exit 2), never

@@ -1,0 +1,100 @@
+{
+  "schema_version": "step1.era_parenting.v1",
+  "generated_at": "2026-12-06T21:57:18.861220Z",
+  "moves": [
+    {
+      "node": "4. An Evaluation of the Early Nationalists",
+      "old_parent": "Decline of Mughals, 18th Century Regional Polities & Early MP States",
+      "new_parent": "Birth of Indian Nationalism & the Moderate Phase (1885-1905)",
+      "reason": "Owner decision (mail 7ad38af2)"
+    },
+    {
+      "node": "The Partition of Bengal",
+      "old_parent": "British Conquest of Bengal, Mysore & the Marathas (1757-1818)",
+      "new_parent": "Militant Nationalism, Swadeshi Movement & Morley-Minto (1905-1909)",
+      "reason": "Owner decision (mail 7ad38af2)"
+    },
+    {
+      "node": "The Surat Split - 1907",
+      "old_parent": "British Conquest of Bengal, Mysore & the Marathas (1757-1818)",
+      "new_parent": "Militant Nationalism, Swadeshi Movement & Morley-Minto (1905-1909)",
+      "reason": "Owner decision (mail 7ad38af2)"
+    },
+    {
+      "node": "Quit India Movement,Demand for Pakistan,and the INA",
+      "old_parent": "The Great Revolt of 1857 (Pan-India & Madhya Pradesh Epicenters)",
+      "new_parent": "World War II, Cripps Mission, Quit India 1942 & Parallel Governments (1939-1944)",
+      "reason": "Owner decision (mail 7ad38af2)"
+    },
+    {
+      "node": "Making of the Constitution for India",
+      "old_parent": "The Great Revolt of 1857 (Pan-India & Madhya Pradesh Epicenters)",
+      "new_parent": "Post-War Transfers, Cabinet Mission, Partition, Independence & Integration (1944-1948)",
+      "reason": "Owner decision (mail 7ad38af2)"
+    },
+    {
+      "node": "2. The Judicature Act of 1781",
+      "old_parent": "GOI Act 1935, Congress Ministries & the Tripuri Crisis (1935-1939)",
+      "new_parent": "Evolution of Indian Press, Education, Civil Services & Judiciary (Colonial Pillars)",
+      "reason": "Owner decision (mail 7ad38af2)"
+    },
+    {
+      "node": "4. Charter act of 1793",
+      "old_parent": "GOI Act 1935, Congress Ministries & the Tripuri Crisis (1935-1939)",
+      "new_parent": "Evolution of Indian Press, Education, Civil Services & Judiciary (Colonial Pillars)",
+      "reason": "Owner decision (mail 7ad38af2)"
+    },
+    {
+      "node": "5. Charter Act of 1813",
+      "old_parent": "GOI Act 1935, Congress Ministries & the Tripuri Crisis (1935-1939)",
+      "new_parent": "Evolution of Indian Press, Education, Civil Services & Judiciary (Colonial Pillars)",
+      "reason": "Owner decision (mail 7ad38af2)"
+    },
+    {
+      "node": "6. Charter act of 1833",
+      "old_parent": "GOI Act 1935, Congress Ministries & the Tripuri Crisis (1935-1939)",
+      "new_parent": "Evolution of Indian Press, Education, Civil Services & Judiciary (Colonial Pillars)",
+      "reason": "Owner decision (mail 7ad38af2)"
+    }
+  ],
+  "review_only": [
+    {
+      "node": "The period of 1908-1911",
+      "old_parent": "British Conquest of Bengal, Mysore & the Marathas (1757-1818)",
+      "suggested_parent": "Militant Nationalism, Swadeshi Movement & Morley-Minto (1905-1909)",
+      "reason": "year overlap outside parent era (1757, 1818), child years [1908, 1911]"
+    },
+    {
+      "node": "The Dutch-1596",
+      "old_parent": "British Conquest of Bengal, Mysore & the Marathas (1757-1818)",
+      "suggested_parent": null,
+      "reason": "year overlap outside parent era (1757, 1818), child years [1596]"
+    },
+    {
+      "node": "IndigoRevolt,（Bengal).1859",
+      "old_parent": "British Conquest of Bengal, Mysore & the Marathas (1757-1818)",
+      "suggested_parent": "The 1858 Settlement & Crown Administrative Evolution (1858-1905)",
+      "reason": "year overlap outside parent era (1757, 1818), child years [1859]"
+    },
+    {
+      "node": "People's Resistance Against British Before 1857",
+      "old_parent": "Pre-1857 People's Resistance & Early Uprisings (1763-1856)",
+      "suggested_parent": "Madhya Pradesh & Subaltern Freedom Fighters Master Chronicle (1818-1956)",
+      "reason": "year overlap outside parent era (1763, 1856), child years [1857]"
+    },
+    {
+      "node": "Peasant Movements 1857-1947",
+      "old_parent": "Second Phase Revolutionaries, Left, Peasant, Tribal & Labour Movements (1920-1945)",
+      "suggested_parent": "Post-War Transfers, Cabinet Mission, Partition, Independence & Integration (1944-1948)",
+      "reason": "year overlap outside parent era (1920, 1945), child years [1857, 1947]"
+    },
+    {
+      "node": "The American War of Independence (1776-1783) 252",
+      "old_parent": "Post-War Transfers, Cabinet Mission, Partition, Independence & Integration (1944-1948)",
+      "suggested_parent": "British Conquest of Bengal, Mysore & the Marathas (1757-1818)",
+      "reason": "year overlap outside parent era (1944, 1948), child years [1776, 1783]"
+    }
+  ],
+  "skipped": [],
+  "moves_applied": 9
+}
