@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import {
   RefreshCw, BookCheck, FileText, Download, ArrowRight,
-  AlertTriangle, CheckCircle, X, Layers
+  AlertTriangle, CheckCircle, X, Layers, Images, Copy, Lock, Unlock, Sparkles, ThumbsUp
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
@@ -29,6 +29,113 @@ export default function Step4View() {
   const [topicDraft, setTopicDraft] = useState({}); // topic_id -> {mode, selected_ids, comment}
   const [visualLoading, setVisualLoading] = useState(false);
   const [approvingTopic, setApprovingTopic] = useState(null);
+
+  /* Image Prompt Manager (Step 4) */
+  const [ipmOpen, setIpmOpen] = useState(false);
+  const [ipmState, setIpmState] = useState(null);
+  const [ipmLoading, setIpmLoading] = useState(false);
+  const [ipmBusy, setIpmBusy] = useState(null); // prompt id currently acting on
+  const [ipmCopied, setIpmCopied] = useState(null); // prompt id showing green tick
+  const [ipmGenerating, setIpmGenerating] = useState(null); // prompt id generating
+  const [ipmArena, setIpmArena] = useState(null); // arena prompt record
+  const [ipmArenaBusy, setIpmArenaBusy] = useState(false);
+  const [ipmError, setIpmError] = useState(null);
+  const [ipmSaved, setIpmSaved] = useState(false);
+
+  const loadImagePrompts = async () => {
+    setIpmLoading(true);
+    setIpmError(null);
+    try {
+      const res = await api.get('/api/step4/image-prompts?subject=' + encodeURIComponent(subject || 'default'));
+      setIpmState(res);
+      setIpmArena(res.arena_prompt || null);
+    } catch (e) {
+      setIpmError(e.message || String(e));
+    } finally {
+      setIpmLoading(false);
+    }
+  };
+
+  const ipmMutate = async (path, body) => {
+    setIpmError(null);
+    try {
+      const res = await api.post(path, body);
+      setIpmState(res.state || res);
+      setIpmSaved(true);
+      setTimeout(() => setIpmSaved(false), 1500);
+      return res;
+    } catch (e) {
+      setIpmError(e.message || String(e));
+      throw e;
+    }
+  };
+
+  const ipmEnsure = async () => {
+    const total = ipmState ? (ipmState.batches || []).reduce((n, b) => n + (b.prompts || []).length, 0) : 0;
+    if (total >= 100) return;
+    const next = Math.min(100, total + 20);
+    await ipmMutate('/api/step4/image-prompts', { subject: subject || 'default', count: next });
+  };
+
+  const ipmCopy = async (promptId, text) => {
+    try {
+      await navigator.clipboard.writeText(text || '');
+    } catch { /* clipboard may be blocked; still record the copy */ }
+    setIpmCopied(promptId);
+    setTimeout(() => setIpmCopied((cur) => (cur === promptId ? null : cur)), 2000);
+    try {
+      await ipmMutate('/api/step4/image-prompts/copy', { subject: subject || 'default', id: promptId });
+    } catch { /* non-fatal */ }
+  };
+
+  const ipmDone = async (promptId) => {
+    setIpmBusy(promptId);
+    try {
+      await ipmMutate('/api/step4/image-prompts/done', { subject: subject || 'default', id: promptId });
+    } catch { /* surfaced via ipmError */ } finally {
+      setIpmBusy(null);
+    }
+  };
+
+  const ipmReject = async (promptId) => {
+    setIpmBusy(promptId);
+    try {
+      await ipmMutate('/api/step4/image-prompts/reject', { subject: subject || 'default', id: promptId });
+    } catch { /* surfaced via ipmError */ } finally {
+      setIpmBusy(null);
+    }
+  };
+
+  const ipmSaveText = async (promptId, text, topic) => {
+    try {
+      await ipmMutate('/api/step4/image-prompts/text', { subject: subject || 'default', id: promptId, text, topic });
+    } catch { /* dash violation surfaced via ipmError */ }
+  };
+
+  const ipmGenerate = async (promptId, via) => {
+    setIpmGenerating(promptId);
+    setIpmError(null);
+    try {
+      await ipmMutate('/api/step4/image-prompts/generate', { subject: subject || 'default', id: promptId, via });
+    } catch (e) {
+      setIpmError(e.message || String(e));
+    } finally {
+      setIpmGenerating(null);
+    }
+  };
+
+  const ipmArenaPrompt = async () => {
+    setIpmArenaBusy(true);
+    setIpmError(null);
+    try {
+      const res = await api.post('/api/step4/image-prompts/arena', { subject: subject || 'default' });
+      setIpmArena(res.arena_prompt || null);
+    } catch (e) {
+      setIpmError(e.message || String(e));
+    } finally {
+      setIpmArenaBusy(false);
+    }
+  };
 
   const loadVisualOptions = async () => {
     setVisualLoading(true);
@@ -99,6 +206,7 @@ export default function Step4View() {
         setBookHtml('');
       }
       await loadVisualOptions();
+      await loadImagePrompts();
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
@@ -190,6 +298,9 @@ export default function Step4View() {
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn" onClick={() => { setIpmOpen(true); loadImagePrompts(); }} disabled={loading}>
+            <Images size={14} /> All Image Prompts
+          </button>
           <button type="button" className="btn" onClick={loadState} disabled={loading}>
             <RefreshCw size={14} /> Refresh
           </button>
@@ -462,6 +573,142 @@ export default function Step4View() {
           </div>
         )}
       </div>
+
+      {/* All Image Prompts drawer */}
+      {ipmOpen && (
+        <div
+          role="dialog"
+          aria-label="All Image Prompts"
+          style={{
+            position: 'fixed', top: 0, right: 0, bottom: 0, width: 'min(560px, 96vw)',
+            background: 'var(--surface)', borderLeft: '1px solid var(--border)',
+            boxShadow: '-8px 0 24px rgba(0,0,0,0.25)', zIndex: 60,
+            display: 'flex', flexDirection: 'column', padding: 16, gap: 12, overflowY: 'auto',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <strong style={{ fontSize: 16 }}><Images size={15} style={{ verticalAlign: 'middle', marginRight: 6 }} />All Image Prompts</strong>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              {ipmSaved && <span className="badge badge-ok">Saved</span>}
+              <button type="button" className="btn" onClick={() => setIpmOpen(false)} aria-label="Close image prompts drawer"><X size={14} /></button>
+            </div>
+          </div>
+          <div className="muted" style={{ fontSize: 12 }}>
+            Batches of up to 20 prompts each, maximum 100 per step. Every change saves automatically to runtime/step4/image_prompts.json.
+          </div>
+          {ipmError && <div className="alert alert-error" style={{ fontSize: 12 }}>{ipmError}</div>}
+
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="btn btn-primary" onClick={ipmEnsure} disabled={ipmLoading || (ipmState?.batches || []).reduce((n, b) => n + (b.prompts || []).length, 0) >= 100}>
+              <Images size={13} /> Add 20 Prompts
+            </button>
+            <button type="button" className="btn" onClick={ipmArenaPrompt} disabled={ipmArenaBusy}>
+              <Sparkles size={13} /> {ipmArenaBusy ? 'Building...' : 'Dynamic Arena / Flow Prompt'}
+            </button>
+          </div>
+
+          {ipmArena && (
+            <div className="card" style={{ padding: 12 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                <strong style={{ fontSize: 13 }}>Arena prompt ({ipmArena.targets?.length || 0} rejected/missing image(s))</strong>
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ padding: '3px 8px', fontSize: 11 }}
+                  onClick={async () => {
+                    try { await navigator.clipboard.writeText(ipmArena.text || ''); } catch { /* ignore */ }
+                    setIpmCopied('arena');
+                    setTimeout(() => setIpmCopied((cur) => (cur === 'arena' ? null : cur)), 2000);
+                  }}
+                >
+                  {ipmCopied === 'arena' ? <><CheckCircle size={12} color="var(--success)" /> Copied</> : <><Copy size={12} /> Copy</>}
+                </button>
+              </div>
+              <textarea className="field" rows={8} readOnly value={ipmArena.text || ''} style={{ width: '100%', fontSize: 11 }} />
+              <div className="muted" style={{ fontSize: 10, marginTop: 4 }}>Generated {ipmArena.generated_at}. Covers camera angle, Indian-style anime for persons, clearest info layout, paired inline SVG plus sr-only context.</div>
+            </div>
+          )}
+
+          {ipmLoading && <div className="muted" style={{ fontSize: 12 }}>Loading prompts...</div>}
+          {!ipmLoading && (ipmState?.batches || []).length === 0 && (
+            <div className="muted" style={{ fontSize: 13, padding: 20, textAlign: 'center', border: '1px dashed var(--border)', borderRadius: 8 }}>
+              No prompts yet. Click "Add 20 Prompts" to create the first batch.
+            </div>
+          )}
+
+          {(ipmState?.batches || []).map((batch) => (
+            <div key={batch.batch} className="card" style={{ padding: 12 }}>
+              <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 8 }}>Batch {batch.batch}</div>
+              <div style={{ display: 'grid', gap: 8 }}>
+                {(batch.prompts || []).map((prompt, idx) => {
+                  const locked = prompt.locked_next && idx > 0;
+                  const isCopied = ipmCopied === prompt.id;
+                  return (
+                    <div key={prompt.id} className="card-2" style={{ padding: 10, fontSize: 12, opacity: locked ? 0.55 : 1, border: `1px solid ${prompt.status === 'done' ? 'var(--success)' : prompt.status === 'rejected' ? 'var(--danger)' : 'var(--border)'}` }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6, flexWrap: 'wrap' }}>
+                        <span style={{ fontWeight: 600 }}>#{idx + 1}</span>
+                        <span className={`badge ${prompt.status === 'done' ? 'badge-ok' : prompt.status === 'rejected' ? 'badge-danger' : prompt.status === 'copied' ? 'badge-accent' : ''}`}>{prompt.status}</span>
+                        {locked && <span className="muted" style={{ fontSize: 10 }}><Lock size={10} /> locked until previous prompt is done</span>}
+                        {prompt.generated_via && <span className="badge" style={{ fontSize: 10 }}>via {prompt.generated_via}</span>}
+                      </div>
+                      <textarea
+                        className="field"
+                        rows={2}
+                        value={prompt.text || ''}
+                        placeholder="Prompt text for this illustration..."
+                        disabled={locked}
+                        onChange={(e) => {
+                          const next = { ...ipmState };
+                          const batches = next.batches.map((b) => b.batch === batch.batch ? { ...b, prompts: b.prompts.map((p) => p.id === prompt.id ? { ...p, text: e.target.value } : p) } : b);
+                          setIpmState({ ...next, batches });
+                        }}
+                        onBlur={(e) => ipmSaveText(prompt.id, e.target.value, prompt.topic)}
+                        style={{ width: '100%', fontSize: 11, marginBottom: 6 }}
+                      />
+                      <input
+                        className="field"
+                        type="text"
+                        value={prompt.topic || ''}
+                        placeholder="Topic (optional)"
+                        disabled={locked}
+                        onChange={(e) => {
+                          const next = { ...ipmState };
+                          const batches = next.batches.map((b) => b.batch === batch.batch ? { ...b, prompts: b.prompts.map((p) => p.id === prompt.id ? { ...p, topic: e.target.value } : p) } : b);
+                          setIpmState({ ...next, batches });
+                        }}
+                        onBlur={(e) => ipmSaveText(prompt.id, prompt.text, e.target.value)}
+                        style={{ width: '100%', fontSize: 11, marginBottom: 6 }}
+                      />
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        <button type="button" className="btn" disabled={locked} onClick={() => ipmCopy(prompt.id, prompt.text)} style={{ fontSize: 11, padding: '3px 8px' }}>
+                          {isCopied ? <><CheckCircle size={12} color="var(--success)" /> Copied</> : <><Copy size={12} /> Copy</>}
+                        </button>
+                        <button type="button" className="btn btn-success" disabled={locked || prompt.status === 'done' || ipmBusy === prompt.id} onClick={() => ipmDone(prompt.id)} style={{ fontSize: 11, padding: '3px 8px' }}>
+                          <ThumbsUp size={12} /> Done / Attach Image
+                        </button>
+                        <button type="button" className="btn" disabled={locked || ipmGenerating === prompt.id} onClick={() => ipmGenerate(prompt.id, 'perchance')} style={{ fontSize: 11, padding: '3px 8px' }} title="Generate via Perchance (Playwright Edge)">
+                          {ipmGenerating === prompt.id ? 'Generating...' : 'Perchance'}
+                        </button>
+                        <button type="button" className="btn" disabled={locked || ipmGenerating === prompt.id} onClick={() => ipmGenerate(prompt.id, 'cloudflare')} style={{ fontSize: 11, padding: '3px 8px' }} title="Generate via Cloudflare Workers AI">
+                          Cloudflare
+                        </button>
+                        <button type="button" className="btn" disabled={locked || prompt.status === 'rejected' || ipmBusy === prompt.id} onClick={() => ipmReject(prompt.id)} style={{ fontSize: 11, padding: '3px 8px' }} title="Reject: feeds the Dynamic Arena prompt">
+                          Reject
+                        </button>
+                      </div>
+                      {prompt.image_path && (
+                        <div className="muted" style={{ fontSize: 10, marginTop: 6, wordBreak: 'break-all' }}>
+                          <Unlock size={10} /> {prompt.image_path}{prompt.provenance?.style_applied ? ` (${prompt.provenance.style_applied})` : ''}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
