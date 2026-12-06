@@ -28,6 +28,25 @@ except ModuleNotFoundError:  # allure reporting is optional; the tests must stil
     allure = _AllureStandIn()
 import pytest
 
+
+def seed_subject_evidence(root):
+    """Amendment 001: Steps 0 to 4 need per subject PASSED validation and testing reports."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    step0 = _Path(__file__).resolve().parent.parent / 'step0'
+    if str(step0) not in _sys.path:
+        _sys.path.insert(0, str(step0))
+    from subject_reports import write_report
+    for step in ('step0', 'step1', 'step2', 'step3', 'step4'):
+        for kind in ('validation', 'testing'):
+            write_report(root, step, kind, 'modern-history', {
+                'status': 'PASSED',
+                'ok': True,
+                'step': step,
+                'kind': kind,
+                'checks': [{'name': 'fixture evidence', 'ok': True}],
+            })
+
 ROOT = Path(__file__).resolve().parents[1]
 for p in (str(ROOT), str(ROOT / "step0")):
     if p not in sys.path:
@@ -199,6 +218,7 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
         json.dumps({"runtime/step4/book.html": book_sha}),
         encoding="utf-8",
     )
+    seed_subject_evidence(tmp_path)
     held = evaluate(tmp_path)
     assert held["verdict"] == "HELD_STEP3", held
 

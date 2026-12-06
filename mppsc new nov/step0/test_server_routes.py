@@ -11,6 +11,23 @@ from pathlib import Path
 
 import pytest
 
+
+def seed_subject_evidence(root):
+    """Amendment 001: the Step 5 gate reads per subject rollups for Steps 0 to 4."""
+    step0 = Path(__file__).resolve().parent
+    if str(step0) not in sys.path:
+        sys.path.insert(0, str(step0))
+    from subject_reports import write_report
+    for step in ('step0', 'step1', 'step2', 'step3', 'step4'):
+        for kind in ('validation', 'testing'):
+            write_report(root, step, kind, 'modern-history', {
+                'status': 'PASSED',
+                'ok': True,
+                'step': step,
+                'kind': kind,
+                'checks': [{'name': 'fixture evidence', 'ok': True}],
+            })
+
 ROOT = Path(__file__).resolve().parents[1]
 STEP0 = ROOT / "step0"
 if str(ROOT) not in sys.path:
@@ -203,6 +220,7 @@ def test_step2_ai_place_and_step3_to_step5_routes(tmp_path, monkeypatch):
         assert (tmp_path / "runtime" / "step4" / "book.html").is_file()
 
         # Step 5 manifest -> HELD_STEP3 before owner sign-off (fail-closed)
+        seed_subject_evidence(tmp_path)
         s5_manifest = json.load(_post_json(port, "/api/step5/manifest", {}, token))
         assert s5_manifest["verdict"] == "HELD_STEP3"
 
