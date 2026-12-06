@@ -1,0 +1,31 @@
+{
+  "checks": [],
+  "counts": {
+    "blocked": 0,
+    "failed": 0,
+    "not_run": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-06T18:19:52Z",
+  "kind": "testing",
+  "ok": true,
+  "schema_version": "step1.testing.rollup.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject_count": 1,
+  "subjects": {
+    "modern-history": {
+      "counts": {
+        "failed_files": 0,
+        "test_files": 5
+      },
+      "duration_ms": null,
+      "generated_at": null,
+      "ok": true,
+      "report_path": "runtime/step1/validation_reports/modern-history/latest_step1_testing.json",
+      "status": "PASSED",
+      "subject": "Modern History"
+    }
+  }
+}

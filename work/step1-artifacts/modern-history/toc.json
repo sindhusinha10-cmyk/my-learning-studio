@@ -1,0 +1,3348 @@
+{
+  "books": [
+    {
+      "blockers": [],
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [],
+      "headings_found": 1,
+      "md_rel": "mppsc new nov/runtime/runs/1d687c3be4f438bbd85f41f4/3c931ff486bd969a116723cd/book.md",
+      "md_sha256": "5b03c35ae601512173e5b3d0ff01113a391ba7abeae11cf95b21dae42ac412d4",
+      "nodes_located": 0,
+      "pages_sha256": "1c7863d1433563942089a1a1c3994319a5c72da8eae940169db83637c33ce107",
+      "pages_total": 7,
+      "relative_path": "history/resource/modern/14.TheRevoltof1857.pdf",
+      "sheets_mapped": 0,
+      "title": "14.TheRevoltof1857",
+      "toc_notes": [
+        "outline: bookmarks read: 0",
+        "printed contents pages: none",
+        "ai: no AI router supplied",
+        "page headings: 0"
+      ],
+      "toc_origin": "none",
+      "unparsed_page_count": 7
+    },
+    {
+      "blockers": [],
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [],
+      "headings_found": 2,
+      "md_rel": "mppsc new nov/runtime/runs/2ff3f979e3e0871ee2871f0c/59f8bd0dcb85b2bfa789f05b/book.md",
+      "md_sha256": "cc91dc3c145713e85236c6e4ab6641128d8cdd666f17c53451727ec5f63065ef",
+      "nodes_located": 2,
+      "pages_sha256": "9607d6c475ae490f6aa0d5b06149ec25ab554ea7a9702d3e4c7771c0f7060a73",
+      "pages_total": 11,
+      "relative_path": "history/resource/modern/7.ModeratePhase1858-1905.pdf",
+      "sheets_mapped": 11,
+      "title": "7.ModeratePhase1858-1905",
+      "toc_notes": [
+        "outline: bookmarks read: 0",
+        "printed contents pages: none",
+        "ai: no AI router supplied",
+        "page headings: 2"
+      ],
+      "toc_origin": "page_headings",
+      "unparsed_page_count": 0
+    },
+    {
+      "blockers": [],
+      "book_id": "326231c24602cbfb923d7673",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [],
+      "headings_found": 2,
+      "md_rel": "mppsc new nov/runtime/runs/326231c24602cbfb923d7673/b0f8250ce9abbba3cc5b2c82/book.md",
+      "md_sha256": "1d61d9f72b9d167c3041933facdd0a562c9fe4d28bd4355ea99e72126929125c",
+      "nodes_located": 1,
+      "pages_sha256": "5685351e452e3e62acf4837881487a71d365ec17c14dbbd7a3e94651ed216e89",
+      "pages_total": 83,
+      "relative_path": "history/resource/modern/Spectrum_Short_Notes.pdf",
+      "sheets_mapped": 64,
+      "title": "Spectrum_Short_Notes",
+      "toc_notes": [],
+      "toc_origin": "headings",
+      "unparsed_page_count": 19
+    },
+    {
+      "blockers": [],
+      "book_id": "42ac944848cdfc9267480053",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [
+        2
+      ],
+      "headings_found": 3,
+      "md_rel": "mppsc new nov/runtime/runs/42ac944848cdfc9267480053/3952a719543e45377307944c/book.md",
+      "md_sha256": "19e4db7794edfc96b936a1212d0adada8ff41416434d029ee3640a8fa93381e2",
+      "nodes_located": 0,
+      "pages_sha256": "dd3bf5f988c87fd4e934f3e344780a4d50e7e12bf01089922e3630a4b80aa39f",
+      "pages_total": 15,
+      "relative_path": "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
+      "sheets_mapped": 0,
+      "title": "2.ModernHistory-syllabus (1)",
+      "toc_notes": [
+        "outline: bookmarks read: 0",
+        "printed contents pages: 2",
+        "contents entries: 3; unlocated: 3"
+      ],
+      "toc_origin": "printed_contents",
+      "unparsed_page_count": 15
+    },
+    {
+      "blockers": [],
+      "book_id": "453dfa8956520b61d2aba2e4",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [],
+      "headings_found": 1,
+      "md_rel": "mppsc new nov/runtime/runs/453dfa8956520b61d2aba2e4/98e71429f6eef5171749446f/book.md",
+      "md_sha256": "5c4b96e36d87b9900cb156af7b47c4e9fdff00d3a7e8c0bcd34c69756e1adc99",
+      "nodes_located": 0,
+      "pages_sha256": "07a6e22c6c8e65b098402bb943b5d74fbdc57199234bd0ec667263a396896fed",
+      "pages_total": 2,
+      "relative_path": "history/resource/modern/12.NewspapersandJournals.pdf",
+      "sheets_mapped": 0,
+      "title": "12.NewspapersandJournals",
+      "toc_notes": [
+        "outline: bookmarks read: 0",
+        "printed contents pages: none",
+        "ai: no AI router supplied",
+        "page headings: 0"
+      ],
+      "toc_origin": "none",
+      "unparsed_page_count": 2
+    },
+    {
+      "blockers": [],
+      "book_id": "5a3fdd2f816fdbc49241efd6",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [],
+      "headings_found": 1,
+      "md_rel": "mppsc new nov/runtime/runs/5a3fdd2f816fdbc49241efd6/e176ce404d2666d8e7432fd2/book.md",
+      "md_sha256": "c8b8d4c19a7d39978de2ab9bf9824065afc767a0656debbd369653bd196dc376",
+      "nodes_located": 0,
+      "pages_sha256": "0c2ef6693a0ffe7853440a7fcd1c8cd3d55f9f9de9c289c9fdb6a61350ece14f",
+      "pages_total": 2,
+      "relative_path": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+      "sheets_mapped": 0,
+      "title": "15.tribalandpeasantsrevolt",
+      "toc_notes": [
+        "outline: bookmarks read: 0",
+        "printed contents pages: none",
+        "ai: no AI router supplied",
+        "page headings: 1"
+      ],
+      "toc_origin": "none",
+      "unparsed_page_count": 2
+    },
+    {
+      "blockers": [],
+      "book_id": "5d954d965204ac40cf52311a",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [
+        2
+      ],
+      "headings_found": 6,
+      "md_rel": "mppsc new nov/runtime/runs/5d954d965204ac40cf52311a/c9606bf6ee9a97d86fa40b7d/book.md",
+      "md_sha256": "68346695f249d6779e0072ae05a3776b964491fb3cd1f2cdc003fad12800b834",
+      "nodes_located": 0,
+      "pages_sha256": "5711b5173253e08ed4e8327d3fdb52ae604af9586bb3121f1bd49da238bdd68f",
+      "pages_total": 8,
+      "relative_path": "history/resource/mp_gk/MP CURRENT AFFAIRS 2023.pdf",
+      "sheets_mapped": 0,
+      "title": "MP CURRENT AFFAIRS 2023",
+      "toc_notes": [
+        "outline: bookmarks read: 0",
+        "printed contents pages: 2",
+        "contents entries: 6; unlocated: 6"
+      ],
+      "toc_origin": "printed_contents",
+      "unparsed_page_count": 8
+    },
+    {
+      "blockers": [],
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [],
+      "headings_found": 2,
+      "md_rel": "mppsc new nov/runtime/runs/debf89f8ec02f30b4fd4d514/b4243e0e1b68cc3fe69596be/book.md",
+      "md_sha256": "dd509233c0bb608e57053b4c023f29a6f2d4048db908f94d6f52ddcbbaec602a",
+      "nodes_located": 1,
+      "pages_sha256": "431c8b67312b12acfb7844690b36b50020413bcd30d79fa4a5322836e8e9ad66",
+      "pages_total": 156,
+      "relative_path": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+      "sheets_mapped": 14,
+      "title": "Spectrum_Revision_Notes_Ch1_to_Ch38",
+      "toc_notes": [],
+      "toc_origin": "headings",
+      "unparsed_page_count": 142
+    },
+    {
+      "blockers": [],
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [],
+      "headings_found": 1,
+      "md_rel": "mppsc new nov/runtime/runs/fd702b9a13709f32dcc9f9be/beb22b72ee3ad1aac157a4b4/book.md",
+      "md_sha256": "85ebd11db3fe42d694d6b34c573762ba6ee82b584483f9939f3743efb757f2de",
+      "nodes_located": 0,
+      "pages_sha256": "b163905382565fc4bbef420ad30eccf4440a76b3b917cf5faf141003cf63ee5c",
+      "pages_total": 8,
+      "relative_path": "history/resource/modern/13.reformers.pdf",
+      "sheets_mapped": 0,
+      "title": "13.reformers",
+      "toc_notes": [
+        "outline: bookmarks read: 0",
+        "printed contents pages: none",
+        "ai: no AI router supplied",
+        "page headings: 0"
+      ],
+      "toc_origin": "none",
+      "unparsed_page_count": 8
+    },
+    {
+      "blockers": [],
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [],
+      "headings_found": 21,
+      "md_rel": "mppsc new nov/runtime/runs/ff0a8b380827efbed6d2ef71/7be5c6394877365d2a00991a/book.md",
+      "md_sha256": "b094f366133cf50ecbf5746b9cbcc27083cf971870895a810edb129968111c58",
+      "nodes_located": 21,
+      "pages_sha256": "17ff584c744334b1df1c109df1908fd90ed2ce0f80576bfa2ad2115de0676f68",
+      "pages_total": 21,
+      "relative_path": "history/resource/mp_gk/MP GK 05 _ Class Notes.pdf",
+      "sheets_mapped": 21,
+      "title": "MP GK 05 _ Class Notes",
+      "toc_notes": [
+        "outline: bookmarks read: 21"
+      ],
+      "toc_origin": "pdf_outline",
+      "unparsed_page_count": 0
+    }
+  ],
+  "evidence_sha256": "ff19e9d0f1e386049278c6e321a90118597b7d0f49aacc08f4a6f29cfc97287f",
+  "gaps": [
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "detail": "Heading has no concrete page range: 14.TheRevoltof1857",
+      "id": "gap-a2e18cf6576c56ff",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "detail": "Heading has no concrete page range: Spectrum_Short_Notes",
+      "id": "gap-3ea520874139267e",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "detail": "Heading has no concrete page range: Class 8th NCERT (selective reading)",
+      "id": "gap-e766640081a425d3",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "detail": "Heading has no concrete page range: Spectrum by Rajiv Ahir",
+      "id": "gap-f86b0b0269af2da7",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "detail": "Heading has no concrete page range: Themes in Indian History Part 3( Selective reading)",
+      "id": "gap-b8deb7bf730ab006",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "453dfa8956520b61d2aba2e4",
+      "detail": "Heading has no concrete page range: 12.NewspapersandJournals",
+      "id": "gap-3e1f35856aa35257",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "5a3fdd2f816fdbc49241efd6",
+      "detail": "Heading has no concrete page range: 15.tribalandpeasantsrevolt",
+      "id": "gap-3696b649e0d28d7a",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "detail": "Heading has no concrete page range: Hkwfe vkSj vkokl dh ØkafrA",
+      "id": "gap-bf907b17be88c906",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "detail": "Heading has no concrete page range: efgyk l'kfädj.k dh ØkafrA",
+      "id": "gap-0c0873c47a6a53af",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "detail": "Heading has no concrete page range: fdlkuksa ds dY;k.k dh ØkafrA",
+      "id": "gap-ae76bded212b0d08",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "detail": "Heading has no concrete page range: detksj oxZ ds dY;k.k dh ØkafrA",
+      "id": "gap-2e0d06d596f87bb8",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "detail": "Heading has no concrete page range: dkS'ky vkSj jkstxkj dh ØkafrA",
+      "id": "gap-f5a19ff82b876a96",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "detail": "Heading has no concrete page range: xjhc dY;k.k dh ØkafrA",
+      "id": "gap-bf05168e32b0c7e1",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "detail": "Heading has no concrete page range: Spectrum_Revision_Notes_Ch1_to_Ch38",
+      "id": "gap-b01b14cc044b3a8c",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "detail": "Heading has no concrete page range: 13.reformers",
+      "id": "gap-599a1d83b231792a",
+      "kind": "GAP",
+      "sheet": null
+    }
+  ],
+  "generated_at": "2026-12-06T18:18:33Z",
+  "schema_version": "step1.toc.v1",
+  "sheets": [
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 3
+    },
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 4
+    },
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 5
+    },
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 6
+    },
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 7
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a5f515b2db6ba92f"
+      ],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a5f515b2db6ba92f"
+      ],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a5f515b2db6ba92f"
+      ],
+      "printed_label": null,
+      "sheet": 3
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-da737f4131424f71"
+      ],
+      "printed_label": null,
+      "sheet": 4
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-da737f4131424f71"
+      ],
+      "printed_label": null,
+      "sheet": 5
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-da737f4131424f71"
+      ],
+      "printed_label": null,
+      "sheet": 6
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-da737f4131424f71"
+      ],
+      "printed_label": null,
+      "sheet": 7
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-da737f4131424f71"
+      ],
+      "printed_label": null,
+      "sheet": 8
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-da737f4131424f71"
+      ],
+      "printed_label": null,
+      "sheet": 9
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-da737f4131424f71"
+      ],
+      "printed_label": null,
+      "sheet": 10
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-da737f4131424f71"
+      ],
+      "printed_label": null,
+      "sheet": 11
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 3
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 4
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 5
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 6
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 7
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 8
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 9
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 10
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 11
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 12
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 13
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 14
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 15
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 16
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 17
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 18
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 19
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 20
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 21
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 22
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 23
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 24
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 25
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 26
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 27
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 28
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 29
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 30
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 31
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 32
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 33
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 34
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 35
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 36
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 37
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 38
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 39
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 40
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 41
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 42
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 43
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 44
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 45
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 46
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 47
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 48
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 49
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 50
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 51
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 52
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 53
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 54
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 55
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 56
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 57
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 58
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 59
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 60
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 61
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 62
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 63
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 64
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 65
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 66
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 67
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 68
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 69
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 70
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 71
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 72
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 73
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 74
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 75
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 76
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 77
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 78
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 79
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 80
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 81
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 82
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a1229424a36e532c"
+      ],
+      "printed_label": null,
+      "sheet": 83
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 3
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 4
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 5
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 6
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 7
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 8
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 9
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 10
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 11
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 12
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 13
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 14
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 15
+    },
+    {
+      "book_id": "453dfa8956520b61d2aba2e4",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "453dfa8956520b61d2aba2e4",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "5a3fdd2f816fdbc49241efd6",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "5a3fdd2f816fdbc49241efd6",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 3
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 4
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 5
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 6
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 7
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 8
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 3
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 4
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 5
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 6
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 7
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 8
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 9
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 10
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 11
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 12
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 13
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 14
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 15
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 16
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 17
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 18
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 19
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 20
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 21
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 22
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 23
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 24
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 25
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 26
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 27
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 28
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 29
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 30
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 31
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 32
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 33
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 34
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 35
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 36
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 37
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 38
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 39
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 40
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 41
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 42
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 43
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 44
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 45
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 46
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 47
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 48
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 49
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 50
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 51
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 52
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 53
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 54
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 55
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 56
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 57
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 58
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 59
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 60
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 61
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 62
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 63
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 64
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 65
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 66
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 67
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 68
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 69
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 70
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 71
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 72
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 73
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 74
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 75
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 76
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 77
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 78
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 79
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 80
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 81
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 82
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 83
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 84
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 85
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 86
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 87
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 88
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 89
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 90
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 91
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 92
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 93
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 94
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 95
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 96
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 97
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 98
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 99
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 100
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 101
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 102
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 103
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 104
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 105
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 106
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 107
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 108
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 109
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 110
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 111
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 112
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 113
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 114
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 115
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 116
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 117
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 118
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 119
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 120
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 121
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 122
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 123
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 124
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 125
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 126
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 127
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 128
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 129
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 130
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 131
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 132
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 133
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 134
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 135
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 136
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 137
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 138
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 139
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 140
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 141
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 142
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 143
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 144
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 145
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 146
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 147
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 148
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 149
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 150
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 151
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 152
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 153
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 154
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 155
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-23a65ee4b8f36450"
+      ],
+      "printed_label": null,
+      "sheet": 156
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 3
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 4
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 5
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 6
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 7
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "char_count": 0,
+      "heading_ids": [],
+      "printed_label": null,
+      "sheet": 8
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-81720ac96ae287bb"
+      ],
+      "printed_label": null,
+      "sheet": 1
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-02a5a7dc6ef29243"
+      ],
+      "printed_label": null,
+      "sheet": 2
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-4ca9e5494870bdaa"
+      ],
+      "printed_label": null,
+      "sheet": 3
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-0a2dfbfeb79a7317"
+      ],
+      "printed_label": null,
+      "sheet": 4
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-5623f14af056dc92"
+      ],
+      "printed_label": null,
+      "sheet": 5
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-ca2c9ef47ac2561d"
+      ],
+      "printed_label": null,
+      "sheet": 6
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-92a9e97be61571b0"
+      ],
+      "printed_label": null,
+      "sheet": 7
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-e38fc411531c95fa"
+      ],
+      "printed_label": null,
+      "sheet": 8
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-e60d224a9aa2c8bf"
+      ],
+      "printed_label": null,
+      "sheet": 9
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-97af848301088d3a"
+      ],
+      "printed_label": null,
+      "sheet": 10
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-c1766d2d47bea239"
+      ],
+      "printed_label": null,
+      "sheet": 11
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-d35146c85ed7c83d"
+      ],
+      "printed_label": null,
+      "sheet": 12
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-7610d3817948f98d"
+      ],
+      "printed_label": null,
+      "sheet": 13
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-61d797228a6fc4e0"
+      ],
+      "printed_label": null,
+      "sheet": 14
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-dda4af17fbb96a78"
+      ],
+      "printed_label": null,
+      "sheet": 15
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-c041b6ed3fba4f68"
+      ],
+      "printed_label": null,
+      "sheet": 16
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-491811a89c2e19c3"
+      ],
+      "printed_label": null,
+      "sheet": 17
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-a7dee861c0ea5651"
+      ],
+      "printed_label": null,
+      "sheet": 18
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-6bea113dcf88c67c"
+      ],
+      "printed_label": null,
+      "sheet": 19
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-b27fdd630ae265cc"
+      ],
+      "printed_label": null,
+      "sheet": 20
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "char_count": 0,
+      "heading_ids": [
+        "toc-0c72852fbd4b93e2"
+      ],
+      "printed_label": null,
+      "sheet": 21
+    }
+  ],
+  "toc": [
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "id": "toc-a2e18cf6576c56ff",
+      "level": 1,
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "14.TheRevoltof1857"
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "id": "toc-a5f515b2db6ba92f",
+      "level": 1,
+      "location_method": "page_first_line",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 3,
+      "sheet_start": 1,
+      "source": "page_heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Moderate Phase"
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "id": "toc-da737f4131424f71",
+      "level": 1,
+      "location_method": "page_first_line",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 11,
+      "sheet_start": 4,
+      "source": "page_heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Attitude of the Government"
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "id": "toc-3ea520874139267e",
+      "level": 1,
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "Spectrum_Short_Notes"
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "id": "toc-a1229424a36e532c",
+      "level": 2,
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "printed_label": null,
+      "sheet_end": 83,
+      "sheet_start": 20,
+      "source": "setext",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "January 1930."
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "id": "toc-e766640081a425d3",
+      "level": 1,
+      "location_method": "unlocated",
+      "location_score": 0.0,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "front_matter",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "Class 8th NCERT (selective reading)"
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "id": "toc-f86b0b0269af2da7",
+      "level": 1,
+      "location_method": "unlocated",
+      "location_score": 0.0,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "front_matter",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "Spectrum by Rajiv Ahir"
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "id": "toc-b8deb7bf730ab006",
+      "level": 1,
+      "location_method": "unlocated",
+      "location_score": 0.0,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "front_matter",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "Themes in Indian History Part 3( Selective reading)"
+    },
+    {
+      "book_id": "453dfa8956520b61d2aba2e4",
+      "id": "toc-3e1f35856aa35257",
+      "level": 1,
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "12.NewspapersandJournals"
+    },
+    {
+      "book_id": "5a3fdd2f816fdbc49241efd6",
+      "id": "toc-3696b649e0d28d7a",
+      "level": 1,
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "15.tribalandpeasantsrevolt"
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "id": "toc-bf907b17be88c906",
+      "level": 1,
+      "location_method": "unlocated",
+      "location_score": 0.0,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "front_matter",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "Hkwfe vkSj vkokl dh ØkafrA"
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "id": "toc-0c0873c47a6a53af",
+      "level": 1,
+      "location_method": "unlocated",
+      "location_score": 0.0,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "front_matter",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "efgyk l'kfädj.k dh ØkafrA"
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "id": "toc-ae76bded212b0d08",
+      "level": 1,
+      "location_method": "unlocated",
+      "location_score": 0.0,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "front_matter",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "fdlkuksa ds dY;k.k dh ØkafrA"
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "id": "toc-2e0d06d596f87bb8",
+      "level": 1,
+      "location_method": "unlocated",
+      "location_score": 0.0,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "front_matter",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "detksj oxZ ds dY;k.k dh ØkafrA"
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "id": "toc-f5a19ff82b876a96",
+      "level": 1,
+      "location_method": "unlocated",
+      "location_score": 0.0,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "front_matter",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "dkS'ky vkSj jkstxkj dh ØkafrA"
+    },
+    {
+      "book_id": "5d954d965204ac40cf52311a",
+      "id": "toc-bf05168e32b0c7e1",
+      "level": 1,
+      "location_method": "unlocated",
+      "location_score": 0.0,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "front_matter",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "xjhc dY;k.k dh ØkafrA"
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "id": "toc-b01b14cc044b3a8c",
+      "level": 1,
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "Spectrum_Revision_Notes_Ch1_to_Ch38"
+    },
+    {
+      "book_id": "debf89f8ec02f30b4fd4d514",
+      "id": "toc-23a65ee4b8f36450",
+      "level": 1,
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "printed_label": null,
+      "sheet_end": 156,
+      "sheet_start": 143,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Meerut Conspiracy Case (1929) + Under Congress Ministries-During the 1937 elections, the AITUC had"
+    },
+    {
+      "book_id": "fd702b9a13709f32dcc9f9be",
+      "id": "toc-599a1d83b231792a",
+      "level": 1,
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "13.reformers"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-81720ac96ae287bb",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 1,
+      "sheet_start": 1,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 2"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-02a5a7dc6ef29243",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 2,
+      "sheet_start": 2,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 3"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-4ca9e5494870bdaa",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 3,
+      "sheet_start": 3,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 4"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-0a2dfbfeb79a7317",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 4,
+      "sheet_start": 4,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 5"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-5623f14af056dc92",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 5,
+      "sheet_start": 5,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 6"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-ca2c9ef47ac2561d",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 6,
+      "sheet_start": 6,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 7"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-92a9e97be61571b0",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 7,
+      "sheet_start": 7,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 8"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-e38fc411531c95fa",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 8,
+      "sheet_start": 8,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 9"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-e60d224a9aa2c8bf",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 9,
+      "sheet_start": 9,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 10"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-97af848301088d3a",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 10,
+      "sheet_start": 10,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 11"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-c1766d2d47bea239",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 11,
+      "sheet_start": 11,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 12"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-d35146c85ed7c83d",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 12,
+      "sheet_start": 12,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 13"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-7610d3817948f98d",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 13,
+      "sheet_start": 13,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 14"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-61d797228a6fc4e0",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 14,
+      "sheet_start": 14,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 15"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-dda4af17fbb96a78",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 15,
+      "sheet_start": 15,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 16"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-c041b6ed3fba4f68",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 16,
+      "sheet_start": 16,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 17"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-491811a89c2e19c3",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 17,
+      "sheet_start": 17,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 18"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-a7dee861c0ea5651",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 18,
+      "sheet_start": 18,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 19"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-6bea113dcf88c67c",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 19,
+      "sheet_start": 19,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 20"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-b27fdd630ae265cc",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 20,
+      "sheet_start": 20,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 21"
+    },
+    {
+      "book_id": "ff0a8b380827efbed6d2ef71",
+      "id": "toc-0c72852fbd4b93e2",
+      "level": 1,
+      "location_method": "pdf_outline_destination",
+      "location_score": 1.0,
+      "printed_label": null,
+      "sheet_end": 21,
+      "sheet_start": 21,
+      "source": "pdf_outline",
+      "source_comment": null,
+      "status": "COVERED",
+      "title": "Slide 23"
+    }
+  ]
+}
