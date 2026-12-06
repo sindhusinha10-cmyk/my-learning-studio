@@ -1,10 +1,131 @@
 import React, { useState, useEffect, useContext } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   RefreshCw, BookCheck, FileText, Download, ArrowRight,
-  AlertTriangle, CheckCircle, X, Layers, Images, Copy, Lock, Unlock, Sparkles, ThumbsUp
+  AlertTriangle, CheckCircle, X, Layers, Images, Copy, Lock, Unlock, Sparkles, ThumbsUp,
+  Sparkle, ShieldAlert
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
+
+/* Step tracker: Steps 0-5 pipeline nodes rendered horizontally, wrapping on narrow widths. */
+const PIPELINE_STEPS = [0, 1, 2, 3, 4, 5];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.35, ease: 'easeOut' },
+};
+
+function PipelineTracker({ pipeline, pipelineRunning }) {
+  const stepMap = {};
+  for (const s of pipeline?.steps || []) stepMap[s.step] = s;
+  const anyRun = !!pipeline;
+
+  return (
+    <div
+      style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', gap: 10 }}
+      role="list"
+      aria-label="Pipeline steps 0 through 5"
+    >
+      {PIPELINE_STEPS.map((n, i) => {
+        const step = stepMap[n];
+        const status = pipelineRunning ? 'RUNNING' : step?.status;
+        const isOwnerGate = status !== 'PASS' && status !== 'FAIL' && !!step?.gate;
+        const tone = status === 'PASS'
+          ? { color: 'var(--success)', badge: 'badge-ok', label: 'PASS' }
+          : status === 'FAIL'
+            ? { color: 'var(--danger)', badge: 'badge-danger', label: 'FAIL' }
+            : status === 'RUNNING'
+              ? { color: 'var(--accent)', badge: 'badge-accent', label: 'RUNNING' }
+              : isOwnerGate
+                ? { color: 'var(--warn)', badge: 'badge-warn', label: 'OWNER GATE' }
+                : { color: 'var(--muted)', badge: '', label: step ? step.status : 'NOT RUN' };
+        const score = typeof step?.score === 'number' ? step.score : null;
+        return (
+          <React.Fragment key={n}>
+            {i > 0 && (
+              <div
+                aria-hidden="true"
+                style={{
+                  alignSelf: 'center', width: 18, height: 2, borderRadius: 2,
+                  background: 'var(--border)', flex: '0 0 auto',
+                }}
+              />
+            )}
+            <motion.div
+              role="listitem"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3, delay: i * 0.04, ease: 'easeOut' }}
+              className="card-2"
+              aria-label={`Step ${n}: ${tone.label}${score !== null ? `, score ${score} percent` : ''}`}
+              style={{
+                flex: '1 1 150px', minWidth: 148, maxWidth: 240, padding: 10,
+                border: `1px solid ${status === 'PASS' || status === 'FAIL' || status === 'RUNNING' ? tone.color : 'var(--border)'}`,
+                borderRadius: 10, background: 'var(--surface)', display: 'flex', flexDirection: 'column', gap: 6,
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: 22, height: 22, borderRadius: '50%', flex: '0 0 auto',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    background: status === 'PASS' || status === 'FAIL' || status === 'RUNNING' ? tone.color : 'var(--surface-2)',
+                    color: status === 'PASS' || status === 'FAIL' || status === 'RUNNING' ? 'var(--surface)' : 'var(--muted)',
+                    fontSize: 11, fontWeight: 700,
+                  }}
+                >
+                  {n}
+                </span>
+                <strong style={{ fontSize: 12 }}>Step {n}</strong>
+                {status === 'RUNNING' ? (
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ opacity: [1, 0.35, 1] }}
+                    transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 0.3, ease: 'easeInOut' }}
+                    style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)', marginLeft: 'auto' }}
+                  />
+                ) : (
+                  <span className={`badge ${tone.badge}`} style={{ fontSize: 9, marginLeft: 'auto', padding: '1px 6px' }}>
+                    {tone.label}
+                  </span>
+                )}
+              </div>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, fontSize: 11 }}>
+                <span className="muted">{anyRun && step ? (score !== null ? `${score}% score` : 'no score yet') : 'awaiting run'}</span>
+                {step?.gate && (
+                  <span className="muted" style={{ fontSize: 10 }} title="Owner gate, never auto-accepted">
+                    <ShieldAlert size={10} style={{ verticalAlign: 'middle' }} /> gate
+                  </span>
+                )}
+              </div>
+              {(step?.substeps || []).length > 0 && (
+                <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }} aria-label={`Step ${n} substeps`}>
+                  {step.substeps.map((sub, j) => (
+                    <span
+                      key={j}
+                      className="badge"
+                      title={`${sub.substep}: ${sub.status}${typeof sub.score === 'number' && sub.score > 0 ? ` (${sub.score}%)` : ''}`}
+                      style={{
+                        fontSize: 9, padding: '1px 5px',
+                        background: sub.status === 'PASS' ? 'rgba(34,197,94,0.15)' : sub.status === 'FAIL' ? 'rgba(239,68,68,0.15)' : 'var(--surface-2)',
+                        color: sub.status === 'PASS' ? 'var(--success)' : sub.status === 'FAIL' ? 'var(--danger)' : 'var(--muted)',
+                      }}
+                    >
+                      {sub.substep}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Step4View() {
   const ctx = useContext(ApiContext);
@@ -347,18 +468,80 @@ export default function Step4View() {
         </div>
       </div>
 
-      {banner && (
-        <div className={`alert alert-${banner.type}`} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span>{banner.text}</span>
-          <button type="button" onClick={() => setBanner(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }} aria-label="Dismiss">
-            <X size={15} />
-          </button>
-        </div>
-      )}
+      <AnimatePresence>
+        {banner && (
+          <motion.div
+            key="banner"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className={`alert alert-${banner.type}`}
+            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+          >
+            <span>{banner.text}</span>
+            <button type="button" onClick={() => setBanner(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }} aria-label="Dismiss">
+              <X size={15} />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {/* Controls Row */}
+      {/* Section: Single End-to-End Pipeline (Steps 0-5) */}
+      <motion.div className="card" style={{ padding: 16, marginBottom: 16 }} {...fadeUp}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <h3 style={{ margin: 0, fontSize: 16 }}>Single End-to-End Pipeline (Steps 0-5)</h3>
+            <span
+              className="badge badge-accent"
+              title="AI steps use free models only. Deterministic validation and testing checks never call AI."
+              style={{ fontSize: 10 }}
+            >
+              <Sparkle size={10} style={{ verticalAlign: 'middle' }} /> AI: free models only
+            </span>
+          </div>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            {pipeline && (
+              <span className={`badge ${pipeline.status === 'COMPLETE_PENDING_OWNER_SIGNOFF' ? 'badge-ok' : pipeline.status === 'OWNER_GATE_REQUIRED' ? 'badge-warn' : 'badge-danger'}`}>
+                {String(pipeline.status || '').replace(/_/g, ' ')}
+              </span>
+            )}
+            <button type="button" className="btn btn-primary" onClick={runPipeline} disabled={pipelineRunning}>
+              <RefreshCw size={13} /> {pipelineRunning ? 'Running pipeline...' : 'Run Pipeline'}
+            </button>
+          </div>
+        </div>
+        <p className="muted" style={{ fontSize: 12, marginBottom: 12 }}>
+          One pipeline runs every step with per-step sub-steps. A step passes only when its validation and testing both score at least 90 percent. Owner gates (Accept TOC, Final Sign-Off) are never auto-accepted. AI steps use free models only; deterministic checks never call AI.
+        </p>
+        <PipelineTracker pipeline={pipeline} pipelineRunning={pipelineRunning} />
+        {pipeline && (
+          <div className="muted" style={{ fontSize: 11, marginTop: 10 }}>
+            Run {pipeline.run_id} | subject {pipeline.subject} | finished {pipeline.finished_at}
+          </div>
+        )}
+        {/* Reports quick links: one Allure-style HTML report per step */}
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 12 }} aria-label="Per-step reports">
+          <span className="muted" style={{ fontSize: 11, alignSelf: 'center', marginRight: 2 }}>Reports:</span>
+          {['step0', 'step1', 'step2', 'step3', 'step4', 'step5'].map((s) => (
+            <a
+              key={s}
+              href={`/api/reports/html?step=${s}`}
+              target="_blank"
+              rel="noreferrer"
+              className="btn"
+              style={{ padding: '3px 8px', fontSize: 11, textDecoration: 'none' }}
+              aria-label={`Open report for ${s.replace('step', 'Step ')}`}
+            >
+              {s.replace('step', 'Step ')}
+            </a>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* Section: Assembly and PDF proof */}
       <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', marginBottom: 16 }}>
-        <div className="card" style={{ padding: 16 }}>
+        <motion.div className="card" style={{ padding: 16 }} {...fadeUp}>
           <h3 style={{ marginTop: 0, fontSize: 16 }}><Layers size={15} style={{ verticalAlign: 'middle', marginRight: 6 }} />1. Assemble Book HTML</h3>
           <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
             {chapterCount} eligible Step 3 chapter HTML file(s) ready in <code>runtime/step3/chapters</code>.
@@ -390,9 +573,9 @@ export default function Step4View() {
               )}
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="card" style={{ padding: 16 }}>
+        <motion.div className="card" style={{ padding: 16 }} {...fadeUp}>
           <h3 style={{ marginTop: 0, fontSize: 16 }}><FileText size={15} style={{ verticalAlign: 'middle', marginRight: 6 }} />2. Integrity &amp; Proof PDF</h3>
           {!book.exists ? (
             <p className="muted" style={{ fontSize: 13 }}>Assemble <code>runtime/step4/book.html</code> first to inspect checksums and generate PDF proofs.</p>
@@ -423,12 +606,12 @@ export default function Step4View() {
               </div>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
 
-      {/* Validation & Testing summary */}
+      {/* Section: Validation & Testing summary */}
       {(validation || testing) && (
-        <div className="card" style={{ padding: 16, marginBottom: 16 }}>
+        <motion.div className="card" style={{ padding: 16, marginBottom: 16 }} {...fadeUp}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8 }}>
             <h3 style={{ margin: 0, fontSize: 15 }}>Validation &amp; Testing Report</h3>
             <span className={`badge ${(validation?.ok && testing?.ok) ? 'badge-ok' : 'badge-warn'}`}>
@@ -463,40 +646,21 @@ export default function Step4View() {
               </div>
             </div>
           )}
-        </div>
+        </motion.div>
       )}
 
-      {/* Sandboxed Book Preview */}
-      <div className="card" style={{ padding: 14 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-          <strong>Assembled Book Preview</strong>
-          {book.exists && (
-            <a className="btn" style={{ padding: '4px 10px', fontSize: 12, textDecoration: 'none' }} href="/api/step4/book?raw=1" target="_blank" rel="noreferrer">
-              Open Static Tab
-            </a>
-          )}
-        </div>
-        {!bookHtml ? (
-          <div className="muted" style={{ padding: 40, textAlign: 'center', border: '1px dashed var(--border)', borderRadius: 8 }}>
-            No assembled book HTML yet. Generate Step 3 chapters and click "Assemble Book" above.
-          </div>
-        ) : (
-          <iframe
-            title="Assembled Book Preview"
-            sandbox=""
-            srcDoc={bookHtml}
-            style={{ width: '100%', height: 540, border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)' }}
-          />
-        )}
-      </div>
-
-      {/* Multi-Option SVG & Image Approval */}
-      <div className="card" style={{ padding: 16, marginTop: 16 }}>
+      {/* Section: Visuals and images (approval grid + prompts drawer trigger) */}
+      <motion.div className="card" style={{ padding: 16, marginBottom: 16 }} {...fadeUp}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
           <h3 style={{ margin: 0, fontSize: 16 }}>Multi-Option SVG &amp; Image Approval</h3>
-          <span className={`badge ${visualLoading ? 'badge-accent' : 'badge-ok'}`}>
-            {visualLoading ? 'Loading topics...' : Object.keys(visualTopics).length + ' topic(s)'}
-          </span>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <span className={`badge ${visualLoading ? 'badge-accent' : 'badge-ok'}`}>
+              {visualLoading ? 'Loading topics...' : Object.keys(visualTopics).length + ' topic(s)'}
+            </span>
+            <button type="button" className="btn" onClick={() => { setIpmOpen(true); loadImagePrompts(); }} aria-label="Open all image prompts drawer">
+              <Images size={14} /> All Image Prompts
+            </button>
+          </div>
         </div>
         <p className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
           For each topic: pick one option, keep all options, or add a comment to revise. Decisions are persisted to runtime/step4/visual_decisions.json.
@@ -597,73 +761,51 @@ export default function Step4View() {
             })}
           </div>
         )}
-      </div>
+      </motion.div>
 
-      {/* Single End-to-End Pipeline (Steps 0-5) */}
-      <div className="card" style={{ padding: 16, marginTop: 16 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
-          <h3 style={{ margin: 0, fontSize: 16 }}>Single End-to-End Pipeline (Steps 0-5)</h3>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            {pipeline && (
-              <span className={`badge ${pipeline.status === 'COMPLETE_PENDING_OWNER_SIGNOFF' ? 'badge-ok' : pipeline.status === 'OWNER_GATE_REQUIRED' ? 'badge-warn' : 'badge-danger'}`}>
-                {String(pipeline.status || '').replace(/_/g, ' ')}
-              </span>
-            )}
-            <button type="button" className="btn btn-primary" onClick={runPipeline} disabled={pipelineRunning}>
-              <RefreshCw size={13} /> {pipelineRunning ? 'Running pipeline...' : 'Run Pipeline'}
-            </button>
-          </div>
+      {/* Section: Sandboxed book preview */}
+      <motion.div className="card" style={{ padding: 14 }} {...fadeUp}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+          <strong>Assembled Book Preview</strong>
+          {book.exists && (
+            <a className="btn" style={{ padding: '4px 10px', fontSize: 12, textDecoration: 'none' }} href="/api/step4/book?raw=1" target="_blank" rel="noreferrer">
+              Open Static Tab
+            </a>
+          )}
         </div>
-        <p className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
-          One pipeline runs every step with per-step sub-steps. A step passes only when its validation and testing both score at least 90 percent. Owner gates (Accept TOC, Final Sign-Off) are never auto-accepted.
-        </p>
-        {!pipeline ? (
-          <div className="muted" style={{ fontSize: 13, padding: 16, textAlign: 'center', border: '1px dashed var(--border)', borderRadius: 8 }}>
-            No pipeline run yet. Click "Run Pipeline" to execute Steps 0-5 for {subject || 'the selected subject'}.
+        {!bookHtml ? (
+          <div className="muted" style={{ padding: 40, textAlign: 'center', border: '1px dashed var(--border)', borderRadius: 8 }}>
+            No assembled book HTML yet. Generate Step 3 chapters and click "Assemble Book" above.
           </div>
         ) : (
-          <div style={{ display: 'grid', gap: 8 }}>
-            {(pipeline.steps || []).map((step) => (
-              <div key={step.step} className="card-2" style={{ padding: 10, borderLeft: `4px solid ${step.status === 'PASS' ? 'var(--success)' : step.status === 'FAIL' ? 'var(--danger)' : 'var(--border)'}` }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
-                  <strong style={{ fontSize: 13 }}>Step {step.step}</strong>
-                  <span className={`badge ${step.status === 'PASS' ? 'badge-ok' : step.status === 'FAIL' ? 'badge-danger' : ''}`}>
-                    {step.status} {typeof step.score === 'number' ? `(${step.score}%)` : ''}
-                  </span>
-                </div>
-                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
-                  {(step.substeps || []).map((sub, i) => (
-                    <span key={i} className="badge" style={{ fontSize: 10, background: sub.status === 'PASS' ? 'rgba(34,197,94,0.15)' : sub.status === 'FAIL' ? 'rgba(239,68,68,0.15)' : 'var(--surface-2)' }}>
-                      {sub.substep}: {sub.status}{typeof sub.score === 'number' && sub.score > 0 ? ` ${sub.score}%` : ''}
-                    </span>
-                  ))}
-                </div>
-                {step.gate && (
-                  <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>
-                    Owner gate: {String(step.gate).replace(/_/g, ' ').toLowerCase()} - never auto-accepted by this pipeline.
-                  </div>
-                )}
-              </div>
-            ))}
-            <div className="muted" style={{ fontSize: 11 }}>
-              Run {pipeline.run_id} | subject {pipeline.subject} | finished {pipeline.finished_at}
-            </div>
-          </div>
+          <iframe
+            title="Assembled Book Preview"
+            sandbox=""
+            srcDoc={bookHtml}
+            style={{ width: '100%', height: 540, border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)' }}
+          />
         )}
-      </div>
+      </motion.div>
 
       {/* All Image Prompts drawer */}
-      {ipmOpen && (
-        <div
-          role="dialog"
-          aria-label="All Image Prompts"
-          style={{
-            position: 'fixed', top: 0, right: 0, bottom: 0, width: 'min(560px, 96vw)',
-            background: 'var(--surface)', borderLeft: '1px solid var(--border)',
-            boxShadow: '-8px 0 24px rgba(0,0,0,0.25)', zIndex: 60,
-            display: 'flex', flexDirection: 'column', padding: 16, gap: 12, overflowY: 'auto',
-          }}
-        >
+      <AnimatePresence>
+        {ipmOpen && (
+          <motion.div
+            key="ipm-drawer"
+            role="dialog"
+            aria-label="All Image Prompts"
+            aria-modal="true"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.28, ease: 'easeOut' }}
+            style={{
+              position: 'fixed', top: 0, right: 0, bottom: 0, width: 'min(560px, 96vw)',
+              background: 'var(--surface)', borderLeft: '1px solid var(--border)',
+              boxShadow: '-8px 0 24px rgba(0,0,0,0.25)', zIndex: 60,
+              display: 'flex', flexDirection: 'column', padding: 16, gap: 12, overflowY: 'auto',
+            }}
+          >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <strong style={{ fontSize: 16 }}><Images size={15} style={{ verticalAlign: 'middle', marginRight: 6 }} />All Image Prompts</strong>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -785,8 +927,9 @@ export default function Step4View() {
               </div>
             </div>
           ))}
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
