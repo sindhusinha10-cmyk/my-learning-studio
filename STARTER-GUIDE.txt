@@ -1,0 +1,38 @@
+MPPSC DIGITAL PUBLICATION & FACTORY STUDIO - AI STARTER GUIDE
+==============================================================
+
+1. REPOSITORY & BRANCH
+- Repo: https://github.com/sindhusinha10-cmyk/mp.git
+- Active Branch: arena/deepai-master-factory
+- Never switch branches, force-push, or run `git init` inside this repo.
+
+2. MANDATORY OPERATING RULES (READ FIRST)
+- Read `AGENTS.md` in the repo root before making any changes.
+- Zero U+2013 (en-dash) and U+2014 (em-dash) characters in any authored prose, Markdown, HTML, SVG, or code.
+- Never print, commit, or expose raw API keys or secrets. All provider keys are encrypted in `mppsc new nov/secrets.enc` (unlockable only by asking the Owner for one of the 3 security question answers `q1`..`q3`).
+- Never forge or auto-accept Owner gates (`Step 1 accept_toc` and `Step 5 sign-off` require explicit Owner action).
+- Never create `.vbs` files, `wscript`/`cscript` calls, Startup-folder launchers, or Windows Task Scheduler persistence.
+
+3. WHERE PROJECT DETAILS, PROBLEM STATEMENT & DECISIONS LIVE
+- `AGENTS.md` : Core operating contract, typography, reader-first rules, and gate rules.
+- `.planning/PROJECT.md` : Project overview and goals.
+- `.planning/REQUIREMENTS.md` : Functional and quality requirements.
+- `.planning/ROADMAP.md` : Phase roadmap (H16-H19 and Factory Studio milestones).
+- `.planning/STATE.md` : Current milestone state.
+- `.planning/phases/step1-to-step5-e2e-validation-plan.md` : End-to-end Steps 0-5 validation and testing plan.
+- `mppsc new nov/prompts/PROMPT-MANIFEST.md` : Authoritative vs. superseded prompt files.
+- `work/design/owner-production-studio-087/DESIGN-REQUIREMENTS-AND-APPROACHES.md` : Owner Studio 087 requirements.
+- `work/researcher-2-proposal/00-DECISION-BRIEF.md` & `04-VALIDATION-AND-DECISIONS.md` : Researcher 2 decisions (D01-D07, A01-A13).
+- `work/coordination-v1/TWO-SET-OPERATING-AGREEMENT.md` : Chief / Researcher 2 / Auditor 3 coordination rules.
+
+4. CODEBASE STRUCTURE
+- `mppsc new nov/step0/` to `step5/` : Live Python Factory Studio backend (`step0/server.py`, `step0/free_model_router.py`, `step0/secret_vault.py`, `step0/audit_log.py`, `step1/service.py`, `step2/service.py`, `step3/writer.py`, `step4/assemble.py`, `step5/acceptance_gate.py`).
+- `mppsc new nov/frontend/` : React + Vite UI (`Step0View.jsx`..`Step5View.jsx`, `ActivityConsole.jsx`, `ReportsModal.jsx`, `SettingsDrawer.jsx`).
+- `webapp/` : Next.js dashboard ("THE FORGE").
+- `history/`, `polity/`, `economy/`, `language/` : Subject source/static HTML directories.
+
+5. WHAT A REMOTE / LINUX AI (LIKE QWEN) CAN DO & PUSH
+- Clone `arena/deepai-master-factory` (using a `sindhusinha10-cmyk` PAT with Contents Read & Write).
+- Audit code, gates, and tests across `mppsc new nov/` and `webapp/`.
+- Fix bugs, add unit/E2E tests, run `pytest` and `npm run build`, and verify zero U+2013/U+2014 dashes.
+- Commit and push clean changes to `arena/deepai-master-factory` for the Owner to `git pull` locally.
