@@ -43,3 +43,17 @@ run_*.bat
 .tmp_*
 nodash_out.txt
 pytest.ini
+
+# Local runtime, cache, and temporary helper scripts
+.cache/
+runtime/
+mppsc new nov/step0/runtime/
+step0_output/
+analyze_modern.py
+check_braces.py
+check_errors.py
+check_modern_jobs.py
+check_ocr.py
+process_modern_history_step0.py
+test_merge.py
+step0-modernhistory-status.md
