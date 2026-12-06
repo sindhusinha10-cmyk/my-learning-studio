@@ -54,47 +54,69 @@ Enable an independent AI (and the Owner) to take a single book or a complete sub
 
 ---
 
-# AMENDMENT 001: Subject-Scoped Validation/Testing Dashboard & AI Model Orchestration
+# AMENDMENT 001: Subject-Scoped Validation/Testing Dashboard & Internal AI Orchestration
 **Author:** kilo desktop avd
 **Date:** 2026-12-06
-**Status:** PROPOSED
+**Status:** PROPOSED (hard gate - no implementation until approved)
 
 ## 1. Problem Statement
 Current architecture has:
 - Single combined validation/testing reports per step (not per-subject)
 - No run/rerun UI with AI model selection
 - No step-gate progression UI showing validation/testing status before allowing next step
-- No integration framework for multi-agent AI orchestration (langchain/langgraph/crewAI/guardrails)
+- No internal orchestration for multi-model AI validation with guardrails
 
 ## 2. Requirements
 
-### 2.1 Per-Subject Validation/Testing Dashboard
-**R1:** Separate validation and testing reports per subject (not combined across all subjects)
-- `runtime/step0/validation_reports/<subject>/latest_step0_validation.json`
-- `runtime/step0/validation_reports/<subject>/latest_step0_testing.json`
-- `runtime/step1/validation_reports/<subject>/latest_step1_validation.json`
-- etc.
+### 2.1 Per-Subject Validation/Testing Dashboard (Canonical Report Layout)
+**R1:** Single canonical report layout per step, with per-subject directories deriving the flat `latest_stepX_*.json`:
+```
+runtime/
+  step0/
+    validation_reports/
+      modern-history/
+        latest_step0_validation.json        # per-subject
+        latest_step0_testing.json           # per-subject
+        <book_id>_validation.json
+        <book_id>_testing.json
+      ancient-history/
+        ...
+    latest_step0_validation.json            # flat rollup (derived from per-subject)
+    latest_step0_testing.json               # flat rollup (derived from per-subject)
+  step1/
+    validation_reports/
+      modern-history/
+        latest_step1_validation.json
+        latest_step1_testing.json
+    latest_step1_validation.json            # flat rollup
+    latest_step1_testing.json               # flat rollup
+  step2/
+    ...
+  step3/
+    ...
+  step4/
+    ...
+```
 
-**R2:** Dashboard UI per step per subject showing:
-- Current status: NOT_RUN | RUNNING | PASSED | FAILED | BLOCKED
+**R2:** All readers (Step 5 gate, pipeline status, UI) consume the **flat rollup** files. Writers write per-subject first, then derive flat. Step 5 gate fails closed if any subject's per-subject report is missing or FAILED.
+
+**R3:** Dashboard UI per step per subject showing:
+- Current status: `NOT_RUN | RUNNING | PASSED | FAILED | BLOCKED`
 - Last run timestamp, duration, pass/fail counts
 - Expandable detail view with per-book results
 - "Run Validation" / "Run Testing" buttons (idempotent)
 - "Re-run" button when already run (deterministic: same params; AI: model selection)
 
-### 2.2 Run/Rerun with AI Model Selection
-**R3:** For AI-powered validation/testing, provide model selection:
-- **Auto mode**: `free_model_router` deploys subagents from available free models (rotates on 402/403/404, retries on 429/empty)
+### 2.2 Run/Rerun with AI Model Selection (Reusing Existing)
+**R4:** For AI-powered validation/testing, provide model selection via **existing** `/api/ai-review/models` and `SettingsDrawer.jsx`:
+- **Auto mode**: `free_model_router` runs internal orchestrator with concurrency cap (2-3), reuses existing `_rank_candidates` and `_is_cooling` for 402/403/404/429 rotation
 - **Specific model**: User picks from `free_model_options()` (provider/model/variant)
-- **Multi-agent orchestration**: When task complexity requires, auto-spawn langchain/langgraph/crewAI pipelines with:
-  - Guardrails for output validation (JSON schema, dash checks, citation presence)
-  - Retry with escalation (cheaper model -> more capable model)
-  - Parallel subagent execution for independent books
+- **Deterministic fallback**: Always available, no AI cost, no quota limits
 
-**R4:** Deterministic validation/testing always available as fallback (no AI cost, no quota limits)
+**R5:** No external frameworks (langchain, langgraph, crewai, guardrails-ai) - not installed, not in requirements. Implement orchestration internally over `free_model_router` with staged functions, retry, escalation, and persisted `model_perf.json` per task type.
 
 ### 2.3 Step-Gate Progression UI
-**R5:** Each step view shows a progression panel:
+**R6:** Each step view shows a progression panel (extends existing Waves 1-5):
 ```
 Step 0: Extract & Validate
 ├── Validation: [PASSED ✓] [Re-run] [View Report]
@@ -109,12 +131,13 @@ Step 1: TOC & Accept
 └── [Accept TOC] (Owner gate, enabled when Validation+Testing PASSED)
 ```
 
-**R6:** Pipeline status API (`/api/pipeline/status`) returns per-subject step-gate state:
+**R7:** Pipeline status API (`/api/pipeline/status`) extended with per-subject step-gate state (no new endpoint):
 ```json
 {
   "subjects": [
     {
       "subject": "Modern History",
+      "subject_slug": "modern-history",
       "steps": {
         "step0": {"validation": "PASSED", "testing": "PASSED", "validation_report": "...", "testing_report": "..."},
         "step1": {"build": "DONE", "validation": "NOT_RUN", "testing": "NOT_RUN", "toc_merge": "NOT_RUN", "toc_accepted": false},
@@ -125,142 +148,152 @@ Step 1: TOC & Accept
 }
 ```
 
-### 2.4 Multi-Agent AI Orchestration Framework
-**R7:** When AI validation/testing is selected, support these orchestration patterns:
+### 2.4 Internal AI Orchestration (No Task Tool, No External Deps)
+**R8:** Orchestration runs in-process via `ThreadPoolExecutor` (max 2-3 concurrent) with the existing job scheduler pattern:
+- `POST /api/stepX/validate-subject` returns `202 {job_id}` for AI mode; `200` for deterministic
+- `GET /api/stepX/job/<job_id>` polls status
+- Serializes per provider; reuses router cooldown (`_is_cooling`)
+- Tracks model health in persisted `runtime/model_perf.json` per task type
 
-| Pattern | Use Case | Implementation |
-|---------|----------|----------------|
-| Single Agent | Simple book-level check | `free_model_router.route_free_check()` |
-| Parallel Subagents | Multiple books in subject | `Task` tool with `background=true` per book |
-| LangGraph Pipeline | Multi-stage (extract -> verify -> score) | `langgraph.StateGraph` with checkpointer |
-| CrewAI | Role-based (extractor, verifier, scorer) | `crewai.Crew` with agents/tasks |
-| Guardrails | Output validation (schema, dashes, citations) | `guardrails-ai` or custom validators |
+**R9:** Guardrails (run on ALL AI outputs before persistence):
+- JSON schema validation (pinned schema per report type, reject unknown fields)
+- Dash check (U+2013/U+2014 = FAIL)
+- Citation verification (cited page/node resolves in `our_data.json`/catalog)
+- Secret scrubbing (reuse `_scrub` from `free_model_router.py:150`)
+- AI repair: at most one retry, then `FAIL_BLOCKED` (never silent downgrade)
+- Re-run deterministic checks after any AI repair
 
-**R8:** Free model router enhancements:
-- Track model performance per task type (validation vs testing vs extraction)
-- Auto-fallback chain: `gemma2:9b` -> `llama3.1:8b` -> `qwen2.5:7b` -> `phi3:mini`
-- Cost/latency logging per model per subject
-- Subagent spawning via `Task` tool (not direct API calls)
+**R10:** Deterministic checks are the ONLY basis for gate state. AI output is advisory annotation attached to the report. "Step N+1 locked until validation+testing PASSED" = deterministic PASSED.
 
-## 3. API Changes
+## 3. API Changes (Async Job Pattern)
 
-### 3.1 New Endpoints
+### 3.1 New Endpoints (All require `X-Step0-Token` CSRF + Origin/Host match; `subject` slug-sanitized and validated against catalog)
 ```
-POST /api/step0/validate-subject     { subject, mode: "deterministic|ai|both", model?, force? }
-POST /api/step0/test-subject         { subject, force? }
-POST /api/step1/validate-subject     { subject, include_ai?, model?, force? }
-POST /api/step1/test-subject         { subject, force? }
-POST /api/step2/validate-subject     { subject, force? }
-POST /api/step2/test-subject         { subject, force? }
-POST /api/step3/validate-subject     { subject, force? }
-POST /api/step3/test-subject         { subject, force? }
-POST /api/step4/validate-subject     { subject, force? }
-POST /api/step4/test-subject         { subject, force? }
+POST /api/step0/validate-subject     { subject_slug, mode: "deterministic|ai|both", model?, force? } -> 200|202
+POST /api/step0/test-subject         { subject_slug, force? }                  -> 200
+POST /api/step1/validate-subject     { subject_slug, include_ai?, model?, force? } -> 200|202
+POST /api/step1/test-subject         { subject_slug, force? }                  -> 200
+POST /api/step2/validate-subject     { subject_slug, force? }                  -> 200|202
+POST /api/step2/test-subject         { subject_slug, force? }                  -> 200
+POST /api/step3/validate-subject     { subject_slug, force? }                  -> 200|202
+POST /api/step3/test-subject         { subject_slug, force? }                  -> 200
+POST /api/step4/validate-subject     { subject_slug, force? }                  -> 200|202
+POST /api/step4/test-subject         { subject_slug, force? }                  -> 200
 
-GET  /api/reports/validation/<step>/<subject>
-GET  /api/reports/testing/<step>/<subject>
-GET  /api/pipeline/status-subject    { subject? }  -- returns step-gate state per subject
-```
-
-### 3.2 Report Storage Structure
-```
-runtime/
-  step0/
-    validation_reports/
-      modern-history/
-        latest_step0_validation.json
-        latest_step0_testing.json
-        <book_id>_validation.json
-        <book_id>_testing.json
-      ancient-history/
-        ...
-  step1/
-    validation_reports/
-      modern-history/
-        latest_step1_validation.json
-        latest_step1_testing.json
-    consolidated_tocs/
-      modern-history_308.json
-  ...
+GET  /api/stepX/job/<job_id>         -> {status, progress, result}
+GET  /api/reports/validation/<step>/<subject_slug>
+GET  /api/reports/testing/<step>/<subject_slug>
 ```
 
-## 4. Frontend Changes
+### 3.2 Shared Response Envelope (all 12 endpoints)
+```json
+{
+  "step": "step0",
+  "subject_slug": "modern-history",
+  "status": "NOT_RUN|RUNNING|PASSED|FAILED|BLOCKED",
+  "ok": true,
+  "mode": "deterministic|ai|both",
+  "model": "provider:model|auto",
+  "counts": {"total": 26, "passed": 26, "failed": 0},
+  "duration_ms": 1234,
+  "report_path": "runtime/step0/validation_reports/modern-history/latest_step0_validation.json",
+  "generated_at": "2026-12-06T09:00:00Z"
+}
+```
+
+### 3.3 `force` Semantics
+- Who: Owner only (validated via request origin)
+- What: Invalidates per-subject cache for that step, re-runs from scratch
+- Constraint: Can never make a downstream gate pass (Step 5 gate re-evaluates fresh)
+
+## 4. Frontend Changes (Reuse Existing)
 
 ### 4.1 Step View Component Structure
 Each `StepXView.jsx` gets a **ValidationTestingPanel** component:
 ```jsx
 <ValidationTestingPanel
   step="step0"
-  subject="Modern History"
-  status={status}  // from /api/pipeline/status-subject
+  subjectSlug="modern-history"
+  subjectDisplay="Modern History"
+  status={status}  // from /api/pipeline/status
   onRunValidation={...}
   onRunTesting={...}
   onViewReport={...}
-  aiModelOptions={modelOptions}  // from /api/ai-review/models
+  aiModelOptions={modelOptions}  // from /api/ai-review/models (reuse SettingsDrawer)
 />
 ```
 
 ### 4.2 Model Selection Modal
-When AI mode selected:
+Reuses `SettingsDrawer.jsx`'s model list (line 459):
 - Dropdown: Auto (recommended) / Specific provider:model
-- Checkbox: "Use multi-agent orchestration for complex subjects"
-- Info tooltip: "Auto deploys subagents from free model pool with guardrails"
+- Checkbox: "Use internal orchestrator for complex subjects" (not "multi-agent")
+- Info tooltip: "Auto runs internal orchestrator with concurrency cap and guardrails"
 
 ### 4.3 Pipeline Progression Bar
-Top-level component showing all steps with gate status:
+Top-level component showing all steps with gate status (extends existing):
 ```
 Step 0 ████████░░ 90%  [✓ Val] [✓ Test] → 
 Step 1 ████░░░░░░ 40%  [✓ Build] [○ Val] [○ Test] [○ Merge] [○ Accept] → 
 Step 2 ░░░░░░░░░░  0%  [LOCKED] ...
 ```
 
-## 5. Implementation Waves (Amendment)
+## 5. Implementation Waves (Amendment - Re-scoped)
 
-### Wave A: Subject-Scoped Reports & API (Backend)
-1. Modify `step0/server.py` validation/testing endpoints to accept `subject` parameter
-2. Create subject-scoped report directories and persistence
-3. Add `/api/pipeline/status-subject` endpoint
-4. Update `free_model_router.py` with subagent orchestration helpers
+### Wave A: Subject-Scoped Reports & Async API (Backend) - READY NOW
+1. Consolidate report paths: write per-subject first, derive flat `latest_stepX_*.json`
+2. Add subject-scoped async validate/test endpoints returning `202 {job_id}` for AI mode
+3. Extend `/api/pipeline/status` with per-subject step-gate state (build on existing `subjects_summary` at server.py:1937-1990)
+4. Add canonical slug resolution (display name only in UI)
+5. Update Step 5 gate to fail closed on missing/failed per-subject reports
 
-### Wave B: Multi-Agent Orchestration Layer
-1. Add `orchestration/` module with:
-   - `langgraph_pipeline.py` - StateGraph for validation/testing workflows
-   - `crewai_agents.py` - Role-based agent definitions
-   - `guardrails.py` - Output validators (JSON schema, dash check, citation check)
-2. Integrate with `free_model_router` for model selection/fallback
-3. Add `Task` tool subagent spawning for parallel book processing
+### Wave B: Internal Orchestration & Guardrails - READY AFTER A
+1. Add `orchestration.py` (internal, no external deps):
+   - Staged validation pipeline (extract -> verify -> score)
+   - `ThreadPoolExecutor` with max 3 workers, per-provider serialization
+   - Persisted `model_perf.json` (model -> task_type -> latency, error_rate, last_used)
+   - Retry with escalation (router's ranked candidates)
+2. Centralize dash validator (call from every step + report prose)
+3. Citation resolver (verify page/node in `our_data.json`/catalog)
+4. Secret scrubbing pass before report write
 
-### Wave C: Frontend Dashboard & Progression UI
+### Wave C: Frontend Dashboard & Progression UI - READY AFTER A
 1. Create `ValidationTestingPanel` component
 2. Create `PipelineProgressionBar` component
 3. Update each `StepXView.jsx` to use new components
-4. Add model selection modal
-5. Wire ActivityConsole to show subagent activity
+4. Reuse `SettingsDrawer` model picker for modal
+5. Wire ActivityConsole to show orchestrator activity (job_id, model, book)
 
-### Wave D: Integration Testing & Polish
-1. E2E test: Modern History subject through all step gates
-2. Verify zero-dash compliance
-3. Load test with parallel subagents
-4. Document model performance metrics
+### Wave D: Integration Testing & Polish - READY ONCE A IS IN
+1. E2E test: Modern History subject through all step gates (deterministic path)
+2. Verify zero-dash compliance across all modified files
+3. Load test orchestrator with concurrent per-book AI validation
+4. Document model performance metrics in `model_perf.json`
 
 ## 6. Constraints & Prohibitions
 - Zero U+2013/U+2014 dashes in all new code
 - No paid API calls in validation/testing paths (free models only)
-- Subagents must use `Task` tool with `background=true` for parallelism
-- Guardrails must run on ALL AI outputs before persistence
+- No `Task` tool in backend (stdlib `ThreadingHTTPServer` only)
+- No langchain/langgraph/crewai/guardrails-ai (not installed, no requirements file)
+- In-process orchestrator only (`ThreadPoolExecutor` + job scheduler)
+- Guardrails run on ALL AI outputs before persistence
 - Owner gates (Step 1 TOC Accept, Step 5 Sign-off) remain manual only
+- Deterministic checks only for gate state; AI = advisory annotation
 
-## 7. Acceptance Criteria
-- [ ] Per-subject validation/testing reports generated and accessible
+## 7. Measurable Acceptance Criteria
+- [ ] Per-subject reports exist for all 6 steps for Modern History (`runtime/stepX/validation_reports/modern-history/`)
+- [ ] Flat rollup `latest_stepX_*.json` derived from per-subject and consumed by Step 5 gate
+- [ ] `POST /api/stepX/validate-subject` returns `202 {job_id}` for AI mode; `GET /api/stepX/job/<id>` polls to completion
+- [ ] `/api/pipeline/status` returns per-subject step-gate state with correct statuses
+- [ ] Step 5 gate fails closed when any subject per-subject report is missing or FAILED
 - [ ] Run/Re-run buttons work for both deterministic and AI modes
-- [ ] AI model selection modal appears when AI mode chosen
-- [ ] Auto mode deploys parallel subagents for multi-book subjects
-- [ ] Guardrails validate all AI outputs (schema, dashes, citations)
-- [ ] Pipeline progression bar shows correct gate states
-- [ ] Step N+1 locked until Step N validation+testing PASSED
+- [ ] AI model selection modal reuses `/api/ai-review/models` (SettingsDrawer)
+- [ ] Internal orchestrator: max 3 concurrent, per-provider serialization, model_perf.json persisted
+- [ ] Guardrails: JSON schema pinned, dash check FAIL, citation resolves, secret scrubbed, AI repair max 1 retry
+- [ ] Pipeline progression bar shows correct gate states; Step N+1 locked until Step N deterministic PASSED
 - [ ] All tests pass, zero dash violations, `npm run build` succeeds
 
 ---
 
 *Amendment created by: kilo desktop avd*
 *Branch: arena/deepai-master-factory*
+*Remote push required before review circulation*
