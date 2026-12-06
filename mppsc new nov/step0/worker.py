@@ -1036,6 +1036,11 @@ def execute(config, ocr_runner=None):
                                    ocr_pass=ocr_snapshot())
             update(ocr_results=page_results, completed_pages=len(texts), pages_done=len(texts),
                    ocr_pass=ocr_snapshot())
+            # Each OCR page process records its own pid; surface them so a run proves
+            # which page was produced by which worker instead of asserting it.
+            update(page_workers=[dict(page=r.get('page'), pid=r.get('pid'))
+                                 for r in sorted(page_results, key=lambda item: item.get('page') or 0)
+                                 if r.get('pid')])
         else:
             update(ocr_pass={**state['ocr_pass'], 'required': [], 'required_count': 0, 'done': [], 'done_count': 0,
                              'reused_count': 0, 'fresh_count': 0, 'failed_pages': [],

@@ -6,6 +6,7 @@ Outputs to runtime/step3/chapters/{chapter_id}.html
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
@@ -1266,6 +1267,7 @@ def _write_checker_results(out_base: Path, chapters: List[Dict[str, Any]], writt
                 run_all_checkers = mod.run_all_checkers
 
         all_results = []
+        chapter_sha256: Dict[str, str] = {}
         overall_ok = True
         for i, ch in enumerate(chapters):
             html_path = written_html[i] if i < len(written_html) else None
@@ -1273,6 +1275,10 @@ def _write_checker_results(out_base: Path, chapters: List[Dict[str, Any]], writt
             if html_path and Path(html_path).exists():
                 try:
                     chapter_html = Path(html_path).read_text(encoding="utf-8")
+                    # Bind each checker result to the exact chapter bytes so Step 5
+                    # can refuse a checker run that predates the current files.
+                    chapter_sha256[str(ch.get("chapter_id") or ch.get("id") or Path(html_path).stem)] = \
+                        hashlib.sha256(Path(html_path).read_bytes()).hexdigest()
                 except Exception:
                     chapter_html = None
             r = run_all_checkers(chapter_data=ch, chapter_html=chapter_html, html_path=html_path)
@@ -1308,6 +1314,7 @@ def _write_checker_results(out_base: Path, chapters: List[Dict[str, Any]], writt
             "ok": overall_ok and all(bool(c.get("ok")) for c in checkers),
             "checkers": checkers,
             "chapters": all_results,
+            "chapter_sha256": chapter_sha256,
         }
         checker_path.parent.mkdir(parents=True, exist_ok=True)
         checker_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

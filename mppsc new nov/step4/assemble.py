@@ -285,7 +285,7 @@ def _run_unit_tests() -> dict:
         except Exception as e:
             all_ok = False
             results.append({'file': tf, 'ok': False, 'error': str(e)})
-    return {'ok': all_ok, 'tests': results, 'tested_at': utc_now()}
+    return {'ok': all_ok, 'tests': results, 'tested_at': _utc_now()}
 
 
 def build_book(input_dir: Path | str = DEFAULT_INPUT,

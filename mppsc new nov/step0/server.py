@@ -121,6 +121,11 @@ def _get_step2_service():
 def _get_step1_service():
     """Lazy import of Step 1 service to avoid import cycles and missing module errors."""
     try:
+        # The project root must be importable before 'step1.service' resolves; on a
+        # fresh server the first Step 1 request can arrive before any other helper
+        # has added it, which used to fail with a 503 until some later route ran.
+        if str(PROJECT) not in sys.path:
+            sys.path.insert(0, str(PROJECT))
         STEP1_DIR = PROJECT / 'step1'
         if str(STEP1_DIR) not in sys.path:
             sys.path.insert(0, str(STEP1_DIR))
@@ -792,7 +797,8 @@ class Store:
         fields = ['id', 'book_id', 'action', 'status', 'phase', 'pid', 'started_at', 'finished_at', 'page_count', 'pages_done',
                   'current_page', 'inspection', 'source_sha256', 'backup_verified', 'backup_sha256', 'backup_ref', 'md_ready',
                   'md_file', 'md_sha256', 'md_backup_verified', 'engine', 'language', 'worker_limit', 'completed_pages', 'error', 'errors',
-                  'figures', 'figures_skipped', 'native_engine', 'layout_page_count', 'warnings', 'engine_used']
+                  'figures', 'figures_skipped', 'native_engine', 'layout_page_count', 'warnings', 'engine_used',
+                  'page_workers']
         output = {k: state[k] for k in fields if k in state}
         if compact:
             if isinstance(output.get('inspection'), dict) and 'pages' in output['inspection']:
@@ -2538,13 +2544,14 @@ def build_handler(store):
                         return self.output(503, {'error': 'Step 1 service unavailable'})
                     svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
                     s1_bid = data.get('book_id')
+                    s1_bids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else None
                     s1_ai = bool(data.get('include_ai', False))
                     s1_model = data.get('model')
                     log_event(RUNTIME, 'step1_build', f"step1_build_start:{s1_bid or 'all'}", 'RUNNING', {
                         'step': 'step1', 'book_id': s1_bid or 'all', 'include_ai': s1_ai, 'model': s1_model or 'auto',
                     })
                     try:
-                        state = svc.build(s1_bid, s1_ai, s1_model)
+                        state = svc.build(s1_bid, s1_ai, s1_model, book_ids=s1_bids)
                         log_event(RUNTIME, 'step1_build', f"step1_build_done:{s1_bid or 'all'}", 'PASS', {
                             'step': 'step1', 'nodes': len(state.get('nodes') or []), 'gaps': len(state.get('gaps') or []),
                         })
@@ -2978,7 +2985,7 @@ def build_handler(store):
                     
                     critique_result = route_free_completion(
                         critique_prompt,
-                        extra_keys=None,
+                        extra_keys=extra,
                         system="You are an independent reviewer. Output only valid JSON. Never invent facts.",
                         preferred=preferred
                     )
@@ -2997,57 +3004,6 @@ def build_handler(store):
                     atomic_json(PROJECT / 'runtime' / 'step3' / 'critique.json', critique_data)
                     
                     return self.output(200, critique_data)
-                    _, run_all_mod = _get_step3_modules()
-                    if run_all_mod is None:
-                        return self.output(503, {'error': 'Step 3 checkers unavailable'})
-                    run_all_fn = getattr(run_all_mod, 'run_all_checkers', run_all_mod)
-                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
-                    chapter_data = data.get('chapter_data') if isinstance(data.get('chapter_data'), dict) else None
-                    name = data.get('name')
-                    if name is not None:
-                        if not re.fullmatch(r'[A-Za-z0-9_.-]+\.html', str(name)):
-                            return self.output(400, {'error': 'Invalid chapter file name'})
-                        target = (chapters_dir / str(name)).resolve()
-                        if not target.is_relative_to(chapters_dir.resolve()) or not target.is_file():
-                            return self.output(404, {'error': 'Chapter not found'})
-                        res = run_all_fn(
-                            chapter_data=chapter_data or {'chapter_id': target.stem, 'title': target.stem, 'sections': [{'type': 'text', 'content': 'chapter'}]},
-                            html_path=target,
-                            runtime_dir=PROJECT / 'runtime',
-                        )
-                        return self.output(200, res)
-                    if chapter_data is not None:
-                        ch_html = data.get('chapter_html') if isinstance(data.get('chapter_html'), str) else None
-                        res = run_all_fn(chapter_data=chapter_data, chapter_html=ch_html, runtime_dir=PROJECT / 'runtime')
-                        return self.output(200, res)
-                    all_html = [f for f in sorted(chapters_dir.glob('*.html')) if not f.name.endswith('.exam_companion.html')] if chapters_dir.is_dir() else []
-                    real_html = [f for f in all_html if f.name.lower() != 'sample_chapter.html' and not f.name.lower().startswith('test-')]
-                    html_files = real_html if real_html else all_html
-                    if not html_files:
-                        return self.output(400, {'error': 'No Step 3 chapter HTML files found. Generate chapters first.'})
-                    all_reports = []
-                    for hf in html_files:
-                        r = run_all_fn(
-                            chapter_data={'chapter_id': hf.stem, 'title': hf.stem, 'sections': [{'type': 'text', 'content': hf.read_text(encoding='utf-8')}]},
-                            html_path=hf,
-                        )
-                        r['chapter_id'] = hf.stem
-                        all_reports.append(r)
-                    merged = {}
-                    for r in all_reports:
-                        for c in r.get('checkers', []):
-                            cname = c.get('name')
-                            prev = merged.get(cname)
-                            if prev is None or (prev.get('ok') and not c.get('ok')):
-                                merged[cname] = dict(c)
-                    payload = {
-                        'ok': all(r.get('ok') for r in all_reports) and all(c.get('ok') for c in merged.values()),
-                        'checkers': list(merged.values()),
-                        'chapters': all_reports,
-                    }
-                    atomic_json(PROJECT / 'runtime' / 'step3' / 'checker_results.json', payload)
-                    save_report(RUNTIME, 'step3', 'check', payload)
-                    return self.output(200, payload)
                 if self.path == '/api/step4/assemble':
                     assemble_mod, _ = _get_step4_modules()
                     if assemble_mod is None:
@@ -3229,8 +3185,10 @@ def build_handler(store):
                     log_event(RUNTIME, 'ai_activity', 'step5_evaluate_start', 'RUNNING', {'step': 'step5'})
                     ev = gate.evaluate(PROJECT)
                     save_report(RUNTIME, 'step5', 'evaluate', ev)
-                    log_event(RUNTIME, 'ai_activity', 'step5_evaluate_done', 'PASS' if ev.get('accepted') else 'WARN', {
-                        'step': 'step5', 'accepted': bool(ev.get('accepted')),
+                    # The gate reports a verdict string, not an 'accepted' flag.
+                    log_event(RUNTIME, 'ai_activity', 'step5_evaluate_done',
+                              'PASS' if ev.get('verdict') == 'ACCEPTED' else 'WARN', {
+                        'step': 'step5', 'verdict': ev.get('verdict'),
                     })
                     return self.output(200, ev)
                 if self.path == '/api/ai/config':

@@ -509,6 +509,35 @@ class Step2Service:
         finally:
             engine.dispose()
 
+    def _book_title(self, book_id: str) -> str:
+        """Title of the book from the Step 0 index, never the consolidated TOC id."""
+        try:
+            if str(self.root) not in sys.path:
+                sys.path.insert(0, str(self.root))
+            from step0.book_index_loader import get_book_md
+            entry = get_book_md(book_id) or {}
+            title = str(entry.get('title') or '').strip()
+        except Exception:
+            title = ''
+        return title or book_id
+
+    def _book_edition(self, book_id: str) -> tuple:
+        """(edition, edition_status) from the Step 1 TOC record, or (None, 'UNVERIFIED').
+
+        Step 1 reads title and copyright pages; Step 2 only reuses what was
+        actually observed there and never infers an edition from a filename.
+        """
+        toc = read_json_file(self.root / 'runtime' / 'step1' / 'toc.json', {})
+        books = toc.get('books') if isinstance(toc, dict) else None
+        for item in books if isinstance(books, list) else []:
+            if not isinstance(item, dict) or str(item.get('book_id')) != book_id:
+                continue
+            edition = str(item.get('edition') or '').strip()
+            if edition:
+                return edition, 'OBSERVED_IN_SOURCE'
+            break
+        return None, 'UNVERIFIED'
+
     def _load_our_data(self, book_id: str):
         return read_json_file(self._book_dir(book_id) / OUR_DATA_FILE, None)
 
@@ -713,7 +742,8 @@ class Step2Service:
             book_state = self._read_state(book_id) or {}
             step0_job_id = str(book_state.get('step0_job_id') or book_id[:12] or 'unknown')
             acceptance = self._load_acceptance() or {}
-            book_title = str(acceptance.get('consolidated_id') or book_id or 'Unknown')
+            book_title = self._book_title(book_id)
+            edition, edition_status = self._book_edition(book_id)
 
             passages = extract_passages(
                 load_skeleton(station_dir),
@@ -722,8 +752,8 @@ class Step2Service:
                 source_id=book_id,
                 step0_job_id=step0_job_id,
                 book_title=book_title,
-                edition=None,
-                edition_status='UNVERIFIED',
+                edition=edition,
+                edition_status=edition_status,
                 source_pdf_sha256=source_pdf_sha256,
                 book_md_sha256=sha256_bytes(book_md.read_bytes()),
                 pages_sha256=sha256_bytes(pages_json.read_bytes()),
@@ -899,26 +929,6 @@ class Step2Service:
             return [dict(item) for item in data['omissions'] if isinstance(item, dict)]
         state = self._read_state(book_id) or {}
         return [dict(item) for item in (state.get('omissions') or []) if isinstance(item, dict)]
-
-    def get_file(self, book_id: str, name: str) -> bytes | None:
-        """Return allowlisted packet file content as bytes."""
-        self._validate_book_id(book_id)
-        allowed = {
-            'our_data.json': self._book_dir(book_id) / OUR_DATA_FILE,
-            'placement.md': self._book_dir(book_id) / 'placement.md',
-            'passages.jsonl': self._book_dir(book_id) / 'passages.jsonl',
-            'station-packet.json': self._book_dir(book_id) / 'export' / EXPORT_FILE,
-        }
-        if name not in allowed:
-            return None
-        path = allowed[name]
-        if not path.is_file():
-            return None
-        try:
-            return path.read_bytes()
-        except OSError:
-            return None
-
 
     def get_file(self, book_id: str, name: str) -> bytes | None:
         """Return allowlisted packet file content as bytes."""
