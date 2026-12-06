@@ -971,14 +971,13 @@ class Step1Service:
                     acceptance_status=acceptance_status, is_accepted_toc=is_accepted, consolidated_id=consolidated_id,
                     nodes=safe_nodes, gaps=gaps, coverage=coverage,
                     toc=dict(books=toc.get('books') or [], gaps=toc.get('gaps') or [], consolidated_id=consolidated_id),
-                    books=inventory, blockers=self._blockers(toc),
+                    books=inventory, blockers=self._blockers(toc), superseded_books=self._superseded_books(toc),
                     c1_checklist=self._c1_checklist(toc, skeleton),
                     manifest=(packet or {}).get('manifest', {}), export=packet,
                     has_skeleton=bool(nodes))
 
     def _blockers(self, toc):
         blockers = []
-        superseded = []
         present_ids = {str(k) for k in (getattr(self.store, 'catalog', {}) or {}).keys()}
         for book in toc.get('books') or []:
             if not isinstance(book, dict):
@@ -987,18 +986,22 @@ class Step1Service:
                 present_ids.add(str(book.get('book_id')))
             for item in book.get('blockers') or []:
                 blockers.append(dict(book_id=book.get('book_id'), detail=str(item)[:600]))
-        # P0 freeze gate: surface encrypted books present in this catalog/TOC
+        # P0 freeze gate: only include actual blockers (not superseded)
         p0_entries = self._p0_freeze_blockers(book_ids=list(present_ids))
         for entry in p0_entries:
             if entry.get('code') == 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY':
                 blockers.append(entry)
-            elif entry.get('code') == 'P0_ENCRYPTED_SUPERSEDED_BY_UNLOCKED':
-                superseded.append(entry)
-        # Include superseded as warnings (non-blocking) for UI visibility
-        for entry in superseded:
-            entry['warning'] = True
-            blockers.append(entry)
         return blockers[:200]
+
+    def _superseded_books(self, toc):
+        """Return superseded (non-blocking) P0 entries for UI visibility."""
+        present_ids = {str(k) for k in (getattr(self.store, 'catalog', {}) or {}).keys()}
+        for book in toc.get('books') or []:
+            if not isinstance(book, dict):
+                continue
+            if book.get('book_id'):
+                present_ids.add(str(book.get('book_id')))
+        return self._p0_superseded_books(book_ids=list(present_ids))
 
     def node(self, node_id):
         state = self.state()
@@ -1215,6 +1218,47 @@ class Step1Service:
         unlocked ready copy exists.
         """
         blockers: List[Dict[str, Any]] = []
+        candidates = P0_ENCRYPTED_BOOK_IDS
+        if book_ids is not None:
+            candidates = P0_ENCRYPTED_BOOK_IDS.intersection({str(b) for b in book_ids})
+
+        index = load_book_md_index()
+        md_books = {str(b.get('book_id')): b for b in (index.get('books') or []) if isinstance(b, dict)}
+
+        for book_id in sorted(candidates):
+            info = P0_ENCRYPTED_BOOKS[book_id]
+            filename = info['filename']
+            unlocked_filename = filename.replace('.pdf', '_unlocked.pdf')
+
+            unlocked_book_id = None
+            for bid, book in md_books.items():
+                if book.get('title') == unlocked_filename.replace('.pdf', '') or unlocked_filename in str(book.get('relative_path') or ''):
+                    unlocked_book_id = bid
+                    break
+
+            unlocked_ready = False
+            if unlocked_book_id:
+                ubook = md_books.get(unlocked_book_id, {})
+                if ubook.get('status') == 'COMPLETED' and ubook.get('md_ready'):
+                    unlocked_ready = True
+
+            if not unlocked_ready:
+                blockers.append({
+                    'code': 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY',
+                    'book_id': book_id,
+                    'filename': info['filename'],
+                    'status': info['status'],
+                    'detail': info['detail'],
+                    'message': (
+                        f"P0 check before freeze: {info['filename']} "
+                        f"(book_id={book_id}) is {info['status']}/{info['detail']}; "
+                        "provide an authorized decrypted copy before TOC freeze/acceptance."
+                    ),
+                })
+        return blockers
+
+    def _p0_superseded_books(self, book_ids: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+        """Return superseded (non-blocking) P0 entries for UI visibility."""
         superseded: List[Dict[str, Any]] = []
         candidates = P0_ENCRYPTED_BOOK_IDS
         if book_ids is not None:
@@ -1253,21 +1297,9 @@ class Step1Service:
                         f"is COMPLETED and md_ready in Step 0. Original moved to superseded_books."
                     ),
                     'superseded_by': unlocked_book_id,
+                    'warning': True,
                 })
-            else:
-                blockers.append({
-                    'code': 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY',
-                    'book_id': book_id,
-                    'filename': info['filename'],
-                    'status': info['status'],
-                    'detail': info['detail'],
-                    'message': (
-                        f"P0 check before freeze: {info['filename']} "
-                        f"(book_id={book_id}) is {info['status']}/{info['detail']}; "
-                        "provide an authorized decrypted copy before TOC freeze/acceptance."
-                    ),
-                })
-        return blockers + superseded
+        return superseded
 
     def _assert_p0_freeze_clear(self, book_ids: Optional[List[str]] = None) -> None:
         blockers = self._p0_freeze_blockers(book_ids)
