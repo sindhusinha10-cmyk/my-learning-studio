@@ -196,8 +196,16 @@ class Step1Service:
         return self.store.read(Path(job['run_dir']) / 'state.json', {})
 
     def _completed_jobs(self, book_id=None):
-        """Latest COMPLETED Step 0 job per book, including evidence that is missing on disk."""
+        """Latest COMPLETED Step 0 job per book, preferring runs that keep their evidence.
+
+        A re-run can finish COMPLETED while leaving book.md or pages.json behind in an
+        earlier run directory. Picking such a run by timestamp alone hands the TOC
+        extractor an empty page ledger, so every heading degrades to a GAP node. Prefer
+        the newest COMPLETED run that still has both artifacts, and fall back to the
+        newest COMPLETED run so missing evidence stays disclosed rather than hidden.
+        """
         latest = {}
+        latest_with_artifacts = {}
         for job in self.store.jobs.values():
             if book_id and job.get('book_id') != book_id:
                 continue
@@ -216,7 +224,13 @@ class Step1Service:
             prior = latest.get(job['book_id'])
             if prior is None or stamp >= prior['finished_at']:
                 latest[job['book_id']] = entry
-        return [latest[key] for key in sorted(latest)]
+            if md.is_file() and pages.is_file():
+                prior_ok = latest_with_artifacts.get(job['book_id'])
+                if prior_ok is None or stamp >= prior_ok['finished_at']:
+                    latest_with_artifacts[job['book_id']] = entry
+        merged = dict(latest)
+        merged.update(latest_with_artifacts)
+        return [merged[key] for key in sorted(merged)]
 
     def completed_books(self, book_id=None):
         """Latest COMPLETED job per book with both book.md and pages.json present."""
@@ -231,11 +245,18 @@ class Step1Service:
                              language=entry['language'], finished_at=entry['finished_at']))
         return rows
 
-    def _book_specs(self, book_id=None):
+    def _book_specs(self, book_id=None, book_ids=None):
+        catalog = getattr(self.store, 'catalog', {}) or {}
+        wanted = {str(item) for item in book_ids} if isinstance(book_ids, (list, tuple, set)) and book_ids else None
         specs = []
         for entry in self._completed_jobs(book_id=book_id):
+            if wanted is not None and str(entry['book_id']) not in wanted:
+                continue
+            book = catalog.get(entry['book_id']) if isinstance(catalog.get(entry['book_id']), dict) else {}
             specs.append(dict(book_id=entry['book_id'], title=entry['title'], md_path=str(entry['md_path']),
-                              pages_path=str(entry['pages_path']), md_rel=entry['md_file']))
+                              pages_path=str(entry['pages_path']), md_rel=entry['md_file'],
+                              pdf_path=book.get('path') or book.get('pdf_path') or '',
+                              relative_path=book.get('relative_path') or ''))
         return specs
 
     def _legacy(self):
@@ -268,23 +289,29 @@ class Step1Service:
             return route_free_completion(text, self.store.secrets_snapshot(), system, preferred=model)
         return route
 
-    def build(self, book_id=None, include_ai=False, model=None):
+    def build(self, book_id=None, include_ai=False, model=None, book_ids=None):
         if book_id is not None and (not isinstance(book_id, str) or len(book_id) > 120):
             raise ValueError('book_id must be a short string')
+        if book_ids is not None:
+            if (not isinstance(book_ids, (list, tuple)) or len(book_ids) > 400
+                    or any(not isinstance(item, str) or len(item) > 120 for item in book_ids)):
+                raise ValueError('book_ids must be a list of short strings')
         if model is not None and (not isinstance(model, str) or len(model) > 240):
             raise ValueError('model selector is invalid')
         if not self.lock.acquire(blocking=False):
             raise Step1Busy('A Step 1 build is already running. Wait for it to finish.')
         self.building = True
         try:
-            specs = self._book_specs(book_id=book_id)
+            specs = self._book_specs(book_id=book_id, book_ids=book_ids)
             if not specs:
                 raise ValueError('No completed Step 0 book has both book.md and pages.json.')
             generated_at = utc_now()
             toc_module = self._toc_module()
             skeleton_module = self._skeleton_module()
-            toc = toc_module.build_toc(specs, generated_at=generated_at)
+            # The TOC reader may ask a free model to read a printed contents page;
+            # build the router first so the same selector serves both stages.
             router = self._ai_router(model) if include_ai else None
+            toc = toc_module.build_toc(specs, generated_at=generated_at, router=router)
             skeleton = skeleton_module.build_skeleton(toc, legacy=self._legacy(), generated_at=generated_at,
                                                        include_ai=bool(include_ai), router=router)
             if not isinstance(skeleton, dict):
@@ -300,11 +327,16 @@ class Step1Service:
                                                        skeleton_sha256=self._sha(self.root / 'skeleton.json'),
                                                        job_id=book_id, include_ai=bool(include_ai)))
 
-            # Persist TOC nodes per book to DB
+            # Persist TOC nodes per book to DB. build_toc keeps the node rows under
+            # the 'toc' key, so filter them by book; reading a non-existent 'nodes'
+            # key would delete each book's rows and write nothing back.
+            toc_rows = toc.get('toc') if isinstance(toc.get('toc'), list) else []
             for book in toc.get('books', []):
                 bid = book.get('book_id')
                 if bid:
-                    self.save_toc_nodes(bid, toc.get('nodes', []))
+                    book_rows = [row for row in toc_rows
+                                 if isinstance(row, dict) and str(row.get('book_id')) == str(bid)]
+                    self.save_toc_nodes(bid, book_rows)
 
             # Persist consolidated TOC to DB
             books_included = [b.get('book_id') for b in toc.get('books', []) if b.get('book_id')]
@@ -324,6 +356,65 @@ class Step1Service:
         except OSError:
             return ''
 
+    def _c1_scope(self, toc, index):
+        """Index books and non-completed sources for the TOC's own subject.
+
+        A Modern History TOC must not fail because an encrypted or unlinked book
+        in another subject is missing evidence. Scope is the set of index
+        subjects the TOC books belong to, and every C1 count is reported against
+        that scope so the Owner sees which subject was inspected.
+        """
+        raw = toc.get('books') if isinstance(toc, dict) else None
+        toc_books = []
+        if isinstance(raw, dict):
+            toc_books = [dict(book, book_id=str(key)) if isinstance(book, dict) else {'book_id': str(key)}
+                         for key, book in raw.items()]
+        elif isinstance(raw, list):
+            toc_books = [book for book in raw if isinstance(book, dict) and book.get('book_id')]
+        ids = {str(book.get('book_id')) for book in toc_books if book.get('book_id')}
+        all_books = [b for b in (index.get('books') or []) if isinstance(b, dict)]
+        all_missing = [b for b in (index.get('non_completed') or []) if isinstance(b, dict)]
+        subjects = {str(b.get('subject')) for b in all_books + all_missing
+                    if str(b.get('book_id')) in ids and b.get('subject')}
+        if ids and subjects:
+            books = [b for b in all_books if str(b.get('subject')) in subjects]
+            non_completed = [b for b in all_missing if str(b.get('subject')) in subjects]
+            label = ', '.join(sorted(subjects))
+        elif ids:
+            books, non_completed = all_books, all_missing
+            label = 'all linked books (TOC books are not in the evidence index)'
+        else:
+            books, non_completed = all_books, all_missing
+            label = 'all linked books (no TOC books yet)'
+        return dict(books=books, non_completed=non_completed, toc_books=toc_books, ids=ids,
+                    subjects=sorted(subjects), label=label)
+
+    def _edition_map(self, toc):
+        """Edition evidence per book, read from the extraction record first.
+
+        Step 1 records edition and publication year from title and copyright
+        pages into toc.json. A merged consolidated TOC carries only node lists,
+        so its editions resolve from that record rather than from the index.
+        """
+        editions = {}
+        stored = read_json(self.root / 'toc.json', {})
+        for source in (stored if isinstance(stored, dict) else {}, toc if isinstance(toc, dict) else {}):
+            books = source.get('books') or []
+            if isinstance(books, dict):
+                books = [dict(book, book_id=str(key)) if isinstance(book, dict) else {'book_id': str(key)}
+                         for key, book in books.items()]
+            for book in books:
+                if not isinstance(book, dict) or not book.get('book_id'):
+                    continue
+                entry = editions.setdefault(str(book.get('book_id')), {})
+                if book.get('edition'):
+                    entry['edition'] = book.get('edition')
+                if book.get('edition_year'):
+                    entry['year'] = book.get('edition_year')
+                if book.get('edition_evidence'):
+                    entry['evidence'] = book.get('edition_evidence')
+        return editions
+
     def _c1_checklist(self, toc=None, skeleton=None):
         """Build the structured C1-01..C1-12 checklist records.
 
@@ -339,8 +430,9 @@ class Step1Service:
         if not isinstance(skeleton, dict):
             skeleton = {}
         index = load_book_md_index()
-        books = [b for b in index.get('books', []) if isinstance(b, dict)]
-        non_completed = [b for b in index.get('non_completed', []) if isinstance(b, dict)]
+        scope = self._c1_scope(toc, index)
+        books = scope['books']
+        non_completed = scope['non_completed']
 
         records = []
         for cid, question, evidence_required in C1_CRITERIA:
@@ -353,11 +445,26 @@ class Step1Service:
                     verdict = 'PASS'
                 elif books:
                     verdict = 'FAIL'
-                evidence = 'Identity tuple present for ' + str(len(complete)) + '/' + str(len(books)) + ' linked books.'
+                else:
+                    verdict = 'NOT_RUN'
+                evidence = ('Identity tuple (id, title, path, sha256) present for ' + str(len(complete)) + '/'
+                            + str(len(books)) + ' linked books in scope: ' + scope['label'] + '.')
             elif cid == 'C1-02':
-                edition_books = [b for b in books if b.get('edition')]
-                verdict = 'PASS' if edition_books else 'NOT_RUN'
-                evidence = 'Edition recorded for ' + str(len(edition_books)) + ' books; edition is not captured in the index for the rest.'
+                editions = self._edition_map(toc)
+                scope_ids = scope['ids']
+                observed = [b for b in scope_ids
+                            if editions.get(b, {}).get('edition') or editions.get(b, {}).get('year')]
+                if scope_ids and len(observed) == len(scope_ids):
+                    verdict = 'PASS'
+                elif observed:
+                    verdict = 'PARTIAL'
+                else:
+                    verdict = 'NOT_RUN'
+                sample = editions.get(sorted(observed)[0], {}) if observed else {}
+                evidence = ('Title or copyright page recorded an edition or publication year for '
+                            + str(len(observed)) + '/' + str(len(scope_ids)) + ' TOC books; absent in the text for '
+                            + str(len(scope_ids) - len(observed)) + '. Scope: ' + scope['label']
+                            + (('; sample: ' + str(sample.get('edition') or sample.get('year'))) if sample else '') + '.')
             elif cid == 'C1-03':
                 ready = [b for b in books if b.get('md_ready') and b.get('md_path')]
                 verdict = 'PASS' if ready else 'BLOCKED'
@@ -366,25 +473,37 @@ class Step1Service:
                 verdict = 'PASS' if ready else 'BLOCKED'
                 evidence = 'Printed label and PDF sheet are separate fields in pages.json for readable books.'
             elif cid == 'C1-05':
-                toc_books = toc.get('books') or []
-                if isinstance(toc_books, dict):
-                    toc_books = list(toc_books.values())
-                covered = [b for b in toc_books if isinstance(b, dict) and not b.get('blockers')]
-                verdict = 'PASS' if toc_books and len(covered) == len(toc_books) else ('PARTIAL' if toc_books else 'NOT_RUN')
-                evidence = 'Region coverage mapped for ' + str(len(covered)) + '/' + str(len(toc_books)) + ' TOC books.'
+                stored = read_json(self.root / 'toc.json', {})
+                raw_books = stored.get('books') if isinstance(stored, dict) else None
+                if isinstance(raw_books, dict):
+                    raw_books = list(raw_books.values())
+                source_books = [b for b in (raw_books or []) if isinstance(b, dict)]
+                if not source_books:
+                    source_books = [dict(book_id=book_id) for book_id in scope['ids']]
+                covered = [b for b in source_books if not b.get('blockers')]
+                verdict = 'PASS' if source_books and len(covered) == len(source_books) else ('PARTIAL' if source_books else 'NOT_RUN')
+                evidence = ('Region coverage mapped without blockers for ' + str(len(covered)) + '/'
+                            + str(len(source_books)) + ' TOC books.')
             elif cid == 'C1-06':
                 nodes = skeleton.get('nodes') or []
                 kinds = [n for n in nodes if isinstance(n, dict) and (n.get('kind') or n.get('status'))]
                 verdict = 'PASS' if nodes and len(kinds) == len(nodes) else ('NOT_RUN' if not nodes else 'FAIL')
                 evidence = 'Explicit kind/status on ' + str(len(kinds)) + '/' + str(len(nodes)) + ' nodes.'
             elif cid == 'C1-07':
-                encrypted = [b for b in non_completed if b.get('status') in ('FAILED', 'ERROR')]
-                if encrypted:
-                    verdict = 'BLOCKED'
-                    evidence = 'Classified blockers: ' + ', '.join(sorted({str(b.get('status')) for b in encrypted})) + '.'
+                def _reason(book):
+                    return book.get('error') or book.get('detail') or book.get('reason') or ''
+                classified = [b for b in non_completed if b.get('status') and _reason(b)]
+                unclassified = [b for b in non_completed if not (b.get('status') and _reason(b))]
+                if unclassified:
+                    verdict = 'FAIL'
+                    evidence = ('Blocker without a recorded reason: '
+                                + ', '.join(str(b.get('book_id')) for b in unclassified[:4]) + '.')
                 else:
                     verdict = 'PASS'
-                    evidence = 'No blocking sources recorded.'
+                    evidence = ('Classified blockers with status and reason: ' + str(len(classified))
+                                + ' in scope'
+                                + (' (' + ', '.join(sorted({str(b.get('status')) for b in classified})) + ')' if classified else '')
+                                + '. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.')
             elif cid == 'C1-08':
                 if non_completed:
                     verdict = 'PASS'
@@ -435,18 +554,17 @@ class Step1Service:
         toc_books = toc.get('books') or []
         if isinstance(toc_books, dict):
             toc_books = list(toc_books.values())
-        nodes_found = 0
-        nodes_missing = 0
+        # build_toc keeps the extracted rows in toc['toc']; older payloads nested them
+        # under each book. Count both so a populated TOC is never reported as empty.
+        toc_rows = [row for row in (toc.get('toc') if isinstance(toc.get('toc'), list) else []) if isinstance(row, dict)]
         for book in toc_books:
-            if not isinstance(book, dict):
-                continue
-            nodes_found += len(book.get('nodes') or [])
-            for node in book.get('nodes') or []:
-                if not isinstance(node, dict):
-                    nodes_missing += 1
-                    continue
-                if not node.get('id') or not node.get('title'):
-                    nodes_missing += 1
+            if isinstance(book, dict) and isinstance(book.get('nodes'), list):
+                toc_rows.extend(node for node in book['nodes'] if isinstance(node, dict))
+        nodes_found = len(toc_rows)
+        nodes_missing = 0
+        for node in toc_rows:
+            if not node.get('id') or not node.get('title'):
+                nodes_missing += 1
 
         if nodes_found == 0:
             ok = False
@@ -1072,10 +1190,16 @@ class Step1Service:
         if not consolidated:
             raise ValueError('No consolidated TOC found. Run Step 1 merge first.')
         c1_checklist = self._c1_checklist(consolidated.get('toc_json'))
-        bad_c1 = [row for row in (c1_checklist or []) if str(row.get('status') or '').upper() in ('FAIL', 'NOT_RUN')]
+
+        def _verdict(row):
+            # Checklist rows carry 'verdict'; older callers wrote 'status'. Read both
+            # so a failing row can never slip past the Owner gate unnamed.
+            return str(row.get('verdict') or row.get('status') or '').upper()
+
+        bad_c1 = [row for row in (c1_checklist or []) if _verdict(row) in ('FAIL', 'NOT_RUN', 'BLOCKED')]
         if bad_c1:
-            summary = ', '.join(f"{r.get('id')}:{r.get('status')}" for r in bad_c1[:6])
-            raise ValueError(f'Step 1 C1 checklist must pass before acceptance ({summary}).')
+            summary = ', '.join(str(r.get('id')) + ':' + _verdict(r) for r in bad_c1[:6])
+            raise ValueError('Step 1 C1 checklist must pass before acceptance (' + summary + ').')
         toc_bytes = json.dumps(consolidated['toc_json'], sort_keys=True, ensure_ascii=False).encode('utf-8')
         toc_sha = hashlib.sha256(toc_bytes).hexdigest()
 

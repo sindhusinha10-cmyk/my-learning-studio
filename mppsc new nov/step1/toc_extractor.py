@@ -7,6 +7,11 @@ from pathlib import Path
 import re
 from datetime import datetime, timezone
 
+try:
+    from . import front_matter
+except ImportError:
+    import front_matter
+
 SCHEMA_VERSION = 'step1.toc.v1'
 SHEET_RE = re.compile(r'^[ \t]*##[ \t]+PDF sheet[ \t]+([0-9]{1,6})[ \t]*$', re.M)
 ATX_RE = re.compile(r'^[ \t]{0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$')
@@ -149,7 +154,7 @@ def _parse_markdown(text, pages):
     return items, markers
 
 
-def extract_book(md_path, pages_path, book_id, title, generated_at=None):
+def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_path=None, router=None):
     md_path = Path(md_path)
     pages_path = Path(pages_path)
     blockers = []
@@ -162,6 +167,27 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None):
     pages_payload = read_json(pages_path, {}) if pages_path.is_file() else {}
     pages, pages_total = _page_ledger(pages_payload)
     items, markers = _parse_markdown(text, pages)
+    page_map = front_matter.page_texts(text)
+    # A book whose only heading repeats its own title, or that has no heading at
+    # all, carries no readable structure. Read its front matter instead of
+    # degrading the whole book to one title node.
+    def _norm(value):
+        return re.sub(r'[^a-z0-9]+', ' ', str(value or '').lower()).strip()
+
+    degenerate = (not items) or (len(items) == 1 and items[0].get('sheet_start') is None
+                                 and _norm(items[0].get('title')) == _norm(title))
+    front = None
+    origin = 'headings'
+    if degenerate:
+        front = front_matter.extract(text, page_map, pdf_path=pdf_path, router=router)
+        origin = front['method']
+        if front['items']:
+            items = [dict(title=row['title'], level=int(row.get('level') or 1),
+                          sheet_start=row.get('sheet_start'), source=row.get('source') or origin,
+                          source_comment=None, line=0,
+                          location_method=row.get('location_method'),
+                          location_score=row.get('location_score')) for row in front['items']]
+    edition = front_matter.edition_evidence(page_map)
     if not items and not blockers:
         items.append(dict(title=_title(title), level=1, sheet_start=None, source='book_binding',
                           source_comment=None, line=0))
@@ -193,7 +219,9 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None):
             printed = pages.get(start, {}).get('printed_label')
         toc.append(dict(id=identifier, book_id=book_id, title=item['title'], level=int(item['level']),
                         sheet_start=start, sheet_end=end, printed_label=printed,
-                        source=item['source'], source_comment=item.get('source_comment'), status=status))
+                        source=item['source'], source_comment=item.get('source_comment'), status=status,
+                        location_method=item.get('location_method') or 'markdown_heading',
+                        location_score=item.get('location_score')))
     headings_by_sheet = {}
     covered_sheets = set()
     for item in toc:
@@ -216,11 +244,17 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None):
     for blocker in blockers:
         gaps.append(dict(id='gap-' + hashlib.sha256(blocker.encode('utf-8')).hexdigest()[:12], kind='BLOCKER',
                          book_id=book_id, sheet=None, detail=blocker))
+    located = [item for item in toc if item['status'] == 'COVERED']
     book = dict(book_id=book_id, title=_title(title), md_sha256=sha256_bytes(md_bytes),
                 pages_sha256=sha256_file(pages_path) if pages_path.is_file() else '',
                 pages_total=pages_total, sheets_mapped=len(covered_sheets),
-                headings_found=len(toc), unparsed_page_count=max(0, pages_total - len(covered_sheets)),
-                blockers=blockers)
+                headings_found=len(toc), nodes_located=len(located),
+                unparsed_page_count=max(0, pages_total - len(covered_sheets)),
+                toc_origin=origin, front_matter_pages=list((front or {}).get('front_pages') or []),
+                toc_notes=list((front or {}).get('notes') or []),
+                edition=edition.get('edition'), edition_year=edition.get('year'),
+                edition_status=edition.get('status'), edition_evidence=edition.get('evidence'),
+                edition_sheet=edition.get('sheet'), blockers=blockers)
     payload = dict(schema_version=SCHEMA_VERSION, generated_at=generated_at or utc_now(),
                    books=[book], toc=toc, sheets=sheets, gaps=gaps)
     payload['evidence_sha256'] = sha256_bytes(canonical_json(payload).encode('utf-8'))
@@ -239,7 +273,7 @@ def _page_char_counts(text):
     return counts
 
 
-def build_toc(books, generated_at=None):
+def build_toc(books, generated_at=None, router=None):
     generated = generated_at or utc_now()
     output = dict(schema_version=SCHEMA_VERSION, generated_at=generated, books=[], toc=[], sheets=[], gaps=[])
     for spec in sorted((item for item in books if isinstance(item, dict)), key=lambda item: str(item.get('book_id') or '')):
@@ -247,9 +281,11 @@ def build_toc(books, generated_at=None):
         if not book_id:
             continue
         result = extract_book(spec.get('md_path'), spec.get('pages_path'), book_id,
-                              spec.get('title') or book_id, generated_at=generated)
+                              spec.get('title') or book_id, generated_at=generated,
+                              pdf_path=spec.get('pdf_path'), router=router)
         for book in result['books']:
             book['md_rel'] = str(spec.get('md_rel') or '')
+            book['relative_path'] = str(spec.get('relative_path') or '')
         output['books'].extend(result['books'])
         output['toc'].extend(result['toc'])
         output['sheets'].extend(result['sheets'])

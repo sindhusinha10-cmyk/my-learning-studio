@@ -33,6 +33,12 @@ class TocHandoffTests(unittest.TestCase):
         self.root.mkdir(parents=True)
         step1_service.set_db_path_override(Path(self.tmp.name) / 'step1.db')
         self.svc = Step1Service(None, root=self.root)
+        # These tests cover the merge/accept handoff, not the C1 evidence gate. A
+        # synthetic book has no index entry, so stub the checklist to all PASS and
+        # leave the gate itself to test_accept_toc_blocks_on_failing_c1_verdict.
+        self.svc._c1_checklist = lambda *args, **kwargs: [
+            {'id': 'C1-' + str(index).zfill(2), 'verdict': 'PASS'} for index in range(1, 13)
+        ]
 
     def tearDown(self):
         step1_service.dispose_db_engine()
@@ -57,6 +63,29 @@ class TocHandoffTests(unittest.TestCase):
         path = self.root / 'accepted' / handoff['toc_sha256'] / 'acceptance.json'
         self.assertTrue(path.is_file())
         self.assertEqual(json.loads(path.read_text(encoding='utf-8'))['accepted_by'], 'Owner')
+
+    def test_accept_toc_blocks_on_failing_c1_verdict(self):
+        self.svc.save_toc_nodes('toc-book-c', [
+            {'id': 'n1', 'title': 'Unit 1', 'level': 1, 'page_start': 1, 'page_end': 9},
+        ])
+        consolidated_id = self.svc.merge_toc(['toc-book-c'])
+        for verdict in ('FAIL', 'NOT_RUN', 'BLOCKED'):
+            self.svc._c1_checklist = lambda *args, **kwargs: [
+                {'id': 'C1-02', 'verdict': verdict, 'evidence': 'edition absent'},
+            ]
+            with self.assertRaises(ValueError) as caught:
+                self.svc.accept_toc(accepted_by='Owner', consolidated_id=consolidated_id)
+            self.assertIn('C1-02:' + verdict, str(caught.exception))
+
+    def test_accept_toc_reads_status_when_verdict_is_missing(self):
+        self.svc.save_toc_nodes('toc-book-d', [
+            {'id': 'n1', 'title': 'Unit 1', 'level': 1, 'page_start': 1, 'page_end': 9},
+        ])
+        consolidated_id = self.svc.merge_toc(['toc-book-d'])
+        self.svc._c1_checklist = lambda *args, **kwargs: [{'id': 'C1-01', 'status': 'FAIL'}]
+        with self.assertRaises(ValueError) as caught:
+            self.svc.accept_toc(accepted_by='Owner', consolidated_id=consolidated_id)
+        self.assertIn('C1-01:FAIL', str(caught.exception))
 
     def test_step2_gate_reads_the_handoff(self):
         step2_mod = _load('step2_service_under_test', PROJECT / 'step2' / 'service.py')
