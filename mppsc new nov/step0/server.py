@@ -2323,6 +2323,15 @@ def build_handler(store):
                 except ImportError:
                     return self.output(503, {'error': 'Step 4 image prompts module unavailable'})
                 return self.output(200, step4_image_prompts.load_state(subject))
+            if url.path == '/api/pipeline/latest':
+                try:
+                    import sys
+                    if str(PROJECT) not in sys.path:
+                        sys.path.insert(0, str(PROJECT))
+                    import pipeline_runner
+                except ImportError:
+                    return self.output(503, {'error': 'pipeline runner unavailable'})
+                return self.output(200, pipeline_runner.latest_run() or {'status': 'NO_RUNS'})
             if url.path == '/api/step5/state':
                 gate = _get_step5_module()
                 if gate is None:
@@ -3838,6 +3847,31 @@ def build_handler(store):
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
                     return self.output(200, {'ok': True, 'arena_prompt': state.get('arena_prompt')})
+                if self.path == '/api/pipeline/run':
+                    try:
+                        import sys
+                        if str(PROJECT) not in sys.path:
+                            sys.path.insert(0, str(PROJECT))
+                        import pipeline_runner
+                    except ImportError:
+                        return self.output(503, {'error': 'pipeline runner unavailable'})
+                    subject = data.get('subject') or 'modern-history'
+                    min_score = float(data.get('min_score') or pipeline_runner.PIPELINE_MIN_SCORE)
+                    try:
+                        runner = pipeline_runner.PipelineRunner(subject=subject, min_score=min_score)
+                        record = runner.run()
+                    except Exception as e:  # noqa: BLE001
+                        return self.output(500, {'error': str(e)})
+                    return self.output(200, record)
+                if self.path == '/api/pipeline/latest':
+                    try:
+                        import sys
+                        if str(PROJECT) not in sys.path:
+                            sys.path.insert(0, str(PROJECT))
+                        import pipeline_runner
+                    except ImportError:
+                        return self.output(503, {'error': 'pipeline runner unavailable'})
+                    return self.output(200, pipeline_runner.latest_run() or {'status': 'NO_RUNS'})
                 if self.path == '/api/step5/manifest':
                     gate = _get_step5_module()
                     if gate is None:

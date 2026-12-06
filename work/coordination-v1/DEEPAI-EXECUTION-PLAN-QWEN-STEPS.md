@@ -448,6 +448,46 @@ one job; none role-plays another.
    - Quarantine the image (do not embed in book.html), record rights status as
      UNRESOLVED, and ask the Owner before any external disclosure.
 
+## 2.8 Approval subagent protocol and story/test loop (Owner update 2026-12-06 ~22:14Z)
+
+Owner direction: every approval decision (any gate, any lane sign-off, any
+"proceed to next step") must be made by a DEDICATED APPROVAL SUBAGENT, never by
+the worker that produced the work.
+
+1. Approval subagent rule:
+   - For any approval, DeepAI deploys ONE subagent whose only job is to check the
+     evidence and return APPROVE or DISAPPROVE with a written reason.
+   - The producing session/subagent may not approve its own output (AGENTS.md 4.2:
+     an author role-playing a reviewer is not independent acceptance).
+   - Owner gates (Step 1 Accept TOC, Step 5 Final Sign-Off) remain Owner-only. The
+     approval subagent can only recommend; it can never click those gates.
+   - Record every APPROVE/DISAPPROVE with the evidence checked, in the work ledger
+     (Subagent C) so the chain is auditable.
+
+2. User stories with detailed acceptance criteria, per step:
+   - Each step (0-5) gets user stories in the existing story pool format
+     (work/coordination-v1/data/stories/, plus testing/stories/STEP*-STORIES-AC-TESTS.md).
+   - Every story carries: ID, actor, goal, and measurable binary acceptance
+     criteria (AC-Sx-yy), each mapped to at least one executable test case.
+   - Stories cover the new surfaces too: Step 4 Image Prompt Manager (batches,
+     copy/done/generate/reject, arena prompt), the single pipeline runner
+     (90 percent gate, Owner-gate stop), and the three-subagent image lane.
+
+3. Testing with positive AND negative cases:
+   - Every AC maps to test cases in testing/stories/STEP*-STORIES-AC-TESTS.md with
+     TC ids marked POS or NEG. Negative cases must cover: wrong inputs, locked
+     gates, missing provenance, cap violations (over 100 prompts), dash violations,
+     stale ids, and fail-closed paths.
+   - Tests live under mppsc new nov/stepN/tests/ and run with pytest.
+
+4. Bug-fix loop until 90 percent accepted and passed:
+   - Run the test suite for the step. Any failure or bug found: create a story for
+     it, fix the code, add the regression test, re-run.
+   - Repeat until the step's acceptance rate is at least 90 percent (tests passed
+     vs total applicable) AND all CRITICAL-severity stories pass.
+   - Only then does the approval subagent review and the pipeline advances to the
+     next step. Never lower a threshold to pass; never skip a failing test.
+
 ## 3. Risk register
 
 - Perchance page structure can change: the script must fail loudly (exit 2), never

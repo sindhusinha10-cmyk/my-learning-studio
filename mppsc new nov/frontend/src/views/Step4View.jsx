@@ -42,6 +42,30 @@ export default function Step4View() {
   const [ipmError, setIpmError] = useState(null);
   const [ipmSaved, setIpmSaved] = useState(false);
 
+  /* Single end-to-end pipeline (Steps 0-5) */
+  const [pipeline, setPipeline] = useState(null);
+  const [pipelineRunning, setPipelineRunning] = useState(false);
+
+  const loadPipeline = async () => {
+    try {
+      const res = await api.get('/api/pipeline/latest');
+      setPipeline(res && res.status !== 'NO_RUNS' ? res : null);
+    } catch { /* pipeline info is optional on this view */ }
+  };
+
+  const runPipeline = async () => {
+    setPipelineRunning(true);
+    setIpmError(null);
+    try {
+      const res = await api.post('/api/pipeline/run', { subject: subject || 'modern-history' });
+      setPipeline(res);
+    } catch (e) {
+      setIpmError('Pipeline run failed: ' + (e.message || String(e)));
+    } finally {
+      setPipelineRunning(false);
+    }
+  };
+
   const loadImagePrompts = async () => {
     setIpmLoading(true);
     setIpmError(null);
@@ -207,6 +231,7 @@ export default function Step4View() {
       }
       await loadVisualOptions();
       await loadImagePrompts();
+      await loadPipeline();
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
@@ -570,6 +595,59 @@ export default function Step4View() {
                 </div>
               );
             })}
+          </div>
+        )}
+      </div>
+
+      {/* Single End-to-End Pipeline (Steps 0-5) */}
+      <div className="card" style={{ padding: 16, marginTop: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
+          <h3 style={{ margin: 0, fontSize: 16 }}>Single End-to-End Pipeline (Steps 0-5)</h3>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            {pipeline && (
+              <span className={`badge ${pipeline.status === 'COMPLETE_PENDING_OWNER_SIGNOFF' ? 'badge-ok' : pipeline.status === 'OWNER_GATE_REQUIRED' ? 'badge-warn' : 'badge-danger'}`}>
+                {String(pipeline.status || '').replace(/_/g, ' ')}
+              </span>
+            )}
+            <button type="button" className="btn btn-primary" onClick={runPipeline} disabled={pipelineRunning}>
+              <RefreshCw size={13} /> {pipelineRunning ? 'Running pipeline...' : 'Run Pipeline'}
+            </button>
+          </div>
+        </div>
+        <p className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
+          One pipeline runs every step with per-step sub-steps. A step passes only when its validation and testing both score at least 90 percent. Owner gates (Accept TOC, Final Sign-Off) are never auto-accepted.
+        </p>
+        {!pipeline ? (
+          <div className="muted" style={{ fontSize: 13, padding: 16, textAlign: 'center', border: '1px dashed var(--border)', borderRadius: 8 }}>
+            No pipeline run yet. Click "Run Pipeline" to execute Steps 0-5 for {subject || 'the selected subject'}.
+          </div>
+        ) : (
+          <div style={{ display: 'grid', gap: 8 }}>
+            {(pipeline.steps || []).map((step) => (
+              <div key={step.step} className="card-2" style={{ padding: 10, borderLeft: `4px solid ${step.status === 'PASS' ? 'var(--success)' : step.status === 'FAIL' ? 'var(--danger)' : 'var(--border)'}` }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+                  <strong style={{ fontSize: 13 }}>Step {step.step}</strong>
+                  <span className={`badge ${step.status === 'PASS' ? 'badge-ok' : step.status === 'FAIL' ? 'badge-danger' : ''}`}>
+                    {step.status} {typeof step.score === 'number' ? `(${step.score}%)` : ''}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
+                  {(step.substeps || []).map((sub, i) => (
+                    <span key={i} className="badge" style={{ fontSize: 10, background: sub.status === 'PASS' ? 'rgba(34,197,94,0.15)' : sub.status === 'FAIL' ? 'rgba(239,68,68,0.15)' : 'var(--surface-2)' }}>
+                      {sub.substep}: {sub.status}{typeof sub.score === 'number' && sub.score > 0 ? ` ${sub.score}%` : ''}
+                    </span>
+                  ))}
+                </div>
+                {step.gate && (
+                  <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>
+                    Owner gate: {String(step.gate).replace(/_/g, ' ').toLowerCase()} - never auto-accepted by this pipeline.
+                  </div>
+                )}
+              </div>
+            ))}
+            <div className="muted" style={{ fontSize: 11 }}>
+              Run {pipeline.run_id} | subject {pipeline.subject} | finished {pipeline.finished_at}
+            </div>
           </div>
         )}
       </div>
