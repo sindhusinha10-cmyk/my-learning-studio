@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "check": "our_data_present",
+      "detail": "26 Step 2 our_data.json file(s) for Modern History",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "our_data_schema",
+      "detail": "claims, omissions, nodes, book_id and counts present",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "claims_present",
+      "detail": "every subject file carries claims",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "citations_resolve",
+      "detail": "every claim has a page and a valid sheet range",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "no_unresolved_conflicts",
+      "detail": "no unresolved conflicts",
+      "ok": true,
+      "subject": "modern-history"
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "failed": 0,
+    "not_run": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-06T10:00:48Z",
+  "kind": "validation",
+  "ok": false,
+  "schema_version": "step2.validation.rollup.v1",
+  "status": "NOT_RUN",
+  "step": "step2",
+  "subject_count": 1,
+  "subjects": {
+    "modern-history": {
+      "counts": {
+        "failed": 0,
+        "passed": 5,
+        "total": 5
+      },
+      "duration_ms": 968.7,
+      "generated_at": "2026-12-06T10:00:48Z",
+      "ok": true,
+      "report_path": "step2/validation_reports/modern-history/latest_step2_validation.json",
+      "status": "PASSED",
+      "subject": "Modern History"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "check": "subject_resolved",
+      "detail": "27 catalog book(s) map to Modern History",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "book_md_present",
+      "detail": "26/27 subject book(s) have a book.md on disk; missing: d4d12604517e87b077bf3ebe",
+      "ok": false,
+      "subject": "modern-history"
+    },
+    {
+      "check": "validation_recorded",
+      "detail": "0/27 subject book(s) have a passing Step 0 validation record; not passing: 358f9779be2cd3358aa64b4f, 7d62cfcf5275723740a44d1c, 95bf457ec97500f059b60143, c565c929122349b3ef1187f9, 504e89bd1cf90a5f8e861d5a",
+      "ok": false,
+      "subject": "modern-history"
+    },
+    {
+      "check": "testing_recorded",
+      "detail": "0/27 subject book(s) have a passing Step 0 testing record; not passing: 358f9779be2cd3358aa64b4f, 7d62cfcf5275723740a44d1c, 95bf457ec97500f059b60143, c565c929122349b3ef1187f9, 504e89bd1cf90a5f8e861d5a",
+      "ok": false,
+      "subject": "modern-history"
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "failed": 1,
+    "not_run": 0,
+    "passed": 0,
+    "total": 1
+  },
+  "generated_at": "2026-12-06T10:00:47Z",
+  "kind": "validation",
+  "ok": false,
+  "schema_version": "step0.validation.rollup.v1",
+  "status": "FAILED",
+  "step": "step0",
+  "subject_count": 1,
+  "subjects": {
+    "modern-history": {
+      "counts": {
+        "failed": 3,
+        "passed": 1,
+        "total": 4
+      },
+      "duration_ms": 20.6,
+      "generated_at": "2026-12-06T10:00:47Z",
+      "ok": false,
+      "report_path": "step0/validation_reports/modern-history/latest_step0_validation.json",
+      "status": "FAILED",
+      "subject": "Modern History"
+    }
+  }
+}

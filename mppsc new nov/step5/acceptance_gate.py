@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -34,6 +35,87 @@ CHECKER_REL = "runtime/step3/checker_results.json"
 OWNER_REL = "runtime/step5/owner_acceptance.json"
 VERDICT_REL = "runtime/step5/verdict.json"
 BOOK_REL = "runtime/step4/book.html"
+
+# Amendment 001: every subject must carry deterministic validation and testing
+# reports for Steps 0 to 4. Gate state is never taken from AI advisory output.
+SUBJECT_STEPS = ("step0", "step1", "step2", "step3", "step4")
+SUBJECT_PASS = "PASSED"
+
+
+def _subject_rel(step: str, kind: str) -> str:
+    if step == "step0":
+        return "runtime/validation_reports/latest_step0_%s.json" % kind
+    return "runtime/%s/latest_%s_%s.json" % (step, step, kind)
+
+
+def _check_subject_reports(root: Path) -> tuple[dict, list[str]]:
+    """Fail closed unless every discovered subject passes Steps 0 to 4."""
+    reasons: list[str] = []
+    step_status: dict[str, dict] = {}
+    discovered: set[str] = set()
+
+    for step in SUBJECT_STEPS:
+        for kind in ("validation", "testing"):
+            rel = _subject_rel(step, kind)
+            data, err = _load_json(root / rel)
+            if err is not None or not isinstance(data, dict):
+                reasons.append(f"subject rollup {rel} {err or 'is not an object'}")
+                step_status.setdefault(step, {})[kind] = {"status": "MISSING"}
+                continue
+            status = str(data.get("status") or "NOT_RUN")
+            subjects = data.get("subjects") if isinstance(data.get("subjects"), dict) else {}
+            step_status.setdefault(step, {})[kind] = {
+                "status": status,
+                "ok": bool(data.get("ok")),
+                "subjects": {slug: (entry or {}).get("status") for slug, entry in subjects.items()},
+            }
+            if not data.get("ok") or status != SUBJECT_PASS:
+                reasons.append(f"subject rollup {rel} status {status}")
+            if not subjects:
+                reasons.append(f"subject rollup {rel} has no subject reports")
+            for slug in subjects:
+                if re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(slug)):
+                    discovered.add(str(slug))
+
+    for step in SUBJECT_STEPS:
+        base = root / "runtime" / step / "validation_reports"
+        if not base.is_dir():
+            continue
+        for child in sorted(base.iterdir()):
+            if not child.is_dir():
+                continue
+            slug = child.name
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+                reasons.append(f"invalid subject report directory: {step}/{slug}")
+                continue
+            discovered.add(slug)
+
+    if not discovered:
+        reasons.append("no subject-scoped validation/testing reports found")
+
+    subject_detail: dict[str, dict] = {}
+    for slug in sorted(discovered):
+        entry = {}
+        for step in SUBJECT_STEPS:
+            step_entry = {}
+            for kind in ("validation", "testing"):
+                rel = "runtime/%s/validation_reports/%s/latest_%s_%s.json" % (step, slug, step, kind)
+                data, err = _load_json(root / rel)
+                if err is not None or not isinstance(data, dict):
+                    step_entry[kind] = "MISSING"
+                    reasons.append(f"missing subject report {rel}")
+                    continue
+                status = str((data or {}).get("status") or "NOT_RUN")
+                step_entry[kind] = status
+                if status != SUBJECT_PASS:
+                    reasons.append(f"subject {slug} {step} {kind} status {status}")
+            entry[step] = step_entry
+        subject_detail[slug] = entry
+
+    detail = {"steps": step_status, "subjects": subject_detail,
+              "discovered": sorted(discovered)}
+    return detail, reasons
+
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -218,8 +300,9 @@ def evaluate(root_dir: str | Path) -> dict:
     book_path = root / BOOK_REL
     book_sha = _sha256_file(book_path) if book_path.is_file() else None
     owner_state, owner_detail, owner_reasons = _check_owner(root, book_sha)
+    subject_detail, subject_reasons = _check_subject_reports(root)
 
-    rejected_reasons = manifest_reasons + checker_reasons
+    rejected_reasons = manifest_reasons + checker_reasons + subject_reasons
     if owner_state == "rejected":
         rejected_reasons = rejected_reasons + owner_reasons
     held_reasons = owner_reasons if owner_state == "held" else []
@@ -241,6 +324,7 @@ def evaluate(root_dir: str | Path) -> dict:
         "manifest": {"path": MANIFEST_REL, "artifacts": manifest_results},
         "checkers": checker_detail,
         "owner": owner_detail,
+        "subject_reports": subject_detail,
     }
 
     verdict_path = root / VERDICT_REL

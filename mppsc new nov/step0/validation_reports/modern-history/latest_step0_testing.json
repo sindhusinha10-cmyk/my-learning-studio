@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "check": "book_count",
+      "detail": "27 subject book(s)",
+      "ok": true
+    },
+    {
+      "check": "md_readable",
+      "detail": "26/27 book.md files readable",
+      "ok": false
+    },
+    {
+      "check": "encrypted_disclosed",
+      "detail": "1 book(s) without md are disclosed, not counted ready",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 1,
+    "passed": 2,
+    "total": 3
+  },
+  "duration_ms": 20.1,
+  "generated_at": "2026-12-06T10:00:47Z",
+  "kind": "testing",
+  "mode": "deterministic",
+  "model": "auto",
+  "ok": false,
+  "report_path": "step0/validation_reports/modern-history/latest_step0_testing.json",
+  "schema_version": "step0.testing.v1",
+  "status": "FAILED",
+  "step": "step0",
+  "subject": "Modern History",
+  "subject_slug": "modern-history"
+}

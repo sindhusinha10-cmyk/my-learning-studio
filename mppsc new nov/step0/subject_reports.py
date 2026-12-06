@@ -1,0 +1,859 @@
+"""Canonical subject-scoped validation and testing reports (Amendment 001, Wave A1).
+
+Writers persist per-subject files first and then derive a flat rollup from every
+subject directory. Readers (pipeline status, Step 5 gate, UI) consume the flat
+rollup only, so a single stale aggregate can never hide a failed subject.
+
+Canonical layout (root is the "mppsc new nov" directory):
+  runtime/stepX/validation_reports/<subject_slug>/latest_stepX_validation.json
+  runtime/stepX/validation_reports/<subject_slug>/latest_stepX_testing.json
+  runtime/stepX/validation_reports/<subject_slug>/<book_id>_validation.json
+  runtime/stepX/validation_reports/<subject_slug>/<book_id>_testing.json
+
+Flat rollups:
+  runtime/validation_reports/latest_step0_validation.json   (existing step0 reader)
+  runtime/validation_reports/latest_step0_testing.json
+  runtime/stepX/latest_stepX_validation.json                (X = 1..4)
+
+All checks here are deterministic. An optional advisory block may be attached
+by the AI orchestrator, but status and ok are never taken from model output.
+
+CLI:
+  python subject_reports.py --root "mppsc new nov" backfill --subject modern-history
+  python subject_reports.py --root "mppsc new nov" status
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+STEPS = ("step0", "step1", "step2", "step3", "step4")
+KINDS = ("validation", "testing")
+STATUS_NOT_RUN = "NOT_RUN"
+STATUS_RUNNING = "RUNNING"
+STATUS_PASSED = "PASSED"
+STATUS_FAILED = "FAILED"
+STATUS_BLOCKED = "BLOCKED"
+STATUS_ORDER = {STATUS_FAILED: 3, STATUS_BLOCKED: 2, STATUS_NOT_RUN: 1, STATUS_PASSED: 0}
+
+SUBJECT_LABELS = {
+    "modern-history": "Modern History",
+    "ancient-history": "Ancient History",
+    "medieval-history": "Medieval History",
+    "polity": "Polity",
+    "economy": "Economy",
+    "language": "Language",
+    "other": "Other",
+}
+LABEL_TO_SLUG = {label.lower(): slug for slug, label in SUBJECT_LABELS.items()}
+SLUG_ALIASES = {
+    "modern": "modern-history",
+    "ancient": "ancient-history",
+    "medieval": "medieval-history",
+    "history": "modern-history",
+}
+
+EM_DASH = "\u2014"
+EN_DASH = "\u2013"
+
+
+class SubjectError(ValueError):
+    """Raised for an unknown or malformed subject slug."""
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def atomic_json(path: Path, payload: Any) -> Path:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + ".tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8")
+    os.replace(temp, path)
+    return path
+
+
+def read_json(path: Path, fallback: Any = None) -> Any:
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return fallback
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def sanitize_slug(slug: Any) -> str:
+    """Accept only a canonical lowercase slug. Rejects traversal attempts."""
+    text = str(slug or "").strip().lower()
+    if text in LABEL_TO_SLUG:
+        return LABEL_TO_SLUG[text]
+    if text in SLUG_ALIASES:
+        return SLUG_ALIASES[text]
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", text or ""):
+        raise SubjectError("subject_slug must be a lowercase slug such as modern-history")
+    if text not in SUBJECT_LABELS:
+        text = text[:64]
+    return text
+
+
+def display_name(slug: str) -> str:
+    return SUBJECT_LABELS.get(slug, str(slug).replace("-", " ").title())
+
+
+def slug_for_relative_path(rel: Any) -> str:
+    text = str(rel or "").lower()
+    for key, slug in (("modern", "modern-history"), ("ancient", "ancient-history"),
+                      ("medieval", "medieval-history"), ("polity", "polity"),
+                      ("economy", "economy")):
+        if key in text:
+            return slug
+    if "language" in text or "hindi" in text or "english" in text:
+        return "language"
+    return "other"
+
+
+def subject_dir(root: Path, step: str, subject_slug: str) -> Path:
+    return Path(root) / "runtime" / step / "validation_reports" / sanitize_slug(subject_slug)
+
+
+def report_path(root: Path, step: str, kind: str, subject_slug: str) -> Path:
+    return subject_dir(root, step, subject_slug) / ("latest_" + step + "_" + kind + ".json")
+
+
+def flat_paths(root: Path, step: str, kind: str) -> Path:
+    """Flat rollup location that existing readers already consume."""
+    root = Path(root)
+    step = str(step)
+    if step == "step0":
+        return root / "runtime" / "validation_reports" / ("latest_step0_" + kind + ".json")
+    return root / "runtime" / step / ("latest_" + step + "_" + kind + ".json")
+
+
+def envelope(step: str, kind: str, subject_slug: str, status: str, ok: bool,
+             checks: List[dict], mode: str = "deterministic", model: str = "",
+             duration_ms: float = 0.0, counts: Optional[dict] = None,
+             report_file: Optional[Path] = None, extra: Optional[dict] = None) -> dict:
+    payload = {
+        "schema_version": "%s.%s.v1" % (step, kind),
+        "step": step,
+        "kind": kind,
+        "subject_slug": subject_slug,
+        "subject": display_name(subject_slug),
+        "status": status,
+        "ok": bool(ok),
+        "mode": mode,
+        "model": model or "auto",
+        "duration_ms": round(float(duration_ms), 1),
+        "generated_at": utc_now(),
+        "checks": checks,
+        "counts": counts or {"total": len(checks), "passed": sum(1 for c in checks if c.get("ok")),
+                             "failed": sum(1 for c in checks if not c.get("ok"))},
+        "report_path": (str(report_file) if report_file else ""),
+    }
+    if extra:
+        payload.update(extra)
+    return payload
+
+
+def _status(checks: List[dict], blocked: bool = False) -> str:
+    if blocked:
+        return STATUS_BLOCKED
+    if not checks:
+        return STATUS_NOT_RUN
+    return STATUS_PASSED if all(c.get("ok") for c in checks) else STATUS_FAILED
+
+
+def _check(name: str, ok: bool, detail: str) -> dict:
+    return {"check": name, "ok": bool(ok), "detail": detail}
+
+
+def _dash_hits(text: str) -> int:
+    return str(text).count(EM_DASH) + str(text).count(EN_DASH)
+
+
+# ---------------------------------------------------------------------------
+# Artifact discovery
+# ---------------------------------------------------------------------------
+
+def load_catalog(root: Path) -> dict:
+    data = read_json(Path(root) / "runtime" / "step0" / "catalog.json", {})
+    return data if isinstance(data, dict) else {}
+
+
+def load_toc(root: Path, subject_slug: Optional[str] = None) -> dict:
+    data = read_json(Path(root) / "runtime" / "step1" / "toc.json", {})
+    return data if isinstance(data, dict) else {}
+
+
+def subject_book_ids(root: Path, subject_slug: str, catalog: Optional[dict] = None,
+                     toc: Optional[dict] = None) -> List[str]:
+    """Books that belong to a subject, ordered by catalog key then TOC order."""
+    slug = sanitize_slug(subject_slug)
+    catalog = catalog if isinstance(catalog, dict) else load_catalog(root)
+    toc = toc if isinstance(toc, dict) else load_toc(root)
+    ids: List[str] = []
+    toc_books = toc.get("books") if isinstance(toc, dict) else []
+    if isinstance(toc_books, dict):
+        toc_books = list(toc_books.values())
+    # A built TOC is the reviewed scope: it excludes encrypted or unlinked
+    # sources, which are disclosed as blockers instead of counted as books.
+    for book in toc_books or []:
+        if not isinstance(book, dict) or not book.get("book_id"):
+            continue
+        bid = str(book["book_id"])
+        rel = book.get("relative_path") or (catalog.get(bid) or {}).get("relative_path")
+        if slug_for_relative_path(rel) == slug and bid not in ids:
+            ids.append(bid)
+    if ids:
+        return ids
+    for book_id, book in catalog.items():
+        if not isinstance(book, dict):
+            continue
+        if slug_for_relative_path(book.get("relative_path")) == slug:
+            ids.append(str(book_id))
+    return ids
+
+
+def available_subjects(root: Path) -> List[str]:
+    """Union of catalog subjects and any subject that already has report dirs."""
+    catalog = load_catalog(root)
+    found = set()
+    for book in catalog.values():
+        if isinstance(book, dict):
+            found.add(slug_for_relative_path(book.get("relative_path")))
+    for step in STEPS:
+        base = Path(root) / "runtime" / step / "validation_reports"
+        if base.is_dir():
+            for child in base.iterdir():
+                if child.is_dir() and child.name != "per_book_status":
+                    try:
+                        found.add(sanitize_slug(child.name))
+                    except SubjectError:
+                        continue
+    if len(found) > 1:
+        found.discard("other")
+    return sorted(found)
+
+
+def artifact_subject(root: Path) -> Optional[str]:
+    """Subject that owns the assembled Step 3/4 artifacts.
+
+    Chapters and the assembled book carry no per-chapter subject manifest, so the
+    subject is read from the assembled book title (for example "MPPSC Modern
+    History") and, when that is absent, from the only subject that has Step 2
+    data. Anything else is left unattributed and reported as BLOCKED, never
+    guessed.
+    """
+    book = Path(root) / "runtime" / "step4" / "book.html"
+    if book.is_file():
+        try:
+            head = book.read_text(encoding="utf-8", errors="replace")[:6000]
+        except OSError:
+            head = ""
+        match = re.search(r"<title>(.*?)</title>", head, re.S | re.I)
+        title = (match.group(1) if match else "").lower()
+        for label, slug in LABEL_TO_SLUG.items():
+            if label in title:
+                return slug
+    candidates = []
+    books_dir = Path(root) / "runtime" / "step2" / "books"
+    catalog = load_catalog(root)
+    if books_dir.is_dir():
+        for child in books_dir.iterdir():
+            if not child.is_dir():
+                continue
+            rel = (catalog.get(child.name) or {}).get("relative_path")
+            candidates.append(slug_for_relative_path(rel))
+    unique = sorted({c for c in candidates if c})
+    return unique[0] if len(unique) == 1 else None
+
+
+def _per_book_status(root: Path) -> dict:
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from step0_status_store import load_all
+        data = load_all(Path(root) / "runtime" / "step0")
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        data = read_json(Path(root) / "runtime" / "step0" / "validation_reports" / "per_book_status.json", {})
+        return data if isinstance(data, dict) else {}
+
+
+def _md_index(root: Path) -> dict:
+    raw = read_json(Path(root) / "runtime" / "step0" / "book_md_index.json", {})
+    index = {}
+    for entry in (raw.get("books") if isinstance(raw, dict) else []) or []:
+        if isinstance(entry, dict) and entry.get("book_id"):
+            index[str(entry["book_id"])] = entry
+    return index
+
+
+# ---------------------------------------------------------------------------
+# Deterministic checks per step
+# ---------------------------------------------------------------------------
+
+def _check_step0(root: Path, subject_slug: str) -> List[dict]:
+    catalog = load_catalog(root)
+    toc = load_toc(root)
+    ids = subject_book_ids(root, subject_slug, catalog, toc)
+    status = _per_book_status(root)
+    index = _md_index(root)
+    checks = [_check("subject_resolved", bool(ids),
+                     "%d catalog book(s) map to %s" % (len(ids), display_name(subject_slug)))]
+    if not ids:
+        return checks
+    md_ready = 0
+    validated = 0
+    tested = 0
+    missing_md = []
+    failed_validation = []
+    failed_testing = []
+    for bid in ids:
+        entry = index.get(bid) or {}
+        md_path = entry.get("md_path") or ""
+        has_md = bool(md_path) and Path(md_path).is_file()
+        if has_md:
+            md_ready += 1
+        else:
+            missing_md.append(bid)
+        record = status.get(bid) or {}
+        val = record.get("validation") if isinstance(record, dict) else None
+        test = record.get("testing") if isinstance(record, dict) else None
+        if isinstance(val, dict) and val.get("ok"):
+            validated += 1
+        else:
+            failed_validation.append(bid)
+        if isinstance(test, dict) and test.get("ok"):
+            tested += 1
+        else:
+            failed_testing.append(bid)
+    checks.append(_check("book_md_present", md_ready == len(ids),
+                         "%d/%d subject book(s) have a book.md on disk%s"
+                         % (md_ready, len(ids),
+                            ("" if not missing_md else "; missing: " + ", ".join(missing_md[:5])))))
+    checks.append(_check("validation_recorded", validated == len(ids),
+                         "%d/%d subject book(s) have a passing Step 0 validation record%s"
+                         % (validated, len(ids),
+                            ("" if not failed_validation else "; not passing: " + ", ".join(failed_validation[:5])))))
+    checks.append(_check("testing_recorded", tested == len(ids),
+                         "%d/%d subject book(s) have a passing Step 0 testing record%s"
+                         % (tested, len(ids),
+                            ("" if not failed_testing else "; not passing: " + ", ".join(failed_testing[:5])))))
+    return checks
+
+
+def _toc_books_for(root: Path, subject_slug: str) -> Tuple[dict, List[dict], List[dict]]:
+    catalog = load_catalog(root)
+    toc = load_toc(root)
+    raw = toc.get("books") or []
+    if isinstance(raw, dict):
+        raw = list(raw.values())
+    books = []
+    for book in raw:
+        if not isinstance(book, dict):
+            continue
+        bid = str(book.get("book_id") or "")
+        rel = book.get("relative_path") or (catalog.get(bid) or {}).get("relative_path")
+        if slug_for_relative_path(rel) == subject_slug:
+            books.append(book)
+    rows = [row for row in (toc.get("toc") if isinstance(toc.get("toc"), list) else [])
+            if isinstance(row, dict)]
+    for book in books:
+        if isinstance(book.get("nodes"), list):
+            rows.extend(node for node in book["nodes"] if isinstance(node, dict))
+    return toc, books, rows
+
+
+def _check_step1(root: Path, subject_slug: str) -> List[dict]:
+    toc, books, rows = _toc_books_for(root, subject_slug)
+    checks = [_check("toc_built", bool(books),
+                     "%d book(s) with a Step 1 TOC for %s" % (len(books), display_name(subject_slug)))]
+    if not books:
+        return checks
+    ids = [str(book.get("book_id")) for book in books]
+    ids = [bid for bid in ids if bid]
+    subject_rows = [row for row in rows if str(row.get("book_id") or "") in ids] if ids else rows
+    incomplete = [row for row in subject_rows if not row.get("id") or not row.get("title")]
+    checks.append(_check("toc_nodes_exist", bool(subject_rows),
+                         "%d TOC node(s) in this subject" % len(subject_rows)))
+    checks.append(_check("toc_nodes_complete", not incomplete and bool(subject_rows),
+                         "%d node(s) missing id or title" % len(incomplete)))
+    seen, dups = set(), set()
+    for row in subject_rows:
+        nid = row.get("id")
+        if nid in seen:
+            dups.add(nid)
+        seen.add(nid)
+    checks.append(_check("duplicate_node_ids", not dups,
+                         "duplicate node ids: %s" % sorted(dups)[:5] if dups else "no duplicate node ids"))
+    blockers = []
+    for book in books:
+        for item in book.get("blockers") or []:
+            blockers.append(str(item)[:120])
+    checks.append(_check("no_p0_blockers", not blockers,
+                         ("unresolved blocker(s): " + "; ".join(blockers[:4])) if blockers
+                         else "no blockers recorded for this subject"))
+    dash_hits = _dash_hits(json.dumps({"books": books, "toc": subject_rows}, ensure_ascii=False))
+    checks.append(_check("forbidden_dashes", dash_hits == 0,
+                         "%d U+2013/U+2014 hit(s) in subject TOC output" % dash_hits))
+    return checks
+
+
+def _check_step2(root: Path, subject_slug: str) -> List[dict]:
+    ids = set(subject_book_ids(root, subject_slug))
+    books_dir = Path(root) / "runtime" / "step2" / "books"
+    files = []
+    if books_dir.is_dir():
+        for path in sorted(books_dir.glob("*/our_data.json")):
+            if path.parent.name in ids:
+                files.append(path)
+    checks = [_check("our_data_present", bool(files),
+                     "%d Step 2 our_data.json file(s) for %s" % (len(files), display_name(subject_slug)))]
+    if not files:
+        return checks
+    schema_missing = []
+    no_claims = []
+    bad_citations = []
+    unresolved_conflicts = []
+    for path in files:
+        data = read_json(path, {})
+        if not isinstance(data, dict):
+            schema_missing.append(path.parent.name)
+            continue
+        for key in ("claims", "omissions", "nodes", "book_id", "counts"):
+            if key not in data:
+                schema_missing.append(path.parent.name + ":" + key)
+        claims = data.get("claims") if isinstance(data.get("claims"), list) else []
+        if not claims:
+            no_claims.append(path.parent.name)
+        for claim in claims:
+            if not isinstance(claim, dict):
+                bad_citations.append(path.parent.name)
+                break
+            page = claim.get("page")
+            start = claim.get("sheet_range_start")
+            end = claim.get("sheet_range_end")
+            if not isinstance(page, int) or page < 1:
+                bad_citations.append(path.parent.name)
+                break
+            if isinstance(start, int) and isinstance(end, int) and start > end:
+                bad_citations.append(path.parent.name)
+                break
+        for conflict in data.get("conflicts") or []:
+            if isinstance(conflict, dict) and conflict.get("resolved") is False:
+                unresolved_conflicts.append(path.parent.name)
+                break
+    checks.append(_check("our_data_schema", not schema_missing,
+                         "missing required key(s): " + ", ".join(sorted(set(schema_missing))[:5])
+                         if schema_missing else "claims, omissions, nodes, book_id and counts present"))
+    checks.append(_check("claims_present", not no_claims,
+                         "no claims in: " + ", ".join(sorted(set(no_claims))[:5])
+                         if no_claims else "every subject file carries claims"))
+    checks.append(_check("citations_resolve", not bad_citations,
+                         "invalid page or sheet range in: " + ", ".join(sorted(set(bad_citations))[:5])
+                         if bad_citations else "every claim has a page and a valid sheet range"))
+    checks.append(_check("no_unresolved_conflicts", not unresolved_conflicts,
+                         "unresolved conflicts in: " + ", ".join(sorted(set(unresolved_conflicts))[:5])
+                         if unresolved_conflicts else "no unresolved conflicts"))
+    return checks
+
+
+def _check_step3(root: Path, subject_slug: str) -> List[dict]:
+    owner = artifact_subject(root)
+    checks = [_check("subject_attribution", owner == subject_slug,
+                     "assembled artifacts belong to %s" % display_name(owner) if owner
+                     else "no subject manifest for Step 3 chapters; run Step 4 assembly first")]
+    if owner != subject_slug:
+        return checks
+    chapters_dir = Path(root) / "runtime" / "step3" / "chapters"
+    chapter_pool = sorted(chapters_dir.glob("*.html")) if chapters_dir.is_dir() else []
+    chapters = [p for p in chapter_pool
+                if ".exam_companion" not in p.name
+                and not p.stem.lower().startswith(("sample", "test-"))]
+    checks.append(_check("chapters_exist", bool(chapters),
+                         "%d chapter file(s)" % len(chapters)))
+    missing_companions = [p.name for p in chapters if not p.with_name(p.stem + ".exam_companion.html").is_file()]
+    checks.append(_check("exam_companions_present", not missing_companions,
+                         "missing companion for: " + ", ".join(missing_companions[:5])
+                         if missing_companions else "every chapter has an exam companion"))
+    results = read_json(Path(root) / "runtime" / "step3" / "checker_results.json", {})
+    entries = results.get("chapters") if isinstance(results, dict) else None
+    failed = []
+    if isinstance(entries, list):
+        for entry in entries:
+            if isinstance(entry, dict) and entry.get("ok") is not True:
+                failed.append(str(entry.get("chapter_id") or "unknown"))
+    checks.append(_check("checkers_ok", bool(entries) and not failed,
+                         "checker failures: " + ", ".join(failed[:5]) if failed
+                         else "%d chapter checker record(s), all ok" % len(entries or [])))
+    hash_failures = []
+    hashes = results.get("chapter_sha256") if isinstance(results, dict) else None
+    if isinstance(hashes, dict):
+        for chapter_id, expected in sorted(hashes.items()):
+            path = chapters_dir / (str(chapter_id) + ".html")
+            if not path.is_file():
+                hash_failures.append(str(chapter_id) + ":missing")
+            elif not isinstance(expected, str) or _sha256_file(path) != expected.strip().lower():
+                hash_failures.append(str(chapter_id) + ":mismatch")
+    checks.append(_check("chapter_hash_bindings", not hash_failures,
+                         "binding failures: " + ", ".join(hash_failures[:5]) if hash_failures
+                         else "%d chapter hash binding(s) verified" % len(hashes or {})))
+    dash_hits = 0
+    for path in chapters:
+        try:
+            dash_hits += _dash_hits(path.read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            dash_hits += 1
+    checks.append(_check("forbidden_dashes", dash_hits == 0,
+                         "%d U+2013/U+2014 hit(s) across %d chapter(s)" % (dash_hits, len(chapters))))
+    critique = read_json(Path(root) / "runtime" / "step3" / "critique.json", {})
+    result = critique.get("critique_result") if isinstance(critique, dict) else None
+    critique_status = (result or {}).get("status") if isinstance(result, dict) else (
+        critique.get("status") if isinstance(critique, dict) else None)
+    critique_ok = str(critique_status or "").lower() == "ok"
+    checks.append(_check("non_author_critique", critique_ok,
+                         "critique status: %s" % (critique_status or "missing")))
+    return checks
+
+
+def _check_step4(root: Path, subject_slug: str) -> List[dict]:
+    owner = artifact_subject(root)
+    checks = [_check("subject_attribution", owner == subject_slug,
+                     "assembled book belongs to %s" % display_name(owner) if owner
+                     else "no assembled book title to attribute")]
+    if owner != subject_slug:
+        return checks
+    book = Path(root) / "runtime" / "step4" / "book.html"
+    if not book.is_file():
+        checks.append(_check("output_exists", False, "runtime/step4/book.html missing"))
+        return checks
+    text = book.read_text(encoding="utf-8", errors="replace")
+    checks.append(_check("output_exists", True,
+                         "book.html present, %d bytes" % book.stat().st_size))
+    checks.append(_check("html_structure",
+                         "<!doctype html" in text[:400].lower() and "<body" in text.lower()
+                         and "<title>" in text.lower(),
+                         "doctype, title and body present"))
+    checks.append(_check("toc_present", ("table of contents" in text.lower()) or ("id=\"toc\"" in text.lower()),
+                         "table of contents section found"))
+    sections = text.lower().count("<section")
+    checks.append(_check("chapters_in_book", sections > 0, "%d chapter section(s)" % sections))
+    dash_hits = _dash_hits(text)
+    checks.append(_check("forbidden_dashes", dash_hits == 0,
+                         "%d U+2013/U+2014 hit(s) in the assembled book" % dash_hits))
+    svg_ok, svg_detail = True, "no SVG elements in output"
+    if "<svg" in text.lower():
+        try:
+            import xml.etree.ElementTree as ET
+            for block in re.findall(r"<svg\b.*?</svg>", text, re.S | re.I):
+                ET.fromstring(block)
+            svg_detail = "all SVG blocks are well formed XML"
+        except Exception as exc:  # noqa: BLE001 - report, do not crash the report
+            svg_ok, svg_detail = False, "SVG XML invalid: %s" % exc
+    checks.append(_check("svg_validity", svg_ok, svg_detail))
+    empty_links = len(re.findall(r'href\s*=\s*"(?:#|)"', text, re.I))
+    checks.append(_check("broken_links", empty_links == 0,
+                         "%d empty or placeholder anchor link(s)" % empty_links))
+    pdf = Path(root) / "runtime" / "step4" / "book_proof.pdf"
+    pdf_bytes = pdf.stat().st_size if pdf.is_file() else 0
+    pages = 0
+    if pdf_bytes:
+        raw = pdf.read_bytes()
+        pages = len(re.findall(rb"/Type\s*/Page[^s]", raw))
+        if pages == 0:
+            try:
+                import pypdf
+                pages = len(pypdf.PdfReader(str(pdf)).pages)
+            except Exception:
+                pages = 0
+    checks.append(_check("pdf_proof", pdf_bytes > 0 and pages > 0,
+                         "book_proof.pdf %d bytes, %d page object(s)" % (pdf_bytes, pages)))
+    return checks
+
+
+_CHECKERS = {
+    "step0": _check_step0,
+    "step1": _check_step1,
+    "step2": _check_step2,
+    "step3": _check_step3,
+    "step4": _check_step4,
+}
+
+
+def run_validation(root: Path, step: str, subject_slug: str) -> dict:
+    if step not in _CHECKERS:
+        raise SubjectError("unknown step %r" % step)
+    slug = sanitize_slug(subject_slug)
+    started = time.perf_counter()
+    checks = _CHECKERS[step](Path(root), slug)
+    status = _status(checks)
+    report = envelope(step, "validation", slug, status, status == STATUS_PASSED, checks,
+                      duration_ms=(time.perf_counter() - started) * 1000.0)
+    if step in ("step3", "step4"):
+        report["attribution"] = artifact_subject(Path(root))
+    return report
+
+
+def run_testing(root: Path, step: str, subject_slug: str) -> dict:
+    """Deterministic integrity tests over the same artifacts the validator reads."""
+    if step not in _CHECKERS:
+        raise SubjectError("unknown step %r" % step)
+    slug = sanitize_slug(subject_slug)
+    started = time.perf_counter()
+    tests: List[dict] = []
+    if step == "step0":
+        index = _md_index(Path(root))
+        ids = subject_book_ids(Path(root), slug)
+        tests.append(_check("book_count", bool(ids), "%d subject book(s)" % len(ids)))
+        hashed = 0
+        for bid in ids:
+            path = (index.get(bid) or {}).get("md_path")
+            if path and Path(path).is_file():
+                hashed += 1
+        tests.append(_check("md_readable", hashed == len(ids) and bool(ids),
+                            "%d/%d book.md files readable" % (hashed, len(ids))))
+        encrypted = [bid for bid in ids if not ((index.get(bid) or {}).get("md_path"))]
+        tests.append(_check("encrypted_disclosed", True,
+                            "%d book(s) without md are disclosed, not counted ready" % len(encrypted)))
+    elif step == "step1":
+        state = read_json(Path(root) / "runtime" / "step1" / "state.json", {})
+        toc_file = Path(root) / "runtime" / "step1" / "toc.json"
+        skeleton_file = Path(root) / "runtime" / "step1" / "skeleton.json"
+        expected = str((state or {}).get("toc_sha256") or "")
+        actual = _sha256_file(toc_file) if toc_file.is_file() else ""
+        tests.append(_check("toc_hash", bool(expected) and expected == actual,
+                            "toc.json sha256 matches recorded state" if expected == actual
+                            else "toc.json hash differs from state.json"))
+        skel_expected = str((state or {}).get("skeleton_sha256") or "")
+        skel_actual = _sha256_file(skeleton_file) if skeleton_file.is_file() else ""
+        tests.append(_check("skeleton_hash", bool(skel_expected) and skel_expected == skel_actual,
+                            "skeleton.json sha256 matches recorded state" if skel_expected == skel_actual
+                            else "skeleton.json hash differs from state.json"))
+        _, books, rows = _toc_books_for(Path(root), slug)
+        tests.append(_check("toc_scope", bool(books), "%d book(s) in TOC scope" % len(books)))
+    elif step == "step2":
+        ids = set(subject_book_ids(Path(root), slug))
+        books_dir = Path(root) / "runtime" / "step2" / "books"
+        files = sorted(books_dir.glob("*/our_data.json")) if books_dir.is_dir() else []
+        files = [p for p in files if p.parent.name in ids]
+        mismatched = []
+        for path in files:
+            data = read_json(path, {})
+            counts = data.get("counts") if isinstance(data, dict) else None
+            if not isinstance(data, dict):
+                mismatched.append(path.parent.name)
+                continue
+            if str(data.get("book_id") or "") != path.parent.name:
+                mismatched.append(path.parent.name + ":book_id")
+            if isinstance(counts, dict) and "claims" in counts and len(data.get("claims") or []) != counts["claims"]:
+                mismatched.append(path.parent.name + ":counts")
+            if not str(data.get("evidence_sha256") or ""):
+                mismatched.append(path.parent.name + ":evidence_sha256")
+        tests.append(_check("our_data_integrity", bool(files) and not mismatched,
+                            "problem files: " + ", ".join(mismatched[:5]) if mismatched
+                            else "%d our_data.json file(s) consistent" % len(files)))
+    elif step in ("step3", "step4"):
+        result = run_validation(Path(root), step, slug)
+        tests.append(_check("validation_reproducible", result["ok"],
+                            "deterministic validation status %s" % result["status"]))
+        if step == "step4":
+            book = Path(root) / "runtime" / "step4" / "book.html"
+            pdf = Path(root) / "runtime" / "step4" / "book_proof.pdf"
+            tests.append(_check("pdf_header", pdf.is_file() and pdf.read_bytes()[:5] == b"%PDF-",
+                                "book_proof.pdf starts with %PDF-" if pdf.is_file() else "pdf missing"))
+            title = ""
+            if book.is_file():
+                match = re.search(r"<title>(.*?)</title>", book.read_text(encoding="utf-8", errors="replace")[:6000], re.S | re.I)
+                title = (match.group(1) if match else "").strip()
+            tests.append(_check("book_title", bool(title), "title: %s" % (title or "missing")))
+    status = _status(tests)
+    return envelope(step, "testing", slug, status, status == STATUS_PASSED, tests,
+                    duration_ms=(time.perf_counter() - started) * 1000.0,
+                    extra={"attribution": artifact_subject(Path(root))} if step in ("step3", "step4") else None)
+
+
+# ---------------------------------------------------------------------------
+# Persistence and rollups
+# ---------------------------------------------------------------------------
+
+def write_report(root: Path, step: str, kind: str, subject_slug: str, report: dict) -> dict:
+    """Write the per-subject report first, then rebuild the flat rollup."""
+    slug = sanitize_slug(subject_slug)
+    root = Path(root)
+    target = report_path(root, step, kind, slug)
+    report = dict(report)
+    report["report_path"] = str(target.relative_to(root).as_posix())
+    report["subject_slug"] = slug
+    report["subject"] = display_name(slug)
+    atomic_json(target, report)
+    rollup = rebuild_rollup(root, step, kind)
+    report["rollup_path"] = str(flat_paths(root, step, kind).relative_to(root).as_posix())
+    report["rollup_status"] = rollup.get("status")
+    return report
+
+
+def read_report(root: Path, step: str, kind: str, subject_slug: str) -> Optional[dict]:
+    data = read_json(report_path(Path(root), step, kind, subject_slug), None)
+    return data if isinstance(data, dict) else None
+
+
+def subject_slugs_with_reports(root: Path, step: str, kind: str) -> List[str]:
+    base = Path(root) / "runtime" / step / "validation_reports"
+    if not base.is_dir():
+        return []
+    names = []
+    for child in base.iterdir():
+        if child.is_dir() and (child / ("latest_" + step + "_" + kind + ".json")).is_file():
+            try:
+                names.append(sanitize_slug(child.name))
+            except SubjectError:
+                continue
+    return sorted(names)
+
+
+def rebuild_rollup(root: Path, step: str, kind: str) -> dict:
+    """Derive the flat rollup from every per-subject report on disk."""
+    root = Path(root)
+    slugs = subject_slugs_with_reports(root, step, kind)
+    subjects: Dict[str, dict] = {}
+    worst: Optional[str] = None
+    checks: List[dict] = []
+    for slug in slugs:
+        report = read_report(root, step, kind, slug) or {}
+        status = str(report.get("status") or STATUS_NOT_RUN)
+        subjects[slug] = {
+            "subject": display_name(slug),
+            "status": status,
+            "ok": bool(report.get("ok")),
+            "generated_at": report.get("generated_at"),
+            "duration_ms": report.get("duration_ms"),
+            "counts": report.get("counts"),
+            "report_path": report.get("report_path"),
+        }
+        if worst is None or STATUS_ORDER.get(status, 1) > STATUS_ORDER.get(worst, 1):
+            worst = status
+        for item in report.get("checks") or []:
+            checks.append(dict(item, subject=slug))
+    ok = bool(slugs) and worst == STATUS_PASSED
+    payload = {
+        "schema_version": "%s.%s.rollup.v1" % (step, kind),
+        "step": step,
+        "kind": kind,
+        "status": (worst or STATUS_NOT_RUN) if slugs else STATUS_NOT_RUN,
+        "ok": ok,
+        "subjects": subjects,
+        "subject_count": len(slugs),
+        "generated_at": utc_now(),
+        "checks": checks,
+        "counts": {
+            "total": len(slugs),
+            "passed": sum(1 for s in subjects.values() if s["status"] == STATUS_PASSED),
+            "failed": sum(1 for s in subjects.values() if s["status"] == STATUS_FAILED),
+            "blocked": sum(1 for s in subjects.values() if s["status"] == STATUS_BLOCKED),
+            "not_run": sum(1 for s in subjects.values() if s["status"] == STATUS_NOT_RUN),
+        },
+    }
+    atomic_json(flat_paths(root, step, kind), payload)
+    return payload
+
+
+def gate_state(root: Path, step: str, subject_slug: str) -> dict:
+    """Deterministic-only gate state for one subject and step."""
+    validation = read_report(root, step, "validation", subject_slug) or {}
+    testing = read_report(root, step, "testing", subject_slug) or {}
+    statuses = [str(validation.get("status") or STATUS_NOT_RUN),
+                str(testing.get("status") or STATUS_NOT_RUN)]
+    if STATUS_FAILED in statuses:
+        status = STATUS_FAILED
+    elif STATUS_BLOCKED in statuses:
+        status = STATUS_BLOCKED
+    elif STATUS_NOT_RUN in statuses:
+        status = STATUS_NOT_RUN
+    else:
+        status = STATUS_PASSED
+    return {
+        "validation": validation.get("status") or STATUS_NOT_RUN,
+        "testing": testing.get("status") or STATUS_NOT_RUN,
+        "ok": status == STATUS_PASSED,
+        "status": status,
+        "validation_report": validation.get("report_path") or "",
+        "testing_report": testing.get("report_path") or "",
+        "validation_at": validation.get("generated_at") or "",
+        "testing_at": testing.get("generated_at") or "",
+    }
+
+
+def subject_gate_state(root: Path, subject_slug: str) -> dict:
+    return {step: gate_state(root, step, subject_slug) for step in STEPS}
+
+
+def next_blocking_step(states: dict) -> Optional[str]:
+    for step in STEPS:
+        if not (states.get(step) or {}).get("ok"):
+            return step
+    return None
+
+
+def run_both(root: Path, step: str, subject_slug: str) -> dict:
+    """Run validation then testing for one subject and persist both reports."""
+    validation = run_validation(root, step, subject_slug)
+    validation = write_report(root, step, "validation", subject_slug, validation)
+    testing = run_testing(root, step, subject_slug)
+    testing = write_report(root, step, "testing", subject_slug, testing)
+    return {"validation": validation, "testing": testing}
+
+
+def backfill(root: Path, subject_slug: str, steps: Iterable[str] = STEPS) -> dict:
+    """Regenerate deterministic per-subject reports and flat rollups."""
+    out = {}
+    for step in steps:
+        if step not in STEPS:
+            continue
+        out[step] = run_both(root, step, subject_slug)
+    return out
+
+
+def _main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Subject-scoped validation/testing reports")
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent),
+                        help='directory containing runtime/ (default: "mppsc new nov")')
+    sub = parser.add_subparsers(dest="command", required=True)
+    bf = sub.add_parser("backfill", help="regenerate deterministic reports for a subject")
+    bf.add_argument("--subject", required=True)
+    bf.add_argument("--steps", default=",".join(STEPS))
+    sub.add_parser("status", help="print the current gate state for every subject")
+    args = parser.parse_args(argv)
+    root = Path(args.root)
+
+    if args.command == "backfill":
+        steps = [s.strip() for s in args.steps.split(",") if s.strip()]
+        result = backfill(root, args.subject, steps)
+        summary = {step: {"validation": rep["validation"]["status"],
+                          "testing": rep["testing"]["status"]} for step, rep in result.items()}
+        print(json.dumps({"subject": sanitize_slug(args.subject), "steps": summary}, indent=2))
+        return 0 if all(rep["validation"]["ok"] and rep["testing"]["ok"] for rep in result.values()) else 1
+
+    state = {slug: subject_gate_state(root, slug) for slug in available_subjects(root)}
+    print(json.dumps(state, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(_main())

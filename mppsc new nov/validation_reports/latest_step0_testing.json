@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "check": "book_count",
+      "detail": "27 subject book(s)",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "md_readable",
+      "detail": "26/27 book.md files readable",
+      "ok": false,
+      "subject": "modern-history"
+    },
+    {
+      "check": "encrypted_disclosed",
+      "detail": "1 book(s) without md are disclosed, not counted ready",
+      "ok": true,
+      "subject": "modern-history"
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "failed": 1,
+    "not_run": 0,
+    "passed": 0,
+    "total": 1
+  },
+  "generated_at": "2026-12-06T10:00:47Z",
+  "kind": "testing",
+  "ok": false,
+  "schema_version": "step0.testing.rollup.v1",
+  "status": "FAILED",
+  "step": "step0",
+  "subject_count": 1,
+  "subjects": {
+    "modern-history": {
+      "counts": {
+        "failed": 1,
+        "passed": 2,
+        "total": 3
+      },
+      "duration_ms": 20.1,
+      "generated_at": "2026-12-06T10:00:47Z",
+      "ok": false,
+      "report_path": "step0/validation_reports/modern-history/latest_step0_testing.json",
+      "status": "FAILED",
+      "subject": "Modern History"
+    }
+  }
+}

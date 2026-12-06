@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "check": "toc_built",
+      "detail": "26 book(s) with a Step 1 TOC for Modern History",
+      "ok": true
+    },
+    {
+      "check": "toc_nodes_exist",
+      "detail": "198 TOC node(s) in this subject",
+      "ok": true
+    },
+    {
+      "check": "toc_nodes_complete",
+      "detail": "0 node(s) missing id or title",
+      "ok": true
+    },
+    {
+      "check": "duplicate_node_ids",
+      "detail": "no duplicate node ids",
+      "ok": true
+    },
+    {
+      "check": "no_p0_blockers",
+      "detail": "no blockers recorded for this subject",
+      "ok": true
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "0 U+2013/U+2014 hit(s) in subject TOC output",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 6,
+    "total": 6
+  },
+  "duration_ms": 15.1,
+  "generated_at": "2026-12-06T10:00:47Z",
+  "kind": "validation",
+  "mode": "deterministic",
+  "model": "auto",
+  "ok": true,
+  "report_path": "step1/validation_reports/modern-history/latest_step1_validation.json",
+  "schema_version": "step1.validation.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "Modern History",
+  "subject_slug": "modern-history"
+}

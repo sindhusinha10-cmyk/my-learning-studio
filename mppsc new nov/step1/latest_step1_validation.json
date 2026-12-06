@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "check": "toc_built",
+      "detail": "26 book(s) with a Step 1 TOC for Modern History",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "toc_nodes_exist",
+      "detail": "198 TOC node(s) in this subject",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "toc_nodes_complete",
+      "detail": "0 node(s) missing id or title",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "duplicate_node_ids",
+      "detail": "no duplicate node ids",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "no_p0_blockers",
+      "detail": "no blockers recorded for this subject",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "0 U+2013/U+2014 hit(s) in subject TOC output",
+      "ok": true,
+      "subject": "modern-history"
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "failed": 0,
+    "not_run": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-06T10:00:47Z",
+  "kind": "validation",
+  "ok": false,
+  "schema_version": "step1.validation.rollup.v1",
+  "status": "NOT_RUN",
+  "step": "step1",
+  "subject_count": 1,
+  "subjects": {
+    "modern-history": {
+      "counts": {
+        "failed": 0,
+        "passed": 6,
+        "total": 6
+      },
+      "duration_ms": 15.1,
+      "generated_at": "2026-12-06T10:00:47Z",
+      "ok": true,
+      "report_path": "step1/validation_reports/modern-history/latest_step1_validation.json",
+      "status": "PASSED",
+      "subject": "Modern History"
+    }
+  }
+}

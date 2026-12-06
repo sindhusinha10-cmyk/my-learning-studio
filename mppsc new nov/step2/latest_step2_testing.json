@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "check": "our_data_integrity",
+      "detail": "26 our_data.json file(s) consistent",
+      "ok": true,
+      "subject": "modern-history"
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "failed": 0,
+    "not_run": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-06T10:00:49Z",
+  "kind": "testing",
+  "ok": false,
+  "schema_version": "step2.testing.rollup.v1",
+  "status": "NOT_RUN",
+  "step": "step2",
+  "subject_count": 1,
+  "subjects": {
+    "modern-history": {
+      "counts": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "duration_ms": 974.4,
+      "generated_at": "2026-12-06T10:00:49Z",
+      "ok": true,
+      "report_path": "step2/validation_reports/modern-history/latest_step2_testing.json",
+      "status": "PASSED",
+      "subject": "Modern History"
+    }
+  }
+}

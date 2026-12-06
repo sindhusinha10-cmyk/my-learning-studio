@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "check": "subject_attribution",
+      "detail": "assembled book belongs to Modern History",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "output_exists",
+      "detail": "book.html present, 2635208 bytes",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "html_structure",
+      "detail": "doctype, title and body present",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "toc_present",
+      "detail": "table of contents section found",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "chapters_in_book",
+      "detail": "503 chapter section(s)",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "0 U+2013/U+2014 hit(s) in the assembled book",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "svg_validity",
+      "detail": "no SVG elements in output",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "broken_links",
+      "detail": "0 empty or placeholder anchor link(s)",
+      "ok": true,
+      "subject": "modern-history"
+    },
+    {
+      "check": "pdf_proof",
+      "detail": "book_proof.pdf 7174182 bytes, 0 page object(s)",
+      "ok": false,
+      "subject": "modern-history"
+    }
+  ],
+  "counts": {
+    "blocked": 0,
+    "failed": 1,
+    "not_run": 0,
+    "passed": 0,
+    "total": 1
+  },
+  "generated_at": "2026-12-06T10:00:50Z",
+  "kind": "validation",
+  "ok": false,
+  "schema_version": "step4.validation.rollup.v1",
+  "status": "FAILED",
+  "step": "step4",
+  "subject_count": 1,
+  "subjects": {
+    "modern-history": {
+      "counts": {
+        "failed": 1,
+        "passed": 8,
+        "total": 9
+      },
+      "duration_ms": 190.2,
+      "generated_at": "2026-12-06T10:00:50Z",
+      "ok": false,
+      "report_path": "step4/validation_reports/modern-history/latest_step4_validation.json",
+      "status": "FAILED",
+      "subject": "Modern History"
+    }
+  }
+}

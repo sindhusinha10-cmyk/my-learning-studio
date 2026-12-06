@@ -1,0 +1,27 @@
+{
+  "attribution": "modern-history",
+  "checks": [
+    {
+      "check": "validation_reproducible",
+      "detail": "deterministic validation status FAILED",
+      "ok": false
+    }
+  ],
+  "counts": {
+    "failed": 1,
+    "passed": 0,
+    "total": 1
+  },
+  "duration_ms": 107.2,
+  "generated_at": "2026-12-06T10:00:50Z",
+  "kind": "testing",
+  "mode": "deterministic",
+  "model": "auto",
+  "ok": false,
+  "report_path": "step3/validation_reports/modern-history/latest_step3_testing.json",
+  "schema_version": "step3.testing.v1",
+  "status": "FAILED",
+  "step": "step3",
+  "subject": "Modern History",
+  "subject_slug": "modern-history"
+}

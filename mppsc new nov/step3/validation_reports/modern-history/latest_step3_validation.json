@@ -1,0 +1,57 @@
+{
+  "attribution": "modern-history",
+  "checks": [
+    {
+      "check": "subject_attribution",
+      "detail": "assembled artifacts belong to Modern History",
+      "ok": true
+    },
+    {
+      "check": "chapters_exist",
+      "detail": "182 chapter file(s)",
+      "ok": true
+    },
+    {
+      "check": "exam_companions_present",
+      "detail": "missing companion for: sample_chapter.html, test-001.html",
+      "ok": false
+    },
+    {
+      "check": "checkers_ok",
+      "detail": "180 chapter checker record(s), all ok",
+      "ok": true
+    },
+    {
+      "check": "chapter_hash_bindings",
+      "detail": "0 chapter hash binding(s) verified",
+      "ok": true
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "0 U+2013/U+2014 hit(s) across 182 chapter(s)",
+      "ok": true
+    },
+    {
+      "check": "non_author_critique",
+      "detail": "critique status: None",
+      "ok": false
+    }
+  ],
+  "counts": {
+    "failed": 2,
+    "passed": 5,
+    "total": 7
+  },
+  "duration_ms": 104.3,
+  "generated_at": "2026-12-06T10:00:50Z",
+  "kind": "validation",
+  "mode": "deterministic",
+  "model": "auto",
+  "ok": false,
+  "report_path": "step3/validation_reports/modern-history/latest_step3_validation.json",
+  "schema_version": "step3.validation.v1",
+  "status": "FAILED",
+  "step": "step3",
+  "subject": "Modern History",
+  "subject_slug": "modern-history"
+}

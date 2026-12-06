@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "check": "our_data_integrity",
+      "detail": "26 our_data.json file(s) consistent",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "duration_ms": 974.4,
+  "generated_at": "2026-12-06T10:00:49Z",
+  "kind": "testing",
+  "mode": "deterministic",
+  "model": "auto",
+  "ok": true,
+  "report_path": "step2/validation_reports/modern-history/latest_step2_testing.json",
+  "schema_version": "step2.testing.v1",
+  "status": "PASSED",
+  "step": "step2",
+  "subject": "Modern History",
+  "subject_slug": "modern-history"
+}

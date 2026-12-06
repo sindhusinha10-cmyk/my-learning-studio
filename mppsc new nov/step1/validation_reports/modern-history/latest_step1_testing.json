@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "check": "toc_hash",
+      "detail": "toc.json sha256 matches recorded state",
+      "ok": true
+    },
+    {
+      "check": "skeleton_hash",
+      "detail": "skeleton.json sha256 matches recorded state",
+      "ok": true
+    },
+    {
+      "check": "toc_scope",
+      "detail": "26 book(s) in TOC scope",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 3,
+    "total": 3
+  },
+  "duration_ms": 15.2,
+  "generated_at": "2026-12-06T10:00:47Z",
+  "kind": "testing",
+  "mode": "deterministic",
+  "model": "auto",
+  "ok": true,
+  "report_path": "step1/validation_reports/modern-history/latest_step1_testing.json",
+  "schema_version": "step1.testing.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "Modern History",
+  "subject_slug": "modern-history"
+}

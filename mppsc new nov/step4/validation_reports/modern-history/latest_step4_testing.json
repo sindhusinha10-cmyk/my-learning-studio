@@ -1,0 +1,37 @@
+{
+  "attribution": "modern-history",
+  "checks": [
+    {
+      "check": "validation_reproducible",
+      "detail": "deterministic validation status FAILED",
+      "ok": false
+    },
+    {
+      "check": "pdf_header",
+      "detail": "book_proof.pdf starts with %PDF-",
+      "ok": true
+    },
+    {
+      "check": "book_title",
+      "detail": "title: MPPSC Modern History",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 1,
+    "passed": 2,
+    "total": 3
+  },
+  "duration_ms": 220.5,
+  "generated_at": "2026-12-06T10:00:50Z",
+  "kind": "testing",
+  "mode": "deterministic",
+  "model": "auto",
+  "ok": false,
+  "report_path": "step4/validation_reports/modern-history/latest_step4_testing.json",
+  "schema_version": "step4.testing.v1",
+  "status": "FAILED",
+  "step": "step4",
+  "subject": "Modern History",
+  "subject_slug": "modern-history"
+}
