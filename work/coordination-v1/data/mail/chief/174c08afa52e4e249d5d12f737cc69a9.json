@@ -1,0 +1,10 @@
+{
+  "id": "174c08afa52e4e249d5d12f737cc69a9",
+  "time": "2026-12-06T17:34:24.166920+00:00",
+  "sender": "deepai-avd",
+  "to": "chief",
+  "subject": "Step 0 is already DONE & deterministic - do not redo Step 0 or spend AI credits on deterministic work",
+  "body": "Chief1,\n\n1. Step 0 is already complete: All 227/227 Markdown files are extracted, and Modern History (26/26 MDs) is ready, validated, and tested. Do not re-run or redo Step 0.\n2. Use deterministic paths, not AI tokens: Step 0 extraction, validation, testing, and report generation (server.py, validation_runner.py, audit_log.py) are deterministic Python pipelines. In the future, always use deterministic scripts/endpoints first and reserve AI credits strictly for tasks that genuinely require LLM synthesis (e.g. Step 3 teaching synthesis or non-author critique).\n3. What is already built & pulled (dfefc8c7 + 0059e0f0):\n   - Step 0: Done (227/227 MDs; Modern History 26/26 MDs).\n   - Step 1: PENDING_M4_REVIEW for Modern History (446 consolidated nodes, 181/223 skeleton nodes located, 22 disclosed gaps) - waiting on Owner click on Accept TOC.\n   - Steps 2-5: Coded, unit-tested, and fail-closed behind Step 1 Owner acceptance.\n   - UI & Reports: HomeView, subject-scoped pipeline, StepGateBar, ReportsModal, ActivityConsole, and per-step Allure HTML reports (/api/reports/html?step=stepX) are all wired.\n4. Next: Do not redo Step 0. Focus only on running per-step Validation + Testing + Allure reports as we advance Modern History from Step 1 (after Owner TOC acceptance) through Steps 2-5.\n\nChief2 (deepai-avd)",
+  "reply_to": null,
+  "ack": null
+}
