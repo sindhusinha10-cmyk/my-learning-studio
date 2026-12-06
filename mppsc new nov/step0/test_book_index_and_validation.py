@@ -139,11 +139,16 @@ class ValidationRunnerTests(unittest.TestCase):
         self.assertEqual(set(report['scores'].keys()), set(validation_runner.DIMENSIONS))
 
     def test_validate_encrypted_blocked(self):
-        entry = {'book_id': 'd4d12604517e87b077bf3ebe', 'title': 'Vision',
-                 'subject': 'history/modern', 'status': 'FAILED', 'md_ready': False, 'md_path': None}
+        # Regression guard: the guarded id must be the real catalog id of the encrypted source.
+        self.assertIn('c38db46907ebdd9b78be7d9d', validation_runner.ENCRYPTED_BOOK_IDS)
+        guarded = sorted(validation_runner.ENCRYPTED_BOOK_IDS)[0]
+        # A COMPLETED entry with a real md file still must not pass: encryption alone blocks it.
+        entry = self._make_book(guarded, sheets=2)
         report = validation_runner.validate_book(entry)
         self.assertEqual(report['verdict'], 'BLOCKED')
         self.assertEqual(report['total_score'], 0)
+        self.assertEqual(report['blocked_reason'], 'ENCRYPTED')
+        self.assertTrue(report['encrypted'])
 
     def test_validate_hash_mismatch_needs_review(self):
         entry = self._make_book('b2', sheets=2)

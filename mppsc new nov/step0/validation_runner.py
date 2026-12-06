@@ -44,7 +44,10 @@ SUMMARY_SCHEMA = 'step0.validation_summary.v1'
 MODERN_SUBJECT = 'history/modern'
 
 # P0 encrypted book that must never be reported READY without an authorized copy.
-ENCRYPTED_BOOK_IDS = frozenset({'d4d12604517e87b077bf3ebe'})
+# The id is the catalog id derived from the on-disk path history/resource/modern/
+# Vision_2021_Modern_History.pdf. An earlier value (d4d12604517e87b077bf3ebe) was not a
+# catalog key at all, so the encryption guard could never fire for the real source.
+ENCRYPTED_BOOK_IDS = frozenset({'c38db46907ebdd9b78be7d9d'})
 
 SHEET_DECLARED_RE = re.compile(r'PDF sheets:\s*([0-9]{1,6})')
 SHEET_MARKER_RE = re.compile(r'(?m)^##[ \t]+PDF sheet[ \t]+([0-9]{1,6})[ \t]*$')
@@ -279,9 +282,18 @@ def validate_book(entry):
         'md_file': _relative(md_path) if md_path else None,
     }
 
-    if book_id in ENCRYPTED_BOOK_IDS or entry.get('status') != 'COMPLETED' or not md_path or not Path(md_path).is_file():
+    encrypted = book_id in ENCRYPTED_BOOK_IDS
+    if encrypted or entry.get('status') != 'COMPLETED' or not md_path or not Path(md_path).is_file():
+        if encrypted:
+            blocked_reason = 'ENCRYPTED'
+        elif entry.get('status') != 'COMPLETED':
+            blocked_reason = 'NOT_COMPLETED'
+        else:
+            blocked_reason = 'MD_MISSING'
         report.update({
             'verdict': 'BLOCKED',
+            'blocked_reason': blocked_reason,
+            'encrypted': encrypted,
             'total_score': 0,
             'scores': {name: 0 for name in DIMENSIONS},
             'question_notes': {
@@ -293,7 +305,7 @@ def validate_book(entry):
                 'figure_coverage': 'Not run: source is encrypted or book.md is absent.',
             },
             'mistakes': [],
-            'deterministic': {'encrypted_or_missing': True, 'status': entry.get('status')},
+            'deterministic': {'encrypted_or_missing': True, 'encrypted': encrypted, 'status': entry.get('status')},
         })
         return report
 
