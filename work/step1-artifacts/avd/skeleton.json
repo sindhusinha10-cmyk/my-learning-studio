@@ -1,0 +1,4147 @@
+{
+  "acceptance_status": "PENDING_M4_REVIEW",
+  "coverage": {
+    "is_accepted_toc": false,
+    "nodes_ai_draft": 0,
+    "nodes_coverage": {
+      "denominator": 218,
+      "numerator": 177
+    },
+    "nodes_covered": 177,
+    "nodes_gap": 21,
+    "nodes_legacy": 20,
+    "nodes_total": 218,
+    "pages_total": 4123,
+    "sheets_coverage": {
+      "denominator": 4123,
+      "numerator": 3259
+    },
+    "sheets_mapped": 3259,
+    "source_maps": 177
+  },
+  "evidence_sha256": "9cc1024e98ea7107e791d783a9583f10b9c4ff34ca8e686b1bbeace4013c540c",
+  "gaps": [
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "detail": "No concrete source range for: The Decline of Mughals",
+      "id": "gap-23282be7a9c32cb7",
+      "kind": "GAP",
+      "node_id": "node-23282be7a9c32cb7",
+      "sheet": null
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "detail": "No concrete source range for: Structure of government and economic policies of Britishers,1757-1857",
+      "id": "gap-8bbb85809b86503c",
+      "kind": "GAP",
+      "node_id": "node-8bbb85809b86503c",
+      "sheet": null
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "detail": "No concrete source range for: The League of Nations304",
+      "id": "gap-7dfcccb33759eec4",
+      "kind": "GAP",
+      "node_id": "node-7dfcccb33759eec4",
+      "sheet": null
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "detail": "No concrete source range for: The Cold War353",
+      "id": "gap-bdd2e4cefdc561d5",
+      "kind": "GAP",
+      "node_id": "node-bdd2e4cefdc561d5",
+      "sheet": null
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "detail": "No concrete source range for: Administrative organisation ,social and cultural policy",
+      "id": "gap-31dbba2e75346bdd",
+      "kind": "GAP",
+      "node_id": "node-31dbba2e75346bdd",
+      "sheet": null
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "detail": "No concrete source range for: First half of 19th centuary,Raja Rammohan Roy to Vidyasagar",
+      "id": "gap-9c6c53df76d0ce13",
+      "kind": "GAP",
+      "node_id": "node-9c6c53df76d0ce13",
+      "sheet": null
+    },
+    {
+      "book_id": "482159c8aee881539f2028d3",
+      "detail": "No concrete source range for: Themes in Indian History Part 3( Selective reading)",
+      "id": "gap-4f468fe82cde67d1",
+      "kind": "GAP",
+      "node_id": "node-4f468fe82cde67d1",
+      "sheet": null
+    },
+    {
+      "book_id": "7fe31002d6daa656812c03fc",
+      "detail": "No concrete source range for: B_L_Grover_A_New_Look_at_Modern_Indian_History",
+      "id": "gap-b944425fe7ea2c30",
+      "kind": "GAP",
+      "node_id": "node-b944425fe7ea2c30",
+      "sheet": null
+    },
+    {
+      "book_id": "0651221e2020fe2e1726ef90",
+      "detail": "No concrete source range for: 9.ModernHistory-1918-27supM",
+      "id": "gap-2fc8c477257f623d",
+      "kind": "GAP",
+      "node_id": "node-2fc8c477257f623d",
+      "sheet": null
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "detail": "No concrete source range for: World Today360",
+      "id": "gap-674aafeee4b6081f",
+      "kind": "GAP",
+      "node_id": "node-674aafeee4b6081f",
+      "sheet": null
+    },
+    {
+      "book_id": "028d85e9a4fbb43d39452718",
+      "detail": "No concrete source range for: Spectrum_Revision_Notes_Ch1_to_Ch38",
+      "id": "gap-6904c94e0e6a02d9",
+      "kind": "GAP",
+      "node_id": "node-6904c94e0e6a02d9",
+      "sheet": null
+    },
+    {
+      "book_id": "29f190009d3c276ace4feb21",
+      "detail": "No concrete source range for: 13.reformers",
+      "id": "gap-e041953fa677dca0",
+      "kind": "GAP",
+      "node_id": "node-e041953fa677dca0",
+      "sheet": null
+    },
+    {
+      "book_id": "324ad6d48f6965187dae4e1c",
+      "detail": "No concrete source range for: 3.Governors1773-1828infographic",
+      "id": "gap-f16c7c4540777087",
+      "kind": "GAP",
+      "node_id": "node-f16c7c4540777087",
+      "sheet": null
+    },
+    {
+      "book_id": "427d6bfa5964622328e5ea99",
+      "detail": "No concrete source range for: 4.GGofIndia1833-1856infographics",
+      "id": "gap-9e84fcbc10fe6c4a",
+      "kind": "GAP",
+      "node_id": "node-9e84fcbc10fe6c4a",
+      "sheet": null
+    },
+    {
+      "book_id": "482159c8aee881539f2028d3",
+      "detail": "No concrete source range for: Class 8th NCERT (selective reading)",
+      "id": "gap-8aa106aa1ca3323e",
+      "kind": "GAP",
+      "node_id": "node-8aa106aa1ca3323e",
+      "sheet": null
+    },
+    {
+      "book_id": "482159c8aee881539f2028d3",
+      "detail": "No concrete source range for: Spectrum by Rajiv Ahir",
+      "id": "gap-7cb7ba3a7c9a4db2",
+      "kind": "GAP",
+      "node_id": "node-7cb7ba3a7c9a4db2",
+      "sheet": null
+    },
+    {
+      "book_id": "504e89bd1cf90a5f8e861d5a",
+      "detail": "No concrete source range for: 12.NewspapersandJournals",
+      "id": "gap-317dfff326eaad72",
+      "kind": "GAP",
+      "node_id": "node-317dfff326eaad72",
+      "sheet": null
+    },
+    {
+      "book_id": "9d3f4e5d0fd2ec91e0722389",
+      "detail": "No concrete source range for: Udaan_Modern_History_2021",
+      "id": "gap-81ab5b7bc9895493",
+      "kind": "GAP",
+      "node_id": "node-81ab5b7bc9895493",
+      "sheet": null
+    },
+    {
+      "book_id": "dc79fd64d950b309ca1c4584",
+      "detail": "No concrete source range for: Spectrum_Short_Notes",
+      "id": "gap-8879465eba27a3e0",
+      "kind": "GAP",
+      "node_id": "node-8879465eba27a3e0",
+      "sheet": null
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "detail": "No concrete source range for: Geographical Discoveries234",
+      "id": "gap-f65e0ef417ef1810",
+      "kind": "GAP",
+      "node_id": "node-f65e0ef417ef1810",
+      "sheet": null
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "detail": "No concrete source range for: French Revolution261",
+      "id": "gap-27cffd0ddfa4af14",
+      "kind": "GAP",
+      "node_id": "node-27cffd0ddfa4af14",
+      "sheet": null
+    },
+    {
+      "book_id": "",
+      "detail": "The AI reply produced no usable nodes.",
+      "id": "gap-ai-draft",
+      "kind": "AI_DRAFT_UNAVAILABLE",
+      "node_id": null,
+      "sheet": null
+    }
+  ],
+  "generated_at": "2026-12-06T08:59:44Z",
+  "is_accepted_toc": false,
+  "legacy_refs": [
+    {
+      "is_accepted": false,
+      "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+    }
+  ],
+  "nodes": [
+    {
+      "book_id": "",
+      "id": "legacy-b8d38d4c4a48a763",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 1,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Historiography, Sources & Advent of Europeans (1498-1740s)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-e46122b91fb93c23",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-b8d38d4c4a48a763",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 93,
+          "sheet_start": 55
+        }
+      ],
+      "status": "COVERED",
+      "title": "Advent of the Europeans in India"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-27dd5ea65341503e",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 2,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Decline of Mughals, 18th Century Regional Polities & Early MP States"
+    },
+    {
+      "book_id": "79d0176ca08f35975720e177",
+      "id": "node-bc7b740d693f4aab",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-27dd5ea65341503e",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "79d0176ca08f35975720e177",
+          "md_rel": "mppsc new nov/runtime/step0/runs/79d0176ca08f35975720e177/1a3908fe73a546e4ce1f1e85/book.md",
+          "printed_label": null,
+          "sheet_end": 11,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "4. An Evaluation of the Early Nationalists"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-fa41c0799fd36298",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-27dd5ea65341503e",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "7d62cfcf5275723740a44d1c",
+          "md_rel": "mppsc new nov/runtime/step0/runs/7d62cfcf5275723740a44d1c/b8ceb6e560e5e6ca6694b196/book.md",
+          "printed_label": null,
+          "sheet_end": 21,
+          "sheet_start": 21
+        }
+      ],
+      "status": "COVERED",
+      "title": "India states and society in 18th centuary part 1"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-577d077c201ea041",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-27dd5ea65341503e",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "7d62cfcf5275723740a44d1c",
+          "md_rel": "mppsc new nov/runtime/step0/runs/7d62cfcf5275723740a44d1c/b8ceb6e560e5e6ca6694b196/book.md",
+          "printed_label": null,
+          "sheet_end": 75,
+          "sheet_start": 21
+        }
+      ],
+      "status": "COVERED",
+      "title": "Indian states and society in 18th centuary part 2"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-23282be7a9c32cb7",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-27dd5ea65341503e",
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "The Decline of Mughals"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-15cc21cff422874e",
+      "level": 2,
+      "order": 5,
+      "parent_id": "legacy-27dd5ea65341503e",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Federal link up with the princely states"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-a20373e7e950f849",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 3,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "British Conquest of Bengal, Mysore & the Marathas (1757-1818)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-4b65c844319cadf9",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 117,
+          "sheet_start": 94
+        }
+      ],
+      "status": "COVERED",
+      "title": "India on the Eve of British Conquest"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-3681534e960afa90",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 177,
+          "sheet_start": 118
+        }
+      ],
+      "status": "COVERED",
+      "title": "Expansion and Consolidation of british Power in India"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-39d366d432b9ca7f",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 629,
+          "sheet_start": 620
+        }
+      ],
+      "status": "COVERED",
+      "title": "Survey of British Policies in India"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-304d9a0de7ba47a5",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 647,
+          "sheet_start": 630
+        }
+      ],
+      "status": "COVERED",
+      "title": "Economic Impact of British Rule in India"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-c0af353444adcc69",
+      "level": 2,
+      "order": 5,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 686,
+          "sheet_start": 680
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Movement of the Working Class"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-28ff8cd58034ab5e",
+      "level": 2,
+      "order": 6,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 700,
+          "sheet_start": 687
+        }
+      ],
+      "status": "COVERED",
+      "title": "Challenges Before the New-born Nation"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-2bd852d1c1ff3635",
+      "level": 2,
+      "order": 7,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 726,
+          "sheet_start": 718
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Evelution of Nationalist Foreign Policy"
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "id": "node-1f0170964c908287",
+      "level": 2,
+      "order": 8,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "358f9779be2cd3358aa64b4f",
+          "md_rel": "mppsc new nov/runtime/step0/runs/358f9779be2cd3358aa64b4f/0ec6881fd5d8ba2a6fb5f1d5/book.md",
+          "printed_label": null,
+          "sheet_end": 6,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "Expansion of British Empire Set 1"
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "id": "node-cf62d802fce912ec",
+      "level": 2,
+      "order": 9,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "358f9779be2cd3358aa64b4f",
+          "md_rel": "mppsc new nov/runtime/step0/runs/358f9779be2cd3358aa64b4f/0ec6881fd5d8ba2a6fb5f1d5/book.md",
+          "printed_label": null,
+          "sheet_end": 11,
+          "sheet_start": 7
+        }
+      ],
+      "status": "COVERED",
+      "title": "Expansion of British Empire Set 2"
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "id": "node-e98ba56cf9d53e83",
+      "level": 2,
+      "order": 10,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "358f9779be2cd3358aa64b4f",
+          "md_rel": "mppsc new nov/runtime/step0/runs/358f9779be2cd3358aa64b4f/0ec6881fd5d8ba2a6fb5f1d5/book.md",
+          "printed_label": null,
+          "sheet_end": 16,
+          "sheet_start": 12
+        }
+      ],
+      "status": "COVERED",
+      "title": "Expansion of British Empire Set 3"
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "id": "node-1422cbc101935889",
+      "level": 2,
+      "order": 11,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "358f9779be2cd3358aa64b4f",
+          "md_rel": "mppsc new nov/runtime/step0/runs/358f9779be2cd3358aa64b4f/0ec6881fd5d8ba2a6fb5f1d5/book.md",
+          "printed_label": null,
+          "sheet_end": 19,
+          "sheet_start": 17
+        }
+      ],
+      "status": "COVERED",
+      "title": "Expansion of British Empire Set 4"
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "id": "node-dbd225a5362d5790",
+      "level": 2,
+      "order": 12,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "358f9779be2cd3358aa64b4f",
+          "md_rel": "mppsc new nov/runtime/step0/runs/358f9779be2cd3358aa64b4f/0ec6881fd5d8ba2a6fb5f1d5/book.md",
+          "printed_label": null,
+          "sheet_end": 56,
+          "sheet_start": 20
+        }
+      ],
+      "status": "COVERED",
+      "title": "Expansion of British Empire Set 5"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-a17e98f44006b3da",
+      "level": 2,
+      "order": 13,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 18,
+          "sheet_start": 8
+        }
+      ],
+      "status": "COVERED",
+      "title": "The British in Bengal"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-b5272cd501dc0564",
+      "level": 2,
+      "order": 14,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 10,
+          "sheet_start": 10
+        }
+      ],
+      "status": "COVERED",
+      "title": "3. The Battle of Buxar"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-ab8a6da3ac049d77",
+      "level": 2,
+      "order": 15,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 18,
+          "sheet_start": 18
+        }
+      ],
+      "status": "COVERED",
+      "title": "4. Reasons for the defeat of French against the British"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-6163d7dbb6849cd0",
+      "level": 2,
+      "order": 16,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 19,
+          "sheet_start": 19
+        }
+      ],
+      "status": "COVERED",
+      "title": "1. The black hole incident"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-c4770e90fb3511b4",
+      "level": 2,
+      "order": 17,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 21,
+          "sheet_start": 21
+        }
+      ],
+      "status": "COVERED",
+      "title": "5. Settlement with Shah Alam II and Introduction of Dual system in Bengal"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-2e6df22698216cd0",
+      "level": 2,
+      "order": 18,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 22,
+          "sheet_start": 22
+        }
+      ],
+      "status": "COVERED",
+      "title": "Administrative measures taken by the British from 1773 to 1853"
+    },
+    {
+      "book_id": "689d5e1b08a7c9960397159e",
+      "id": "node-97cf0d4544a74bab",
+      "level": 2,
+      "order": 19,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "689d5e1b08a7c9960397159e",
+          "md_rel": "mppsc new nov/runtime/step0/runs/689d5e1b08a7c9960397159e/b038ae7a1126633781c45756/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Partition of Bengal"
+    },
+    {
+      "book_id": "689d5e1b08a7c9960397159e",
+      "id": "node-90c1063f42539f27",
+      "level": 2,
+      "order": 20,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "689d5e1b08a7c9960397159e",
+          "md_rel": "mppsc new nov/runtime/step0/runs/689d5e1b08a7c9960397159e/b038ae7a1126633781c45756/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Surat Split - 1907"
+    },
+    {
+      "book_id": "689d5e1b08a7c9960397159e",
+      "id": "node-7e1d6cac0477db5e",
+      "level": 2,
+      "order": 21,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "689d5e1b08a7c9960397159e",
+          "md_rel": "mppsc new nov/runtime/step0/runs/689d5e1b08a7c9960397159e/b038ae7a1126633781c45756/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "The period of 1908-1911"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-9c72fb27750c980b",
+      "level": 2,
+      "order": 22,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "7d62cfcf5275723740a44d1c",
+          "md_rel": "mppsc new nov/runtime/step0/runs/7d62cfcf5275723740a44d1c/b8ceb6e560e5e6ca6694b196/book.md",
+          "printed_label": null,
+          "sheet_end": 76,
+          "sheet_start": 76
+        }
+      ],
+      "status": "COVERED",
+      "title": "European penetration and british conquest in India part 1"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-be33f46890ef64dc",
+      "level": 2,
+      "order": 23,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "7d62cfcf5275723740a44d1c",
+          "md_rel": "mppsc new nov/runtime/step0/runs/7d62cfcf5275723740a44d1c/b8ceb6e560e5e6ca6694b196/book.md",
+          "printed_label": null,
+          "sheet_end": 76,
+          "sheet_start": 76
+        }
+      ],
+      "status": "COVERED",
+      "title": "European penetration and british conquest in India part 2"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-8bbb85809b86503c",
+      "level": 2,
+      "order": 24,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "Structure of government and economic policies of Britishers,1757-1857"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-111eae2db26a270a",
+      "level": 2,
+      "order": 25,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "The 11 demands of Gandhi"
+    },
+    {
+      "book_id": "c63c45aca3b55c99ff90cba9",
+      "id": "node-2d789af170c99cbb",
+      "level": 2,
+      "order": 26,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c63c45aca3b55c99ff90cba9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c63c45aca3b55c99ff90cba9/bc1c6e15a516786b77f473bc/book.md",
+          "printed_label": null,
+          "sheet_end": 72,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "COLONIALISM AND THE"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-c9806b4571183c3b",
+      "level": 2,
+      "order": 27,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "f607ef7169b2ad33e4f8aaed",
+          "md_rel": "mppsc new nov/runtime/step0/runs/f607ef7169b2ad33e4f8aaed/5543872f7a39cfefdfe6a684/book.md",
+          "printed_label": null,
+          "sheet_end": 139,
+          "sheet_start": 135
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Reformation and Counter Reformation 242"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-7dfcccb33759eec4",
+      "level": 2,
+      "order": 28,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "The League of Nations304"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-bdd2e4cefdc561d5",
+      "level": 2,
+      "order": 29,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "The Cold War353"
+    },
+    {
+      "book_id": "fd9e04b4a205eb314a7157bc",
+      "id": "node-52f2ea59d97c8b76",
+      "level": 2,
+      "order": 30,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fd9e04b4a205eb314a7157bc",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fd9e04b4a205eb314a7157bc/eae2e0b85519b498e58b3d16/book.md",
+          "printed_label": null,
+          "sheet_end": 26,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Dutch-1596"
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "id": "node-48122228399c6fea",
+      "level": 2,
+      "order": 31,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fffa63cebbf5ec4bcb020ff7",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fffa63cebbf5ec4bcb020ff7/b60b814a1519abe7f9b9b81d/book.md",
+          "printed_label": null,
+          "sheet_end": 1,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "Rangpur Dhing (Bengal), 1783"
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "id": "node-3ca24bc611b05f56",
+      "level": 2,
+      "order": 32,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fffa63cebbf5ec4bcb020ff7",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fffa63cebbf5ec4bcb020ff7/b60b814a1519abe7f9b9b81d/book.md",
+          "printed_label": null,
+          "sheet_end": 1,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "Narkelberia (Bengal)"
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "id": "node-100959af2fd1df84",
+      "level": 2,
+      "order": 33,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fffa63cebbf5ec4bcb020ff7",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fffa63cebbf5ec4bcb020ff7/b60b814a1519abe7f9b9b81d/book.md",
+          "printed_label": null,
+          "sheet_end": 1,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "Paikas the militia class, (Orrisa), 1804"
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "id": "node-36bed063cd39ed78",
+      "level": 2,
+      "order": 34,
+      "parent_id": "legacy-a20373e7e950f849",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fffa63cebbf5ec4bcb020ff7",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fffa63cebbf5ec4bcb020ff7/b60b814a1519abe7f9b9b81d/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "IndigoRevolt,（Bengal).1859"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-bd6eaf479f7540ea",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 4,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Expansionist Machinery, Land Revenue & Economic Transformation (1773-1856)"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-72b180df2f65b94b",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-bd6eaf479f7540ea",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 22,
+          "sheet_start": 22
+        }
+      ],
+      "status": "COVERED",
+      "title": "1. Regulating Act of 1773"
+    },
+    {
+      "book_id": "c48c58f88a2c05bb76f8d4a9",
+      "id": "node-d0e23c3416614893",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-bd6eaf479f7540ea",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "c48c58f88a2c05bb76f8d4a9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c48c58f88a2c05bb76f8d4a9/bcca03f9e0d1f447636878d7/book.md",
+          "printed_label": null,
+          "sheet_end": 1,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "Lord Canning (1856-62)"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-ed841a30e12f5ebc",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 5,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Pre-1857 People's Resistance & Early Uprisings (1763-1856)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-e3925edc9b5bef45",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-ed841a30e12f5ebc",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 211,
+          "sheet_start": 178
+        }
+      ],
+      "status": "COVERED",
+      "title": "People's Resistance Against British Before 1857"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-c5a3baf3ca3a569a",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 6,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "The Great Revolt of 1857 (Pan-India & Madhya Pradesh Epicenters)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-5f8928e726ac039b",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 45,
+          "sheet_start": 34
+        }
+      ],
+      "status": "COVERED",
+      "title": "Sources for the History of Modern India"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-98105c1a0a219d9d",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 54,
+          "sheet_start": 46
+        }
+      ],
+      "status": "COVERED",
+      "title": "Major Approaches to the History of Modern India"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-c5b563236df14efb",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 236,
+          "sheet_start": 212
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Revolt of 1857"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-cb58daae9f85b27a",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 300,
+          "sheet_start": 292
+        }
+      ],
+      "status": "COVERED",
+      "title": "Beginning of Modern Nationalism in India"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-0d34e80dddf5e3bc",
+      "level": 2,
+      "order": 5,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 541,
+          "sheet_start": 525
+        }
+      ],
+      "status": "COVERED",
+      "title": "Quit India Movement,Demand for Pakistan,and the INA"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-d4f4b46ea4a69073",
+      "level": 2,
+      "order": 6,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 717,
+          "sheet_start": 708
+        }
+      ],
+      "status": "COVERED",
+      "title": "Making of the Constitution for India"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-000e6685751d2cb1",
+      "level": 2,
+      "order": 7,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 23,
+          "sheet_start": 23
+        }
+      ],
+      "status": "COVERED",
+      "title": "3. Pitts India Act, 1784"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-58c02ee722649aca",
+      "level": 2,
+      "order": 8,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "7d62cfcf5275723740a44d1c",
+          "md_rel": "mppsc new nov/runtime/step0/runs/7d62cfcf5275723740a44d1c/b8ceb6e560e5e6ca6694b196/book.md",
+          "printed_label": null,
+          "sheet_end": 128,
+          "sheet_start": 34
+        }
+      ],
+      "status": "COVERED",
+      "title": "The revolt of 1857"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-d896ed308ba86430",
+      "level": 2,
+      "order": 9,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "CDM in other parts of India"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-affd870f492a9099",
+      "level": 2,
+      "order": 10,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 95,
+          "sheet_start": 58
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 2"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-013c07e84c718aa7",
+      "level": 2,
+      "order": 11,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 149,
+          "sheet_start": 96
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 3"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-976853df5285aa7e",
+      "level": 2,
+      "order": 12,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 192,
+          "sheet_start": 150
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 4"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-221645533c3a354f",
+      "level": 2,
+      "order": 13,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 235,
+          "sheet_start": 193
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 5"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-7bc7a1b34c92881f",
+      "level": 2,
+      "order": 14,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 275,
+          "sheet_start": 236
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 6"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-af09d14f81e2d529",
+      "level": 2,
+      "order": 15,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 318,
+          "sheet_start": 276
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 7"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-fd43df28e133b4f3",
+      "level": 2,
+      "order": 16,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 361,
+          "sheet_start": 319
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 8"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-8003052737da153f",
+      "level": 2,
+      "order": 17,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 401,
+          "sheet_start": 362
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 9"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-dad9148034f33208",
+      "level": 2,
+      "order": 18,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 451,
+          "sheet_start": 402
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 10"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-95ed9504a098c16a",
+      "level": 2,
+      "order": 19,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 481,
+          "sheet_start": 452
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern India Chapter 11"
+    },
+    {
+      "book_id": "d789623af1696b08fac73e60",
+      "id": "node-8fb866c649ba4ab2",
+      "level": 2,
+      "order": 20,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "d789623af1696b08fac73e60",
+          "md_rel": "mppsc new nov/runtime/step0/runs/d789623af1696b08fac73e60/c51a1779483cd64c9e4e1fb4/book.md",
+          "printed_label": null,
+          "sheet_end": 7,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Revolt of 1857"
+    },
+    {
+      "book_id": "fd9e04b4a205eb314a7157bc",
+      "id": "node-3f883000ba811f8b",
+      "level": 2,
+      "order": 21,
+      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fd9e04b4a205eb314a7157bc",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fd9e04b4a205eb314a7157bc/eae2e0b85519b498e58b3d16/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Portuguese in India-1498"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-5f3b59fd64c1e928",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 7,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "The 1858 Settlement & Crown Administrative Evolution (1858-1905)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-9b90a2348fa2edda",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-5f3b59fd64c1e928",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 619,
+          "sheet_start": 586
+        }
+      ],
+      "status": "COVERED",
+      "title": "Constitutional, Administrative and Judicial developments"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-4355c1c01fc9e775",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-5f3b59fd64c1e928",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 20,
+          "sheet_start": 9
+        }
+      ],
+      "status": "COVERED",
+      "title": "4. Settlement with Awadh"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-da66d90cb192242a",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-5f3b59fd64c1e928",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "7d62cfcf5275723740a44d1c",
+          "md_rel": "mppsc new nov/runtime/step0/runs/7d62cfcf5275723740a44d1c/b8ceb6e560e5e6ca6694b196/book.md",
+          "printed_label": null,
+          "sheet_end": 215,
+          "sheet_start": 129
+        }
+      ],
+      "status": "COVERED",
+      "title": "Administrative changes after 1858"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-31dbba2e75346bdd",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-5f3b59fd64c1e928",
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "Administrative organisation ,social and cultural policy"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-4d6a243e2fb8115c",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 8,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Socio-Religious & Cultural Reform Movements (19th Century)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-79d3a90c40604fae",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-4d6a243e2fb8115c",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 255,
+          "sheet_start": 237
+        }
+      ],
+      "status": "COVERED",
+      "title": "Socio-Religious reform Movements: General Features"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-bf1b4a7e9532b12c",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-4d6a243e2fb8115c",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 291,
+          "sheet_start": 256
+        }
+      ],
+      "status": "COVERED",
+      "title": "A General Survey of Socio-Cultural Reform Movements"
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "id": "node-9c6c53df76d0ce13",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-4d6a243e2fb8115c",
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "First half of 19th centuary,Raja Rammohan Roy to Vidyasagar"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-bc419904865edef2",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 9,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Birth of Indian Nationalism & the Moderate Phase (1885-1905)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-4c4b1e378426694d",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-bc419904865edef2",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 312,
+          "sheet_start": 301
+        }
+      ],
+      "status": "COVERED",
+      "title": "Indian National Congress: Foundation and the Moderate Phase"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-253bce0f4fda084e",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-bc419904865edef2",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 707,
+          "sheet_start": 701
+        }
+      ],
+      "status": "COVERED",
+      "title": "The Indian States"
+    },
+    {
+      "book_id": "482159c8aee881539f2028d3",
+      "id": "node-4f468fe82cde67d1",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-bc419904865edef2",
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "Themes in Indian History Part 3( Selective reading)"
+    },
+    {
+      "book_id": "79d0176ca08f35975720e177",
+      "id": "node-289d7c0698f9ae42",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-bc419904865edef2",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "79d0176ca08f35975720e177",
+          "md_rel": "mppsc new nov/runtime/step0/runs/79d0176ca08f35975720e177/1a3908fe73a546e4ce1f1e85/book.md",
+          "printed_label": null,
+          "sheet_end": 1,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "1. Foundation of Indian National Congress"
+    },
+    {
+      "book_id": "79d0176ca08f35975720e177",
+      "id": "node-9a7d1a943ce808db",
+      "level": 2,
+      "order": 5,
+      "parent_id": "legacy-bc419904865edef2",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "79d0176ca08f35975720e177",
+          "md_rel": "mppsc new nov/runtime/step0/runs/79d0176ca08f35975720e177/1a3908fe73a546e4ce1f1e85/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "2. Era of Modernates (1885-1905)"
+    },
+    {
+      "book_id": "79d0176ca08f35975720e177",
+      "id": "node-dc8c3921a5c5f9ca",
+      "level": 2,
+      "order": 6,
+      "parent_id": "legacy-bc419904865edef2",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "79d0176ca08f35975720e177",
+          "md_rel": "mppsc new nov/runtime/step0/runs/79d0176ca08f35975720e177/1a3908fe73a546e4ce1f1e85/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "3. Contributions of Moderate Nationalists"
+    },
+    {
+      "book_id": "7fe31002d6daa656812c03fc",
+      "id": "node-b944425fe7ea2c30",
+      "level": 2,
+      "order": 7,
+      "parent_id": "legacy-bc419904865edef2",
+      "source": "heading",
+      "source_map": [],
+      "status": "GAP",
+      "title": "B_L_Grover_A_New_Look_at_Modern_Indian_History"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-21256c68e49c4404",
+      "level": 2,
+      "order": 8,
+      "parent_id": "legacy-bc419904865edef2",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Gandhian phase of struggle"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-ba81334950a44f23",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 10,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Militant Nationalism, Swadeshi Movement & Morley-Minto (1905-1909)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-46bdd152bf3ef822",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-ba81334950a44f23",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 340,
+          "sheet_start": 313
+        }
+      ],
+      "status": "COVERED",
+      "title": "Era of Militant Nationalism (1905-1909)"
+    },
+    {
+      "book_id": "689d5e1b08a7c9960397159e",
+      "id": "node-1ff40f301e6a0911",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-ba81334950a44f23",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "689d5e1b08a7c9960397159e",
+          "md_rel": "mppsc new nov/runtime/step0/runs/689d5e1b08a7c9960397159e/b038ae7a1126633781c45756/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Morley - Minto Reforms 1909"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-b889c3d67be230c4",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-ba81334950a44f23",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Civil Disobedient Movement"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-5f10e082e66e188e",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 11,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "First Phase Revolutionary Activities & Home Rule League (1907-1918)"
+    },
+    {
+      "book_id": "0651221e2020fe2e1726ef90",
+      "id": "node-2fc8c477257f623d",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "heading",
+      "source_map": [],
+      "status": "GAP",
+      "title": "9.ModernHistory-1918-27supM"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-824646a0b6d4e68b",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 353,
+          "sheet_start": 341
+        }
+      ],
+      "status": "COVERED",
+      "title": "First Phase of Revolutionary Activities(1907-1917)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-5b7e8610a6a2631e",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 422,
+          "sheet_start": 404
+        }
+      ],
+      "status": "COVERED",
+      "title": "Emergence of Swarajists,Socialist Ideas,Revolutionary Activities and Other New Forces"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-72a415153312122c",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 490,
+          "sheet_start": 484
+        }
+      ],
+      "status": "COVERED",
+      "title": "Congress Rule in Provinces"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-2315c63010387e1b",
+      "level": 2,
+      "order": 5,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 734,
+          "sheet_start": 727
+        }
+      ],
+      "status": "COVERED",
+      "title": "First General Elections"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-832dbc7fb59427f2",
+      "level": 2,
+      "order": 6,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 17,
+          "sheet_start": 17
+        }
+      ],
+      "status": "COVERED",
+      "title": "1. First Carnatic war"
+    },
+    {
+      "book_id": "689d5e1b08a7c9960397159e",
+      "id": "node-4ab62a15a9ac76a7",
+      "level": 2,
+      "order": 7,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "689d5e1b08a7c9960397159e",
+          "md_rel": "mppsc new nov/runtime/step0/runs/689d5e1b08a7c9960397159e/b038ae7a1126633781c45756/book.md",
+          "printed_label": null,
+          "sheet_end": 14,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Home Rule Leagues(HRL)"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-84456d6c5b47c31b",
+      "level": 2,
+      "order": 8,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "First Round Table Conference(RTC)"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-dc79d0fa7f63cc68",
+      "level": 2,
+      "order": 9,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "28 months rule of Congress in provinces"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-ef3b7ed24002ce92",
+      "level": 2,
+      "order": 10,
+      "parent_id": "legacy-5f10e082e66e188e",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "f607ef7169b2ad33e4f8aaed",
+          "md_rel": "mppsc new nov/runtime/step0/runs/f607ef7169b2ad33e4f8aaed/5543872f7a39cfefdfe6a684/book.md",
+          "printed_label": null,
+          "sheet_end": 161,
+          "sheet_start": 37
+        }
+      ],
+      "status": "COVERED",
+      "title": "First World War284"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-2bebecf7f5fe487e",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 12,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Emergence of Gandhi, Montford 1919 & Khilafat-Non-Cooperation (1915-1927)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-f18c7dcca978a6ce",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-2bebecf7f5fe487e",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 390,
+          "sheet_start": 366
+        }
+      ],
+      "status": "COVERED",
+      "title": "Emergence of Gandhi"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-04374536a77e8957",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-2bebecf7f5fe487e",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 403,
+          "sheet_start": 391
+        }
+      ],
+      "status": "COVERED",
+      "title": "Non-Cooperation Movement and Khilafat Aandolan"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-2c17ea066bd34e90",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-2bebecf7f5fe487e",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "1. Period from 1924 to 1927"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-52ad9ce6d3fb61fb",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-2bebecf7f5fe487e",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Congress Khilafat Swaraj party"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-6f354cb122c12378",
+      "level": 2,
+      "order": 5,
+      "parent_id": "legacy-2bebecf7f5fe487e",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Gandhi Irwin Pact"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-2e1399454854c3b2",
+      "level": 2,
+      "order": 6,
+      "parent_id": "legacy-2bebecf7f5fe487e",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Struggle-truce-struggle - Gandhi"
+    },
+    {
+      "book_id": "c565c929122349b3ef1187f9",
+      "id": "node-8d6ea679fdccb18d",
+      "level": 2,
+      "order": 7,
+      "parent_id": "legacy-2bebecf7f5fe487e",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c565c929122349b3ef1187f9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c565c929122349b3ef1187f9/e7a85aa92c45c220329f6c15/book.md",
+          "printed_label": null,
+          "sheet_end": 30,
+          "sheet_start": 9
+        }
+      ],
+      "status": "COVERED",
+      "title": "Gandhi Designates Nehru as his Successor"
+    },
+    {
+      "book_id": "c63c45aca3b55c99ff90cba9",
+      "id": "node-ef11eb6188575da7",
+      "level": 2,
+      "order": 8,
+      "parent_id": "legacy-2bebecf7f5fe487e",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c63c45aca3b55c99ff90cba9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c63c45aca3b55c99ff90cba9/bc1c6e15a516786b77f473bc/book.md",
+          "printed_label": null,
+          "sheet_end": 177,
+          "sheet_start": 92
+        }
+      ],
+      "status": "COVERED",
+      "title": "Mahatma Gandhi and"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-cb9d481250283293",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 13,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Simon Commission, Poorna Swaraj & Civil Disobedience (1927-1934)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-7a344123f49cbc5e",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-cb9d481250283293",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 432,
+          "sheet_start": 423
+        }
+      ],
+      "status": "COVERED",
+      "title": "Simon Commission and Nehru Report"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-41947787f0624fa4",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-cb9d481250283293",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 472,
+          "sheet_start": 433
+        }
+      ],
+      "status": "COVERED",
+      "title": "Civil Disobedience Movement and Round table Conferences"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-0ca8458681e68413",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-cb9d481250283293",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 483,
+          "sheet_start": 473
+        }
+      ],
+      "status": "COVERED",
+      "title": "Debates on the Future Strategy after Civil Disobedience Movement"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-4d0d2157ad5257e0",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-cb9d481250283293",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Simon Commission and related issues"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-c9bcca0bb636c788",
+      "level": 2,
+      "order": 5,
+      "parent_id": "legacy-cb9d481250283293",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Anti-Simon Upsurge"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-86679e16fb51e279",
+      "level": 2,
+      "order": 6,
+      "parent_id": "legacy-cb9d481250283293",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Call for Poorna Swaraj- Complete Independence"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-d4c377c9360c002c",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 14,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "GOI Act 1935, Congress Ministries & the Tripuri Crisis (1935-1939)"
+    },
+    {
+      "book_id": "028d85e9a4fbb43d39452718",
+      "id": "node-a1c6a12a83a7eea1",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-d4c377c9360c002c",
+      "source": "heading",
+      "source_map": [
+        {
+          "book_id": "028d85e9a4fbb43d39452718",
+          "md_rel": "mppsc new nov/runtime/step0/runs/028d85e9a4fbb43d39452718/463a3cc9fd9095f654e47e4d/book.md",
+          "printed_label": null,
+          "sheet_end": 156,
+          "sheet_start": 143
+        }
+      ],
+      "status": "COVERED",
+      "title": "Meerut Conspiracy Case (1929) + Under Congress Ministries-During the 1937 elections, the AITUC had"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-ae9e076773fd4599",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-d4c377c9360c002c",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 23,
+          "sheet_start": 23
+        }
+      ],
+      "status": "COVERED",
+      "title": "2. The Judicature Act of 1781"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-a2d3a6b0759c129d",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-d4c377c9360c002c",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 24,
+          "sheet_start": 24
+        }
+      ],
+      "status": "COVERED",
+      "title": "4. Charter act of 1793"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-aad44c2f053f58a7",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-d4c377c9360c002c",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 24,
+          "sheet_start": 24
+        }
+      ],
+      "status": "COVERED",
+      "title": "5. Charter Act of 1813"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-adf7ac3f6658b779",
+      "level": 2,
+      "order": 5,
+      "parent_id": "legacy-d4c377c9360c002c",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 245,
+          "sheet_start": 24
+        }
+      ],
+      "status": "COVERED",
+      "title": "6. Charter act of 1833"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-2295ca3a970933d9",
+      "level": 2,
+      "order": 6,
+      "parent_id": "legacy-d4c377c9360c002c",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Gol Act 1935"
+    },
+    {
+      "book_id": "c565c929122349b3ef1187f9",
+      "id": "node-983547d19e83b3cb",
+      "level": 2,
+      "order": 7,
+      "parent_id": "legacy-d4c377c9360c002c",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c565c929122349b3ef1187f9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c565c929122349b3ef1187f9/e7a85aa92c45c220329f6c15/book.md",
+          "printed_label": null,
+          "sheet_end": 7,
+          "sheet_start": 7
+        }
+      ],
+      "status": "COVERED",
+      "title": "Government Attitude and Congress Ministries' Resignation"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-d87aafa5b16ce736",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 15,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Second Phase Revolutionaries, Left, Peasant, Tribal & Labour Movements (1920-1945)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-0ff4000fdb8bf36e",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-d87aafa5b16ce736",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 679,
+          "sheet_start": 667
+        }
+      ],
+      "status": "COVERED",
+      "title": "Peasant Movements 1857-1947"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-2a804f8f27f379f8",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-d87aafa5b16ce736",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 18,
+          "sheet_start": 18
+        }
+      ],
+      "status": "COVERED",
+      "title": "2. Second Carnatic war"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-53aaa8a409e4eaea",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-d87aafa5b16ce736",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Second Round Table Conference"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-bd0b868559ab16ae",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-d87aafa5b16ce736",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "f607ef7169b2ad33e4f8aaed",
+          "md_rel": "mppsc new nov/runtime/step0/runs/f607ef7169b2ad33e4f8aaed/5543872f7a39cfefdfe6a684/book.md",
+          "printed_label": null,
+          "sheet_end": 181,
+          "sheet_start": 37
+        }
+      ],
+      "status": "COVERED",
+      "title": "Second World War326"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-c6266084d35a5f5c",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 16,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "World War II, Cripps Mission, Quit India 1942 & Parallel Governments (1939-1944)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-663750f2e6467034",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-c6266084d35a5f5c",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 365,
+          "sheet_start": 354
+        }
+      ],
+      "status": "COVERED",
+      "title": "First World War and National Response"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-484768f2a9bcb491",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-c6266084d35a5f5c",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 524,
+          "sheet_start": 491
+        }
+      ],
+      "status": "COVERED",
+      "title": "Nationalist Response in the Wake of World War 2"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-bdbbd3ed6a998b44",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-c6266084d35a5f5c",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 17,
+          "sheet_start": 10
+        }
+      ],
+      "status": "COVERED",
+      "title": "3. Third Carnatic war"
+    },
+    {
+      "book_id": "c565c929122349b3ef1187f9",
+      "id": "node-cfb89f42ad64c7b4",
+      "level": 2,
+      "order": 4,
+      "parent_id": "legacy-c6266084d35a5f5c",
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c565c929122349b3ef1187f9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c565c929122349b3ef1187f9/e7a85aa92c45c220329f6c15/book.md",
+          "printed_label": null,
+          "sheet_end": 6,
+          "sheet_start": 6
+        }
+      ],
+      "status": "COVERED",
+      "title": "Second World War and Nationalistic Response"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-674aafeee4b6081f",
+      "level": 2,
+      "order": 5,
+      "parent_id": "legacy-c6266084d35a5f5c",
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "World Today360"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-71296e91de0040f5",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 17,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Subhas Chandra Bose, Azad Hind Fauj (INA), Red Fort Trials & RIN Mutiny (1943-1946)"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-f71e1c4c0612a037",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-71296e91de0040f5",
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Struggle-Victory - Nehru and Bose"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-712e79041065fb8b",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 18,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Post-War Transfers, Cabinet Mission, Partition, Independence & Integration (1944-1948)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-df745b21275e3c9f",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-712e79041065fb8b",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 573,
+          "sheet_start": 542
+        }
+      ],
+      "status": "COVERED",
+      "title": "Post-War National Scenario"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-08fde542b1d9ddf9",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-712e79041065fb8b",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 585,
+          "sheet_start": 574
+        }
+      ],
+      "status": "COVERED",
+      "title": "Independence with Partition"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-9a1579123211c6db",
+      "level": 2,
+      "order": 3,
+      "parent_id": "legacy-712e79041065fb8b",
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "f607ef7169b2ad33e4f8aaed",
+          "md_rel": "mppsc new nov/runtime/step0/runs/f607ef7169b2ad33e4f8aaed/5543872f7a39cfefdfe6a684/book.md",
+          "printed_label": null,
+          "sheet_end": 140,
+          "sheet_start": 140
+        }
+      ],
+      "status": "COVERED",
+      "title": "The American War of Independence (1776-1783) 252"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-c6f3ff11ea7d50c1",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 19,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Evolution of Indian Press, Education, Civil Services & Judiciary (Colonial Pillars)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-1e2773f91b43c5ec",
+      "level": 2,
+      "order": 1,
+      "parent_id": "legacy-c6f3ff11ea7d50c1",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 654,
+          "sheet_start": 648
+        }
+      ],
+      "status": "COVERED",
+      "title": "Development of Indian Press"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-bd5508f60fa01a36",
+      "level": 2,
+      "order": 2,
+      "parent_id": "legacy-c6f3ff11ea7d50c1",
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 666,
+          "sheet_start": 655
+        }
+      ],
+      "status": "COVERED",
+      "title": "Development of Education"
+    },
+    {
+      "book_id": "",
+      "id": "legacy-e421fba16c687c42",
+      "legacy_refs": [
+        {
+          "is_accepted": false,
+          "source_file": "CANDIDATE-MH-TOC-SKELETON-01.json"
+        }
+      ],
+      "level": 1,
+      "order": 20,
+      "parent_id": null,
+      "source": "legacy",
+      "source_map": [],
+      "status": "LEGACY_REFERENCE",
+      "title": "Madhya Pradesh & Subaltern Freedom Fighters Master Chronicle (1818-1956)"
+    },
+    {
+      "book_id": "028d85e9a4fbb43d39452718",
+      "id": "node-6904c94e0e6a02d9",
+      "level": 1,
+      "order": 21,
+      "parent_id": null,
+      "source": "heading",
+      "source_map": [],
+      "status": "GAP",
+      "title": "Spectrum_Revision_Notes_Ch1_to_Ch38"
+    },
+    {
+      "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+      "id": "node-a34ce07164c36d26",
+      "level": 1,
+      "order": 22,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/0c55f1f6cfb2c4bb40a6bfb9/7c473347ea6220b2b3abc6fa/book.md",
+          "printed_label": null,
+          "sheet_end": 269,
+          "sheet_start": 32
+        }
+      ],
+      "status": "COVERED",
+      "title": "B"
+    },
+    {
+      "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+      "id": "node-3604348d9030d27b",
+      "level": 1,
+      "order": 23,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/0c55f1f6cfb2c4bb40a6bfb9/7c473347ea6220b2b3abc6fa/book.md",
+          "printed_label": null,
+          "sheet_end": 431,
+          "sheet_start": 270
+        }
+      ],
+      "status": "COVERED",
+      "title": "C"
+    },
+    {
+      "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+      "id": "node-d5083f706a86d58c",
+      "level": 1,
+      "order": 24,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/0c55f1f6cfb2c4bb40a6bfb9/7c473347ea6220b2b3abc6fa/book.md",
+          "printed_label": null,
+          "sheet_end": 593,
+          "sheet_start": 432
+        }
+      ],
+      "status": "COVERED",
+      "title": "D"
+    },
+    {
+      "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+      "id": "node-3da95c74e78ed785",
+      "level": 1,
+      "order": 25,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/0c55f1f6cfb2c4bb40a6bfb9/7c473347ea6220b2b3abc6fa/book.md",
+          "printed_label": null,
+          "sheet_end": 833,
+          "sheet_start": 594
+        }
+      ],
+      "status": "COVERED",
+      "title": "E"
+    },
+    {
+      "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+      "id": "node-3f570502a43099ab",
+      "level": 1,
+      "order": 26,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/0c55f1f6cfb2c4bb40a6bfb9/7c473347ea6220b2b3abc6fa/book.md",
+          "printed_label": null,
+          "sheet_end": 867,
+          "sheet_start": 834
+        }
+      ],
+      "status": "COVERED",
+      "title": "F"
+    },
+    {
+      "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+      "id": "node-f18d2ad6419234ba",
+      "level": 1,
+      "order": 27,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/0c55f1f6cfb2c4bb40a6bfb9/7c473347ea6220b2b3abc6fa/book.md",
+          "printed_label": null,
+          "sheet_end": 879,
+          "sheet_start": 868
+        }
+      ],
+      "status": "COVERED",
+      "title": "Untitled"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-b753f88548929900",
+      "level": 1,
+      "order": 28,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 4,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "000"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-5d7bd10e04b147b9",
+      "level": 1,
+      "order": 29,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 33,
+          "sheet_start": 5
+        }
+      ],
+      "status": "COVERED",
+      "title": "List of Contents"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-40cbfcf3ff59b4f5",
+      "level": 1,
+      "order": 30,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 754,
+          "sheet_start": 735
+        }
+      ],
+      "status": "COVERED",
+      "title": "Developments under Nehru's Leadership (1947-64)"
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "id": "node-f925bacecd30923c",
+      "level": 1,
+      "order": 31,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "2181834e6b81bb240dc87cc2",
+          "md_rel": "mppsc new nov/runtime/step0/runs/2181834e6b81bb240dc87cc2/1af2c53d637e4e21ad8cdced/book.md",
+          "printed_label": null,
+          "sheet_end": 805,
+          "sheet_start": 755
+        }
+      ],
+      "status": "COVERED",
+      "title": "Appendices"
+    },
+    {
+      "book_id": "29f190009d3c276ace4feb21",
+      "id": "node-e041953fa677dca0",
+      "level": 1,
+      "order": 32,
+      "parent_id": null,
+      "source": "heading",
+      "source_map": [],
+      "status": "GAP",
+      "title": "13.reformers"
+    },
+    {
+      "book_id": "324ad6d48f6965187dae4e1c",
+      "id": "node-f16c7c4540777087",
+      "level": 1,
+      "order": 33,
+      "parent_id": null,
+      "source": "heading",
+      "source_map": [],
+      "status": "GAP",
+      "title": "3.Governors1773-1828infographic"
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "id": "node-4afbcf9496fc880a",
+      "level": 1,
+      "order": 34,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "358f9779be2cd3358aa64b4f",
+          "md_rel": "mppsc new nov/runtime/step0/runs/358f9779be2cd3358aa64b4f/0ec6881fd5d8ba2a6fb5f1d5/book.md",
+          "printed_label": null,
+          "sheet_end": 107,
+          "sheet_start": 57
+        }
+      ],
+      "status": "COVERED",
+      "title": "Chapter 5 Gandhian Era Set I"
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "id": "node-71f34231d1eb36ce",
+      "level": 1,
+      "order": 35,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "358f9779be2cd3358aa64b4f",
+          "md_rel": "mppsc new nov/runtime/step0/runs/358f9779be2cd3358aa64b4f/0ec6881fd5d8ba2a6fb5f1d5/book.md",
+          "printed_label": null,
+          "sheet_end": 128,
+          "sheet_start": 108
+        }
+      ],
+      "status": "COVERED",
+      "title": "a. Surat/सूरत"
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "id": "node-c14d45f6f8f213a1",
+      "level": 1,
+      "order": 36,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "358f9779be2cd3358aa64b4f",
+          "md_rel": "mppsc new nov/runtime/step0/runs/358f9779be2cd3358aa64b4f/0ec6881fd5d8ba2a6fb5f1d5/book.md",
+          "printed_label": null,
+          "sheet_end": 129,
+          "sheet_start": 129
+        }
+      ],
+      "status": "COVERED",
+      "title": "Modern History"
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "id": "node-243355b63eebe81e",
+      "level": 1,
+      "order": 37,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "358f9779be2cd3358aa64b4f",
+          "md_rel": "mppsc new nov/runtime/step0/runs/358f9779be2cd3358aa64b4f/0ec6881fd5d8ba2a6fb5f1d5/book.md",
+          "printed_label": null,
+          "sheet_end": 145,
+          "sheet_start": 130
+        }
+      ],
+      "status": "COVERED",
+      "title": "A B C D"
+    },
+    {
+      "book_id": "427d6bfa5964622328e5ea99",
+      "id": "node-9e84fcbc10fe6c4a",
+      "level": 1,
+      "order": 38,
+      "parent_id": null,
+      "source": "heading",
+      "source_map": [],
+      "status": "GAP",
+      "title": "4.GGofIndia1833-1856infographics"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-addfbbad6275e48f",
+      "level": 1,
+      "order": 39,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 9,
+          "sheet_start": 8
+        }
+      ],
+      "status": "COVERED",
+      "title": "2. Battle of Plassey"
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "id": "node-1de19528e409a4c7",
+      "level": 1,
+      "order": 40,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "44b05656ca68852fa67d9cc5",
+          "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/ca3d05eb854b320ac2332d65/book.md",
+          "printed_label": null,
+          "sheet_end": 17,
+          "sheet_start": 17
+        }
+      ],
+      "status": "COVERED",
+      "title": "Anglo-French struggle for supremacy"
+    },
+    {
+      "book_id": "482159c8aee881539f2028d3",
+      "id": "node-8aa106aa1ca3323e",
+      "level": 1,
+      "order": 41,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "Class 8th NCERT (selective reading)"
+    },
+    {
+      "book_id": "482159c8aee881539f2028d3",
+      "id": "node-7cb7ba3a7c9a4db2",
+      "level": 1,
+      "order": 42,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "Spectrum by Rajiv Ahir"
+    },
+    {
+      "book_id": "504e89bd1cf90a5f8e861d5a",
+      "id": "node-317dfff326eaad72",
+      "level": 1,
+      "order": 43,
+      "parent_id": null,
+      "source": "heading",
+      "source_map": [],
+      "status": "GAP",
+      "title": "12.NewspapersandJournals"
+    },
+    {
+      "book_id": "689d5e1b08a7c9960397159e",
+      "id": "node-644b8eca74d171bd",
+      "level": 1,
+      "order": 44,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "689d5e1b08a7c9960397159e",
+          "md_rel": "mppsc new nov/runtime/step0/runs/689d5e1b08a7c9960397159e/b038ae7a1126633781c45756/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Lucknow session of 1916"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-b199080666c50207",
+      "level": 1,
+      "order": 45,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Younger generation leaders of INC"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-1501b68b502750e5",
+      "level": 1,
+      "order": 46,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Swarajists vs. No changers"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-48263764da7f1d3c",
+      "level": 1,
+      "order": 47,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Resignation of major leaders form INC"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-cb441d83e36e4635",
+      "level": 1,
+      "order": 48,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Death of Lala Lajpat Rai"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-464e8e37ab78286e",
+      "level": 1,
+      "order": 49,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Nehru report"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-c7c7edf35b6b96e6",
+      "level": 1,
+      "order": 50,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Dominion status"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-2376ef6e9b4082e6",
+      "level": 1,
+      "order": 51,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Joint electorates and reservation of minorities"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-7f6926b88a97727f",
+      "level": 1,
+      "order": 52,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Secular constitution"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-1b74c3be968b5f9f",
+      "level": 1,
+      "order": 53,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Fundamental Rights"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-e29912e0ef5f3740",
+      "level": 1,
+      "order": 54,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Residuary powers to center"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-8fb4f35bdb073c78",
+      "level": 1,
+      "order": 55,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "2. Periodfrom1928to 1930"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-86c2176274eac479",
+      "level": 1,
+      "order": 56,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Lahore Session,1929 (Chaired by Jawaharlal Nehru)"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-2415b9545bf9e0f9",
+      "level": 1,
+      "order": 57,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "3.Period from 1930to 1937"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-9b93460e016e7e73",
+      "level": 1,
+      "order": 58,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Dandi March"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-c730fcc2fdf3a69c",
+      "level": 1,
+      "order": 59,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Participation of Women and Muslims"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-00c9ab91bc09733b",
+      "level": 1,
+      "order": 60,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Karachi Session, 1931"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-c754ad3524fefae1",
+      "level": 1,
+      "order": 61,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Third Round Table Conference"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-5c3155ece64e8efc",
+      "level": 1,
+      "order": 62,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Provincial elections in 1937"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-1f4652dbcdc5868f",
+      "level": 1,
+      "order": 63,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 3,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Two - Strategy debate"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "id": "node-0082230f5b32e1f4",
+      "level": 1,
+      "order": 64,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "95bf457ec97500f059b60143",
+          "md_rel": "mppsc new nov/runtime/step0/runs/95bf457ec97500f059b60143/9a2c6f4a1ebae5268df88c35/book.md",
+          "printed_label": null,
+          "sheet_end": 29,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Significance"
+    },
+    {
+      "book_id": "9d3f4e5d0fd2ec91e0722389",
+      "id": "node-81ab5b7bc9895493",
+      "level": 1,
+      "order": 65,
+      "parent_id": null,
+      "source": "heading",
+      "source_map": [],
+      "status": "GAP",
+      "title": "Udaan_Modern_History_2021"
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "id": "node-2e3955f9280255d0",
+      "level": 1,
+      "order": 66,
+      "parent_id": null,
+      "source": "pdf_outline",
+      "source_map": [
+        {
+          "book_id": "a87a5724fcf901ace7ff9588",
+          "md_rel": "mppsc new nov/runtime/step0/runs/a87a5724fcf901ace7ff9588/23969429affff9db528cdda3/book.md",
+          "printed_label": null,
+          "sheet_end": 57,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "FM"
+    },
+    {
+      "book_id": "c48c58f88a2c05bb76f8d4a9",
+      "id": "node-f0f58215bb54c76d",
+      "level": 1,
+      "order": 67,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "c48c58f88a2c05bb76f8d4a9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c48c58f88a2c05bb76f8d4a9/bcca03f9e0d1f447636878d7/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Lord ElginI (1862-63)"
+    },
+    {
+      "book_id": "c48c58f88a2c05bb76f8d4a9",
+      "id": "node-8d7a99dad6f1bbc8",
+      "level": 1,
+      "order": 68,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "c48c58f88a2c05bb76f8d4a9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c48c58f88a2c05bb76f8d4a9/bcca03f9e0d1f447636878d7/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Lord Lawrence (1864-69)"
+    },
+    {
+      "book_id": "c48c58f88a2c05bb76f8d4a9",
+      "id": "node-40cba18d5bb94e9b",
+      "level": 1,
+      "order": 69,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "c48c58f88a2c05bb76f8d4a9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c48c58f88a2c05bb76f8d4a9/bcca03f9e0d1f447636878d7/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Lord Mayo (1869-72)"
+    },
+    {
+      "book_id": "c48c58f88a2c05bb76f8d4a9",
+      "id": "node-d979feca70b93aeb",
+      "level": 1,
+      "order": 70,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "c48c58f88a2c05bb76f8d4a9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c48c58f88a2c05bb76f8d4a9/bcca03f9e0d1f447636878d7/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Lord North Brook (1872-76)"
+    },
+    {
+      "book_id": "c48c58f88a2c05bb76f8d4a9",
+      "id": "node-0db75ccc8f39dbef",
+      "level": 1,
+      "order": 71,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "c48c58f88a2c05bb76f8d4a9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c48c58f88a2c05bb76f8d4a9/bcca03f9e0d1f447636878d7/book.md",
+          "printed_label": null,
+          "sheet_end": 10,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Lord Lytton (1876-80)"
+    },
+    {
+      "book_id": "c565c929122349b3ef1187f9",
+      "id": "node-77f935d93bd9b1b9",
+      "level": 1,
+      "order": 72,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c565c929122349b3ef1187f9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c565c929122349b3ef1187f9/e7a85aa92c45c220329f6c15/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Table of Content"
+    },
+    {
+      "book_id": "c565c929122349b3ef1187f9",
+      "id": "node-ed545f4628d2b5e1",
+      "level": 1,
+      "order": 73,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c565c929122349b3ef1187f9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c565c929122349b3ef1187f9/e7a85aa92c45c220329f6c15/book.md",
+          "printed_label": null,
+          "sheet_end": 5,
+          "sheet_start": 3
+        }
+      ],
+      "status": "COVERED",
+      "title": "Territorial Contiguity"
+    },
+    {
+      "book_id": "c565c929122349b3ef1187f9",
+      "id": "node-77fa71e810c8f83a",
+      "level": 1,
+      "order": 74,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c565c929122349b3ef1187f9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c565c929122349b3ef1187f9/e7a85aa92c45c220329f6c15/book.md",
+          "printed_label": null,
+          "sheet_end": 8,
+          "sheet_start": 8
+        }
+      ],
+      "status": "COVERED",
+      "title": "August Offer"
+    },
+    {
+      "book_id": "c63c45aca3b55c99ff90cba9",
+      "id": "node-b99619bc326b6dc6",
+      "level": 1,
+      "order": 75,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c63c45aca3b55c99ff90cba9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c63c45aca3b55c99ff90cba9/bc1c6e15a516786b77f473bc/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "PART III"
+    },
+    {
+      "book_id": "c63c45aca3b55c99ff90cba9",
+      "id": "node-3f5628e08bc208a0",
+      "level": 1,
+      "order": 76,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c63c45aca3b55c99ff90cba9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c63c45aca3b55c99ff90cba9/bc1c6e15a516786b77f473bc/book.md",
+          "printed_label": null,
+          "sheet_end": 91,
+          "sheet_start": 73
+        }
+      ],
+      "status": "COVERED",
+      "title": "COlOnNIAL CITIEs"
+    },
+    {
+      "book_id": "c63c45aca3b55c99ff90cba9",
+      "id": "node-5676749e76ad381e",
+      "level": 1,
+      "order": 77,
+      "parent_id": null,
+      "source": "page_heading",
+      "source_map": [
+        {
+          "book_id": "c63c45aca3b55c99ff90cba9",
+          "md_rel": "mppsc new nov/runtime/step0/runs/c63c45aca3b55c99ff90cba9/bc1c6e15a516786b77f473bc/book.md",
+          "printed_label": null,
+          "sheet_end": 178,
+          "sheet_start": 178
+        }
+      ],
+      "status": "COVERED",
+      "title": "Credits for Illustrations"
+    },
+    {
+      "book_id": "dc79fd64d950b309ca1c4584",
+      "id": "node-76837dce093d4ca6",
+      "level": 2,
+      "order": 1,
+      "parent_id": "node-8fb866c649ba4ab2",
+      "source": "setext",
+      "source_map": [
+        {
+          "book_id": "dc79fd64d950b309ca1c4584",
+          "md_rel": "mppsc new nov/runtime/step0/runs/dc79fd64d950b309ca1c4584/1823b124c7d8bbac57e0b555/book.md",
+          "printed_label": null,
+          "sheet_end": 83,
+          "sheet_start": 20
+        }
+      ],
+      "status": "COVERED",
+      "title": "January 1930."
+    },
+    {
+      "book_id": "dc79fd64d950b309ca1c4584",
+      "id": "node-8879465eba27a3e0",
+      "level": 1,
+      "order": 78,
+      "parent_id": null,
+      "source": "heading",
+      "source_map": [],
+      "status": "GAP",
+      "title": "Spectrum_Short_Notes"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-42585ac149f9b257",
+      "level": 1,
+      "order": 79,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "f607ef7169b2ad33e4f8aaed",
+          "md_rel": "mppsc new nov/runtime/step0/runs/f607ef7169b2ad33e4f8aaed/5543872f7a39cfefdfe6a684/book.md",
+          "printed_label": null,
+          "sheet_end": 40,
+          "sheet_start": 40
+        }
+      ],
+      "status": "COVERED",
+      "title": "Agricultural and Industrial Revolutions273"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-445955173d8f3387",
+      "level": 1,
+      "order": 80,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "f607ef7169b2ad33e4f8aaed",
+          "md_rel": "mppsc new nov/runtime/step0/runs/f607ef7169b2ad33e4f8aaed/5543872f7a39cfefdfe6a684/book.md",
+          "printed_label": null,
+          "sheet_end": 203,
+          "sheet_start": 87
+        }
+      ],
+      "status": "COVERED",
+      "title": "United Nations Organisation343"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-c6ed3c46bd1646f5",
+      "level": 1,
+      "order": 81,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "f607ef7169b2ad33e4f8aaed",
+          "md_rel": "mppsc new nov/runtime/step0/runs/f607ef7169b2ad33e4f8aaed/5543872f7a39cfefdfe6a684/book.md",
+          "printed_label": null,
+          "sheet_end": 171,
+          "sheet_start": 162
+        }
+      ],
+      "status": "COVERED",
+      "title": "Russian Revolution of 1917295"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-ee21e617752a2ad0",
+      "level": 1,
+      "order": 82,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "f607ef7169b2ad33e4f8aaed",
+          "md_rel": "mppsc new nov/runtime/step0/runs/f607ef7169b2ad33e4f8aaed/5543872f7a39cfefdfe6a684/book.md",
+          "printed_label": null,
+          "sheet_end": 172,
+          "sheet_start": 172
+        }
+      ],
+      "status": "COVERED",
+      "title": "Rise of Fascism and Nazism314"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-a040d81fb89439a6",
+      "level": 1,
+      "order": 83,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [
+        {
+          "book_id": "f607ef7169b2ad33e4f8aaed",
+          "md_rel": "mppsc new nov/runtime/step0/runs/f607ef7169b2ad33e4f8aaed/5543872f7a39cfefdfe6a684/book.md",
+          "printed_label": null,
+          "sheet_end": 182,
+          "sheet_start": 182
+        }
+      ],
+      "status": "COVERED",
+      "title": "Growth of Asian Nations: China And Japan 335"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-f65e0ef417ef1810",
+      "level": 1,
+      "order": 84,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "Geographical Discoveries234"
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "id": "node-27cffd0ddfa4af14",
+      "level": 1,
+      "order": 85,
+      "parent_id": null,
+      "source": "front_matter",
+      "source_map": [],
+      "status": "GAP",
+      "title": "French Revolution261"
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "id": "node-d01ae364c30b8f54",
+      "level": 1,
+      "order": 86,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fffa63cebbf5ec4bcb020ff7",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fffa63cebbf5ec4bcb020ff7/b60b814a1519abe7f9b9b81d/book.md",
+          "printed_label": null,
+          "sheet_end": 1,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "Kol Rebellion, Chota Nagpur (Jharkhand).1832"
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "id": "node-69242a7953a2c4f3",
+      "level": 1,
+      "order": 87,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fffa63cebbf5ec4bcb020ff7",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fffa63cebbf5ec4bcb020ff7/b60b814a1519abe7f9b9b81d/book.md",
+          "printed_label": null,
+          "sheet_end": 1,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
+      "title": "Ramosis,(Maharashtra),1822"
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "id": "node-0f32e528fad52b25",
+      "level": 1,
+      "order": 88,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fffa63cebbf5ec4bcb020ff7",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fffa63cebbf5ec4bcb020ff7/b60b814a1519abe7f9b9b81d/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Moplah/MappilaRebellion (Kerela), 1841"
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "id": "node-212e696c17cbd3b9",
+      "level": 1,
+      "order": 89,
+      "parent_id": null,
+      "source": "ai_grounded",
+      "source_map": [
+        {
+          "book_id": "fffa63cebbf5ec4bcb020ff7",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fffa63cebbf5ec4bcb020ff7/b60b814a1519abe7f9b9b81d/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 2
+        }
+      ],
+      "status": "COVERED",
+      "title": "Munda Rebellion,(Jharkhand),1899"
+    }
+  ],
+  "schema_version": "step1.skeleton.v1",
+  "toc_evidence_sha256": "64ae93b39004abdc86e8e7b82568adc366d4986d76cf8ab64f4f1ef32f7bec4e"
+}
