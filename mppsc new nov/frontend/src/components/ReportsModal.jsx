@@ -144,7 +144,7 @@ export default function ReportsModal({ open, onClose, initialStep, subject }) {
                       {r.ts} · sha256:{String(r.sha256 || '').slice(0, 12)} · {r.bytes || 0} B
                     </span>
                     <a
-                      href={`/api/reports/html?id=${encodeURIComponent(r.id)}`}
+                      href={`/api/reports/html?id=${encodeURIComponent(r.id)}${r.step ? `&step=${encodeURIComponent(r.step)}` : ''}${r.subject_id ? `&subject=${encodeURIComponent(r.subject_id)}` : ''}`}
                       target="_blank"
                       rel="noreferrer"
                       className="btn"
@@ -165,7 +165,7 @@ export default function ReportsModal({ open, onClose, initialStep, subject }) {
                 <span style={{ fontSize: 12, fontWeight: 700 }}>{selected.id}</span>
                 <div className="flex items-center gap-1.5">
                   <a
-                    href={`/api/reports/html?id=${encodeURIComponent(selected.id)}`}
+                    href={`/api/reports/html?id=${encodeURIComponent(selected.id)}${selected.step ? `&step=${encodeURIComponent(selected.step)}` : ''}${selected.subject_id ? `&subject=${encodeURIComponent(selected.subject_id)}` : ''}`}
                     target="_blank"
                     rel="noreferrer"
                     className="btn"

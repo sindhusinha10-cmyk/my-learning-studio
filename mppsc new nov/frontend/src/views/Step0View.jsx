@@ -1099,7 +1099,7 @@ export default function Step0View() {
               <button type="button" className="btn" onClick={() => runStep0Tests(Array.from(selectedBooks), true)} disabled={validating} title="Bypass cache and re-run tests">
                 <RefreshCw size={14} /> Retest
               </button>
-              <a href="/api/reports/html?step=step0" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 0 Allure Report</a>
+              <a href={`/api/reports/html?step=step0${subjectFilter !== 'all' ? `&subject=${encodeURIComponent(subjectFilter)}` : ''}`} target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 0 Allure Report</a>
             </div>
           </div>
           {banner && (
