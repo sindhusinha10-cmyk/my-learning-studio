@@ -99,7 +99,7 @@ Observed result on this revision (recorded by `score_stories.py`, strict countin
 
 Two defects were found by these tests during the first pass and repaired before the recorded score: the Step 3 image brief carried neither an illustration label nor a rights or provenance field, and the Step 4 reading surface did not use the monochrome palette `#FAF8F5` and `#1E293B`. Both were repaired in code. Neither test was relaxed.
 
-Full suite on commit 84aa2d03: 411 collected, 402 passed, 0 failed, 9 skipped in 221 s (`testing/run_all_tests.py --full`, JUnit XML converted to Allure JSON and HTML under `runtime/testing/`).
+Full suite on commit bee46207: 408 passed, 0 failed, 9 skipped in 294 s (pytest over `mppsc new nov`; `testing/run_all_tests.py --full` writes JUnit XML and converts it to Allure JSON and HTML under `runtime/testing/`).
 
 Step 1 was validated by a separate session from the authors and the fixer. That report is `runtime/testing/step1-retest-validation.md` and its verdict governs the Step 1 gate, not this table. The deterministic Step 1 subject validation and testing reports are written as `BLOCKED` on hosts that do not carry `runtime/step1/toc.json` and `skeleton.json`, because those artifacts are gitignored and live only in the runtime of the host that built the 446 node TOC. They are not failures of the content and not passes either.
 ---
