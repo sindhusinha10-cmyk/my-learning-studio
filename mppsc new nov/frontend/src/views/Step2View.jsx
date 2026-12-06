@@ -70,6 +70,16 @@ export default function Step2View() {
 
   const c2DoneCount = C2_ITEMS.filter((i) => c2Done.has(i.id)).length;
 
+  // Real backend C2 verdicts from /api/step2/state (c2_checklist), falling back to
+  // the local manual set only when no backend record exists yet.
+  const c2List = useMemo(() => {
+    const backend = Array.isArray(state?.c2_checklist) ? state.c2_checklist : null;
+    if (backend) return backend;
+    return C2_ITEMS.map((i) => ({ id: i.id, text: i.text, status: c2Done.has(i.id) ? 'PASS' : 'PENDING' }));
+  }, [state, c2Done]);
+  const c2Total = c2List.length;
+  const c2PassCount = c2List.filter((i) => String(i.status || '').toUpperCase() === 'PASS').length;
+
   const loadHtmlPreview = async () => {
     if (!bookId) return;
     setHtmlPreviewLoading(true);
@@ -147,8 +157,10 @@ export default function Step2View() {
     if (!bid) return;
     setGateBlocked('');
     try {
-      const st = await api.get(`/api/step2/state?book_id=${encodeURIComponent(bid)}`);
-      setState(st);
+        const st = await api.get(`/api/step2/state?book_id=${encodeURIComponent(bid)}`);
+        setState(st);
+        if (st.validation) setValidation(st.validation);
+        if (st.testing) setTesting(st.testing);
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     }
@@ -728,29 +740,28 @@ export default function Step2View() {
             )}
           </div>
         )}
-        {/* Step 2 Checklist C2-01 .. C2-12 */}
+        {/* Step 2 Checklist C2-01 .. C2-12 (real backend verdicts) */}
         <div className="card" style={{ padding: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 }}>
             <h3 style={{ margin: 0, fontSize: 15 }}>Step 2 Checklist</h3>
-            <span className={`badge ${c2DoneCount === C2_ITEMS.length ? 'badge-ok' : 'badge-warn'}`}>
-              {c2DoneCount} / {C2_ITEMS.length}
+            <span className={`badge ${c2PassCount === c2Total && c2Total ? 'badge-ok' : 'badge-warn'}`}>
+              {c2PassCount} / {c2Total}
             </span>
           </div>
           <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>
-            {C2_ITEMS.map((item) => {
-              const done = c2Done.has(item.id);
+            {c2List.map((item) => {
+              const status = String(item.status || 'PENDING').toUpperCase();
               return (
-                <label
+                <div
                   key={item.id}
                   className="card-2"
-                  style={{ padding: 8, display: 'flex', gap: 8, alignItems: 'center', cursor: 'pointer', fontSize: 12 }}
-                  onClick={() => toggleC2(item.id)}
+                  style={{ padding: 8, display: 'flex', gap: 8, alignItems: 'center', fontSize: 12 }}
                 >
-                  <input type="checkbox" checked={done} readOnly />
-                  <div style={{ flex: 1, opacity: done ? 0.6 : 1 }}>
-                    {item.id} &middot; {item.text}
-                  </div>
-                </label>
+                  <span className={`badge ${status === 'PASS' ? 'badge-ok' : 'badge-warn'}`} style={{ fontSize: 10 }}>
+                    {status}
+                  </span>
+                  <div style={{ flex: 1, opacity: status === 'PASS' ? 0.6 : 1 }}>{item.id} &middot; {item.text || item.question || ''}</div>
+                </div>
               );
             })}
           </div>

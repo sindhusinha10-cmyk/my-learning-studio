@@ -296,11 +296,53 @@ def _coverage(nodes, books, toc):
                 is_accepted_toc=False)
 
 
+def _map_subtopics_to_topics(toc_nodes, legacy_nodes):
+    """Map extracted book chapters as Level 2 subtopics under Level 1 canonical topics."""
+    if not legacy_nodes:
+        return toc_nodes
+    topic_tokens = []
+    for topic in legacy_nodes:
+        topic['level'] = 1
+        topic['parent_id'] = None
+        toks = {t for t in _norm(topic.get('title')).split() if len(t) >= 3}
+        topic_tokens.append((topic, toks))
+
+    children_by_topic = {topic['id']: [] for topic in legacy_nodes}
+    unmatched = []
+    for node in toc_nodes:
+        ntoks = {t for t in _norm(node.get('title')).split() if len(t) >= 3}
+        best_topic = None
+        best_score = 0
+        for topic, ttoks in topic_tokens:
+            score = len(ntoks & ttoks)
+            if score > best_score:
+                best_score = score
+                best_topic = topic
+        if best_topic is not None and best_score > 0:
+            node['parent_id'] = best_topic['id']
+            node['level'] = 2
+            children_by_topic[best_topic['id']].append(node)
+            best_topic['source_map'] = _merge_maps(
+                best_topic.get('source_map') or [],
+                node.get('source_map') or [],
+            )
+        else:
+            unmatched.append(node)
+
+    ordered = []
+    for topic in legacy_nodes:
+        ordered.append(topic)
+        ordered.extend(children_by_topic.get(topic['id'], []))
+    ordered.extend(unmatched)
+    return ordered
+
+
 def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router=None):
     rows, books = _toc_items(toc)
     nodes = _build_toc_nodes(rows)
     legacy_nodes, legacy_refs = _legacy_nodes(legacy, len(nodes))
-    nodes.extend(legacy_nodes)
+    if legacy_nodes:
+        nodes = _map_subtopics_to_topics(nodes, legacy_nodes)
     ai_gap = None
     if include_ai:
         ai_nodes, ai_gap = _ai_nodes(router, toc)

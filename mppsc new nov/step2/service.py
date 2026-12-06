@@ -597,6 +597,7 @@ class Step2Service:
                     state[key] = value
         else:
             state = state or self._default_state(book_id)
+        runtime_step2 = PROJECT / 'runtime' / 'step2'
         return dict(
             book_id=state.get('book_id', book_id),
             status=state.get('status') or 'IDLE',
@@ -605,6 +606,9 @@ class Step2Service:
             total_claims=int(state.get('total_claims') or 0),
             total_conflicts=int(state.get('total_conflicts') or 0),
             total_omissions=int(state.get('total_omissions') or 0),
+            c2_checklist=self._c2_checklist(book_id),
+            validation=read_json_file(runtime_step2 / 'latest_step2_validation.json', None),
+            testing=read_json_file(runtime_step2 / 'latest_step2_testing.json', None),
             acceptance=False,
             step3_status='HELD',
         )

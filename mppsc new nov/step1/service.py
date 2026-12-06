@@ -261,12 +261,19 @@ class Step1Service:
 
     def _legacy(self):
         payload = read_json(LEGACY_CANDIDATE)
+        source_name = LEGACY_CANDIDATE.name
+        if not isinstance(payload, dict):
+            # Fall back to the Owner-confirmed canonical topic scaffold so chapters
+            # map as Level 2 subtopics under 20 canonical Level-1 syllabus topics.
+            canonical = PROJECT / 'step1' / 'canonical_topics.json'
+            payload = read_json(canonical, {})
+            source_name = canonical.name
         if not isinstance(payload, dict):
             return []
         raw = payload.get('chapters') or payload.get('nodes') or []
         if not isinstance(raw, list):
             return []
-        return [dict(source_file=LEGACY_CANDIDATE.name, item=item, is_accepted=False) for item in raw if isinstance(item, dict)]
+        return [dict(source_file=source_name, item=item, is_accepted=False) for item in raw if isinstance(item, dict)]
 
     def _ai_router(self, model=None):
         try:

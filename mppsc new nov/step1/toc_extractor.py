@@ -18,7 +18,27 @@ ATX_RE = re.compile(r'^[ \t]{0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$')
 SETEXT_RE = re.compile(r'^[ \t]{0,3}(=+|-+)[ \t]*$')
 SOURCE_RE = re.compile(r'<!--\s*(?:source|sheet)\s*:\s*(.*?)\s*-->', re.I)
 TITLE_MAX = 400
-IGNORED_PREFIXES = ('ocr additions',)
+IGNORED_PREFIXES = (
+    'ocr additions',
+    'table of content',
+    'list of contents',
+    'credits for illustrations',
+)
+IGNORED_EXACT = {
+    'untitled',
+    '000',
+    'fm',
+    'table of content',
+    'table of contents',
+    'list of contents',
+    'appendices',
+    'appendix',
+    'credits for illustrations',
+}
+TRAILING_INCOMPLETE_RE = re.compile(
+    r'\b(and|or|the|of|in|to|for|with|by|from|on|at)\s*$',
+    re.I,
+)
 
 
 def utc_now():
@@ -101,8 +121,17 @@ def _page_ledger(pages_payload):
 
 
 def _ignored_title(title):
-    low = ' '.join(str(title or '').lower().split())
-    return any(low.startswith(prefix) for prefix in IGNORED_PREFIXES)
+    clean = ' '.join(str(title or '').split())
+    if len(clean) <= 1:
+        return True
+    if re.fullmatch(r'[\d\W_]+', clean):
+        return True
+    low = clean.lower()
+    if low in IGNORED_EXACT or any(low.startswith(prefix) for prefix in IGNORED_PREFIXES):
+        return True
+    if TRAILING_INCOMPLETE_RE.search(clean):
+        return True
+    return False
 
 
 def _parse_markdown(text, pages):

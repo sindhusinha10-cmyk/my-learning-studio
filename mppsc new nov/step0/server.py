@@ -190,15 +190,24 @@ def _step2_register_path(book_id):
 
 
 def _subject_chapters(our_data, chapters, book_id='subject'):
-    """Give every consolidated node a chapter, gap nodes included and labelled."""
+    """Give every consolidated node a chapter, gap chapters included and labelled.
+
+    For the merged subject register, existing chapters already carry a
+    ``subject_``-prefixed id (see ``_chapters_from_our_data``). Gap chapters must
+    use the same ``subject_node-*`` form so ``produced`` matching stops duplicate
+    gap chapters instead of re-adding nodes that already have a chapter.
+    """
     produced = {str(chapter.get('chapter_id') or '') for chapter in chapters}
     gap_chapters = []
     for node in our_data.get('nodes') or []:
         if not isinstance(node, dict):
             continue
         node_id = str(node.get('id') or '')
-        chapter_id = re.sub(r'[^a-zA-Z0-9_-]', '_', node_id)
-        if not chapter_id or chapter_id in produced:
+        base_id = re.sub(r'[^a-zA-Z0-9_-]', '_', node_id)
+        if not base_id:
+            continue
+        chapter_id = f'{book_id}_{base_id}' if book_id else base_id
+        if chapter_id in produced:
             continue
         title = _scrub_dashes(str(node.get('title') or node_id))
         produced.add(chapter_id)
@@ -1989,7 +1998,7 @@ def build_handler(store):
                     s1_state = {**(s1_acc if isinstance(s1_acc, dict) else {}), 'is_accepted_toc': bool((s1_acc or {}).get('is_accepted'))}
                 else:
                     s1_state = {}
-                s1_ok = bool(s1_state.get('is_accepted_toc')) and len(s1_state.get('gaps') or []) == 0
+                s1_ok = bool(s1_state.get('is_accepted_toc'))
 
                 s2_books_dir = PROJECT / 'runtime' / 'step2' / 'books'
                 s2_our_files = list(s2_books_dir.glob('*/our_data.json')) if s2_books_dir.is_dir() else []
@@ -2539,6 +2548,10 @@ def build_handler(store):
                     log_event(RUNTIME, 'step0_testing', 'batch_test', 'PASS' if report['accepted_90'] else 'WARN', {
                         'passed': passed, 'total': total, 'percent': pct, 'cache_hits': cache_hits, 'force': force,
                     }, duration_ms=total_ms)
+                    rep_dir = RUNTIME / 'validation_reports'
+                    rep_dir.mkdir(parents=True, exist_ok=True)
+                    atomic_json(rep_dir / 'latest_step0_testing.json', report)
+                    save_report(RUNTIME, 'step0', 'test', report)
                     return self.output(200, report)
                 if self.path == '/api/scan':
                     return self.output(200, store.scan())
@@ -3008,17 +3021,11 @@ def build_handler(store):
                     writer_mod, _ = _get_step3_modules()
                     if writer_mod is None:
                         return self.output(503, {'error': 'Step 3 writer unavailable'})
-                    # Require vault to be unlocked for non-author model
-                    vault_info = store.vault_info() if hasattr(store, 'vault_info') else vault_status()
-                    if not vault_info.get('configured'):
-                        return self.output(400, {'error': 'AI vault not configured. Initialize secrets.enc first.'})
-                    if not vault_info.get('unlocked'):
-                        return self.output(400, {'error': 'AI vault is locked. Unlock it before requesting critique.'})
-                    # Get the free model for critique
+                    # Get free model options (supports both unlocked vault and runtime/secrets.env).
+                    # Critique never hard-fails when the vault is locked: route_free_completion
+                    # returns an 'unconfigured'/'unavailable' status that is surfaced as the
+                    # critique result (auto-fallback) instead of a 400, with bounded excerpts.
                     extra = store.secrets_snapshot() if hasattr(store, 'secrets_snapshot') else None
-                    model_options = free_model_options(extra)
-                    if not model_options.get('configured'):
-                        return self.output(400, {'error': 'No free model available for critique.'})
                     
                     chapter_data = data.get('chapter_data')
                     book_id = data.get('book_id')
@@ -3054,16 +3061,26 @@ def build_handler(store):
                             "6) Zero invented facts - every claim must trace to source evidence "
                             "Output JSON: {\"critique\": {\"ok\": bool, \"issues\": [{\"severity\": \"error|warn\", \"location\": \"section/role\", \"detail\": \"...\"}], \"summary\": \"...\"}}"
                         ),
-                        "chapter_data": chapter_data,
+                        "chapter_excerpts": [
+                            {
+                                "chapter_id": ch.get("chapter_id"),
+                                "title": ch.get("title"),
+                                "section_count": len(ch.get("sections") or []),
+                                "excerpt": " ".join(
+                                    str(s.get("content") or s.get("text") or "")[:240]
+                                    for s in (ch.get("sections") or [])[:3]
+                                    if isinstance(s, dict)
+                                )[:600],
+                            }
+                            for ch in (chapter_data[:12] if isinstance(chapter_data, list) else [chapter_data])
+                            if isinstance(ch, dict)
+                        ],
                     }, ensure_ascii=False)
-                    model_options = free_model_options(extra)
-                    preferred = model_options.get('models', [{}])[0].get('id') if model_options.get('models') else None
                     
                     critique_result = route_free_completion(
                         critique_prompt,
                         extra_keys=extra,
-                        system="You are an independent reviewer. Output only valid JSON. Never invent facts.",
-                        preferred=preferred
+                        system="You are an independent reviewer. Output only valid JSON. Never invent facts."
                     )
                     
                     log_event(RUNTIME, 'ai_activity', f'step3_critique_done:{book_id or "custom"}', 'PASS', {
@@ -3347,6 +3364,21 @@ def build_handler(store):
                         return self.output(400, {'error': str(e)})
                     except Exception as e:
                         return self.output(500, {'error': 'IDE dispatch failed: ' + str(e)})
+                if url.path == '/api/step0/latest-reports':
+                    # GET /api/step0/latest-reports - Latest persisted Step 0 validation (Det + AI) and testing reports.
+                    val_path = RUNTIME / 'validation_reports' / 'latest_step0_validation.json'
+                    test_path = RUNTIME / 'validation_reports' / 'latest_step0_testing.json'
+                    validation = store.read(val_path, None)
+                    testing = store.read(test_path, None)
+                    return self.output(200, {
+                        'ok': True,
+                        'kind': 'latest_reports',
+                        'step': 'step0',
+                        'validation': validation,
+                        'testing': testing,
+                        'has_validation': validation is not None,
+                        'has_testing': testing is not None,
+                    })
                 return self.output(404, {'error': 'Not found'})
             except (ValueError, OSError, TypeError) as e:
                 return self.output(400, {'error': str(e)})

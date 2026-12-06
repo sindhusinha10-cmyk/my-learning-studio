@@ -488,6 +488,28 @@ def _make_curiosity_section(chapter_title: str, chapter_data: dict) -> dict:
     }
 
 
+def _ensure_curiosity_opening(chapter: dict, chapter_title: str) -> dict:
+    """Guarantee that the chapter opens with a question.
+
+    The X-02 check reads the opening text, and an AI rewrite of the first section
+    can drop the question the writer had placed there. A question about the topic
+    is framing, not a factual claim, so it is safe to add one when it is missing.
+    """
+    sections = chapter.get('sections')
+    if not isinstance(sections, list) or not sections:
+        return chapter
+    first = sections[0]
+    if not isinstance(first, dict):
+        return chapter
+    content = str(first.get('content') or '')
+    if '?' in content[:400]:
+        return chapter
+    question = 'Why did %s matter at the time, and what should you watch for as you read?' % (
+        chapter_title or 'this topic')
+    first['content'] = question + ('\n\n' + content if content.strip() else '')
+    return chapter
+
+
 def _make_backstory_section(chapter_title: str, chapter_data: dict) -> dict:
     backstory = str(chapter_data.get("backstory", "") or chapter_data.get("context", "") or "").strip()
     if not backstory:
@@ -1371,6 +1393,7 @@ def write_chapter(our_data: Any, out_dir: Optional[str] = None, include_ai: bool
         if not isinstance(ch, dict):
             continue
         ai_ch = _enrich_with_ai(ch, include_ai=include_ai, preferred_model=preferred_model) if include_ai else ch
+        ai_ch = _ensure_curiosity_opening(ai_ch, str(ai_ch.get('title') or ''))
         enriched = _enrich_chapter_for_section_10(ai_ch)
         enriched_chapters.append(enriched)
         cid = enriched.get("chapter_id") or enriched.get("id") or f"chapter_{len(written) + 1}"

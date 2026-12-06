@@ -493,30 +493,62 @@ export default function Step1View() {
         </div>
       )}
       <div className="card" style={{ padding: 14, marginTop: 12 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 }}>
-          <h3 style={{ margin: 0, fontSize: 15 }}>Step 1 Checklist</h3>
-          <span className={`badge ${c1DoneCount === C1_ITEMS.length ? 'badge-ok' : 'badge-warn'}`}>
-            {c1DoneCount} / {C1_ITEMS.length}
-          </span>
-        </div>
-        <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>
-          {C1_ITEMS.map((item) => {
-            const done = c1Done.has(item.id);
-            return (
-              <label
-                key={item.id}
-                className="card-2"
-                style={{ padding: 8, display: 'flex', gap: 8, alignItems: 'center', cursor: 'pointer', fontSize: 12 }}
-                onClick={() => toggleC1(item.id)}
-              >
-                <input type="checkbox" checked={done} readOnly />
-                <div style={{ flex: 1, opacity: done ? 0.6 : 1 }}>
-                  {item.id} &middot; {item.text}
+        {(() => {
+          const backendList = Array.isArray(data?.c1_checklist) && data.c1_checklist.length > 0 ? data.c1_checklist : null;
+          const passCount = backendList
+            ? backendList.filter((c) => String(c.status || '').toUpperCase() === 'PASS').length
+            : c1DoneCount;
+          const totalCount = backendList ? backendList.length : C1_ITEMS.length;
+          const badgeCls = passCount === totalCount ? 'badge-ok' : 'badge-warn';
+          return (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 }}>
+                <h3 style={{ margin: 0, fontSize: 15 }}>Step 1 Checklist (C1-01 to C1-12)</h3>
+                <span className={`badge ${badgeCls}`}>
+                  {passCount} / {totalCount} PASS
+                </span>
+              </div>
+              {backendList ? (
+                <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
+                  {backendList.map((item) => {
+                    const st = String(item.status || 'PENDING').toUpperCase();
+                    const stCls = st === 'PASS' ? 'badge-ok' : st === 'FAIL' || st === 'BLOCKED' ? 'badge-err' : 'badge-warn';
+                    return (
+                      <div key={item.id} className="card-2" style={{ padding: 8, fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                          <strong>{item.id} &middot; {item.label || item.name || item.text || ''}</strong>
+                          <span className={`badge ${stCls}`}>{st}</span>
+                        </div>
+                        {(item.reason || item.detail) && (
+                          <div style={{ color: 'var(--muted)', fontSize: 11 }}>{item.reason || item.detail}</div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
-              </label>
-            );
-          })}
-        </div>
+              ) : (
+                <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>
+                  {C1_ITEMS.map((item) => {
+                    const done = c1Done.has(item.id);
+                    return (
+                      <label
+                        key={item.id}
+                        className="card-2"
+                        style={{ padding: 8, display: 'flex', gap: 8, alignItems: 'center', cursor: 'pointer', fontSize: 12 }}
+                        onClick={() => toggleC1(item.id)}
+                      >
+                        <input type="checkbox" checked={done} readOnly />
+                        <div style={{ flex: 1, opacity: done ? 0.6 : 1 }}>
+                          {item.id} &middot; {item.text}
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          );
+        })()}
       </div>
      </section>
   );

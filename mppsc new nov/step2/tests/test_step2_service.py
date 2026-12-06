@@ -113,7 +113,11 @@ class Step2ServiceTests(unittest.TestCase):
         expected_keys = {'book_id', 'status', 'current_step', 'total_passages',
                          'total_claims', 'total_conflicts', 'total_omissions',
                          'acceptance', 'step3_status'}
-        self.assertEqual(set(state.keys()), expected_keys)
+        actual = set(state.keys())
+        self.assertTrue(expected_keys <= actual, f'missing keys: {expected_keys - actual}')
+        self.assertIn('c2_checklist', actual)
+        self.assertIn('validation', actual)
+        self.assertIn('testing', actual)
         self.assertEqual(state['book_id'], 'book-1')
         self.assertEqual(state['status'], 'RUNNING')
         self.assertEqual(state['acceptance'], False)
