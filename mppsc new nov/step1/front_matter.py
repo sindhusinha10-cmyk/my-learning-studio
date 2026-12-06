@@ -280,6 +280,86 @@ def _grounded(title, page_map):
     return None, 0.0
 
 
+HEADING_MAX_CHARS = 70
+HEADING_ARTICLES = frozenset((
+    'a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'or',
+    'the', 'to', 'with', 'its', 'is', 'are',
+))
+
+
+def _looks_like_heading(line):
+    raw = ' '.join(str(line or '').split())
+    # Sentence punctuation is checked before cleaning, because clean_title strips
+    # a trailing full stop and would let a sentence look like a heading.
+    if not raw or raw[-1] in '.,?!:;':
+        return False
+    text = clean_title(raw)
+    if len(text) < 4 or len(text) > HEADING_MAX_CHARS:
+        return False
+    words = text.split()
+    if not 2 <= len(words) <= 10:
+        return False
+    letters = sum(1 for char in text if char.isalpha())
+    if letters < max(4, len(text) * 0.55):
+        return False
+    if re.search(r'[0-9]{3,}', text):
+        return False
+    if text.lower().startswith(('ocr additions', 'figure', 'source')):
+        return False
+    stripped = re.sub(r'^[0-9]{1,3}[.)]\s*', '', text)
+    if stripped == stripped.upper() and sum(1 for c in stripped if c.isalpha()) >= 4:
+        return True
+    # A slide heading is title case; a sentence fragment from OCR is not. Article
+    # and preposition words are neutral, and eighty percent of the content words
+    # must be capitalised before the line is trusted as a heading.
+    content = [word for word in stripped.split()
+               if word.lower().strip('.,:;') not in HEADING_ARTICLES]
+    if not content:
+        return False
+    capitalised = sum(1 for word in content if word[:1].isupper())
+    return capitalised / len(content) >= 0.8
+
+
+def page_heading_entries(page_map):
+    """Slide-style headings: the first usable line of each page.
+
+    These notes have no printed contents page and no bookmarks, so the only real
+    structure in the source is the heading line that opens a page. Each node is
+    anchored to the sheet where that line actually appears, a line repeated on
+    three or more pages is treated as a running header and skipped, and a book
+    with fewer than two distinct headings produces nothing.
+    """
+    candidates = []
+    counts = {}
+    for page in sorted(page_map):
+        lines = [line.strip() for line in page_map[page].splitlines() if line.strip()]
+        title = None
+        # Only the first content line can open a page; looking further down would
+        # turn a bullet on a later line into a heading it is not.
+        for line in lines[:4]:
+            if line.startswith(('<', '<!--', '[FIGURE', '#')):
+                continue
+            if _looks_like_heading(line):
+                title = clean_title(line)
+            break
+        if not title:
+            continue
+        counts[title.lower()] = counts.get(title.lower(), 0) + 1
+        candidates.append((page, title))
+    entries = []
+    seen = set()
+    for page, title in candidates:
+        key = title.lower()
+        if key in seen or counts.get(key, 0) >= 3:
+            continue
+        seen.add(key)
+        entries.append({'title': title, 'level': 1, 'sheet_start': page, 'source': 'page_heading',
+                        'location_method': 'page_first_line', 'location_score': 1.0})
+    if len(entries) < 2:
+        return [], len(entries)
+    return entries, len(entries)
+
+
 AI_SYSTEM = ('You read only the supplied front matter text. Return one JSON object with a nodes array. '
              'Copy every title literally from that text and never invent a chapter. '
              'A node is {"title": "...", "level": 1}. Omit the text when it holds no contents list.')
@@ -301,7 +381,8 @@ def ai_entries(router, page_map, pages_total):
     if len(excerpt) < 200:
         return [], 'front matter text is too short to read'
     prompt = ('Front matter of a book follows. Return {"nodes": [{"title": "...", "level": 1}]} '
-              'for the chapters it lists. Titles must be copied from the text.\n\n' + excerpt[:8000])
+              'for the chapters it lists, at most 40 nodes. Titles must be copied from the text. '
+              'Answer with JSON only.\n\n' + excerpt[:5000])
     try:
         try:
             reply = router(prompt, system=AI_SYSTEM)
@@ -399,4 +480,11 @@ def extract(text, page_map, pdf_path=None, router=None):
     if ai_rows:
         result['items'] = ai_rows
         result['method'] = 'ai_grounded'
+        return result
+
+    heading_rows, heading_count = page_heading_entries(page_map)
+    result['notes'].append('page headings: ' + str(heading_count))
+    if heading_rows:
+        result['items'] = heading_rows
+        result['method'] = 'page_headings'
     return result

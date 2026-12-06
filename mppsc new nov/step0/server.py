@@ -2799,6 +2799,41 @@ def build_handler(store):
                     except Exception as e:
                         log_event(RUNTIME, 'step2_testing', 'step2_test', 'FAIL', {'step': 'step2', 'book_id': book_id, 'error': str(e)})
                         return self.output(500, {'error': str(e)})
+                if self.path == '/api/step2/merge-subject':
+                    # POST /api/step2/merge-subject - union the 26 per-book registers
+                    svc, BusyError, GateError = _get_step2_service()
+                    if svc is None:
+                        return self.output(503, {'error': 'Step 2 service unavailable'})
+                    try:
+                        from step2 import subject_merge as subject_merge_mod
+                    except ImportError:
+                        return self.output(503, {'error': 'Step 2 subject merge unavailable'})
+                    merge_ids = data.get('book_ids')
+                    if not isinstance(merge_ids, list) or not merge_ids:
+                        return self.output(400, {'error': 'book_ids must be a non-empty list'})
+                    try:
+                        svc._require_gate()
+                        acceptance = svc._load_acceptance() or {}
+                        payload = subject_merge_mod.merge_books(
+                            [str(item) for item in merge_ids], svc.books_dir, acceptance=acceptance)
+                        subject_merge_mod.write_subject(
+                            payload, svc.runtime / 'subject' / 'our_data.json')
+                        log_event(RUNTIME, 'step2_build', 'step2_merge_subject', 'PASS', {
+                            'step': 'step2', 'books': len(payload.get('book_ids') or []),
+                            'claims': (payload.get('counts') or {}).get('total_claims'),
+                        })
+                        return self.output(200, {
+                            'ok': True,
+                            'path': 'runtime/step2/subject/our_data.json',
+                            'counts': payload.get('counts'),
+                            'missing_book_ids': payload.get('missing_book_ids'),
+                            'evidence_sha256': payload.get('evidence_sha256'),
+                            'acceptance': False,
+                        })
+                    except GateError as e:
+                        return self.output(400, {'error': str(e)})
+                    except subject_merge_mod.SubjectMergeError as e:
+                        return self.output(400, {'error': str(e)})
                 if self.path == '/api/vault/init':
                     # POST /api/vault/init - Initialize vault (403 if secrets.enc exists and locked)
                     vault_path = PROJECT / 'secrets.enc'

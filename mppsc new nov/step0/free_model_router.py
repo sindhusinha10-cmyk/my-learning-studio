@@ -416,6 +416,11 @@ _MODEL_STATE = {}
 _MODEL_STATE_LOCK = threading.Lock()
 FAILURE_COOLDOWN_SECONDS = 6 * 3600
 MAX_AUTO_CANDIDATES = 8
+# A free model sometimes answers with an empty message or a rate-limit reply on the
+# first try. Retrying the same model and the same account once is not rotation.
+MAX_ATTEMPTS_PER_MODEL = 2
+EMPTY_REPLY_PAUSE_SECONDS = 1.5
+RATE_LIMIT_PAUSE_SECONDS = 3
 
 
 def _model_key(provider, model_id):
@@ -566,39 +571,51 @@ def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
         for idx, (provider, model_id) in enumerate(candidates):
             last_prov = provider['name']
             last_model = model_id
-            _emit_ai_event(
-                f"ai_model_trying:{last_prov}/{last_model}",
-                'RUNNING',
-                {'provider': last_prov, 'model': last_model, 'attempt': idx + 1, 'of': len(candidates)},
-            )
-            try:
-                reply = _ask(provider, keys[provider['key_env']], model_id, text, system)
-                if not str(reply or '').strip():
-                    # An empty assistant message is a failed model, not a success.
-                    _record_failure(provider, model_id, 'empty reply')
-                    last_err = provider['name'] + ' returned an empty reply'
+            for attempt in range(1, MAX_ATTEMPTS_PER_MODEL + 1):
+                _emit_ai_event(
+                    f"ai_model_trying:{last_prov}/{last_model}",
+                    'RUNNING',
+                    {'provider': last_prov, 'model': last_model, 'attempt': idx + 1,
+                     'of': len(candidates), 'try': attempt},
+                )
+                try:
+                    reply = _ask(provider, keys[provider['key_env']], model_id, text, system)
+                    if not str(reply or '').strip():
+                        # An empty assistant message is a failed model, not a success.
+                        _record_failure(provider, model_id, 'empty reply')
+                        last_err = provider['name'] + ' returned an empty reply'
+                        _emit_ai_event(
+                            f"ai_model_fail:{last_prov}/{last_model}",
+                            'FAIL',
+                            {'provider': last_prov, 'model': last_model, 'attempt': idx + 1,
+                             'of': len(candidates), 'reason': 'empty reply', 'try': attempt},
+                        )
+                        if attempt < MAX_ATTEMPTS_PER_MODEL:
+                            time.sleep(EMPTY_REPLY_PAUSE_SECONDS)
+                            continue
+                        break
+                    _record_success(provider, model_id)
+                    _emit_ai_event(
+                        f"ai_model_ok:{last_prov}/{last_model}",
+                        'PASS',
+                        {'provider': last_prov, 'model': last_model, 'attempt': idx + 1,
+                         'of': len(candidates), 'try': attempt},
+                    )
+                    return _completion('ok', provider=provider['name'], model_used=model_id, text=_scrub(reply, secrets))
+                except ProviderError as error:
+                    _record_failure(provider, model_id, error)
+                    last_err = provider['name'] + ' call failed (' + str(error) + ')'
                     _emit_ai_event(
                         f"ai_model_fail:{last_prov}/{last_model}",
                         'FAIL',
                         {'provider': last_prov, 'model': last_model, 'attempt': idx + 1,
-                         'of': len(candidates), 'reason': 'empty reply'},
+                         'of': len(candidates), 'reason': str(error)[:220], 'try': attempt},
                     )
-                    continue
-                _record_success(provider, model_id)
-                _emit_ai_event(
-                    f"ai_model_ok:{last_prov}/{last_model}",
-                    'PASS',
-                    {'provider': last_prov, 'model': last_model, 'attempt': idx + 1, 'of': len(candidates)},
-                )
-                return _completion('ok', provider=provider['name'], model_used=model_id, text=_scrub(reply, secrets))
-            except ProviderError as error:
-                _record_failure(provider, model_id, error)
-                last_err = provider['name'] + ' call failed (' + str(error) + ')'
-                _emit_ai_event(
-                    f"ai_model_fail:{last_prov}/{last_model}",
-                    'FAIL',
-                    {'provider': last_prov, 'model': last_model, 'attempt': idx + 1, 'of': len(candidates), 'reason': str(error)[:220]},
-                )
+                    limited = '429' in str(error) or 'rate' in str(error).lower()
+                    if attempt < MAX_ATTEMPTS_PER_MODEL and limited:
+                        time.sleep(RATE_LIMIT_PAUSE_SECONDS)
+                        continue
+                    break
         return _completion('error', provider=last_prov, model_used=last_model, reason=last_err or 'Free model call failed.')
     except Exception:
         return _completion('error', reason='Free model routing failed unexpectedly.')

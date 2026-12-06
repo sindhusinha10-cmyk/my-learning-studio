@@ -73,6 +73,32 @@ def test_edition_evidence_is_absent_when_the_text_has_none():
     assert found['year'] is None
 
 
+def test_page_headings_anchor_to_the_page_and_skip_running_headers():
+    pages = _pages(
+        p1='Modern History Notes\nbody\n',
+        p2='Gandhi Irwin Pact\nbody two\n',
+        p3='Modern History Notes\nbody three\n',
+        p4='Salt Satyagraha\nbody four\n',
+        p5='Modern History Notes\nbody five\n',
+        p6='A long sentence that keeps going and ends with a full stop.\nbody six\n',
+    )
+    entries, count = fm.page_heading_entries(pages)
+    titles = [row['title'] for row in entries]
+    assert 'Gandhi Irwin Pact' in titles
+    assert 'Salt Satyagraha' in titles
+    assert 'A long sentence that keeps going and ends with a full stop.' not in titles
+    assert all(row['location_method'] == 'page_first_line' for row in entries)
+    assert count == len(entries) == 2
+    assert [row['sheet_start'] for row in entries] == [2, 4]
+
+
+def test_page_headings_need_more_than_one_entry():
+    pages = _pages(p1='Only One Heading\nbody\n', p2='12345\nbody\n')
+    entries, count = fm.page_heading_entries(pages)
+    assert entries == []
+    assert count == 1
+
+
 def test_no_forbidden_dashes_in_module_output():
     pages = _pages(p1=CONTENTS_PAGE, p2='The revolt of 1857\n')
     entries, _used = fm.printed_toc_entries(pages)
