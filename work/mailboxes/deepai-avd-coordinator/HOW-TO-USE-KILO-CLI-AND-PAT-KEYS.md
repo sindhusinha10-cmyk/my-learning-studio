@@ -16,10 +16,10 @@ The keys in `c:\Users\AkshatSinha\Documents\avd\pat avd` have been inspected, te
      * `gemini-3-8-flash` (Gemini 3.8 Flash)
      * `gpt-6-luna` (GPT-6 Luna)
 2. **CometAPI (`cometapi.txt`) - VERIFIED ACTIVE & RESPONDING 200 OK:**
-   - Key: `sk-I0o2frC4FRwKf8igNJDLeR9rvLsg49lNrUR3dN2RgUtlQgmv`
+   - Key: `<ENCRYPTED_IN_MPPSC_NEW_NOV_SECRETS_ENC_ASK_USER_Q1_TO_Q3>`
    - Active Free Model: `gpt-oss-20b`
 3. **OpenRouter (`openrouter.txt`) - AUTHENTICATED:**
-   - Key: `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`
+   - Key: `<ENCRYPTED_IN_MPPSC_NEW_NOV_SECRETS_ENC_ASK_USER_Q1_TO_Q3>`
 4. **OrcaRouter (`oracarouter.txt`) - AUTHENTICATED:**
    - Key: `sk-orca-MlOY2q3qKLIXFHIgp6NEpPFuX4ZWrTTFSxPlO7pb6mw`
 
