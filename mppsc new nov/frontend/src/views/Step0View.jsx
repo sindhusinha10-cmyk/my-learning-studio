@@ -121,9 +121,10 @@ export default function Step0View() {
 
   // Re-fetch the latest persisted validation (Det + AI) and testing reports so
   // the Latest Persisted Reports card stays current after any Validate/Test action.
-  const loadLatestReports = async () => {
+  const loadLatestReports = async (subject) => {
     try {
-      const latest = await api.get('/api/step0/latest-reports').catch(() => null);
+      const subjectParam = subject && subject !== 'all' ? `?subject=${subject}` : '';
+      const latest = await api.get(`/api/step0/latest-reports${subjectParam}`).catch(() => null);
       if (latest && latest.ok) {
         setStep0Latest({ validation: latest.validation ?? null, testing: latest.testing ?? null, loaded: true });
       }
@@ -140,9 +141,11 @@ export default function Step0View() {
   // on mount so they stay visible after refresh or tab switching.
   useEffect(() => {
     let cancelled = false;
+    const subj = subjectFilter === 'all' ? null : subjectFilter;
     (async () => {
       try {
-        const latest = await api.get('/api/step0/latest-reports').catch(() => null);
+        const subjectParam = subj ? `?subject=${subj}` : '';
+        const latest = await api.get(`/api/step0/latest-reports${subjectParam}`).catch(() => null);
         if (!cancelled && latest && latest.ok) {
           setStep0Latest({ validation: latest.validation ?? null, testing: latest.testing ?? null, loaded: true });
         }
@@ -151,7 +154,7 @@ export default function Step0View() {
       }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [subjectFilter]);
 
   // Poll catalog while jobs are active
   const hasRunning = books.some((b) => ['QUEUED', 'RUNNING'].includes(b?.latest?.status || ''));
@@ -267,7 +270,7 @@ export default function Step0View() {
         text: `Step 0 Validation (${mode}): ${res.passed}/${res.total} passed (${res.percent}%)${cacheNote} in ${res.duration_ms || 0} ms.`,
       });
       await loadBooks(true);
-      await loadLatestReports();
+      await loadLatestReports(subjectFilter === 'all' ? null : subjectFilter);
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
@@ -300,7 +303,7 @@ export default function Step0View() {
         text: `Step 0 Testing: ${res.passed}/${res.total} passed (${res.percent}%)${cacheNote} in ${res.duration_ms || 0} ms.`,
       });
       await loadBooks(true);
-      await loadLatestReports();
+      await loadLatestReports(subjectFilter === 'all' ? null : subjectFilter);
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
