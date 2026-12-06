@@ -595,11 +595,11 @@ def subject_for_book(book_id):
         return None
 
 
-def write_artifact_pillar(step, kind, report, book_id=None):
-    """Persist a pillar for a step without a subject selector, only when the subject is known."""
+def write_artifact_pillar(step, kind, report, book_id=None, subject=None):
+    """Persist a pillar for a step, only when the subject is known. Never guesses one."""
     if not isinstance(report, dict):
         return None
-    subject = report.get('subject') or subject_for_book(book_id)
+    subject = subject or report.get('subject') or subject_for_book(book_id)
     if not subject:
         return None
     return write_pillar(step, kind, subject, report)
@@ -3314,7 +3314,7 @@ def build_handler(store):
                     try:
                         report = svc.validate(book_id)
                         save_report(RUNTIME, 'step2', 'validate', report)
-                        write_artifact_pillar('step2', 'validation', report, book_id)
+                        write_artifact_pillar('step2', 'validation', report, book_id, data.get('subject'))
                         log_event(RUNTIME, 'step2_validation', 'step2_validate', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step2', 'book_id': book_id, 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
                         })
@@ -3337,7 +3337,7 @@ def build_handler(store):
                     try:
                         report = svc.test(book_id)
                         save_report(RUNTIME, 'step2', 'test', report)
-                        write_artifact_pillar('step2', 'testing', report, book_id)
+                        write_artifact_pillar('step2', 'testing', report, book_id, data.get('subject'))
                         log_event(RUNTIME, 'step2_testing', 'step2_test', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step2', 'book_id': book_id, 'ok': report.get('ok'), 'tests': len(report.get('tests', [])),
                         })
@@ -3514,7 +3514,7 @@ def build_handler(store):
                     }
                     atomic_json(PROJECT / 'runtime' / 'step3' / 'checker_results.json', payload)
                     save_report(RUNTIME, 'step3', 'check', payload)
-                    write_artifact_pillar('step3', 'validation', payload)
+                    write_artifact_pillar('step3', 'validation', payload, None, data.get('subject'))
                     return self.output(200, payload)
                 if self.path == '/api/step3/critique':
                     # POST /api/step3/critique - Non-author model critique of generated chapters
@@ -3665,7 +3665,7 @@ def build_handler(store):
                             include_samples=include_samples,
                         )
                         save_report(RUNTIME, 'step4', 'validate', report)
-                        write_artifact_pillar('step4', 'validation', report)
+                        write_artifact_pillar('step4', 'validation', report, None, data.get('subject'))
                         log_event(RUNTIME, 'step4_validation', 'step4_validate', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step4', 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
                         })
@@ -3683,7 +3683,7 @@ def build_handler(store):
                     try:
                         report = assemble_mod._run_testing()
                         save_report(RUNTIME, 'step4', 'test', report)
-                        write_artifact_pillar('step4', 'testing', report)
+                        write_artifact_pillar('step4', 'testing', report, None, data.get('subject'))
                         log_event(RUNTIME, 'step4_testing', 'step4_test', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step4', 'ok': report.get('ok'), 'tests': len(report.get('tests', [])),
                         })
@@ -3791,7 +3791,7 @@ def build_handler(store):
                     log_event(RUNTIME, 'ai_activity', 'step5_evaluate_start', 'RUNNING', {'step': 'step5'})
                     ev = gate.evaluate(PROJECT)
                     save_report(RUNTIME, 'step5', 'evaluate', ev)
-                    write_artifact_pillar('step5', 'validation', ev)
+                    write_artifact_pillar('step5', 'validation', ev, None, data.get('subject'))
                     # The gate reports a verdict string, not an 'accepted' flag.
                     log_event(RUNTIME, 'ai_activity', 'step5_evaluate_done',
                               'PASS' if ev.get('verdict') == 'ACCEPTED' else 'WARN', {
