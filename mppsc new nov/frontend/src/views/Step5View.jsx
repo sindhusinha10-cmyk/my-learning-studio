@@ -1,12 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import {
   RefreshCw, ShieldCheck, CheckCircle, AlertTriangle,
   FileCheck2, UserCheck, X, ShieldAlert
 } from 'lucide-react';
-import { api } from '../lib/api.js';
+import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
 
 export default function Step5View() {
+  const ctx = useContext(ApiContext);
+  const selectedSubject = ctx?.selectedSubject || null;
+
   const [state, setState] = useState(null);
   const [signedBy, setSignedBy] = useState('Owner');
   const [loading, setLoading] = useState(false);
@@ -15,7 +18,7 @@ export default function Step5View() {
   const loadState = async () => {
     setLoading(true);
     try {
-      const st = await api.get('/api/step5/state');
+      const st = await api.get('/api/step5/state' + (selectedSubject ? '?subject=' + encodeURIComponent(selectedSubject) : ''));
       setState(st);
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });

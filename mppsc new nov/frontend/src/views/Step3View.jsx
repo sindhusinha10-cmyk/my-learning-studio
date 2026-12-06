@@ -422,7 +422,7 @@ export default function Step3View() {
           </div>
           {critique ? (
             <div style={{ display: 'grid', gap: 8 }}>
-              <div className="card-2" style={{ padding: 10, borderLeft: `4px solid ${critique.critique?.ok ? 'var(--success)' : 'var(--error)'}` }}>
+              <div className="card-2" style={{ padding: 10, borderLeft: `4px solid ${critique.critique?.ok ? 'var(--success)' : 'var(--danger)'}` }}>
                 <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase' }}>Overall Verdict</div>
                 <div style={{ fontSize: 12, marginTop: 2 }}>
                   {critique.critique?.ok ? 'All quality gates passed.' : `Issues found: ${critique.critique?.issues?.length || 0}`}
@@ -436,7 +436,7 @@ export default function Step3View() {
               {critique.critique?.issues?.length && (
                 <div style={{ display: 'grid', gap: 6 }}>
                   {critique.critique.issues.map((issue, i) => (
-                    <div key={i} className="card-2" style={{ padding: 8, fontSize: 11, borderLeft: `4px solid ${issue.severity === 'error' ? 'var(--error)' : 'var(--warn)'}` }}>
+                    <div key={i} className="card-2" style={{ padding: 8, fontSize: 11, borderLeft: `4px solid ${issue.severity === 'error' ? 'var(--danger)' : 'var(--warn)'}` }}>
                       <div style={{ fontWeight: 600, fontSize: 10, textTransform: 'uppercase' }}>
                         {issue.severity?.toUpperCase() || 'ISSUE'} at {issue.location || 'unknown'}
                       </div>
@@ -524,7 +524,7 @@ export default function Step3View() {
               title={selectedChapter}
               sandbox=""
               srcDoc={previewHtml}
-              style={{ width: '100%', height: 520, border: '1px solid var(--border)', borderRadius: 8, background: '#fff' }}
+              style={{ width: '100%', height: 520, border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)' }}
             />
           )}
         </div>

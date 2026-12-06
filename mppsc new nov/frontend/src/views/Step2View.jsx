@@ -127,6 +127,7 @@ export default function Step2View() {
     try {
       const report = await api.post('/api/step2/validate', { book_id: bookId });
       setValidation(report);
+      await loadBookData(bookId);
       setBanner({
         type: report.ok ? 'ok' : 'warn',
         text: `Step 2 validation ${report.ok ? 'passed' : 'failed'} (${report.checks?.length || 0} checks).`,
@@ -145,6 +146,7 @@ export default function Step2View() {
     try {
       const report = await api.post('/api/step2/test', { book_id: bookId });
       setTesting(report);
+      await loadBookData(bookId);
       setBanner({
         type: report.ok ? 'ok' : 'warn',
         text: `Step 2 tests ${report.ok ? 'passed' : 'failed'} (${report.tests?.length || 0} test files).`,
@@ -508,7 +510,7 @@ export default function Step2View() {
                         padding: '5px 12px',
                         fontSize: 12,
                         background: rightTab === k ? 'var(--accent)' : 'var(--surface-2)',
-                        color: rightTab === k ? '#fff' : 'var(--text)',
+                        color: 'var(--text)',
                       }}
                     >
                       {lbl}
@@ -527,7 +529,7 @@ export default function Step2View() {
                             type="button"
                             className="btn"
                             onClick={() => setNodeTab(sub)}
-                            style={{ padding: '3px 9px', fontSize: 11, background: nodeTab === sub ? 'var(--surface-3)' : 'var(--surface-2)' }}
+                            style={{ padding: '3px 9px', fontSize: 11, background: nodeTab === sub ? 'var(--accent)' : 'var(--surface-2)' }}
                           >
                             {sub} ({(nodeData?.[sub] || []).length})
                           </button>
@@ -719,7 +721,7 @@ export default function Step2View() {
                   title="Step 2 Full HTML Preview"
                   sandbox=""
                   srcDoc={step2Html}
-                  style={{ width: '100%', height: 520, border: '1px solid var(--border)', borderRadius: 8, background: '#fff' }}
+                  style={{ width: '100%', height: 520, border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)' }}
                 />
               ) : (
                 <p className="muted" style={{ margin: 0, padding: 20, textAlign: 'center' }}>
@@ -740,11 +742,11 @@ export default function Step2View() {
               </span>
             </div>
             {validation && (
-              <div style={{ marginBottom: 12, padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
+              <div style={{ marginBottom: 12, padding: 12, background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border)' }}>
                 <div style={{ fontWeight: 600, marginBottom: 8 }}>Validation Results ({validation.checks?.length || 0} checks)</div>
                 <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
                   {validation.checks?.map((check, i) => (
-                    <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--error)'}` }}>
+                    <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--danger)'}` }}>
                       <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase' }}>{check.check}</div>
                       <div style={{ fontSize: 11, marginTop: 2 }}>{check.detail}</div>
                       <div className={`badge ${check.ok ? 'badge-ok' : 'badge-error'}`} style={{ fontSize: 10, marginTop: 4, alignSelf: 'flex-start' }}>
@@ -756,13 +758,13 @@ export default function Step2View() {
               </div>
             )}
             {testing && (
-              <div style={{ padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
+              <div style={{ padding: 12, background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border)' }}>
                 <div style={{ fontWeight: 600, marginBottom: 8 }}>Test Results ({testing.tests?.length || 0} test files)</div>
                 <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
                   {testing.tests?.map((test, i) => (
-                    <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${test.ok ? 'var(--success)' : 'var(--error)'}` }}>
+                    <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${test.ok ? 'var(--success)' : 'var(--danger)'}` }}>
                       <div style={{ fontWeight: 600, fontSize: 11 }}>{test.file}</div>
-                      <div style={{ fontSize: 11, marginTop: 2, color: test.ok ? 'var(--success)' : 'var(--error)' }}>
+                      <div style={{ fontSize: 11, marginTop: 2, color: test.ok ? 'var(--success)' : 'var(--danger)' }}>
                         {test.ok ? 'PASSED' : `FAILED: ${test.error || test.stderr?.slice(0, 100) || 'unknown error'}`}
                       </div>
                     </div>
