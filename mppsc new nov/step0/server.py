@@ -1796,13 +1796,16 @@ def build_handler(store):
                     return self.output(404, {'error': 'Unknown pre-converted MD'})
                 return self.output(200, dict(text=data.decode('utf-8', errors='replace'), truncated=truncated, bytes=size, path=str(path)))
             if url.path == '/api/step1/state':
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or '').strip()
                 Step1Service, _ = _get_step1_service()
                 if Step1Service is None:
                     return self.output(503, {'error': 'Step 1 service unavailable'})
                 svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
                 try:
                     if hasattr(svc, 'state'):
-                        return self.output(200, _pipeline_payload(svc.state(), store, url))
+                        state_data = svc.state(subject=subject) if subject else svc.state()
+                        return self.output(200, _pipeline_payload(state_data, store, url))
                     acc = svc.get_acceptance_status() if hasattr(svc, 'get_acceptance_status') else {}
                     inv = svc.inventory() if hasattr(svc, 'inventory') else []
                     toc = svc.load_latest_consolidated_toc() if hasattr(svc, 'load_latest_consolidated_toc') else None

@@ -475,6 +475,11 @@ class Step1Service:
         vocabulary PASS | FAIL | BLOCKED | NOT_RUN | PENDING plus the evidence
         inspected. No criterion is left blank and none is marked PASS without
         inspected evidence. Uses book_index_loader for the source identity tuple.
+
+        Output schema matches Step1View.jsx expectations:
+        - id, label (alias for question), status (alias for verdict)
+        - detail (alias for evidence), reason (alias for evidence)
+        - evidence_required preserved for traceability
         """
         toc = toc if isinstance(toc, dict) else read_json(self.root / 'toc.json', {})
         skeleton = skeleton if isinstance(skeleton, dict) else read_json(self.root / 'skeleton.json', {})
@@ -516,7 +521,6 @@ class Step1Service:
                 if scope_ids and len(observed) == len(scope_ids):
                     verdict = 'PASS'
                 elif observed:
-                    # The register vocabulary allows only PASS, FAIL, BLOCKED, NOT_RUN and PENDING.
                     verdict = 'FAIL'
                 else:
                     verdict = 'NOT_RUN'
@@ -661,10 +665,14 @@ class Step1Service:
                 evidence = 'Zero U+2013/U+2014 in skeleton output: ' + str(clean) + '.'
             records.append({
                 'id': cid,
+                'label': question,
                 'question': question,
-                'evidence_required': evidence_required,
+                'status': verdict,
                 'verdict': verdict,
+                'detail': evidence,
+                'reason': evidence,
                 'evidence': evidence,
+                'evidence_required': evidence_required,
             })
         return records
 
@@ -893,7 +901,34 @@ class Step1Service:
         except Exception:
             return None, None
 
-    def state(self):
+    def _subject_from_path(self, text):
+        """Map a path, book id or free text to a subject bucket id."""
+        rel = str(text or '').lower()
+        if not rel:
+            return 'other'
+        if 'mp' in rel and 'gk' in rel:
+            return 'mp-gk'
+        if 'geograph' in rel:
+            return 'geography'
+        if 'medieval' in rel:
+            return 'medieval-history'
+        if 'ancient' in rel:
+            return 'ancient-history'
+        if 'modern' in rel:
+            return 'modern-history'
+        if 'polity' in rel:
+            return 'polity'
+        if 'econom' in rel:
+            return 'economy'
+        if 'science' in rel or 'physics' in rel or 'chemistry' in rel or 'biology' in rel:
+            return 'science'
+        if 'language' in rel or 'hindi' in rel or 'english' in rel:
+            return 'language'
+        if 'exam' in rel or 'pyq' in rel:
+            return 'exam'
+        return 'other'
+
+    def state(self, subject=None):
         self._ensure_p0_book_states()
         toc = read_json(self.root / 'toc.json', {})
         skeleton = read_json(self.root / 'skeleton.json', {})
@@ -905,6 +940,12 @@ class Step1Service:
         gaps = skeleton.get('gaps') if isinstance(skeleton.get('gaps'), list) else []
         coverage = skeleton.get('coverage') if isinstance(skeleton.get('coverage'), dict) else {}
         inventory = self.inventory()
+        
+        # Filter inventory by subject if provided
+        if subject:
+            inventory = [entry for entry in inventory
+                        if self._subject_from_path(entry.get('relative_path') or entry.get('title') or '') == subject]
+        
         artifacts = {entry['book_id']: '/api/artifact?job=' + entry['job_id'] + '&kind=md' for entry in inventory}
         safe_nodes = []
         for node in nodes:
@@ -937,6 +978,7 @@ class Step1Service:
 
     def _blockers(self, toc):
         blockers = []
+        superseded = []
         present_ids = {str(k) for k in (getattr(self.store, 'catalog', {}) or {}).keys()}
         for book in toc.get('books') or []:
             if not isinstance(book, dict):
@@ -946,7 +988,15 @@ class Step1Service:
             for item in book.get('blockers') or []:
                 blockers.append(dict(book_id=book.get('book_id'), detail=str(item)[:600]))
         # P0 freeze gate: surface encrypted books present in this catalog/TOC
-        for entry in self._p0_freeze_blockers(book_ids=list(present_ids)):
+        p0_entries = self._p0_freeze_blockers(book_ids=list(present_ids))
+        for entry in p0_entries:
+            if entry.get('code') == 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY':
+                blockers.append(entry)
+            elif entry.get('code') == 'P0_ENCRYPTED_SUPERSEDED_BY_UNLOCKED':
+                superseded.append(entry)
+        # Include superseded as warnings (non-blocking) for UI visibility
+        for entry in superseded:
+            entry['warning'] = True
             blockers.append(entry)
         return blockers[:200]
 
@@ -1157,26 +1207,67 @@ class Step1Service:
             session.close()
 
     def _p0_freeze_blockers(self, book_ids: Optional[List[str]] = None) -> List[Dict[str, Any]]:
-        """P0 check before freeze: encrypted books must not be falsely completed."""
+        """P0 check before freeze: encrypted books must not be falsely completed.
+
+        If an unlocked copy (filename ending with _unlocked) exists and is
+        COMPLETED/READY in Step 0, the original encrypted book is moved to
+        superseded_books/warnings (non-blocking). Hard blocker only when NO
+        unlocked ready copy exists.
+        """
         blockers: List[Dict[str, Any]] = []
+        superseded: List[Dict[str, Any]] = []
         candidates = P0_ENCRYPTED_BOOK_IDS
         if book_ids is not None:
             candidates = P0_ENCRYPTED_BOOK_IDS.intersection({str(b) for b in book_ids})
+
+        index = load_book_md_index()
+        md_books = {str(b.get('book_id')): b for b in (index.get('books') or []) if isinstance(b, dict)}
+
         for book_id in sorted(candidates):
             info = P0_ENCRYPTED_BOOKS[book_id]
-            blockers.append({
-                'code': 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY',
-                'book_id': book_id,
-                'filename': info['filename'],
-                'status': info['status'],
-                'detail': info['detail'],
-                'message': (
-                    f"P0 check before freeze: {info['filename']} "
-                    f"(book_id={book_id}) is {info['status']}/{info['detail']}; "
-                    "provide an authorized decrypted copy before TOC freeze/acceptance."
-                ),
-            })
-        return blockers
+            filename = info['filename']
+            unlocked_filename = filename.replace('.pdf', '_unlocked.pdf')
+
+            unlocked_book_id = None
+            for bid, book in md_books.items():
+                if book.get('title') == unlocked_filename.replace('.pdf', '') or unlocked_filename in str(book.get('relative_path') or ''):
+                    unlocked_book_id = bid
+                    break
+
+            unlocked_ready = False
+            if unlocked_book_id:
+                ubook = md_books.get(unlocked_book_id, {})
+                if ubook.get('status') == 'COMPLETED' and ubook.get('md_ready'):
+                    unlocked_ready = True
+
+            if unlocked_ready:
+                superseded.append({
+                    'code': 'P0_ENCRYPTED_SUPERSEDED_BY_UNLOCKED',
+                    'book_id': book_id,
+                    'filename': filename,
+                    'status': 'SUPERSEDED',
+                    'detail': 'Unlocked copy ready in Step 0',
+                    'message': (
+                        f"P0 notice: {filename} (book_id={book_id}) is ENCRYPTED/NEEDS_AUTHORIZED_COPY, "
+                        f"but unlocked copy {unlocked_filename} (book_id={unlocked_book_id}) "
+                        f"is COMPLETED and md_ready in Step 0. Original moved to superseded_books."
+                    ),
+                    'superseded_by': unlocked_book_id,
+                })
+            else:
+                blockers.append({
+                    'code': 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY',
+                    'book_id': book_id,
+                    'filename': info['filename'],
+                    'status': info['status'],
+                    'detail': info['detail'],
+                    'message': (
+                        f"P0 check before freeze: {info['filename']} "
+                        f"(book_id={book_id}) is {info['status']}/{info['detail']}; "
+                        "provide an authorized decrypted copy before TOC freeze/acceptance."
+                    ),
+                })
+        return blockers + superseded
 
     def _assert_p0_freeze_clear(self, book_ids: Optional[List[str]] = None) -> None:
         blockers = self._p0_freeze_blockers(book_ids)

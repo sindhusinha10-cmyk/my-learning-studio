@@ -124,30 +124,40 @@ def _merge_maps(existing, incoming):
 
 
 def _build_toc_nodes(rows):
-    nodes = []
-    by_key = {}
-    stack = []
+    # Group rows by book_id to process each book's TOC separately
+    from collections import defaultdict
+    rows_by_book = defaultdict(list)
     for row in rows:
-        while stack and stack[-1]['level'] >= row['level']:
-            stack.pop()
-        parent = stack[-1] if stack else None
-        parent_id = parent['node']['id'] if parent else ''
-        key = (row['book_id'], parent_id, _norm(row['title']), row['level'])
-        incoming = _source_map(row)
-        if key in by_key:
-            node = by_key[key]
-            _merge_maps(node['source_map'], incoming)
-            if incoming:
-                node['status'] = 'COVERED'
-        else:
-            node = dict(id=_node_id(row['book_id'], parent_id, row['title'], row['level']),
-                        parent_id=parent_id or None, level=row['level'], title=row['title'],
-                        order=0, book_id=row['book_id'], source_map=incoming,
-                        status='COVERED' if incoming else 'GAP', source=row['source'])
-            nodes.append(node)
-            by_key[key] = node
-        stack.append(dict(level=row['level'], node=node))
-    return nodes
+        rows_by_book[row['book_id']].append(row)
+    
+    all_nodes = []
+    by_key = {}
+    
+    for book_id, book_rows in rows_by_book.items():
+        nodes = []
+        stack = []
+        for row in book_rows:
+            while stack and stack[-1]['level'] >= row['level']:
+                stack.pop()
+            parent = stack[-1] if stack else None
+            parent_id = parent['node']['id'] if parent else ''
+            key = (row['book_id'], parent_id, _norm(row['title']), row['level'])
+            incoming = _source_map(row)
+            if key in by_key:
+                node = by_key[key]
+                _merge_maps(node['source_map'], incoming)
+                if incoming:
+                    node['status'] = 'COVERED'
+            else:
+                node = dict(id=_node_id(row['book_id'], parent_id, row['title'], row['level']),
+                            parent_id=parent_id or None, level=row['level'], title=row['title'],
+                            order=0, book_id=row['book_id'], source_map=incoming,
+                            status='COVERED' if incoming else 'GAP', source=row['source'])
+                nodes.append(node)
+                by_key[key] = node
+            stack.append(dict(level=row['level'], node=node))
+        all_nodes.extend(nodes)
+    return all_nodes
 
 
 def _legacy_nodes(legacy, start_order):

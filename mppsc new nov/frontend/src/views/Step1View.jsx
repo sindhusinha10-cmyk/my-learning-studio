@@ -1,16 +1,108 @@
 import React, { useState, useEffect, useContext, useMemo } from 'react';
 import {
   AlertTriangle, CheckCircle, GitMerge, RefreshCw, ShieldAlert,
-  Hammer, Download, ArrowRight, Search, ChevronRight, X
+  Hammer, Download, ArrowRight, Search, ChevronRight, X,
+  ChevronDown, FolderOpen, FileText, AlertCircle, Trash2,
+  Edit3, Eye, Layers, ClipboardList, FlaskConical, ShieldCheck,
+  MinusCircle, Info
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
 import { subjectFromPath } from '../lib/subjects.js';
 
+const STEP_STAGES = [
+  { key: 'build', label: 'Build TOC & Skeleton', desc: 'Extract book TOCs and map to syllabus skeleton' },
+  { key: 'merge', label: 'Merge TOC', desc: 'Consolidate per-book TOCs into unified skeleton' },
+  { key: 'validate', label: 'Validate & Test', desc: 'Run deterministic validation and unit tests' },
+  { key: 'accept', label: 'Owner Freeze TOC', desc: 'Explicit Owner acceptance (M4 gate)' },
+];
+
+const C1_CRITERIA = [
+  { id: 'C1-01', question: 'Does each mapped source have an identity tuple?', evidence_required: 'Source ID, file name, bytes, SHA-256, repository path' },
+  { id: 'C1-02', question: 'Is the edition or version recorded?', evidence_required: 'Title page or metadata observation, not an assumed reprint' },
+  { id: 'C1-03', question: 'Was the region actually readable?', evidence_required: 'Extraction method plus a rendered page sample' },
+  { id: 'C1-04', question: 'Are printed page and PDF sheet separate, observed fields?', evidence_required: 'Both locator values for every mapped region' },
+  { id: 'C1-05', question: 'Is region coverage complete for the assigned chapter?', evidence_required: 'Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN' },
+  { id: 'C1-06', question: 'Are source-derived topics separated from gap candidates?', evidence_required: 'Explicit kind on every topic' },
+  { id: 'C1-07', question: 'Are blockers classified with evidence?', evidence_required: 'BLOCKED_ENCRYPTED, BLOCKED_MISSING_CORPUS, OCR_PENDING with paths or attempts' },
+  { id: 'C1-08', question: 'Are unread regions disclosed?', evidence_required: 'Named regions and reason, not an empty list by default' },
+  { id: 'C1-09', question: 'Does the chapter agree with the candidate skeleton?', evidence_required: 'Diff or explicit proposal to Chief1' },
+  { id: 'C1-10', question: 'Do legacy references join to real files?', evidence_required: 'legacy_id_crosswalk_v2 join status and missing file names' },
+  { id: 'C1-11', question: 'Are Step 2 and Step 3 held?', evidence_required: 'HELD_STEP2 and HELD_STEP3 markers' },
+  { id: 'C1-12', question: 'Is the return free of invented facts and forbidden dashes?', evidence_required: 'Zero U+2013 and U+2014 in authored text; claims traced to a region' },
+];
+
+const STATUS_BADGE = {
+  PASS: { cls: 'badge-ok', icon: CheckCircle, label: 'PASS' },
+  FAIL: { cls: 'badge-error', icon: AlertTriangle, label: 'FAIL' },
+  BLOCKED: { cls: 'badge-warn', icon: ShieldAlert, label: 'BLOCKED' },
+  NOT_RUN: { cls: 'badge-warn', icon: MinusCircle, label: 'NOT RUN' },
+  PENDING: { cls: 'badge-warn', icon: AlertCircle, label: 'PENDING' },
+};
+
+function StatusBadge({ status }) {
+  const cfg = STATUS_BADGE[status] || STATUS_BADGE.PENDING;
+  const Icon = cfg.icon;
+  return (
+    <span className={`badge ${cfg.cls}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+      <Icon size={10} />
+      {cfg.label}
+    </span>
+  );
+}
+
+function ValidationBadge({ check }) {
+  return (
+    <div className="card-2" style={{ padding: 10, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--error)'}` }}>
+      <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase', marginBottom: 4 }}>{check.check}</div>
+      <div style={{ fontSize: 11, color: 'var(--muted)' }}>{check.detail}</div>
+      <StatusBadge status={check.ok ? 'PASS' : 'FAIL'} />
+    </div>
+  );
+}
+
+function TestBadge({ test }) {
+  return (
+    <div className="card-2" style={{ padding: 10, fontSize: 12, borderLeft: `4px solid ${test.ok ? 'var(--success)' : 'var(--error)'}` }}>
+      <div style={{ fontWeight: 600, fontSize: 11 }}>{test.file}</div>
+      <div style={{ fontSize: 11, marginTop: 2, color: test.ok ? 'var(--success)' : 'var(--error)' }}>
+        {test.ok ? 'PASSED' : `FAILED: ${test.error || test.stderr?.slice(0, 100) || 'unknown error'}`}
+      </div>
+    </div>
+  );
+}
+
+function ReportBadge({ kind, report, onClick }) {
+  const STATUS_STYLE = {
+    PASSED: { cls: 'badge-ok', text: 'PASSED', Icon: CheckCircle },
+    ACCEPTED: { cls: 'badge-ok', text: 'ACCEPTED', Icon: CheckCircle },
+    FAILED: { cls: 'badge-error', text: 'FAILED', Icon: AlertTriangle },
+    MISSING: { cls: 'badge-warn', text: 'NOT RUN', Icon: MinusCircle },
+    READY: { cls: 'badge-warn', text: 'AWAITING REPORTS', Icon: MinusCircle },
+    NOT_TRACKED: { cls: '', text: 'NOT TRACKED', Icon: MinusCircle },
+    LOCKED: { cls: '', text: 'LOCKED', Icon: AlertCircle },
+  };
+  const style = STATUS_STYLE[report?.status] || STATUS_STYLE.NOT_TRACKED;
+  const Icon = style.Icon;
+  const detail = report?.counts
+    ? ` (${report.counts.passed || 0}/${report.counts.total || 0})`
+    : '';
+  return (
+    <button type="button" className="btn" onClick={onClick} style={{ padding: '5px 10px', fontSize: 12, gap: 6 }}>
+      <Icon size={13} />
+      <span style={{ fontWeight: 600 }}>{kind.label.replace(' Report', '')}</span>
+      <span className={'badge ' + style.cls} style={{ fontSize: 10 }}>
+        <Icon size={10} /> {style.text}{detail}
+      </span>
+    </button>
+  );
+}
+
 export default function Step1View() {
   const ctx = useContext(ApiContext);
   const setActiveTab = ctx?.setActiveTab;
   const aiInfo = ctx?.aiInfo;
+  const selectedSubject = ctx?.selectedSubject || null;
 
   const [data, setData] = useState(null);
   const [acceptance, setAcceptance] = useState(null);
@@ -25,37 +117,16 @@ export default function Step1View() {
   const [testing, setTesting] = useState(null);
   const [validating, setValidating] = useState(false);
   const [testingStep1, setTestingStep1] = useState(false);
-  const [c1Done, setC1Done] = useState(new Set());
   const [nodeSearch, setNodeSearch] = useState('');
-
-  const C1_ITEMS = [
-    { id: 'C1-01', text: 'Source PDFs ingested in Step 0' },
-    { id: 'C1-02', text: 'TOC extracted for every book' },
-    { id: 'C1-03', text: 'Skeleton nodes mapped to the syllabus' },
-    { id: 'C1-04', text: 'Uncovered skeleton gaps identified' },
-    { id: 'C1-05', text: 'Review packet exported' },
-    { id: 'C1-06', text: 'Nodes checked for conflicts' },
-    { id: 'C1-07', text: 'Claims extracted per node' },
-    { id: 'C1-08', text: 'Deterministic (AI-free) build verified' },
-    { id: 'C1-09', text: 'Coverage targets met' },
-    { id: 'C1-10', text: 'TOC merged into consolidated skeleton' },
-    { id: 'C1-11', text: 'Owner / reviewer name entered' },
-    { id: 'C1-12', text: 'TOC explicitly accepted (M4 freeze gate)' },
-  ];
-
-  const toggleC1 = (id) => {
-    const next = new Set(c1Done);
-    if (next.has(id)) next.delete(id); else next.add(id);
-    setC1Done(next);
-  };
-
-  const c1DoneCount = C1_ITEMS.filter((i) => c1Done.has(i.id)).length;
+  const [activeTab, setActiveTabLocal] = useState('toc'); // 'toc' | 'blockers' | 'checklist'
+  const [showOptions, setShowOptions] = useState(false);
 
   const load = async () => {
     setLoading(true);
     try {
+      const subjectParam = selectedSubject ? `?subject=${selectedSubject}` : '';
       const [st, acc] = await Promise.all([
-        api.get('/api/step1/state'),
+        api.get(`/api/step1/state${subjectParam}`),
         api.get('/api/step1/acceptance-status').catch(() => null),
       ]);
       setData(st);
@@ -67,16 +138,15 @@ export default function Step1View() {
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [selectedSubject]);
 
   const blockers = data?.blockers || [];
   const p0Blockers = blockers.filter((b) => b && b.code === 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY');
+  const supersededBooks = blockers.filter((b) => b && b.code === 'P0_ENCRYPTED_SUPERSEDED_BY_UNLOCKED');
   const isAccepted = Boolean(acceptance?.is_accepted || acceptance?.acceptance_status === 'ACCEPTED_M4');
   const books = data?.books || [];
-  // Only books routed to the selected subject are offered here.
-  const subjectScope = ctx?.selectedSubject || null;
-  const scopedBooks = subjectScope
-    ? books.filter((b) => subjectFromPath(b.book_id || b.relative_path || b.title || '') === subjectScope)
+  const scopedBooks = selectedSubject
+    ? books.filter((b) => subjectFromPath(b.relative_path || b.title || '') === selectedSubject)
     : books;
   const nodes = data?.nodes || [];
   const gaps = data?.gaps || [];
@@ -89,6 +159,19 @@ export default function Step1View() {
     if (!q) return nodes;
     return nodes.filter((n) => `${n.id || ''} ${n.title || ''}`.toLowerCase().includes(q));
   }, [nodes, nodeSearch]);
+
+  // Build tree structure for TOC accordion
+  const nodeTree = useMemo(() => {
+    const roots = filteredNodes.filter((n) => !n.parent_id || n.level === 1);
+    const childrenMap = {};
+    filteredNodes.forEach((n) => {
+      if (n.parent_id) {
+        if (!childrenMap[n.parent_id]) childrenMap[n.parent_id] = [];
+        childrenMap[n.parent_id].push(n);
+      }
+    });
+    return roots.map((root) => ({ ...root, children: childrenMap[root.id] || [] }));
+  }, [filteredNodes]);
 
   const runBuild = async () => {
     setLoading(true);
@@ -108,10 +191,7 @@ export default function Step1View() {
       setData(st);
       const acc = await api.get('/api/step1/acceptance-status').catch(() => null);
       setAcceptance(acc);
-      setBanner({
-        type: 'ok',
-        text: `Built Step 1 skeleton: ${st.nodes?.length || 0} nodes, ${st.gaps?.length || 0} gap(s).`,
-      });
+      setBanner({ type: 'ok', text: `Built Step 1 skeleton: ${st.nodes?.length || 0} nodes, ${st.gaps?.length || 0} gap(s).` });
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
@@ -152,12 +232,11 @@ export default function Step1View() {
     setValidating(true);
     setBanner(null);
     try {
-      const report = await api.post('/api/step1/validate', {});
+      const subjectParam = selectedSubject ? `?subject=${selectedSubject}` : '';
+      const report = await api.post(`/api/step1/validate${subjectParam}`, {});
       setValidation(report);
-      setBanner({
-        type: report.ok ? 'ok' : 'warn',
-        text: `Step 1 validation ${report.ok ? 'passed' : 'failed'} (${report.checks?.length || 0} checks).`,
-      });
+      setBanner({ type: report.ok ? 'ok' : 'warn', text: `Step 1 validation ${report.ok ? 'passed' : 'failed'} (${report.checks?.length || 0} checks).` });
+      await load();
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
@@ -169,12 +248,11 @@ export default function Step1View() {
     setTestingStep1(true);
     setBanner(null);
     try {
-      const report = await api.post('/api/step1/test', {});
+      const subjectParam = selectedSubject ? `?subject=${selectedSubject}` : '';
+      const report = await api.post(`/api/step1/test${subjectParam}`, {});
       setTesting(report);
-      setBanner({
-        type: report.ok ? 'ok' : 'warn',
-        text: `Step 1 tests ${report.ok ? 'passed' : 'failed'} (${report.tests?.length || 0} test files).`,
-      });
+      setBanner({ type: report.ok ? 'ok' : 'warn', text: `Step 1 tests ${report.ok ? 'passed' : 'failed'} (${report.tests?.length || 0} test files).` });
+      await load();
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
@@ -206,23 +284,29 @@ export default function Step1View() {
     }
   };
 
+  const currentStageIndex = isAccepted ? 3 : (validation?.ok && testing?.ok ? 3 : (data?.has_skeleton ? (data?.toc?.consolidated_id ? 2 : 1) : 0));
+
   return (
-    <section>
+    <section style={{ fontFamily: 'inherit' }}>
       <StepGateBar step="step1" />
-      <div className="page-head">
+      <div className="page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div>
-          <div className="eyebrow">Step 1 · TOC Extraction, Merge &amp; M4 Freeze Gate</div>
-          <h2 style={{ margin: '6px 0 4px', fontSize: 24, fontWeight: 700 }}>TOC &amp; Master Skeleton Builder</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            Extract book TOCs, map them to the syllabus skeleton, export the review packet, and explicitly freeze TOC acceptance for Step 2.
+          <div className="eyebrow" style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--muted)', marginBottom: 6 }}>
+            Step 1 \u00B7 TOC Extraction, Merge & M4 Freeze Gate
+          </div>
+          <h2 style={{ margin: '6px 0 4px', fontSize: 24, fontWeight: 700, color: 'var(--text)' }}>
+            TOC & Master Skeleton Builder
+          </h2>
+          <p className="muted" style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>
+            Extract book TOCs, map them to the syllabus skeleton, validate, and explicitly freeze TOC acceptance for Step 2.
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button type="button" className="btn" onClick={load} disabled={loading}>
+          <button type="button" className="btn" onClick={load} disabled={loading} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <RefreshCw size={14} /> Refresh
           </button>
           {isAccepted && setActiveTab && (
-            <button type="button" className="btn btn-success" onClick={() => setActiveTab('step2')}>
+            <button type="button" className="btn btn-success" onClick={() => setActiveTab('step2')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               Proceed to Step 2 <ArrowRight size={14} />
             </button>
           )}
@@ -230,7 +314,7 @@ export default function Step1View() {
       </div>
 
       {banner && (
-        <div className={`alert alert-${banner.type}`} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className={`alert alert-${banner.type}`} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, padding: 12, borderRadius: 8, background: `var(--${banner.type === 'error' ? 'destructive' : banner.type === 'warn' ? 'warning' : 'success'})`, color: 'var(--background)' }}>
           <span>{banner.text}</span>
           <button type="button" onClick={() => setBanner(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }} aria-label="Dismiss">
             <X size={15} />
@@ -238,327 +322,470 @@ export default function Step1View() {
         </div>
       )}
 
+      {/* 4-Stage Workflow Stepper */}
+      <div className="card" style={{ padding: 16, marginBottom: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12 }}>
+          <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--text)' }}>Workflow:</div>
+          {STEP_STAGES.map((stage, idx) => (
+            <React.Fragment key={stage.key}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, opacity: idx <= currentStageIndex ? 1 : 0.5 }}>
+                <div style={{
+                  width: 28, height: 28, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: 12, fontWeight: 700,
+                  background: idx < currentStageIndex ? 'var(--success)' : idx === currentStageIndex ? 'var(--accent)' : 'var(--border)',
+                  color: idx < currentStageIndex ? 'var(--success-foreground)' : idx === currentStageIndex ? 'var(--accent-foreground)' : 'var(--muted)',
+                  border: idx === currentStageIndex ? '2px solid var(--accent)' : 'none',
+                }}>
+                  {idx < currentStageIndex ? <CheckCircle size={14} /> : idx + 1}
+                </div>
+                <div style={{ fontSize: 11, color: idx <= currentStageIndex ? 'var(--text)' : 'var(--muted)' }}>
+                  <div style={{ fontWeight: 600 }}>{stage.label}</div>
+                  <div style={{ fontSize: 10, color: 'var(--muted)' }}>{stage.desc}</div>
+                </div>
+              </div>
+              {idx < STEP_STAGES.length - 1 && <ChevronRight size={14} style={{ color: 'var(--border)' }} />}
+            </React.Fragment>
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <button type="button" className={`btn ${currentStageIndex === 0 ? 'btn-primary' : ''}`} onClick={runBuild} disabled={loading || books.length === 0} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Hammer size={14} /> Build Skeleton
+          </button>
+          <button type="button" className={`btn ${currentStageIndex === 1 ? 'btn-primary' : ''}`} onClick={merge} disabled={loading || nodes.length === 0} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <GitMerge size={14} /> Merge TOC
+          </button>
+          <button type="button" className="btn" onClick={() => setShowOptions(!showOptions)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
+            <ChevronDown size={14} /> Options
+          </button>
+        </div>
+        {showOptions && (
+          <div className="card" style={{ padding: 12, marginTop: 12, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8 }}>
+            <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
+              <div>
+                <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>Export Packet</label>
+                <button type="button" className="btn" onClick={exportPacket} disabled={loading || !data?.has_skeleton} style={{ width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                  <Download size={14} /> Export Review Packet
+                </button>
+              </div>
+              <div>
+                <label style={{ fontSize: 12, fontWeight: 600, marginBottom: 4, display: 'block' }}>AI Model</label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, cursor: 'pointer' }}>
+                  <input type="checkbox" checked={includeAi} onChange={(e) => setIncludeAi(e.target.checked)} />
+                  Include free AI skeleton refinement
+                </label>
+              </div>
+              {includeAi && (
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <select className="field" value={model} onChange={(e) => setModel(e.target.value)} style={{ width: '100%' }}>
+                    <option value="">Auto-select verified free model</option>
+                    {availableModels.map((m) => (
+                      <option key={m.id || m.model} value={m.id || m.model}>{m.label || m.id || m.model}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* P0 Freeze Gate Alert */}
       {p0Blockers.length > 0 && (
-        <div className="alert alert-warn" style={{ padding: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, marginBottom: 6 }}>
+        <div className="alert alert-warn" style={{ padding: 14, marginBottom: 16, background: 'var(--warning)', color: 'var(--warning-foreground)', borderRadius: 8, border: '1px solid var(--border)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, marginBottom: 8 }}>
             <ShieldAlert size={16} /> P0 Freeze Blocker Active
           </div>
           {p0Blockers.map((b, i) => (
-            <div key={i} style={{ fontSize: 13, marginBottom: 4 }}>
-              <strong>{b.filename}</strong> ({b.book_id}) · {b.status}/{b.detail}: {b.message}
+            <div key={i} style={{ fontSize: 13, marginBottom: 6, padding: 8, background: 'rgba(0,0,0,0.05)', borderRadius: 6 }}>
+              <strong>{b.filename}</strong> ({b.book_id}) \u00B7 {b.status}/{b.detail}: {b.message}
             </div>
           ))}
-          <div className="muted" style={{ fontSize: 12 }}>
+          <div style={{ fontSize: 12, opacity: 0.9, marginTop: 8 }}>
             TOC acceptance remains blocked until an authorized decrypted copy replaces encrypted P0 books.
           </div>
         </div>
       )}
 
-      {/* Status & Actions */}
-      <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', marginBottom: 16 }}>
-        <div className="card" style={{ padding: 16 }}>
-          <div className="muted" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Workflow Status</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
-            <span className={`badge ${isAccepted ? 'badge-ok' : 'badge-warn'}`} style={{ fontSize: 12 }}>
-              {isAccepted ? 'ACCEPTED_M4 · Step 2 Unlocked' : (acceptance?.acceptance_status || data?.acceptance_status || 'PENDING_M4_REVIEW')}
-            </span>
+      {/* Superseded Books Notice */}
+      {supersededBooks.length > 0 && (
+        <div className="alert" style={{ padding: 12, marginBottom: 16, background: 'var(--info)', color: 'var(--info-foreground)', borderRadius: 8, border: '1px solid var(--border)' }}>
+          <div style={{ fontWeight: 600, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Info size={14} /> Superseded Books (non-blocking)
           </div>
-          <div className="muted" style={{ fontSize: 12, marginTop: 8 }}>
-            {scopedBooks.length} Step-0 book(s) ready in this subject · {nodes.length} skeleton node(s) · {gaps.length} gap(s) ·{' '}
-            Coverage: {coverage.nodes_covered ?? 0}/{coverage.nodes_total ?? nodes.length}
-          </div>
-          {acceptance?.accepted_by && (
-            <div style={{ fontSize: 12, marginTop: 6, color: 'var(--success)' }}>
-              Accepted by <strong>{acceptance.accepted_by}</strong> on {acceptance.accepted_at}
+          {supersededBooks.map((b, i) => (
+            <div key={i} style={{ fontSize: 12, marginBottom: 4 }}>
+              <strong>{b.filename}</strong> replaced by unlocked copy {b.superseded_by} in Step 0.
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* 3-Tab Content Area */}
+      <div className="card" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
+        {/* Tab Navigation */}
+        <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', background: 'var(--card)' }}>
+          {[
+            { key: 'toc', label: 'Syllabus & Book TOC Tree', icon: Layers },
+            { key: 'blockers', label: `Blockers & Gaps (${p0Blockers.length + gaps.length})`, icon: AlertCircle },
+            { key: 'checklist', label: 'Checklist (C1-01\u2013C1-12) & QA', icon: ClipboardList },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTabLocal(tab.key)}
+              style={{
+                padding: '10px 16px',
+                border: 'none',
+                background: activeTab === tab.key ? 'var(--surface)' : 'transparent',
+                color: activeTab === tab.key ? 'var(--accent)' : 'var(--muted)',
+                fontWeight: activeTab === tab.key ? 600 : 400,
+                fontSize: 12,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                borderBottom: activeTab === tab.key ? '2px solid var(--accent)' : 'none',
+                marginBottom: '-1px',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              <tab.icon size={14} /> {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Tab Panels */}
+        <div style={{ padding: 16, maxHeight: '70vh', overflow: 'auto' }}>
+
+          {/* Tab 1: Syllabus & Book TOC Tree */}
+          {activeTab === 'toc' && (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Table of Contents: Topics & Subtopics</h3>
+                  <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
+                    {filteredNodes.length} / {nodes.length} nodes \u00B7 Extracted from Markdown books & syllabus outline, indented by Topic / Subtopic level.
+                  </div>
+                </div>
+                <div style={{ position: 'relative', flexShrink: 0 }}>
+                  <Search size={14} style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)' }} />
+                  <input
+                    type="search"
+                    className="field"
+                    value={nodeSearch}
+                    onChange={(e) => setNodeSearch(e.target.value)}
+                    placeholder="Search topic or subtopic..."
+                    style={{ paddingLeft: 28, width: 260, fontSize: 12 }}
+                  />
+                </div>
+              </div>
+              {nodes.length === 0 ? (
+                <div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)' }}>
+                  {books.length === 0 ? (
+                    'Complete at least one book extraction in Step 0 first, then return here to build the TOC.'
+                  ) : (
+                    'Click \u201CBuild Skeleton\u201D above to extract TOC headings and generate syllabus topics.'
+                  )}
+                </div>
+              ) : (
+                <div style={{ display: 'grid', gap: 4 }}>
+                  {nodeTree.map((root, idx) => (
+                    <NodeAccordion key={root.id || idx} node={root} depth={0} allNodes={nodeTree} />
+                  ))}
+                </div>
+              )}
             </div>
           )}
-        </div>
 
-        {/* Step 1 Build Controls */}
-        <div className="card" style={{ padding: 16 }}>
-          <div style={{ fontWeight: 600, marginBottom: 8 }}>1. Build TOC &amp; Skeleton</div>
-          <div style={{ display: 'grid', gap: 8 }}>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <select className="field" value={selectedBookId} onChange={(e) => setSelectedBookId(e.target.value)} style={{ flex: 1, minWidth: 160 }}>
-                <option value="">All completed Step-0 books ({scopedBooks.length})</option>
-                {scopedBooks.map((b) => (
-                  <option key={b.book_id} value={b.book_id}>{b.title || b.book_id}</option>
-                ))}
-              </select>
+          {/* Tab 2: Blockers & Uncovered Gaps */}
+          {activeTab === 'blockers' && (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Blockers & Uncovered Gaps</h3>
+                <span className="badge badge-warn">{p0Blockers.length + supersededBooks.length + gaps.length} items</span>
+              </div>
+              {p0Blockers.length > 0 && (
+                <div style={{ marginBottom: 16 }}>
+                  <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 8, color: 'var(--destructive)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <ShieldAlert size={14} /> Active P0 Blockers ({p0Blockers.length})
+                  </div>
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    {p0Blockers.map((b, i) => (
+                      <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--destructive)', fontSize: 12 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                          <div style={{ flex: 1 }}>
+                            <div style={{ fontWeight: 600, marginBottom: 4 }}>{b.filename} ({b.book_id})</div>
+                            <div style={{ color: 'var(--muted)', fontSize: 11 }}>{b.status} / {b.detail}</div>
+                            <div style={{ marginTop: 6, fontSize: 11 }}>{b.message}</div>
+                          </div>
+                          <StatusBadge status="BLOCKED" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {supersededBooks.length > 0 && (
+                <div style={{ marginBottom: 16 }}>
+                  <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 8, color: 'var(--info)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Info size={14} /> Superseded / Non-Blocking Notices ({supersededBooks.length})
+                  </div>
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    {supersededBooks.map((b, i) => (
+                      <div key={i} className="card-2" style={{ padding: 10, borderLeft: '4px solid var(--info)', fontSize: 12 }}>
+                        <div style={{ fontWeight: 600, marginBottom: 2 }}>{b.filename} \u2192 replaced by unlocked copy {b.superseded_by}</div>
+                        <div style={{ color: 'var(--muted)', fontSize: 11 }}>{b.detail}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {gaps.length > 0 && (
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: 13, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <FileText size={14} /> Uncovered Skeleton Gaps ({gaps.length})
+                  </div>
+                  <div style={{ display: 'grid', gap: 6, maxHeight: 300, overflow: 'auto' }}>
+                    {gaps.map((g, i) => (
+                      <div key={i} className="card-2" style={{ padding: 10, fontSize: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontWeight: 500 }}>{g.detail || g.title || g.reason || 'Uncovered section'}</div>
+                          <div className="muted" style={{ fontSize: 11 }}>{g.kind || 'GAP'} \u00B7 {g.book_id || 'no book'} \u00B7 sheet: {g.sheet ?? 'N/A'}</div>
+                        </div>
+                        <StatusBadge status={g.kind === 'BLOCKER' ? 'BLOCKED' : 'PENDING'} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {(p0Blockers.length === 0 && supersededBooks.length === 0 && gaps.length === 0) && (
+                <div style={{ padding: 24, textAlign: 'center', color: 'var(--muted)' }}>
+                  <CheckCircle size={32} style={{ color: 'var(--success)', marginBottom: 8 }} />
+                  <div style={{ fontWeight: 600, marginBottom: 4 }}>No blockers or gaps</div>
+                  <div className="muted" style={{ fontSize: 12 }}>All skeleton nodes are covered or documented.</div>
+                </div>
+              )}
             </div>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
-              <input type="checkbox" checked={includeAi} onChange={(e) => setIncludeAi(e.target.checked)} />
-              Include free AI skeleton refinement pass
-            </label>
-            {includeAi && (
-              <select className="field" value={model} onChange={(e) => setModel(e.target.value)}>
-                <option value="">Auto-select verified free model</option>
-                {availableModels.map((m) => (
-                  <option key={m.id || m.model} value={m.id || m.model}>{m.label || m.id || m.model}</option>
-                ))}
-              </select>
-            )}
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button type="button" className="btn btn-primary" onClick={runBuild} disabled={loading || books.length === 0}>
-                <Hammer size={14} /> Build Skeleton
-              </button>
-              <button type="button" className="btn" onClick={merge} disabled={loading || nodes.length === 0}>
-                <GitMerge size={14} /> Merge TOC
-              </button>
-              <button type="button" className="btn" onClick={exportPacket} disabled={loading || !data?.has_skeleton}>
-                <Download size={14} /> Export Packet
-              </button>
-              <button type="button" className="btn" onClick={runValidate} disabled={loading || validating}>
-                <RefreshCw size={14} /> Validate
-              </button>
-              <button type="button" className="btn" onClick={runTest} disabled={loading || testingStep1}>
-                <CheckCircle size={14} /> Test
-              </button>
-              <a href="/api/reports/html?step=step1" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 1 Allure Report</a>
-            </div>
-          </div>
-        </div>
+          )}
 
-        {/* Owner Acceptance Gate */}
-        <div className="card" style={{ padding: 16 }}>
-          <div style={{ fontWeight: 600, marginBottom: 8 }}>2. Explicit Owner Freeze Acceptance</div>
-          <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
-            Inspect nodes, gaps, and exported coverage before freezing. Never auto-accepted.
-          </div>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <input
-              type="text"
-              className="field"
-              value={acceptedBy}
-              onChange={(e) => setAcceptedBy(e.target.value)}
-              placeholder="Reviewer name"
-              style={{ flex: 1, minWidth: 120 }}
-            />
-            <button
-              type="button"
-              className="btn btn-success"
-              onClick={accept}
-              disabled={loading || p0Blockers.length > 0 || !acceptance?.has_consolidated}
-              title={!acceptance?.has_consolidated ? 'Run Build or Merge TOC first' : p0Blockers.length ? p0Blockers[0].message : 'Freeze consolidated TOC'}
-            >
-              <CheckCircle size={14} /> Accept TOC
-            </button>
-          </div>
+          {/* Tab 3: Checklist & QA Reports */}
+          {activeTab === 'checklist' && (
+            <div>
+              {/* C1 Checklist */}
+              <div style={{ marginBottom: 20 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8, flexWrap: 'wrap' }}>
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Step 1 Checklist (C1-01 to C1-12)</h3>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    {data?.c1_checklist && (() => {
+                      const backendList = data.c1_checklist;
+                      const passCount = backendList.filter((c) => String(c.status || c.verdict || '').toUpperCase() === 'PASS').length;
+                      const totalCount = backendList.length;
+                      const badgeCls = passCount === totalCount ? 'badge-ok' : 'badge-warn';
+                      return <span className={`badge ${badgeCls}`} style={{ fontSize: 11 }}>{passCount} / {totalCount} PASS</span>;
+                    })()}
+                  </div>
+                </div>
+                {data?.c1_checklist && data.c1_checklist.length > 0 ? (
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    {data.c1_checklist.map((item) => {
+                      const st = String(item.status || item.verdict || 'PENDING').toUpperCase();
+                      const cfg = STATUS_BADGE[st] || STATUS_BADGE.PENDING;
+                      const Icon = cfg.icon;
+                      return (
+                        <div key={item.id} className="card-2" style={{ padding: 10, fontSize: 12, display: 'flex', flexDirection: 'column', gap: 6, borderLeft: `4px solid ${st === 'PASS' ? 'var(--success)' : st === 'FAIL' || st === 'BLOCKED' ? 'var(--error)' : 'var(--warning)'}` }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0 }}>
+                              <strong style={{ fontSize: 12 }}>{item.id}</strong>
+                              <span style={{ fontWeight: 500, color: 'var(--text)' }}>{item.label || item.question || ''}</span>
+                            </div>
+                            <StatusBadge status={st} />
+                          </div>
+                          {(item.detail || item.reason || item.evidence) && (
+                            <div style={{ color: 'var(--muted)', fontSize: 11, lineHeight: 1.5 }}>{item.detail || item.reason || item.evidence}</div>
+                          )}
+                          {item.evidence_required && (
+                            <div style={{ color: 'var(--muted)', fontSize: 10, fontStyle: 'italic' }}>Required: {item.evidence_required}</div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="muted" style={{ textAlign: 'center', padding: 16 }}>Run validation to populate checklist from backend.</div>
+                )}
+              </div>
+
+              {/* Validation & Testing Reports */}
+              {(validation || testing) && (
+                <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8, flexWrap: 'wrap' }}>
+                    <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Validation & Testing Report</h3>
+                    <span className={`badge ${(validation?.ok && testing?.ok) ? 'badge-ok' : 'badge-warn'}`}>
+                      {(validation?.ok ? 'Validation Passed' : 'Validation Failed')} \u00B7 {(testing?.ok ? 'Tests Passed' : 'Tests Failed')}
+                    </span>
+                  </div>
+                  {validation && (
+                    <div style={{ marginBottom: 12, padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
+                      <div style={{ fontWeight: 600, marginBottom: 8, fontSize: 12 }}>Validation Results ({validation.checks?.length || 0} checks)</div>
+                      <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+                        {validation.checks?.map((check, i) => (
+                          <ValidationBadge key={i} check={check} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {testing && (
+                    <div style={{ padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
+                      <div style={{ fontWeight: 600, marginBottom: 8, fontSize: 12 }}>Test Results ({testing.tests?.length || 0} test files)</div>
+                      <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+                        {testing.tests?.map((test, i) => (
+                          <TestBadge key={i} test={test} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+                    <a href="/api/reports/html?step=step1" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <Eye size={14} /> Open Step 1 Allure Report
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {/* Per-Subject Step Status */}
+              <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
+                <h3 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 600 }}>Step 1 Readiness Summary</h3>
+                <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+                  <ReadinessItem label="C1-01\u2013C1-12" value={data?.c1_checklist ? (() => {
+                    const list = data.c1_checklist;
+                    const passed = list.filter(c => String(c.status || c.verdict || '').toUpperCase() === 'PASS').length;
+                    return passed === list.length ? 'All PASS' : `${passed}/${list.length} PASS`;
+                  })() : 'Not run'} status={data?.c1_checklist && data.c1_checklist.every(c => String(c.status || c.verdict || '').toUpperCase() === 'PASS') ? 'pass' : 'warn'} />
+                  <ReadinessItem label="Step 1 Tests" value={testing?.ok ? 'PASSED' : testing ? 'FAILED' : 'Not run'} status={testing?.ok ? 'pass' : testing ? 'fail' : 'warn'} />
+                  <ReadinessItem label="Consolidated TOC" value={data?.toc?.consolidated_id ? `Merged (#${data.toc.consolidated_id})` : 'Not merged'} status={data?.toc?.consolidated_id ? 'pass' : 'warn'} />
+                  <ReadinessItem label="P0 Blockers" value={p0Blockers.length === 0 ? 'Clear' : `${p0Blockers.length} active`} status={p0Blockers.length === 0 ? 'pass' : 'fail'} />
+                </div>
+              </div>
+            </div>
+          )}
+
+        </div>
+      </div>
+
+      {/* Owner Freeze Gate Card */}
+      <div className="card" style={{ padding: 16, marginTop: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+          <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Owner Freeze Gate \u2014 Accept TOC & Unlock Step 2</h3>
+          <span className={`badge ${isAccepted ? 'badge-ok' : p0Blockers.length ? 'badge-error' : 'badge-warn'}`}>
+            {isAccepted ? 'ACCEPTED_M4' : p0Blockers.length ? 'BLOCKED' : 'PENDING'}
+          </span>
+        </div>
+        <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', marginBottom: 12 }}>
+          <ReadinessItem label="P0 Blockers Clear" value={p0Blockers.length === 0 ? 'Yes' : `No (${p0Blockers.length} active)`} status={p0Blockers.length === 0 ? 'pass' : 'fail'} />
+          <ReadinessItem label="Consolidated TOC Merged" value={data?.toc?.consolidated_id ? 'Yes' : 'No'} status={data?.toc?.consolidated_id ? 'pass' : 'warn'} />
+          <ReadinessItem label="Validation & Tests Passed" value={(validation?.ok && testing?.ok) ? 'Yes' : 'No'} status={(validation?.ok && testing?.ok) ? 'pass' : 'warn'} />
+        </div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          <input
+            type="text"
+            className="field"
+            value={acceptedBy}
+            onChange={(e) => setAcceptedBy(e.target.value)}
+            placeholder="Reviewer name"
+            style={{ flex: 1, minWidth: 160, fontSize: 13 }}
+          />
+          <button
+            type="button"
+            className="btn btn-success"
+            onClick={accept}
+            disabled={loading || p0Blockers.length > 0 || !data?.toc?.consolidated_id || !(validation?.ok && testing?.ok)}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}
+            title={!data?.toc?.consolidated_id ? 'Run Build or Merge TOC first' : p0Blockers.length ? p0Blockers[0].message : !(validation?.ok && testing?.ok) ? 'Validation & Tests must pass' : 'Freeze consolidated TOC'}
+          >
+            <CheckCircle size={14} /> Accept TOC
+          </button>
+        </div>
+        <div className="muted" style={{ fontSize: 11, marginTop: 8 }}>
+          Never auto-accepted. Explicit Owner sign-off required. This action writes the Step 2 handoff and unlocks Evidence & Placement.
         </div>
       </div>
 
       {/* Packet downloads */}
       {packetFiles.length > 0 && (
-        <div className="card" style={{ padding: 14, marginBottom: 16 }}>
-          <div style={{ fontWeight: 600, marginBottom: 8 }}>Exported Review Packet ({data?.export?.export_dir || 'runtime/step1/export'})</div>
+        <div className="card" style={{ padding: 14, marginTop: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
+          <div style={{ fontWeight: 600, marginBottom: 10 }}>Exported Review Packet ({data?.export?.export_dir || 'runtime/step1/export'})</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {packetFiles.map((f) => (
-              <a key={f.name} className="btn" href={f.url} download={f.name} style={{ textDecoration: 'none', fontSize: 12 }}>
+              <a key={f.name} className="btn" href={f.url} download={f.name} style={{ textDecoration: 'none', fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <Download size={13} /> {f.name} ({f.bytes} B)
               </a>
             ))}
           </div>
         </div>
       )}
+    </section>
+  );
+}
 
-      {/* Blockers & Gaps */}
-      {(blockers.length > 0 || gaps.length > 0) && (
-        <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', marginBottom: 16 }}>
-          {blockers.length > 0 && (
-            <div className="card" style={{ padding: 14 }}>
-              <h3 style={{ marginTop: 0, fontSize: 15 }}>Blockers ({blockers.length})</h3>
-              <div style={{ display: 'grid', gap: 8 }}>
-                {blockers.map((b, i) => (
-                  <div key={i} className="card-2" style={{ padding: 10, fontSize: 12 }}>
-                    <AlertTriangle size={13} style={{ verticalAlign: 'middle', color: 'var(--warn)', marginRight: 6 }} />
-                    <strong>{b.code || 'BLOCKER'}</strong>{b.book_id ? ` [${b.book_id}]` : ''}: {b.message || b.detail}
-                  </div>
-                ))}
-              </div>
-            </div>
+function NodeAccordion({ node, depth, allNodes }) {
+  const [open, setOpen] = useState(depth === 0);
+  const children = allNodes.find(n => n.id === node.id)?.children || [];
+
+  return (
+    <div style={{ marginLeft: Math.min(48, depth * 20) }}>
+      <div
+        className="card-2"
+        style={{
+          padding: '8px 12px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 10,
+          borderLeft: depth === 0 ? '3px solid var(--accent)' : '3px solid var(--accent-2)',
+          cursor: children.length ? 'pointer' : 'default',
+        }}
+        onClick={() => children.length && setOpen(!open)}
+      >
+        <div style={{ minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, flex: 1 }}>
+          {children.length && (
+            <ChevronRight size={12} style={{ color: 'var(--muted)', transition: 'transform 0.15s', transform: open ? 'rotate(90deg)' : 'rotate(0deg)' }} />
           )}
-          {gaps.length > 0 && (
-            <div className="card" style={{ padding: 14 }}>
-              <h3 style={{ marginTop: 0, fontSize: 15 }}>Uncovered Skeleton Gaps ({gaps.length})</h3>
-              <div style={{ maxHeight: 240, overflow: 'auto', display: 'grid', gap: 6 }}>
-                {gaps.map((g, i) => (
-                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                    <span>{g.detail || g.title || g.reason || 'Uncovered section'}</span>
-                    <span className="badge badge-warn" style={{ fontSize: 10, flexShrink: 0 }}>{g.kind || 'GAP'}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-        )}
-      {/* Human-Readable Topic & Subtopic TOC */}
-      <div className="card" style={{ padding: 16 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
-          <div>
-            <h3 style={{ margin: 0, fontSize: 16 }}>Table of Contents: Topics &amp; Subtopics ({filteredNodes.length} / {nodes.length})</h3>
-            <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
-              Extracted headings from your Markdown books and syllabus outline, indented by Topic / Subtopic level.
-            </div>
+          {!children.length && <span style={{ width: 20 }} />}
+          <div style={{ fontSize: depth === 0 ? 13.5 : 12.5, fontWeight: depth === 0 ? 700 : 500, color: 'var(--text)' }}>
+            {node.title || node.id}
           </div>
-          <div style={{ position: 'relative' }}>
-            <Search size={14} style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)' }} />
-            <input
-              type="search"
-              className="field"
-              value={nodeSearch}
-              onChange={(e) => setNodeSearch(e.target.value)}
-              placeholder="Search topic or subtopic..."
-              style={{ paddingLeft: 28, width: 240 }}
-            />
+          <div className="muted" style={{ fontSize: 11 }}>
+            {depth === 0 ? 'Main Topic' : `Subtopic (Level ${node.level || 1})`} \u00B7 {(node.source_map || []).length > 0 ? `${(node.source_map || []).length} MD source section(s)` : 'No MD page range mapped'}
           </div>
         </div>
-        {nodes.length === 0 ? (
-          <p className="muted" style={{ margin: 0 }}>
-            {books.length === 0
-              ? 'Complete at least one book extraction in Step 0 first, then return here to build the TOC.'
-              : 'Click "Build Skeleton" above to extract TOC headings and generate syllabus topics.'}
-          </p>
-        ) : (
-          <div style={{ maxHeight: 460, overflow: 'auto', display: 'grid', gap: 6 }}>
-            {filteredNodes.map((n, idx) => {
-              const lvl = Number(n.level || 1);
-              const isSub = lvl > 1;
-              const statusLabel = n.status === 'COVERED' ? 'Covered in MD' : n.status === 'LEGACY_REFERENCE' ? 'Syllabus Topic' : (n.status || 'Gap');
-              const srcCount = (n.source_map || []).length;
-              return (
-                <div
-                  key={n.id || idx}
-                  className="card-2"
-                  style={{
-                    padding: '8px 12px',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: 10,
-                    marginLeft: Math.min(48, Math.max(0, (lvl - 1) * 20)),
-                    borderLeft: isSub ? '3px solid var(--accent-2)' : '3px solid var(--accent)',
-                  }}
-                >
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: isSub ? 12.5 : 13.5, fontWeight: isSub ? 500 : 700 }}>
-                      <ChevronRight size={13} style={{ verticalAlign: 'middle', color: 'var(--muted)' }} /> {n.title || n.id}
-                    </div>
-                    <div className="muted" style={{ fontSize: 11 }}>
-                      {isSub ? `Subtopic (Level ${lvl})` : 'Main Topic'} · {srcCount > 0 ? `${srcCount} MD source section(s)` : 'No MD page range mapped'}
-                    </div>
-                  </div>
-                  <span className={`badge ${n.status === 'COVERED' ? 'badge-ok' : n.status === 'LEGACY_REFERENCE' ? 'badge-accent' : 'badge-warn'}`}>
-                    {statusLabel}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        <StatusBadge status={node.status === 'COVERED' ? 'PASS' : node.status === 'LEGACY_REFERENCE' ? 'PENDING' : 'BLOCKED'} />
       </div>
-
-      {/* Step 1 Validation & Testing Report */}
-      {(validation || testing) && (
-        <div className="card" style={{ padding: 16, marginBottom: 16 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8 }}>
-            <h3 style={{ margin: 0, fontSize: 15 }}>Validation &amp; Testing Report</h3>
-            <span className={`badge ${(validation?.ok && testing?.ok) ? 'badge-ok' : 'badge-warn'}`}>
-              {(validation?.ok ? 'Validation Passed' : 'Validation Failed')} · {(testing?.ok ? 'Tests Passed' : 'Tests Failed')}
-            </span>
-          </div>
-          {validation && (
-            <div style={{ marginBottom: 12, padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
-              <div style={{ fontWeight: 600, marginBottom: 8 }}>Validation Results ({validation.checks?.length || 0} checks)</div>
-              <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
-                {validation.checks?.map((check, i) => (
-                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--error)'}` }}>
-                    <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase' }}>{check.check}</div>
-                    <div style={{ fontSize: 11, marginTop: 2 }}>{check.detail}</div>
-                    <div className={`badge ${check.ok ? 'badge-ok' : 'badge-error'}`} style={{ fontSize: 10, marginTop: 4, alignSelf: 'flex-start' }}>
-                      {check.ok ? 'PASS' : 'FAIL'}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-          {testing && (
-            <div style={{ padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
-              <div style={{ fontWeight: 600, marginBottom: 8 }}>Test Results ({testing.tests?.length || 0} test files)</div>
-              <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
-                {testing.tests?.map((test, i) => (
-                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${test.ok ? 'var(--success)' : 'var(--error)'}` }}>
-                    <div style={{ fontWeight: 600, fontSize: 11 }}>{test.file}</div>
-                    <div style={{ fontSize: 11, marginTop: 2, color: test.ok ? 'var(--success)' : 'var(--error)' }}>
-                      {test.ok ? 'PASSED' : `FAILED: ${test.error || test.stderr?.slice(0, 100) || 'unknown error'}`}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+      {open && children.length > 0 && (
+        <div style={{ display: 'grid', gap: 2 }}>
+          {children.map((child) => (
+            <NodeAccordion key={child.id} node={child} depth={depth + 1} allNodes={allNodes} />
+          ))}
         </div>
       )}
-      <div className="card" style={{ padding: 14, marginTop: 12 }}>
-        {(() => {
-          const backendList = Array.isArray(data?.c1_checklist) && data.c1_checklist.length > 0 ? data.c1_checklist : null;
-          const passCount = backendList
-            ? backendList.filter((c) => String(c.status || '').toUpperCase() === 'PASS').length
-            : c1DoneCount;
-          const totalCount = backendList ? backendList.length : C1_ITEMS.length;
-          const badgeCls = passCount === totalCount ? 'badge-ok' : 'badge-warn';
-          return (
-            <>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 }}>
-                <h3 style={{ margin: 0, fontSize: 15 }}>Step 1 Checklist (C1-01 to C1-12)</h3>
-                <span className={`badge ${badgeCls}`}>
-                  {passCount} / {totalCount} PASS
-                </span>
-              </div>
-              {backendList ? (
-                <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
-                  {backendList.map((item) => {
-                    const st = String(item.status || 'PENDING').toUpperCase();
-                    const stCls = st === 'PASS' ? 'badge-ok' : st === 'FAIL' || st === 'BLOCKED' ? 'badge-err' : 'badge-warn';
-                    return (
-                      <div key={item.id} className="card-2" style={{ padding: 8, fontSize: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-                          <strong>{item.id} &middot; {item.label || item.name || item.text || ''}</strong>
-                          <span className={`badge ${stCls}`}>{st}</span>
-                        </div>
-                        {(item.reason || item.detail) && (
-                          <div style={{ color: 'var(--muted)', fontSize: 11 }}>{item.reason || item.detail}</div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))' }}>
-                  {C1_ITEMS.map((item) => {
-                    const done = c1Done.has(item.id);
-                    return (
-                      <label
-                        key={item.id}
-                        className="card-2"
-                        style={{ padding: 8, display: 'flex', gap: 8, alignItems: 'center', cursor: 'pointer', fontSize: 12 }}
-                        onClick={() => toggleC1(item.id)}
-                      >
-                        <input type="checkbox" checked={done} readOnly />
-                        <div style={{ flex: 1, opacity: done ? 0.6 : 1 }}>
-                          {item.id} &middot; {item.text}
-                        </div>
-                      </label>
-                    );
-                  })}
-                </div>
-              )}
-            </>
-          );
-        })()}
+    </div>
+  );
+}
+
+function ReadinessItem({ label, value, status }) {
+  const statusConfig = {
+    pass: { bg: 'var(--success)', color: 'var(--success-foreground)', icon: CheckCircle },
+    warn: { bg: 'var(--warning)', color: 'var(--warning-foreground)', icon: AlertTriangle },
+    fail: { bg: 'var(--destructive)', color: 'var(--destructive-foreground)', icon: X },
+  };
+  const cfg = statusConfig[status] || statusConfig.warn;
+  const Icon = cfg.icon;
+  return (
+    <div style={{ padding: 12, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <Icon size={14} style={{ color: cfg.color }} />
+        <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--text)' }}>{value}</span>
       </div>
-     </section>
+    </div>
   );
 }
