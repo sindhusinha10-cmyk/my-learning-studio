@@ -115,36 +115,49 @@ class PipelineRunner:
                             idx_md_by_id[str(entry["book_id"])] = entry
                 except (OSError, json.JSONDecodeError):
                     idx_md_by_id = {}
-            # Deterministic per-book validation mirroring the server's rule:
-            # a book passes when it has a real book.md with substantive content
-            # and zero dash violations; encrypted sources are skipped, not failed.
+            # Deterministic per-book validation mirroring the server's fail-closed
+            # rule: a book counts as READY only when the snapshot resolves its md
+            # (job hash matches the bytes on disk, or the durable index agrees).
+            # A book.md that exists on disk but whose recorded hash no longer
+            # matches is NOT counted as ready; it is disclosed as HASH_STALE so
+            # the pipeline never over-reports against the UI. Encrypted sources
+            # are skipped, not failed.
             checks = []
+            stale_sha = []
             for b in books:
                 bid = b.get("id")
                 title = str(b.get("title") or bid)[:48]
-                md = b.get("md") or {}
-                md_path = None
-                if md.get("md_path"):
-                    md_path = Path(md["md_path"])
-                elif md.get("id") and md["id"] in store.jobs:
-                    md_path = Path(store.jobs[md["id"]]["run_dir"]) / "book.md"
-                elif bid in idx_md_by_id:
-                    md_path = Path(idx_md_by_id[bid]["md_path"])
-                if bid in ENCRYPTED_BOOK_IDS or not md_path or not md_path.is_file():
+                md = b.get("md")
+                if bid in ENCRYPTED_BOOK_IDS:
                     checks.append({"ok": True, "detail": "%s: SKIPPED_ENCRYPTED" % title})
                     continue
-                try:
-                    sample = md_path.read_text(encoding="utf-8", errors="replace")[:262144]
-                    dashes = sample.count("\u2014") + sample.count("\u2013")
-                    substantive = len(sample.strip()) > 200
-                except OSError:
-                    substantive, dashes = False, 0
-                ok = substantive and dashes == 0
-                checks.append({"ok": ok, "detail": "%s: %s" % (title, "READY" if ok else "NOT_READY")})
+                if md:
+                    checks.append({"ok": True, "detail": "%s: READY" % title})
+                    continue
+                # No snapshot md. Check whether a book.md exists on disk at all
+                # (index or any job run dir) to classify why it is not ready.
+                on_disk = False
+                if bid in idx_md_by_id:
+                    p = Path(idx_md_by_id[bid]["md_path"])
+                    on_disk = p.is_file() and p.stat().st_size > 200
+                if not on_disk:
+                    for j in store.jobs.values():
+                        if str(j.get("book_id")) != str(bid):
+                            continue
+                        p = Path(str(j.get("run_dir", ""))) / "book.md"
+                        if p.is_file() and p.stat().st_size > 200:
+                            on_disk = True
+                            break
+                if on_disk:
+                    stale_sha.append(title)
+                    checks.append({"ok": False, "detail": "%s: HASH_STALE (book.md on disk, recorded hash mismatch, excluded fail-closed)" % title})
+                else:
+                    checks.append({"ok": False, "detail": "%s: NOT_READY (no valid book.md)" % title})
             passed = sum(1 for c in checks if c["ok"])
             results.append(self._run_substep(0, "validate_books", lambda: {
                 "ok": bool(checks) and passed == len(checks),
                 "checks": checks,
+                "hash_stale_count": len(stale_sha),
             }))
         except Exception as exc:  # noqa: BLE001
             results.append({"step": 0, "substep": "error", "status": "FAIL", "score": 0.0,
@@ -163,16 +176,42 @@ class PipelineRunner:
             import sys
             if str(PROJECT) not in sys.path:
                 sys.path.insert(0, str(PROJECT))
+            if str(PROJECT / "step0") not in sys.path:
+                sys.path.insert(0, str(PROJECT / "step0"))
             from step1.service import Step1Service
             from step0.server import Store
+            from step0.subject_pipeline import SubjectRegistry, subject_for_book
             roots = [p for p in (PROJECT.parent / "history", PROJECT.parent / "economy", PROJECT.parent / "polity", PROJECT.parent / "data") if p.is_dir()]
             store = Store(roots, RUNTIME / "step0")
-            svc = Step1Service(store, PROJECT)
-            build = svc.build(book_ids=None)
-            results.append(self._run_substep(1, "build_skeleton", lambda: build))
+            if not store.catalog:
+                store.scan()
+            # Scope the build to this subject's books: an unscoped build would
+            # pull every subject's books and block on unrelated missing ledgers.
+            registry = SubjectRegistry(RUNTIME)
+            subject_books = [bid for bid, entry in store.catalog.items()
+                             if subject_for_book(entry, registry) == self.subject]
+            svc = Step1Service(store, RUNTIME / "step1")
+            build = svc.build(book_ids=subject_books or None)
+            # build() returns the Step 1 state dict (no 'ok' key); a build is
+            # successful when it produced a skeleton. Blockers are disclosed as
+            # a separate check so the Owner sees missing-ledger books instead of
+            # a silent pass or a silent fail.
+            build_result = {
+                "ok": bool(build.get("has_skeleton")),
+                "checks": [
+                    {"ok": bool(build.get("has_skeleton")), "detail": "skeleton built: %s nodes" % len(build.get("nodes", []))},
+                    {"ok": not build.get("blockers"), "detail": "blockers disclosed: %d" % len(build.get("blockers") or [])},
+                    {"ok": build.get("acceptance_status") == "PENDING_M4_REVIEW", "detail": "acceptance stays %s (Owner gate untouched)" % build.get("acceptance_status")},
+                ],
+            }
+            results.append(self._run_substep(1, "build_skeleton", lambda: build_result))
             validate = svc.validate()
             results.append(self._run_substep(1, "validate", lambda: validate))
             testing = svc.test()
+            # step1 test() returns {ok, tests:[{file, ok, ...}]} with no 'checks'
+            # key; score from the test entries so a passing suite is not read as 0.
+            if isinstance(testing, dict) and isinstance(testing.get("tests"), list):
+                testing = dict(testing, checks=[{"ok": bool(t.get("ok")), "detail": str(t.get("file"))} for t in testing["tests"]])
             results.append(self._run_substep(1, "test", lambda: testing))
         except Exception as exc:  # noqa: BLE001
             results.append({"step": 1, "substep": "error", "status": "FAIL", "score": 0.0,

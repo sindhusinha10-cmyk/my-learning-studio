@@ -1,0 +1,1819 @@
+{
+  "summary": {
+    "count": 226,
+    "skipped_count": 0,
+    "total_bytes": 81302294,
+    "copied_at": "2026-12-06T22:42:40.082344+00:00"
+  },
+  "skipped": [],
+  "books": [
+    {
+      "book_id": "0f20ee8dcb11a8394c75ea26",
+      "title": "1.Basic Understanding Of Economics",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0f20ee8dcb11a8394c75ea26\\7887b5f831f9c014aec40b92\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0f20ee8dcb11a8394c75ea26.md",
+      "sha256": "2e737aa5a52d965a539c3babfd77375c9b84ace891af1eb19782ebe5b5b8b7dd",
+      "bytes": 4526
+    },
+    {
+      "book_id": "2855738033c454c9a7d95851",
+      "title": "11 Structure Of Indian Economy Unemployment Part 2",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\2855738033c454c9a7d95851\\1abc6bb2df27ffa044643004\\book.md",
+      "tracked_path": "mppsc new nov/book_md/2855738033c454c9a7d95851.md",
+      "sha256": "077da20bb488ac66e900d1f12a013dbefe4b788c70c5cc3bcf347f4bc9d1a6a7",
+      "bytes": 16542
+    },
+    {
+      "book_id": "68b0ea101b99992a6d85db7c",
+      "title": "12.Structure Of Indian Economy (Skill Development) (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\68b0ea101b99992a6d85db7c\\067a9b20bfcff5404533fe9b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/68b0ea101b99992a6d85db7c.md",
+      "sha256": "c90c78c9fac0a10a8f3aa79ae709eae6f42d689d12f46d1e6fe037151e2b89e3",
+      "bytes": 18339
+    },
+    {
+      "book_id": "f71e1ab74e7eb13c7e5cf175",
+      "title": "12.Structure Of Indian Economy (Skill Development)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f71e1ab74e7eb13c7e5cf175\\24134d7feaa658b4b767a9d9\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f71e1ab74e7eb13c7e5cf175.md",
+      "sha256": "51f33a12f52d45170b08f829026bee8712449221a46e65dbb56216ddc1d46034",
+      "bytes": 18335
+    },
+    {
+      "book_id": "aca86aae8d907d76a22c8ad7",
+      "title": "13.Structure Of Indian Economy (Self employment &Skill Development Program)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\aca86aae8d907d76a22c8ad7\\bb71a488107ea8e55cd7e453\\book.md",
+      "tracked_path": "mppsc new nov/book_md/aca86aae8d907d76a22c8ad7.md",
+      "sha256": "fe1c268a824e41ffc198e26fdbea951774cc0cde20c7545f1ec9d83467ebeec7",
+      "bytes": 33994
+    },
+    {
+      "book_id": "fbf31397799d1fab3a321df4",
+      "title": "16.Planning Before Independence",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\fbf31397799d1fab3a321df4\\b327a63114d0031a6dfb7108\\book.md",
+      "tracked_path": "mppsc new nov/book_md/fbf31397799d1fab3a321df4.md",
+      "sha256": "f33e39ddb8f4ec89268ce0b37f4e1ea9206d91f89bed6c3899d6bfe133605850",
+      "bytes": 21564
+    },
+    {
+      "book_id": "ebe0a66227161c117a2d8b4d",
+      "title": "17.Planning In India",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ebe0a66227161c117a2d8b4d\\647b7460e3b8d0eb0e6b7829\\book.md",
+      "tracked_path": "mppsc new nov/book_md/ebe0a66227161c117a2d8b4d.md",
+      "sha256": "35e088cf51e6450cffc0190851d9ad31d37ee6df53213368f3ee27ae676c244d",
+      "bytes": 29127
+    },
+    {
+      "book_id": "1c532ba42e484d1ec8c57813",
+      "title": "18.Five Year Plans",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1c532ba42e484d1ec8c57813\\c494cc82f2e0d25040e9f0f0\\book.md",
+      "tracked_path": "mppsc new nov/book_md/1c532ba42e484d1ec8c57813.md",
+      "sha256": "aece989b52178324e680e0c8597404ab69730481c2a4dcba26383724f38b5851",
+      "bytes": 38805
+    },
+    {
+      "book_id": "6fd4a5a9dbf1c99933997fbe",
+      "title": "19.Niti Aayog",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6fd4a5a9dbf1c99933997fbe\\56a8e462cb20ba0f814c3df6\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6fd4a5a9dbf1c99933997fbe.md",
+      "sha256": "c25b9376bb880c4ff9ccbfd1898189e521e33bef470b9d14575da4964c03576c",
+      "bytes": 25004
+    },
+    {
+      "book_id": "4a72c373217e99d39d19bd5f",
+      "title": "2.Central Problems Of Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\4a72c373217e99d39d19bd5f\\29f320abca7781ba1cc138d3\\book.md",
+      "tracked_path": "mppsc new nov/book_md/4a72c373217e99d39d19bd5f.md",
+      "sha256": "16ec97ef135e1e099d2cdf24e729f5073cac3439ac2867b38417706453f9f6ae",
+      "bytes": 5265
+    },
+    {
+      "book_id": "355945ec093136c87fe75a08",
+      "title": "21 liberalisation and privatisation",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\355945ec093136c87fe75a08\\e7b0bd8ca53e75eae69768eb\\book.md",
+      "tracked_path": "mppsc new nov/book_md/355945ec093136c87fe75a08.md",
+      "sha256": "0c3dc33c189ff077a1c88487b1d54625ad24aff705581b252eb90d550cf2f533",
+      "bytes": 20833
+    },
+    {
+      "book_id": "0301e48d53b6ddabc2d35813",
+      "title": "22 Globalization",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0301e48d53b6ddabc2d35813\\c2692d1ae537138ccfd8952f\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0301e48d53b6ddabc2d35813.md",
+      "sha256": "2cf4cbf4b29c6fdbf757d216b48df4373c3f2166b57bf845a4f0f595f870d951",
+      "bytes": 19626
+    },
+    {
+      "book_id": "93d5578fc973b84b010f294f",
+      "title": "23 Disinvestment",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\93d5578fc973b84b010f294f\\e30a9e8cb20bd0d89717a8b9\\book.md",
+      "tracked_path": "mppsc new nov/book_md/93d5578fc973b84b010f294f.md",
+      "sha256": "c0d093ff30af361330cf4d8c1c65d89e4b40976335a22d606d23eff00beaa768",
+      "bytes": 34154
+    },
+    {
+      "book_id": "bde793a21b1c242b7d55eea7",
+      "title": "25 Banking and Financial Sector Intro",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\bde793a21b1c242b7d55eea7\\043ec3c7950ecd2f420d7130\\book.md",
+      "tracked_path": "mppsc new nov/book_md/bde793a21b1c242b7d55eea7.md",
+      "sha256": "cc4f0587da460830e3af93351cbcc60222d606d859bd3a961d56eecc126d2960",
+      "bytes": 15852
+    },
+    {
+      "book_id": "366dcbab99a7e161e7984b5c",
+      "title": "26 Banking and Financial Sector Money",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\366dcbab99a7e161e7984b5c\\90ebc44f83f06af57fa81c99\\book.md",
+      "tracked_path": "mppsc new nov/book_md/366dcbab99a7e161e7984b5c.md",
+      "sha256": "b5c13c8bda1e5956cead69e9756819e81cadbf65dc10a16786f7f0a2d06eeb84",
+      "bytes": 23173
+    },
+    {
+      "book_id": "d313299223e8bcafc89934c0",
+      "title": "27 Types of market capital market",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\d313299223e8bcafc89934c0\\0402550ade2403b8bc8a443e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/d313299223e8bcafc89934c0.md",
+      "sha256": "b141dea3a430dccbb4ff2d87d134a07f05c4cd8db572ebece7a34764565050e6",
+      "bytes": 10304
+    },
+    {
+      "book_id": "411a5b829954e0bba236bdac",
+      "title": "28 Banking and Financial Sector Money Market",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\411a5b829954e0bba236bdac\\a047f1e412d9bed3972922da\\book.md",
+      "tracked_path": "mppsc new nov/book_md/411a5b829954e0bba236bdac.md",
+      "sha256": "52afd13dc32a9a3ae106ee33bc89b97a073214478707de6eddf6fdb1a3b058cc",
+      "bytes": 15085
+    },
+    {
+      "book_id": "dc4a2278a2dedcd8dd1894d7",
+      "title": "29 Commodity and Forex Market",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\dc4a2278a2dedcd8dd1894d7\\3c5027e39f167e56235d9df7\\book.md",
+      "tracked_path": "mppsc new nov/book_md/dc4a2278a2dedcd8dd1894d7.md",
+      "sha256": "291acce08adb72334d4918773a2d87e82569561fd6f02326ea0a2b92bc0b46e3",
+      "bytes": 14434
+    },
+    {
+      "book_id": "bdd967b7a4e8a3f604dfb36a",
+      "title": "3.Micro & Macro Economics",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\bdd967b7a4e8a3f604dfb36a\\f127ba4201751209223b233b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/bdd967b7a4e8a3f604dfb36a.md",
+      "sha256": "e19f6f60bc492e26ae00ab6e3d4611670241ded46bcaa5e24b0f17173d4e43a7",
+      "bytes": 5549
+    },
+    {
+      "book_id": "d62dd2b2e8d1c3985c29cd23",
+      "title": "31 RBI",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\d62dd2b2e8d1c3985c29cd23\\3379b15ba0f29a5241a53712\\book.md",
+      "tracked_path": "mppsc new nov/book_md/d62dd2b2e8d1c3985c29cd23.md",
+      "sha256": "63f54c45577a5fb2582bc98b5fe384e30c8c1d41224336a77ee09bb67dd301f2",
+      "bytes": 22267
+    },
+    {
+      "book_id": "5167e47a5102eb88aba6fa3f",
+      "title": "34 Cooperative Banks",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\5167e47a5102eb88aba6fa3f\\37add50ddb70000716909bd1\\book.md",
+      "tracked_path": "mppsc new nov/book_md/5167e47a5102eb88aba6fa3f.md",
+      "sha256": "caa221bf68a8d1d4e7692078aa3a1ffc47fb494f9548cf7db371c9c7914d7479",
+      "bytes": 20744
+    },
+    {
+      "book_id": "4a7de358f93dca6466bfe184",
+      "title": "35 Bank Nationalisation",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\4a7de358f93dca6466bfe184\\52b919184fd0ebe3a289218a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/4a7de358f93dca6466bfe184.md",
+      "sha256": "69d2d4567994917faf7398eb44cc1d4ac235b7b174a8b5f2a3b662b79763898c",
+      "bytes": 22144
+    },
+    {
+      "book_id": "1c6556bc52f5d1c5207eefed",
+      "title": "36 Non Banking Institutions",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1c6556bc52f5d1c5207eefed\\4b8e1bd21c20b0e5995383b8\\book.md",
+      "tracked_path": "mppsc new nov/book_md/1c6556bc52f5d1c5207eefed.md",
+      "sha256": "6d51e18ef294626cb9c2d97ce7ccd14deeff5fee47b94828fa8ba3585433caf0",
+      "bytes": 22745
+    },
+    {
+      "book_id": "e83d9dc7c0650f8a8e846b38",
+      "title": "37 Priority Sector Lending (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e83d9dc7c0650f8a8e846b38\\7abc7ccd82c7caad8df7d362\\book.md",
+      "tracked_path": "mppsc new nov/book_md/e83d9dc7c0650f8a8e846b38.md",
+      "sha256": "56e71c1690d903e74068278dc029e479072e16c931ddd1118cc8e3a48e96d7e3",
+      "bytes": 7683
+    },
+    {
+      "book_id": "6e67e8676037110f835738fb",
+      "title": "37 Priority Sector Lending",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6e67e8676037110f835738fb\\2cbde8a00462791fee51cdd9\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6e67e8676037110f835738fb.md",
+      "sha256": "e71c268b287995f95a6d752500117e3323294858a56c44801f6c29213ad2de65",
+      "bytes": 7679
+    },
+    {
+      "book_id": "7014cb8a8adebe12a98d5ca2",
+      "title": "38 Non Performing Assets (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\7014cb8a8adebe12a98d5ca2\\24ef419797e0cebd216dd917\\book.md",
+      "tracked_path": "mppsc new nov/book_md/7014cb8a8adebe12a98d5ca2.md",
+      "sha256": "2e35449818b06968d915c9d0ead0db6938bfe4e87758ca72537790373ad096b1",
+      "bytes": 18574
+    },
+    {
+      "book_id": "aaea7be6bca9165f34c40569",
+      "title": "38 Non Performing Assets",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\aaea7be6bca9165f34c40569\\e74b1735b1783e4c0d49b5dc\\book.md",
+      "tracked_path": "mppsc new nov/book_md/aaea7be6bca9165f34c40569.md",
+      "sha256": "890511de245dbf6384a7d9cccf760f87fd523a928d0c96c749560fd3a157bd10",
+      "bytes": 18570
+    },
+    {
+      "book_id": "1b98353138d92644f243abf4",
+      "title": "4",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1b98353138d92644f243abf4\\c2e330d7ec3de2b0a2040d64\\book.md",
+      "tracked_path": "mppsc new nov/book_md/1b98353138d92644f243abf4.md",
+      "sha256": "76d8012a693c554f0b35076a98ea28dec3ddc98ea9fa21026edd2f1690f83477",
+      "bytes": 14398
+    },
+    {
+      "book_id": "bd05aaffdd5972a1d34daaab",
+      "title": "5.Factors Of Production",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\bd05aaffdd5972a1d34daaab\\2e7f5346b8763a6bece544e1\\book.md",
+      "tracked_path": "mppsc new nov/book_md/bd05aaffdd5972a1d34daaab.md",
+      "sha256": "540762e997a7b4a053a5920f16f7e13805913a0feb79d48df9e14cbe452e3557",
+      "bytes": 12160
+    },
+    {
+      "book_id": "43ac15cb41fbe0322f2f293e",
+      "title": "53 Measurement of National Income",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\43ac15cb41fbe0322f2f293e\\4b7efd9ab177c3bb975f05f6\\book.md",
+      "tracked_path": "mppsc new nov/book_md/43ac15cb41fbe0322f2f293e.md",
+      "sha256": "298c51a4bd9a09f6ff1179e13a277b4b1796045fdd2fd1317e5b058de93c386f",
+      "bytes": 12974
+    },
+    {
+      "book_id": "f6582e16e27cf6b93a64a4f5",
+      "title": "54 Financial Inclusion",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f6582e16e27cf6b93a64a4f5\\f8d56e01f7fb906282b1fe05\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f6582e16e27cf6b93a64a4f5.md",
+      "sha256": "3a45dd22b93a3fb1ddd805c5fdd5add85096f4dea2be9caf0a8d8026a40bd547",
+      "bytes": 39334
+    },
+    {
+      "book_id": "dbff450caf2ca93c262a3abd",
+      "title": "6.Sectors Of Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\dbff450caf2ca93c262a3abd\\61be56afcb4da6ed624fd341\\book.md",
+      "tracked_path": "mppsc new nov/book_md/dbff450caf2ca93c262a3abd.md",
+      "sha256": "a11ea2cbe2ba588ac5eb6602261e1a2001626c5741fcc3799d7449f6656dc28b",
+      "bytes": 13187
+    },
+    {
+      "book_id": "93d4cb0c756212423eeec4d1",
+      "title": "7.Structure Of Indian Economy Introduction",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\93d4cb0c756212423eeec4d1\\4ad9c8230dbfc151061045a3\\book.md",
+      "tracked_path": "mppsc new nov/book_md/93d4cb0c756212423eeec4d1.md",
+      "sha256": "1276ab293aa11eba99cfbdc69651a1d5deb269252c4720e182f4e278ae98ba37",
+      "bytes": 14439
+    },
+    {
+      "book_id": "fed37443bbb1c948ff4292c6",
+      "title": "Bank Nationalisation",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\fed37443bbb1c948ff4292c6\\d36a827639b5ff3949528db6\\book.md",
+      "tracked_path": "mppsc new nov/book_md/fed37443bbb1c948ff4292c6.md",
+      "sha256": "251e950ba24a3fa1bfd58c5157abc7ba2944c64ff1ccdd84cf8d285ead9be6a2",
+      "bytes": 14459
+    },
+    {
+      "book_id": "6b8744a0973f135405605d7e",
+      "title": "Banking and Financial Sector",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6b8744a0973f135405605d7e\\d681ae1a5ff3ddc77c0dbc79\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6b8744a0973f135405605d7e.md",
+      "sha256": "ba8585d2a4a21cface11486be10fcb3727b9037ec2e06382b9240ec60f2cf028",
+      "bytes": 4474
+    },
+    {
+      "book_id": "e00c831bde1a45fd5cc123b8",
+      "title": "Banking Institution",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e00c831bde1a45fd5cc123b8\\7d9cf37c80aebf1f41baf1f0\\book.md",
+      "tracked_path": "mppsc new nov/book_md/e00c831bde1a45fd5cc123b8.md",
+      "sha256": "80ce9103ee9e414978a1cf0005d5aa670ce00bb31b65de7f1c5525cec9dbcf5c",
+      "bytes": 32100
+    },
+    {
+      "book_id": "0ce8928d85f9892111cd3712",
+      "title": "Banking Institutions",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0ce8928d85f9892111cd3712\\8787500ca0ac62493545c072\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0ce8928d85f9892111cd3712.md",
+      "sha256": "69965ebad5cce5b95507d5875970e8ebd0280ef370c7073a1cdcce1561753481",
+      "bytes": 14246
+    },
+    {
+      "book_id": "d6939fa83216f74719864daa",
+      "title": "Basic Understanding Of Economics",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\d6939fa83216f74719864daa\\197ac79e7e11018163840465\\book.md",
+      "tracked_path": "mppsc new nov/book_md/d6939fa83216f74719864daa.md",
+      "sha256": "9e2c8195c1c6d7b71b57dcd0ff69b246dcd336ccdd21eb968ba8a11a190387f3",
+      "bytes": 8532
+    },
+    {
+      "book_id": "a78ef62c05c7331cc77d963f",
+      "title": "Central Problems Of Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a78ef62c05c7331cc77d963f\\9dc3516ec1fbd8edd5e69333\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a78ef62c05c7331cc77d963f.md",
+      "sha256": "9e53b9443e48460712585203ff424d24acaa42f0d946353888697c479316a9b2",
+      "bytes": 9840
+    },
+    {
+      "book_id": "b5700a767859630a8d106f32",
+      "title": "Commodity _ Forex Market",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b5700a767859630a8d106f32\\572fcd04c691d209f57ba5b0\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b5700a767859630a8d106f32.md",
+      "sha256": "1e671b3a89dff6951c436c1444b9d2454cfd04ad4ad514ae794383cce848ede4",
+      "bytes": 8104
+    },
+    {
+      "book_id": "4978160cccb85aff2a7fa68d",
+      "title": "COOPERATIVE BANKS",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\4978160cccb85aff2a7fa68d\\95cea423e5e4fb5f36bf31d0\\book.md",
+      "tracked_path": "mppsc new nov/book_md/4978160cccb85aff2a7fa68d.md",
+      "sha256": "74ae1130202721eb071f8fd752659bb6294b33906dd83faee92d2b1a8be91789",
+      "bytes": 12001
+    },
+    {
+      "book_id": "c5133d5eb261767f32fc8119",
+      "title": "Disinvestment",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c5133d5eb261767f32fc8119\\2f5733a1e5dfcc02be4c2a49\\book.md",
+      "tracked_path": "mppsc new nov/book_md/c5133d5eb261767f32fc8119.md",
+      "sha256": "c2894889156c3237153fc630c2d00912bc5ec50fa80ed536f2c6e6010067da91",
+      "bytes": 17780
+    },
+    {
+      "book_id": "75ec86be905cbc65d4124fb5",
+      "title": "Factors Of Production",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\75ec86be905cbc65d4124fb5\\d43efef47409cc902a69b821\\book.md",
+      "tracked_path": "mppsc new nov/book_md/75ec86be905cbc65d4124fb5.md",
+      "sha256": "d13971c14fe0ba68c734dc7c03ded3733edbe5af2e774866e1f4c9d118402d2c",
+      "bytes": 20113
+    },
+    {
+      "book_id": "96c0d2bb997afbaf8f391af1",
+      "title": "Financial Inclusion",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\96c0d2bb997afbaf8f391af1\\73089f23073aaa5095862040\\book.md",
+      "tracked_path": "mppsc new nov/book_md/96c0d2bb997afbaf8f391af1.md",
+      "sha256": "65d147e3ba5094552075b15ba8a918aa641f2998ab9a30c4222219ce1dd1a51a",
+      "bytes": 23166
+    },
+    {
+      "book_id": "b6cabcc2a80b00ca84f9e1a8",
+      "title": "Five Year Plans",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b6cabcc2a80b00ca84f9e1a8\\d5a3535312ac3129a3b8ede1\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b6cabcc2a80b00ca84f9e1a8.md",
+      "sha256": "87291024778c32cbbd24500e524ad627591145bbaa127ec017b11cc309832fbf",
+      "bytes": 21381
+    },
+    {
+      "book_id": "f1da37a3888a83980ccac02d",
+      "title": "GDP Nominal Real",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f1da37a3888a83980ccac02d\\c93e9cddf1a7d9c18979239a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f1da37a3888a83980ccac02d.md",
+      "sha256": "cf0525659ad2ce9a5765e97614745b8022a59e8ba778ca385d9952d6db150478",
+      "bytes": 15692
+    },
+    {
+      "book_id": "6a0c5e2855cfee7402e9a002",
+      "title": "Globalization",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6a0c5e2855cfee7402e9a002\\f25c2c3866aa689247e6062b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6a0c5e2855cfee7402e9a002.md",
+      "sha256": "55bb49f5ca65bab36bd84313b7d4d169d66d5842937c58b6d3721dcba4b0971a",
+      "bytes": 9220
+    },
+    {
+      "book_id": "bdb48a89da9fe529885ac47e",
+      "title": "Human Development (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\bdb48a89da9fe529885ac47e\\b128381d1dee4065b9d0c0eb\\book.md",
+      "tracked_path": "mppsc new nov/book_md/bdb48a89da9fe529885ac47e.md",
+      "sha256": "c2da52e8fd9ccf5866b3accdc5da77a9f5e63a6d0b022b052f9923d2b5528122",
+      "bytes": 22365
+    },
+    {
+      "book_id": "f82e6b4fe485c54c810e8f7a",
+      "title": "Human Development",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f82e6b4fe485c54c810e8f7a\\fe86e010fb364756ee29e9d3\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f82e6b4fe485c54c810e8f7a.md",
+      "sha256": "c7e469e23123b04141323b4de7f2306b61a09f9509619ce3a44c713aa163ebb7",
+      "bytes": 13887
+    },
+    {
+      "book_id": "69d2e1daa2298a627586b898",
+      "title": "Inequality & its measurement",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\69d2e1daa2298a627586b898\\258850a125421bc27ded21d0\\book.md",
+      "tracked_path": "mppsc new nov/book_md/69d2e1daa2298a627586b898.md",
+      "sha256": "dafcc847852c70945fe62e57adef66dcc29686ef57084eb97edd78297d07cbc6",
+      "bytes": 9852
+    },
+    {
+      "book_id": "b5d0aca767e860e3914aa8e3",
+      "title": "inequality and its measurement",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b5d0aca767e860e3914aa8e3\\2771714a754928850025515c\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b5d0aca767e860e3914aa8e3.md",
+      "sha256": "598770aaa308e08299c8b9cdad6fdac96efc0e451fa8aa159e8da3c4bba441cb",
+      "bytes": 16390
+    },
+    {
+      "book_id": "688db6816f68265dca1adb7a",
+      "title": "INFLATION (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\688db6816f68265dca1adb7a\\69e6afaca0485ce930c18ab8\\book.md",
+      "tracked_path": "mppsc new nov/book_md/688db6816f68265dca1adb7a.md",
+      "sha256": "4aa7c3c0455d38a4b6e45e69790fe4827d5e4780e91cd664cbbfeb32cda86bfe",
+      "bytes": 30477
+    },
+    {
+      "book_id": "a464a8b959a95611ce8857d5",
+      "title": "Inflation",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a464a8b959a95611ce8857d5\\0b3eece783738c2e1f7aceaa\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a464a8b959a95611ce8857d5.md",
+      "sha256": "bd6f2e6ded767a10d71d807bb2f8ad1ed9784f17c3a2659d84a5eac5d158757b",
+      "bytes": 13750
+    },
+    {
+      "book_id": "8750a309dfded2795cd3bc2a",
+      "title": "Introduction- Banking _ Financial Sector",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\8750a309dfded2795cd3bc2a\\d3466ceeb431d05f4528d093\\book.md",
+      "tracked_path": "mppsc new nov/book_md/8750a309dfded2795cd3bc2a.md",
+      "sha256": "ea0e36512b8fc9786da2eb61c8817b6bab2648dd0a9f3d650fccce0192b83168",
+      "bytes": 10747
+    },
+    {
+      "book_id": "f46f6974218df61975b2ffa7",
+      "title": "Introduction- Structure Of Indian Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f46f6974218df61975b2ffa7\\7558b75b06fce1852836240b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f46f6974218df61975b2ffa7.md",
+      "sha256": "5b43b71c90ad2f9f25aeeb12cad8b0a4b3ee1e422e1be4681994f9e35d75eac4",
+      "bytes": 9759
+    },
+    {
+      "book_id": "b67608238880954e235a51ad",
+      "title": "Introduction",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b67608238880954e235a51ad\\51ed2f5610527e760f504a94\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b67608238880954e235a51ad.md",
+      "sha256": "dae66732b4e90e85e38a58e4fa9655df0771360951093e746a3b64d85c4a53fa",
+      "bytes": 8682
+    },
+    {
+      "book_id": "3e1062fb91e683fae94f44c1",
+      "title": "Liberalisation _ Privatisation",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3e1062fb91e683fae94f44c1\\048241cf82019a2db130ce7f\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3e1062fb91e683fae94f44c1.md",
+      "sha256": "71368df1b2ab7adabe39e1cd33a9688821dfa3316e591eace400f837fbb16271",
+      "bytes": 11994
+    },
+    {
+      "book_id": "e04e13685b67e99b97d529dc",
+      "title": "Measurement of National Income",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e04e13685b67e99b97d529dc\\57f320b859575c940b4d89a0\\book.md",
+      "tracked_path": "mppsc new nov/book_md/e04e13685b67e99b97d529dc.md",
+      "sha256": "a916e1ab08a23726f186dfda39ce315790d853f1cbc51e936d6e98af9b541223",
+      "bytes": 8204
+    },
+    {
+      "book_id": "7c89e9be704bc13e2826fa55",
+      "title": "Micro _ Macro Economics",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\7c89e9be704bc13e2826fa55\\3219f88a6aa6410bd20d5854\\book.md",
+      "tracked_path": "mppsc new nov/book_md/7c89e9be704bc13e2826fa55.md",
+      "sha256": "8cef376b4f3aa052339824c2333aa609dc40034fee8045bdc6e04a75ce4ab6fb",
+      "bytes": 7223
+    },
+    {
+      "book_id": "a7c7a813dc94d142a9037e72",
+      "title": "Monetary Policy of RBI (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a7c7a813dc94d142a9037e72\\38b7f329a206adef4ecaf3f8\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a7c7a813dc94d142a9037e72.md",
+      "sha256": "483d9e2e8e74e60e0d296ca689b03839ae96a89ac624eca0b1f88a5734405279",
+      "bytes": 16352
+    },
+    {
+      "book_id": "0605cb41cfd3ebd18a305334",
+      "title": "Monetary Policy of RBI",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0605cb41cfd3ebd18a305334\\67e72b7be52a11917df0f75e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0605cb41cfd3ebd18a305334.md",
+      "sha256": "b82895c2151a49737713e9ab494c1527ebddcc616de9019fb39916c472f7c92e",
+      "bytes": 27963
+    },
+    {
+      "book_id": "92af30fe62c589f1bbb0aa72",
+      "title": "Money Market",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\92af30fe62c589f1bbb0aa72\\e828c25de524333941f8f471\\book.md",
+      "tracked_path": "mppsc new nov/book_md/92af30fe62c589f1bbb0aa72.md",
+      "sha256": "5083f0f2341433712a4dd14ae63ebb714368c3c4b964ae2a9e7caa784bea2c08",
+      "bytes": 6323
+    },
+    {
+      "book_id": "7a9300a845ce067717a803ad",
+      "title": "Money",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\7a9300a845ce067717a803ad\\378b99b425c34f00554f2d69\\book.md",
+      "tracked_path": "mppsc new nov/book_md/7a9300a845ce067717a803ad.md",
+      "sha256": "eaa6ac289a795a401d83aae7fa5407239c913f2ea60282114a42c20916840974",
+      "bytes": 14344
+    },
+    {
+      "book_id": "252e31f31fb1c3a0511e33a2",
+      "title": "National Income (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\252e31f31fb1c3a0511e33a2\\1b005b677c4190eb786c12f7\\book.md",
+      "tracked_path": "mppsc new nov/book_md/252e31f31fb1c3a0511e33a2.md",
+      "sha256": "032bac693e769ac407b7db4cddc4ebcae13d0c540742c515904c72725a4d2991",
+      "bytes": 11819
+    },
+    {
+      "book_id": "91fbe03c3a59224385483d4a",
+      "title": "National Income",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\91fbe03c3a59224385483d4a\\15991dcaad506d9752922360\\book.md",
+      "tracked_path": "mppsc new nov/book_md/91fbe03c3a59224385483d4a.md",
+      "sha256": "2629255da72cc60ee47f83f07c50919d6b617fc5ff8102463079c68f0d842e72",
+      "bytes": 18532
+    },
+    {
+      "book_id": "0bf975cc5434c81cb9ac6568",
+      "title": "NITI Aayog",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0bf975cc5434c81cb9ac6568\\2d64b798b27acfc9a70d9c9f\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0bf975cc5434c81cb9ac6568.md",
+      "sha256": "61ae3fd41c23434eb8a81457edaf0938cd07adce43bde2c9d4ee3676f0fcc422",
+      "bytes": 13158
+    },
+    {
+      "book_id": "a31bb9cd6cd196cf97f6246a",
+      "title": "Non-Banking Institutions (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a31bb9cd6cd196cf97f6246a\\b9b270ec1352f253d9bc39f4\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a31bb9cd6cd196cf97f6246a.md",
+      "sha256": "adc34021f3680b4e6138c47888c15451bee9c0e5f0aa9203b0dbe5d179ed17b0",
+      "bytes": 12193
+    },
+    {
+      "book_id": "3732d90afd6fc1a0dc499089",
+      "title": "Non-Banking Institutions",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3732d90afd6fc1a0dc499089\\730f0fbe18268eb94fea802b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3732d90afd6fc1a0dc499089.md",
+      "sha256": "0f454b3d88f5f6c9f02688ff9be58047969471c5fcb935302225ceb18f51c108",
+      "bytes": 12189
+    },
+    {
+      "book_id": "f3d5664f6ee1c5228f908e9c",
+      "title": "NPA",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f3d5664f6ee1c5228f908e9c\\c2d375d5c7f4da70438ee61b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f3d5664f6ee1c5228f908e9c.md",
+      "sha256": "ae26ecddbb5b30b670d5131f44117b67ef018518194f552ca6158ff353b90cef",
+      "bytes": 8698
+    },
+    {
+      "book_id": "583041e8655bb01603a4e903",
+      "title": "parallel economy (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\583041e8655bb01603a4e903\\685d640a7fc33c78d945961f\\book.md",
+      "tracked_path": "mppsc new nov/book_md/583041e8655bb01603a4e903.md",
+      "sha256": "ec5c7e1c99112abc7127964eb9483b8b54278590075dd5f84b0244b02582b3bc",
+      "bytes": 23134
+    },
+    {
+      "book_id": "f61ba27d283b48aab243b52e",
+      "title": "Parallel Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f61ba27d283b48aab243b52e\\2b76f6be7c6b71f0774bfc77\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f61ba27d283b48aab243b52e.md",
+      "sha256": "34c4e655a14d4af9c876ba5e239f43e20230437bbd7f970dee3d9c824dd60aec",
+      "bytes": 10281
+    },
+    {
+      "book_id": "ee3a1cf551636f434de92686",
+      "title": "Pension Regulator",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ee3a1cf551636f434de92686\\63af77ae0c5e7b133fae6dbc\\book.md",
+      "tracked_path": "mppsc new nov/book_md/ee3a1cf551636f434de92686.md",
+      "sha256": "f5251416e8ed1e4f7a10835cc49481721b065a85175a62046c17ad6ad05af41f",
+      "bytes": 13896
+    },
+    {
+      "book_id": "68dc0eda60d3471c6a16ffdf",
+      "title": "Pension- Regulator",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\68dc0eda60d3471c6a16ffdf\\dd2adaffe3863b99bb7b8a5b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/68dc0eda60d3471c6a16ffdf.md",
+      "sha256": "b77418079370dc6f2b0ecd6feebeee17640898379794708e19309431ef3e8736",
+      "bytes": 8485
+    },
+    {
+      "book_id": "a37c9ab129cd1bce07067772",
+      "title": "Planning Before Independence",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a37c9ab129cd1bce07067772\\e4b4fa00bbfb2370087b90ce\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a37c9ab129cd1bce07067772.md",
+      "sha256": "b3bc9aa5925ea696850ab2629ef894b6d07ac397c95eb8641ff2cdce73346d8e",
+      "bytes": 12602
+    },
+    {
+      "book_id": "6309582fd2ac39abb77ff8aa",
+      "title": "Planning in India",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6309582fd2ac39abb77ff8aa\\f0adafc9b3d64a44a28cff5a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6309582fd2ac39abb77ff8aa.md",
+      "sha256": "04e6bb7dd732975431782b4c3c17191a75e652cc6db3d533e06114b5707b2d3e",
+      "bytes": 15737
+    },
+    {
+      "book_id": "1a4d76d84e5cb0297f92399a",
+      "title": "Policy Rate _ Growth",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1a4d76d84e5cb0297f92399a\\652af05a87ffb9c2832274ee\\book.md",
+      "tracked_path": "mppsc new nov/book_md/1a4d76d84e5cb0297f92399a.md",
+      "sha256": "85e9489e468226d3d597c9ead63bc8cdfa9ec4d12b8e71bd71d4496d56a77382",
+      "bytes": 10838
+    },
+    {
+      "book_id": "d0c48b8ee8158fe470f77303",
+      "title": "POLICY RATE AND GROWTH",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\d0c48b8ee8158fe470f77303\\3eba2fb9682cc919e1b2a9f1\\book.md",
+      "tracked_path": "mppsc new nov/book_md/d0c48b8ee8158fe470f77303.md",
+      "sha256": "96afc59ec9e68c57454df3175124119cceba55936aabbe7d07c47250b429af6c",
+      "bytes": 17636
+    },
+    {
+      "book_id": "04cfe465038e0fc13c5b1d27",
+      "title": "Population 1",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\04cfe465038e0fc13c5b1d27\\b95e8caf9b61b403de60588b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/04cfe465038e0fc13c5b1d27.md",
+      "sha256": "9c912bc712d3d5120eabc73ac34ebde6c7b118b790240b3058e9eead5913f59f",
+      "bytes": 24519
+    },
+    {
+      "book_id": "fc1b7b562e09a0d99200d3f5",
+      "title": "Population 2 (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\fc1b7b562e09a0d99200d3f5\\3d657bfb5d8c4907387efc90\\book.md",
+      "tracked_path": "mppsc new nov/book_md/fc1b7b562e09a0d99200d3f5.md",
+      "sha256": "0248653f668416847d0f2afc5790c8cd099f1cd6bf97ddff6a1ff7cd5a79c419",
+      "bytes": 15831
+    },
+    {
+      "book_id": "f0c2b2a2c2cd8c84759834f4",
+      "title": "Population 2 (2)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f0c2b2a2c2cd8c84759834f4\\a1d5b80fcee1657aac13004f\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f0c2b2a2c2cd8c84759834f4.md",
+      "sha256": "202380c6ccd35bbd0d11dce08defa1bfad218852038217b2a5c52172ce133e77",
+      "bytes": 15831
+    },
+    {
+      "book_id": "141cf6a7df1519f3631ab61d",
+      "title": "Population 2",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\141cf6a7df1519f3631ab61d\\f0b0811503385686c7992663\\book.md",
+      "tracked_path": "mppsc new nov/book_md/141cf6a7df1519f3631ab61d.md",
+      "sha256": "712bb183b3da3c5f9712d12d9aaf08e76b7c09db2d8e30c01ba90f8d3986225c",
+      "bytes": 15827
+    },
+    {
+      "book_id": "794aec20b6186ecb72ce126e",
+      "title": "Priority Sector Lending (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\794aec20b6186ecb72ce126e\\d78ea249cde94b4719b1642a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/794aec20b6186ecb72ce126e.md",
+      "sha256": "d23eacdff7cbbe3aa637f0724ff3240d5cc9d150a4543a27e428717c499528c0",
+      "bytes": 6170
+    },
+    {
+      "book_id": "79601b697965589017d1f2ed",
+      "title": "Priority Sector Lending",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\79601b697965589017d1f2ed\\885ec7d1a5f3e03fdb529341\\book.md",
+      "tracked_path": "mppsc new nov/book_md/79601b697965589017d1f2ed.md",
+      "sha256": "ac524d643906f56ec5be5a779608512f80fc423f7a3c039c9e7b43feec04f43f",
+      "bytes": 6166
+    },
+    {
+      "book_id": "8eed016c16320cebf46c5c1f",
+      "title": "Public Sector Reform",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\8eed016c16320cebf46c5c1f\\8c51a2c647a94af8bcacbea1\\book.md",
+      "tracked_path": "mppsc new nov/book_md/8eed016c16320cebf46c5c1f.md",
+      "sha256": "292038ea4698c42d75927786ba93daf8c571f5a359687e41d16860cc2724c717",
+      "bytes": 43524
+    },
+    {
+      "book_id": "03cdc4978774f52d123f0785",
+      "title": "Public Sector Reforms",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\03cdc4978774f52d123f0785\\d18ef6980d847278ba201261\\book.md",
+      "tracked_path": "mppsc new nov/book_md/03cdc4978774f52d123f0785.md",
+      "sha256": "32a862d0e047938a1a5f0742b46f2cfc218cdb33c6589db9a2bb449684314577",
+      "bytes": 17778
+    },
+    {
+      "book_id": "2fb9cd7dee04aa1e9395e6af",
+      "title": "RBI",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\2fb9cd7dee04aa1e9395e6af\\06abad256479b213cd18fefe\\book.md",
+      "tracked_path": "mppsc new nov/book_md/2fb9cd7dee04aa1e9395e6af.md",
+      "sha256": "07a7c28052df1c7e0e15d699615f52429bed9d93d715ad12be2bdf945c883bbd",
+      "bytes": 9969
+    },
+    {
+      "book_id": "89fd62499a78afa71de5bc16",
+      "title": "Reforrms Introducation",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\89fd62499a78afa71de5bc16\\21eddac2aae6407cbecbb51e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/89fd62499a78afa71de5bc16.md",
+      "sha256": "1412dcd4e26e998dab68911ccbbb3ecc6cd8a6e2e785e8532d1789a90600434a",
+      "bytes": 25942
+    },
+    {
+      "book_id": "5eaec94d5e3a577f9d04678b",
+      "title": "Savings & Investment",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\5eaec94d5e3a577f9d04678b\\4919c9906c022dc69a61d4cb\\book.md",
+      "tracked_path": "mppsc new nov/book_md/5eaec94d5e3a577f9d04678b.md",
+      "sha256": "93add4ed3a7377ec2ffeda1215603c529aa18d9b3ee7f8ee30ee84e2af6f0817",
+      "bytes": 8216
+    },
+    {
+      "book_id": "48f9b9fdbec5125406cf62cd",
+      "title": "savings and investment",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\48f9b9fdbec5125406cf62cd\\482ce65ec6ee9e724a24c08e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/48f9b9fdbec5125406cf62cd.md",
+      "sha256": "b9d6dfb3e98f2b8af980a37c690fb18dfcb22bd7662bd35540add47c86fab94b",
+      "bytes": 12571
+    },
+    {
+      "book_id": "c7286d4c172aa114825416f6",
+      "title": "Sectors Of Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c7286d4c172aa114825416f6\\7e1e46e0b8af4fa3a5c772ce\\book.md",
+      "tracked_path": "mppsc new nov/book_md/c7286d4c172aa114825416f6.md",
+      "sha256": "0ad65a0a94cce6638be61b7a35eb024bcb52660b4b573d3c901e6741532437b6",
+      "bytes": 7001
+    },
+    {
+      "book_id": "3c51d789691bc5b54f01f1b4",
+      "title": "Self employment _ Skill development Programs",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3c51d789691bc5b54f01f1b4\\308f1476666f0cd8af5610e6\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3c51d789691bc5b54f01f1b4.md",
+      "sha256": "fef28aa99f855e18f3a13e3a66fbbb2f6b0f8a4bf7009a3f6b8a089fa49bebd6",
+      "bytes": 20320
+    },
+    {
+      "book_id": "93861318ed89381cd30709d0",
+      "title": "Skill Development (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\93861318ed89381cd30709d0\\8aeec1369049de69ba6cee76\\book.md",
+      "tracked_path": "mppsc new nov/book_md/93861318ed89381cd30709d0.md",
+      "sha256": "b494e83ccb021b444c7ac06721e150b140f8b60ca768852d51508c2a8de0f7a1",
+      "bytes": 11066
+    },
+    {
+      "book_id": "f61090432ab583d250a28b1a",
+      "title": "Skill Development",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f61090432ab583d250a28b1a\\a4eb87b6561d3911d9757569\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f61090432ab583d250a28b1a.md",
+      "sha256": "7fc8c1f31c48bf1f1f3024c53e4d64ddb68fdf7ca9159ba4dba296b94940546e",
+      "bytes": 11062
+    },
+    {
+      "book_id": "97036396db1cda30f7a73b25",
+      "title": "Structure of Indian Economy Unemployment",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\97036396db1cda30f7a73b25\\31596eae17012ffb9c0fabb5\\book.md",
+      "tracked_path": "mppsc new nov/book_md/97036396db1cda30f7a73b25.md",
+      "sha256": "0dd6c249c7aa89896bc5138ab088774ca9dbbda98f4147a98e311fb39519b428",
+      "bytes": 41074
+    },
+    {
+      "book_id": "3ec62f742ee8b0830e682a86",
+      "title": "Structure Of Indisn Economy Population Part 1 (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3ec62f742ee8b0830e682a86\\8ca2f7b0b54dd522ae0b75e5\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3ec62f742ee8b0830e682a86.md",
+      "sha256": "db88dd6b4bf5535e7b4858b954c7aed223e390ceed3b492cfe99ec5a56c71cd8",
+      "bytes": 35255
+    },
+    {
+      "book_id": "7dbfe5c6fb01acaeb0ee1f81",
+      "title": "Structure Of Indisn Economy Population Part 1",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\7dbfe5c6fb01acaeb0ee1f81\\5ac885592a11debe7f7b94f9\\book.md",
+      "tracked_path": "mppsc new nov/book_md/7dbfe5c6fb01acaeb0ee1f81.md",
+      "sha256": "9bff3e58b5a14cdb15bf997616e7328682cbb00ca51ad75a69a4f0eaf4409503",
+      "bytes": 35251
+    },
+    {
+      "book_id": "a6e836a7dd3c5af1258d4c3c",
+      "title": "Structure of the Indian Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a6e836a7dd3c5af1258d4c3c\\3b5e179d316788166dec938e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a6e836a7dd3c5af1258d4c3c.md",
+      "sha256": "d0a14b93c045f0d215b0993931e263afe59c3fe3ab802c5bfd3672ad4a8e8524",
+      "bytes": 3890
+    },
+    {
+      "book_id": "74726a431a6c0711e374ed44",
+      "title": "Types Of Economy (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\74726a431a6c0711e374ed44\\1947bc32b12f287e6063f7a1\\book.md",
+      "tracked_path": "mppsc new nov/book_md/74726a431a6c0711e374ed44.md",
+      "sha256": "a1a5782825875c74fec9fd23321004c439a54371432a3136ec6eae5c38925108",
+      "bytes": 29137
+    },
+    {
+      "book_id": "1a1a702e4db88c916e9a844f",
+      "title": "Types of Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1a1a702e4db88c916e9a844f\\9823b8a85403a6415a261650\\book.md",
+      "tracked_path": "mppsc new nov/book_md/1a1a702e4db88c916e9a844f.md",
+      "sha256": "d319102ed98af178093fbd9e2ee217dc2c8cf3342c3e60bd483515cb7b248867",
+      "bytes": 14586
+    },
+    {
+      "book_id": "e8ab712f323acaa0f319fca8",
+      "title": "Types Of Market- Capital Market",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e8ab712f323acaa0f319fca8\\e9d4797f3142aa346937e524\\book.md",
+      "tracked_path": "mppsc new nov/book_md/e8ab712f323acaa0f319fca8.md",
+      "sha256": "f40687dcb7cccce237c74f866b5a7ba5cda83b0034ac2076c9461ef5c5261dc9",
+      "bytes": 6658
+    },
+    {
+      "book_id": "dfd37a6671f58335b1a4328b",
+      "title": "Unemployment in India",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\dfd37a6671f58335b1a4328b\\2dbf05f92eb86a92748349d0\\book.md",
+      "tracked_path": "mppsc new nov/book_md/dfd37a6671f58335b1a4328b.md",
+      "sha256": "03c46185095414d6d3e4f2f10390468499cf30022c34b2af3c1016b4a8c17ed5",
+      "bytes": 11306
+    },
+    {
+      "book_id": "fa037cefb4c71fc3a861a95a",
+      "title": "Unemployment",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\fa037cefb4c71fc3a861a95a\\48534507a535aa017afc27b5\\book.md",
+      "tracked_path": "mppsc new nov/book_md/fa037cefb4c71fc3a861a95a.md",
+      "sha256": "a1924ee7ebbe56af130857a3d2a0de4604b9dda4284970e7ef11570d1797a95b",
+      "bytes": 15821
+    },
+    {
+      "book_id": "987d71c5bf97248ab52e284b",
+      "title": "1. Drishti_Indian_Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\987d71c5bf97248ab52e284b\\02b84c491a004b3abc652553\\book.md",
+      "tracked_path": "mppsc new nov/book_md/987d71c5bf97248ab52e284b.md",
+      "sha256": "9c67866dc007dc22502f137968f90b1f350caf2dfc48cb0722a5541ae981592d",
+      "bytes": 27001
+    },
+    {
+      "book_id": "bba7cfb684a216c5382a8772",
+      "title": "Economics By Afreen Ma'am",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\bba7cfb684a216c5382a8772\\5afe565616e84c118c1bef4a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/bba7cfb684a216c5382a8772.md",
+      "sha256": "6218b682d4ef217bd32f3602c38a54a6cff8237c7939747776b7df3693228aaa",
+      "bytes": 57182
+    },
+    {
+      "book_id": "3f8170973c78f958d1393371",
+      "title": "Economics_NCERT_Class_X__Economics_Understanding_Economic_Development_with_anno",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3f8170973c78f958d1393371\\be334b74830544ef83a690a0\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3f8170973c78f958d1393371.md",
+      "sha256": "7975996e63c5fe48aaf8f9ca7e65f77fc753f55933524a2c3fe103cd0b8de22a",
+      "bytes": 4622
+    },
+    {
+      "book_id": "04c7be00ac13186cd987ad5f",
+      "title": "Economics_Updated_Notes_by_Afreen Mam(@yoursmahboob)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\04c7be00ac13186cd987ad5f\\483609bb48904f3ea7b23a5f\\book.md",
+      "tracked_path": "mppsc new nov/book_md/04c7be00ac13186cd987ad5f.md",
+      "sha256": "5a5f092be593d52c2584a96bacc67d518798b70fe60c8168cb8e1ca6c5f0ac97",
+      "bytes": 59804
+    },
+    {
+      "book_id": "42a8b7820d5bb20e4769d8ea",
+      "title": "EF7_HDT_MicroEconomics_PCB9",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\42a8b7820d5bb20e4769d8ea\\e2b5f81534f58cc3efed952a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/42a8b7820d5bb20e4769d8ea.md",
+      "sha256": "1723ea09492de14538e18ffbfe35d0762a37f68debff781f402eafc7559bff71",
+      "bytes": 93053
+    },
+    {
+      "book_id": "01564532453a5ff6a28c1171",
+      "title": "26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers 1  2 (1995 - 2020) 11th Edition (Mrunal Patel) (Z-Library)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\01564532453a5ff6a28c1171\\8eec0c4b137b4d7692a6b86a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/01564532453a5ff6a28c1171.md",
+      "sha256": "85e826b342b3189bf16443e39de65c3bf7b511caf34e2aeed019058032bb3ba2",
+      "bytes": 2688614
+    },
+    {
+      "book_id": "08a9dfab4f0148d5262ac7bd",
+      "title": "State_Service_Syllabus_2020",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\08a9dfab4f0148d5262ac7bd\\3a7590ed171843a1a8b5d096\\book.md",
+      "tracked_path": "mppsc new nov/book_md/08a9dfab4f0148d5262ac7bd.md",
+      "sha256": "341d5e56dd9912f02ec70546375eddd51a07d8a8531dac416bb13d2cd2a3fe8a",
+      "bytes": 3844
+    },
+    {
+      "book_id": "afc6babe966044f798de197a",
+      "title": "FAQ_MASTERFILE_PCB5_Mrunal_Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\afc6babe966044f798de197a\\96cc237eed2b4850821a1cc8\\book.md",
+      "tracked_path": "mppsc new nov/book_md/afc6babe966044f798de197a.md",
+      "sha256": "7f64e4a975ae3cac655e5f6d93d0ed1bcf39e7c7a7d00e5ad2e12b45c8228cca",
+      "bytes": 879117
+    },
+    {
+      "book_id": "f0c78ea155c30b5aa4792941",
+      "title": "General Studies for Civil Services Preliminary Examination Vol II Indian Polity and Economy by Edgar Thorpe, Showick Thorpe (z-lib.org)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f0c78ea155c30b5aa4792941\\64b707aa68cd4418bca71f49\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f0c78ea155c30b5aa4792941.md",
+      "sha256": "b3b3c5ce9fe801826d414eb52c59433abfa8652b48087ec21da82d08c05f91cf",
+      "bytes": 2375923
+    },
+    {
+      "book_id": "becbfd57a1b2b2533f2c6fb4",
+      "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\becbfd57a1b2b2533f2c6fb4\\a02f9e4d1fcd43f49560a464\\book.md",
+      "tracked_path": "mppsc new nov/book_md/becbfd57a1b2b2533f2c6fb4.md",
+      "sha256": "8aaed1048595dd7051a85d6b1093eebdc7d0f641e34bce3f9ce2f23bbde5ddce",
+      "bytes": 1366473
+    },
+    {
+      "book_id": "eebcfe273463858694a062a7",
+      "title": "Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\eebcfe273463858694a062a7\\75817dc5073747e8aac13f68\\book.md",
+      "tracked_path": "mppsc new nov/book_md/eebcfe273463858694a062a7.md",
+      "sha256": "97caf13618c414a09235656e899acb7edb820d2ea95c2a3854b45c6ac0f6bbd7",
+      "bytes": 2366034
+    },
+    {
+      "book_id": "3bacf603432b4f2210d6b37f",
+      "title": "Indian Economy Principles, Policies and Progress by Srirangam Sri Ram (z-lib.org)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3bacf603432b4f2210d6b37f\\465a505c32d4424aa1664a38\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3bacf603432b4f2210d6b37f.md",
+      "sha256": "e99be1b1663fb7b11185cc95ca2d795164b1cf7201f77f14b7be20cfc1635e08",
+      "bytes": 1250228
+    },
+    {
+      "book_id": "728a823c4580bea688ce0857",
+      "title": "Indian Economy Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\728a823c4580bea688ce0857\\2a329d75bc554a569d38ed82\\book.md",
+      "tracked_path": "mppsc new nov/book_md/728a823c4580bea688ce0857.md",
+      "sha256": "adafefac2f78d8b5a7c43174002d71a136ad363f0b74ecf87074b0a4505fa174",
+      "bytes": 182618
+    },
+    {
+      "book_id": "b6cc48b8d3f8e3b073067b3d",
+      "title": "OnlyIAS - PRAHAAR - Economy",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b6cc48b8d3f8e3b073067b3d\\ce2ebe6cfe54489393091a7d\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b6cc48b8d3f8e3b073067b3d.md",
+      "sha256": "0fe5fe07c62a2c6c1c7fd3404ec402d7f2f59f5c6d49e476acacf25b7de2a3d5",
+      "bytes": 683995
+    },
+    {
+      "book_id": "b81c1af79543db92ab008280",
+      "title": "PMF IAS Economic Geography - Mineral Resources (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b81c1af79543db92ab008280\\74e27b5d5b7941149e949a20\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b81c1af79543db92ab008280.md",
+      "sha256": "1b81d4fe2130ba4a9441fe8d9b5ae5d3cc1f89982a6d27db331af24fab86b84f",
+      "bytes": 300487
+    },
+    {
+      "book_id": "31a73544b7c50e2a833e3110",
+      "title": "Sankarganesh - Indian Economy - Key Concepts",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\31a73544b7c50e2a833e3110\\37fb87da27a94ac49327d896\\book.md",
+      "tracked_path": "mppsc new nov/book_md/31a73544b7c50e2a833e3110.md",
+      "sha256": "7b8db1a4cafddadfab4fd386240ad45a964007b70fe7feff6e0039f4142c84f9",
+      "bytes": 10183
+    },
+    {
+      "book_id": "0adaf5fc49782fa1fd29ed83",
+      "title": "The Indian Economy by Sanjiv Verma (z-lib.org)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0adaf5fc49782fa1fd29ed83\\b463848c2118498bb48cb2a1\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0adaf5fc49782fa1fd29ed83.md",
+      "sha256": "d4c860bd949d98d7a94067787c735c135d493cd7eaf95fd1fce5a342fceec5a3",
+      "bytes": 1110774
+    },
+    {
+      "book_id": "b783bc8a2405f86be85e7244",
+      "title": "UPSC Wallah Economics-I (UPSC Wallah) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b783bc8a2405f86be85e7244\\24d5029e0b7641d8934f257e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b783bc8a2405f86be85e7244.md",
+      "sha256": "adda4e836c0d676bf69c63df681fdae378bdebb9fd6994d4242bcf0d43b477f0",
+      "bytes": 1162420
+    },
+    {
+      "book_id": "6de2095460a62664aa8a6bdd",
+      "title": "UPSC Wallah Economics-II (UPSC Wallah) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6de2095460a62664aa8a6bdd\\cde14393099a4d9bae9edb88\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6de2095460a62664aa8a6bdd.md",
+      "sha256": "0134c53993ee41984101e9a27874fe55099f163885acb675f42e06328eb6a745",
+      "bytes": 1184144
+    },
+    {
+      "book_id": "f09e55e5b3c8f5d1191259fa",
+      "title": "VISION IAS MAINS 365 ECONOMY 2020",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f09e55e5b3c8f5d1191259fa\\e7b91aeb9ddd45f395a7d571\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f09e55e5b3c8f5d1191259fa.md",
+      "sha256": "bf9449f9ff69e21b07ebbc86c129bbd56e88efd1293900efe763c41ee0d6ee3d",
+      "bytes": 606654
+    },
+    {
+      "book_id": "6cab80d00d07ca0239333599",
+      "title": "Basics-of-Economy-4-Final_1694077216",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6cab80d00d07ca0239333599\\2945b5d9c0ebb245010cf757\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6cab80d00d07ca0239333599.md",
+      "sha256": "e5f777ac4be4afdc2ce2d44a11a69783ab47ac8b29a28d691c414887e93212b8",
+      "bytes": 66916
+    },
+    {
+      "book_id": "e1b0c79a99690b37b42e6559",
+      "title": "Budget-and-Fiscal-Policy_1694077426",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e1b0c79a99690b37b42e6559\\8f995316f0514927bb47c752\\book.md",
+      "tracked_path": "mppsc new nov/book_md/e1b0c79a99690b37b42e6559.md",
+      "sha256": "53502adb0df8ead82ecf9e70fcfd1fc36418a635eb2b57c25df92d4dd4f39838",
+      "bytes": 132123
+    },
+    {
+      "book_id": "0e44883b22022a3731143d55",
+      "title": "Class-24-Unemployment-and-Labour-Reforms-final-File_1694077689",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0e44883b22022a3731143d55\\d37df2e1ac353730b9d2e6b1\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0e44883b22022a3731143d55.md",
+      "sha256": "ae1a0d6b9adf0cea9570963d75348b8013be2d7c4dbbd70dad22dd20f2bac016",
+      "bytes": 107840
+    },
+    {
+      "book_id": "2fe361388bbb055a5f2865a9",
+      "title": "Copy-of-Banking-Final-Final_1694077251",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\2fe361388bbb055a5f2865a9\\5cfeffbe3a7e4e278670b304\\book.md",
+      "tracked_path": "mppsc new nov/book_md/2fe361388bbb055a5f2865a9.md",
+      "sha256": "5604e24874bf5211cb15f06d3fc8391757a31671b550cb3d1d97cf2e9664838a",
+      "bytes": 191274
+    },
+    {
+      "book_id": "def3e57f5883d6b45c5bf680",
+      "title": "External-Sector-Final---Copy_1694077452",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\def3e57f5883d6b45c5bf680\\10df4e14c78c41ce99a881f4\\book.md",
+      "tracked_path": "mppsc new nov/book_md/def3e57f5883d6b45c5bf680.md",
+      "sha256": "8a7874a2719601cc4762000ab6b0d1ba938b00343560ce65d9b59dd1d23de9ae",
+      "bytes": 140418
+    },
+    {
+      "book_id": "431d58403a9f634519ceef45",
+      "title": "Financial-Market--FINAL-Final_1694077441",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\431d58403a9f634519ceef45\\77e410e08ae8d8aa640ab4cf\\book.md",
+      "tracked_path": "mppsc new nov/book_md/431d58403a9f634519ceef45.md",
+      "sha256": "4ad22c25c9a68bad63ce148f6e647552f68a4ed44cfb40072da4c900e397ba43",
+      "bytes": 148781
+    },
+    {
+      "book_id": "3b6e275858b4f81b8a2b650e",
+      "title": "Growth-and-Development--FINAL-Final_1694077628",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3b6e275858b4f81b8a2b650e\\d8b904027f5d0100ebf70547\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3b6e275858b4f81b8a2b650e.md",
+      "sha256": "f6b938a9529a7dd4bc75d0a4680daed6f3e53cbdac76579a5fc3c40160d47260",
+      "bytes": 129476
+    },
+    {
+      "book_id": "3b2946bfc3d95f6c77ce8c68",
+      "title": "Inclusive-Growth-FINAL-Final_1704623568",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3b2946bfc3d95f6c77ce8c68\\2688ecfd3171352f779aab70\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3b2946bfc3d95f6c77ce8c68.md",
+      "sha256": "758f9ace208abdfb58a57688d8458fd908e88f0c44dd9cf0060028725b33ae72",
+      "bytes": 61090
+    },
+    {
+      "book_id": "ae1cde6afe83865b3545dc4b",
+      "title": "Industrial-Policy-and-Manufacturing-FINAL-Final_1694077701",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ae1cde6afe83865b3545dc4b\\57bc01b6aa9a4aa0880cfd79\\book.md",
+      "tracked_path": "mppsc new nov/book_md/ae1cde6afe83865b3545dc4b.md",
+      "sha256": "be8e7bf4d36b007e80dadffccad572fb06916a3fc227136d4c1ebc0e93321648",
+      "bytes": 180482
+    },
+    {
+      "book_id": "3239bf3935b6a95736f85a37",
+      "title": "Inflation-Final-Final_1694077267",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3239bf3935b6a95736f85a37\\e78b5bd09166c8e5121155a0\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3239bf3935b6a95736f85a37.md",
+      "sha256": "8882ce7397997b6588d4d765efc79972d4fa56cab7b3b53b231b246c98e82c04",
+      "bytes": 102256
+    },
+    {
+      "book_id": "831a78b3b9ba229b67bf534a",
+      "title": "Monetary-Policy-Final-Final_1694077282",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\831a78b3b9ba229b67bf534a\\5221a4767fe13a975e759c55\\book.md",
+      "tracked_path": "mppsc new nov/book_md/831a78b3b9ba229b67bf534a.md",
+      "sha256": "416982e726a4ccc925ce04119cdf1e8b6c2fbafab13a21a18b242735e659b755",
+      "bytes": 79565
+    },
+    {
+      "book_id": "751b9d64dea39edd9cf4d000",
+      "title": "Money-Final_1694077237",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\751b9d64dea39edd9cf4d000\\ceb5014155588c71feb4574b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/751b9d64dea39edd9cf4d000.md",
+      "sha256": "234cc56a32e443cfe711555560e43b2b3deaa85d939807c4f65f5530ab4499de",
+      "bytes": 74365
+    },
+    {
+      "book_id": "732434dc18138117c5d588ef",
+      "title": "National-Income-Final_1694077226",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\732434dc18138117c5d588ef\\bdb75c26604e223e5e32de97\\book.md",
+      "tracked_path": "mppsc new nov/book_md/732434dc18138117c5d588ef.md",
+      "sha256": "2a62621f174560f11ad1a9adc2fd018920efeb6db99f900cb4fa8c60c18505fe",
+      "bytes": 81676
+    },
+    {
+      "book_id": "f6cd33ddda6ba0243361427e",
+      "title": "Population-and-Demographic-dividend-Final_1694077676",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f6cd33ddda6ba0243361427e\\bbfb8c863c71007f95455bdf\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f6cd33ddda6ba0243361427e.md",
+      "sha256": "db42a25e718335138c8d89123740d42deceee73777307ce1956221d42b49371e",
+      "bytes": 77862
+    },
+    {
+      "book_id": "ae3fd1b05cd0487743631050",
+      "title": "Poverty-Inequality--Hunger-Final_1694077655",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ae3fd1b05cd0487743631050\\508acbaecb4166347d4c4d4e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/ae3fd1b05cd0487743631050.md",
+      "sha256": "48280ffd539e6381d51621342f415476227cfce52180d407165f62b0e6af62d3",
+      "bytes": 106990
+    },
+    {
+      "book_id": "07e7d6815deae3c81b9874db",
+      "title": "Taxation-FINAL_1694077297",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\07e7d6815deae3c81b9874db\\ff9039261826803b18998ae3\\book.md",
+      "tracked_path": "mppsc new nov/book_md/07e7d6815deae3c81b9874db.md",
+      "sha256": "71026813b273ea1d45957ed74971bfe07a088eb1033a1aac8d8c1c53c537d35b",
+      "bytes": 158934
+    },
+    {
+      "book_id": "d52562afc42feba85acf932d",
+      "title": "Ancient_India_Aryan_Notes",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\d52562afc42feba85acf932d\\rcb3187beeb5a2eaa3de1b24\\book.md",
+      "tracked_path": "mppsc new nov/book_md/d52562afc42feba85acf932d.md",
+      "sha256": "61580fafb7f37aceeafdd7dfa9fd0f378364f7efe2784354f06780c2b2c86cda",
+      "bytes": 13260
+    },
+    {
+      "book_id": "4869021cc53cabc14737a3b8",
+      "title": "IAS_Network_Ancient_Medieval_Notes",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\4869021cc53cabc14737a3b8\\75775b132299297d2c648414\\book.md",
+      "tracked_path": "mppsc new nov/book_md/4869021cc53cabc14737a3b8.md",
+      "sha256": "a62ba01854a3fb9b3edad462660e34de5c2413a8d12ad06976040b31f560d8ae",
+      "bytes": 224145
+    },
+    {
+      "book_id": "cb11a9b4031d69eee8db991a",
+      "title": "NCERT_Class_11_History",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\cb11a9b4031d69eee8db991a\\fe1d50a0182f4890a677928a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/cb11a9b4031d69eee8db991a.md",
+      "sha256": "7b5fb42be6320d14b876aca73f69bac86a7f458365754532b082bc84cba4c5eb",
+      "bytes": 1607328
+    },
+    {
+      "book_id": "3c2e00c66e6835d8dd3601f6",
+      "title": "NCERT_Class_12_History_Part1_Ancient",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\3c2e00c66e6835d8dd3601f6\\rc8acce1626e010d0295d697\\book.md",
+      "tracked_path": "mppsc new nov/book_md/3c2e00c66e6835d8dd3601f6.md",
+      "sha256": "6a4d2628ce978deb6e7c96df07bb12a42622009fad1b9511ff497a29953931d8",
+      "bytes": 255284
+    },
+    {
+      "book_id": "aa5c43076c7ba55b2a42ff17",
+      "title": "OnlyIAS_Udaan_Ancient_History",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\aa5c43076c7ba55b2a42ff17\\rc656d83db2a77e7dabd11d2\\book.md",
+      "tracked_path": "mppsc new nov/book_md/aa5c43076c7ba55b2a42ff17.md",
+      "sha256": "1671b2705ee8d627c2f41e327ed969ff7662207ef724df94c89d5811af5a0a47",
+      "bytes": 275721
+    },
+    {
+      "book_id": "a4f2053660454b98c7fc0bce",
+      "title": "PW_Udaan_Ancient_India",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a4f2053660454b98c7fc0bce\\rca2df8c464e05450f0e8b5e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a4f2053660454b98c7fc0bce.md",
+      "sha256": "49f39c216a6701b5a74dae7834df21be80ec1d530059343c1e6973c5054362ba",
+      "bytes": 224340
+    },
+    {
+      "book_id": "0f5a8778f84590549fa04d36",
+      "title": "Sources_Buddhism_Jainism_Mauryan_Compilation",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0f5a8778f84590549fa04d36\\rcf05baf31ec04c418ad2a99\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0f5a8778f84590549fa04d36.md",
+      "sha256": "5488ba52a54dc4c50e7a0a325e7a34187cc9ea1376fcc79802badaaf87ad213e",
+      "bytes": 637306
+    },
+    {
+      "book_id": "5ae7bf15fd28bf634cf0bfc9",
+      "title": "Tamil_Nadu_Board_Class_11_History_Ancient_Medieval",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\5ae7bf15fd28bf634cf0bfc9\\0442b597206d9a15e78687ac\\book.md",
+      "tracked_path": "mppsc new nov/book_md/5ae7bf15fd28bf634cf0bfc9.md",
+      "sha256": "992e0b99ae3544ed6a30143b3209a67fdc8b583649a06f93c6ae442a9f58804f",
+      "bytes": 421685
+    },
+    {
+      "book_id": "520180573f6d12753df99356",
+      "title": "Upinder_Singh_Ancient_and_Early_Medieval_India",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\520180573f6d12753df99356\\a160ca342faf4510940e6629\\book.md",
+      "tracked_path": "mppsc new nov/book_md/520180573f6d12753df99356.md",
+      "sha256": "085878f7715b37a203861742c7b385489b5d5f7bcc64be4ffebdc99d4b1862a3",
+      "bytes": 2682984
+    },
+    {
+      "book_id": "6f992a6d98db4c9a74d7452c",
+      "title": "Krishna_Reddy_Indian_History_Comprehensive",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6f992a6d98db4c9a74d7452c\\d692b1b55cc9468581a6a076\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6f992a6d98db4c9a74d7452c.md",
+      "sha256": "f564a5c3d356b71c2819bb4ccd6fc2e631565e93e2f7382098062e138c41c897",
+      "bytes": 4170928
+    },
+    {
+      "book_id": "40e930d925de9b147089bd03",
+      "title": "MCQs_Based_on_History_NCERTs",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\40e930d925de9b147089bd03\\dfa60cc9bfd3451a9349d85d\\book.md",
+      "tracked_path": "mppsc new nov/book_md/40e930d925de9b147089bd03.md",
+      "sha256": "86037141855fb861e7ec4c1c54258ca94b13d7691d40914ffe7bfcf4a6369e62",
+      "bytes": 345953
+    },
+    {
+      "book_id": "358f9779be2cd3358aa64b4f",
+      "title": "Modern_History_10000_MCQs",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\358f9779be2cd3358aa64b4f\\0ec6881fd5d8ba2a6fb5f1d5\\book.md",
+      "tracked_path": "mppsc new nov/book_md/358f9779be2cd3358aa64b4f.md",
+      "sha256": "a21df02b966b33fe7a50d32e7812f56e85031b9a48fe96dc664567a96cd8bbc0",
+      "bytes": 438978
+    },
+    {
+      "book_id": "a4ee7572bcf5b8d2594dc68c",
+      "title": "Prayas_Ancient_Medieval_Answer_Booklet",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a4ee7572bcf5b8d2594dc68c\\44fa60fa57004151b717bd60\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a4ee7572bcf5b8d2594dc68c.md",
+      "sha256": "f3df614c936659574831523dca84618272ea3bc0fc5c00d44ece02d5b13840b6",
+      "bytes": 262315
+    },
+    {
+      "book_id": "f75127354fa789e42db390ec",
+      "title": "Prayas_Ancient_Medieval_Question_Booklet",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f75127354fa789e42db390ec\\8dc9602a29cc8bfcbf851e06\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f75127354fa789e42db390ec.md",
+      "sha256": "7aaef467c2a048abaf7f256effabb1524418cbd1df9df990b1e62ad5308e30ae",
+      "bytes": 128392
+    },
+    {
+      "book_id": "ef7117ae7bc776cf8c3f0566",
+      "title": "Medieval_History_Ch18",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ef7117ae7bc776cf8c3f0566\\fdf5068ceb1245c3fd5ffe61\\book.md",
+      "tracked_path": "mppsc new nov/book_md/ef7117ae7bc776cf8c3f0566.md",
+      "sha256": "b51a1f480e137e086d5e461c8f1a6f2c5e4dec61c9ad8175238e91aabb53b8be",
+      "bytes": 52985
+    },
+    {
+      "book_id": "6b2560596008dba4051970ce",
+      "title": "Medieval_History_Ch19",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6b2560596008dba4051970ce\\c3395a9cad8e15e3f8802abc\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6b2560596008dba4051970ce.md",
+      "sha256": "ce2e4d8fe2ce354820ef9da6ed609622569568cf4b94c1a04bb5eccb6d376676",
+      "bytes": 54998
+    },
+    {
+      "book_id": "41236b0b113c9763dec637d9",
+      "title": "Medieval_History_Ch20",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\41236b0b113c9763dec637d9\\4613becc8ae1afe08c15f56c\\book.md",
+      "tracked_path": "mppsc new nov/book_md/41236b0b113c9763dec637d9.md",
+      "sha256": "cc5fa235c2f1ddfbd3d1089268c648d14cb365f4d9512dc84d7f01f17657f544",
+      "bytes": 31680
+    },
+    {
+      "book_id": "c70281fb597d9577a703124b",
+      "title": "NCERT_Class_12_History_Part2_Medieval",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c70281fb597d9577a703124b\\7ecb118e4e9b40f3b567d4ab\\book.md",
+      "tracked_path": "mppsc new nov/book_md/c70281fb597d9577a703124b.md",
+      "sha256": "1029dec3b84a1650ab7abe3f397d0a7f5853e961c91699d718c4da1237ee9337",
+      "bytes": 300221
+    },
+    {
+      "book_id": "0ecafab7caf975e33447fc58",
+      "title": "PW_Sampoorna_Medieval_India",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0ecafab7caf975e33447fc58\\61b34ac9462f46bebc2ed6f1\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0ecafab7caf975e33447fc58.md",
+      "sha256": "ce8aca76d25944d5e5083dabf4df1506334444eeb145da1784c9a7e10e0dc5f5",
+      "bytes": 14950
+    },
+    {
+      "book_id": "08fa97737a4d9de143201c55",
+      "title": "Satish_Chandra_History_of_Medieval_India",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\08fa97737a4d9de143201c55\\a671f862e0d444a58d4f4870\\book.md",
+      "tracked_path": "mppsc new nov/book_md/08fa97737a4d9de143201c55.md",
+      "sha256": "82ba69a38ed9c04a0b38855569aa3fd6fc66ec3cd40e0b5cf84e6806d02e1556",
+      "bytes": 870419
+    },
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "title": "1.MODERNHISTORYSlides (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\7d62cfcf5275723740a44d1c\\b8ceb6e560e5e6ca6694b196\\book.md",
+      "tracked_path": "mppsc new nov/book_md/7d62cfcf5275723740a44d1c.md",
+      "sha256": "51ea10b3b90abc8b7f8cd2efc4de51e9863bbee4fb38fd04eb0a6233d1aae74b",
+      "bytes": 169586
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "title": "10.ModernHistory-1927-35supM",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\95bf457ec97500f059b60143\\9a2c6f4a1ebae5268df88c35\\book.md",
+      "tracked_path": "mppsc new nov/book_md/95bf457ec97500f059b60143.md",
+      "sha256": "98e0555a9618d361a2356662a0496914d0d9bec4bac13761cefb15d298b038ee",
+      "bytes": 55714
+    },
+    {
+      "book_id": "c565c929122349b3ef1187f9",
+      "title": "11.ModernHistory-1935-47supM",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c565c929122349b3ef1187f9\\e7a85aa92c45c220329f6c15\\book.md",
+      "tracked_path": "mppsc new nov/book_md/c565c929122349b3ef1187f9.md",
+      "sha256": "7abc06fe08c180e3f8bd0d9bfb0116c5b7590a777bb5c8704bf80af93323ba55",
+      "bytes": 59650
+    },
+    {
+      "book_id": "504e89bd1cf90a5f8e861d5a",
+      "title": "12.NewspapersandJournals",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\504e89bd1cf90a5f8e861d5a\\b6b6ef051712dafdc435502a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/504e89bd1cf90a5f8e861d5a.md",
+      "sha256": "6fdc72b1033777d9f1af931be5d35da0470d54f9668cb8f1a67f98b5fb415c03",
+      "bytes": 3576
+    },
+    {
+      "book_id": "29f190009d3c276ace4feb21",
+      "title": "13.reformers",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\29f190009d3c276ace4feb21\\6432773d392631e8d0e50498\\book.md",
+      "tracked_path": "mppsc new nov/book_md/29f190009d3c276ace4feb21.md",
+      "sha256": "636e7a35873309c01ef6d574ae2ba154a416634b17bcd1a93bffff6a38234235",
+      "bytes": 27841
+    },
+    {
+      "book_id": "d789623af1696b08fac73e60",
+      "title": "14.TheRevoltof1857",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\d789623af1696b08fac73e60\\c51a1779483cd64c9e4e1fb4\\book.md",
+      "tracked_path": "mppsc new nov/book_md/d789623af1696b08fac73e60.md",
+      "sha256": "2778d203a9d88162450c3d026328026d15794a180ae4256e09cf633f29e6f4f7",
+      "bytes": 14863
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "title": "15.tribalandpeasantsrevolt",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\fffa63cebbf5ec4bcb020ff7\\b60b814a1519abe7f9b9b81d\\book.md",
+      "tracked_path": "mppsc new nov/book_md/fffa63cebbf5ec4bcb020ff7.md",
+      "sha256": "0357c68ba620929679fade1698c7b393d4215cdd6c3e719ede352752f575cc82",
+      "bytes": 9099
+    },
+    {
+      "book_id": "482159c8aee881539f2028d3",
+      "title": "2.ModernHistory-syllabus (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\482159c8aee881539f2028d3\\fcd1c1e188c26ef45ec23aa5\\book.md",
+      "tracked_path": "mppsc new nov/book_md/482159c8aee881539f2028d3.md",
+      "sha256": "49f112b59ec90d9ee2e984a0e8183b83205c6d3476c7cbfc7ff3ead15760e29d",
+      "bytes": 17719
+    },
+    {
+      "book_id": "324ad6d48f6965187dae4e1c",
+      "title": "3.Governors1773-1828infographic",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\324ad6d48f6965187dae4e1c\\26ba6f9dff2f355838c4e33d\\book.md",
+      "tracked_path": "mppsc new nov/book_md/324ad6d48f6965187dae4e1c.md",
+      "sha256": "0f65f853d2250221c6f5bbe9cdf8e614550ebe6818eadfc5e796dbfad0e327e9",
+      "bytes": 15793
+    },
+    {
+      "book_id": "427d6bfa5964622328e5ea99",
+      "title": "4.GGofIndia1833-1856infographics",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\427d6bfa5964622328e5ea99\\85f91661d568aa9bfaba3617\\book.md",
+      "tracked_path": "mppsc new nov/book_md/427d6bfa5964622328e5ea99.md",
+      "sha256": "91b7fc5bbf6c2faa90c73c833ff1de6a0be52648461c262f7fdc6bb53ece18f7",
+      "bytes": 13115
+    },
+    {
+      "book_id": "c48c58f88a2c05bb76f8d4a9",
+      "title": "5.Viceroys1856-1948infographics",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c48c58f88a2c05bb76f8d4a9\\bcca03f9e0d1f447636878d7\\book.md",
+      "tracked_path": "mppsc new nov/book_md/c48c58f88a2c05bb76f8d4a9.md",
+      "sha256": "0c99e1b5213a5b9bc4a18e8cc17b94a3eeff45e6b5c6dd8a506343ce0e926f3c",
+      "bytes": 31327
+    },
+    {
+      "book_id": "fd9e04b4a205eb314a7157bc",
+      "title": "6.ModernHistory-EuropeanExpansionbefore1857supM (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\fd9e04b4a205eb314a7157bc\\eae2e0b85519b498e58b3d16\\book.md",
+      "tracked_path": "mppsc new nov/book_md/fd9e04b4a205eb314a7157bc.md",
+      "sha256": "293e7074e366ba2dece0ad40b59dc81a6a9eed6cfb9e570f54f0cda496c2910f",
+      "bytes": 60231
+    },
+    {
+      "book_id": "79d0176ca08f35975720e177",
+      "title": "7.ModeratePhase1858-1905",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\79d0176ca08f35975720e177\\1a3908fe73a546e4ce1f1e85\\book.md",
+      "tracked_path": "mppsc new nov/book_md/79d0176ca08f35975720e177.md",
+      "sha256": "d8d48743c9c4275dbbd2ec17703fb4c4fa87209d58ac35a930c1f716b59c3a17",
+      "bytes": 23410
+    },
+    {
+      "book_id": "689d5e1b08a7c9960397159e",
+      "title": "8.ModernHistory-1905-1918supM",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\689d5e1b08a7c9960397159e\\b038ae7a1126633781c45756\\book.md",
+      "tracked_path": "mppsc new nov/book_md/689d5e1b08a7c9960397159e.md",
+      "sha256": "82caecd7a3e572eba9732e091b328351103fb449f00c7922fc2b077394f15807",
+      "bytes": 27981
+    },
+    {
+      "book_id": "0651221e2020fe2e1726ef90",
+      "title": "9.ModernHistory-1918-27supM",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0651221e2020fe2e1726ef90\\9d45d95ebc884c6d2d8961f6\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0651221e2020fe2e1726ef90.md",
+      "sha256": "c91af5ec775e21899ce7d29b85fd6710f8370e01bd8cb5212aa9df7407a53869",
+      "bytes": 14045
+    },
+    {
+      "book_id": "a87a5724fcf901ace7ff9588",
+      "title": "Ishita_Banerjee_Dube_History_of_Modern_India",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a87a5724fcf901ace7ff9588\\37fe87412949bc2f3378a03a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a87a5724fcf901ace7ff9588.md",
+      "sha256": "578c0eaf0e3d63972458ef020c4cea0e03f4ed9847a285f44cb910e84f106003",
+      "bytes": 1743422
+    },
+    {
+      "book_id": "c63c45aca3b55c99ff90cba9",
+      "title": "NCERT_Class_12_History_Part3_Modern",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c63c45aca3b55c99ff90cba9\\bc1c6e15a516786b77f473bc\\book.md",
+      "tracked_path": "mppsc new nov/book_md/c63c45aca3b55c99ff90cba9.md",
+      "sha256": "ba08f82957892309d5b29ef919762aaeb31295b8b23b3c6c98b02299144079ae",
+      "bytes": 786783
+    },
+    {
+      "book_id": "2181834e6b81bb240dc87cc2",
+      "title": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\2181834e6b81bb240dc87cc2\\1af2c53d637e4e21ad8cdced\\book.md",
+      "tracked_path": "mppsc new nov/book_md/2181834e6b81bb240dc87cc2.md",
+      "sha256": "1aaac8d635c21f0c0a345fbcfbd7fa60eada19667364877b30fb0a5f90d20a6a",
+      "bytes": 1524037
+    },
+    {
+      "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+      "title": "Spectrum_Modern_India_2020_Edition",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\0c55f1f6cfb2c4bb40a6bfb9\\7c473347ea6220b2b3abc6fa\\book.md",
+      "tracked_path": "mppsc new nov/book_md/0c55f1f6cfb2c4bb40a6bfb9.md",
+      "sha256": "5fc43ca3ad2478cae1f9fa26480b2aa43764f0d1c71b615fdd09f05e5838a37e",
+      "bytes": 1842445
+    },
+    {
+      "book_id": "028d85e9a4fbb43d39452718",
+      "title": "Spectrum_Revision_Notes_Ch1_to_Ch38",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\028d85e9a4fbb43d39452718\\463a3cc9fd9095f654e47e4d\\book.md",
+      "tracked_path": "mppsc new nov/book_md/028d85e9a4fbb43d39452718.md",
+      "sha256": "b160bc524fd977a7e2b7b6c02ad13888e3bb280a0662e4361f7bc4c4f48e424d",
+      "bytes": 544350
+    },
+    {
+      "book_id": "dc79fd64d950b309ca1c4584",
+      "title": "Spectrum_Short_Notes",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\dc79fd64d950b309ca1c4584\\1823b124c7d8bbac57e0b555\\book.md",
+      "tracked_path": "mppsc new nov/book_md/dc79fd64d950b309ca1c4584.md",
+      "sha256": "d301ca49b01078d9ecc0c8c77fe7f37a0b350ff4babbedc3c3a34213918fb03a",
+      "bytes": 145942
+    },
+    {
+      "book_id": "f607ef7169b2ad33e4f8aaed",
+      "title": "Tamil_Nadu_Board_Class_12_History_Modern",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\f607ef7169b2ad33e4f8aaed\\5543872f7a39cfefdfe6a684\\book.md",
+      "tracked_path": "mppsc new nov/book_md/f607ef7169b2ad33e4f8aaed.md",
+      "sha256": "6729efde21084db0c0949f0684759a187ded0dd7158b79478e36c2cfd31a74c7",
+      "bytes": 562778
+    },
+    {
+      "book_id": "9d3f4e5d0fd2ec91e0722389",
+      "title": "Udaan_Modern_History_2021",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\9d3f4e5d0fd2ec91e0722389\\585646467e3a3c238136dcd3\\book.md",
+      "tracked_path": "mppsc new nov/book_md/9d3f4e5d0fd2ec91e0722389.md",
+      "sha256": "91a6af0b6f89900c7902afcc0702b3bb204feca55bb1a122ad22e8d55a7a23af",
+      "bytes": 613135
+    },
+    {
+      "book_id": "5c9d1e71efcd772cc00b7e7d",
+      "title": "DISHA SSC ENGLISH ",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\5c9d1e71efcd772cc00b7e7d\\828d4f412fd8d1bf2a51e03b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/5c9d1e71efcd772cc00b7e7d.md",
+      "sha256": "69da70c81f7acc8e0d2325575c39b0b1ed136614331f24eaa3706cafd03f770f",
+      "bytes": 538983
+    },
+    {
+      "book_id": "29dd95f108629f0d143e5e7a",
+      "title": "Kiran's_SSC_English_Language_",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\29dd95f108629f0d143e5e7a\\2e48dcb5527740a0863c1b9c\\book.md",
+      "tracked_path": "mppsc new nov/book_md/29dd95f108629f0d143e5e7a.md",
+      "sha256": "eadcce5f164650df1ddfff373668fecf3bc18f370381266b574d4f17b7e2f14b",
+      "bytes": 4857246
+    },
+    {
+      "book_id": "51d0f289635926ee361a6d9e",
+      "title": "sc gupta english",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\51d0f289635926ee361a6d9e\\940b3ceecf90452890431afa\\book.md",
+      "tracked_path": "mppsc new nov/book_md/51d0f289635926ee361a6d9e.md",
+      "sha256": "65e4b2b39170023c4c17e8f407d8089e8c8c5e8d690528a6d4441c4c6c65c7f8",
+      "bytes": 2666712
+    },
+    {
+      "book_id": "6c5cde40e8385a18b1293907",
+      "title": "sp bakshi english",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6c5cde40e8385a18b1293907\\c2d4c5a046094421a93d9831\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6c5cde40e8385a18b1293907.md",
+      "sha256": "d479ef5081fee59e3dffb7dd45b011665f7f1a295609e815d55739cc0cbcab22",
+      "bytes": 1517029
+    },
+    {
+      "book_id": "44b05656ca68852fa67d9cc5",
+      "title": "Vision_2021_Modern_History_unlocked",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\jobs\\672a6aa6640f7e0041a3441a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/44b05656ca68852fa67d9cc5.md",
+      "sha256": "df1b40f157746b4ea687283f34579ba9c8fe4e00583a9283b235b2fd788a2791",
+      "bytes": 987283
+    },
+    {
+      "book_id": "c0eb0027dcdf81474e1ea5e0",
+      "title": "22.)  Polity Part-1  (Vision-2021)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c0eb0027dcdf81474e1ea5e0\\db892bbe450a41c48016869e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/c0eb0027dcdf81474e1ea5e0.md",
+      "sha256": "cd0022552b2215120349472d8e05aeb4f1541db73192f6e6823ddbaf6b19008c",
+      "bytes": 849299
+    },
+    {
+      "book_id": "8ea0a6a00a9be7e434c3227c",
+      "title": "23.)  Polity Part-2    (VISION-2021)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\8ea0a6a00a9be7e434c3227c\\0b386acab4ae42428d4b27c6\\book.md",
+      "tracked_path": "mppsc new nov/book_md/8ea0a6a00a9be7e434c3227c.md",
+      "sha256": "082cfdeb61792fb8711c461841ce1af9587c957f77445205e446d5b4059e779a",
+      "bytes": 828830
+    },
+    {
+      "book_id": "d7f39a8f153df0fe2068e35f",
+      "title": "24.)  Polity Part-3   (VISION-2021)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\d7f39a8f153df0fe2068e35f\\784dcba947d542ed9a1180fe\\book.md",
+      "tracked_path": "mppsc new nov/book_md/d7f39a8f153df0fe2068e35f.md",
+      "sha256": "4032aed1bfb275bb437392db61888a266a0153f190aa9f1d616db1cab19ea0f0",
+      "bytes": 505984
+    },
+    {
+      "book_id": "323729517b34af4a17a8794d",
+      "title": "25.)  Polity Part-4   (VISION-2021)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\323729517b34af4a17a8794d\\c896ccd1aa0a43bcb7b7a526\\book.md",
+      "tracked_path": "mppsc new nov/book_md/323729517b34af4a17a8794d.md",
+      "sha256": "10e91f2aeb773791006b6ac427a62bfaa604cb14ff8f7ee21fa1b64a797fea38",
+      "bytes": 630476
+    },
+    {
+      "book_id": "67c0932dba67b52bf1e4a8c7",
+      "title": "7. Polity complete Hand Written",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\67c0932dba67b52bf1e4a8c7\\900ee6e2163a4a7ca85f5cf7\\book.md",
+      "tracked_path": "mppsc new nov/book_md/67c0932dba67b52bf1e4a8c7.md",
+      "sha256": "242d4fb0c67370735cf3d3dcc471424149a407669324f9a4c54c94f85a7cb95a",
+      "bytes": 9569
+    },
+    {
+      "book_id": "fe8bbdbf8784f5e44f997e24",
+      "title": "A Complete Solution to Important Judgements and Their Significance for upsc civil services examination (Only IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\fe8bbdbf8784f5e44f997e24\\52807c406b6bdb64d11dbe41\\book.md",
+      "tracked_path": "mppsc new nov/book_md/fe8bbdbf8784f5e44f997e24.md",
+      "sha256": "83a44b31d024967e3fc3da8996e80f8ff7f4e07217a7dc43e8f125a736f30fcf",
+      "bytes": 174831
+    },
+    {
+      "book_id": "b1ae75c6a4b53a7af964037a",
+      "title": "Ghatna Chakra Preview Purvavlokan Polity 2026 Indian Polity and Governance (Ghatna Chakra) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b1ae75c6a4b53a7af964037a\\a7286b98468945f79d2e680d\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b1ae75c6a4b53a7af964037a.md",
+      "sha256": "130fff422a100b6eb4ece0ed705741fe65ebbaa7709147d794dd2c75dc350f1c",
+      "bytes": 2033234
+    },
+    {
+      "book_id": "52305784c24542e2fd8a5188",
+      "title": "Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\52305784c24542e2fd8a5188\\626b6532cadb436d83ded736\\book.md",
+      "tracked_path": "mppsc new nov/book_md/52305784c24542e2fd8a5188.md",
+      "sha256": "e6c3c527442db54abec39baf3650a5907e3a483e9f6554f0ad56f9bd879b9e75",
+      "bytes": 1463864
+    },
+    {
+      "book_id": "28213f581e1df2a88c20539b",
+      "title": "Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\28213f581e1df2a88c20539b\\d508090ea00249db864e8d8a\\book.md",
+      "tracked_path": "mppsc new nov/book_md/28213f581e1df2a88c20539b.md",
+      "sha256": "c947832c1a3f9d6a2b909073a1a80d041d62314ca621f1184959c9dbe95532e1",
+      "bytes": 2623382
+    },
+    {
+      "book_id": "b0f854cccbcfcca76ced0a5f",
+      "title": "Indian Polity (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b0f854cccbcfcca76ced0a5f\\563abeb4d1264e23ba531906\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b0f854cccbcfcca76ced0a5f.md",
+      "sha256": "03e9e9d5f72682c6bdfe721f386aba70dcf8513ad9f1721f0bf3b2635b7d9382",
+      "bytes": 2367334
+    },
+    {
+      "book_id": "50f7292a80dcf17840fec1d2",
+      "title": "INDIAN POLITY HINDI NOTES BY IAS NETWORK",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\50f7292a80dcf17840fec1d2\\4b364f2eeef744e0aa76aff8\\book.md",
+      "tracked_path": "mppsc new nov/book_md/50f7292a80dcf17840fec1d2.md",
+      "sha256": "696ba2047536621b560a003746d1de8e3ce9749d452d54fdc7f39bc44b32bbaa",
+      "bytes": 551942
+    },
+    {
+      "book_id": "6e5a1938f61ed0b4173aa913",
+      "title": "Indian Polity Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6e5a1938f61ed0b4173aa913\\a90c4414f11a4df095fff97b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6e5a1938f61ed0b4173aa913.md",
+      "sha256": "74eaae33b17e4a865c3c5ad47a26aa4cf93494d30fff221f78c0467d2270cf8a",
+      "bytes": 237753
+    },
+    {
+      "book_id": "02c5f602c7e030ee7a1f27bc",
+      "title": "INDIAN POLITY SHORT NOTES BY IAS NETWORK",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\02c5f602c7e030ee7a1f27bc\\a9daba63290457c3e8f63d81\\book.md",
+      "tracked_path": "mppsc new nov/book_md/02c5f602c7e030ee7a1f27bc.md",
+      "sha256": "7688eee4ed2e2743960e9a81a147723f2cd2dd69d1ba96bc490e978f1ef22c1b",
+      "bytes": 237576
+    },
+    {
+      "book_id": "058e211a44e013c064e64ede",
+      "title": "Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\058e211a44e013c064e64ede\\f52fa8d4ee564212b4387b4c\\book.md",
+      "tracked_path": "mppsc new nov/book_md/058e211a44e013c064e64ede.md",
+      "sha256": "4f3b2e545c9e64eba47fcb63897e7209b72e4a9da1a9052a46a4a5c15086cfcc",
+      "bytes": 50564
+    },
+    {
+      "book_id": "6360e274f9b83ed9a595fe4f",
+      "title": "Introduction to the Constitution of India by D D Basu (z-lib.org)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\6360e274f9b83ed9a595fe4f\\f6a93c1c90984c80af060e40\\book.md",
+      "tracked_path": "mppsc new nov/book_md/6360e274f9b83ed9a595fe4f.md",
+      "sha256": "87a6486538d1d234980b8ee64b01324d8e9ece2d25af3fd8cb9f9a7d52589517",
+      "bytes": 24532
+    },
+    {
+      "book_id": "1307f2201fea6637d62961de",
+      "title": "JN Pandey - constitution (JN Pandey) (Z-Library)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1307f2201fea6637d62961de\\0eb9f2fc83fb4467b03d74ce\\book.md",
+      "tracked_path": "mppsc new nov/book_md/1307f2201fea6637d62961de.md",
+      "sha256": "2850cf0bf05556f16c66b236c41dfcfddb1f0dc2f7289287a05e329a12bd846b",
+      "bytes": 1994689
+    },
+    {
+      "book_id": "72ba2ad8e1a75625bf89ed9d",
+      "title": "Khan sir_Polity",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\72ba2ad8e1a75625bf89ed9d\\1dfbf9250dc040c0bc7fa3da\\book.md",
+      "tracked_path": "mppsc new nov/book_md/72ba2ad8e1a75625bf89ed9d.md",
+      "sha256": "8a7af5d7d0df0734b4072a908ea3b1fdea5a3fd35386455adc2838f88c91ec26",
+      "bytes": 9537
+    },
+    {
+      "book_id": "ea5452a94bd40c8f595bc155",
+      "title": "Laxmikant 8th edition (M. Laxmikant) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ea5452a94bd40c8f595bc155\\4578d0e32a8c49ff8d8ccc7f\\book.md",
+      "tracked_path": "mppsc new nov/book_md/ea5452a94bd40c8f595bc155.md",
+      "sha256": "2e35e4e47bcd7a06af6480b751a1c6f2ee5ee9683be69de1c3c5e7e7ba2ff4a8",
+      "bytes": 2622149
+    },
+    {
+      "book_id": "45c647ad8fd1b4c50be0bad8",
+      "title": "M.Laxmikant Polity Notes By Raj holkar",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\45c647ad8fd1b4c50be0bad8\\e9b75f7f9a8e49c493d2ce04\\book.md",
+      "tracked_path": "mppsc new nov/book_md/45c647ad8fd1b4c50be0bad8.md",
+      "sha256": "f8e1bd4301bb8d029a65fa6a02ed0f23a335453e4a130694d743e9a544c6a43d",
+      "bytes": 2767
+    },
+    {
+      "book_id": "477ef4224c6582c17d001e1b",
+      "title": "Polity  Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\477ef4224c6582c17d001e1b\\5762ac290f3d48188953cfea\\book.md",
+      "tracked_path": "mppsc new nov/book_md/477ef4224c6582c17d001e1b.md",
+      "sha256": "fbafaba3a2bc7e6ba79023dfe66b905e6445af76c090003a86b955877a83bc3e",
+      "bytes": 9845
+    },
+    {
+      "book_id": "cb1ea93a7ffecc4d0541d37c",
+      "title": "Polity (Ufaber, UPSC Pathshala) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\cb1ea93a7ffecc4d0541d37c\\a1ef339df7f990eefafca482\\book.md",
+      "tracked_path": "mppsc new nov/book_md/cb1ea93a7ffecc4d0541d37c.md",
+      "sha256": "6ea0e6daf3078fe68f9442d31709972a1d4846c47c2d1fac830d2c70ffbc107c",
+      "bytes": 805699
+    },
+    {
+      "book_id": "c6b3721719781697104ac805",
+      "title": "Polity Notes Manuj Jindal AIR 53",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\c6b3721719781697104ac805\\4037036e8b994048bef2cced\\book.md",
+      "tracked_path": "mppsc new nov/book_md/c6b3721719781697104ac805.md",
+      "sha256": "4e237ee6bede872e4749f7d430c9f62b7c5afebfc2833b7aff87876884fceb1a",
+      "bytes": 304069
+    },
+    {
+      "book_id": "b15037a07071dda11884d161",
+      "title": "SAMPOORNA INDIAN POLITY AND CONSTITUTION 1 (onlyIAS) (Z-Library)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b15037a07071dda11884d161\\364c3275f7c04f20aeb8797b\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b15037a07071dda11884d161.md",
+      "sha256": "4325772d01e1b1815e92473bb0a5bc35ed5785194b2df4aa06ff65f60100ef0f",
+      "bytes": 1206689
+    },
+    {
+      "book_id": "49f717bb600644c2e84867e0",
+      "title": "SAMPOORNA INDIAN POLITY AND CONSTITUTION 2 (onlyIAS) (Z-Library)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\49f717bb600644c2e84867e0\\a8c92ffddde44f89b6228be4\\book.md",
+      "tracked_path": "mppsc new nov/book_md/49f717bb600644c2e84867e0.md",
+      "sha256": "d8d9950440490fe906e0cbc66a614cba6f8ff3d8934ac11209d5d96dff0d5d32",
+      "bytes": 790668
+    },
+    {
+      "book_id": "e392b65e506e49cf4809c47b",
+      "title": "The Polity  Governance Compendium for IAS Prelims General Studies CSAT Paper 1, UPSC  State PSC (Disha Experts) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e392b65e506e49cf4809c47b\\44974a9fcb684118a9ab1477\\book.md",
+      "tracked_path": "mppsc new nov/book_md/e392b65e506e49cf4809c47b.md",
+      "sha256": "afa6a3d9291b35e13457f88e359b0c0850b639b60f12c823696fb63aa29f5920",
+      "bytes": 966021
+    },
+    {
+      "book_id": "2b347d0e6cf32f3a9511dbe5",
+      "title": "UPSC 2026 Udaan 500+ Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\2b347d0e6cf32f3a9511dbe5\\203d1b889eeb43b78a3f3324\\book.md",
+      "tracked_path": "mppsc new nov/book_md/2b347d0e6cf32f3a9511dbe5.md",
+      "sha256": "42a4c90dabdd39668ce84a0f0431ddf7d878afc47d048cb1f147e74fa721c540",
+      "bytes": 327827
+    },
+    {
+      "book_id": "aac0e26b87630a961351857b",
+      "title": "UPSC CSE Smash Mains 2026 X-Factor Notes Indian Polity (CivilsDaily IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\aac0e26b87630a961351857b\\b55f64ec1d4d4c9892c2fae2\\book.md",
+      "tracked_path": "mppsc new nov/book_md/aac0e26b87630a961351857b.md",
+      "sha256": "86b735aedb25adb8be0133ee253219f896a5f2a45f86a160619f01bd11a7d698",
+      "bytes": 1144154
+    },
+    {
+      "book_id": "e291db530823594ef96c8531",
+      "title": "UPSC Mindmap Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e291db530823594ef96c8531\\15a1b53ab2b149aea8bff169\\book.md",
+      "tracked_path": "mppsc new nov/book_md/e291db530823594ef96c8531.md",
+      "sha256": "637fa85051c4a2d9324f45315ffc80602d33ca52f554780f27dd55c920f1ce8d",
+      "bytes": 593402
+    },
+    {
+      "book_id": "49c7613c4f9c8216ed63e573",
+      "title": "UPSC Prelims 2026 Magnum CA Yearly Polity and Governance (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\49c7613c4f9c8216ed63e573\\f89cd0f0b729448092ee82e2\\book.md",
+      "tracked_path": "mppsc new nov/book_md/49c7613c4f9c8216ed63e573.md",
+      "sha256": "bdcb7c3da809f9870525af61058353245b73fa8693bab6b0b103a7979c1794ac",
+      "bytes": 214280
+    },
+    {
+      "book_id": "a680fe945b9ab1457f927aac",
+      "title": "UPSC Udaan 2026 Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a680fe945b9ab1457f927aac\\6f2f9977917b42b88541052d\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a680fe945b9ab1457f927aac.md",
+      "sha256": "9edbbc48b8a6c32de44a674a3db6f63cffe67d6a9c91fe04b76acd6b25215d42",
+      "bytes": 554985
+    },
+    {
+      "book_id": "054d5bee03a129878f337a3f",
+      "title": "VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\054d5bee03a129878f337a3f\\377bf2112f5148e08c4df7fa\\book.md",
+      "tracked_path": "mppsc new nov/book_md/054d5bee03a129878f337a3f.md",
+      "sha256": "694b81251c7fe8cc2ae122dbc3cf45d407dbb1efb67246813571ed78ec2aec61",
+      "bytes": 152681
+    },
+    {
+      "book_id": "a28fcdc1c45405c0e08e0bcd",
+      "title": "Vision Polity 2021 (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\a28fcdc1c45405c0e08e0bcd\\40d448a85dc44d348af6927c\\book.md",
+      "tracked_path": "mppsc new nov/book_md/a28fcdc1c45405c0e08e0bcd.md",
+      "sha256": "e76055fa98b02f45b75c1d288a3ea32dc66fe1b5b57a5aa9b40dcca455cf5b0d",
+      "bytes": 849275
+    },
+    {
+      "book_id": "e9827b7d3bb6a114c448ed5a",
+      "title": "22.)  Polity Part-1  (Vision-2021)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e9827b7d3bb6a114c448ed5a\\13952ba127c446cb89e0a5f4\\book.md",
+      "tracked_path": "mppsc new nov/book_md/e9827b7d3bb6a114c448ed5a.md",
+      "sha256": "7ba3eb62b43a16b611cc9ebaff9dd1140a133e620437334519d094ab2b17845a",
+      "bytes": 849306
+    },
+    {
+      "book_id": "1ac7b5ef63d41cf38914f195",
+      "title": "23.)  Polity Part-2    (VISION-2021)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\1ac7b5ef63d41cf38914f195\\7e52b25320bd4c69abf68227\\book.md",
+      "tracked_path": "mppsc new nov/book_md/1ac7b5ef63d41cf38914f195.md",
+      "sha256": "9296aa535a11d0cb055d3317083b3307989418bc0529e19487945a3ef214c74e",
+      "bytes": 828837
+    },
+    {
+      "book_id": "b19bde51386eb678fa5acefc",
+      "title": "24.)  Polity Part-3   (VISION-2021)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\b19bde51386eb678fa5acefc\\68f23e0ef7004e188300c5ab\\book.md",
+      "tracked_path": "mppsc new nov/book_md/b19bde51386eb678fa5acefc.md",
+      "sha256": "5878a261383ea4b31218d42c380b44257b82db7d53284673365060bfe990c2d4",
+      "bytes": 505991
+    },
+    {
+      "book_id": "58033227e2d13b0e2d79f4f4",
+      "title": "25.)  Polity Part-4   (VISION-2021)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\58033227e2d13b0e2d79f4f4\\294aa39b8a9e44a993af4af8\\book.md",
+      "tracked_path": "mppsc new nov/book_md/58033227e2d13b0e2d79f4f4.md",
+      "sha256": "ddaadd7713edbbc64b7379c0690cd08b2e2ac00888e7d7987b44527768cdd6ad",
+      "bytes": 630483
+    },
+    {
+      "book_id": "e60f01d6c2d7acf9aed81074",
+      "title": "Polity  Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\e60f01d6c2d7acf9aed81074\\2506013c6b0e4e629f0ee175\\book.md",
+      "tracked_path": "mppsc new nov/book_md/e60f01d6c2d7acf9aed81074.md",
+      "sha256": "65c7ae115309bba3320bf3ee42094dd60f6a133d83c16c47befa0a5d1a452902",
+      "bytes": 9852
+    },
+    {
+      "book_id": "ce650bd90c248a77604c3dd8",
+      "title": "VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\ce650bd90c248a77604c3dd8\\15e02264e1304a0ebd1dfe8e\\book.md",
+      "tracked_path": "mppsc new nov/book_md/ce650bd90c248a77604c3dd8.md",
+      "sha256": "6fc7d6b47fafcd79a7decc6309d688ae8548135511880d07f27a38bb0b286562",
+      "bytes": 152688
+    },
+    {
+      "book_id": "393955fe70ad39bd73997f30",
+      "title": "Vision Polity 2021 (1)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\393955fe70ad39bd73997f30\\f676aa74021345f1a3f394cb\\book.md",
+      "tracked_path": "mppsc new nov/book_md/393955fe70ad39bd73997f30.md",
+      "sha256": "853317c8aaa4273b8a58e8700fb7e9cbee55a2d3020ed411a365f38f6219db3e",
+      "bytes": 849282
+    },
+    {
+      "book_id": "60ff3a2b3ef2eeeb44b1d4ce",
+      "title": "Vision Polity 2021 (3)",
+      "source_md_path": "c:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step0\\runs\\60ff3a2b3ef2eeeb44b1d4ce\\a369e967afe34e4b8cbd01a6\\book.md",
+      "tracked_path": "mppsc new nov/book_md/60ff3a2b3ef2eeeb44b1d4ce.md",
+      "sha256": "f021bf23a90d98daf57b5982b8eb40c68b31ff9417cf3d0ffa4c3f23ccfdbb93",
+      "bytes": 505965
+    }
+  ]
+}
