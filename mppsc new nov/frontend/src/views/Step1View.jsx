@@ -374,8 +374,9 @@ export default function Step1View() {
               <h3 style={{ marginTop: 0, fontSize: 15 }}>Uncovered Skeleton Gaps ({gaps.length})</h3>
               <div style={{ maxHeight: 240, overflow: 'auto', display: 'grid', gap: 6 }}>
                 {gaps.map((g, i) => (
-                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12 }}>
-                    <strong>{g.node_id || g.id}</strong> · {g.title || g.reason || JSON.stringify(g)}
+                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                    <span>{g.detail || g.title || g.reason || 'Uncovered section'}</span>
+                    <span className="badge badge-warn" style={{ fontSize: 10, flexShrink: 0 }}>{g.kind || 'GAP'}</span>
                   </div>
                 ))}
               </div>
@@ -383,10 +384,15 @@ export default function Step1View() {
           )}
         </div>
         )}
-      {/* Skeleton Node Explorer */}
+      {/* Human-Readable Topic & Subtopic TOC */}
       <div className="card" style={{ padding: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
-          <h3 style={{ margin: 0, fontSize: 16 }}>Skeleton Nodes ({filteredNodes.length} / {nodes.length})</h3>
+          <div>
+            <h3 style={{ margin: 0, fontSize: 16 }}>Table of Contents: Topics &amp; Subtopics ({filteredNodes.length} / {nodes.length})</h3>
+            <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
+              Extracted headings from your Markdown books and syllabus outline, indented by Topic / Subtopic level.
+            </div>
+          </div>
           <div style={{ position: 'relative' }}>
             <Search size={14} style={{ position: 'absolute', left: 9, top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)' }} />
             <input
@@ -394,34 +400,52 @@ export default function Step1View() {
               className="field"
               value={nodeSearch}
               onChange={(e) => setNodeSearch(e.target.value)}
-              placeholder="Filter nodes..."
-              style={{ paddingLeft: 28, width: 220 }}
+              placeholder="Search topic or subtopic..."
+              style={{ paddingLeft: 28, width: 240 }}
             />
           </div>
         </div>
         {nodes.length === 0 ? (
           <p className="muted" style={{ margin: 0 }}>
             {books.length === 0
-              ? 'Complete at least one book extraction in Step 0 first, then return here to build the skeleton.'
-              : 'Click "Build Skeleton" above to extract TOC headings and generate syllabus nodes.'}
+              ? 'Complete at least one book extraction in Step 0 first, then return here to build the TOC.'
+              : 'Click "Build Skeleton" above to extract TOC headings and generate syllabus topics.'}
           </p>
         ) : (
-          <div style={{ maxHeight: 420, overflow: 'auto', display: 'grid', gap: 6 }}>
-            {filteredNodes.map((n) => (
-              <div key={n.id} className="card-2" style={{ padding: '8px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                <div style={{ paddingLeft: Math.max(0, ((n.level || 1) - 1) * 16), minWidth: 0 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600 }}>
-                    <ChevronRight size={13} style={{ verticalAlign: 'middle', color: 'var(--muted)' }} /> {n.title || n.id}
+          <div style={{ maxHeight: 460, overflow: 'auto', display: 'grid', gap: 6 }}>
+            {filteredNodes.map((n, idx) => {
+              const lvl = Number(n.level || 1);
+              const isSub = lvl > 1;
+              const statusLabel = n.status === 'COVERED' ? 'Covered in MD' : n.status === 'LEGACY_REFERENCE' ? 'Syllabus Topic' : (n.status || 'Gap');
+              const srcCount = (n.source_map || []).length;
+              return (
+                <div
+                  key={n.id || idx}
+                  className="card-2"
+                  style={{
+                    padding: '8px 12px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: 10,
+                    marginLeft: Math.min(48, Math.max(0, (lvl - 1) * 20)),
+                    borderLeft: isSub ? '3px solid var(--accent-2)' : '3px solid var(--accent)',
+                  }}
+                >
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: isSub ? 12.5 : 13.5, fontWeight: isSub ? 500 : 700 }}>
+                      <ChevronRight size={13} style={{ verticalAlign: 'middle', color: 'var(--muted)' }} /> {n.title || n.id}
+                    </div>
+                    <div className="muted" style={{ fontSize: 11 }}>
+                      {isSub ? `Subtopic (Level ${lvl})` : 'Main Topic'} · {srcCount > 0 ? `${srcCount} MD source section(s)` : 'No MD page range mapped'}
+                    </div>
                   </div>
-                  <div className="muted" style={{ fontSize: 11 }}>
-                    id: {n.id} · level {n.level || 1} · mapped sources: {(n.source_map || []).length}
-                  </div>
+                  <span className={`badge ${n.status === 'COVERED' ? 'badge-ok' : n.status === 'LEGACY_REFERENCE' ? 'badge-accent' : 'badge-warn'}`}>
+                    {statusLabel}
+                  </span>
                 </div>
-                <span className={`badge ${n.status === 'COVERED' ? 'badge-ok' : n.status === 'AI_DRAFT' ? 'badge-accent' : 'badge-warn'}`}>
-                  {n.status || 'GAP'}
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
