@@ -24,6 +24,7 @@ export default function Step1View() {
   const [validating, setValidating] = useState(false);
   const [testingStep1, setTestingStep1] = useState(false);
   const [c1Done, setC1Done] = useState(new Set());
+  const [nodeSearch, setNodeSearch] = useState('');
 
   const C1_ITEMS = [
     { id: 'C1-01', text: 'Source PDFs ingested in Step 0' },
