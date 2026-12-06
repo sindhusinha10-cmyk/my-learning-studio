@@ -360,9 +360,9 @@ class Step1Service:
         """Index books and non-completed sources for the TOC's own subject.
 
         A Modern History TOC must not fail because an encrypted or unlinked book
-        in another subject is missing evidence. Scope is the set of index
-        subjects the TOC books belong to, and every C1 count is reported against
-        that scope so the Owner sees which subject was inspected.
+        in another subject is missing evidence. Identity counts cover the books
+        this TOC accepts, and disclosure counts cover every non-completed source in
+        their subjects, so the Owner sees which subject was inspected.
         """
         raw = toc.get('books') if isinstance(toc, dict) else None
         toc_books = []
@@ -377,7 +377,10 @@ class Step1Service:
         subjects = {str(b.get('subject')) for b in all_books + all_missing
                     if str(b.get('book_id')) in ids and b.get('subject')}
         if ids and subjects:
-            books = [b for b in all_books if str(b.get('subject')) in subjects]
+            # Identity and readability evidence is required for the books this TOC
+            # actually accepts. An encrypted or unlinked source in the same subject
+            # is disclosed as a blocker instead of failing another book's tuple.
+            books = [b for b in all_books if str(b.get('book_id')) in ids]
             non_completed = [b for b in all_missing if str(b.get('subject')) in subjects]
             label = ', '.join(sorted(subjects))
         elif ids:
@@ -441,14 +444,20 @@ class Step1Service:
             if cid == 'C1-01':
                 complete = [b for b in books if b.get('book_id') and b.get('title')
                             and b.get('relative_path') and b.get('md_sha256')]
-                if books and len(complete) == len(books):
+                resolved = {str(b.get('book_id')) for b in books}
+                unresolved = sorted(scope['ids'] - resolved)
+                if unresolved:
+                    verdict = 'FAIL'
+                elif books and len(complete) == len(books):
                     verdict = 'PASS'
                 elif books:
                     verdict = 'FAIL'
                 else:
                     verdict = 'NOT_RUN'
                 evidence = ('Identity tuple (id, title, path, sha256) present for ' + str(len(complete)) + '/'
-                            + str(len(books)) + ' linked books in scope: ' + scope['label'] + '.')
+                            + str(len(books)) + ' TOC books in scope: ' + scope['label'] + '.')
+                if unresolved:
+                    evidence += ' No evidence index entry for: ' + ', '.join(unresolved[:4]) + '.'
             elif cid == 'C1-02':
                 editions = self._edition_map(toc)
                 scope_ids = scope['ids']
@@ -657,6 +666,7 @@ class Step1Service:
         project_root = PROJECT
         test_files = [
             'step1/tests/test_toc_extractor.py',
+            'step1/tests/test_front_matter.py',
             'step1/tests/test_skeleton_builder.py',
             'step1/tests/test_service.py',
             'step1/tests/test_toc_handoff.py',

@@ -417,6 +417,12 @@ def test_step1_service_marks_result_ready_then_accepted(tmp_path):
     step1.set_db_path_override(db_path)
     try:
         service = step1.Step1Service(None, root=root)
+        # This test covers book state transitions, not the C1 evidence gate. A
+        # synthetic book has no index entry, so the checklist is stubbed and the
+        # gate itself stays with test_accept_toc_blocks_on_failing_c1_verdict.
+        service._c1_checklist = lambda *args, **kwargs: [
+            {"id": "C1-01", "verdict": "PASS"},
+        ]
         service.save_toc_nodes("bk1", [
             {"id": "n1", "title": "Unit 1", "level": 1, "page_start": 1, "page_end": 9},
         ])
@@ -447,6 +453,10 @@ def test_step1_service_survives_without_book_state(tmp_path, monkeypatch):
     monkeypatch.setattr(step1, "_book_state_module", lambda: None)
     try:
         service = step1.Step1Service(None, root=root)
+        # Book-state bookkeeping only; the C1 gate has its own test.
+        service._c1_checklist = lambda *args, **kwargs: [
+            {"id": "C1-01", "verdict": "PASS"},
+        ]
         assert service._mark_book_state("bk1", "RESULT_READY", "step1.save_toc_nodes") is False
         service.save_toc_nodes("bk1", [
             {"id": "n1", "title": "Unit 1", "level": 1, "page_start": 1, "page_end": 9},
