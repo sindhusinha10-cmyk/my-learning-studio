@@ -419,6 +419,13 @@ def resolve_report_html(reports_dir, report_id='', step=''):
         direct = reports_dir / f'{safe_id}.html'
         if direct.is_file():
             return direct
+        subject_root = reports_dir / 'subjects' / safe_id
+        if subject_root.is_dir():
+            safe_step = re.sub(r'[^a-zA-Z0-9_-]+', '_', str(step)).strip('._')
+            pattern = f'{safe_step}/*/*.html' if safe_step else '*/*/*.html'
+            subject_hits = sorted(subject_root.glob(pattern))
+            if subject_hits:
+                return subject_hits[-1]
         scoped = sorted((reports_dir / 'subjects').glob(f'*/*/*/{safe_id}.html'))
         return scoped[0] if scoped else direct
     if step:

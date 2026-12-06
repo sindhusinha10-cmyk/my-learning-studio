@@ -34,10 +34,10 @@ The GAP causes differ. Some headings name books with no extracted MD on this hos
 | :--- | :--- | :--- |
 | toc.json | 16ac5f4f68ce1e10fc79bb04999779d3aa2a3dfbfb805c77e99f7f9028d9870d | 84683 |
 | skeleton.json | 9000b8f9c1a07a138b6f8eca70a8f0f3a80b5c21213c2bb2c75bbac08e2f2915 | 32700 |
-| latest_step1_validation.json | 10b948a6239fdb0ef423215c2c163dbc791609be0564ef3b2a6ab0680b5db8fd | 2787 |
-| latest_step1_testing.json | 79aa22ceb02784dffedb19c5593e00dcc4238a3d1cd3aeb0b8e57fa59139a899 | 1915 |
-| latest_step1_validation.rollup.json | 51397fe81cecb5f5d0116448dc30cc174b6553ce4a4160630651fe4a410e40a4 | 1984 |
-| latest_step1_testing.rollup.json | 48ab6bcd49294b8cf3cc1dca472e1fa0b29e1803b4ea157eb2011d3eb924c768 | 795 |
+| latest_step1_validation.json | f21d1fbfc58d08f1c890a4c0119c2782384fa26ddf5b3803c8512e0f15508038 | 2009 |
+| latest_step1_testing.json | 03ad99280dca2a19dfaa136d9bfe1a702a1f7db74bd5d056c6372127e5e97189 | 7658 |
+| latest_step1_validation.rollup.json | 822a7951a3f6159b0aa485b2757a43345569789bd11beb6a8ee0737fb1b2d162 | 1966 |
+| latest_step1_testing.rollup.json | 9b971ced695e76369057abf657bec78494d9c790cf6307c5a4676910960a8199 | 777 |
 | review-packet-manifest.json | db5eb24fbaa9df0df2cc36da15a293e84946bdf23bcfbc344db0cf04632ffc90 | 1229 |
 | coverage.md | 2c763ce16328ae840b778a73d32ab014f707c462876fff7464bf9d0fd438f796 | 437 |
 | GAPS.md | eb02d75def44b7f72a7218b5f083bdcfeedb4645c4c2b8134ca126ed6884c36a | 1089 |
@@ -47,8 +47,8 @@ The GAP causes differ. Some headings name books with no extracted MD on this hos
 From the repository root on a host that holds the Step 0 runs:
 
 ```
-python work/step1-artifacts/tools/build.py
-python work/step1-artifacts/tools/persist.py
+python mppsc new nov/runtime/testing/_step1_build.py
+python work/step1-artifacts/tools/finalize.py
 ```
 
 The scripts call step1/service.py build, export, validate and test with include_ai=False.

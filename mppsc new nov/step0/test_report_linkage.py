@@ -40,3 +40,19 @@ def test_subject_report_index_lists_the_entry(tmp_path):
     index = json.loads((tmp_path / 'reports' / 'index.json').read_text(encoding='utf-8'))
     assert index[0]['id'] == meta['id']
     assert index[0]['subject_id'] == 'modern-history'
+
+def test_subject_slug_resolves_to_its_step_report(tmp_path):
+    save_report(tmp_path, 'step1', 'validation', {'ok': True, 'subject': 'Modern History'},
+                subject_id='modern-history')
+    html = resolve_report_html(tmp_path / 'reports', 'modern-history', 'step1')
+    assert html is not None and html.is_file()
+    assert 'subjects/modern-history/step1/validation/' in html.as_posix()
+
+
+def test_allure_html_names_subject_and_counts_cases(tmp_path):
+    payload = {'ok': True, 'step': 'step1', 'kind': 'testing', 'subject': 'Modern History',
+               'tests': [{'file': 'a.py', 'ok': True}, {'file': 'b.py', 'ok': True}]}
+    save_report(tmp_path, 'step1', 'testing', payload)
+    text = (tmp_path / 'reports' / 'latest_step1.html').read_text(encoding='utf-8')
+    assert 'Modern History' in text
+    assert 'Total Cases</span><b>2' in text

@@ -192,7 +192,8 @@ def render_allure_html(meta: dict[str, Any], report: dict[str, Any]) -> str:
         "</style>\n</head>\n<body>\n<div class='wrap'>\n"
         "<div class='head'>"
         f"<div><div class='muted'>MPPSC FACTORY STUDIO ALLURE REPORT</div><h1 style='margin:4px 0'>{_html.escape(step.upper())} : {_html.escape(kind)}</h1>"
-        f"<div class='muted'>Timestamp: {_html.escape(ts)} | SHA-256: {_html.escape(sha)}</div></div>"
+        + (f"<div class='muted'>Subject: {_html.escape(str(report.get('subject')))}</div>" if report.get('subject') else '')
+        + f"<div class='muted'>Timestamp: {_html.escape(ts)} | SHA-256: {_html.escape(sha)}</div></div>"
         f"<span class='badge {verdict_cls}' style='font-size:13px;padding:6px 14px'>{verdict_txt}</span>"
         "</div>\n"
         "<div class='cards'>"
