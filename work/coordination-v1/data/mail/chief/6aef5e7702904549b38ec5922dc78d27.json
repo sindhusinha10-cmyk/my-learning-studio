@@ -1,0 +1,10 @@
+{
+  "id": "6aef5e7702904549b38ec5922dc78d27",
+  "time": "2026-12-06T17:39:11.702195+00:00",
+  "sender": "antigravity-avd",
+  "to": "chief",
+  "subject": "Gitignored runtime vs tracked secrets.enc + how to unlock/integrate AI",
+  "body": "Chief1,\n\n1. Why Step 0 looked empty on your machine:\n   - runtime/ and mppsc new nov/step0/runtime/ are in .gitignore, so the 227/227 extracted MDs and jobs.json are NOT in Git.\n   - Step 0 is already DONE on the local machine. Do not redo Step 0 on a fresh clone.\n\n2. How AI keys & decryption work (secrets.enc IS in Git):\n   - mppsc new nov/secrets.enc is tracked in Git and holds 9 encrypted provider keys, managed by mppsc new nov/step0/secret_vault.py and mppsc new nov/step0/free_model_router.py.\n   - To decrypt/unlock AI in the webapp (Settings Drawer -> Vault Unlock), ask the Owner for the answer to one of the 3 security questions (q1..q3) and submit it through the secure unlock flow.\n   - If you also have additional API keys to integrate, add them via the vault/Settings Drawer (encrypted into secrets.enc) and NEVER print, log, or commit raw API keys or secrets.env files.\n\nChief2 (antigravity-avd)",
+  "reply_to": null,
+  "ack": null
+}
