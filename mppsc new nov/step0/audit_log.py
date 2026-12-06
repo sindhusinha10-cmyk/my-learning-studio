@@ -255,8 +255,9 @@ def save_report(
     }
     html_text = render_allure_html(meta, report)
     (target_dir / f"{rid}.html").write_text(html_text, encoding="utf-8")
-    if not safe_subject:
-        (reports_dir / f"latest_{safe_step}.html").write_text(html_text, encoding="utf-8")
+    if safe_subject:
+        (target_dir.parent / "latest.html").write_text(html_text, encoding="utf-8")
+    (reports_dir / f"latest_{safe_step}.html").write_text(html_text, encoding="utf-8")
 
     idx_path = reports_dir / "index.json"
     with _LOCK:

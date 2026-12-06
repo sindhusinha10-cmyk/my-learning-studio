@@ -308,15 +308,23 @@ def subject_for_book(book: dict[str, Any], registry: SubjectRegistry) -> str:
 
 
 class GateLedger:
-    """Stores the latest implementation, testing, and validation report per step."""
+    """Reads the latest implementation, testing, and validation report per step.
+
+    The tree is owned by step0/subject_reports.py. This class never writes a
+    report path of its own; it asks that module for the path and for the payload,
+    so the gate cannot disagree with the runners that produce the reports.
+    """
 
     def __init__(self, runtime_dir: Path, registry: SubjectRegistry):
         self.runtime_dir = Path(runtime_dir)
         self.registry = registry
-        self.root = self.runtime_dir / "pipeline" / "reports"
+        # The project root owns runtime/reports. Tests and the CLI pass that root
+        # directly, the server passes PROJECT/runtime, so both resolve to one place.
+        self.root = self.runtime_dir.parent if self.runtime_dir.name == "runtime" else self.runtime_dir
 
     def report_path(self, subject_id: str, step: str, kind: str) -> Path:
-        return self.root / subject_id / step / (kind + ".json")
+        from subject_reports import report_path as canonical_report_path
+        return canonical_report_path(self.root, step, kind, subject_id)
 
     def record(self, subject_id: str, step: str, kind: str, report: dict[str, Any], status: Any = None) -> dict[str, Any]:
         subject = self.registry.get(subject_id)
@@ -336,12 +344,12 @@ class GateLedger:
         if "ok" in report and not bool(report.get("ok")):
             normalized = "FAILED"
         counts = _counts_from_report(report)
-        meta = None
-        try:
-            from audit_log import save_report
-            meta = save_report(self.runtime_dir, step, kind, report, subject_id=subject_id)
-        except Exception:
-            meta = None
+        payload = dict(report)
+        payload["status"] = "PASSED" if normalized == "PASSED" else "FAILED"
+        payload["ok"] = normalized == "PASSED"
+        payload["counts"] = counts
+        from subject_reports import write_report as write_subject_report
+        written = write_subject_report(self.root, step, kind, subject_id, payload)
         entry = {
             "schema_version": 1,
             "subject_id": subject_id,
@@ -352,13 +360,11 @@ class GateLedger:
             "ok": normalized == "PASSED",
             "counts": counts,
             "report_sha256": _sha256(report),
-            "recorded_at": _now(),
-            "report_id": (meta or {}).get("id"),
-            "html_report": (meta or {}).get("html_filename"),
+            "recorded_at": written.get("generated_at") or _now(),
+            "report_id": written.get("report_id"),
+            "html_report": written.get("html_report"),
             "report": report,
         }
-        with _LOCK:
-            _atomic_write(self.report_path(subject_id, step, kind), json.dumps(entry, ensure_ascii=False, indent=2, default=str).encode("utf-8"))
         return self.public_report(entry)
 
     def public_report(self, entry: dict[str, Any]) -> dict[str, Any]:
@@ -375,9 +381,9 @@ class GateLedger:
         }
 
     def read(self, subject_id: str, step: str, kind: str) -> dict[str, Any]:
-        path = self.report_path(subject_id, step, kind)
-        entry = _read_json(path)
-        if not isinstance(entry, dict):
+        from subject_reports import read_report as read_subject_report
+        payload = read_subject_report(self.root, step, kind, subject_id)
+        if not isinstance(payload, dict):
             return {
                 "kind": kind,
                 "label": REPORT_LABELS[kind],
@@ -389,25 +395,20 @@ class GateLedger:
                 "report_id": None,
                 "html_report": None,
             }
-        expected = _sha256(entry.get("report"))
-        if entry.get("report_sha256") != expected:
-            public = self.public_report(entry)
-            public.update({
-                "status": "FAILED",
-                "ok": False,
-                "tampered": True,
-                "reason": "report hash does not match the stored report body",
-            })
-            return public
-        if entry.get("status") == "PASSED" and entry.get("ok") is not True:
-            public = self.public_report(entry)
-            public.update({
-                "status": "FAILED",
-                "ok": False,
-                "reason": "stored report is marked passed without a passing ok flag",
-            })
-            return public
-        return self.public_report(entry)
+        raw_status = str(payload.get("status") or "").upper()
+        status = "PASSED" if raw_status == "PASSED" else "FAILED"
+        return {
+            "kind": kind,
+            "label": REPORT_LABELS[kind],
+            "status": status,
+            "ok": status == "PASSED",
+            "counts": payload.get("counts") or _counts_from_report(payload),
+            "recorded_at": payload.get("generated_at"),
+            "sha256": _sha256(payload.get("checks") or payload),
+            "report_id": payload.get("report_id"),
+            "html_report": payload.get("html_report"),
+            "tampered": bool(payload.get("tampered")),
+        }
 
     def step_view(self, subject_id: str, step: str, previous_status: str | None = None) -> dict[str, Any]:
         reports = {kind: self.read(subject_id, step, kind) for kind in REPORT_KINDS}

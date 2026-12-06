@@ -1,19 +1,23 @@
-"""Canonical subject-scoped validation and testing reports (Amendment 001, Wave A1).
+"""Canonical subject-scoped reports: one writer, one path function, one reader.
 
-Writers persist per-subject files first and then derive a flat rollup from every
-subject directory. Readers (pipeline status, Step 5 gate, UI) consume the flat
-rollup only, so a single stale aggregate can never hide a failed subject.
+A report instance is identified by exactly one triple (subject, step, pillar),
+and its path is a pure function of that triple. This module is the only code
+that writes current state into runtime/reports/subjects.
 
 Canonical layout (root is the "mppsc new nov" directory):
-  runtime/stepX/validation_reports/<subject_slug>/latest_stepX_validation.json
-  runtime/stepX/validation_reports/<subject_slug>/latest_stepX_testing.json
-  runtime/stepX/validation_reports/<subject_slug>/<book_id>_validation.json
-  runtime/stepX/validation_reports/<subject_slug>/<book_id>_testing.json
+  runtime/reports/subjects/<subject_slug>/<step>/<pillar>.json   current state, last run wins
+  runtime/reports/subjects/<subject_slug>/<step>/latest.html    latest rendered report
+  runtime/reports/latest_<step>.html                            run wide mirror
+  runtime/reports/subjects/<subject_slug>/<step>/<pillar>/<file>  history, written by audit_log.save_report
+  runtime/reports/index.json                                    history index, written by audit_log.save_report
+
+Compatibility mirrors, written from the same payload in the same call so they
+can never disagree with the canonical file:
+  runtime/stepX/validation_reports/<subject_slug>/latest_stepX_<pillar>.json  (Step 5 acceptance gate)
 
 Flat rollups:
-  runtime/validation_reports/latest_step0_validation.json   (existing step0 reader)
-  runtime/validation_reports/latest_step0_testing.json
-  runtime/stepX/latest_stepX_validation.json                (X = 1..4)
+  runtime/validation_reports/latest_step0_<pillar>.json   (existing step0 reader)
+  runtime/stepX/latest_stepX_<pillar>.json                (X = 1..4, 5)
 
 All checks here are deterministic. An optional advisory block may be attached
 by the AI orchestrator, but status and ok are never taken from model output.
@@ -36,8 +40,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-STEPS = ("step0", "step1", "step2", "step3", "step4")
-KINDS = ("validation", "testing")
+STEPS = ("step0", "step1", "step2", "step3", "step4", "step5")
+KINDS = ("implementation", "validation", "testing")
+PILLARS = KINDS
 STATUS_NOT_RUN = "NOT_RUN"
 STATUS_RUNNING = "RUNNING"
 STATUS_PASSED = "PASSED"
@@ -113,6 +118,11 @@ def sanitize_slug(slug: Any) -> str:
     return text
 
 
+def canonical_slug(subject: Any) -> str:
+    """The one canonicaliser writers and readers share. Alias of sanitize_slug."""
+    return sanitize_slug(subject)
+
+
 def display_name(slug: str) -> str:
     return SUBJECT_LABELS.get(slug, str(slug).replace("-", " ").title())
 
@@ -129,21 +139,65 @@ def slug_for_relative_path(rel: Any) -> str:
     return "other"
 
 
+def runtime_home(root: Path) -> Path:
+    """The directory that holds runtime/ for this project, tolerant of callers that pass it directly.
+
+    A caller may hand over the project directory (server, CLI) or the runtime directory
+    itself (tests), so resolve both to the one place reports live.
+    """
+    root = Path(root)
+    if root.name == "runtime":
+        return root
+    if (root / "runtime").is_dir():
+        return root / "runtime"
+    return root
+
+
+def reports_root(root: Path) -> Path:
+    """Single root for every report instance, current state and history alike."""
+    return runtime_home(root) / "reports"
+
+
+def subject_root(root: Path, subject_slug: str) -> Path:
+    return reports_root(root) / "subjects" / sanitize_slug(subject_slug)
+
+
 def subject_dir(root: Path, step: str, subject_slug: str) -> Path:
-    return Path(root) / "runtime" / step / "validation_reports" / sanitize_slug(subject_slug)
+    """Canonical directory of one (subject, step) pair."""
+    return subject_root(root, subject_slug) / str(step)
 
 
 def report_path(root: Path, step: str, kind: str, subject_slug: str) -> Path:
-    return subject_dir(root, step, subject_slug) / ("latest_" + step + "_" + kind + ".json")
+    """Canonical file of one (subject, step, kind) triple. The triple, and nothing else, decides the path."""
+    return subject_dir(root, step, subject_slug) / (str(kind) + ".json")
+
+
+def html_path(root: Path, step: str, subject_slug: str) -> Path:
+    """Latest rendered HTML for one (subject, step) pair."""
+    return subject_dir(root, step, subject_slug) / "latest.html"
+
+
+def mirror_html_path(root: Path, step: str) -> Path:
+    """Run wide mirror of the latest rendered HTML for a step."""
+    return reports_root(root) / ("latest_" + str(step) + ".html")
+
+
+def legacy_subject_dir(root: Path, step: str, subject_slug: str) -> Path:
+    """Pre canonical per subject directory, still read by the Step 5 acceptance gate."""
+    return runtime_home(root) / str(step) / "validation_reports" / sanitize_slug(subject_slug)
+
+
+def legacy_report_path(root: Path, step: str, kind: str, subject_slug: str) -> Path:
+    return legacy_subject_dir(root, step, subject_slug) / ("latest_" + str(step) + "_" + str(kind) + ".json")
 
 
 def flat_paths(root: Path, step: str, kind: str) -> Path:
     """Flat rollup location that existing readers already consume."""
-    root = Path(root)
+    home = runtime_home(root)
     step = str(step)
     if step == "step0":
-        return root / "runtime" / "validation_reports" / ("latest_step0_" + kind + ".json")
-    return root / "runtime" / step / ("latest_" + step + "_" + kind + ".json")
+        return home / "validation_reports" / ("latest_step0_" + kind + ".json")
+    return home / step / ("latest_" + step + "_" + kind + ".json")
 
 
 def envelope(step: str, kind: str, subject_slug: str, status: str, ok: bool,
@@ -693,39 +747,163 @@ def run_testing(root: Path, step: str, subject_slug: str) -> dict:
 # Persistence and rollups
 # ---------------------------------------------------------------------------
 
+def report_sha(payload: dict) -> str:
+    """Stable hash of a report body, so a hand edited report is detectable."""
+    body = json.dumps(payload, sort_keys=True, default=str, ensure_ascii=False)
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+
 def write_report(root: Path, step: str, kind: str, subject_slug: str, report: dict) -> dict:
-    """Write the per-subject report first, then rebuild the flat rollup."""
+    """Persist one (subject, step, kind) triple. Last run wins; history goes to the audit store.
+
+    The caller keeps ownership of the checks. This function owns every path: it
+    writes the canonical pillar JSON, the rendered HTML for the pair, the run wide
+    mirror, the compatibility mirror the Step 5 gate reads, and the flat rollup.
+    """
+    if step not in STEPS:
+        raise SubjectError("unknown step: " + str(step))
+    if kind not in KINDS:
+        raise SubjectError("kind must be implementation, validation, or testing")
     slug = sanitize_slug(subject_slug)
     root = Path(root)
     target = report_path(root, step, kind, slug)
-    report = dict(report)
-    report["report_path"] = str(target.relative_to(root).as_posix())
-    report["subject_slug"] = slug
-    report["subject"] = display_name(slug)
-    atomic_json(target, report)
+    target.parent.mkdir(parents=True, exist_ok=True)
+
+    payload = dict(report)
+    payload["step"] = step
+    payload["kind"] = kind
+    payload["subject_slug"] = slug
+    payload["subject"] = payload.get("subject") or display_name(slug)
+    payload.setdefault("status", STATUS_PASSED if payload.get("ok") else STATUS_FAILED)
+    payload["ok"] = str(payload.get("status")) == STATUS_PASSED
+    payload["generated_at"] = payload.get("generated_at") or utc_now()
+
+    from audit_log import save_report
+
+    meta = save_report(runtime_home(root), step, kind, payload, subject_id=slug)
+    history_html = reports_root(root) / "subjects" / slug / step / kind / meta["html_filename"]
+    if not history_html.is_file():
+        history_html = reports_root(root) / meta["html_filename"]
+
+    entry = {
+        "schema_version": step + "." + kind + ".v1",
+        "subject_id": slug,
+        "subject_slug": slug,
+        "subject": payload["subject"],
+        "step": step,
+        "kind": kind,
+        "status": payload["status"],
+        "ok": payload["ok"],
+        "counts": payload.get("counts"),
+        "checks": payload.get("checks"),
+        "generated_at": payload["generated_at"],
+        "report_id": meta["id"],
+        "html_report": meta["html_filename"],
+        "html_latest": str(html_path(root, step, slug).relative_to(root).as_posix()),
+        "rollup_path": str(flat_paths(root, step, kind).relative_to(root).as_posix()),
+        "report_sha256": report_sha(payload),
+        "report": payload,
+    }
+    atomic_json(target, entry)
+
+    if history_html.is_file():
+        rendered = history_html.read_text(encoding="utf-8", errors="replace")
+        html_path(root, step, slug).write_text(rendered, encoding="utf-8")
+        mirror_html_path(root, step).write_text(rendered, encoding="utf-8")
+
+    # Compatibility mirror: the Step 5 acceptance gate reads the pre canonical tree and
+    # only knows the validation and testing pillars, so an implementation file must not
+    # appear there as a half known subject directory.
+    if kind in ("validation", "testing"):
+        legacy = legacy_report_path(root, step, kind, slug)
+        legacy.parent.mkdir(parents=True, exist_ok=True)
+        atomic_json(legacy, entry)
+
     rollup = rebuild_rollup(root, step, kind)
-    report["rollup_path"] = str(flat_paths(root, step, kind).relative_to(root).as_posix())
-    report["rollup_status"] = rollup.get("status")
-    return report
+    entry["rollup_status"] = rollup.get("status")
+    return entry
 
 
 def read_report(root: Path, step: str, kind: str, subject_slug: str) -> Optional[dict]:
-    data = read_json(report_path(Path(root), step, kind, subject_slug), None)
-    return data if isinstance(data, dict) else None
+    """Current state for one triple: the canonical file, else the pre canonical mirror.
+
+    A missing file is None and means never ran. A file whose body no longer matches
+    its recorded hash is returned as FAILED with tampered set, never as passed.
+    """
+    slug = sanitize_slug(subject_slug)
+    raw = None
+    for candidate in (report_path(Path(root), step, kind, slug), legacy_report_path(Path(root), step, kind, slug)):
+        data = read_json(candidate, None)
+        if isinstance(data, dict):
+            raw = data
+            break
+    if raw is None:
+        return None
+    body = raw.get("report") if isinstance(raw.get("report"), dict) else raw
+    out = dict(body)
+    out["report_id"] = raw.get("report_id")
+    out["html_report"] = raw.get("html_report")
+    out["html_latest"] = raw.get("html_latest")
+    stored = raw.get("report_sha256")
+    if stored and stored != report_sha(body):
+        out["status"] = STATUS_FAILED
+        out["ok"] = False
+        out["tampered"] = True
+    return out
 
 
 def subject_slugs_with_reports(root: Path, step: str, kind: str) -> List[str]:
-    base = Path(root) / "runtime" / step / "validation_reports"
-    if not base.is_dir():
-        return []
-    names = []
-    for child in base.iterdir():
-        if child.is_dir() and (child / ("latest_" + step + "_" + kind + ".json")).is_file():
-            try:
-                names.append(sanitize_slug(child.name))
-            except SubjectError:
-                continue
+    """Every subject that holds a report for this step and kind, canonical tree plus mirror."""
+    root = Path(root)
+    names = set()
+    canonical = reports_root(root) / "subjects"
+    if canonical.is_dir():
+        for child in canonical.iterdir():
+            if child.is_dir() and (child / step / (kind + ".json")).is_file():
+                try:
+                    names.add(sanitize_slug(child.name))
+                except SubjectError:
+                    continue
+    legacy = runtime_home(root) / step / "validation_reports"
+    if legacy.is_dir():
+        for child in legacy.iterdir():
+            if child.is_dir() and (child / ("latest_" + step + "_" + kind + ".json")).is_file():
+                try:
+                    names.add(sanitize_slug(child.name))
+                except SubjectError:
+                    continue
     return sorted(names)
+
+
+def read_index(root: Path) -> Dict[str, Dict[str, Dict[str, dict]]]:
+    """The whole tree in one pass: subject -> step -> kind -> report payload.
+
+    This is the only presence test readers need. No file means never ran; a file
+    means it ran, and its own status says whether it passed.
+    """
+    root = Path(root)
+    index: Dict[str, Dict[str, Dict[str, dict]]] = {}
+    base = reports_root(root) / "subjects"
+    if not base.is_dir():
+        return index
+    for subject_entry in sorted(base.iterdir()):
+        if not subject_entry.is_dir():
+            continue
+        try:
+            slug = sanitize_slug(subject_entry.name)
+        except SubjectError:
+            continue
+        for step in STEPS:
+            step_dir = subject_entry / step
+            if not step_dir.is_dir():
+                continue
+            for kind in KINDS:
+                if not (step_dir / (kind + ".json")).is_file():
+                    continue
+                data = read_report(root, step, kind, slug)
+                if isinstance(data, dict):
+                    index.setdefault(slug, {}).setdefault(step, {})[kind] = data
+    return index
 
 
 def rebuild_rollup(root: Path, step: str, kind: str) -> dict:

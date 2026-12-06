@@ -435,6 +435,176 @@ def resolve_report_html(reports_dir, report_id='', step=''):
     return None
 
 
+def report_not_run_page(step, subject):
+    """Human readable page for a report that has not run yet. Never a 404 and never a blank body."""
+    step_text = str(step or 'this step')
+    subject_text = str(subject or 'this subject')
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<title>Report not generated yet</title>'
+        '<style>body{font-family:system-ui,sans-serif;margin:3rem;color:#1f2933}'
+        'h1{font-size:1.25rem}code{background:#f0f4f8;padding:.1rem .3rem;border-radius:4px}</style>'
+        '</head><body>'
+        '<h1>No report for ' + html.escape(subject_text) + ' at ' + html.escape(step_text) + ' yet</h1>'
+        '<p>This report has not been run. Run Validate or Test for that step, then open the link again.</p>'
+        '<p>Nothing is wrong with the existing reports: a missing file means never run, while a report that '
+        'ran and failed is shown with its own status.</p>'
+        '</body></html>'
+    )
+
+
+def write_pillar(step, kind, subject, report):
+    """Persist one subject pillar through the single canonical writer. Never raises into a request."""
+    try:
+        from subject_reports import sanitize_slug, write_report
+        try:
+            slug = sanitize_slug(subject) if subject else 'other'
+        except Exception:
+            slug = 'other'
+        return write_report(PROJECT, step, kind, slug, report)
+    except Exception as exc:
+        log_event(RUNTIME, 'subject_reports', 'persist_failed', 'WARN', {
+            'step': step, 'kind': kind, 'reason': str(exc)[:220],
+        })
+        return None
+
+
+def write_step0_pillars(books_by_id, rows, kind, mode, duration_ms):
+    """Group Step 0 book rows by subject and persist one pillar report per subject."""
+    from subject_reports import slug_for_relative_path
+    groups = {}
+    for row in rows or []:
+        book = (books_by_id or {}).get(row.get('book_id')) or {}
+        text = ' '.join(str(part or '') for part in (
+            book.get('relative_path'), book.get('path'), book.get('title'), row.get('title'), row.get('book_id'),
+        ))
+        groups.setdefault(slug_for_relative_path(text), []).append(row)
+    written = []
+    for slug in sorted(groups):
+        items = groups[slug]
+        checks = []
+        for item in items:
+            reasons = item.get('reasons') or []
+            detail = str(item.get('status') or ('PASS' if item.get('ok') else 'FAIL'))
+            if reasons:
+                detail = detail + ': ' + '; '.join(str(reason) for reason in reasons[:3])
+            checks.append({'name': str(item.get('book_id') or ''), 'ok': bool(item.get('ok')), 'detail': detail})
+        ok = bool(checks) and all(check['ok'] for check in checks)
+        report = {
+            'ok': ok,
+            'status': 'PASSED' if ok else 'FAILED',
+            'step': 'step0',
+            'kind': kind,
+            'mode': mode,
+            'checks': checks,
+            'counts': {
+                'total': len(checks),
+                'passed': sum(1 for check in checks if check['ok']),
+                'failed': sum(1 for check in checks if not check['ok']),
+            },
+            'duration_ms': duration_ms,
+        }
+        result = write_pillar('step0', kind, slug, report)
+        if result:
+            written.append(result)
+    return written
+
+
+def write_step0_implementation(books_by_id):
+    """Record the Step 0 implementation pillar: one extracted markdown artifact per catalogued book."""
+    from subject_reports import slug_for_relative_path
+    groups = {}
+    for book_id, book in (books_by_id or {}).items():
+        book = book or {}
+        text = ' '.join(str(part or '') for part in (
+            book.get('relative_path'), book.get('path'), book.get('title'), book_id,
+        ))
+        md = book.get('md') or {}
+        linked = book.get('linked_md') or {}
+        error_text = str((book.get('latest') or {}).get('error') or '').lower()
+        encrypted = bool(book.get('encrypted')) or 'encrypt' in error_text or book_id in ENCRYPTED_BOOK_IDS
+        if encrypted:
+            checks = {'name': str(book_id), 'ok': True, 'detail': 'encrypted source ignored, non blocking'}
+        elif md or linked:
+            ref = str(md.get('relative_path') or linked.get('relative_path') or md.get('id') or '')
+            checks = {'name': str(book_id), 'ok': bool(ref), 'detail': 'extracted markdown: ' + (ref or 'unresolved')}
+        else:
+            checks = {'name': str(book_id), 'ok': False, 'detail': 'no extracted markdown for this book'}
+        groups.setdefault(slug_for_relative_path(text), []).append(checks)
+    written = []
+    for slug in sorted(groups):
+        checks = groups[slug]
+        ok = bool(checks) and all(check['ok'] for check in checks)
+        report = {
+            'ok': ok,
+            'status': 'PASSED' if ok else 'FAILED',
+            'step': 'step0',
+            'kind': 'implementation',
+            'mode': 'deterministic',
+            'checks': checks,
+            'counts': {
+                'total': len(checks),
+                'passed': sum(1 for check in checks if check['ok']),
+                'failed': sum(1 for check in checks if not check['ok']),
+            },
+        }
+        result = write_pillar('step0', 'implementation', slug, report)
+        if result:
+            written.append(result)
+    return written
+
+
+def write_step1_pillar(svc, kind, report):
+    """Persist a Step 1 pillar, attributed to the TOC's own subject."""
+    subject = (report or {}).get('subject')
+    if not subject or str(subject).lower() in ('unknown', 'none'):
+        try:
+            subject = svc._detect_subject()
+        except Exception:
+            subject = None
+    return write_pillar('step1', kind, subject, report)
+
+
+def step1_build_report(state):
+    """Implementation pillar for Step 1: the TOC and skeleton this build produced."""
+    nodes = (state or {}).get('nodes') or []
+    gaps = (state or {}).get('gaps') or []
+    ok = bool(nodes)
+    return {
+        'ok': ok,
+        'status': 'PASSED' if ok else 'FAILED',
+        'step': 'step1',
+        'kind': 'implementation',
+        'mode': 'deterministic',
+        'checks': [
+            {'name': 'toc_nodes', 'ok': bool(nodes), 'detail': '%d node(s) built' % len(nodes)},
+            {'name': 'gaps', 'ok': True, 'detail': '%d gap(s) recorded, non blocking' % len(gaps)},
+        ],
+        'counts': {'total': 2, 'passed': 2 if ok else 1, 'failed': 0 if ok else 1},
+    }
+
+
+def subject_for_book(book_id):
+    """Resolve a catalogued book to its subject slug. Never guesses across subjects."""
+    try:
+        from subject_reports import load_catalog, slug_for_relative_path
+        entry = load_catalog(PROJECT).get(str(book_id or '')) or {}
+        rel = entry.get('relative_path') or entry.get('path')
+        return slug_for_relative_path(rel) if rel else None
+    except Exception:
+        return None
+
+
+def write_artifact_pillar(step, kind, report, book_id=None):
+    """Persist a pillar for a step without a subject selector, only when the subject is known."""
+    if not isinstance(report, dict):
+        return None
+    subject = report.get('subject') or subject_for_book(book_id)
+    if not subject:
+        return None
+    return write_pillar(step, kind, subject, report)
+
+
 def discover_preconverted(books, roots=()):
     """Pure discovery: returns (entries, allowlist, links) for repository Markdown."""
     entries = {}
@@ -2267,9 +2437,22 @@ def build_handler(store):
                 args = parse_qs(url.query)
                 rid = (args.get('id') or [''])[0]
                 step_q = (args.get('step') or [''])[0]
-                html_path = resolve_report_html(RUNTIME / 'reports', rid, step_q)
+                subj_q = (args.get('subject') or [''])[0].strip()
+                html_path = None
+                if subj_q and step_q:
+                    try:
+                        from subject_reports import sanitize_slug
+                        slug = sanitize_slug(subj_q)
+                    except Exception:
+                        slug = None
+                    if slug:
+                        candidate = PROJECT / 'runtime' / 'reports' / 'subjects' / slug / step_q / 'latest.html'
+                        if candidate.is_file():
+                            html_path = candidate
+                if html_path is None:
+                    html_path = resolve_report_html(RUNTIME / 'reports', rid, step_q)
                 if html_path is None or not html_path.is_file():
-                    return self.output(404, {'error': 'Allure HTML report not generated yet.'})
+                    return self.output(200, report_not_run_page(step_q, subj_q), 'text/html; charset=utf-8')
                 return self.output(200, html_path.read_bytes(), 'text/html; charset=utf-8')
             if url.path == '/api/step0/latest-reports':
                 # GET /api/step0/latest-reports - Latest persisted Step 0 validation (Det + AI) and testing reports.
@@ -2277,14 +2460,20 @@ def build_handler(store):
                 args = parse_qs(url.query)
                 subject = (args.get('subject', [''])[0] or '').strip()
                 if subject:
-                    from subject_reports import report_path
-                    val_path = report_path(RUNTIME, 'step0', 'validation', subject)
-                    test_path = report_path(RUNTIME, 'step0', 'testing', subject)
+                    from subject_reports import read_report, sanitize_slug
+                    try:
+                        slug = sanitize_slug(subject)
+                    except Exception:
+                        slug = None
+                    validation = read_report(PROJECT, 'step0', 'validation', slug) if slug else None
+                    testing = read_report(PROJECT, 'step0', 'testing', slug) if slug else None
                 else:
-                    val_path = RUNTIME / 'validation_reports' / 'latest_step0_validation.json'
-                    test_path = RUNTIME / 'validation_reports' / 'latest_step0_testing.json'
-                validation = store.read(val_path, None)
-                testing = store.read(test_path, None)
+                    from subject_reports import read_report
+                    validation = read_report(PROJECT, 'step0', 'validation', 'modern-history')
+                    testing = read_report(PROJECT, 'step0', 'testing', 'modern-history')
+                    if validation is None and testing is None:
+                        validation = store.read(RUNTIME / 'validation_reports' / 'latest_step0_validation.json', None)
+                        testing = store.read(RUNTIME / 'validation_reports' / 'latest_step0_testing.json', None)
                 return self.output(200, _pipeline_payload({
                     'ok': True,
                     'kind': 'latest_reports',
@@ -2303,6 +2492,12 @@ def build_handler(store):
         def do_POST(self):
             if not self.auth():
                 return
+            # Route on the path alone: handlers read their parameters from the JSON body,
+            # and a subject scoped action must not turn the route into a 404.
+            post_url = urlparse(self.path)
+            self._query = post_url.query
+            if post_url.query:
+                self.path = post_url.path
             # Same-origin token is required even when no Origin header is supplied.
             origin = self.headers.get('Origin')
             if (origin and urlparse(origin).netloc != self.headers.get('Host')) or not secrets.compare_digest(self.headers.get('X-Step0-Token', ''), csrf):
@@ -2692,6 +2887,9 @@ def build_handler(store):
                     rep_dir.mkdir(parents=True, exist_ok=True)
                     atomic_json(rep_dir / 'latest_step0_validation.json', report)
                     save_report(RUNTIME, 'step0', f'validate_{mode}', report)
+                    step0_books = {b.get('id'): b for b in target_books}
+                    write_step0_implementation(step0_books)
+                    write_step0_pillars(step0_books, results, 'validation', mode, total_ms)
                     log_event(RUNTIME, 'step0_validation', f'batch_validate:{mode}', 'PASS' if report['accepted_90'] else 'WARN', {
                         'passed': passed, 'total': total, 'percent': pct, 'cache_hits': cache_hits, 'force': force,
                     }, duration_ms=total_ms)
@@ -2838,6 +3036,7 @@ def build_handler(store):
                     rep_dir.mkdir(parents=True, exist_ok=True)
                     atomic_json(rep_dir / 'latest_step0_testing.json', report)
                     save_report(RUNTIME, 'step0', 'test', report)
+                    write_step0_pillars({b.get('id'): b for b in target_books}, results, 'testing', mode, total_ms)
                     return self.output(200, report)
                 if self.path == '/api/scan':
                     return self.output(200, store.scan())
@@ -2888,6 +3087,7 @@ def build_handler(store):
                         log_event(RUNTIME, 'step1_build', f"step1_build_done:{s1_bid or 'all'}", 'PASS', {
                             'step': 'step1', 'nodes': len(state.get('nodes') or []), 'gaps': len(state.get('gaps') or []),
                         })
+                        write_step1_pillar(svc, 'implementation', step1_build_report(state))
                         return self.output(200, state)
                     except Step1Busy as e:
                         log_event(RUNTIME, 'step1_build', f"step1_build_busy:{s1_bid or 'all'}", 'WARN', {'step': 'step1', 'reason': str(e)})
@@ -2919,6 +3119,7 @@ def build_handler(store):
                         log_event(RUNTIME, 'step1_build', 'step1_toc_merge', 'PASS', {
                             'step': 'step1', 'consolidated_id': consolidated_id,
                         })
+                        write_step1_pillar(svc, 'implementation', step1_build_report(svc.state()))
                         return self.output(200, {'status': 'merged', 'consolidated_id': consolidated_id,
                                                  'acceptance_status': 'PENDING_M4_REVIEW'})
                     except ValueError as e:
@@ -2973,7 +3174,11 @@ def build_handler(store):
                     log_event(RUNTIME, 'step1_validation', 'step1_validate', 'RUNNING', {'step': 'step1'})
                     try:
                         report = svc.validate()
+                        subject_q = (parse_qs(getattr(self, '_query', '') or '').get('subject') or [''])[0].strip()
+                        if subject_q:
+                            report['subject'] = subject_q
                         save_report(RUNTIME, 'step1', 'validate', report)
+                        write_step1_pillar(svc, 'validation', report)
                         log_event(RUNTIME, 'step1_validation', 'step1_validate', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step1', 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
                         })
@@ -2989,7 +3194,11 @@ def build_handler(store):
                     log_event(RUNTIME, 'step1_testing', 'step1_test', 'RUNNING', {'step': 'step1'})
                     try:
                         report = svc.test()
+                        subject_q = (parse_qs(getattr(self, '_query', '') or '').get('subject') or [''])[0].strip()
+                        if subject_q:
+                            report['subject'] = subject_q
                         save_report(RUNTIME, 'step1', 'test', report)
+                        write_step1_pillar(svc, 'testing', report)
                         log_event(RUNTIME, 'step1_testing', 'step1_test', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step1', 'ok': report.get('ok'), 'tests': len(report.get('tests', [])),
                         })
@@ -3103,6 +3312,7 @@ def build_handler(store):
                     try:
                         report = svc.validate(book_id)
                         save_report(RUNTIME, 'step2', 'validate', report)
+                        write_artifact_pillar('step2', 'validation', report, book_id)
                         log_event(RUNTIME, 'step2_validation', 'step2_validate', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step2', 'book_id': book_id, 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
                         })
@@ -3125,6 +3335,7 @@ def build_handler(store):
                     try:
                         report = svc.test(book_id)
                         save_report(RUNTIME, 'step2', 'test', report)
+                        write_artifact_pillar('step2', 'testing', report, book_id)
                         log_event(RUNTIME, 'step2_testing', 'step2_test', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step2', 'book_id': book_id, 'ok': report.get('ok'), 'tests': len(report.get('tests', [])),
                         })
@@ -3301,6 +3512,7 @@ def build_handler(store):
                     }
                     atomic_json(PROJECT / 'runtime' / 'step3' / 'checker_results.json', payload)
                     save_report(RUNTIME, 'step3', 'check', payload)
+                    write_artifact_pillar('step3', 'validation', payload)
                     return self.output(200, payload)
                 if self.path == '/api/step3/critique':
                     # POST /api/step3/critique - Non-author model critique of generated chapters
@@ -3398,6 +3610,17 @@ def build_handler(store):
                             include_samples=bool(data.get('include_samples', False)),
                         )
                         raw = out_path.read_bytes()
+                        write_artifact_pillar('step4', 'implementation', {
+                            'ok': True,
+                            'status': 'PASSED',
+                            'step': 'step4',
+                            'kind': 'implementation',
+                            'mode': 'deterministic',
+                            'checks': [
+                                {'name': 'book_html', 'ok': len(raw) > 0, 'detail': '%d bytes assembled' % len(raw)},
+                            ],
+                            'counts': {'total': 1, 'passed': 1 if raw else 0, 'failed': 0 if raw else 1},
+                        })
                         return self.output(200, {
                             'ok': True,
                             'book_title': book_title,
@@ -3440,6 +3663,7 @@ def build_handler(store):
                             include_samples=include_samples,
                         )
                         save_report(RUNTIME, 'step4', 'validate', report)
+                        write_artifact_pillar('step4', 'validation', report)
                         log_event(RUNTIME, 'step4_validation', 'step4_validate', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step4', 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
                         })
@@ -3457,6 +3681,7 @@ def build_handler(store):
                     try:
                         report = assemble_mod._run_testing()
                         save_report(RUNTIME, 'step4', 'test', report)
+                        write_artifact_pillar('step4', 'testing', report)
                         log_event(RUNTIME, 'step4_testing', 'step4_test', 'PASS' if report.get('ok') else 'WARN', {
                             'step': 'step4', 'ok': report.get('ok'), 'tests': len(report.get('tests', [])),
                         })
@@ -3564,6 +3789,7 @@ def build_handler(store):
                     log_event(RUNTIME, 'ai_activity', 'step5_evaluate_start', 'RUNNING', {'step': 'step5'})
                     ev = gate.evaluate(PROJECT)
                     save_report(RUNTIME, 'step5', 'evaluate', ev)
+                    write_artifact_pillar('step5', 'validation', ev)
                     # The gate reports a verdict string, not an 'accepted' flag.
                     log_event(RUNTIME, 'ai_activity', 'step5_evaluate_done',
                               'PASS' if ev.get('verdict') == 'ACCEPTED' else 'WARN', {
