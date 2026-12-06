@@ -119,7 +119,7 @@ def capabilities():
     langs = []
     if exe:
         try:
-            p = subprocess.run([exe, '--list-langs'], capture_output=True, text=True, timeout=15)
+            p = subprocess.run([exe, '--list-langs'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=15)
             skip = {'list', 'of', 'available', 'languages', 'in'}
             langs = sorted({s.strip() for s in p.stdout.splitlines() if re.fullmatch(r'[a-z_]+', s.strip()) and s.strip() not in skip})
         except (OSError, subprocess.TimeoutExpired):
@@ -399,11 +399,14 @@ def ocr_page(source, index, engine, language, page_dir, save_figure=False):
             image.save(image_path)
         scores = []
         if engine == 'tesseract':
+            # Tesseract can emit bytes that are not cp1252 decodable. Without an explicit
+            # encoding the reader thread dies, stdout comes back None, and the page fails
+            # with a misleading attribute error.
             result = subprocess.run([tesseract_binary() or 'tesseract', str(work_path), 'stdout', '-l', language, '--psm', '3'],
-                                    capture_output=True, text=True, timeout=180)
+                                    capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
             if result.returncode:
-                raise RuntimeError(result.stderr[-1500:] or 'Tesseract failed')
-            text = result.stdout
+                raise RuntimeError((result.stderr or '')[-1500:] or 'Tesseract failed')
+            text = result.stdout or ''
         else:
             if language != 'eng':
                 raise RuntimeError('Bundled RapidOCR route is not qualified for Hindi. Install/qualify local Tesseract hin+eng or another approved Hindi engine.')
