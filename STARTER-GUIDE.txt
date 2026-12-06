@@ -1,38 +1,65 @@
-MPPSC DIGITAL PUBLICATION & FACTORY STUDIO - AI STARTER GUIDE
-==============================================================
+MPPSC DIGITAL PUBLICATION & FACTORY STUDIO - COMPLETE AI STARTER GUIDE
+=======================================================================
 
-1. REPOSITORY & BRANCH
-- Repo: https://github.com/sindhusinha10-cmyk/mp.git
+1. REPOSITORY, BRANCH & ENVIRONMENT
+- GitHub Repo: https://github.com/sindhusinha10-cmyk/mp.git
 - Active Branch: arena/deepai-master-factory
-- Never switch branches, force-push, or run `git init` inside this repo.
+- Never switch branches, force-push, or run `git init` inside this repository.
+- Local Factory Studio URL: http://127.0.0.1:8089/
+- Python venv: `mppsc new nov/step0/.venv/Scripts/python.exe` (Windows)
+- Frontend: `mppsc new nov/frontend/` (React + Vite, built to `mppsc new nov/frontend/dist/`)
 
-2. MANDATORY OPERATING RULES (READ FIRST)
-- Read `AGENTS.md` in the repo root before making any changes.
-- Zero U+2013 (en-dash) and U+2014 (em-dash) characters in any authored prose, Markdown, HTML, SVG, or code.
-- Never print, commit, or expose raw API keys or secrets. All provider keys are encrypted in `mppsc new nov/secrets.enc` (unlockable only by asking the Owner for one of the 3 security question answers `q1`..`q3`).
-- Never forge or auto-accept Owner gates (`Step 1 accept_toc` and `Step 5 sign-off` require explicit Owner action).
+2. PROBLEM STATEMENT & PRODUCT VISION
+- Goal: Build a repeatable, evidence-backed digital publication factory for MPPSC/UPSC subjects (starting with Modern History, then Ancient History, Medieval History, Polity, Economy, Language).
+- Output: Static, print-safe HTML chapters and A4 PDFs (`book.html` + `book_proof.pdf`) that work completely with JavaScript disabled, paired with inline SVGs + `sr-only` accessible text twins and a clearly separated End-of-Module Exam Companion.
+- Quality Principle: Teach like a skilled, accurate teacher to an independent learner. Every claim must trace to inspected source pages/hashes. Never invent facts, editions, page numbers, or scores.
+
+3. MANDATORY OPERATING RULES (`AGENTS.md`)
+- Read `AGENTS.md` in the repo root before any work.
+- Zero U+2013 (en-dash) and U+2014 (em-dash) characters in any newly authored or modified prose, Markdown, HTML, SVG, or code. Use ordinary ASCII hyphens `-`, colons `:`, or parentheses `()`.
+- Never print, log, or commit raw API keys. All provider keys are encrypted in `mppsc new nov/secrets.enc` (`9` keys, unlockable only by asking the Owner one of the 3 security questions `q1`..`q3`).
+- Never forge or auto-accept Owner gates (`Step 1 accept_toc` and `Step 5 sign-off` require explicit Owner action; automated actors are rejected).
 - Never create `.vbs` files, `wscript`/`cscript` calls, Startup-folder launchers, or Windows Task Scheduler persistence.
+- Report `PREPARED`, `DISPATCHED`, `RUNNING`, `RESULT_READY`, `REVIEWED`, and `ACCEPTED` distinctly. Only report tests as passing if you ran them after your final edit.
 
-3. WHERE PROJECT DETAILS, PROBLEM STATEMENT & DECISIONS LIVE
-- `AGENTS.md` : Core operating contract, typography, reader-first rules, and gate rules.
-- `.planning/PROJECT.md` : Project overview and goals.
-- `.planning/REQUIREMENTS.md` : Functional and quality requirements.
-- `.planning/ROADMAP.md` : Phase roadmap (H16-H19 and Factory Studio milestones).
-- `.planning/STATE.md` : Current milestone state.
-- `.planning/phases/step1-to-step5-e2e-validation-plan.md` : End-to-end Steps 0-5 validation and testing plan.
-- `mppsc new nov/prompts/PROMPT-MANIFEST.md` : Authoritative vs. superseded prompt files.
-- `work/design/owner-production-studio-087/DESIGN-REQUIREMENTS-AND-APPROACHES.md` : Owner Studio 087 requirements.
-- `work/researcher-2-proposal/00-DECISION-BRIEF.md` & `04-VALIDATION-AND-DECISIONS.md` : Researcher 2 decisions (D01-D07, A01-A13).
-- `work/coordination-v1/TWO-SET-OPERATING-AGREEMENT.md` : Chief / Researcher 2 / Auditor 3 coordination rules.
+4. WHAT CHIEF, RESEARCHER 2 & THE FLEET DECIDED (WHERE RECORDS LIVE)
+- `AGENTS.md`: Master operating contract, typography, reader-first teaching rules, and non-bypassable review gates.
+- `.planning/PROJECT.md`, `.planning/REQUIREMENTS.md`, `.planning/ROADMAP.md`, `.planning/STATE.md`: Project scope, requirements, and phase roadmap (H16-H19 + Factory Studio).
+- `.planning/phases/step1-to-step5-e2e-validation-plan.md`: End-to-end Steps 0-5 validation, testing, and report plan.
+- `mppsc new nov/prompts/PROMPT-MANIFEST.md`: Authoritative in-app prompts vs. superseded legacy rules.
+  * BANNED by Owner & `AGENTS.md` 3.1: compulsory `phase-trigger`, `phase-mech`, `phase-outcome`, `phase-trap` templates, fixed word ceilings, compulsory 3/5/11-marker bands, and fixed SVG quotas per chapter.
+- `work/design/owner-production-studio-087/DESIGN-REQUIREMENTS-AND-APPROACHES.md`: Owner Studio 087 requirements.
+- `work/researcher-2-proposal/00-DECISION-BRIEF.md` & `04-VALIDATION-AND-DECISIONS.md`: Researcher 2 decisions (D01-D07, A01-A13).
+- `work/coordination-v1/TWO-SET-OPERATING-AGREEMENT.md`: Chief / Researcher 2 / Auditor 3 coordination rules.
 
-4. CODEBASE STRUCTURE
-- `mppsc new nov/step0/` to `step5/` : Live Python Factory Studio backend (`step0/server.py`, `step0/free_model_router.py`, `step0/secret_vault.py`, `step0/audit_log.py`, `step1/service.py`, `step2/service.py`, `step3/writer.py`, `step4/assemble.py`, `step5/acceptance_gate.py`).
-- `mppsc new nov/frontend/` : React + Vite UI (`Step0View.jsx`..`Step5View.jsx`, `ActivityConsole.jsx`, `ReportsModal.jsx`, `SettingsDrawer.jsx`).
-- `webapp/` : Next.js dashboard ("THE FORGE").
-- `history/`, `polity/`, `economy/`, `language/` : Subject source/static HTML directories.
+5. ARCHITECTURE: THE 6-STEP FACTORY PIPELINE (`mppsc new nov/`)
+- Step 0 (`step0/`): PDF intake, OCR/Markdown extraction, deterministic + advisory AI diff validation, and unit testing.
+  * Server: `mppsc new nov/step0/server.py`
+  * AI Router: `mppsc new nov/step0/free_model_router.py` (free-only models; caches `402`/`403`/`404` failures; retries empty/`429` once).
+  * Vault: `mppsc new nov/step0/secret_vault.py` + `mppsc new nov/secrets.enc`.
+  * Audit & Durable Reports: `mppsc new nov/step0/audit_log.py` writes live events to `runtime/logs/factory_audit.jsonl` and SHA-256-bound reports to `runtime/reports/` (`GET /api/reports`).
+- Step 1 (`step1/service.py`, `step1/front_matter.py`): Whole-book TOC extraction (Markdown headings, PDF outlines, front-matter TOC, page-heading fallback, grounded AI), edition extraction, C1-01..C1-12 checklist, TOC merge, and fail-closed Owner acceptance (`ACCEPTED_M4`).
+- Step 2 (`step2/service.py`, `step2/ourdata_builder.py`, `step2/subject_merge.py`): Evidence placement under accepted Step 1 TOC nodes, C2 checklist, conflict/omission detection, subject-level `our_data.json` merger (`/api/step2/merge-subject`), validation, and testing.
+- Step 3 (`step3/writer.py`, `step3/checkers/run_all.py`): AI-assisted + deterministic teaching synthesis, unique fact-burster IDs, separate `.exam_companion.html`, non-author critique (`/api/step3/critique`), and 6 checkers (`missing_facts`, `current_facts`, `mp_coverage`, `image_provenance`, `section_10`, `duplicate_ids`).
+- Step 4 (`step4/assemble.py`, `step4/visual_options.py`): Inline SVG generation with `sr-only` text twins, asset existence verification, end-of-module `exam-companion-module` inclusion, `book.html` assembly, `book_proof.pdf` generation, validation, and testing.
+- Step 5 (`step5/acceptance_gate.py`): Fail-closed release gate binding `book.html`, `book_proof.pdf`, and all Step 3 chapters in `manifest.json`, verifying passing checkers and explicit Owner sign-off (`ACCEPTED` / `HELD_STEP3` / `REJECTED`).
+- UI (`mppsc new nov/frontend/`): `Step0View.jsx`..`Step5View.jsx`, `ActivityConsole.jsx` (live scrollable AI & pipeline log across Steps 0-5), `ReportsModal.jsx` (inspect/download durable reports), `SettingsDrawer.jsx`.
 
-5. WHAT A REMOTE / LINUX AI (LIKE QWEN) CAN DO & PUSH
-- Clone `arena/deepai-master-factory` (using a `sindhusinha10-cmyk` PAT with Contents Read & Write).
-- Audit code, gates, and tests across `mppsc new nov/` and `webapp/`.
+6. CURRENT STATUS (AS OF 2026-12-06)
+- Step 0: DONE (227/227 MDs ready; Modern History 26/26 MD ready, validated, tested).
+- Step 1: PENDING_M4_REVIEW for Modern History (446 consolidated nodes, 181/223 skeleton nodes located, 22 disclosed gaps). Awaiting Owner click on "Accept TOC".
+- Steps 2-5: Coded, unit-tested, and fail-closed behind Step 1 Owner acceptance.
+- Vault: `mppsc new nov/secrets.enc` sealed with 9 provider keys + 3 security questions (`q1`..`q3`).
+
+7. WHAT REMOTE / LINUX AI SESSIONS (E.G. QWEN) CAN DO & PUSH
+- Clone `arena/deepai-master-factory` using a `sindhusinha10-cmyk` PAT (Contents: Read & Write).
+- Audit `mppsc new nov/step0/`..`step5/`, `mppsc new nov/frontend/`, and `webapp/`.
 - Fix bugs, add unit/E2E tests, run `pytest` and `npm run build`, and verify zero U+2013/U+2014 dashes.
-- Commit and push clean changes to `arena/deepai-master-factory` for the Owner to `git pull` locally.
+- Commit and push verified changes to `arena/deepai-master-factory` for the Owner to `git pull` locally.
+
+8. COPY-PASTE ONBOARDING PROMPT FOR ANY NEW AI
+-----------------------------------------------------------------------
+Clone `https://github.com/sindhusinha10-cmyk/mp.git` on branch `arena/deepai-master-factory`.
+Read `STARTER-GUIDE.txt` and `AGENTS.md` first, then review `.planning/ROADMAP.md` and `.planning/phases/step1-to-step5-e2e-validation-plan.md`.
+Audit `mppsc new nov/step0/` through `step5/` and `mppsc new nov/frontend/`, fix any remaining gate/test/AGENTS.md issues, run `pytest` + `npm run build` + zero-dash checks, and commit/push to `arena/deepai-master-factory`. Never use U+2013/U+2014 dashes, never expose keys, and never auto-accept Owner gates.
+-----------------------------------------------------------------------
