@@ -9,6 +9,7 @@ import StepGateBar from '../components/StepGateBar.jsx';
 export default function Step4View() {
   const ctx = useContext(ApiContext);
   const setActiveTab = ctx?.setActiveTab;
+  const subject = ctx?.selectedSubject || null;
 
   const [state, setState] = useState(null);
   const [bookTitle, setBookTitle] = useState('MPPSC Comprehensive Study Book');
@@ -89,7 +90,7 @@ export default function Step4View() {
   const loadState = async () => {
     setLoading(true);
     try {
-      const st = await api.get('/api/step4/state');
+      const st = await api.get('/api/step4/state' + (subject ? '?subject=' + encodeURIComponent(subject) : ''));
       setState(st);
       if (st?.book?.exists) {
         const res = await api.get('/api/step4/book').catch(() => null);
@@ -141,6 +142,38 @@ export default function Step4View() {
     }
   };
 
+  const runValidate = async () => {
+    if (!book.exists) return;
+    setValidating(true);
+    setBanner(null);
+    try {
+      const report = await api.post('/api/step4/validate', {});
+      setValidation(report);
+      await loadState();
+      setBanner({ type: report.ok ? 'ok' : 'warn', text: `Step 4 validation ${report.ok ? 'passed' : 'failed'} (${report.checks?.length || 0} checks).` });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setValidating(false);
+    }
+  };
+
+  const runTest = async () => {
+    if (!book.exists) return;
+    setTestingStep4(true);
+    setBanner(null);
+    try {
+      const report = await api.post('/api/step4/test', {});
+      setTesting(report);
+      await loadState();
+      setBanner({ type: report.ok ? 'ok' : 'warn', text: `Step 4 tests ${report.ok ? 'passed' : 'failed'} (${report.tests?.length || 0} test files).` });
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setTestingStep4(false);
+    }
+  };
+
   const book = state?.book || {};
   const pdf = state?.pdf || {};
   const chapterCount = state?.chapter_count || 0;
@@ -160,6 +193,16 @@ export default function Step4View() {
           <button type="button" className="btn" onClick={loadState} disabled={loading}>
             <RefreshCw size={14} /> Refresh
           </button>
+          {book.exists && (
+            <>
+              <button type="button" className="btn" onClick={runValidate} disabled={loading || validating}>
+                <RefreshCw size={14} /> Validate
+              </button>
+              <button type="button" className="btn" onClick={runTest} disabled={loading || testingStep4}>
+                <CheckCircle size={14} /> Test
+              </button>
+            </>
+          )}
           {book.exists && setActiveTab && (
             <button type="button" className="btn btn-success" onClick={() => setActiveTab('step5')}>
               Proceed to Step 5 <ArrowRight size={14} />
@@ -247,6 +290,46 @@ export default function Step4View() {
         </div>
       </div>
 
+      {/* Validation & Testing summary */}
+      {(validation || testing) && (
+        <div className="card" style={{ padding: 16, marginBottom: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8 }}>
+            <h3 style={{ margin: 0, fontSize: 15 }}>Validation &amp; Testing Report</h3>
+            <span className={`badge ${(validation?.ok && testing?.ok) ? 'badge-ok' : 'badge-warn'}`}>
+              {(validation?.ok ? 'Validation Passed' : 'Validation Failed')} &middot; {(testing?.ok ? 'Tests Passed' : 'Tests Failed')}
+            </span>
+          </div>
+          {validation && (
+            <div style={{ marginBottom: 12, padding: 12, background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border)' }}>
+              <div style={{ fontWeight: 600, marginBottom: 8 }}>Validation Results ({validation.checks?.length || 0} checks)</div>
+              <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+                {validation.checks?.map((check, i) => (
+                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--danger)'}` }}>
+                    <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase' }}>{check.check}</div>
+                    <div style={{ fontSize: 11, marginTop: 2 }}>{check.detail}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {testing && (
+            <div style={{ padding: 12, background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border)' }}>
+              <div style={{ fontWeight: 600, marginBottom: 8 }}>Test Results ({testing.tests?.length || 0} test files)</div>
+              <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+                {testing.tests?.map((test, i) => (
+                  <div key={i} className="card-2" style={{ padding: 8, fontSize: 12, borderLeft: `4px solid ${test.ok ? 'var(--success)' : 'var(--danger)'}` }}>
+                    <div style={{ fontWeight: 600, fontSize: 11 }}>{test.file}</div>
+                    <div style={{ fontSize: 11, marginTop: 2, color: test.ok ? 'var(--success)' : 'var(--danger)' }}>
+                      {test.ok ? 'PASSED' : `FAILED: ${test.error || test.stderr?.slice(0, 100) || 'unknown error'}`}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Sandboxed Book Preview */}
       <div className="card" style={{ padding: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
@@ -266,7 +349,7 @@ export default function Step4View() {
             title="Assembled Book Preview"
             sandbox=""
             srcDoc={bookHtml}
-            style={{ width: '100%', height: 540, border: '1px solid var(--border)', borderRadius: 8, background: '#fff' }}
+            style={{ width: '100%', height: 540, border: '1px solid var(--border)', borderRadius: 8, background: 'var(--surface)' }}
           />
         )}
       </div>
@@ -327,7 +410,7 @@ export default function Step4View() {
                             <span style={{ fontWeight: 600, fontSize: 12 }}>{opt.title}</span>
                             <span className={`badge`} style={{ fontSize: 10, marginLeft: 'auto' }}>{opt.kind}</span>
                           </div>
-                          <div style={{ height: 90, border: '1px dashed var(--border)', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: '#fff' }}>
+                          <div style={{ height: 90, border: '1px dashed var(--border)', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: 'var(--surface)' }}>
                             {isImage(opt.kind) ? (
                               <img
                                 src={opt.src}

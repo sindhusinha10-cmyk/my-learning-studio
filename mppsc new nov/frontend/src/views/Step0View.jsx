@@ -119,6 +119,19 @@ export default function Step0View() {
     }
   };
 
+  // Re-fetch the latest persisted validation (Det + AI) and testing reports so
+  // the Latest Persisted Reports card stays current after any Validate/Test action.
+  const loadLatestReports = async () => {
+    try {
+      const latest = await api.get('/api/step0/latest-reports').catch(() => null);
+      if (latest && latest.ok) {
+        setStep0Latest({ validation: latest.validation ?? null, testing: latest.testing ?? null, loaded: true });
+      }
+    } catch {
+      // Latest reports may not exist yet; disclosed, not a failure.
+    }
+  };
+
   useEffect(() => {
     loadBooks();
   }, []);
@@ -254,6 +267,7 @@ export default function Step0View() {
         text: `Step 0 Validation (${mode}): ${res.passed}/${res.total} passed (${res.percent}%)${cacheNote} in ${res.duration_ms || 0} ms.`,
       });
       await loadBooks(true);
+      await loadLatestReports();
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
@@ -286,6 +300,7 @@ export default function Step0View() {
         text: `Step 0 Testing: ${res.passed}/${res.total} passed (${res.percent}%)${cacheNote} in ${res.duration_ms || 0} ms.`,
       });
       await loadBooks(true);
+      await loadLatestReports();
     } catch (e) {
       setValidationReport(null);
       setBanner({ type: 'error', text: e.message || String(e) });
