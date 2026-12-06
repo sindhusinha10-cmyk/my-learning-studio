@@ -125,8 +125,20 @@ export default function ReportsModal({ open, onClose }) {
                       {r.ok ? 'PASS' : 'WARN/FAIL'}
                     </span>
                   </div>
-                  <div className="muted" style={{ fontSize: 11, marginTop: 3 }}>
-                    {r.ts} · sha256:{String(r.sha256 || '').slice(0, 12)} · {r.bytes || 0} B
+                  <div className="flex items-center justify-between gap-2" style={{ marginTop: 4 }}>
+                    <span className="muted" style={{ fontSize: 11 }}>
+                      {r.ts} · sha256:{String(r.sha256 || '').slice(0, 12)} · {r.bytes || 0} B
+                    </span>
+                    <a
+                      href={`/api/reports/html?id=${encodeURIComponent(r.id)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{ padding: '2px 7px', fontSize: 10, textDecoration: 'none' }}
+                    >
+                      Open Allure HTML
+                    </a>
                   </div>
                 </div>
               ))
@@ -137,14 +149,25 @@ export default function ReportsModal({ open, onClose }) {
             <div style={{ display: 'flex', flexDirection: 'column', border: '1px solid var(--border)', borderRadius: 8, padding: 10, maxHeight: '60vh', background: 'var(--bg)' }}>
               <div className="flex items-center justify-between gap-2 pb-2 border-b" style={{ borderColor: 'var(--border)' }}>
                 <span style={{ fontSize: 12, fontWeight: 700 }}>{selected.id}</span>
-                <button
-                  type="button"
-                  className="btn"
-                  style={{ padding: '3px 8px', fontSize: 11 }}
-                  onClick={() => downloadReport(selected.id, selected.data)}
-                >
-                  <Download size={12} /> Download JSON
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <a
+                    href={`/api/reports/html?id=${encodeURIComponent(selected.id)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn"
+                    style={{ padding: '3px 8px', fontSize: 11, textDecoration: 'none' }}
+                  >
+                    Open Allure HTML
+                  </a>
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ padding: '3px 8px', fontSize: 11 }}
+                    onClick={() => downloadReport(selected.id, selected.data)}
+                  >
+                    <Download size={12} /> Download JSON
+                  </button>
+                </div>
               </div>
               <pre style={{ flex: 1, overflow: 'auto', margin: '8px 0 0', fontSize: 11, lineHeight: 1.45 }}>
                 {JSON.stringify(selected.data, null, 2)}

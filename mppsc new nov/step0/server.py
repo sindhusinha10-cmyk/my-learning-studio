@@ -2118,6 +2118,23 @@ def build_handler(store):
                 if rep is None:
                     return self.output(404, {'error': 'Report not found'})
                 return self.output(200, {'ok': True, 'id': rid, 'report': rep})
+            if url.path == '/api/reports/html':
+                args = parse_qs(url.query)
+                rid = (args.get('id') or [''])[0]
+                step_q = (args.get('step') or [''])[0]
+                reports_dir = RUNTIME / 'reports'
+                html_path = None
+                if rid:
+                    safe_id = re.sub(r'[a-zA-Z0-9_.-]+', '_', str(rid)).strip('._')
+                    if safe_id:
+                        html_path = reports_dir / f'{safe_id}.html'
+                elif step_q:
+                    safe_step = re.sub(r'[a-zA-Z0-9_-]+', '_', str(step_q)).strip('._')
+                    if safe_step:
+                        html_path = reports_dir / f'latest_{safe_step}.html'
+                if html_path is None or not html_path.is_file():
+                    return self.output(404, {'error': 'Allure HTML report not generated yet.'})
+                return self.output(200, html_path.read_bytes(), 'text/html; charset=utf-8')
             if url.path == '/api/step0/latest-reports':
                 # GET /api/step0/latest-reports - Latest persisted Step 0 validation (Det + AI) and testing reports.
                 val_path = RUNTIME / 'validation_reports' / 'latest_step0_validation.json'

@@ -324,6 +324,7 @@ export default function Step2View() {
           <button type="button" className="btn" onClick={runTest} disabled={loading || testingStep2 || !builtReady}>
             <CheckCircle size={14} /> Test
           </button>
+          <a href="/api/reports/html?step=step2" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 2 Allure Report</a>
           <button type="button" className="btn" onClick={() => { setFullHtmlPreview(!fullHtmlPreview); if (!fullHtmlPreview) loadHtmlPreview(); }} disabled={loading || !bookId || !builtReady}>
             {fullHtmlPreview ? 'Hide' : 'Full HTML Preview'}
           </button>

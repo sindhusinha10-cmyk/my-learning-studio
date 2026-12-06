@@ -116,6 +116,7 @@ export default function Step5View() {
           <button type="button" className="btn btn-primary" onClick={runEvaluate} disabled={loading}>
             <ShieldCheck size={14} /> Evaluate &amp; Persist Verdict
           </button>
+          <a href="/api/reports/html?step=step5" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 5 Allure Report</a>
         </div>
       </div>
 

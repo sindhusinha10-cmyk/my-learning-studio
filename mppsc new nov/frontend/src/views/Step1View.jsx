@@ -307,6 +307,7 @@ export default function Step1View() {
               <button type="button" className="btn" onClick={runTest} disabled={loading || testingStep1}>
                 <CheckCircle size={14} /> Test
               </button>
+              <a href="/api/reports/html?step=step1" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 1 Allure Report</a>
             </div>
           </div>
         </div>

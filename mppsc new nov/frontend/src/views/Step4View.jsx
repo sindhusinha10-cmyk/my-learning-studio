@@ -237,7 +237,8 @@ export default function Step4View() {
                   <a className="btn btn-success" href="/api/step4/pdf?download=1" download="book_proof.pdf" style={{ textDecoration: 'none' }}>
                     <Download size={14} /> Download Proof PDF ({(pdf.bytes / 1024).toFixed(1)} KB)
                   </a>
-                )}
+                  )}
+                  <a href="/api/reports/html?step=step4" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 4 Allure Report</a>
               </div>
             </div>
           )}
