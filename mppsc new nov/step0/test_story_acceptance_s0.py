@@ -65,7 +65,7 @@ _server_spec = importlib.util.spec_from_file_location(
 server = importlib.util.module_from_spec(_server_spec)
 _server_spec.loader.exec_module(server)
 
-GUARDED_ID = "c38db46907ebdd9b78be7d9d"
+GUARDED_ID = "d4d12604517e87b077bf3ebe"
 RUNTIME_CATALOG = ROOT / "runtime" / "step0" / "catalog.json"
 
 STORY_INDEX = [
@@ -194,7 +194,7 @@ def http_app(tmp_path, monkeypatch):
 # ---------------------------------------------------------------- C0-01..C0-02
 
 def test_s0_tc01_catalog_binding_guarded_pdf():
-    """AC-S0-01 | TC-S0-01: The catalog entry c38db46907ebdd9b78be7d9d is really Vision_2021_Modern_History and its id follows the scan derivation rule."""
+    """AC-S0-01 | TC-S0-01: The catalog entry d4d12604517e87b077bf3ebe is really Vision_2021_Modern_History and its id follows the scan derivation rule."""
     if not RUNTIME_CATALOG.is_file():
         pytest.skip("BLOCKED: runtime/step0/catalog.json is untracked runtime state and absent here; checked at " + str(RUNTIME_CATALOG))
     catalog = json.loads(RUNTIME_CATALOG.read_text(encoding="utf-8"))

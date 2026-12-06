@@ -44,10 +44,13 @@ SUMMARY_SCHEMA = 'step0.validation_summary.v1'
 MODERN_SUBJECT = 'history/modern'
 
 # P0 encrypted book that must never be reported READY without an authorized copy.
-# The id is the catalog id derived from the on-disk path history/resource/modern/
-# Vision_2021_Modern_History.pdf. An earlier value (d4d12604517e87b077bf3ebe) was not a
-# catalog key at all, so the encryption guard could never fire for the real source.
-ENCRYPTED_BOOK_IDS = frozenset({'c38db46907ebdd9b78be7d9d'})
+# The id is the catalog id derived from the on-disk path
+# history/resource/modern/Vision_2021_Modern_History.pdf:
+# sha256(resolved absolute path)[:24] = d4d12604517e87b077bf3ebe, verified against
+# the current runtime catalog (2026-12-06). An intermediate commit bound this guard
+# to c38db46907ebdd9b78be7d9d, which is NOT a catalog key, so the encryption guard
+# could never fire for the real source; that binding is reverted here.
+ENCRYPTED_BOOK_IDS = frozenset({'d4d12604517e87b077bf3ebe'})
 
 SHEET_DECLARED_RE = re.compile(r'PDF sheets:\s*([0-9]{1,6})')
 SHEET_MARKER_RE = re.compile(r'(?m)^##[ \t]+PDF sheet[ \t]+([0-9]{1,6})[ \t]*$')

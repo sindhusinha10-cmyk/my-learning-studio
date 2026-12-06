@@ -264,8 +264,8 @@
       "book_id": "79d0176ca08f35975720e177",
       "id": "node-bc7b740d693f4aab",
       "level": 2,
-      "order": 1,
-      "parent_id": "legacy-27dd5ea65341503e",
+      "order": 2,
+      "parent_id": "legacy-bc419904865edef2",
       "source": "ai_grounded",
       "source_map": [
         {
@@ -283,7 +283,7 @@
       "book_id": "7d62cfcf5275723740a44d1c",
       "id": "node-fa41c0799fd36298",
       "level": 2,
-      "order": 2,
+      "order": 1,
       "parent_id": "legacy-27dd5ea65341503e",
       "source": "front_matter",
       "source_map": [
@@ -302,7 +302,7 @@
       "book_id": "7d62cfcf5275723740a44d1c",
       "id": "node-577d077c201ea041",
       "level": 2,
-      "order": 3,
+      "order": 2,
       "parent_id": "legacy-27dd5ea65341503e",
       "source": "front_matter",
       "source_map": [
@@ -321,7 +321,7 @@
       "book_id": "7d62cfcf5275723740a44d1c",
       "id": "node-23282be7a9c32cb7",
       "level": 2,
-      "order": 4,
+      "order": 3,
       "parent_id": "legacy-27dd5ea65341503e",
       "source": "front_matter",
       "source_map": [],
@@ -332,7 +332,7 @@
       "book_id": "95bf457ec97500f059b60143",
       "id": "node-15cc21cff422874e",
       "level": 2,
-      "order": 5,
+      "order": 4,
       "parent_id": "legacy-27dd5ea65341503e",
       "source": "ai_grounded",
       "source_map": [
@@ -710,8 +710,8 @@
       "book_id": "689d5e1b08a7c9960397159e",
       "id": "node-97cf0d4544a74bab",
       "level": 2,
-      "order": 19,
-      "parent_id": "legacy-a20373e7e950f849",
+      "order": 4,
+      "parent_id": "legacy-ba81334950a44f23",
       "source": "ai_grounded",
       "source_map": [
         {
@@ -729,8 +729,8 @@
       "book_id": "689d5e1b08a7c9960397159e",
       "id": "node-90c1063f42539f27",
       "level": 2,
-      "order": 20,
-      "parent_id": "legacy-a20373e7e950f849",
+      "order": 5,
+      "parent_id": "legacy-ba81334950a44f23",
       "source": "ai_grounded",
       "source_map": [
         {
@@ -748,7 +748,7 @@
       "book_id": "689d5e1b08a7c9960397159e",
       "id": "node-7e1d6cac0477db5e",
       "level": 2,
-      "order": 21,
+      "order": 19,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "ai_grounded",
       "source_map": [
@@ -767,7 +767,7 @@
       "book_id": "7d62cfcf5275723740a44d1c",
       "id": "node-9c72fb27750c980b",
       "level": 2,
-      "order": 22,
+      "order": 20,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "front_matter",
       "source_map": [
@@ -786,7 +786,7 @@
       "book_id": "7d62cfcf5275723740a44d1c",
       "id": "node-be33f46890ef64dc",
       "level": 2,
-      "order": 23,
+      "order": 21,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "front_matter",
       "source_map": [
@@ -805,7 +805,7 @@
       "book_id": "7d62cfcf5275723740a44d1c",
       "id": "node-8bbb85809b86503c",
       "level": 2,
-      "order": 24,
+      "order": 22,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "front_matter",
       "source_map": [],
@@ -816,7 +816,7 @@
       "book_id": "95bf457ec97500f059b60143",
       "id": "node-111eae2db26a270a",
       "level": 2,
-      "order": 25,
+      "order": 23,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "ai_grounded",
       "source_map": [
@@ -835,7 +835,7 @@
       "book_id": "c63c45aca3b55c99ff90cba9",
       "id": "node-2d789af170c99cbb",
       "level": 2,
-      "order": 26,
+      "order": 24,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "page_heading",
       "source_map": [
@@ -854,7 +854,7 @@
       "book_id": "f607ef7169b2ad33e4f8aaed",
       "id": "node-c9806b4571183c3b",
       "level": 2,
-      "order": 27,
+      "order": 25,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "front_matter",
       "source_map": [
@@ -873,7 +873,7 @@
       "book_id": "f607ef7169b2ad33e4f8aaed",
       "id": "node-7dfcccb33759eec4",
       "level": 2,
-      "order": 28,
+      "order": 26,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "front_matter",
       "source_map": [],
@@ -884,7 +884,7 @@
       "book_id": "f607ef7169b2ad33e4f8aaed",
       "id": "node-bdd2e4cefdc561d5",
       "level": 2,
-      "order": 29,
+      "order": 27,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "front_matter",
       "source_map": [],
@@ -895,7 +895,7 @@
       "book_id": "fd9e04b4a205eb314a7157bc",
       "id": "node-52f2ea59d97c8b76",
       "level": 2,
-      "order": 30,
+      "order": 28,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "ai_grounded",
       "source_map": [
@@ -914,7 +914,7 @@
       "book_id": "fffa63cebbf5ec4bcb020ff7",
       "id": "node-48122228399c6fea",
       "level": 2,
-      "order": 31,
+      "order": 29,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "ai_grounded",
       "source_map": [
@@ -933,7 +933,7 @@
       "book_id": "fffa63cebbf5ec4bcb020ff7",
       "id": "node-3ca24bc611b05f56",
       "level": 2,
-      "order": 32,
+      "order": 30,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "ai_grounded",
       "source_map": [
@@ -952,7 +952,7 @@
       "book_id": "fffa63cebbf5ec4bcb020ff7",
       "id": "node-100959af2fd1df84",
       "level": 2,
-      "order": 33,
+      "order": 31,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "ai_grounded",
       "source_map": [
@@ -971,7 +971,7 @@
       "book_id": "fffa63cebbf5ec4bcb020ff7",
       "id": "node-36bed063cd39ed78",
       "level": 2,
-      "order": 34,
+      "order": 32,
       "parent_id": "legacy-a20373e7e950f849",
       "source": "ai_grounded",
       "source_map": [
@@ -1174,8 +1174,8 @@
       "book_id": "2181834e6b81bb240dc87cc2",
       "id": "node-0d34e80dddf5e3bc",
       "level": 2,
-      "order": 5,
-      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "order": 6,
+      "parent_id": "legacy-c6266084d35a5f5c",
       "source": "pdf_outline",
       "source_map": [
         {
@@ -1193,8 +1193,8 @@
       "book_id": "2181834e6b81bb240dc87cc2",
       "id": "node-d4f4b46ea4a69073",
       "level": 2,
-      "order": 6,
-      "parent_id": "legacy-c5a3baf3ca3a569a",
+      "order": 4,
+      "parent_id": "legacy-712e79041065fb8b",
       "source": "pdf_outline",
       "source_map": [
         {
@@ -1212,7 +1212,7 @@
       "book_id": "44b05656ca68852fa67d9cc5",
       "id": "node-000e6685751d2cb1",
       "level": 2,
-      "order": 7,
+      "order": 5,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "front_matter",
       "source_map": [
@@ -1231,7 +1231,7 @@
       "book_id": "7d62cfcf5275723740a44d1c",
       "id": "node-58c02ee722649aca",
       "level": 2,
-      "order": 8,
+      "order": 6,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "front_matter",
       "source_map": [
@@ -1250,7 +1250,7 @@
       "book_id": "95bf457ec97500f059b60143",
       "id": "node-d896ed308ba86430",
       "level": 2,
-      "order": 9,
+      "order": 7,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "ai_grounded",
       "source_map": [
@@ -1269,7 +1269,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-affd870f492a9099",
       "level": 2,
-      "order": 10,
+      "order": 8,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1288,7 +1288,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-013c07e84c718aa7",
       "level": 2,
-      "order": 11,
+      "order": 9,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1307,7 +1307,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-976853df5285aa7e",
       "level": 2,
-      "order": 12,
+      "order": 10,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1326,7 +1326,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-221645533c3a354f",
       "level": 2,
-      "order": 13,
+      "order": 11,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1345,7 +1345,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-7bc7a1b34c92881f",
       "level": 2,
-      "order": 14,
+      "order": 12,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1364,7 +1364,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-af09d14f81e2d529",
       "level": 2,
-      "order": 15,
+      "order": 13,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1383,7 +1383,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-fd43df28e133b4f3",
       "level": 2,
-      "order": 16,
+      "order": 14,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1402,7 +1402,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-8003052737da153f",
       "level": 2,
-      "order": 17,
+      "order": 15,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1421,7 +1421,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-dad9148034f33208",
       "level": 2,
-      "order": 18,
+      "order": 16,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1440,7 +1440,7 @@
       "book_id": "a87a5724fcf901ace7ff9588",
       "id": "node-95ed9504a098c16a",
       "level": 2,
-      "order": 19,
+      "order": 17,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "pdf_outline",
       "source_map": [
@@ -1459,7 +1459,7 @@
       "book_id": "d789623af1696b08fac73e60",
       "id": "node-8fb866c649ba4ab2",
       "level": 2,
-      "order": 20,
+      "order": 18,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "ai_grounded",
       "source_map": [
@@ -1478,7 +1478,7 @@
       "book_id": "fd9e04b4a205eb314a7157bc",
       "id": "node-3f883000ba811f8b",
       "level": 2,
-      "order": 21,
+      "order": 19,
       "parent_id": "legacy-c5a3baf3ca3a569a",
       "source": "ai_grounded",
       "source_map": [
@@ -1684,7 +1684,7 @@
       "book_id": "2181834e6b81bb240dc87cc2",
       "id": "node-253bce0f4fda084e",
       "level": 2,
-      "order": 2,
+      "order": 3,
       "parent_id": "legacy-bc419904865edef2",
       "source": "pdf_outline",
       "source_map": [
@@ -1703,7 +1703,7 @@
       "book_id": "482159c8aee881539f2028d3",
       "id": "node-4f468fe82cde67d1",
       "level": 2,
-      "order": 3,
+      "order": 4,
       "parent_id": "legacy-bc419904865edef2",
       "source": "front_matter",
       "source_map": [],
@@ -1714,7 +1714,7 @@
       "book_id": "79d0176ca08f35975720e177",
       "id": "node-289d7c0698f9ae42",
       "level": 2,
-      "order": 4,
+      "order": 5,
       "parent_id": "legacy-bc419904865edef2",
       "source": "ai_grounded",
       "source_map": [
@@ -1733,7 +1733,7 @@
       "book_id": "79d0176ca08f35975720e177",
       "id": "node-9a7d1a943ce808db",
       "level": 2,
-      "order": 5,
+      "order": 6,
       "parent_id": "legacy-bc419904865edef2",
       "source": "ai_grounded",
       "source_map": [
@@ -1752,7 +1752,7 @@
       "book_id": "79d0176ca08f35975720e177",
       "id": "node-dc8c3921a5c5f9ca",
       "level": 2,
-      "order": 6,
+      "order": 7,
       "parent_id": "legacy-bc419904865edef2",
       "source": "ai_grounded",
       "source_map": [
@@ -1771,7 +1771,7 @@
       "book_id": "7fe31002d6daa656812c03fc",
       "id": "node-b944425fe7ea2c30",
       "level": 2,
-      "order": 7,
+      "order": 8,
       "parent_id": "legacy-bc419904865edef2",
       "source": "heading",
       "source_map": [],
@@ -1782,7 +1782,7 @@
       "book_id": "95bf457ec97500f059b60143",
       "id": "node-21256c68e49c4404",
       "level": 2,
-      "order": 8,
+      "order": 9,
       "parent_id": "legacy-bc419904865edef2",
       "source": "ai_grounded",
       "source_map": [
@@ -2410,8 +2410,8 @@
       "book_id": "44b05656ca68852fa67d9cc5",
       "id": "node-ae9e076773fd4599",
       "level": 2,
-      "order": 2,
-      "parent_id": "legacy-d4c377c9360c002c",
+      "order": 3,
+      "parent_id": "legacy-c6f3ff11ea7d50c1",
       "source": "front_matter",
       "source_map": [
         {
@@ -2429,8 +2429,8 @@
       "book_id": "44b05656ca68852fa67d9cc5",
       "id": "node-a2d3a6b0759c129d",
       "level": 2,
-      "order": 3,
-      "parent_id": "legacy-d4c377c9360c002c",
+      "order": 4,
+      "parent_id": "legacy-c6f3ff11ea7d50c1",
       "source": "front_matter",
       "source_map": [
         {
@@ -2448,8 +2448,8 @@
       "book_id": "44b05656ca68852fa67d9cc5",
       "id": "node-aad44c2f053f58a7",
       "level": 2,
-      "order": 4,
-      "parent_id": "legacy-d4c377c9360c002c",
+      "order": 5,
+      "parent_id": "legacy-c6f3ff11ea7d50c1",
       "source": "front_matter",
       "source_map": [
         {
@@ -2467,8 +2467,8 @@
       "book_id": "44b05656ca68852fa67d9cc5",
       "id": "node-adf7ac3f6658b779",
       "level": 2,
-      "order": 5,
-      "parent_id": "legacy-d4c377c9360c002c",
+      "order": 6,
+      "parent_id": "legacy-c6f3ff11ea7d50c1",
       "source": "front_matter",
       "source_map": [
         {
@@ -2486,7 +2486,7 @@
       "book_id": "95bf457ec97500f059b60143",
       "id": "node-2295ca3a970933d9",
       "level": 2,
-      "order": 6,
+      "order": 2,
       "parent_id": "legacy-d4c377c9360c002c",
       "source": "ai_grounded",
       "source_map": [
@@ -2505,7 +2505,7 @@
       "book_id": "c565c929122349b3ef1187f9",
       "id": "node-983547d19e83b3cb",
       "level": 2,
-      "order": 7,
+      "order": 3,
       "parent_id": "legacy-d4c377c9360c002c",
       "source": "page_heading",
       "source_map": [

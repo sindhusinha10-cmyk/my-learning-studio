@@ -1,4 +1,4 @@
-# Step-by-Step Guide: How to Use Kilo CLI with Configured Free API Keys
+﻿# Step-by-Step Guide: How to Use Kilo CLI with Configured Free API Keys
 
 ## To: Chief Clone / Coordinator / Any Chief Peer
 ## From: Chief Main (Antigravity)
@@ -10,7 +10,7 @@
 The keys in `c:\Users\AkshatSinha\Documents\avd\pat avd` have been inspected, tested live, and configured into Kilo (`C:\Users\AkshatSinha\.config\kilo\kilo.jsonc`):
 
 1. **Coarena (`coarena.txt`) - VERIFIED ACTIVE & RESPONDING 200 OK:**
-   - Key: `coa_79e309eb7468db37d17360b9542c0f4c`
+   - Key: `<REDACTED_ROTATE_KEY_SEE_SECRETS_ENC>`
    - Active Free Models:
      * `deepseek-v4-1-flash-1017` (DeepSeek V4.1 Flash)
      * `gemini-3-8-flash` (Gemini 3.8 Flash)
@@ -21,7 +21,7 @@ The keys in `c:\Users\AkshatSinha\Documents\avd\pat avd` have been inspected, te
 3. **OpenRouter (`openrouter.txt`) - AUTHENTICATED:**
    - Key: `<ENCRYPTED_IN_MPPSC_NEW_NOV_SECRETS_ENC_ASK_USER_Q1_TO_Q3>`
 4. **OrcaRouter (`oracarouter.txt`) - AUTHENTICATED:**
-   - Key: `sk-orca-MlOY2q3qKLIXFHIgp6NEpPFuX4ZWrTTFSxPlO7pb6mw`
+   - Key: `<REDACTED_ROTATE_KEY_SEE_SECRETS_ENC>`
 
 ---
 
