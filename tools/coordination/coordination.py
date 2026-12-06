@@ -10,7 +10,9 @@ from pathlib import Path
 import re
 import uuid
 
-AGENTS = ('chief', 'researcher2', 'auditor3', 'coordinator', 'kilo', 'deepai-avd', 'deepai-legion', 'kilo-aniket', 'kilo-antigravity', 'kilo-aniket-service', 'deepai-aniket', 'deepai-rakesh')
+# antigravity-avd is Chief2 on AVD. It already sends on this transport, so it is
+# a registered peer and replies must be able to address it directly.
+AGENTS = ('chief', 'researcher2', 'auditor3', 'coordinator', 'kilo', 'deepai-avd', 'deepai-legion', 'kilo-aniket', 'kilo-antigravity', 'kilo-aniket-service', 'deepai-aniket', 'deepai-rakesh', 'antigravity-avd')
 IMAGE_FIELDS = ('learning_goal', 'placement', 'source_refs', 'supported_facts', 'uncertainties', 'prompt', 'negative_prompt', 'illustration_label', 'rights', 'caption', 'accessible_equivalent', 'output_spec', 'review_plan')
 
 def validate_image(brief):
