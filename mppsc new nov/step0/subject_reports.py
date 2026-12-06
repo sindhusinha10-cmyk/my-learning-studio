@@ -251,6 +251,55 @@ def load_catalog(root: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
+DEFAULT_RESOURCE_DIRS = ("sources", "subjects", "polity", "history", "economy", "language")
+
+
+def catalog_resource_dirs(root: Path) -> set:
+    """Top level directories the catalog actually reads from, taken from its own paths."""
+    catalog = load_catalog(root)
+    dirs = {name.lower() for name in DEFAULT_RESOURCE_DIRS}
+    for entry in catalog.values():
+        if not isinstance(entry, dict):
+            continue
+        rel = str(entry.get("relative_path") or "")
+        first = rel.split("/")[0].strip()
+        if first:
+            dirs.add(first)
+    return {name.lower() for name in dirs if name}
+
+
+def is_authorized_resource(project_root: Path, candidate: Any, extra_roots: Iterable[Any] = ()) -> bool:
+    """True only for a path that really lives inside an allowed source root.
+
+    Three refusals matter more than the acceptances: a path containing a parent
+    segment, a path whose resolved target leaves the repository, and a symlink
+    that points outside it. A path inside the repository is allowed only when its
+    first segment is a directory the catalog reads from.
+    """
+    raw = Path(str(candidate))
+    if ".." in raw.parts:
+        return False
+    try:
+        resolved = raw.resolve(strict=False)
+    except (OSError, RuntimeError):
+        return False
+    for root in extra_roots or ():
+        try:
+            base = Path(str(root)).resolve(strict=False)
+        except (OSError, RuntimeError):
+            continue
+        if resolved.is_relative_to(base):
+            return True
+    repo = Path(project_root).resolve(strict=False).parent
+    if not resolved.is_relative_to(repo):
+        return False
+    try:
+        first = resolved.relative_to(repo).parts[0]
+    except (ValueError, IndexError):
+        return False
+    return first.lower() in catalog_resource_dirs(project_root)
+
+
 def load_toc(root: Path, subject_slug: Optional[str] = None) -> dict:
     data = read_json(Path(root) / "runtime" / "step1" / "toc.json", {})
     return data if isinstance(data, dict) else {}

@@ -992,7 +992,8 @@ class Store:
         if any(j['book_id'] == book_id and j['status'] not in TERMINAL for j in self.jobs.values()):
             raise ValueError('This book already has an active or queued job')
         source = Path(book['path']).resolve()
-        if not any(source.is_relative_to(root) for root in self.roots):
+        from subject_reports import is_authorized_resource
+        if not is_authorized_resource(PROJECT, source, self.roots):
             raise ValueError('Source outside authorized roots')
         stat = source.stat()
         if [stat.st_size, stat.st_mtime_ns] != book['source_stat']:
@@ -1657,7 +1658,8 @@ class Store:
             if not book or book.get('missing'):
                 raise ValueError('Book unavailable')
             source = Path(book['path']).resolve()
-            if not any(source.is_relative_to(root) for root in self.roots) or not source.is_file():
+            from subject_reports import is_authorized_resource
+            if not is_authorized_resource(PROJECT, source, self.roots) or not source.is_file():
                 raise ValueError('Original PDF outside authorized roots')
             return source
 
@@ -3892,8 +3894,6 @@ if __name__ == '__main__':
     roots = [Path(s) for s in args.source_root]
     if not roots:
         roots = [PROJECT / 'sources' / 'pdfs']
-        if REPO.is_dir():
-            roots.append(REPO)
     lock_path = Path(args.storage).resolve() / 'server.lock'
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     try:
