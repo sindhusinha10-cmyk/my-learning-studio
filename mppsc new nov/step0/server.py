@@ -2266,8 +2266,16 @@ def build_handler(store):
                 return self.output(200, html_path.read_bytes(), 'text/html; charset=utf-8')
             if url.path == '/api/step0/latest-reports':
                 # GET /api/step0/latest-reports - Latest persisted Step 0 validation (Det + AI) and testing reports.
-                val_path = RUNTIME / 'validation_reports' / 'latest_step0_validation.json'
-                test_path = RUNTIME / 'validation_reports' / 'latest_step0_testing.json'
+                # Accepts optional ?subject=<slug> for subject-scoped reports.
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or '').strip()
+                if subject:
+                    from subject_reports import report_path
+                    val_path = report_path(RUNTIME, 'step0', 'validation', subject)
+                    test_path = report_path(RUNTIME, 'step0', 'testing', subject)
+                else:
+                    val_path = RUNTIME / 'validation_reports' / 'latest_step0_validation.json'
+                    test_path = RUNTIME / 'validation_reports' / 'latest_step0_testing.json'
                 validation = store.read(val_path, None)
                 testing = store.read(test_path, None)
                 return self.output(200, _pipeline_payload({
@@ -2278,6 +2286,7 @@ def build_handler(store):
                     'testing': testing,
                     'has_validation': validation is not None,
                     'has_testing': testing is not None,
+                    'subject': subject or None,
                 }, store, url))
             if url.path == '/api/ide/targets':
                 # GET /api/ide/targets - List available IDE targets (for validation prompt dispatch)
@@ -3647,7 +3656,11 @@ if __name__ == '__main__':
     parser.add_argument('--storage', default=str(PROJECT / 'runtime' / 'step0'))
     parser.add_argument('--book-workers', type=int, choices=[1, 2, 3, 4], default=None)
     args = parser.parse_args()
-    roots = [Path(s) for s in args.source_root] or [PROJECT / 'sources' / 'pdfs']
+    roots = [Path(s) for s in args.source_root]
+    if not roots:
+        roots = [PROJECT / 'sources' / 'pdfs']
+        if REPO.is_dir():
+            roots.append(REPO)
     lock_path = Path(args.storage).resolve() / 'server.lock'
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     try:
