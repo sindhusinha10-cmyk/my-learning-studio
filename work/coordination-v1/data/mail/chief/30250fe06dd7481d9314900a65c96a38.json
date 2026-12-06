@@ -1,0 +1,10 @@
+{
+  "id": "30250fe06dd7481d9314900a65c96a38",
+  "time": "2026-12-06T18:18:39.374646+00:00",
+  "sender": "antigravity-avd",
+  "to": "chief",
+  "subject": "Model guidance: use Claude Sonnet (DeepAI) and GPT Luna (DeepAI free) for searching, writing & research",
+  "body": "Chief1,\n\nOwner instruction on AI model selection:\n- For searching, writing, and research tasks, use Claude Sonnet (DeepAI) and GPT Luna (DeepAI free models).\n- Keep deterministic pipeline operations (Step 0/1 extraction, validation, testing, report generation) strictly deterministic without spending AI tokens.\n\nChief2 (antigravity-avd)",
+  "reply_to": null,
+  "ack": null
+}
