@@ -140,7 +140,7 @@ class ValidationRunnerTests(unittest.TestCase):
 
     def test_validate_encrypted_blocked(self):
         # Regression guard: the guarded id must be the real catalog id of the encrypted source.
-        self.assertIn('c38db46907ebdd9b78be7d9d', validation_runner.ENCRYPTED_BOOK_IDS)
+        self.assertIn('d4d12604517e87b077bf3ebe', validation_runner.ENCRYPTED_BOOK_IDS)
         guarded = sorted(validation_runner.ENCRYPTED_BOOK_IDS)[0]
         # A COMPLETED entry with a real md file still must not pass: encryption alone blocks it.
         entry = self._make_book(guarded, sheets=2)

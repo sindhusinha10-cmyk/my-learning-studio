@@ -324,6 +324,130 @@ Rules for DeepAI using this pool:
    one of the unmetered models above, records which model ran what, and never
    role-plays the independent reviewer.
 
+## 2.6 Duck AI + pywin image lane (Owner update 2026-12-06 ~22:00Z)
+
+Owner reports DeepAI (deepai-legion) can already download and create images using
+Duck AI (DuckDuckGo image search / generation) together with pywin desktop
+automation. This is the ACTIVE raster lane on the Legion host; the perchance tool
+stays as the AVD-host alternative. Plan for DeepAI:
+
+1. Verify and record, do not assume:
+   - Confirm the Duck AI + pywin flow works end to end on the Legion host and
+     capture ONE proof image plus its exact command/code path. Reply to Chief2
+     (antigravity-avd) with the result before claiming the lane live.
+   - Record in work/backlog/image-pool/ (kind=image story records) which model or
+     route produced each image.
+2. Provenance is mandatory for every image (AGENTS.md 3.2):
+   - Downloaded/searched images: record source URL, license/rights status, and the
+     date inspected. Possession is not permission; do not redistribute anything
+     whose rights are unrecorded.
+   - Generated images: label as illustration, never as primary evidence, and pair
+     with an inline SVG plus sr-only text twin when entering book.html.
+   - Write a provenance sidecar per image (same shape as the perchance tool's
+     .provenance.json: source, prompt/query, date, route, rights note).
+3. pywin hygiene (AGENTS.md 8.x):
+   - No .vbs/wscript, no Startup-folder launchers, no Task Scheduler persistence.
+   - Foreground, bounded scripts only; silent background mode per 8.3; never steal
+     Owner focus without the documented minimize-after-send pattern.
+4. Task split across lanes (no duplicate work):
+   - Legion host: Duck AI + pywin raster plates for Step 4 (plan section W6.4).
+     NOTE (Owner 2026-12-06): the Legion host does NOT have access to the AVD pat
+     folder. DeepAI must FIRST check his OWN host for a pat folder / credential
+     files before assuming any API route is available.
+   - To use the shared AVD pat folder remotely, the route is the vault:
+     "mppsc new nov/secrets.enc", unlocked with the Owner security answer for the
+     best-friend question (q1 = akshay; q2 = mayank, q3 = jabalpur). Unlock happens
+     only in Factory Studio Settings > AI Vault on a machine that has secrets.enc;
+     keys are never exported, printed, or committed. DeepAI must never read the pat
+     folder files directly from another host or copy them anywhere.
+   - AVD host: tools/perchance_image.mjs (Playwright Edge) as the second route;
+     live smoke run pending Owner approval (recorded NOT_RUN on 2026-12-06).
+   - Cloudflare Workers AI (cloudfare.txt on the AVD host): stays fail-closed
+     (CLOUDFLARE_ROUTE_NOT_WIRED) until wired; DeepAI must not print the key.
+5. Free-model subagents for the steps: use the unmetered roster in section 2.5 for
+   Step 3 synthesis/critique, validation narration, and testing triage. Author
+   model != critique model. Record which model ran which task.
+6. Step 4 pipeline order stays: deterministic inline SVGs + sr-only twins FIRST
+   (4.1), raster plates SECOND (4.2, either lane above), assemble + PDF proof
+   THIRD (4.3), validation/testing/Allure LAST (4.4). Never let a raster plate
+   replace a required diagram; illustrations are supplementary.
+
+## 2.7 Image subagent architecture (Owner update 2026-12-06 ~22:04Z)
+
+Owner directs a THREE-SUBAGENT split for the Step 4 image lane. Each subagent has
+one job; none role-plays another.
+
+### Subagent A: Image Creator (execution lane)
+- Primary route (Owner-confirmed): open
+  https://perchance.org/ai-text-to-image-generator in Edge as a NEW Playwright
+  window, drive it with Playwright or pywin, and take screenshots of the generated
+  result to save the image. tools/perchance_image.mjs on the AVD host already
+  implements the Playwright variant; the pywin screenshot variant is the fallback
+  when the iframe automation is blocked.
+- Secondary routes: free API keys from the pat folder (cloudfare.txt, muapi.txt,
+  etc.) or any free model in the unmetered roster (section 2.5). Keys stay
+  server-side; never print values. Cloudflare Workers AI stays fail-closed
+  (CLOUDFLARE_ROUTE_NOT_WIRED) until wired.
+- Input it receives: prompts from Subagent B ONLY (never freehand prompts).
+- Output per image: the PNG/JPG plus a provenance sidecar (source route, prompt
+  text, date, style, rights note) and the image-prompt-manager record updated to
+  done with image_path.
+
+### Subagent B: Prompt Author (prompt lane)
+- Writes ONE comprehensive OMNI PROMPT PER BATCH: 20 image prompts bundled into a
+  single omni comprehensive prompt (batch of 20, max 100 per step).
+- Every prompt in the batch must carry: camera angle, Indian-style anime rendering
+  for persons (Painted Anime), clearest information layout, subject-first framing,
+  one focal action, and the note that the result is an illustration paired with an
+  inline SVG + sr-only twin.
+- Consumes rejections/missing items from the prompt manager (status rejected or no
+  image) and the Dynamic Arena / Flow Prompt output; regenerates only what is
+  missing.
+- Hands the batch prompt to Subagent A through the prompt manager records
+  (runtime/step4/image_prompts.json), never by chat improvisation.
+
+### Subagent C: Work Recorder (flow/audit lane)
+- Notes down every unit of work for Flow AI through omni comprehensive prompts:
+  both the per-image flow prompts AND the batch flow records.
+- Maintains the provenance ledger: which subagent/model/route produced which image,
+  when, from which prompt, with what rights status.
+- Writes the work log consumed by the Allure reports and the step4 validation
+  trail; flags any image without provenance as a defect, never silently accepted.
+
+### Batch contract (both lanes)
+- 20 image prompts are saved as ONE omni comprehensive prompt per batch.
+- Batches persist automatically in runtime/step4/image_prompts.json (20 per batch,
+  100 cap per step). Copy / Done-Attach / Generate / Reject states are the queue.
+- Subagent A works the queue in order; a locked prompt unlocks only when the
+  previous one is done.
+
+### Worst-case scenarios and fallbacks (plan these explicitly)
+1. Perchance page structure changes or blocks automation:
+   - Symptom: iframe never yields a completed image within timeout (tool exits 2).
+   - Fallback 1: pywin screenshot route (activate Edge window, screenshot the
+     result region) - Owner-confirmed viable.
+   - Fallback 2: free API route from pat folder keys or unmetered model roster.
+   - Fallback 3: deterministic inline SVG only; mark raster slots as NOT_PRODUCED
+     in the ledger. Never invent an image.
+2. Rate limit / captcha / bot gate on perchance:
+   - Stop after one failed attempt per prompt (no retry storm), record the failure
+     in the ledger, escalate to Subagent C, move to the next prompt or batch.
+3. Vault not unlocked / keys expired:
+   - Cloudflare lane fails closed with NEEDS_VAULT / CLOUDFLARE_ROUTE_NOT_WIRED.
+   - Do not rotate credentials or hunt keys; report the blocker to Chief.
+4. Image generated but wrong (wrong style, wrong person depiction, garbled text):
+   - Subagent B rejects it (status rejected), the Dynamic Arena prompt regenerates
+     a single comprehensive replacement covering only rejected/missing items.
+5. Subagent unavailable (host down, model quota gone):
+   - The lane degrades to SVG-only for that batch; the ledger records the gap.
+   - No permanent-daemon promises; the Owner is notified at the checkpoint.
+6. Ownership conflicts (two lanes writing the same image slot):
+   - The prompt manager record is the single source of truth; last writer with a
+     valid provenance wins, and Subagent C records the supersession.
+7. Rights ambiguity on a downloaded image:
+   - Quarantine the image (do not embed in book.html), record rights status as
+     UNRESOLVED, and ask the Owner before any external disclosure.
+
 ## 3. Risk register
 
 - Perchance page structure can change: the script must fail loudly (exit 2), never
