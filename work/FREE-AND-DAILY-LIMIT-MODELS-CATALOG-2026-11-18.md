@@ -1,4 +1,4 @@
-# Free & 24-Hour Limit High-Yield AI Models Catalog
+﻿# Free & 24-Hour Limit High-Yield AI Models Catalog
 
 **Date:** 18 November 2026  
 **Document Authority:** Antigravity (Local System Orchestrator) & Kilo CTO  
@@ -61,7 +61,7 @@ Pricing: $0.00 / 1M tokens.
 ---
 
 ### B. Coarena (Free Tier: $1.00 Daily Renewal Grant)
-Authentication: `coa_79e309eb7468db37d17360b9542c0f4c`.  
+Authentication: `<REDACTED_ROTATE_KEY_SEE_SECRETS_ENC>`.  
 Endpoint: `https://coarena.ai/api/v1`.  
 Usage: $1.00 daily free allowance covers approximately 200,000 to 500,000 tokens daily.
 
@@ -112,7 +112,7 @@ Pricing: $0.00 unlimited free models.
 ---
 
 ### E. OrcaRouter (Free Routing Tier)
-Authentication: `sk-orca-MlOY2q3...`.  
+Authentication: `<REDACTED_ROTATE_KEY_SEE_SECRETS_ENC>...`.  
 Endpoint: `https://api.orcarouter.ai/v1`.
 
 1. **`orcarouter/free`**: Automatic router selecting the fastest active free model.
