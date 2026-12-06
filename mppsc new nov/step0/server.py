@@ -23,6 +23,7 @@ import importlib.util
 import io
 import shutil
 from worker import atomic_json, capabilities, now
+from validation_runner import ENCRYPTED_BOOK_IDS
 from free_model_router import (
     route_free_check,
     route_free_completion,
@@ -2529,7 +2530,8 @@ def build_handler(store):
                         title = b.get('title') or bid
                         err_text = str((b.get('latest') or {}).get('error') or '').lower()
                         has_md_any = bool(b.get('md') or b.get('linked_md'))
-                        if not has_md_any and 'encrypt' in err_text:
+                        # A known encrypted source is skipped even when no job ever ran for it.
+                        if not has_md_any and ('encrypt' in err_text or bid in ENCRYPTED_BOOK_IDS):
                             encrypted_skipped += 1
                             results.append({
                                 'book_id': bid,
@@ -2705,7 +2707,8 @@ def build_handler(store):
                         title = b.get('title') or bid
                         err_text = str((b.get('latest') or {}).get('error') or '').lower()
                         has_md_any = bool(b.get('md') or b.get('linked_md'))
-                        if not has_md_any and 'encrypt' in err_text:
+                        # A known encrypted source is skipped even when no job ever ran for it.
+                        if not has_md_any and ('encrypt' in err_text or bid in ENCRYPTED_BOOK_IDS):
                             encrypted_skipped += 1
                             results.append({
                                 'book_id': bid,
@@ -2789,7 +2792,8 @@ def build_handler(store):
 
                     update_per_book_status(store.storage, fresh_updates, 'testing')
                     total = len(results)
-                    pct = round((passed / total) * 100, 1) if total else 0.0
+                    eligible_total = total - encrypted_skipped
+                    pct = round((passed / eligible_total) * 100, 1) if eligible_total else 0.0
                     total_ms = round((time.perf_counter() - t_start) * 1000, 1)
                     report = {
                         'ok': True,
@@ -2799,8 +2803,10 @@ def build_handler(store):
                         'cache_hits': cache_hits,
                         'from_cache': cache_hits == total and total > 0,
                         'total': total,
+                        'eligible_total': eligible_total,
+                        'encrypted_skipped': encrypted_skipped,
                         'passed': passed,
-                        'failed': total - passed,
+                        'failed': eligible_total - passed,
                         'percent': pct,
                         'accepted_90': pct >= 90.0,
                         'duration_ms': total_ms,
