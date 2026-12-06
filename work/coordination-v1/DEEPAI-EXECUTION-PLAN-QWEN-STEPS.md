@@ -1,0 +1,305 @@
+# DeepAI Comprehensive Execution Plan (Qwen lane) - Step by Step
+
+Date: 2026-12-06. Branch: arena/deepai-master-factory (ONLY). Author lane: [qwen].
+Companion to: work/coordination-v1/DEEPAI-MASTER-EXECUTION-PLAN.txt (1081-line master plan).
+
+## 0. Hard constraints (non-negotiable, from AGENTS.md + Owner)
+
+1. Work ONLY on branch arena/deepai-master-factory. Start every session with:
+   `git pull --rebase --autostash origin arena/deepai-master-factory`.
+   Never switch branches, never force push, never git init.
+2. ZERO U+2013 and U+2014 characters in any authored file (code, Markdown, HTML,
+   SVG, JSON, commit messages). Run `python tools/nodash.py "mppsc new nov"` before
+   every commit. Also scan newly added files with the same check.
+3. NEVER auto-accept Owner gates. Step 1 stays PENDING_M4_REVIEW until the Owner
+   clicks "Accept TOC" in Factory Studio. Step 5 stays gated until the Owner clicks
+   "Final Sign-Off". Any actor that flips these is rejected by design.
+4. Never print, log, or commit raw API keys or PATs. secrets.enc unlocks only via
+   Owner security answers. The GitHub PAT lives at
+   C:\Users\AkshatSinha\Documents\avd\pat avd\github avd.txt (line 2); use it only
+   as a push credential, never echo it.
+5. No .vbs, wscript/cscript, Startup-folder launchers, or Task Scheduler persistence
+   (AGENTS.md 8.4). No background daemons. All waiters run as bounded foreground scripts.
+6. Commit prefix [qwen] for this lane. Report PREPARED / DISPATCHED / RUNNING /
+   RESULT_READY / REVIEWED / ACCEPTED distinctly. Never invent peer dialogue, test
+   results, or approvals.
+
+## 1. Verified current state (evidence, checked 2026-12-06 ~21:35Z)
+
+- Repo tip: 4720f198 (origin = local after pull --rebase). Ahead/behind: clean.
+- Step 1 runtime skeleton (mppsc new nov/runtime/step1/skeleton.json):
+  acceptance_status = PENDING_M4_REVIEW, 218 nodes
+  (177 COVERED, 21 GAP, 20 LEGACY_REFERENCE). is_accepted_toc = false.
+- Legion fix 1/2 pushed as ae0edbae (boilerplate filter + descriptive subtitles in
+  step1/toc_extractor.py, tests updated). Legion fix 2/2 (era re-parenting, World
+  History exclusion) NOT done: Legion said it needs skeleton.json with parent_id.
+- That blocker is cleared: work/step1-artifacts/avd/skeleton.json was published in
+  06e0747b (20:41Z) with parent_id on all 218 nodes. Legion must pull and redo fix 2/2
+  against it.
+- Legion host answers (mail e3f4ff46 in mail/antigravity-avd, 21:07Z):
+  * Playwright driver NOT installed on Legion host (browser bundles exist under
+    %LOCALAPPDATA%\ms-playwright but no pip/npm playwright package).
+  * Legion will not drive perchance.org without an explicit Owner rights decision.
+    THIS PLAN carries that decision: the Owner directed the Perchance tool build
+    (task 1 of the 2026-12-06 Owner message). Generated images are illustrations,
+    never factual evidence; every saved image must carry a provenance record.
+  * Legion has no cloudfare.txt in its pat folder; the Cloudflare route stays on the
+    AVD host only.
+- playwright-core 1.65.2 is installed at "mppsc new nov/node_modules/playwright-core"
+  (root package.json). Edge channel available on host. No top-level tools/ script exists yet.
+- Step 4 has NO image prompt manager today (repo-wide search: 0 matches for
+  perchance / image_prompt). Closest existing pieces: step4/visual_options.py
+  (option pick/keep/revise) and the "Multi-Option SVG & Image Approval" grid in
+  frontend/src/views/Step4View.jsx.
+- Frontend talks to one stdlib server: "mppsc new nov/step0/server.py" (live Studio
+  port 8089; default --port 8090). Vite dev proxies /api to 127.0.0.1:8089.
+- Stale state: 2 old git stashes from Nov 27 (do not touch). runtime/ is gitignored;
+  shared artifacts go through work/step1-artifacts/ and work/step4 artifacts.
+
+## 2. Work order
+
+W1: tools/perchance_image.mjs (Playwright Edge tool)
+W2: Step 4 Image Prompt Manager backend (step4/image_prompts.py + server routes)
+W3: Step4View.jsx "All Image Prompts" drawer UI
+W4: Step 1 parenting fix 2/2 (era re-parenting) + validation/tests
+W5: Coordination mail to deepai-legion and chief
+W6: Modern History Steps 1-5 end-to-end with validation, testing, Allure reports
+W7: Final verification, build, commit [qwen], push
+
+W1 to W3 are independent of W4. Do W1 first (smallest, unblocks testing), then W2,
+W3, then W4, then mail (W5) with real results, then the E2E run (W6), then W7.
+
+---
+
+## W1. Build tools/perchance_image.mjs
+
+Location: tools/perchance_image.mjs (repo root tools/ folder). Import playwright-core
+from "mppsc new nov/node_modules/playwright-core" (set NODE_PATH or import by relative
+path so the script works from repo root).
+
+CLI contract:
+  node tools/perchance_image.mjs --prompt "<text>" --out <path.png>
+    [--style "Painted Anime"] [--headful] [--timeout 120000] [--url <generator-url>]
+
+Implementation steps:
+1. Launch: chromium.launch({ channel: 'msedge', headless: !headful }).
+   Never download browsers; use the installed Edge channel only.
+2. New page, goto the default URL
+   https://perchance.org/ai-text-to-image-generator, waitUntil 'domcontentloaded',
+   then wait for the output iframe: page.frameLocator('#outputIframeEl').
+3. Inside the frame: locate the visible prompt textarea ('textarea:visible'),
+   clear it, type the prompt text.
+4. Art Style: find the style selector inside the frame (perchance exposes a select
+   or button group; detect by text match on the style name). Default style value:
+   "Painted Anime" (Owner choice for Indian-style anime look). If the exact option
+   is missing, fall back to the closest listed style and record the fallback in the
+   provenance record.
+5. Click the Generate button (text 'Generate' inside the frame).
+6. Wait for a completed image: poll for an img element inside the frame whose src
+   starts with data: or blob:/http and whose naturalWidth > 0, timeout --timeout ms.
+   Do NOT resolve on a loading spinner. If it times out, exit code 2 with a clear
+   stderr message; never hang.
+7. Save: fetch the image bytes in-page (canvas or fetch of the blob) and write to
+   --out from Node with fs. Create parent directories. Exit 0 on success.
+8. Provenance sidecar: next to the image write <name>.provenance.json with
+   { url, prompt, style, generatedAt, tool: 'perchance_image.mjs',
+   note: 'AI-generated illustration, not primary evidence' }.
+9. Rules inside the script: zero U+2013/U+2014 in any authored string; never log
+   credentials; single-shot process (no daemon).
+
+Acceptance: running the script with a test prompt produces a PNG at --out plus a
+provenance file, exit 0. Run it ONCE as a smoke test (Owner-approved task) and
+record the output path in the mail to Legion and Chief.
+
+## W2. Step 4 Image Prompt Manager backend
+
+New module: "mppsc new nov/step4/image_prompts.py".
+
+Data model (persisted to runtime/step4/image_prompts.json, atomic write + sha256):
+- subject, step_id, updated_at.
+- batches: list of batches, each batch = max 20 prompts (batch_size configurable,
+  default 20). Total prompts per step capped at 100 (reject beyond with a clear error).
+- Each prompt record:
+  { id, batch, index, text, topic, style (default 'Painted Anime'),
+    status: 'new' | 'copied' | 'done' | 'rejected',
+    copied: bool, image_path, generated_via: 'perchance' | 'cloudflare' | 'manual',
+    provenance: { url, note } | null, locked_next: bool }
+- 'Done / Attach Image' sets status='done' (or records an attached image path) and
+  unlocks the NEXT prompt in the batch (locked_next flips false). Rejected prompts
+  keep status='rejected' and stay eligible for the Dynamic Arena prompt.
+
+Functions:
+- load_state(subject) / save_state(subject, state)  (auto-save on every mutation)
+- ensure_batches(subject, count)  (create/trim to 20-per-batch, max 100 total)
+- mark_copied(subject, prompt_id)
+- mark_done(subject, prompt_id, image_path=None, via=None)
+- mark_rejected(subject, prompt_id)
+- generate_image(subject, prompt_id, via='perchance')
+    * perchance: subprocess call to
+      `node tools/perchance_image.mjs --prompt <text> --out <runtime/step4/images/...png>`,
+      capture exit code, store image_path + provenance, set status.
+    * cloudflare: call the Workers AI route using the key from the vault by
+      reference only (never print); if the key is not unlocked, return a clear
+      NEEDS_VAULT status, not a crash.
+- dynamic_arena_prompt(subject)
+    Builds ONE comprehensive replacement prompt covering only rejected/missing
+    images. The generated prompt text must instruct:
+    * camera angle explicitly stated (e.g. wide establishing shot, eye level,
+      three-quarter view) per image,
+    * Indian-style anime rendering for all persons (Painted Anime style),
+    * clearest possible information layout: subject first, one focal action,
+      readable signage where relevant, no clutter,
+    * every raster image paired with an inline SVG diagram plus an sr-only text
+      twin when it enters book.html (label as illustration, never as evidence).
+    Deterministic template assembly (no AI call needed); store as
+    arena_prompt record with generated_at; the frontend can copy or edit it.
+
+Server routes (add to "mppsc new nov/step0/server.py", next to existing step4 routes):
+- GET  /api/step4/image-prompts?subject=<s>            -> full state
+- POST /api/step4/image-prompts                        -> create/extend batches (body: subject, count<=100)
+- POST /api/step4/image-prompts/copy   {subject, id}   -> mark copied
+- POST /api/step4/image-prompts/done   {subject, id, image_path?, via?} -> mark done, unlock next
+- POST /api/step4/image-prompts/reject {subject, id}   -> mark rejected
+- POST /api/step4/image-prompts/generate {subject, id, via} -> run generator
+- POST /api/step4/image-prompts/arena  {subject}       -> regenerate dynamic arena prompt
+All routes: same CSRF pattern as existing routes (X-Step0-Token), 400 on bad input,
+JSON errors with a message field. No new ports, no new servers.
+
+Tests: "mppsc new nov/step4/test_image_prompts.py"
+- batch cap (20 per batch, 100 per step)
+- done unlocks next prompt; reject keeps eligibility for arena prompt
+- arena prompt text contains camera angle, Indian-style anime, layout, sr-only keywords
+- zero-dash enforcement on any authored strings
+
+## W3. Step4View.jsx drawer UI
+
+Add an "All Image Prompts" section + drawer to frontend/src/views/Step4View.jsx:
+1. Toolbar button "All Image Prompts" opens a right-side drawer (framer-motion is
+   already a dependency; match the existing drawer/card styling of the view).
+2. Drawer shows batches (Batch 1..N of max 20), each prompt row:
+   - prompt text (editable inline), topic tag, status chip.
+   - Copy button: copies text, shows a GREEN TICK for 2 seconds, persists copied
+     state via /copy.
+   - Done / Attach Image button: marks done and enables (unlocks) the next prompt
+     row; locked rows are visually dimmed with a lock hint.
+   - Generate dropdown: "Via Perchance" or "Via Cloudflare" -> POST /generate,
+     spinner while running, success shows thumbnail + provenance line, failure shows
+     the error message.
+   - Reject button (marks rejected, feeds the arena prompt).
+3. "Dynamic Arena / Flow Prompt" button at the top of the drawer: calls /arena,
+   shows the single comprehensive prompt for rejected/missing images with a Copy
+   button and an editable textarea before use.
+4. Auto-save: every mutation goes straight to the backend; show a subtle "saved"
+   indicator. No local-only state that can be lost.
+5. Enforce caps in the UI too: creating beyond 100 prompts disables the add control.
+6. Zero U+2013/U+2014 in any JSX string or comment.
+
+Acceptance: npm run build passes; manual smoke through the built Studio UI at
+http://127.0.0.1:8089/ (server serves dist). Record the smoke result honestly.
+
+## W4. Step 1 parenting fix 2/2 (finish Legion's blocked half)
+
+Owner-flagged defects (mail 7ad38af2 to deepai-legion, 19:46Z):
+1. "4. An Evaluation of the Early Nationalists" must move from
+   'Decline of Mughals' to 'Birth of Indian Nationalism (1885-1905)'.
+2. Partition of Bengal and Surat Split must leave 'British Conquest of Bengal'
+   and parent under the correct era (Swadeshi/Divide and Rule or National movement
+   era as the source hierarchy dictates).
+3. Quit India, Partition, INA and 'Making of the Constitution' must leave
+   'Great Revolt of 1857' and parent under their true eras.
+4. Judicature Act 1781 / Charter Act 1793 must leave 'GOI Act 1935'.
+5. Separate World History headings (unless explicitly scoped into a book chapter).
+
+Approach (deterministic, no AI):
+- Input: work/step1-artifacts/avd/skeleton.json (218 nodes WITH parent_id,
+  published 06e0747b). This is the authoritative hierarchy Legion asked for.
+- Implement an era-aware re-parent pass in step1/skeleton_builder.py (or a small
+  step1/era_parenting.py helper called from build):
+  * classify each node title by era tokens (year ranges, named acts, movements),
+  * detect mis-parents where a child era is later/earlier than its parent era
+    (e.g. 1905 topic under an 18th-century parent),
+  * re-attach to the matching era parent using the existing level stack rules,
+  * keep node ids stable when unchanged (content-hash ids already do this),
+  * emit a parenting_report.json listing every move: node, old parent, new parent,
+    reason. Zero invented facts: only structural moves, no title invention.
+- World History separation: only when the heading is not scoped to an Indian
+  context by its own book section; record decisions in the report.
+- Then: rebuild skeleton, run pytest "mppsc new nov/step1" -v, POST validate +
+  test equivalents, confirm C1-01..C1-11 PASS, C1-12 PENDING (Owner), blockers [],
+  and skeleton.json stays acceptance_status = PENDING_M4_REVIEW.
+- Publish refreshed artifacts to work/step1-artifacts/avd/ and mail Legion the
+  parenting_report so fix 2/2 is provably done.
+
+## W5. Coordination mail (via work/coordination-v1/data/mail/)
+
+Use tools/coordination/coordination.py send with a registered actor. 'qwen' is NOT
+registered; do NOT register a new identity without Chief approval. Preferred: send
+as antigravity-avd ONLY if that session is this machine's active identity; otherwise
+ask Chief which registered identity the Qwen lane may use. Do not forge another
+session's ACK.
+
+Messages to send (one file each, JSON schema per existing messages):
+1. To deepai-legion: "Parenting fix 2/2 unblocked: skeleton.json with parent_id is
+   in work/step1-artifacts/avd/ (commit 06e0747b). Please pull, redo era
+   re-parenting against it, and reply with parenting_report.json."
+   Include: Playwright status on the AVD host (real result from W1 smoke test),
+   Perchance rights note (Owner decision 2026-12-06, illustrations only, provenance
+   sidecar mandatory), and that Cloudflare stays AVD-only.
+2. To chief: status report: W1-W3 result, W4 status, Step 1 remains
+   PENDING_M4_REVIEW with 218 nodes, request Owner gate handling is Owner-only.
+Record every send in data/events via the tool. Never claim a peer ACK you did not
+receive.
+
+## W6. Modern History Steps 1-5 end-to-end (retry loop, never stop on red)
+
+Precondition check: Steps 2-5 are fail-closed behind Step 1 Owner acceptance.
+The E2E run can execute everything up to the gate and prove the gates work, but
+CANNOT pass Step 2+ placement until the Owner clicks Accept TOC. Plan honestly:
+
+1. Step 1: build + merge subject TOC + C1 checklist + validate + test + Allure
+   HTML (step=step1, subject=modern-history). Fix and re-run on any failure
+   (rotate to deterministic fixes first, free models only for advisory parts).
+   Then NOTIFY the Owner that Accept TOC is ready and STOP the gated chain.
+2. Step 2 (after Owner acceptance only): place evidence from frozen source_map,
+   merge subject our_data.json, C2 checks, validate + test + Allure.
+3. Step 3: chapter synthesis with free models (author model != critique model;
+   run /api/step3/critique), 6 checkers, fix defects, re-run until ALL PASS,
+   validate + test + Allure.
+4. Step 4: inline SVGs + sr-only twins (deterministic), optional raster via
+   W1/W2 tooling (illustrations only, provenance recorded), assemble book.html,
+   book_proof.pdf, validate + test + Allure.
+5. Step 5: hash binding + gate evaluate + validate + test + Allure. Gate result
+   stays HELD/REJECTED/PENDING until the Owner clicks Final Sign-Off. Never flip it.
+Every step: on validation/testing failure, diagnose, fix the named file, re-run.
+Persist runtime/reports/subjects/modern-history/<step>/*.json and serve via
+/api/reports/html. Log each attempt (attempt number, failure, fix) in the step log.
+
+## W7. Final verification and push
+
+1. cd "mppsc new nov/frontend"; npm run build. Commit frontend/dist/ outputs.
+2. pytest across step1..step4 test folders (and step0 route tests if touched).
+3. python tools/nodash.py "mppsc new nov" plus a manual U+2013/U+2014 scan of every
+   file added in this lane.
+4. git add the owned paths only (never others' dirty work), commit with [qwen]
+   prefix, descriptive message, zero dashes.
+5. Push: use the PAT from the pat file as credential WITHOUT printing it
+   (e.g. PowerShell: $pat = (Get-Content 'C:\Users\AkshatSinha\Documents\avd\pat avd\github avd.txt')[1].Trim();
+   git push using a URL with x-access-token:$pat). If a plain git push works via
+   cached credentials, prefer that. If push fails, report the exact blocker.
+6. Post-push: run one more git pull --rebase to confirm origin matches local, and
+   mail Legion + Chief that the lane is pushed and ready to pull.
+
+## 3. Risk register
+
+- Perchance page structure can change: the script must fail loudly (exit 2), never
+  hang; selectors centralized as constants at the top of the file.
+- Licensing/provenance: Owner directed the tool (2026-12-06); every generated image
+  gets a provenance sidecar and is labeled illustration. Do NOT present generated
+  images as historical evidence anywhere in the book.
+- Step 1 gate: any pressure to "just accept" the TOC is rejected; the C1-12 and M4
+  gates are Owner-only by design.
+- Multi-session concurrency: two other clones (Legion, Chief2) push to the same
+  branch. Always pull --rebase before commit; if a rebase conflict touches files
+  you did not write, stop and mail Chief instead of resolving blindly.
+- Ports: live Studio is 8089; server default is 8090. Check which is listening
+  before running API smoke tests; never start a second server on a busy port.
