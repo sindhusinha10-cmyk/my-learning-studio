@@ -11,6 +11,7 @@ import os
 import random
 import re
 import threading
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -407,6 +408,93 @@ def _completion(status, provider='', model_used='', text='', reason=''):
     return dict(status=status, provider=provider, model_used=model_used, text=text, reason=reason)
 
 
+# Per-model health for Auto mode. A model that just failed (402, 403, 404, 429 or an
+# empty reply) is skipped for a cooldown instead of being retried on every call, and
+# a model that recently answered is tried first. Memory only: no key, no account and
+# no request body is stored here.
+_MODEL_STATE = {}
+_MODEL_STATE_LOCK = threading.Lock()
+FAILURE_COOLDOWN_SECONDS = 6 * 3600
+MAX_AUTO_CANDIDATES = 8
+
+
+def _model_key(provider, model_id):
+    return provider['name'] + '::' + model_id
+
+
+def _record_failure(provider, model_id, reason):
+    with _MODEL_STATE_LOCK:
+        entry = _MODEL_STATE.setdefault(_model_key(provider, model_id), {})
+        entry['failures'] = int(entry.get('failures') or 0) + 1
+        entry['last_failure'] = time.time()
+        entry['reason'] = str(reason)[:200]
+
+
+def _record_success(provider, model_id):
+    with _MODEL_STATE_LOCK:
+        entry = _MODEL_STATE.setdefault(_model_key(provider, model_id), {})
+        entry.update(failures=0, last_success=time.time(), reason='')
+
+
+def _is_cooling(candidate):
+    provider, model_id = candidate
+    with _MODEL_STATE_LOCK:
+        entry = _MODEL_STATE.get(_model_key(provider, model_id)) or {}
+    failures = int(entry.get('failures') or 0)
+    last_failure = float(entry.get('last_failure') or 0)
+    return failures > 0 and (time.time() - last_failure) < FAILURE_COOLDOWN_SECONDS
+
+
+def _rank_candidates(pool):
+    """Recently working models first, then untried ones, cooling failures last."""
+    now = time.time()
+    rows = []
+    with _MODEL_STATE_LOCK:
+        state = {key: dict(value) for key, value in _MODEL_STATE.items()}
+    for provider, model_id in pool:
+        entry = state.get(_model_key(provider, model_id)) or {}
+        last_success = float(entry.get('last_success') or 0)
+        failures = int(entry.get('failures') or 0)
+        last_failure = float(entry.get('last_failure') or 0)
+        cooling = failures > 0 and (now - last_failure) < FAILURE_COOLDOWN_SECONDS
+        rows.append((0 if last_success else 1, 1 if cooling else 0, -last_success, failures,
+                     provider['name'], model_id, provider, model_id))
+    rows.sort(key=lambda row: row[:6])
+    return [(row[6], row[7]) for row in rows]
+
+
+def _spread_by_provider(candidates, limit):
+    """Take candidates round-robin across providers.
+
+    One provider can publish a dozen free ids that all fail the same way; trying
+    eight of them in a row wastes the whole call. Two or three providers per call
+    gives Auto mode a real chance without unbounded retries.
+    """
+    buckets = {}
+    order = []
+    for item in candidates:
+        name = item[0]['name']
+        if name not in buckets:
+            buckets[name] = []
+            order.append(name)
+        buckets[name].append(item)
+    picked = []
+    while len(picked) < limit and any(buckets[name] for name in order):
+        for name in order:
+            if not buckets[name]:
+                continue
+            picked.append(buckets[name].pop(0))
+            if len(picked) >= limit:
+                break
+    return picked
+
+
+def model_health():
+    """Read-only health snapshot for the model picker. No key or prompt content."""
+    with _MODEL_STATE_LOCK:
+        return {key: dict(value) for key, value in _MODEL_STATE.items()}
+
+
 def free_model_options(extra_keys=None):
     """Return verified zero-cost model choices without any key value. Never raises."""
     keys = load_keys(extra_keys)
@@ -456,18 +544,22 @@ def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
         requested = str(preferred or '').strip()[:240]
         selected = None
         if requested:
-            for provider, model_id in pool:
-                if requested in (provider['name'] + '::' + model_id, model_id, provider['name'] + '/' + model_id):
-                    selected = (provider, model_id)
-                    break
-            if selected is None:
+            matches = [(provider, model_id) for provider, model_id in pool
+                       if requested in (provider['name'] + '::' + model_id, model_id,
+                                        provider['name'] + '/' + model_id)]
+            if not matches:
                 return _completion('error', reason='The selected model is not in the verified zero-cost pool. Choose Auto or refresh the model list.')
+            # The same model id can be offered by several providers; prefer the
+            # one that answered most recently instead of pool order.
+            selected = _rank_candidates(matches)[0]
         if selected:
             candidates = [selected]
         else:
-            candidates = list(pool)
-            random.shuffle(candidates)
-            candidates = candidates[:3]
+            ranked = _rank_candidates(pool)
+            # Prefer models that are not cooling off; if every model is cooling,
+            # still try the least-failed ones rather than refusing to work.
+            fresh = [item for item in ranked if not _is_cooling(item)]
+            candidates = _spread_by_provider(fresh or ranked, MAX_AUTO_CANDIDATES)
         last_err = ''
         last_prov = ''
         last_model = ''
@@ -481,6 +573,18 @@ def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
             )
             try:
                 reply = _ask(provider, keys[provider['key_env']], model_id, text, system)
+                if not str(reply or '').strip():
+                    # An empty assistant message is a failed model, not a success.
+                    _record_failure(provider, model_id, 'empty reply')
+                    last_err = provider['name'] + ' returned an empty reply'
+                    _emit_ai_event(
+                        f"ai_model_fail:{last_prov}/{last_model}",
+                        'FAIL',
+                        {'provider': last_prov, 'model': last_model, 'attempt': idx + 1,
+                         'of': len(candidates), 'reason': 'empty reply'},
+                    )
+                    continue
+                _record_success(provider, model_id)
                 _emit_ai_event(
                     f"ai_model_ok:{last_prov}/{last_model}",
                     'PASS',
@@ -488,6 +592,7 @@ def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
                 )
                 return _completion('ok', provider=provider['name'], model_used=model_id, text=_scrub(reply, secrets))
             except ProviderError as error:
+                _record_failure(provider, model_id, error)
                 last_err = provider['name'] + ' call failed (' + str(error) + ')'
                 _emit_ai_event(
                     f"ai_model_fail:{last_prov}/{last_model}",

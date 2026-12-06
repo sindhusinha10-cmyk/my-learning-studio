@@ -25,7 +25,7 @@ CONTENTS_HINT_RE = re.compile(r'\b(contents|table of contents|index|syllabus|cha
 TRAILING_DOTS_RE = re.compile(r'[\.\s]{2,}[0-9]{1,4}\s*$')
 QUESTION_TAIL_RE = re.compile(r'\?\s*$')
 MAX_TITLE = 200
-MAX_FRONT_PAGES = 12
+MAX_FRONT_PAGES = 15
 
 # Words too common to prove that a title occurs on a page.
 STOPWORDS = frozenset((
