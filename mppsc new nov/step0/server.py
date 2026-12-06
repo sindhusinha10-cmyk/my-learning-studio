@@ -2118,6 +2118,21 @@ def build_handler(store):
                 if rep is None:
                     return self.output(404, {'error': 'Report not found'})
                 return self.output(200, {'ok': True, 'id': rid, 'report': rep})
+            if url.path == '/api/step0/latest-reports':
+                # GET /api/step0/latest-reports - Latest persisted Step 0 validation (Det + AI) and testing reports.
+                val_path = RUNTIME / 'validation_reports' / 'latest_step0_validation.json'
+                test_path = RUNTIME / 'validation_reports' / 'latest_step0_testing.json'
+                validation = store.read(val_path, None)
+                testing = store.read(test_path, None)
+                return self.output(200, {
+                    'ok': True,
+                    'kind': 'latest_reports',
+                    'step': 'step0',
+                    'validation': validation,
+                    'testing': testing,
+                    'has_validation': validation is not None,
+                    'has_testing': testing is not None,
+                })
             if url.path == '/api/ide/targets':
                 # GET /api/ide/targets - List available IDE targets (for validation prompt dispatch)
                 return self.output(200, list_targets())
@@ -3364,21 +3379,6 @@ def build_handler(store):
                         return self.output(400, {'error': str(e)})
                     except Exception as e:
                         return self.output(500, {'error': 'IDE dispatch failed: ' + str(e)})
-                if url.path == '/api/step0/latest-reports':
-                    # GET /api/step0/latest-reports - Latest persisted Step 0 validation (Det + AI) and testing reports.
-                    val_path = RUNTIME / 'validation_reports' / 'latest_step0_validation.json'
-                    test_path = RUNTIME / 'validation_reports' / 'latest_step0_testing.json'
-                    validation = store.read(val_path, None)
-                    testing = store.read(test_path, None)
-                    return self.output(200, {
-                        'ok': True,
-                        'kind': 'latest_reports',
-                        'step': 'step0',
-                        'validation': validation,
-                        'testing': testing,
-                        'has_validation': validation is not None,
-                        'has_testing': testing is not None,
-                    })
                 return self.output(404, {'error': 'Not found'})
             except (ValueError, OSError, TypeError) as e:
                 return self.output(400, {'error': str(e)})
