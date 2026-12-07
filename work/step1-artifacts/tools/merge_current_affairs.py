@@ -100,6 +100,13 @@ def inject(skeleton, proposals, books, toc):
             gaps.append(dict(id='gap-' + str(node['id'])[5:], kind='GAP', node_id=node['id'],
                              book_id=node.get('book_id') or '', sheet=None,
                              detail=str(node.get('title') or '') + ': no concrete source range'))
+    # Preserve the builder's LEGACY_UNRESOLVED disclosures, but only for nodes
+    # that are still LEGACY_REFERENCE after the merge; a promoted topic's record
+    # must not survive as stale evidence.
+    live_status = {node.get('id'): node.get('status') for node in nodes}
+    for gap in (skeleton.get('gaps') or []):
+        if gap.get('kind') == 'LEGACY_UNRESOLVED' and live_status.get(gap.get('node_id')) == 'LEGACY_REFERENCE':
+            gaps.append(gap)
     books_list = books if isinstance(books, list) else []
     toc_rows = (toc or {}).get('toc') or []
     coverage = {'nodes_total': len(nodes),

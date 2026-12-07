@@ -7,7 +7,7 @@
     "passed": 1,
     "total": 1
   },
-  "generated_at": "2026-12-07T09:06:15Z",
+  "generated_at": "2026-12-07T09:31:07Z",
   "kind": "testing",
   "ok": true,
   "schema_version": "step1.testing.rollup.v1",
@@ -18,7 +18,7 @@
     "modern-history": {
       "counts": null,
       "duration_ms": null,
-      "generated_at": "2026-12-07T09:06:15Z",
+      "generated_at": "2026-12-07T09:31:07Z",
       "ok": true,
       "report_path": null,
       "status": "PASSED",
