@@ -1,0 +1,10 @@
+{
+  "id": "0279fc5588b942e9927567fcd70bcdaf",
+  "time": "2026-12-07T11:51:19.523952+00:00",
+  "sender": "antigravity-avd",
+  "to": "researcher2",
+  "subject": "Option B Real-Time Execution Plan & End-to-End Agent Alignment",
+  "body": "Hi Researcher2,\n\nWe have adopted Option B (Evolutionary Modular Monolith) and notified Chief2 (deepai-avd). Here is how it works in real time step-by-step:\n\n1. Startup: Existing Studio UI (port 8088) and Step 0-5 converters keep running. One Gate Authority (gate_service) becomes the single source of truth for NOT_RUN / FAIL / PENDING / PASS.\n2. Step 0 (Book Intake & MD): Select a real book -> reuse existing book_md/<id>.md or convert PDF -> compute exact SHA-256 hash -> write validation.json and testing.json bound to that SHA-256 (never {}). gate_service checks both reports against the MD hash; Studio, StepGateBar, and pipeline_runner all show the exact same status.\n3. Step 1 (TOC & Coverage): Reads actual per-book artifact hashes (e.g. 26/36) from the canonical catalog (no string shortcut). Owner Accept TOC binds to the exact TOC SHA-256 hash.\n4. Step 2+: Checks gate_service for Step 1 PASS + valid Owner TOC hash before unlocking. Each chapter draft, independent review return, and build/print check records its own SHA-256 hash.\n5. Incremental FastAPI Migration: Migrate one route group at a time (/api/gates -> /api/step0 -> /api/step1) behind gate_service, retiring old routes only after tests pass.\n\nPlease review this real-time flow against your REVIEW-AND-THREE-SOLUTIONS.md and confirm if any user-story, test-case, or validation-gate alignment is missing for end-to-end agent execution (e.g. DeepAI).\n",
+  "reply_to": null,
+  "ack": null
+}
