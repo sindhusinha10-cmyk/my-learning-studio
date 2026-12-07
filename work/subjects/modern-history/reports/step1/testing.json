@@ -1,52 +1,73 @@
 {
-  "checks": [
-    {
-      "file": "step1/tests/test_toc_extractor.py",
-      "ok": true,
-      "stderr": "",
-      "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\\Users\\Aksha\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\ncachedir: .pytest_cache\nrootdir: F:\\Code by Akshat\\mppsc\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.16.0\ncollecting ... collected 7 items\n\nstep1/tests/test_toc_extractor.py::test_levels_ranges_and_stable_output PASSED [ 14%]\nstep1/tests/test_toc_extractor.py::test_four_levels_and_deeper_headings_are_clamped PASSED [ 28%]\nstep1/tests/test_toc_extractor.py::test_gap_before_first_sheet_and_ignored_ocr PASSED [ 42%]\nstep1/tests/test_toc_extractor.py::test_book_binding_when_no_headings PASSED [ 57%]\nstep1/tests/test_toc_extractor.py::test_missing_files_become_blockers PASSED [ 71%]\nstep1/tests/test_toc_extractor.py::test_build_toc_is_order_independent_and_hashes PASSED [ 85%]\nstep1/tests/test_toc_extractor.py::test_no_dash_characters PASSED        [100%]\n\n============================== 7 passed in 0.35s ==============================\n"
-    },
-    {
-      "file": "step1/tests/test_front_matter.py",
-      "ok": true,
-      "stderr": "",
-      "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\\Users\\Aksha\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\ncachedir: .pytest_cache\nrootdir: F:\\Code by Akshat\\mppsc\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.16.0\ncollecting ... collected 9 items\n\nstep1/tests/test_front_matter.py::test_page_texts_normalises_crlf PASSED [ 11%]\nstep1/tests/test_front_matter.py::test_printed_contents_needs_a_run_and_reads_titles PASSED [ 22%]\nstep1/tests/test_front_matter.py::test_numbered_question_list_is_not_a_contents_page PASSED [ 33%]\nstep1/tests/test_front_matter.py::test_locate_title_finds_the_body_page_and_reports_absence PASSED [ 44%]\nstep1/tests/test_front_matter.py::test_edition_evidence_reads_a_title_page PASSED [ 55%]\nstep1/tests/test_front_matter.py::test_edition_evidence_is_absent_when_the_text_has_none PASSED [ 66%]\nstep1/tests/test_front_matter.py::test_page_headings_anchor_to_the_page_and_skip_running_headers PASSED [ 77%]\nstep1/tests/test_front_matter.py::test_page_headings_need_more_than_one_entry PASSED [ 88%]\nstep1/tests/test_front_matter.py::test_no_forbidden_dashes_in_module_output PASSED [100%]\n\n============================== 9 passed in 0.16s ==============================\n"
-    },
-    {
-      "file": "step1/tests/test_skeleton_builder.py",
-      "ok": true,
-      "stderr": "",
-      "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\\Users\\Aksha\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\ncachedir: .pytest_cache\nrootdir: F:\\Code by Akshat\\mppsc\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.16.0\ncollecting ... collected 10 items\n\nstep1/tests/test_skeleton_builder.py::test_hierarchy_merge_gap_and_levels PASSED [ 10%]\nstep1/tests/test_skeleton_builder.py::test_same_title_in_two_books_stays_separate PASSED [ 20%]\nstep1/tests/test_skeleton_builder.py::test_four_level_parent_chain PASSED [ 30%]\nstep1/tests/test_skeleton_builder.py::test_ids_stable_when_book_order_changes PASSED [ 40%]\nstep1/tests/test_skeleton_builder.py::test_invalid_level_and_duplicate_item_id_rejected PASSED [ 50%]\nstep1/tests/test_skeleton_builder.py::test_legacy_is_reference_only PASSED [ 60%]\nstep1/tests/test_skeleton_builder.py::test_ai_draft_is_prefixed_and_never_coverage PASSED [ 70%]\nstep1/tests/test_skeleton_builder.py::test_ai_failure_keeps_deterministic_skeleton PASSED [ 80%]\nstep1/tests/test_skeleton_builder.py::test_export_hashes_and_pending_status PASSED [ 90%]\nstep1/tests/test_skeleton_builder.py::test_no_dash_characters PASSED     [100%]\n\n============================= 10 passed in 0.24s ==============================\n"
-    },
-    {
-      "file": "step1/tests/test_service.py",
-      "ok": true,
-      "stderr": "",
-      "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\\Users\\Aksha\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\ncachedir: .pytest_cache\nrootdir: F:\\Code by Akshat\\mppsc\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.16.0\ncollecting ... collected 4 items\n\nstep1/tests/test_service.py::test_build_state_node_and_export PASSED     [ 25%]\nstep1/tests/test_service.py::test_build_rejects_empty_scope_and_busy PASSED [ 50%]\nstep1/tests/test_service.py::test_state_has_no_absolute_source_path PASSED [ 75%]\nstep1/tests/test_service.py::test_missing_markdown_is_reported_as_blocker PASSED [100%]\n\n============================== 4 passed in 4.38s ==============================\n"
-    },
-    {
-      "file": "step1/tests/test_toc_handoff.py",
-      "ok": true,
-      "stderr": "",
-      "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\\Users\\Aksha\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\ncachedir: .pytest_cache\nrootdir: F:\\Code by Akshat\\mppsc\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.16.0\ncollecting ... collected 4 items\n\nstep1/tests/test_toc_handoff.py::TocHandoffTests::test_accept_toc_blocks_on_failing_c1_verdict PASSED [ 25%]\nstep1/tests/test_toc_handoff.py::TocHandoffTests::test_accept_toc_reads_status_when_verdict_is_missing PASSED [ 50%]\nstep1/tests/test_toc_handoff.py::TocHandoffTests::test_merge_then_accept_writes_handoff_and_requires_accepted_by PASSED [ 75%]\nstep1/tests/test_toc_handoff.py::TocHandoffTests::test_step2_gate_reads_the_handoff PASSED [100%]\n\n============================== 4 passed in 2.86s ==============================\n"
-    }
-  ],
-  "counts": {
-    "failed_files": 0,
-    "full_dir_tests_passed": 60,
-    "test_files_present": 9,
-    "test_files_run": 5
+  "schema_version": "subagent3.step1.testing.v1",
+  "generated_at": "2026-12-07T08:38:40Z",
+  "command": "python -m pytest \"mppsc new nov/step1/tests\" -v --junitxml=<reports>/junit.xml",
+  "runner": "pytest 9.2.0, Python 3.13.5, Windows",
+  "totals": {
+    "tests": 83,
+    "passed": 83,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "wall_seconds": 39.925
   },
-  "duration_ms": 0.0,
-  "generated_at": "2026-12-06T19:40:22Z",
-  "kind": "testing",
-  "mode": "deterministic",
-  "model": "auto",
-  "ok": true,
-  "report_path": "",
-  "schema_version": "step1.testing.v1",
-  "status": "PASSED",
-  "step": "step1",
-  "subject": "Modern History",
-  "subject_slug": "modern-history"
+  "pass_ratio": 100.0,
+  "failing_tests": [],
+  "skipped_tests": [],
+  "per_file": {
+    "step1.tests.test_ai_review": {
+      "passed": 4,
+      "total": 4
+    },
+    "step1.tests.test_db_persistence.Step1DBPersistenceTests": {
+      "passed": 5,
+      "total": 5
+    },
+    "step1.tests.test_era_parenting": {
+      "passed": 6,
+      "total": 6
+    },
+    "step1.tests.test_era_parenting_extra": {
+      "passed": 2,
+      "total": 2
+    },
+    "step1.tests.test_front_matter": {
+      "passed": 9,
+      "total": 9
+    },
+    "step1.tests.test_linked_runs": {
+      "passed": 7,
+      "total": 7
+    },
+    "step1.tests.test_server_step1": {
+      "passed": 1,
+      "total": 1
+    },
+    "step1.tests.test_service": {
+      "passed": 4,
+      "total": 4
+    },
+    "step1.tests.test_skeleton_builder": {
+      "passed": 10,
+      "total": 10
+    },
+    "step1.tests.test_story_acceptance_s1": {
+      "passed": 16,
+      "total": 16
+    },
+    "step1.tests.test_toc_extractor": {
+      "passed": 9,
+      "total": 9
+    },
+    "step1.tests.test_toc_handoff.TocHandoffTests": {
+      "passed": 4,
+      "total": 4
+    },
+    "step1.tests.test_validator_guard": {
+      "passed": 6,
+      "total": 6
+    }
+  },
+  "junit_xml": "junit.xml (same directory); consumable by Allure via its JUnit XML adapter once Allure is installed on a host that has it. Allure itself is NOT installed on this host and was not run.",
+  "note": "svc.test() embedded fan-out (5 files) also ran all-ok during the read-only reproduction; this junit.xml is the full step1/tests directory run."
 }
