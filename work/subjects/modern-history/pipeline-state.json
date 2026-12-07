@@ -1,0 +1,56 @@
+{
+  "policy": {
+    "history": [
+      {
+        "at": "2026-12-07T08:55:20Z",
+        "from": "PASSED",
+        "reason": "recorded a new measurement; not a reset",
+        "step": "step0",
+        "to": "FAIL"
+      }
+    ],
+    "note": "State may only be reset with --confirm USER_APPROVED_RESET",
+    "reset": "explicit_user_only"
+  },
+  "revision": {
+    "branch": "arena/deepai-master-factory",
+    "commit": "9463aeeb"
+  },
+  "schema_version": "factory.pipeline-state.v1",
+  "steps": {
+    "step0": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-07T08:55:20Z",
+      "evidence": [
+        {
+          "path": "work/subjects/modern-history/reports/step0/validation.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "path": "work/subjects/modern-history/reports/step0/testing.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      ],
+      "note": "validation passes with 1 disclosed blocker; step0 suite 124 passed 1 failed 3 skipped, the failure is the step3 generate route timeout",
+      "verdict": "FAIL"
+    },
+    "step1": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-07T08:51:24Z",
+      "evidence": [
+        {
+          "path": "work/subjects/modern-history/reports/step1/validation.json",
+          "sha256": "52832629a488cfc4a317b173c71146b5e3cb4fa45b01e21fd83a2fc670859dd1"
+        },
+        {
+          "path": "work/subjects/modern-history/reports/step1/testing.json",
+          "sha256": "45a707a7f4e44cf3d6de6c80d2e3519c935a0a3b30cfb89716a4e56a12643129"
+        }
+      ],
+      "note": "validation 5 of 7 checks: gap_coverage 11.5 percent above 10, coverage_map 75.6 percent below 90; C1 10 PASS 1 BLOCKED 1 PENDING; pytest 83 of 83 pass; acceptance PENDING_M4_REVIEW",
+      "verdict": "FAIL"
+    }
+  },
+  "subject": "modern-history",
+  "updated_at": "2026-12-07T08:55:21Z"
+}

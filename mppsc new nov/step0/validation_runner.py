@@ -42,6 +42,22 @@ SCHEMA_VERSION = 'step0.validation_report.v1'
 SUMMARY_SCHEMA = 'step0.validation_summary.v1'
 
 MODERN_SUBJECT = 'history/modern'
+# The book index used to bucket by path fragment ('history/modern'); the loader now
+# returns display labels ('Modern History'). Accept both so a relabelled index does
+# not silently resolve to zero books, which made Step 0 look unrun while 226 markdown
+# files existed on disk.
+MODERN_SUBJECT_LABELS = ('history/modern', 'modern history', 'modern-history',
+                         'history modern', 'history-modern')
+
+
+def _is_modern_subject(value):
+    text = str(value or '').strip().lower().replace('_', ' ')
+    collapsed = ' '.join(text.replace('/', ' ').replace('-', ' ').split())
+    for label in MODERN_SUBJECT_LABELS:
+        candidate = ' '.join(label.replace('/', ' ').replace('-', ' ').split())
+        if collapsed == candidate:
+            return True
+    return False
 
 # P0 encrypted book that must never be reported READY without an authorized copy.
 # The id is the catalog id derived from the on-disk path
@@ -410,7 +426,7 @@ def run_modern_validation():
     """Validate every Modern History book and write per-book + summary reports."""
     index = load_book_md_index()
     modern = [entry for entry in index.get('books', []) + index.get('non_completed', [])
-              if isinstance(entry, dict) and entry.get('subject') == MODERN_SUBJECT]
+              if isinstance(entry, dict) and _is_modern_subject(entry.get('subject'))]
     # De-duplicate by book_id, preferring the linked (COMPLETED) entry.
     by_id = {}
     for entry in modern:
