@@ -521,3 +521,128 @@ action.
 | This document | `work/coordination-v1/MASTER-PIPELINE-PLAN-AND-STATUS.md` |
 | Journey log | `work/coordination-v1/QWEN-LANE-JOURNEY-LOG.md` |
 | DeepAI execution plan | `work/coordination-v1/DEEPAI-EXECUTION-PLAN-QWEN-STEPS.md` |
+
+---
+
+## 11. Changes since this document was first written (2026-12-07, later the same day)
+
+Three other sessions landed substantial work after section 1 to 10 were drafted. This
+section records it so the document is not stale. Verified by reading the commits and
+running the suites, not by trusting the commit messages.
+
+### 11.1 Legion rebuilt Step 1 for Modern History (commit a37fd537)
+
+What changed in code:
+- New `step0/linked_runs.py`: discovers `runtime/step0/runs/<name>/book.md` directories
+  that have no `jobs.json` entry and no `state.json`, and resolves them to a catalog book
+  only on an exact match (directory name equals catalog `book_id`, or the markdown heading
+  joins uniquely to one catalog title). 45 unresolved directories were excluded rather
+  than guessed.
+- `step1/service.py` now merges two evidence sources: COMPLETED jobs and linked runs.
+- `pages.json` is no longer mandatory. A book without it is still extracted, and the
+  missing ledger is disclosed as a limitation instead of being filled with invented page
+  numbers. Inline PDF sheet markers were accepted only after verifying three books against
+  the source PDFs (`work/step1-artifacts/modern-history/inline_page_marker_verification.json`).
+- Every skeleton node now carries an explicit `kind`: SOURCE_DERIVED, GAP_CANDIDATE,
+  LEGACY_REFERENCE, CANONICAL_TOPIC, or AI_DRAFT.
+- New `step1/tests/test_linked_runs.py`.
+
+Measured result reported by Legion: Modern History 36 books defined, 25 built, 11 without
+extracted markdown on that host, 24 with `pages.json`, 1 from a linked run only. TOC 25
+books and 129 rows. Skeleton 149 nodes: 111 COVERED, 18 GAP, 20 LEGACY_REFERENCE.
+Coverage 74.5 percent. Validation 7 of 7. Tests 83 passed. Zero dashes.
+
+His honest 90 percent accounting: machine checks are 100 percent (83 of 83 tests, 7 of 7
+validation), but the C1 checklist is 10 of 12 (83.3 percent). C1-04 is BLOCKED because a
+separate integer PDF sheet and printed page label cannot both be observed for books whose
+`pages.json` was never produced. C1-09 is PENDING because presenting a candidate skeleton
+diff to the architect is an Owner or architect step. He refused to relabel C1-04 as passed
+to reach 90 percent. That is the correct call.
+
+### 11.2 A real discrepancy to resolve
+
+Two tracked Step 1 artifacts for Modern History disagree:
+
+| Artifact | Nodes | Covered | Gap |
+| :--- | :--- | :--- | :--- |
+| `work/step1-artifacts/modern-history/skeleton.json` | 146 | 118 | 8 |
+| `work/subjects/modern-history/step1/skeleton.json` | 149 | 111 | 18 |
+
+Both are `PENDING_M4_REVIEW`. One is stale. Until they agree, no agent should quote a
+coverage number without naming which file it came from. Resolving this is a prerequisite
+for any honest Step 1 acceptance.
+
+### 11.3 Kilo added the 6-pillar architecture and continuous mode (commit a3d258f9)
+
+New architecture spec: `work/factory/manuals/AUTONOMOUS-PIPELINE-AND-VALIDATION-ARCHITECTURE.md`.
+Key decisions in it:
+
+1. **Autonomous execution.** DeepAI and its subagents run continuously across Step 0 to
+   Step 5 until every eligible step passes at 90 percent or more across all required
+   pillars with zero critical or high defects. Only genuinely external blockers remain
+   explicit: image quota, and the Owner gates.
+2. **Current affairs mapping happens in Step 1, not Step 3.** An Independent Researcher
+   inspects the static TOC alongside recent official developments and PSC trends, and adds
+   dated current-affairs and missing-subtopic slots directly into the Step 1 skeleton.
+   Step 2 then collects both static passages and dated current-affairs facts. Step 3 and 4
+   verify nothing was dropped.
+3. **Stories must be data driven.** Acceptance criteria derive from real catalog data and
+   actual corpus gaps (25 of 36 linked books, missing `pages.json`, 18 skeleton gaps), never
+   generic placeholder counts.
+4. **Six independent validation pillars**, each at 90 percent or more, with a Fix Subagent
+   and a separate Independent Retest Subagent before advancing:
+   - `data_fact_checker`: dates, statutes, articles, committees, regional facts.
+   - `all_books_coverage`: no book's unique facts or MP perspective silently omitted.
+   - `current_affairs_subtopic_coverage`: every planned current-affairs slot covered with an
+     explicit as-of date and official source.
+   - `storytelling_teaching_style`: documentary hook, causal clarity, frame flow, zero
+     invented scenes, zero banned `phase-*` templates, clean exam companion separation.
+   - `svg_image_validation`: XML validity, 12px or larger legible text, no overlapping
+     labels, semantic text equivalent, monochrome print safe, a short relatable story under
+     every SVG, and image provenance plus "illustration, not historical evidence" labeling.
+   - `technical_zero_dash_print_accessibility`: pytest and Playwright at zero failures,
+     zero U+2013 and U+2014, JS-disabled HTML completeness, monochrome print proof.
+5. **Final End-to-End Acceptance Reviewer**: a session distinct from all prior authors and
+   step fixers reviews the assembled HTML and PDF proof and outputs a per-pillar verdict,
+   a defect list, and improvement suggestions.
+
+New pipeline capability in `pipeline_runner.py` (now 1078 lines):
+- `_run_single_pass` and `_run_continuous` (continuous mode with a safety cap).
+- `_verify_all_steps_pillars_pass`, `_check_pillars`, `_evaluate_pillar`.
+- `_fix_and_retry` (fix subagent loop), `_should_stop_at_gate`, `_persist_pillar_scores`.
+- `VALIDATION_PILLARS` now lists all six pillar names.
+
+New checkers in `step3/checkers/`: `data_fact_checker.py` (20.8 KB),
+`storytelling_teaching_style.py` (12.7 KB), `svg_image_validation.py` (16.5 KB),
+`technical_zero_dash_print.py` (17.8 KB), plus the existing `current_facts`,
+`image_provenance`, `missing_facts`, `mp_coverage`, `section_10`, and `run_all`.
+
+New UI: `ReportsModal.jsx`, `StepGateBar.jsx`, `ValidationTestingPanel.jsx`,
+`Step1View.jsx`, and `Step5View.jsx` were all extended, and `frontend/dist` was rebuilt.
+
+Verified by us, not assumed: `python -m py_compile pipeline_runner.py` clean,
+`pytest step3 -q` gives 51 passed, `pytest step1 -q` gives 83 passed, all six pillar names
+registered, and my `validator_guard` is still wired at `pipeline_runner.py` line 112
+through 145 with the coverage constants intact at `step1/service.py` lines 21 and 22.
+
+### 11.4 What this means for the pipeline spec in section 8
+
+Section 8 remains correct as the base contract. Two additions:
+
+1. A step now also has to pass all six pillars, not just its own validation and testing.
+   The pillar loop is `_run_continuous` plus `_check_pillars` plus `_fix_and_retry`.
+2. Step 1 now includes current-affairs and missing-subtopic discovery by an Independent
+   Researcher before Step 2 collects evidence. Do not run Step 2 on a skeleton that has not
+   had that pass, or the current-affairs slots will be missing and pillar 3 will fail.
+
+### 11.5 Updated open gaps
+
+Section 7 still holds, with these changes:
+
+| Rank | Gap | Change |
+| :--- | :--- | :--- |
+| 1 | Step 1 coverage | Improved from 1.1 percent to 74.5 percent on Legion's rebuild, still below 90 |
+| 2 | Two disagreeing Step 1 artifacts (146/118 vs 149/111) | NEW, must be resolved |
+| 3 | C1-04 and C1-09 cannot be closed by code | NEW, needs an Owner or architect decision |
+| 4 | 45 linked MD directories resolve to no catalog book | NEW, disclosed, mostly Polity and Economy material the catalog does not list |
+| 5 | Pillar loop not yet exercised end to end | NEW, code exists but no full continuous run has been driven to 90 percent |
