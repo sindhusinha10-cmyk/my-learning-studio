@@ -2,13 +2,13 @@
   "checks": [
     {
       "check": "toc_nodes_complete",
-      "detail": "All 126 TOC nodes have id and title",
+      "detail": "All 127 TOC nodes have id and title",
       "ok": true,
       "subject": "modern-history"
     },
     {
       "check": "skeleton_nodes_complete",
-      "detail": "All 156 skeleton nodes have id, title, and level",
+      "detail": "All 157 skeleton nodes have id, title, and level",
       "ok": true,
       "subject": "modern-history"
     },
@@ -26,13 +26,13 @@
     },
     {
       "check": "gap_coverage",
-      "detail": "18/156 skeleton nodes are gaps (11.5%), above the 10.0% limit",
+      "detail": "19/157 skeleton nodes are gaps (12.1%), above the 10.0% limit",
       "ok": false,
       "subject": "modern-history"
     },
     {
       "check": "coverage_map",
-      "detail": "Coverage 118/156 nodes (75.6%), below the 90.0% minimum",
+      "detail": "Coverage 118/157 nodes (75.2%), below the 90.0% minimum",
       "ok": false,
       "subject": "modern-history"
     },
@@ -50,7 +50,7 @@
     "passed": 0,
     "total": 1
   },
-  "generated_at": "2026-12-07T08:25:38Z",
+  "generated_at": "2026-12-07T09:06:15Z",
   "kind": "validation",
   "ok": false,
   "schema_version": "step1.validation.rollup.v1",
@@ -61,39 +61,39 @@
     "modern-history": {
       "counts": {
         "built_with_pages_json": 25,
-        "built_without_pages_json": 0,
+        "built_without_pages_json": 1,
         "catalog_books_total": 206,
         "coverage_nodes": 118,
-        "coverage_nodes_total": 156,
-        "gaps_in_skeleton": 18,
-        "gaps_in_toc": 8,
-        "inventory_books_discovered_total": 183,
+        "coverage_nodes_total": 157,
+        "gaps_in_skeleton": 19,
+        "gaps_in_toc": 11,
+        "inventory_books_discovered_total": 184,
         "inventory_by_discovery": {
           "job": 24,
-          "linked_run": 1
+          "linked_run": 2
         },
-        "linked_runs_unresolved": 45,
-        "modern_history_built_with_md": 25,
+        "linked_runs_unresolved": 44,
+        "modern_history_built_with_md": 26,
         "modern_history_defined": 36,
-        "modern_history_without_md_on_host": 11,
+        "modern_history_without_md_on_host": 10,
         "skeleton_kind_split": {
           "CURRENT_AFFAIRS_SLOT": 10,
-          "GAP_CANDIDATE": 8,
+          "GAP_CANDIDATE": 9,
           "LEGACY_REFERENCE": 20,
           "SOURCE_DERIVED": 118
         },
-        "skeleton_nodes": 156,
+        "skeleton_nodes": 157,
         "skeleton_status_split": {
           "COVERED": 118,
-          "GAP": 18,
+          "GAP": 19,
           "LEGACY_REFERENCE": 20
         },
-        "toc_books": 25,
-        "toc_rows": 126,
+        "toc_books": 26,
+        "toc_rows": 127,
         "unit_test_files_run": 5
       },
       "duration_ms": null,
-      "generated_at": "2026-12-07T08:25:38Z",
+      "generated_at": "2026-12-07T09:06:15Z",
       "ok": false,
       "report_path": null,
       "status": "FAILED",

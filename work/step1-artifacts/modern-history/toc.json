@@ -562,6 +562,36 @@
       "unparsed_page_count": 1
     },
     {
+      "blockers": [
+        "pages.json is missing",
+        "No pages.json ledger and no inline PDF sheet markers: headings are left without page locators and become GAP rows; no page number is invented."
+      ],
+      "book_id": "c38db46907ebdd9b78be7d9d",
+      "discovery": "linked_run",
+      "edition": null,
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_year": null,
+      "front_matter_pages": [],
+      "headings_found": 1,
+      "identity": "title_base_unique",
+      "md_rel": "mppsc new nov/runtime/step0/runs/44b05656ca68852fa67d9cc5/book.md",
+      "md_sha256": "52c98f9d5572201ef71955416de6d8e448dafd7519751301e5aacf27fdfaee9d",
+      "md_status": "UNREVIEWED",
+      "nodes_located": 0,
+      "page_ledger_present": false,
+      "pages_sha256": "",
+      "pages_total": 0,
+      "relative_path": "history\\resource\\modern\\Vision_2021_Modern_History.pdf",
+      "run_dir": "F:\\Code by Akshat\\mppsc\\mppsc new nov\\runtime\\step0\\runs\\44b05656ca68852fa67d9cc5",
+      "sheets_mapped": 0,
+      "title": "Vision_2021_Modern_History",
+      "toc_notes": [],
+      "toc_origin": "headings",
+      "unparsed_page_count": 0
+    },
+    {
       "blockers": [],
       "book_id": "cfe203beed0b642467cb0b9c",
       "discovery": "job",
@@ -779,7 +809,7 @@
       "unparsed_page_count": 0
     }
   ],
-  "evidence_sha256": "54f99ba56f834f2a6e438aace2d818b16583f9e8420ca1a6772fcf846a64caf2",
+  "evidence_sha256": "eaadef934f9bf56289f5272bb2210ad0bd5802402dc74fda7ace3b293de65c60",
   "gaps": [
     {
       "book_id": "42ac944848cdfc9267480053",
@@ -800,6 +830,27 @@
       "detail": "Heading has no concrete page range: Themes in Indian History Part 3( Selective reading)",
       "id": "gap-b8deb7bf730ab006",
       "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "c38db46907ebdd9b78be7d9d",
+      "detail": "Heading has no concrete page range: Vision_2021_Modern_History_unlocked",
+      "id": "gap-0d94b75e58001902",
+      "kind": "GAP",
+      "sheet": null
+    },
+    {
+      "book_id": "c38db46907ebdd9b78be7d9d",
+      "detail": "pages.json is missing",
+      "id": "gap-6f1a07d13e67",
+      "kind": "BLOCKER",
+      "sheet": null
+    },
+    {
+      "book_id": "c38db46907ebdd9b78be7d9d",
+      "detail": "No pages.json ledger and no inline PDF sheet markers: headings are left without page locators and become GAP rows; no page number is invented.",
+      "id": "gap-d4894983e3ad",
+      "kind": "BLOCKER",
       "sheet": null
     },
     {
@@ -838,7 +889,7 @@
       "sheet": null
     }
   ],
-  "generated_at": "2026-12-07T08:24:41Z",
+  "generated_at": "2026-12-07T09:05:23Z",
   "schema_version": "step1.toc.v1",
   "sheets": [
     {
@@ -37556,6 +37607,21 @@
       "source_comment": null,
       "status": "COVERED",
       "title": "Credits for Illustrations",
+      "whole_book": false
+    },
+    {
+      "book_id": "c38db46907ebdd9b78be7d9d",
+      "id": "toc-0d94b75e58001902",
+      "level": 1,
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "printed_label": null,
+      "sheet_end": null,
+      "sheet_start": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "GAP",
+      "title": "Vision_2021_Modern_History_unlocked",
       "whole_book": false
     },
     {

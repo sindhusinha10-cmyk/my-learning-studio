@@ -1,17 +1,17 @@
 {
  "acceptance_status": "PENDING_M4_REVIEW",
  "coverage": {
-  "nodes_total": 156,
+  "nodes_total": 157,
   "nodes_covered": 118,
-  "nodes_gap": 18,
+  "nodes_gap": 19,
   "nodes_legacy": 20,
   "nodes_ai_draft": 0,
   "source_maps": 118,
   "sheets_mapped": 117,
-  "books_total": 25,
-  "coverage_percent": 75.6
+  "books_total": 26,
+  "coverage_percent": 75.2
  },
- "evidence_sha256": "315e9fb0cfdcbe2a8b0510bd23777bb3b18eaf0c9bd389ff994f90e9a3610238",
+ "evidence_sha256": "4fff58d599e1d1ceffefd7c9bc839f06a960234c248b09e158e99ac3cf5a5c73",
  "gaps": [
   {
    "id": "gap-ede28f0ff361f247",
@@ -60,6 +60,14 @@
    "book_id": "42ac944848cdfc9267480053",
    "sheet": null,
    "detail": "Spectrum by Rajiv Ahir: no concrete source range"
+  },
+  {
+   "id": "gap-8025c44e6214df35",
+   "kind": "GAP",
+   "node_id": "node-8025c44e6214df35",
+   "book_id": "c38db46907ebdd9b78be7d9d",
+   "sheet": null,
+   "detail": "Vision_2021_Modern_History_unlocked: no concrete source range"
   },
   {
    "id": "gap-7ce0a5cd860e27e9",
@@ -158,7 +166,7 @@
    "detail": "Partition Horrors Remembrance Day (14 August): no concrete source range"
   }
  ],
- "generated_at": "2026-12-07T08:24:41Z",
+ "generated_at": "2026-12-07T09:05:23Z",
  "holds": [
   "HELD_STEP2",
   "HELD_STEP3"
@@ -2664,11 +2672,23 @@
    "title": "Credits for Illustrations"
   },
   {
+   "book_id": "c38db46907ebdd9b78be7d9d",
+   "id": "node-8025c44e6214df35",
+   "kind": "GAP_CANDIDATE",
+   "level": 1,
+   "order": 49,
+   "parent_id": null,
+   "source": "heading",
+   "source_map": [],
+   "status": "GAP",
+   "title": "Vision_2021_Modern_History_unlocked"
+  },
+  {
    "book_id": "cfe203beed0b642467cb0b9c",
    "id": "node-eb81c870b2cbffdb",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 49,
+   "order": 50,
    "parent_id": null,
    "source": "pdf_outline",
    "source_map": [
@@ -2688,7 +2708,7 @@
    "id": "node-633593a87f668553",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 50,
+   "order": 51,
    "parent_id": null,
    "source": "pdf_outline",
    "source_map": [
@@ -2708,7 +2728,7 @@
    "id": "node-971088666e608f74",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 51,
+   "order": 52,
    "parent_id": null,
    "source": "pdf_outline",
    "source_map": [
@@ -2728,7 +2748,7 @@
    "id": "node-f9b59f6611acfa35",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 52,
+   "order": 53,
    "parent_id": null,
    "source": "pdf_outline",
    "source_map": [
@@ -2748,7 +2768,7 @@
    "id": "node-d0be90559a028ed6",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 53,
+   "order": 54,
    "parent_id": null,
    "source": "front_matter",
    "source_map": [
@@ -2768,7 +2788,7 @@
    "id": "node-c35bb983f0a26ad5",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 54,
+   "order": 55,
    "parent_id": null,
    "source": "front_matter",
    "source_map": [
@@ -2788,7 +2808,7 @@
    "id": "node-8532e682ef06fde6",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 55,
+   "order": 56,
    "parent_id": null,
    "source": "front_matter",
    "source_map": [
@@ -2808,7 +2828,7 @@
    "id": "node-a2ecd2488f109661",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 56,
+   "order": 57,
    "parent_id": null,
    "source": "front_matter",
    "source_map": [
@@ -2828,7 +2848,7 @@
    "id": "node-f752d667a51a7ebc",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 57,
+   "order": 58,
    "parent_id": null,
    "source": "front_matter",
    "source_map": [
@@ -2848,7 +2868,7 @@
    "id": "node-7ce0a5cd860e27e9",
    "kind": "GAP_CANDIDATE",
    "level": 1,
-   "order": 58,
+   "order": 59,
    "parent_id": null,
    "source": "front_matter",
    "source_map": [],
@@ -2860,7 +2880,7 @@
    "id": "node-9ff6a21fa38323d0",
    "kind": "GAP_CANDIDATE",
    "level": 1,
-   "order": 59,
+   "order": 60,
    "parent_id": null,
    "source": "front_matter",
    "source_map": [],
@@ -2872,7 +2892,7 @@
    "id": "node-1e5611e2c921ca1e",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 60,
+   "order": 61,
    "parent_id": null,
    "source": "page_heading",
    "source_map": [
@@ -2892,7 +2912,7 @@
    "id": "node-4de58bdf97159f31",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 61,
+   "order": 62,
    "parent_id": null,
    "source": "page_heading",
    "source_map": [
@@ -2912,7 +2932,7 @@
    "id": "node-8af894f8b2266d8b",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 62,
+   "order": 63,
    "parent_id": null,
    "source": "page_heading",
    "source_map": [
@@ -2932,7 +2952,7 @@
    "id": "node-0e53a6e2387c96ff",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 63,
+   "order": 64,
    "parent_id": null,
    "source": "page_heading",
    "source_map": [
@@ -2952,7 +2972,7 @@
    "id": "node-848206b86025d305",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 64,
+   "order": 65,
    "parent_id": null,
    "source": "page_heading",
    "source_map": [
@@ -2972,7 +2992,7 @@
    "id": "node-f774ffa7ddbc262b",
    "kind": "SOURCE_DERIVED",
    "level": 1,
-   "order": 65,
+   "order": 66,
    "parent_id": null,
    "source": "book_binding",
    "source_map": [
@@ -3053,7 +3073,7 @@
    "kind": "CURRENT_AFFAIRS_SLOT",
    "source": "current_affairs_candidate",
    "source_map": [],
-   "order": 66,
+   "order": 67,
    "verification_status": "UNVERIFIED_SNIPPET",
    "candidate_date": "2024-06-25 to 2026-06-25 (50th-year observance); annual 25 June",
    "candidate_confidence": "medium",
@@ -3271,7 +3291,7 @@
  "schema_version": "step1.skeleton.v1",
  "step2_status": "HELD",
  "step3_status": "HELD_STEP3",
- "toc_evidence_sha256": "54f99ba56f834f2a6e438aace2d818b16583f9e8420ca1a6772fcf846a64caf2",
+ "toc_evidence_sha256": "eaadef934f9bf56289f5272bb2210ad0bd5802402dc74fda7ace3b293de65c60",
  "candidate_layer": {
   "kind": "CURRENT_AFFAIRS_SLOT",
   "count": 10,

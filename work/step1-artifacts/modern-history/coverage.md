@@ -4,9 +4,9 @@ Status: PENDING_M4_REVIEW. This is not an accepted table of contents.
 
 | Measure | Value |
 | --- | --- |
-| nodes_total | 156 |
+| nodes_total | 157 |
 | nodes_covered | 118 |
-| nodes_gap | 18 |
+| nodes_gap | 19 |
 | nodes_legacy | 20 |
 | nodes_ai_draft | 0 |
 | source_maps | 118 |

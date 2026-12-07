@@ -26,8 +26,25 @@ STATUS_RE = re.compile(r'^Status:[ \t]*(.+?)[ \t]*$', re.M)
 HEAD_BYTES = 8192
 
 
+NOISE_TOKENS = ('unlocked', 'z library', 'z-lib', 'z lib', '1lib', 'pdf', 'ocr')
+
+
 def _title_key(text):
     return ' '.join(str(text or '').casefold().split())
+
+
+def _base_title_key(text):
+    """Title key with punctuation and distributor noise removed, not guessed away.
+
+    The AVD manifest calls one book 'Vision_2021_Modern_History_unlocked' while the
+    catalog calls it 'Vision_2021_Modern_History'. Both refer to one file: the
+    suffix is a distributor marker, not a different edition. Stripping only known
+    noise tokens keeps the join checkable and refuses everything else.
+    """
+    raw = str(text or '').casefold().replace('_', ' ').replace('-', ' ')
+    cleaned = re.sub(r'[^a-z0-9 ]+', ' ', raw)
+    words = [word for word in cleaned.split() if word not in NOISE_TOKENS]
+    return ' '.join(words)
 
 
 def read_book_md_head(md_path):
@@ -79,6 +96,13 @@ def discover_linked_runs(runs_dir, catalog):
     if not runs_dir.is_dir():
         return entries, unresolved
     title_index = build_title_index(catalog)
+    base_index = {}
+    for book_id, book in (catalog or {}).items():
+        if not isinstance(book, dict):
+            continue
+        base_key = _base_title_key(book.get('title'))
+        if base_key:
+            base_index.setdefault(base_key, []).append(str(book_id))
     catalog_ids = {str(key) for key in (catalog or {})}
     for child in sorted(runs_dir.iterdir()):
         if not child.is_dir():
@@ -99,8 +123,14 @@ def discover_linked_runs(runs_dir, catalog):
         else:
             matches = title_index.get(_title_key(title), [])
             unique = sorted(set(matches))
+            if not unique:
+                base_matches = base_index.get(_base_title_key(title), [])
+                base_unique = sorted(set(base_matches))
+                if len(base_unique) == 1:
+                    unique = base_unique
+                    identity = 'title_base_unique'
             if len(unique) == 1:
-                identity = 'title_unique'
+                identity = identity or 'title_unique'
                 book_id = unique[0]
             elif len(unique) > 1:
                 unresolved.append(dict(run_dir=str(child), name=child.name, title=title,
