@@ -1,0 +1,11 @@
+{
+  "book_id": "e00c831bde1a45fd5cc123b8",
+  "title": "Banking Institution",
+  "subject": "economy",
+  "sha256": "80ce9103ee9e414978a1cf0005d5aa670ce00bb31b65de7f1c5525cec9dbcf5c",
+  "bytes": 32100,
+  "status": "completed",
+  "method": "extracted",
+  "total_pages": null,
+  "coverage": "full"
+}
