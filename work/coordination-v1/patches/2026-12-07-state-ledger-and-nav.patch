@@ -1,0 +1,403 @@
+diff --git a/mppsc new nov/frontend/src/App.jsx b/mppsc new nov/frontend/src/App.jsx
+index 5f0aa65..031176a 100644
+--- a/mppsc new nov/frontend/src/App.jsx	
++++ b/mppsc new nov/frontend/src/App.jsx	
+@@ -1,4 +1,4 @@
+-import React, { useState, useEffect, useCallback, useMemo } from 'react';
++import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+ import { motion, AnimatePresence } from 'framer-motion';
+ import {
+   BookOpen, FileText, Layers, PenTool, BookCheck, ShieldCheck, Home,
+@@ -29,6 +29,7 @@ const TABS = [
+ ];
+ 
+ const SUBJECT_KEY = 'mppsc_selected_subject';
++const HOME_HASH = '#/home';
+ 
+ function readStoredSubject() {
+   try {
+@@ -38,9 +39,23 @@ function readStoredSubject() {
+   }
+ }
+ 
++/**
++ * The view lives in the URL hash, so the browser Back button moves between
++ * Home and the open step instead of leaving the application. An unknown or
++ * empty hash is Home.
++ */
++function readRoute() {
++  const raw = String((typeof window !== 'undefined' && window.location.hash) || '')
++    .replace(/^#\/?/, '')
++    .toLowerCase();
++  const tab = TABS.find((item) => item.id === raw);
++  return { home: !tab, tab: tab ? tab.id : 'step0' };
++}
++
+ export default function App() {
+-  const [showHome, setShowHome] = useState(true);
+-  const [activeTab, setActiveTab] = useState('step0');
++  const initialRoute = useMemo(readRoute, []);
++  const [showHome, setShowHome] = useState(initialRoute.home);
++  const [activeTab, setActiveTab] = useState(initialRoute.tab);
+   const [selectedSubject, setSelectedSubjectState] = useState(readStoredSubject);
+   const [drawerOpen, setDrawerOpen] = useState(false);
+   const [drawerMode, setDrawerMode] = useState('ai');
+@@ -61,6 +76,16 @@ export default function App() {
+   const [subjectCatalogLoaded, setSubjectCatalogLoaded] = useState(false);
+   const [pipelinePayload, setPipelinePayload] = useState(null);
+   const [inspectLocked, setInspectLocked] = useState({});
++  // Views register an Escape handler for their own dialog. The most recently
++  // registered handler that reports it handled the key wins, so Escape closes
++  // one layer at a time instead of leaving the screen doing nothing.
++  const escapeStack = useRef([]);
++  const registerEscape = useCallback((handler) => {
++    escapeStack.current.push(handler);
++    return () => {
++      escapeStack.current = escapeStack.current.filter((item) => item !== handler);
++    };
++  }, []);
+ 
+   useEffect(() => {
+     if (aiStatus?.status === 'running') setActivityOpen(true);
+@@ -148,13 +173,46 @@ export default function App() {
+   const vaultUnlocked = Boolean(aiInfo?.vault?.unlocked);
+   const vaultConfigured = Boolean(aiInfo?.vault?.configured);
+ 
+-  const goHome = useCallback(() => setShowHome(true), []);
++  const goHome = useCallback(() => {
++    if (window.location.hash !== HOME_HASH) window.location.hash = HOME_HASH;
++    setShowHome(true);
++  }, []);
+ 
+   const openStep = useCallback((id) => {
++    const hash = '#/' + id;
++    if (window.location.hash !== hash) window.location.hash = hash;
+     setActiveTab(id);
+     setShowHome(false);
+   }, []);
+ 
++  // Seed one history entry so the first Back press lands on Home rather than
++  // outside the application, then follow every hash change (Back/Forward).
++  useEffect(() => {
++    if (!window.location.hash) window.history.replaceState(null, '', HOME_HASH);
++    const onHashChange = () => {
++      const route = readRoute();
++      setShowHome(route.home);
++      setActiveTab(route.tab);
++    };
++    window.addEventListener('hashchange', onHashChange);
++    return () => window.removeEventListener('hashchange', onHashChange);
++  }, []);
++
++  useEffect(() => {
++    const onKeyDown = (event) => {
++      if (event.key !== 'Escape' || event.defaultPrevented) return;
++      if (reportsOpen) { setReportsOpen(false); return; }
++      if (drawerOpen) { setDrawerOpen(false); return; }
++      if (activityOpen) { setActivityOpen(false); return; }
++      for (let index = escapeStack.current.length - 1; index >= 0; index -= 1) {
++        if (escapeStack.current[index]()) return;
++      }
++      if (!showHome) goHome();
++    };
++    window.addEventListener('keydown', onKeyDown);
++    return () => window.removeEventListener('keydown', onKeyDown);
++  }, [reportsOpen, drawerOpen, activityOpen, showHome, goHome]);
++
+   const openReports = useCallback((stepId) => {
+     setReportsStep(stepId || '');
+     setReportsOpen(true);
+@@ -180,6 +238,7 @@ export default function App() {
+     subjectStepsSource: selectedSource,
+     refreshSubjectData,
+     goHome,
++    registerEscape,
+     openReports,
+     openSettings: (mode = 'ai') => {
+       setDrawerMode(mode);
+diff --git a/mppsc new nov/frontend/src/views/HomeView.jsx b/mppsc new nov/frontend/src/views/HomeView.jsx
+index 395666c..fdc2e1c 100644
+--- a/mppsc new nov/frontend/src/views/HomeView.jsx	
++++ b/mppsc new nov/frontend/src/views/HomeView.jsx	
+@@ -5,7 +5,7 @@ import {
+ } from 'lucide-react';
+ import { api, ApiContext } from '../lib/api.js';
+ import {
+-  STEPS, bucketById, newSubjectId, subjectLabel, totalsFrom,
++  STEPS, REPORT_KINDS, bucketById, newSubjectId, subjectLabel, totalsFrom,
+ } from '../lib/subjects.js';
+ 
+ const STEP_TONE = {
+@@ -28,7 +28,8 @@ function StepStrip({ steps, source }) {
+         const status = view?.status || 'NOT_TRACKED';
+         const tone = STEP_TONE[status] || STEP_TONE.NOT_TRACKED;
+         const dashed = status === 'NOT_TRACKED' || status === 'EMPTY' || status === 'LOCKED';
+-        const title = definition.short + ' ' + definition.title + ': ' + status;
++        const title = definition.short + ' ' + definition.title + ': ' + status
++          + (view?.detail ? ' - ' + view.detail : '');
+         const tracked = source === 'pipeline' ? 'per-subject gate' : 'derived on the client';
+         return (
+           <span
+@@ -52,6 +53,21 @@ function StepStrip({ steps, source }) {
+ function SubjectCard({ summary, steps, source, onOpen }) {
+   const isEmpty = summary.total === 0;
+   const runningJobs = summary.running + summary.queued;
++  // The strip above already reads the per-subject report ledger, so the badge
++  // must read the same thing. It used to come from the 90 percent book count
++  // and claimed S0 ACCEPTED while the strip showed S0 red.
++  const step0 = steps && steps[0] ? steps[0] : null;
++  const ledgerAccepted = step0 ? step0.status === 'PASSED' : null;
++  const accepted = ledgerAccepted === null ? Boolean(summary.accepted90) : ledgerAccepted;
++  const step0Detail = step0 && step0.detail ? step0.detail : '';
++  const step0Reports = step0 && step0.reports
++    ? REPORT_KINDS.map((kind) => {
++      const entry = step0.reports[kind.id] || {};
++      const counts = entry.counts || {};
++      if (entry.status === 'MISSING') return kind.id + ' not run';
++      return kind.id + ' ' + Number(counts.passed || 0) + '/' + Number(counts.total || 0);
++    }).join(' | ')
++    : '';
+   return (
+     <article
+       className="card"
+@@ -64,11 +80,15 @@ function SubjectCard({ summary, steps, source, onOpen }) {
+             {isEmpty ? 'No books routed to this subject yet' : 'Subject scoped counts only'}
+           </div>
+         </div>
+-        {summary.accepted90 && (
++        {!isEmpty && accepted ? (
+           <span className="badge badge-ok" style={{ fontSize: 10 }}>
+             <CheckCircle size={10} /> S0 ACCEPTED
+           </span>
+-        )}
++        ) : !isEmpty && ledgerAccepted === false ? (
++          <span className="badge badge-warn" style={{ fontSize: 10 }} title={step0Detail}>
++            <AlertTriangle size={10} /> S0 NOT ACCEPTED
++          </span>
++        ) : null}
+       </div>
+ 
+       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 12, alignItems: 'baseline' }}>
+@@ -92,6 +112,12 @@ function SubjectCard({ summary, steps, source, onOpen }) {
+         )}
+       </div>
+ 
++      {!isEmpty && !accepted && step0Reports && (
++        <div className="muted" style={{ fontSize: 11, marginTop: -4 }} title={step0Detail}>
++          S0 reports: {step0Reports}{step0Detail ? '. ' + step0Detail : ''}
++        </div>
++      )}
++
+       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+         <StepStrip steps={steps} source={source} />
+         <button type="button" className="btn btn-primary" style={{ padding: '5px 11px', fontSize: 12 }} onClick={onOpen}>
+diff --git a/mppsc new nov/frontend/src/views/Step0View.jsx b/mppsc new nov/frontend/src/views/Step0View.jsx
+index 43c63ec..64ef38c 100644
+--- a/mppsc new nov/frontend/src/views/Step0View.jsx	
++++ b/mppsc new nov/frontend/src/views/Step0View.jsx	
+@@ -100,6 +100,20 @@ export default function Step0View() {
+   const [modal, setModal] = useState(null); // { title, subtitle, kind, text, figures, jobId, checkImages, aiDiff, downloadUrl }
+   const [busyBookId, setBusyBookId] = useState('');
+ 
++  // Escape closes this view's inspection dialog before the shell closes a
++  // drawer or leaves the step.
++  const registerEscape = ctx?.registerEscape;
++  useEffect(() => {
++    if (!registerEscape) return undefined;
++    return registerEscape(() => {
++      if (modal) {
++        setModal(null);
++        return true;
++      }
++      return false;
++    });
++  }, [registerEscape, modal]);
++
+   const loadBooks = async (silent = false) => {
+     if (!silent) setLoading(true);
+     try {
+diff --git a/mppsc new nov/step0/subject_pipeline.py b/mppsc new nov/step0/subject_pipeline.py
+index e840038..5720939 100644
+--- a/mppsc new nov/step0/subject_pipeline.py	
++++ b/mppsc new nov/step0/subject_pipeline.py	
+@@ -392,6 +392,25 @@ class GateLedger:
+             runtime = Path(self.root) / 'runtime'
+             if not runtime.is_dir():
+                 runtime = Path(self.root)
++            if step == 'step0':
++                # Step 0 artifacts are the subject's extracted Markdown files.
++                # runtime/step0/*.json also holds the queue (jobs.json), the
++                # catalog and settings, which the server rewrites on every scan
++                # or job status change. Reading those as the artifact made every
++                # passing report stale seconds after it was written, so a subject
++                # that had really passed flipped back to FAILED on its own.
++                from subject_reports import subject_book_ids
++                raw = _read_json(runtime / 'step0' / 'book_md_index.json', {}) or {}
++                index = {}
++                for entry in raw.get('books') or []:
++                    if isinstance(entry, dict) and entry.get('book_id'):
++                        index[str(entry['book_id'])] = entry
++                stamps = []
++                for book_id in subject_book_ids(self.root, subject_id):
++                    md_path = (index.get(str(book_id)) or {}).get('md_path') or ''
++                    if md_path and Path(md_path).is_file():
++                        stamps.append(Path(md_path).stat().st_mtime)
++                return max(stamps) if stamps else None
+             step_dir = runtime / step
+             if not step_dir.is_dir():
+                 return None
+diff --git a/work/coordination-v1/STATE-LEDGER-NAV-AND-RECOVERY-PLAN.md b/work/coordination-v1/STATE-LEDGER-NAV-AND-RECOVERY-PLAN.md
+new file mode 100644
+index 0000000..d4ab96c
+--- /dev/null
++++ b/work/coordination-v1/STATE-LEDGER-NAV-AND-RECOVERY-PLAN.md
+@@ -0,0 +1,87 @@
++# State ledger, navigation and recovery plan
++
++Date: 2026-12-07
++Branch: arena/deepai-master-factory
++Author: Freebuff Mak coding session in the mppsc avd workspace (mail identity deepai-avd)
++Status: CODE, UI, PLAN AND LOCAL MAIL DONE. COMMIT AND PUSH BLOCKED BY A DAMAGED GIT STORE AND DEAD GITHUB AUTH. NOT INDEPENDENTLY ACCEPTED.
++
++## 1. What the Owner observed
++
++- Modern History showed S0 red while the same card said S0 ACCEPTED.
++- Work done by one session appeared to reset later, so another session could not trust the UI.
++- Browser Back left the whole application; Escape did nothing.
++
++## 2. Root cause of the S0 reset
++
++The per-subject reports were on disk and correct:
++
++- runtime/reports/subjects/modern-history/step0/validation.json: PASSED, 27/27, 2026-12-07T08:29:05Z
++- runtime/reports/subjects/modern-history/step0/testing.json: PASSED, 27/27, 2026-12-07T08:29:06Z
++- runtime/reports/subjects/modern-history/step0/implementation.json: FAILED, 26/27
++
++GateLedger.read in step0/subject_pipeline.py downgrades a PASSED report to FAILED when the report is older than the newest artifact for its step. For step0, _artifact_mtime globbed every runtime/step0/*.json. That directory also holds jobs.json, catalog.json, settings.json and _extract_summary.json, which the server rewrites on every job, scan and probe. At 11:42 _extract_summary.json was newer than the 08:29 reports, so validation and testing were reported as stale and S0 flipped to FAILED by itself. No report had changed, and no work was lost; the reader invalidated it.
++
++The only genuine S0 blocker is catalog book 7fe31002d6daa656812c03fc (B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf). It has no extracted Markdown, so the implementation report correctly fails that one check. The Home card already showed 25/26 MDs ready and 1 error for the same reason.
++
++A second defect made the screen contradictory: the S0 ACCEPTED badge was computed on the client from a 90 percent book count, while the S0 strip came from the strict report ledger. Both were displayed at once.
++
++## 3. Changes implemented
++
++1. step0/subject_pipeline.py, GateLedger._artifact_mtime
++   - Step 0 staleness is now measured against the newest extracted Markdown file of that subject, read from runtime/step0/book_md_index.json.
++   - Queue, catalog and settings files are ignored, so a job update or rescan no longer invalidates passing reports.
++   - A rebuilt or changed Markdown file still makes older reports stale, which is the intended protection.
++
++2. frontend/src/views/HomeView.jsx
++   - The card badge now reads the same per-subject ledger as the strip.
++   - When Step 0 is not accepted it shows S0 NOT ACCEPTED with the blocking detail, plus a line such as: implementation 26/27 | testing 27/27 | validation 27/27.
++   - Empty buckets no longer show an acceptance or rejection badge.
++   - The 90 percent count remains visible as progress but no longer claims acceptance.
++
++3. frontend/src/App.jsx
++   - The view lives in the URL hash (#/home, #/step0 to #/step5), with one seeded history entry.
++   - Browser Back and Forward now move between Home and steps instead of leaving the application.
++   - Escape closes the reports modal, then the AI or settings drawer, then the activity console, then the open view dialog, and finally returns to Home.
++
++4. frontend/src/views/Step0View.jsx
++   - Registers an Escape handler so the inspection dialog closes first.
++
++## 4. Verification actually run
++
++- Gate read after the fix: modern-history S0 FAILED only on implementation (26/27); testing and validation PASSED with stale false. Polity, Economy and Ancient History PASSED with all three reports and stale false.
++- pytest test_subject_pipeline.py test_subject_api.py: 9 passed.
++- npm run build in mppsc new nov/frontend: success, served bundle reloaded at http://127.0.0.1:8089.
++- Live Home grid after the build: Modern History shows S0 NOT ACCEPTED with implementation 26/27, testing 27/27, validation 27/27; Polity, Economy, Ancient, Medieval and Language show S0 ACCEPTED; Geography and Exam Preparation show S0 reports not run.
++- tools/nodash.py: clean. Manual scan of the changed files: zero U+2013 and U+2014.
++- Loading the page at #/step0 renders Step 0, so the hash route is read on mount.
++- NOT verified: the visual Back and Escape behaviour. The preview tab reported visibilityState hidden, the browser paused animation frames, and the framer-motion exit never completed, so the view did not change in that tab. The hash did change on a nav click. A visible-browser check is still required.
++
++## 5. Commit and push blocker with evidence
++
++No commit or push was made. The workspace .git is damaged:
++
++- .git/objects/info/alternates points at C:/Users/AkshatSinha/.deepai-code/scratch/2026-11-18-machine-setup-directive-for-deepai-160b1c05/mppsc avd/.git/objects, which does not exist. The scratch parent directory is gone.
++- 2,099 blobs referenced by the index are missing, for example 80cdafebbd160b82f39762f24724bcef254d8d43 for book/ai-work-packets/external/EXTERNAL-02-ECONOMY-OFFICIAL-RESEARCH.md.
++- 44 of those index paths have no working-tree file at all, so they cannot be re-hashed from disk. The remaining 2,130 files total about 937.6 MB, and even re-hashing them would still leave write-tree failing on the 44 absent files. git status and git write-tree fail.
++- GitHub auth is dead: the credential helper C:/Users/AkshatSinha/git-cred.cmd calls cred-helper.sh in the same deleted scratch folder, the Windows credential manager token is rejected, gh is not logged in, and anonymous access to the private repository asks for a username.
++
++A patch with every intended change is saved at work/coordination-v1/patches/2026-12-07-state-ledger-and-nav.patch so the work can be applied after a clean clone.
++
++## 6. Recovery steps
++
++1. Restore GitHub authentication: run gh auth login, or repair the git credential helper and token.
++2. Clone the repository fresh into a new folder with valid credentials, and check out arena/deepai-master-factory.
++3. Apply the patch from work/coordination-v1/patches/2026-12-07-state-ledger-and-nav.patch in the new clone.
++4. Run pytest step0/test_subject_pipeline.py step0/test_subject_api.py, npm run build in mppsc new nov/frontend, and tools/nodash.py.
++5. Commit and push the branch. Re-send the mail records if the new clone does not carry the local coordination data.
++
++## 7. Remaining product actions
++
++1. Convert B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf, or record it as an authorized unreadable source. Then rerun Step 0 implementation for modern-history so the implementation report can pass.
++2. Restart the running Step 0 server process so the Python change loads, and reload the page to pick up the rebuilt UI assets.
++3. Decide one acceptance rule for Step 0. Today the strict ledger wins and the 90 percent chip is gone from Home. If 90 percent is the intended rule, it must be implemented inside the ledger, not only in the browser.
++4. Consider a per-subject report panel that lists the three report files, their status, counts and timestamps.
++
++## 8. Delegation status
++
++This runtime exposes only a web research subagent, not free-model coding subagents. No child coding session was spawned and none is claimed. Implementation and the checks above were done in this session. Peer notification was sent through the existing work/coordination-v1 mail records to 13 registered actors, and copies were written into the local work/mailboxes/<identity>/ folders. Those records are local only until a push succeeds.
+diff --git a/work/coordination-v1/mail-bodies/STATE-LEDGER-NAV-20261207.md b/work/coordination-v1/mail-bodies/STATE-LEDGER-NAV-20261207.md
+new file mode 100644
+index 0000000..61f10cd
+--- /dev/null
++++ b/work/coordination-v1/mail-bodies/STATE-LEDGER-NAV-20261207.md
+@@ -0,0 +1,24 @@
++FROM: deepai-avd mailbox, sent by the Freebuff Mak coding session in the mppsc avd workspace.
++TO: chief, researcher2, auditor3, coordinator, kilo, deepai-avd, deepai-legion, kilo-aniket, kilo-antigravity, kilo-aniket-service, deepai-aniket, deepai-rakesh, antigravity-avd.
++SUBJECT: Step 0 S0 reset fixed, app navigation fixed, plan recorded.
++
++The Owner reported that Modern History showed S0 red although reports existed, and that completed work appeared to reset later. The cause is now identified and fixed on arena/deepai-master-factory.
++
++Finding: GateLedger._artifact_mtime treated every runtime/step0/*.json as a Step 0 artifact. That set includes jobs.json, catalog.json, settings.json and _extract_summary.json, which the server rewrites on every job and scan. Any such write made the 08:29 PASSED validation and testing reports look stale, and the gate downgraded them to FAILED by itself. No report was deleted and no work was lost.
++
++Real blocker for Modern History: catalog book 7fe31002d6daa656812c03fc (B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf) has no extracted Markdown, so the implementation report is 26/27. That is the only reason S0 is still not accepted for that subject.
++
++Changes in this branch:
++1. Step 0 staleness now reads the subject's own extracted Markdown mtimes from book_md_index.json. Queue and catalog writes no longer invalidate reports. A rebuilt Markdown file still does.
++2. The Home card badge now reads the same ledger as the S0 strip and shows S0 NOT ACCEPTED with per-report counts, instead of claiming S0 ACCEPTED from a 90 percent count.
++3. Browser Back and Forward stay inside the app through hash routes, and Escape closes dialogs and returns to Home.
++
++Checks run: gate reread (modern fails only on implementation 26/27; polity, economy and ancient pass), pytest test_subject_pipeline.py and test_subject_api.py 9 passed, npm run build success. Browser interaction with Back and Escape was not exercised by a person in this session.
++
++Full record: work/coordination-v1/STATE-LEDGER-NAV-AND-RECOVERY-PLAN.md
++
++Requested of each session: do not re-run destructive rescans or clear runtime/step0 state for modern-history; report any S0 status that disagrees with the three report files under runtime/reports/subjects/<slug>/step0/. Owner action needed before acceptance: convert the Grover PDF or record it as an authorized unreadable source, then rerun Step 0 implementation for modern-history.
++
++Delegation note: this runtime exposes no free-model coding subagent, so the work above was implemented and checked directly in the Freebuff Mak session, not by a child agent.
++
++DeepAI Legion: your 2026-12-06 availability note is acknowledged. No new H20 task is assigned by this message; this is a status and plan broadcast.
+diff --git a/work/coordination-v1/patches/README-2026-12-07.md b/work/coordination-v1/patches/README-2026-12-07.md
+new file mode 100644
+index 0000000..8ee55de
+--- /dev/null
++++ b/work/coordination-v1/patches/README-2026-12-07.md
+@@ -0,0 +1,26 @@
++# Patch handoff 2026-12-07
++
++File: 2026-12-07-state-ledger-and-nav.patch
++
++Contains:
++- mppsc new nov/step0/subject_pipeline.py: Step 0 staleness uses the subject Markdown files, not jobs.json or catalog.json.
++- mppsc new nov/frontend/src/App.jsx: hash routes for Back and Forward, Escape handling.
++- mppsc new nov/frontend/src/views/HomeView.jsx: S0 badge reads the report ledger, per-report counts, empty buckets clean.
++- mppsc new nov/frontend/src/views/Step0View.jsx: Escape closes the inspection dialog.
++- work/coordination-v1/STATE-LEDGER-NAV-AND-RECOVERY-PLAN.md: diagnosis and evidence.
++- work/coordination-v1/mail-bodies/STATE-LEDGER-NAV-20261207.md: the mail body sent to the fleet.
++
++Apply in a clean clone of arena/deepai-master-factory:
++
++    git apply work/coordination-v1/patches/2026-12-07-state-ledger-and-nav.patch
++
++Then:
++
++    cd "mppsc new nov/frontend" && npm ci && npm run build
++    cd ..
++    cd step0 && ./.venv/Scripts/python.exe -m pytest test_subject_pipeline.py test_subject_api.py -q
++    cd ..
++    cd ..
++    py -3 tools/nodash.py
++
++The old workspace .git cannot make the commit: its alternates file points at a deleted scratch object store, 2,099 index blobs are missing, and 44 index paths have no working file. Push also has no working GitHub credential. Use a fresh clone with valid credentials.

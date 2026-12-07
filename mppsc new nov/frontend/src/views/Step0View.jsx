@@ -100,6 +100,20 @@ export default function Step0View() {
   const [modal, setModal] = useState(null); // { title, subtitle, kind, text, figures, jobId, checkImages, aiDiff, downloadUrl }
   const [busyBookId, setBusyBookId] = useState('');
 
+  // Escape closes this view's inspection dialog before the shell closes a
+  // drawer or leaves the step.
+  const registerEscape = ctx?.registerEscape;
+  useEffect(() => {
+    if (!registerEscape) return undefined;
+    return registerEscape(() => {
+      if (modal) {
+        setModal(null);
+        return true;
+      }
+      return false;
+    });
+  }, [registerEscape, modal]);
+
   const loadBooks = async (silent = false) => {
     if (!silent) setLoading(true);
     try {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen, FileText, Layers, PenTool, BookCheck, ShieldCheck, Home,
@@ -29,6 +29,7 @@ const TABS = [
 ];
 
 const SUBJECT_KEY = 'mppsc_selected_subject';
+const HOME_HASH = '#/home';
 
 function readStoredSubject() {
   try {
@@ -38,9 +39,23 @@ function readStoredSubject() {
   }
 }
 
+/**
+ * The view lives in the URL hash, so the browser Back button moves between
+ * Home and the open step instead of leaving the application. An unknown or
+ * empty hash is Home.
+ */
+function readRoute() {
+  const raw = String((typeof window !== 'undefined' && window.location.hash) || '')
+    .replace(/^#\/?/, '')
+    .toLowerCase();
+  const tab = TABS.find((item) => item.id === raw);
+  return { home: !tab, tab: tab ? tab.id : 'step0' };
+}
+
 export default function App() {
-  const [showHome, setShowHome] = useState(true);
-  const [activeTab, setActiveTab] = useState('step0');
+  const initialRoute = useMemo(readRoute, []);
+  const [showHome, setShowHome] = useState(initialRoute.home);
+  const [activeTab, setActiveTab] = useState(initialRoute.tab);
   const [selectedSubject, setSelectedSubjectState] = useState(readStoredSubject);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState('ai');
@@ -61,6 +76,16 @@ export default function App() {
   const [subjectCatalogLoaded, setSubjectCatalogLoaded] = useState(false);
   const [pipelinePayload, setPipelinePayload] = useState(null);
   const [inspectLocked, setInspectLocked] = useState({});
+  // Views register an Escape handler for their own dialog. The most recently
+  // registered handler that reports it handled the key wins, so Escape closes
+  // one layer at a time instead of leaving the screen doing nothing.
+  const escapeStack = useRef([]);
+  const registerEscape = useCallback((handler) => {
+    escapeStack.current.push(handler);
+    return () => {
+      escapeStack.current = escapeStack.current.filter((item) => item !== handler);
+    };
+  }, []);
 
   useEffect(() => {
     if (aiStatus?.status === 'running') setActivityOpen(true);
@@ -148,12 +173,45 @@ export default function App() {
   const vaultUnlocked = Boolean(aiInfo?.vault?.unlocked);
   const vaultConfigured = Boolean(aiInfo?.vault?.configured);
 
-  const goHome = useCallback(() => setShowHome(true), []);
+  const goHome = useCallback(() => {
+    if (window.location.hash !== HOME_HASH) window.location.hash = HOME_HASH;
+    setShowHome(true);
+  }, []);
 
   const openStep = useCallback((id) => {
+    const hash = '#/' + id;
+    if (window.location.hash !== hash) window.location.hash = hash;
     setActiveTab(id);
     setShowHome(false);
   }, []);
+
+  // Seed one history entry so the first Back press lands on Home rather than
+  // outside the application, then follow every hash change (Back/Forward).
+  useEffect(() => {
+    if (!window.location.hash) window.history.replaceState(null, '', HOME_HASH);
+    const onHashChange = () => {
+      const route = readRoute();
+      setShowHome(route.home);
+      setActiveTab(route.tab);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (reportsOpen) { setReportsOpen(false); return; }
+      if (drawerOpen) { setDrawerOpen(false); return; }
+      if (activityOpen) { setActivityOpen(false); return; }
+      for (let index = escapeStack.current.length - 1; index >= 0; index -= 1) {
+        if (escapeStack.current[index]()) return;
+      }
+      if (!showHome) goHome();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [reportsOpen, drawerOpen, activityOpen, showHome, goHome]);
 
   const openReports = useCallback((stepId) => {
     setReportsStep(stepId || '');
@@ -180,6 +238,7 @@ export default function App() {
     subjectStepsSource: selectedSource,
     refreshSubjectData,
     goHome,
+    registerEscape,
     openReports,
     openSettings: (mode = 'ai') => {
       setDrawerMode(mode);

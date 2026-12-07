@@ -392,6 +392,25 @@ class GateLedger:
             runtime = Path(self.root) / 'runtime'
             if not runtime.is_dir():
                 runtime = Path(self.root)
+            if step == 'step0':
+                # Step 0 artifacts are the subject's extracted Markdown files.
+                # runtime/step0/*.json also holds the queue (jobs.json), the
+                # catalog and settings, which the server rewrites on every scan
+                # or job status change. Reading those as the artifact made every
+                # passing report stale seconds after it was written, so a subject
+                # that had really passed flipped back to FAILED on its own.
+                from subject_reports import subject_book_ids
+                raw = _read_json(runtime / 'step0' / 'book_md_index.json', {}) or {}
+                index = {}
+                for entry in raw.get('books') or []:
+                    if isinstance(entry, dict) and entry.get('book_id'):
+                        index[str(entry['book_id'])] = entry
+                stamps = []
+                for book_id in subject_book_ids(self.root, subject_id):
+                    md_path = (index.get(str(book_id)) or {}).get('md_path') or ''
+                    if md_path and Path(md_path).is_file():
+                        stamps.append(Path(md_path).stat().st_mtime)
+                return max(stamps) if stamps else None
             step_dir = runtime / step
             if not step_dir.is_dir():
                 return None

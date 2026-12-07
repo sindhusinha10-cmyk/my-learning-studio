@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import {
-  STEPS, bucketById, newSubjectId, subjectLabel, totalsFrom,
+  STEPS, REPORT_KINDS, bucketById, newSubjectId, subjectLabel, totalsFrom,
 } from '../lib/subjects.js';
 
 const STEP_TONE = {
@@ -28,7 +28,8 @@ function StepStrip({ steps, source }) {
         const status = view?.status || 'NOT_TRACKED';
         const tone = STEP_TONE[status] || STEP_TONE.NOT_TRACKED;
         const dashed = status === 'NOT_TRACKED' || status === 'EMPTY' || status === 'LOCKED';
-        const title = definition.short + ' ' + definition.title + ': ' + status;
+        const title = definition.short + ' ' + definition.title + ': ' + status
+          + (view?.detail ? ' - ' + view.detail : '');
         const tracked = source === 'pipeline' ? 'per-subject gate' : 'derived on the client';
         return (
           <span
@@ -52,6 +53,21 @@ function StepStrip({ steps, source }) {
 function SubjectCard({ summary, steps, source, onOpen }) {
   const isEmpty = summary.total === 0;
   const runningJobs = summary.running + summary.queued;
+  // The strip above already reads the per-subject report ledger, so the badge
+  // must read the same thing. It used to come from the 90 percent book count
+  // and claimed S0 ACCEPTED while the strip showed S0 red.
+  const step0 = steps && steps[0] ? steps[0] : null;
+  const ledgerAccepted = step0 ? step0.status === 'PASSED' : null;
+  const accepted = ledgerAccepted === null ? Boolean(summary.accepted90) : ledgerAccepted;
+  const step0Detail = step0 && step0.detail ? step0.detail : '';
+  const step0Reports = step0 && step0.reports
+    ? REPORT_KINDS.map((kind) => {
+      const entry = step0.reports[kind.id] || {};
+      const counts = entry.counts || {};
+      if (entry.status === 'MISSING') return kind.id + ' not run';
+      return kind.id + ' ' + Number(counts.passed || 0) + '/' + Number(counts.total || 0);
+    }).join(' | ')
+    : '';
   return (
     <article
       className="card"
@@ -64,11 +80,15 @@ function SubjectCard({ summary, steps, source, onOpen }) {
             {isEmpty ? 'No books routed to this subject yet' : 'Subject scoped counts only'}
           </div>
         </div>
-        {summary.accepted90 && (
+        {!isEmpty && accepted ? (
           <span className="badge badge-ok" style={{ fontSize: 10 }}>
             <CheckCircle size={10} /> S0 ACCEPTED
           </span>
-        )}
+        ) : !isEmpty && ledgerAccepted === false ? (
+          <span className="badge badge-warn" style={{ fontSize: 10 }} title={step0Detail}>
+            <AlertTriangle size={10} /> S0 NOT ACCEPTED
+          </span>
+        ) : null}
       </div>
 
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 12, alignItems: 'baseline' }}>
@@ -91,6 +111,12 @@ function SubjectCard({ summary, steps, source, onOpen }) {
           </span>
         )}
       </div>
+
+      {!isEmpty && !accepted && step0Reports && (
+        <div className="muted" style={{ fontSize: 11, marginTop: -4 }} title={step0Detail}>
+          S0 reports: {step0Reports}{step0Detail ? '. ' + step0Detail : ''}
+        </div>
+      )}
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <StepStrip steps={steps} source={source} />
