@@ -166,3 +166,9 @@ After each completed task, inspect authoritative remote mail immediately and han
 - **No Unapproved OS Persistence:** Never create Windows Startup-folder launchers, Windows Registry `Run` / `RunOnce` persistence entries, Windows services, or unattended Windows Task Scheduler (`schtasks` / `Register-ScheduledTask`) jobs for background polling or process-persistence tests.
 - **Python Foreground / Event-Driven Tooling Only:** All coordination scripts, waiters, and helper tools must run strictly as foreground user-invoked Python scripts within approved active sessions.
 
+## 9. Durable pipeline state and reset policy
+
+- `runtime/` is gitignored and local to one checkout. A new session, a second host or a cleared runtime must not be read as 'this step never ran'. Before reporting a step as NOT_RUN, read the tracked ledger: `python tools/pipeline_state.py show --subject <slug>` and the tracked reports under `work/subjects/<slug>/reports/<step>/`.
+- Record a measurement with `python tools/pipeline_state.py record --subject <slug> --step <step> --verdict <PASS|FAIL|BLOCKED|NOT_RUN|PENDING> --evidence <path>`. It stores the verdict, timestamp, evidence hashes, acceptance and revision commit.
+- State is append-only in normal work. A reset requires explicit user instruction and must be recorded as `python tools/pipeline_state.py reset --subject <slug> [--step <step>] --confirm USER_APPROVED_RESET --reason <why>`; the previous verdict is written to history instead of being deleted. An agent never resets on its own, and a handoff, restart, new model or new chat is not a reset event.
+- Rebuild the Step 0 index after a runtime refresh with `python tools/rebuild_book_md_index.py`; it writes runtime and the tracked snapshot `work/state/book_md_index.json`.
