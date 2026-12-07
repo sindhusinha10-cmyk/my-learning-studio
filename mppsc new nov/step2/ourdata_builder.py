@@ -32,6 +32,16 @@ COVERED_STATUS = 'COVERED'
 
 MENTION_TYPES = ('date', 'name', 'number')
 
+# Disposition vocabulary for passage tracking
+DISPOSITIONS = (
+    'extracted',
+    'fidelity-reviewed',
+    'placed/used',
+    'excluded',
+    'conflicted',
+    'unresolved',
+)
+
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December')
 
@@ -87,6 +97,37 @@ def _det_id(prefix: str, material) -> str:
     if not isinstance(material, str):
         material = canonical_json(material)
     return prefix + uuid.uuid5(_NAMESPACE, material).hex
+
+
+def _line_locator(text: str, start_char: int, end_char: int) -> dict:
+    """Compute line/column locators for a character span within text.
+
+    Returns dict with start_line, start_col, end_line, end_col (1-indexed).
+    Lines are counted by splitting on '\n'.
+    """
+    lines = text.split('\n')
+    char_pos = 0
+    start_line = start_col = end_line = end_col = 1
+
+    for i, line in enumerate(lines):
+        line_start = char_pos
+        line_end = char_pos + len(line)
+
+        if start_line == 1 and start_char >= line_start and start_char <= line_end:
+            start_line = i + 1
+            start_col = start_char - line_start + 1
+        if end_line == 1 and end_char >= line_start and end_char <= line_end:
+            end_line = i + 1
+            end_col = end_char - line_start + 1
+
+        char_pos = line_end + 1  # +1 for the newline character
+
+    return {
+        'start_line': start_line,
+        'start_col': start_col,
+        'end_line': end_line,
+        'end_col': end_col,
+    }
 
 
 def _covered_node_entries(skeleton: dict) -> list:
@@ -462,15 +503,29 @@ def detect_omissions(passages: list[dict], skeleton: dict, node_map: dict) -> li
     return omissions
 
 
-def build_placements(passages: list[dict], skeleton: dict, node_map: dict) -> list[dict]:
-    """Build placement entries for our_data.json.
+def build_placements(passages: list[dict], skeleton: dict, node_map: dict, book_text: str = '') -> list[dict]:
+    """Build placement entries for our_data.json with full locators and disposition tracking.
 
     Each placement: placement_id, node_id, book_id, step0_job_id,
     sheet_start, sheet_end, printed_label, block_ids, source_text,
-    source_text_sha256, source_pdf_sha256, book_md_sha256, table_ids,
-    figure_ids, status, lossless, reason.
+    source_text_sha256, source_pdf_sha256, book_md_sha256, pages_sha256,
+    table_ids, figure_ids, status, lossless, reason, disposition,
+    block_locator (start_char, end_char, start_line, start_col, end_line, end_col),
+    source_book_hash, source_edition, source_edition_status, backup_text_sha256,
+    accounting (per_topic_count, per_book_count).
     """
     placements = []
+
+    # Build accounting: count blocks per topic (node_id) and per book (source_id)
+    topic_counts = {}
+    book_counts = {}
+    for passage in passages:
+        node_id = node_map.get(passage.get('block_id', ''), '')
+        if node_id:
+            topic_counts[node_id] = topic_counts.get(node_id, 0) + 1
+        book_id = passage.get('source_id', '')
+        if book_id:
+            book_counts[book_id] = book_counts.get(book_id, 0) + 1
 
     # Create one placement per passage (block), including unplaced ones
     for passage in passages:
@@ -486,6 +541,31 @@ def build_placements(passages: list[dict], skeleton: dict, node_map: dict) -> li
             table_ids.append(_det_id('tbl_', canonical_json([block_id, passage.get('start_char', 0)])))
         for match in FIGURE_RE.finditer(text):
             figure_ids.append(_det_id('fig_', canonical_json([block_id, match.start()])))
+
+        # Determine disposition based on passage state and conflicts
+        passage_disposition = passage.get('disposition', '')
+        if passage_disposition:
+            disposition = passage_disposition.lower()
+        elif node_id:
+            disposition = 'placed/used'
+        else:
+            disposition = 'excluded'
+
+        # Build block locator with line/column positions
+        start_char = _as_int(passage.get('start_char')) or 0
+        end_char = _as_int(passage.get('end_char')) or 0
+        if book_text and start_char < len(book_text) and end_char <= len(book_text):
+            locator = _line_locator(book_text, start_char, end_char)
+        else:
+            locator = {'start_line': 0, 'start_col': 0, 'end_line': 0, 'end_col': 0}
+
+        # Immutable backup of original text before placement
+        backup_text = passage.get('raw_text', '')
+        backup_text_sha256 = sha256_text(backup_text)
+
+        printed_label = passage.get('printed_page')
+        if printed_label is None:
+            printed_label = passage.get('printed_label')
 
         if node_id:
             status = 'PLACED'
@@ -503,17 +583,35 @@ def build_placements(passages: list[dict], skeleton: dict, node_map: dict) -> li
             'step0_job_id': passage.get('step0_job_id', ''),
             'sheet_start': passage.get('sheet_start'),
             'sheet_end': passage.get('sheet_end'),
-            'printed_label': passage.get('printed_page'),
+            'printed_label': printed_label,
             'block_ids': [block_id],
             'source_text': text,
             'source_text_sha256': sha256_text(text),
             'source_pdf_sha256': passage.get('source_pdf_sha256', ''),
             'book_md_sha256': passage.get('book_md_sha256', ''),
+            'pages_sha256': passage.get('pages_sha256', ''),
             'table_ids': table_ids,
             'figure_ids': figure_ids,
             'status': status,
             'lossless': lossless,
             'reason': reason,
+            'disposition': disposition,
+            'block_locator': {
+                'start_char': start_char,
+                'end_char': end_char,
+                'start_line': locator['start_line'],
+                'start_col': locator['start_col'],
+                'end_line': locator['end_line'],
+                'end_col': locator['end_col'],
+            },
+            'source_book_hash': passage.get('source_pdf_sha256', ''),
+            'source_edition': passage.get('edition'),
+            'source_edition_status': passage.get('edition_status', 'UNVERIFIED'),
+            'backup_text_sha256': backup_text_sha256,
+            'accounting': {
+                'per_topic_count': topic_counts.get(node_id, 0),
+                'per_book_count': book_counts.get(passage.get('source_id', ''), 0),
+            },
         }
         placements.append(placement)
 
@@ -629,12 +727,40 @@ def build_ourdata(
     figures = build_figure_refs(passages)
     conflicts = detect_conflicts(claims)
     omissions = detect_omissions(passages, skeleton, node_map)
-    placements = build_placements(passages, skeleton, node_map)
+
+    # Reconstruct book text from passages for line locators
+    ordered_passages = sorted(passages, key=lambda p: (_as_int(p.get('page_number')) or 0, _as_int(p.get('start_char')) or 0))
+    book_text = ''.join(str(p.get('raw_text', '')) for p in ordered_passages)
+
+    placements = build_placements(passages, skeleton, node_map, book_text)
     nodes = build_nodes(skeleton, placements, conflicts, omissions)
     books = build_books(passages)
     gaps = build_gaps(omissions)
 
     total_mentions = sum(len(index_list) for index_list in mentions.values())
+
+    # Build accounting summary
+    topic_accounting = {}
+    book_accounting = {}
+    for pl in placements:
+        node_id = pl.get('node_id', '')
+        book_id = pl.get('book_id', '')
+        if node_id:
+            topic_accounting[node_id] = topic_accounting.get(node_id, 0) + 1
+        if book_id:
+            book_accounting[book_id] = book_accounting.get(book_id, 0) + 1
+
+    # Restore evidence for pilot: backup hashes and original text references
+    restore_evidence = []
+    for pl in placements:
+        if pl.get('backup_text_sha256'):
+            restore_evidence.append({
+                'placement_id': pl.get('placement_id', ''),
+                'block_id': pl.get('block_ids', [''])[0],
+                'backup_text_sha256': pl.get('backup_text_sha256', ''),
+                'source_text_sha256': pl.get('source_text_sha256', ''),
+                'disposition': pl.get('disposition', ''),
+            })
 
     counts = {
         'total_claims': len(claims),
@@ -644,6 +770,8 @@ def build_ourdata(
         'total_conflicts': len(conflicts),
         'total_omissions': len(omissions),
         'total_placements': len(placements),
+        'topic_accounting': topic_accounting,
+        'book_accounting': book_accounting,
     }
 
     # Build the canonical payload for evidence_sha256 (without the field itself)
@@ -674,6 +802,7 @@ def build_ourdata(
         'conflicts': conflicts,
         'omissions': omissions,
         'gaps': gaps,
+        'restore_evidence': restore_evidence,
         'validation': {
             'producer': 'NOT_RUN',
             'non_author': 'PENDING',
@@ -713,6 +842,9 @@ def build_ourdata(
         'total_conflicts': len(conflicts),
         'total_omissions': len(omissions),
         'total_placements': len(placements),
+        'topic_accounting': topic_accounting,
+        'book_accounting': book_accounting,
+        'restore_evidence_count': len(restore_evidence),
     }
 
 

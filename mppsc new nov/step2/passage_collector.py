@@ -317,6 +317,8 @@ def extract_passages(
 
     passages = []
     order_index = 0
+    # Build page_number -> printed_label lookup from pages ledger
+    page_printed = {item['page']: item.get('printed_label') for item in pages}
     for segment in segments:
         sheet = segment['sheet']
         if sheet in known_pages:
@@ -355,7 +357,7 @@ def extract_passages(
             'book_md_sha256': book_md_sha256,
             'pages_sha256': pages_sha256,
             'pdf_sheet': sheet,
-            'printed_page': None,
+            'printed_page': page_printed.get(page_number),
             'order_index': order_index,
             'kind': kind,
             'extraction_method': 'markdown-sheet-range-v1',

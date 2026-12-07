@@ -34,35 +34,55 @@ ID_RE = re.compile(r'^(cla|men|tbl|fig|cnf|omt)_[0-9a-f]{32}$')
 FIXTURE_PASSAGES = [
     {
         'block_id': 'blk-alpha-1', 'node_id': 'node-alpha', 'page': 1, 'page_number': 1,
-        'start_char': 0, 'end_char': 22, 'text': 'Madhya Pradesh 1947 event',
-        'text_sha256': sha256_text('Madhya Pradesh 1947 event'),
+        'start_char': 0, 'end_char': 22, 'raw_text': 'Madhya Pradesh 1947 event',
+        'raw_text_sha256': sha256_text('Madhya Pradesh 1947 event'),
         'sheet_start': 1, 'sheet_end': 1,
+        'source_id': 'test-book-1', 'step0_job_id': 'job-1', 'book_title': 'Test Book',
+        'edition': '1st Edition', 'edition_status': 'OBSERVED',
+        'source_pdf_sha256': 'a' * 64, 'book_md_sha256': 'b' * 64, 'pages_sha256': 'c' * 64,
+        'disposition': 'PLACED', 'printed_page': '1',
     },
     {
         'block_id': 'blk-beta-1', 'node_id': 'node-beta', 'page': 1, 'page_number': 1,
-        'start_char': 23, 'end_char': 41, 'text': 'formed on 1 November 1956',
-        'text_sha256': sha256_text('formed on 1 November 1956'),
+        'start_char': 23, 'end_char': 41, 'raw_text': 'formed on 1 November 1956',
+        'raw_text_sha256': sha256_text('formed on 1 November 1956'),
         'sheet_start': 1, 'sheet_end': 1,
+        'source_id': 'test-book-1', 'step0_job_id': 'job-1', 'book_title': 'Test Book',
+        'edition': '1st Edition', 'edition_status': 'OBSERVED',
+        'source_pdf_sha256': 'a' * 64, 'book_md_sha256': 'b' * 64, 'pages_sha256': 'c' * 64,
+        'disposition': 'PLACED', 'printed_page': '1',
     },
     {
         'block_id': 'blk-gamma-1', 'node_id': '', 'page': 4, 'page_number': 4,
-        'start_char': 100, 'end_char': 115, 'text': 'unplaced block here',
-        'text_sha256': sha256_text('unplaced block here'),
+        'start_char': 100, 'end_char': 115, 'raw_text': 'unplaced block here',
+        'raw_text_sha256': sha256_text('unplaced block here'),
         'sheet_start': 9, 'sheet_end': 9,
+        'source_id': 'test-book-1', 'step0_job_id': 'job-1', 'book_title': 'Test Book',
+        'edition': '1st Edition', 'edition_status': 'OBSERVED',
+        'source_pdf_sha256': 'a' * 64, 'book_md_sha256': 'b' * 64, 'pages_sha256': 'c' * 64,
+        'disposition': 'EXCLUDED_WITH_REASON', 'printed_page': '4',
     },
     {
         'block_id': 'blk-table-1', 'node_id': 'node-alpha', 'page': 2, 'page_number': 2,
         'start_char': 200, 'end_char': 240,
-        'text': 'Item | Price | Qty\nRice | 30 | 5\nWheat | 25 | 10',
-        'text_sha256': sha256_text('Item | Price | Qty\nRice | 30 | 5\nWheat | 25 | 10'),
+        'raw_text': 'Item | Price | Qty\nRice | 30 | 5\nWheat | 25 | 10',
+        'raw_text_sha256': sha256_text('Item | Price | Qty\nRice | 30 | 5\nWheat | 25 | 10'),
         'sheet_start': 2, 'sheet_end': 2,
+        'source_id': 'test-book-1', 'step0_job_id': 'job-1', 'book_title': 'Test Book',
+        'edition': '1st Edition', 'edition_status': 'OBSERVED',
+        'source_pdf_sha256': 'a' * 64, 'book_md_sha256': 'b' * 64, 'pages_sha256': 'c' * 64,
+        'disposition': 'PLACED', 'printed_page': '2',
     },
     {
         'block_id': 'blk-figure-1', 'node_id': 'node-alpha', 'page': 3, 'page_number': 3,
         'start_char': 300, 'end_char': 340,
-        'text': 'See [FIGURE: maps/mp-district.svg] for the boundary detail.',
-        'text_sha256': sha256_text('See [FIGURE: maps/mp-district.svg] for the boundary detail.'),
+        'raw_text': 'See [FIGURE: maps/mp-district.svg] for the boundary detail.',
+        'raw_text_sha256': sha256_text('See [FIGURE: maps/mp-district.svg] for the boundary detail.'),
         'sheet_start': 3, 'sheet_end': 3,
+        'source_id': 'test-book-1', 'step0_job_id': 'job-1', 'book_title': 'Test Book',
+        'edition': '1st Edition', 'edition_status': 'OBSERVED',
+        'source_pdf_sha256': 'a' * 64, 'book_md_sha256': 'b' * 64, 'pages_sha256': 'c' * 64,
+        'disposition': 'PLACED', 'printed_page': '3',
     },
 ]
 
@@ -384,7 +404,8 @@ class TestBuildOurData(unittest.TestCase):
         result = build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, FIXTURE_ACCEPTANCE, self.output)
         self.assertEqual(set(result.keys()),
                          {'total_claims', 'total_mentions', 'total_tables',
-                          'total_figures', 'total_conflicts', 'total_omissions', 'total_placements'})
+                          'total_figures', 'total_conflicts', 'total_omissions', 'total_placements',
+                          'topic_accounting', 'book_accounting', 'restore_evidence_count'})
         self.assertEqual(result['total_claims'], len(FIXTURE_PASSAGES))
         self.assertEqual(result['total_mentions'], 7)
         self.assertEqual(result['total_tables'], 1)
@@ -392,6 +413,9 @@ class TestBuildOurData(unittest.TestCase):
         self.assertEqual(result['total_conflicts'], 0)
         self.assertEqual(result['total_omissions'], 2)
         self.assertEqual(result['total_placements'], 5)
+        self.assertIn('node-beta', result['topic_accounting'])
+        self.assertIn('test-book-1', result['book_accounting'])
+        self.assertEqual(result['restore_evidence_count'], 5)
         self.assertTrue(self.output.is_file())
 
     def test_written_json_is_valid_and_deterministic(self):
@@ -402,7 +426,7 @@ class TestBuildOurData(unittest.TestCase):
                          'independent_acceptance', 'owner_acceptance', 'step3_status',
                          'step1', 'books', 'nodes', 'placements', 'claims', 'mention_index',
                          'tables', 'figures', 'conflicts', 'omissions', 'gaps', 'validation',
-                         'evidence_sha256', 'counts'}
+                         'evidence_sha256', 'counts', 'restore_evidence'}
         self.assertTrue(expected_keys.issubset(set(data.keys())))
         self.assertEqual(data['acceptance_status'], 'PENDING_M4_REVIEW')
         self.assertEqual(data['is_accepted'], False)
@@ -417,7 +441,10 @@ class TestBuildOurData(unittest.TestCase):
             'total_conflicts': 0,
             'total_omissions': 2,
             'total_placements': 5,
+            'topic_accounting': {'node-beta': 4},
+            'book_accounting': {'test-book-1': 5},
         })
+        self.assertEqual(len(data['restore_evidence']), 5)
         second = self.work / 'second.json'
         build_ourdata(FIXTURE_PASSAGES, FIXTURE_SKELETON, FIXTURE_ACCEPTANCE, second)
         # generated_at is wall-clock time; determinism applies to everything else.

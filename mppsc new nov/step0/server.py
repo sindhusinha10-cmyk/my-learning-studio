@@ -22,7 +22,7 @@ from email.policy import default as email_policy
 import importlib.util
 import io
 import shutil
-from worker import atomic_json, capabilities, now
+from worker import atomic_json, capabilities, now, sha, reconcile_leases
 from validation_runner import ENCRYPTED_BOOK_IDS
 from free_model_router import (
     route_free_check,
@@ -465,6 +465,27 @@ def safe_markdown(path):
     return real
 
 
+def safe_markdown_in_roots(path, roots):
+    """Resolve a candidate MD path within authorized roots or REPO. Symlinks, non-files and runtime storage are refused."""
+    try:
+        if path.is_symlink() or not path.is_file():
+            return None
+        real = path.resolve()
+    except OSError:
+        return None
+    if real.suffix.lower() != '.md' or real.is_relative_to(RUNTIME):
+        return None
+    if real.is_relative_to(REPO):
+        return real
+    for root in roots:
+        try:
+            if real.is_relative_to(Path(root).resolve()):
+                return real
+        except (OSError, ValueError):
+            continue
+    return None
+
+
 def resolve_report_html(reports_dir, report_id='', step=''):
     """Map a report id or step to its Allure HTML path, including subject scoped reports."""
     reports_dir = Path(reports_dir)
@@ -682,23 +703,40 @@ def discover_preconverted(books, roots=()):
             continue
 
     def add(path, kind):
-        real = safe_markdown(path)
+        if kind == 'same-stem':
+            real = safe_markdown_in_roots(path, roots)
+        else:
+            real = safe_markdown(path)
         if real is None:
             return
-        relative = real.relative_to(REPO).as_posix()
+        book = None
+        if kind == 'same-stem':
+            pdf_key = str(real.with_suffix('.pdf').resolve()).lower()
+            book = pdf_to_book.get(pdf_key)
+        if book and book.get('relative_path'):
+            # Use book's relative_path with .md extension for consistency
+            relative = Path(book['relative_path']).with_suffix('.md').as_posix()
+        elif real.is_relative_to(REPO):
+            relative = real.relative_to(REPO).as_posix()
+        else:
+            relative = real.as_posix()
         if relative in entries:
             return
         try:
             size = real.stat().st_size
+            md_sha = sha(real)
         except OSError:
             return
-        book = owners.get(str(real.with_suffix('.pdf')).lower()) if kind == 'same-stem' else None
         entries[relative] = dict(relative_path=relative, path=str(real), bytes=size, kind=kind,
-                                 book_id=book['id'] if book else None, title=book['title'] if book else real.stem)
+                                 book_id=book['id'] if book else None, title=book['title'] if book else real.stem,
+                                 md_sha256=md_sha)
 
     pdfs = {}
+    pdf_to_book = {}
     for book in owners.values():
-        pdfs[str(Path(book['path']).resolve()).lower()] = Path(book['path'])
+        pdf_path = Path(book['path']).resolve()
+        pdfs[str(pdf_path).lower()] = pdf_path
+        pdf_to_book[str(pdf_path).lower()] = book
     for root in roots:
         try:
             if not Path(root).is_dir():
@@ -709,7 +747,10 @@ def discover_preconverted(books, roots=()):
                 for filename in filenames:
                     path = Path(dirpath) / filename
                     if path.suffix.lower() == '.pdf' and not path.is_symlink():
-                        pdfs[str(path.resolve()).lower()] = path
+                        resolved = path.resolve()
+                        pdfs[str(resolved).lower()] = resolved
+                        # Also map by stem for same-stem MD lookup
+                        pdf_to_book[str(resolved).lower()] = owners.get(str(resolved).lower())
         except OSError:
             continue
     for pdf in pdfs.values():
@@ -948,6 +989,19 @@ class Store:
         self._vault_lock = Lock()
         self._vault_secrets = {}
         self._vault_unlocked = False
+        
+        # Reconcile fenced leases on restart: scan for stale leases, mark INTERRUPTED
+        stale_leases = reconcile_leases(self.storage)
+        for book_id, job_id in stale_leases:
+            for jid, job in self.jobs.items():
+                if job.get('book_id') == book_id and job.get('id') == job_id:
+                    run_dir = Path(job.get('run_dir', ''))
+                    if run_dir.is_dir():
+                        state = self.read(run_dir / 'state.json', {})
+                        state.update(status='INTERRUPTED', phase='Lease lost on restart; another job may have claimed this book', md_ready=False, finished_at=now())
+                        atomic_json(run_dir / 'state.json', state)
+                    job['status'] = 'INTERRUPTED'
+        
         for job in self.jobs.values():
             state = self.read(Path(job['run_dir']) / 'state.json', {})
             if state.get('md_ready') or (Path(job['run_dir']) / 'book.md').is_file():
@@ -961,6 +1015,63 @@ class Store:
         atomic_json(self.storage / 'jobs.json', self.jobs)
         self.thread = Thread(target=self.scheduler, daemon=True)
         self.thread.start()
+
+    def _stale_age_seconds(self, job):
+        """Seconds since job creation; None while its worker process is still alive."""
+        proc = self.processes.get(job.get('id'))
+        if proc is not None and proc.poll() is None:
+            return None
+        created = job.get('created_at')
+        if not created:
+            return None
+        try:
+            created_dt = datetime.fromisoformat(created)
+            if created_dt.tzinfo is None:
+                created_dt = created_dt.replace(tzinfo=timezone.utc)
+        except (ValueError, TypeError):
+            return None
+        return (datetime.now(timezone.utc) - created_dt).total_seconds()
+
+    def _mark_job_interrupted(self, job, phase):
+        """Mark one job INTERRUPTED: persist run state, drop its lease, refresh jobs.json."""
+        jid = job['id']
+        run = Path(job.get('run_dir', ''))
+        state = self.read(run / 'state.json', {}) if run else {}
+        state.update(id=jid, book_id=job.get('book_id'), status='INTERRUPTED', phase=phase, md_ready=False, finished_at=now())
+        if run:
+            try:
+                atomic_json(run / 'state.json', state)
+            except OSError:
+                pass
+        book_id = job.get('book_id')
+        if book_id:
+            lease_file = Path(self.storage) / 'leases' / f'{book_id}.json'
+            try:
+                if lease_file.is_file():
+                    lease_file.unlink()
+            except OSError:
+                pass
+        job['status'] = 'INTERRUPTED'
+        self._snapshot_cache = None
+        atomic_json(self.storage / 'jobs.json', self.jobs)
+
+    def _reconcile_stale_leases(self):
+        """Scan jobs.json for RUNNING/QUEUED jobs whose worker process is dead,
+        mark them INTERRUPTED, and clean up leases. Returns count of recovered jobs."""
+        recovered = 0
+        with self.lock:
+            for job in list(self.jobs.values()):
+                status = job.get('status')
+                if status not in ('RUNNING', 'QUEUED'):
+                    continue
+                age = self._stale_age_seconds(job)
+                if age is None:
+                    continue
+                if status == 'QUEUED' and age <= 300:
+                    continue
+                self._mark_job_interrupted(job, 'Worker process is no longer alive; lease recovered')
+                recovered += 1
+        return recovered
 
     @staticmethod
     def read(path, default):
@@ -1053,6 +1164,15 @@ class Store:
                 observed = self.read(Path(j['run_dir']) / 'state.json', {}).get('status')
                 if observed in TERMINAL:
                     j['status'] = observed
+        # Lease fence: recover a stale non-terminal job for this book before queueing a new one.
+        # A job is stale when its worker is dead and it has been idle over 5 minutes.
+        for j in list(self.jobs.values()):
+            if j['book_id'] != book_id or j['status'] in TERMINAL:
+                continue
+            age = self._stale_age_seconds(j)
+            if age is None or age <= 300:
+                continue
+            self._mark_job_interrupted(j, 'Stale lease fenced; previous job idle over 5 minutes')
         if any(j['book_id'] == book_id and j['status'] not in TERMINAL for j in self.jobs.values()):
             raise ValueError('This book already has an active or queued job')
         source = Path(book['path']).resolve()
@@ -1072,9 +1192,30 @@ class Store:
             candidates = [p for p in runs_root.iterdir() if p.is_dir() and p != run]
             candidates.sort(key=lambda p: p.stat().st_mtime, reverse=True)
             prior_runs = [str(p) for p in candidates[:8]]
+        
+        # Generate idempotency key for convert requests (source_hash + config_hash)
+        idempotency_key = None
+        if action == 'convert':
+            source_hash = sha(source)
+            config_for_hash = {
+                'engine': engine,
+                'language': language,
+                'workers': workers,
+                'action': action,
+            }
+            import hashlib, json
+            config_hash = hashlib.sha256(json.dumps(config_for_hash, sort_keys=True).encode('utf-8')).hexdigest()
+            idempotency_key = f'{source_hash}:{config_hash}'
+        
+        # Content-addressed reuse: reuse a prior completed job whose MD artifact still verifies
+        if idempotency_key:
+            reused = self._content_addressed_reuse(book_id, idempotency_key, source_hash)
+            if reused:
+                return reused
+
         job = dict(id=job_id, book_id=book_id, action=action, status='QUEUED', engine=engine, language=language, workers=workers,
                    source=book['path'], source_stat=book['source_stat'], run_dir=str(run), storage=str(self.storage), created_at=now(),
-                   reuse_ocr_runs=prior_runs)
+                   reuse_ocr_runs=prior_runs, idempotency_key=idempotency_key)
         atomic_json(run / 'config.json', job)
         atomic_json(run / 'state.json', {**job, 'phase': 'Waiting for a free book worker', 'md_ready': False})
         self.jobs[job_id] = job
@@ -1083,6 +1224,23 @@ class Store:
         atomic_json(self.storage / 'jobs.json', self.jobs)
         atomic_json(self.storage / 'catalog.json', self.catalog)
         return job_id
+
+    def _content_addressed_reuse(self, book_id, idempotency_key, source_hash):
+        """Return a reuse dict for a prior completed job whose MD artifact still verifies, else None."""
+        for job in self.jobs.values():
+            if job.get('book_id') != book_id or job.get('idempotency_key') != idempotency_key:
+                continue
+            run_dir = Path(job.get('run_dir', ''))
+            state = self.read(run_dir / 'state.json', {})
+            if state.get('status') != 'COMPLETED' or not state.get('md_ready'):
+                continue
+            if state.get('md_sha256') and state.get('source_sha256') == source_hash:
+                return dict(id=job['id'], book_id=job['book_id'], status=state.get('status'),
+                            action=job['action'], engine=job['engine'], language=job['language'],
+                            workers=job['workers'], run_dir=job['run_dir'], source=job['source'],
+                            source_stat=job['source_stat'], created_at=job['created_at'],
+                            idempotency_key=job['idempotency_key'], reuse=True)
+        return None
 
     def batch_start(self, book_ids, action, engine, language, workers):
         with self.lock:
@@ -1478,7 +1636,7 @@ class Store:
                 latest = bj[-1] if bj else None
                 inspected = next((j for j in reversed(bj) if j.get('inspection') and j['id'] in valid_ids), None)
                 b_status = per_book.get(book['id'], {})
-                books.append({k: book[k] for k in ['id', 'title', 'relative_path', 'bytes', 'language', 'missing']} |
+                books.append({k: book[k] for k in ['id', 'title', 'relative_path', 'bytes', 'language', 'missing', 'root']} |
                              dict(latest=latest, md=md, inspected=inspected if not source_changed else None, missing=source_missing or book['missing'], source_changed=source_changed,
                                   prior_md_stale=any(j.get('md_ready') for j in bj) and not md, linked_md=linked.get(book['id']),
                                   validation=b_status.get('validation'), testing=b_status.get('testing')))
@@ -1992,6 +2150,72 @@ def build_handler(store):
                 return self.output(200, snap)
             if url.path == '/api/tools':
                 return self.output(200, capabilities() | {'password_protected': bool(password), 'offline': True})
+            if url.path == '/api/converter/status':
+                # GET /api/converter/status - Return converter engine inventory and failure states
+                caps = capabilities()
+                # Map authorized roots from catalog
+                with store.lock:
+                    catalog_books = list(store.catalog.values())
+                roots = {}
+                for book in catalog_books:
+                    root = book.get('root')
+                    if root:
+                        root_str = str(root)
+                        if root_str not in roots:
+                            roots[root_str] = {'books': 0, 'missing': 0, 'offline': False}
+                        roots[root_str]['books'] += 1
+                        if book.get('missing'):
+                            roots[root_str]['missing'] += 1
+                # Check for offline roots
+                import os
+                for root_path in list(roots.keys()):
+                    try:
+                        os.stat(root_path)
+                    except OSError:
+                        roots[root_path]['offline'] = True
+                # Existing transcript aliases with hashes
+                preconverted = store._preconverted_locked()
+                transcript_aliases = []
+                for entry in preconverted:
+                    if entry.get('book_id'):
+                        transcript_aliases.append({
+                            'book_id': entry['book_id'],
+                            'relative_path': entry['relative_path'],
+                            'md_sha256': entry.get('md_sha256', ''),
+                            'kind': entry.get('kind', ''),
+                            'bytes': entry.get('bytes', 0)
+                        })
+                # Failure states
+                failure_states = {
+                    'ROOT_OFFLINE': any(r['offline'] for r in roots.values()),
+                    'BLOCKED_ENCRYPTED': False,
+                    'OCR_UNAVAILABLE': not (caps.get('tesseract') or caps.get('rapidocr')),
+                    'PARTIAL_HINDI': False
+                }
+                # Check for encrypted books
+                for book in catalog_books:
+                    try:
+                        import logging
+                        from pypdf import PdfReader
+                        logging.getLogger('pypdf').setLevel(logging.ERROR)
+                        reader = PdfReader(book['path'])
+                        if reader.is_encrypted and not reader.decrypt(''):
+                            failure_states['BLOCKED_ENCRYPTED'] = True
+                            break
+                    except Exception:
+                        pass
+                return self.output(200, {
+                    'converters': {
+                        'native': {k: caps.get(k) for k in ['pypdf', 'pdfium', 'pymupdf', 'pymupdf4llm', 'pdfplumber']},
+                        'ocr': {k: caps.get(k) for k in ['tesseract', 'rapidocr']},
+                        'tesseract_path': caps.get('tesseract_path', ''),
+                        'tesseract_languages': caps.get('tesseract_languages', []),
+                        'framework_errors': caps.get('framework_errors', {})
+                    },
+                    'authorized_roots': roots,
+                    'transcript_aliases': transcript_aliases,
+                    'failure_states': failure_states
+                })
             if url.path == '/api/book-pdf':
                 args = parse_qs(url.query)
                 try:
@@ -2649,6 +2873,9 @@ def build_handler(store):
                         res['scan'] = store.scan()
                     return self.output(200 if res.get('ok') else 400, res)
 
+                if post_url.path == '/api/step0/reconcile-leases':
+                    recovered = store._reconcile_stale_leases()
+                    return self.output(200, {'ok': True, 'recovered': recovered})
                 if self.path in ('/api/intake/suggest-subject', '/api/intake/assign'):
                     json_limit = 16777216
                 elif self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports'):
@@ -4267,6 +4494,72 @@ def build_handler(store):
                         return self.output(400, {'error': str(e)})
                     except Exception as e:
                         return self.output(500, {'error': 'IDE dispatch failed: ' + str(e)})
+                if self.path == '/api/converter/status':
+                    # GET /api/converter/status - Return converter engine inventory and failure states
+                    caps = capabilities()
+                    # Map authorized roots from catalog
+                    with store.lock:
+                        catalog_books = list(store.catalog.values())
+                    roots = {}
+                    for book in catalog_books:
+                        root = book.get('root')
+                        if root:
+                            root_str = str(root)
+                            if root_str not in roots:
+                                roots[root_str] = {'books': 0, 'missing': 0, 'offline': False}
+                            roots[root_str]['books'] += 1
+                            if book.get('missing'):
+                                roots[root_str]['missing'] += 1
+                    # Check for offline roots (simulated by attempting stat)
+                    import os
+                    for root_info in roots.values():
+                        try:
+                            os.stat(list(roots.keys())[list(roots.values()).index(root_info)])
+                        except OSError:
+                            root_info['offline'] = True
+                    # Existing transcript aliases with hashes
+                    preconverted = store._preconverted_locked()
+                    transcript_aliases = []
+                    for entry in preconverted:
+                        if entry.get('book_id'):
+                            transcript_aliases.append({
+                                'book_id': entry['book_id'],
+                                'relative_path': entry['relative_path'],
+                                'md_sha256': entry.get('md_sha256', ''),
+                                'kind': entry.get('kind', ''),
+                                'bytes': entry.get('bytes', 0)
+                            })
+                    # Failure states
+                    failure_states = {
+                        'ROOT_OFFLINE': any(r['offline'] for r in roots.values()),
+                        'BLOCKED_ENCRYPTED': False,  # Would need per-book check
+                        'OCR_UNAVAILABLE': not (caps.get('tesseract') or caps.get('rapidocr')),
+                        'PARTIAL_HINDI': False  # Would need per-page analysis
+                    }
+                    # Check for encrypted books
+                    for book in catalog_books:
+                        try:
+                            import logging
+                            from pypdf import PdfReader
+                            logging.getLogger('pypdf').setLevel(logging.ERROR)
+                            reader = PdfReader(book['path'])
+                            if reader.is_encrypted and not reader.decrypt(''):
+                                failure_states['BLOCKED_ENCRYPTED'] = True
+                                break
+                        except Exception:
+                            pass
+                    return self.output(200, {
+                        'converters': {
+                            'native': {k: caps.get(k) for k in ['pypdf', 'pdfium', 'pymupdf', 'pymupdf4llm', 'pdfplumber']},
+                            'ocr': {k: caps.get(k) for k in ['tesseract', 'rapidocr']},
+                            'tesseract_path': caps.get('tesseract_path', ''),
+                            'tesseract_languages': caps.get('tesseract_languages', []),
+                            'framework_errors': caps.get('framework_errors', {})
+                        },
+                        'authorized_roots': roots,
+                        'transcript_aliases': transcript_aliases,
+                        'failure_states': failure_states
+                    })
                 return self.output(404, {'error': 'Not found'})
             except (ValueError, OSError, TypeError) as e:
                 return self.output(400, {'error': str(e)})

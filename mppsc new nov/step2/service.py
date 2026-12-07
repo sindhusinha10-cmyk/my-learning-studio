@@ -320,6 +320,27 @@ class Step2Service:
                 except Exception:
                     pass
 
+    # ---------- promotion check ----------
+    def _promotion_check(self, book_id=None) -> tuple[bool, str]:
+        """Verify the exact Step 1 TOC revision is Owner-approved.
+
+        Looks for accepted TOC revisions under runtime/step1/accepted/<revision>/acceptance.json.
+        Promotion is impossible until at least one revision carries
+        acceptance_status == ACCEPTED_M4 and is_accepted_toc is True.
+        Returns (True, '') when an Owner-approved revision exists,
+        (False, reason) otherwise.
+        """
+        accepted_dir = self.root / 'runtime' / 'step1' / 'accepted'
+        if not accepted_dir.is_dir():
+            return (False, 'STEP1_TOC_REVISION_NOT_APPROVED: no accepted TOC revisions found')
+        for path in sorted(accepted_dir.glob('*/acceptance.json')):
+            data = read_json_file(path, None)
+            if (isinstance(data, dict)
+                    and data.get('acceptance_status') == ACCEPTED_STATUS
+                    and data.get('is_accepted_toc') is True):
+                return (True, '')
+        return (False, 'STEP1_TOC_REVISION_NOT_APPROVED: no Owner-approved TOC revision found')
+
     def _require_gate(self, book_id=None) -> None:
         ok, reason = self.check_gate(book_id)
         if not ok:
@@ -718,6 +739,9 @@ class Step2Service:
         """
         self._validate_book_id(book_id)
         self._require_gate(book_id)
+        ok, reason = self._promotion_check(book_id)
+        if not ok:
+            raise GateError(reason or 'STEP1_TOC_REVISION_NOT_APPROVED')
         if not self._lock.acquire(blocking=False):
             raise BusyError('A build or export is already running. Wait for it to finish.')
         try:
@@ -776,6 +800,20 @@ class Step2Service:
 
             write_passages_jsonl(passages, book_dir / 'passages.jsonl')
             verified, recon_sha256 = verify_reconstruction(passages, book_md)
+
+            # Immutable backup of original text before placement.
+            # Written once per book-md hash; never overwritten.
+            backup_dir = book_dir / 'backup'
+            backup_dir.mkdir(parents=True, exist_ok=True)
+            book_bytes = book_md.read_bytes()
+            book_sha = sha256_bytes(book_bytes)
+            backup_path = backup_dir / ('book.md.' + book_sha + '.bak')
+            if not backup_path.is_file():
+                atomic_write_bytes(backup_path, book_bytes)
+            state.update(dict(
+                backup_book_md_sha256=book_sha,
+                backup_path=str(backup_path),
+            ))
 
             build_result = build_ourdata(passages, load_skeleton(station_dir), acceptance, book_dir / OUR_DATA_FILE)
 

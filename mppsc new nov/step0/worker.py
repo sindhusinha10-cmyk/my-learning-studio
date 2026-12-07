@@ -14,6 +14,11 @@ reconcile_book_state() records a COMPLETED book status only from existing,
 checksum verified evidence (a completed run state plus book.md, or an explicit
 Markdown artifact). It preserves the historical status of failed jobs and
 never claims a fresh worker run for an external artifact.
+
+Fenced leases: one active attempt per book. Lease file at
+<storage>/leases/<book_id>.json contains {pid, job_id, started_at, hostname}.
+Kill injection: STEP0_KILL_AT env var controls simulated failure at boundaries
+(temp_write, rename, db_commit, response). Idempotency keys for convert requests.
 """
 import argparse
 from collections import Counter
@@ -23,6 +28,8 @@ import hashlib
 import importlib.util
 import json
 import os
+import platform
+import socket
 from pathlib import Path
 import re
 import shutil
@@ -81,12 +88,272 @@ def atomic_json(path, data):
             time.sleep(0.03)
 
 
+def _kill_injection_point(label):
+    """Simulate a kill at a publication boundary for testing.
+    Controlled by STEP0_KILL_AT env var: temp_write, rename, db_commit, response.
+    """
+    kill_at = os.environ.get('STEP0_KILL_AT', '').strip().lower()
+    if kill_at and kill_at == label:
+        raise RuntimeError(f'KILL_INJECTION at {label}')
+
+
+def _lease_path(storage, book_id):
+    return Path(storage) / 'leases' / f'{book_id}.json'
+
+
+def create_lease(storage, book_id, job_id):
+    """Create a fenced lease for one book. Returns True if acquired, False if held by another active job."""
+    lease_file = _lease_path(storage, book_id)
+    lease_file.parent.mkdir(parents=True, exist_ok=True)
+    if lease_file.is_file():
+        try:
+            existing = json.loads(lease_file.read_text(encoding='utf-8'))
+            existing_pid = existing.get('pid')
+            if existing_pid and _pid_is_alive(existing_pid):
+                return False
+        except (OSError, json.JSONDecodeError):
+            pass
+    lease_data = dict(
+        book_id=book_id,
+        job_id=job_id,
+        pid=os.getpid(),
+        started_at=now(),
+        hostname=socket.gethostname(),
+    )
+    atomic_json(lease_file, lease_data)
+    return True
+
+
+def check_lease(storage, book_id, job_id):
+    """Verify this job still holds the lease. Returns True if valid, False if stolen/expired."""
+    lease_file = _lease_path(storage, book_id)
+    if not lease_file.is_file():
+        return False
+    try:
+        existing = json.loads(lease_file.read_text(encoding='utf-8'))
+        return existing.get('job_id') == job_id and existing.get('pid') == os.getpid()
+    except (OSError, json.JSONDecodeError):
+        return False
+
+
+def release_lease(storage, book_id, job_id):
+    """Release the lease if we own it."""
+    lease_file = _lease_path(storage, book_id)
+    if not lease_file.is_file():
+        return
+    try:
+        existing = json.loads(lease_file.read_text(encoding='utf-8'))
+        if existing.get('job_id') == job_id and existing.get('pid') == os.getpid():
+            lease_file.unlink()
+    except (OSError, json.JSONDecodeError):
+        pass
+
+
+def _pid_is_alive(pid):
+    """Check if a PID is still running. Cross-platform best effort."""
+    try:
+        if os.name == 'posix':
+            os.kill(pid, 0)
+            return True
+        else:
+            import ctypes
+            kernel32 = ctypes.windll.kernel32
+            handle = kernel32.OpenProcess(0x100000, False, pid)  # SYNCHRONIZE
+            if handle:
+                kernel32.CloseHandle(handle)
+                return True
+            return False
+    except (OSError, ProcessLookupError, AttributeError):
+        return False
+
+
+def reconcile_leases(storage):
+    """Scan for stale leases on restart. Returns list of (book_id, job_id) for leases to interrupt."""
+    lease_dir = Path(storage) / 'leases'
+    if not lease_dir.is_dir():
+        return []
+    stale = []
+    for lease_file in lease_dir.glob('*.json'):
+        try:
+            data = json.loads(lease_file.read_text(encoding='utf-8'))
+            book_id = data.get('book_id')
+            job_id = data.get('job_id')
+            pid = data.get('pid')
+            if book_id and job_id and pid and not _pid_is_alive(pid):
+                stale.append((book_id, job_id))
+                lease_file.unlink()
+        except (OSError, json.JSONDecodeError):
+            continue
+    return stale
+
+
 def sha(path):
     h = hashlib.sha256()
     with Path(path).open('rb') as f:
         for chunk in iter(lambda: f.read(1024 * 1024), b''):
             h.update(chunk)
     return h.hexdigest()
+
+
+def content_addressed_store(storage, md_bytes, source_hash, config_hash):
+    """Store MD artifact content-addressed by SHA-256.
+    
+    Returns (stored_path, md_sha256, reused, conflict).
+    - stored_path: Path where the artifact was stored (or already exists)
+    - md_sha256: SHA-256 of the MD content
+    - reused: True if identical content already existed
+    - conflict: True if same size but different content (new version created)
+    """
+    storage = Path(storage)
+    content_hash = hashlib.sha256(md_bytes).hexdigest()
+    content_dir = storage / 'content' / content_hash[:2] / content_hash[2:4]
+    content_dir.mkdir(parents=True, exist_ok=True)
+    content_file = content_dir / f'{content_hash}.md'
+    
+    if content_file.is_file():
+        existing_bytes = content_file.read_bytes()
+        if len(existing_bytes) == len(md_bytes):
+            if existing_bytes == md_bytes:
+                return str(content_file), content_hash, True, False
+            else:
+                # Same size, different content - conflict, create new version
+                version = 1
+                while True:
+                    versioned_file = content_dir / f'{content_hash}.v{version}.md'
+                    if not versioned_file.is_file():
+                        break
+                    version += 1
+                temp = versioned_file.with_name(versioned_file.name + '.tmp')
+                temp.write_bytes(md_bytes)
+                os.replace(temp, versioned_file)
+                return str(versioned_file), content_hash, False, True
+        else:
+            # Different size - normal new content
+            temp = content_file.with_name(content_file.name + '.tmp')
+            temp.write_bytes(md_bytes)
+            os.replace(temp, content_file)
+            return str(content_file), content_hash, False, False
+    else:
+        # New content
+        temp = content_file.with_name(content_file.name + '.tmp')
+        temp.write_bytes(md_bytes)
+        os.replace(temp, content_file)
+        return str(content_file), content_hash, False, False
+
+
+def page_ledger(pages, source_hash, printed_labels=None):
+    """Build page ledger from inspection pages data.
+    
+    Returns dict with ledger array and metadata for pages.json.
+    Each ledger entry: {sheet, status, printed_label, char_count, word_count, issues[]}
+    """
+    if printed_labels is None:
+        printed_labels = {}
+    
+    ledger = []
+    for p in pages:
+        sheet = p.get('page')
+        route = p.get('route', 'UNKNOWN')
+        native_chars = p.get('native_chars', 0) or 0
+        text = ''
+        if route in ('NATIVE', 'MIXED', 'OCR', 'BLANK_CANDIDATE'):
+            # Text would be in the native/ocr directories; we only have char count here
+            text = 'x' * native_chars  # placeholder for word count estimation
+        word_count = len(text.split()) if text else 0
+        
+        issues = []
+        if route == 'ERROR':
+            issues.append('PAGE_INSPECTION_FAILED')
+        if route == 'MIXED':
+            issues.append('MIXED_PAGE_REVIEW')
+        if route == 'BLANK_CANDIDATE':
+            issues.append('BLANK_CANDIDATE_REVIEW')
+        if p.get('flags'):
+            issues.extend(p['flags'])
+        
+        status_map = {
+            'NATIVE': 'NATIVE_TEXT',
+            'MIXED': 'MIXED_NATIVE_OCR',
+            'OCR': 'OCR_ONLY',
+            'BLANK_CANDIDATE': 'BLANK_CANDIDATE',
+            'ERROR': 'ERROR',
+        }
+        status = status_map.get(route, 'UNKNOWN')
+        
+        ledger.append({
+            'sheet': sheet,
+            'status': status,
+            'printed_label': printed_labels.get(sheet),
+            'char_count': native_chars,
+            'word_count': word_count,
+            'issues': issues,
+        })
+    
+    return {
+        'source_sha256': source_hash,
+        'ledger': ledger,
+        'total_sheets': len(ledger),
+        'printed_labels_known': sum(1 for v in printed_labels.values() if v is not None),
+    }
+
+
+def reuse_check(storage, source_hash, config_hash):
+    """Check if an existing MD artifact can be reused.
+    
+    Returns (can_reuse, existing_md_path, existing_md_sha256, existing_run_dir) or (False, None, None, None).
+    Matches on source_hash + config_hash combination.
+    """
+    storage = Path(storage)
+    reuse_index = storage / 'reuse_index.json'
+    
+    if not reuse_index.is_file():
+        return False, None, None, None
+    
+    try:
+        index = json.loads(reuse_index.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError):
+        return False, None, None, None
+    
+    key = f'{source_hash}:{config_hash}'
+    if key in index:
+        entry = index[key]
+        md_path = entry.get('md_path')
+        md_sha256 = entry.get('md_sha256')
+        run_dir = entry.get('run_dir')
+        if md_path and Path(md_path).is_file():
+            # Verify the stored MD still matches
+            if sha(Path(md_path)) == md_sha256:
+                return True, md_path, md_sha256, run_dir
+    
+    return False, None, None, None
+
+
+def update_reuse_index(storage, source_hash, config_hash, md_path, md_sha256, run_dir=None):
+    """Update the reuse index with a new source_hash:config_hash -> MD mapping."""
+    storage = Path(storage)
+    reuse_index = storage / 'reuse_index.json'
+    
+    if reuse_index.is_file():
+        try:
+            index = json.loads(reuse_index.read_text(encoding='utf-8'))
+        except (OSError, json.JSONDecodeError):
+            index = {}
+    else:
+        index = {}
+    
+    key = f'{source_hash}:{config_hash}'
+    entry = {
+        'md_path': str(md_path),
+        'md_sha256': md_sha256,
+        'source_sha256': source_hash,
+        'config_hash': config_hash,
+        'indexed_at': now(),
+    }
+    if run_dir:
+        entry['run_dir'] = str(run_dir)
+    index[key] = entry
+    
+    atomic_json(reuse_index, index)
 
 
 def tesseract_binary():
@@ -890,16 +1157,39 @@ def execute(config, ocr_runner=None):
     ocr_runner is an optional injected page OCR callable used by unit tests. It
     receives the same arguments as ocr_page. Production leaves it None so OCR
     pages run in separate worker processes with page level parallelism.
+
+    Idempotency: config may contain 'idempotency_key' for convert requests.
+    Fenced lease: one active attempt per book via lease file in storage/leases/.
     """
+    import shutil
     run = Path(config['run_dir'])
     run.mkdir(parents=True, exist_ok=True)
-    state = dict(id=config['id'], book_id=config['book_id'], action=config['action'], status='RUNNING',
+    book_id = config['book_id']
+    job_id = config['id']
+    storage = config['storage']
+
+    # Fenced lease: acquire or fail if another active job holds it
+    if not create_lease(storage, book_id, job_id):
+        raise RuntimeError(f'Book {book_id} already has an active job (lease held by another process)')
+
+    # Idempotency key for convert requests (stored in state for audit)
+    idempotency_key = config.get('idempotency_key')
+    if idempotency_key:
+        state_idempotency = dict(idempotency_key=idempotency_key)
+    else:
+        state_idempotency = {}
+
+    state = dict(id=job_id, book_id=book_id, action=config['action'], status='RUNNING',
                  phase='Starting Python worker', pid=os.getpid(), started_at=now(), pages=[], pages_done=0,
-                 md_ready=False, backup_verified=False, capabilities=capabilities())
+                 md_ready=False, backup_verified=False, capabilities=capabilities(), **state_idempotency)
     def update(**values):
         state.update(values)
         atomic_json(run / 'state.json', state)
     try:
+        # Verify we still hold the lease before proceeding
+        if not check_lease(storage, book_id, job_id):
+            raise RuntimeError('Lease lost; another job claimed this book')
+
         source = Path(config['source'])
         if not source.exists():
             raise RuntimeError('Source PDF is missing. Rescan the authorized roots.')
@@ -909,6 +1199,66 @@ def execute(config, ocr_runner=None):
         update(phase='Hashing original PDF')
         source_hash = sha(source)
         update(source_sha256=source_hash)
+        _kill_injection_point('temp_write')
+        
+        # Compute config hash for reuse checking
+        config_for_hash = {
+            'engine': config.get('engine', 'auto'),
+            'language': config.get('language', 'eng'),
+            'workers': config.get('workers', 2),
+            'action': config.get('action', 'convert'),
+        }
+        config_hash = hashlib.sha256(json.dumps(config_for_hash, sort_keys=True).encode('utf-8')).hexdigest()
+        update(config_hash=config_hash)
+        
+        # Reuse check for convert action
+        if config['action'] == 'convert':
+            reused, existing_md_path, existing_md_sha, existing_run_dir = reuse_check(Path(config['storage']), source_hash, config_hash)
+            if reused:
+                # Copy existing MD to this run
+                import shutil
+                md_dest = run / 'book.md'
+                shutil.copyfile(existing_md_path, md_dest)
+                if sha(md_dest) != existing_md_sha:
+                    raise RuntimeError('Reused markdown checksum verification failed.')
+                md_backup = run / 'book.backup.md'
+                shutil.copyfile(md_dest, md_backup)
+                if sha(md_backup) != existing_md_sha:
+                    raise RuntimeError('Reused markdown backup verification failed.')
+                # Read existing run's state and pages.json for full state reproduction
+                if existing_run_dir:
+                    existing_run = Path(existing_run_dir)
+                else:
+                    existing_run = Path(existing_md_path).parent
+                existing_state = _read_json_file(existing_run / 'state.json', {})
+                existing_pages = _read_json_file(existing_run / 'pages.json', {})
+                ledger_data = existing_pages.get('ledger') or existing_pages.get('pages') or []
+                atomic_json(run / 'pages.json', dict(source_sha256=source_hash, ledger=ledger_data, reused=True))
+                # Reproduce key state fields from existing run
+                update_fields = dict(
+                    md_file='book.md', md_sha256=existing_md_sha, md_backup_file='book.backup.md',
+                    md_backup_verified=True, md_ready=True, status='COMPLETED', reused=True,
+                    phase='Reused existing markdown artifact', finished_at=now(),
+                )
+                # Copy pass data from existing run, updating ocr_pass to reflect markdown reuse
+                for key in ('native_pass', 'inspection', 'page_workers', 'figures', 'figures_skipped'):
+                    if key in existing_state:
+                        update_fields[key] = existing_state[key]
+                # Update ocr_pass to show all OCR pages were reused via markdown reuse
+                if 'ocr_pass' in existing_state:
+                    ocr_pass = dict(existing_state['ocr_pass'])
+                    required = ocr_pass.get('required', [])
+                    ocr_pass.update({
+                        'reused_count': len(required),
+                        'fresh_count': 0,
+                        'skipped_reason': 'Full markdown artifact reused',
+                    })
+                    update_fields['ocr_pass'] = ocr_pass
+                update(**update_fields)
+                release_lease(storage, book_id, job_id)
+                _kill_injection_point('response')
+                return
+        
         # Conversion always reads a verified immutable backup snapshot.
         if config['action'] == 'convert':
             update(phase='Creating and verifying backup')
@@ -916,6 +1266,7 @@ def execute(config, ocr_runner=None):
             update(backup_verified=True, backup_ref=str(snapshot.relative_to(Path(config['storage']))), backup_sha256=sha(snapshot))
         else:
             snapshot = source
+        _kill_injection_point('rename')
         pages = inspect_pdf(snapshot, run, update, workers=config.get('workers', 2))
         if sha(source) != source_hash:
             raise RuntimeError('Original PDF changed during inspection. Result is stale; rescan and retry.')
@@ -923,6 +1274,7 @@ def execute(config, ocr_runner=None):
         summary = dict(total=len(pages), native=counts['NATIVE'], mixed=counts['MIXED'], ocr=counts['OCR'], blank=counts['BLANK_CANDIDATE'], errors=counts['ERROR'],
                        pages_with_images=sum(bool(p['image_objects']) for p in pages))
         atomic_json(run / 'pages.json', dict(source_sha256=source_hash, pages=pages, quality='INSPECTION_HEURISTICS_NOT_FIDELITY_ACCEPTANCE'))
+        _kill_injection_point('db_commit')
         update(pages=pages, inspection=summary, pages_done=len(pages))
         passes = two_pass_summary(pages)
         update(native_pass=passes['native_pass'], ocr_pass=passes['ocr_pass'])
@@ -931,6 +1283,8 @@ def execute(config, ocr_runner=None):
                    ocr_pass={**passes['ocr_pass'],
                              'skipped_reason': 'Inspection only; no OCR pass requested for this job.'},
                    finished_at=now())
+            release_lease(storage, book_id, job_id)
+            _kill_injection_point('response')
             return
         layout = {}
         if config['engine'] in ('pymupdf4llm', 'pdfplumber'):
@@ -987,6 +1341,9 @@ def execute(config, ocr_runner=None):
             prior_runs = [p for p in (config.get('reuse_ocr_runs') or []) if Path(p).is_dir()]
             fresh = []
             for i in ocr_required:
+                # Verify lease before each OCR page
+                if not check_lease(storage, book_id, job_id):
+                    raise RuntimeError('Lease lost during OCR; another job claimed this book')
                 reused = reuse_ocr_page(prior_runs, i, engine, config['language'], run)
                 if reused:
                     page_results.append(reused)
@@ -1015,6 +1372,9 @@ def execute(config, ocr_runner=None):
             if fresh:
                 if ocr_runner is not None:
                     for i in fresh:
+                        # Verify lease before each fresh OCR page
+                        if not check_lease(storage, book_id, job_id):
+                            raise RuntimeError('Lease lost during OCR; another job claimed this book')
                         try:
                             result = ocr_runner(str(snapshot), i, engine, config['language'], str(page_dir), i in figure_pages)
                         except Exception as error:
@@ -1028,6 +1388,9 @@ def execute(config, ocr_runner=None):
                     with ProcessPoolExecutor(max_workers=config['workers']) as pool:
                         futures = {pool.submit(ocr_page, str(snapshot), i, engine, config['language'], str(page_dir), i in figure_pages): i for i in fresh}
                         for future in as_completed(futures):
+                            # Verify lease before collecting each result
+                            if not check_lease(storage, book_id, job_id):
+                                raise RuntimeError('Lease lost during OCR; another job claimed this book')
                             try:
                                 result = future.result()
                             except Exception as e:
@@ -1062,6 +1425,7 @@ def execute(config, ocr_runner=None):
                                            ai_explanation='SEPARATE_UNVERIFIED_STAGE_NOT_MERGED',
                                            ai_image_tag='[AI_IMAGE_EXPLANATION_UNVERIFIED]',
                                            note='Page renders for review only. AI explanation is never merged silently into raw text.'))
+        _kill_injection_point('db_commit')
         update(figures=figures, figures_skipped=figures_skipped)
         # Always retain partial evidence; incomplete output is never final book.md.
         chunks = [f'# {source.stem}', '', 'Status: GENERATED_UNREVIEWED' if not errors else 'Status: PARTIAL_INCOMPLETE',
@@ -1082,13 +1446,48 @@ def execute(config, ocr_runner=None):
         shutil.copyfile(md, md_backup)
         if sha(md_backup) != md_hash:
             raise RuntimeError('Markdown backup verification failed.')
-        atomic_json(run / 'pages.json', dict(source_sha256=source_hash, pages=pages, ocr_results=page_results,
-                                           printed_labels='UNKNOWN', quality='NOT_INDEPENDENTLY_REVIEWED'))
+        
+        # Build page ledger with sheet markers, printed labels, char/word counts
+        printed_labels = {p.get('page'): p.get('printed_label') for p in pages if p.get('printed_label')}
+        ledger_data = page_ledger(pages, source_hash, printed_labels)
+        
+        # Content-addressed storage for MD artifact (only for successful convert)
+        stored_path = None
+        conflict = False
+        if config['action'] == 'convert' and not errors:
+            md_bytes = md.read_bytes()
+            stored_path, content_md_sha, reused, conflict = content_addressed_store(
+                Path(config['storage']), md_bytes, source_hash, config_hash)
+            # Verify content hash matches
+            if content_md_sha != md_hash:
+                raise RuntimeError('Content-addressed store hash mismatch.')
+            # Update reuse index
+            update_reuse_index(Path(config['storage']), source_hash, config_hash, stored_path, md_hash, run_dir=str(run))
+        
+        # Write pages.json with ledger
+        pages_json_data = dict(
+            source_sha256=source_hash,
+            pages=pages,
+            ocr_results=page_results,
+            ledger=ledger_data['ledger'],
+            printed_labels_known=ledger_data['printed_labels_known'],
+            total_sheets=ledger_data['total_sheets'],
+            quality='NOT_INDEPENDENTLY_REVIEWED',
+            content_addressed=bool(stored_path),
+            conflict=conflict,
+        )
+        atomic_json(run / 'pages.json', pages_json_data)
+        _kill_injection_point('db_commit')
+        
         update(md_file=md.name, md_sha256=md_hash, md_backup_file=md_backup.name, md_backup_verified=True,
                errors=errors, md_ready=not errors, status='ERROR' if errors else 'COMPLETED',
                phase='Incomplete: inspect page errors and partial output' if errors else 'Markdown generated; review required',
-               error='One or more pages remain unresolved; partial output preserved.' if errors else None, finished_at=now())
+               error='One or more pages remain unresolved; partial output preserved.' if errors else None,
+               content_stored=bool(stored_path), content_conflict=conflict, finished_at=now())
+        release_lease(storage, book_id, job_id)
+        _kill_injection_point('response')
     except Exception as e:
+        release_lease(storage, book_id, job_id)
         update(status='ERROR', phase='Stopped with error', error=str(e), finished_at=now(), traceback=traceback.format_exc()[-6000:])
 
 

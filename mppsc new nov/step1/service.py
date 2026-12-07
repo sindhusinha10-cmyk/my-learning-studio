@@ -2082,6 +2082,435 @@ class Step1Service:
         atomic_json(handoff_dir / 'acceptance.json', handoff)
         return handoff
 
+    # ========== Stage Reviews: Book Reconciliation (T004-02) ==========
+
+    # Canonical list of 36 required Modern History books for full-corpus fidelity.
+    # Derived from the Candidate MH TOC Skeleton source references and syllabus scope.
+    # Each entry: {id, title, edition, required_for, notes}
+    # Titles use normalized form matching catalog (lowercase, collapse punctuation/whitespace).
+    MODERN_HISTORY_REQUIRED_BOOKS = (
+        # Core comprehensive histories (4)
+        {'id': 'SRC-MOD-01', 'title': 'Spectrum Modern India 2020 Edition', 'edition': '2020',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19', 'MH-20'],
+         'notes': 'Primary modern history reference'},
+        {'id': 'SRC-MOD-02', 'title': 'Spectrum Brief History of Modern India Rajiv Ahir', 'edition': '2017',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19', 'MH-20'],
+         'notes': 'Earlier edition cross-reference'},
+        {'id': 'SRC-MOD-03', 'title': 'Ishita Banerjee Dube History of Modern India', 'edition': '2015',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18'],
+         'notes': 'Academic historiography'},
+        {'id': 'SRC-MOD-04', 'title': 'B L Grover A New Look at Modern Indian History', 'edition': '2018',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-20'],
+         'notes': 'Classic reference; OCR pending'},
+
+        # NCERT textbooks (3)
+        {'id': 'SRC-MOD-05', 'title': 'NCERT Class 12 History Part3 Modern', 'edition': '2020',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-06', 'MH-07', 'MH-12', 'MH-13', 'MH-14', 'MH-18'],
+         'notes': 'Official textbook'},
+        {'id': 'SRC-MOD-06', 'title': 'Tamil Nadu Board Class 12 History Modern', 'edition': '2019',
+         'required_for': ['MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-09', 'MH-10', 'MH-11', 'MH-12', 'MH-13', 'MH-18'],
+         'notes': 'State board perspective'},
+        {'id': 'SRC-MOD-07', 'title': 'Udaan Modern History 2021', 'edition': '2021',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-05', 'MH-06', 'MH-09', 'MH-10', 'MH-11', 'MH-12', 'MH-13', 'MH-14',
+                          'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19'],
+         'notes': 'Coaching compilation'},
+
+        # Supplement series (11) - titles match catalog exactly after normalization
+        {'id': 'SRC-MOD-08', 'title': '1 ModernHistorySlides 1', 'edition': '2022',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19', 'MH-20'],
+         'notes': 'Slide deck; OCR pending'},
+        {'id': 'SRC-MOD-09', 'title': '2 ModernHistory Syllabus 1', 'edition': '2023',
+         'required_for': ['MH-01', 'MH-17'],
+         'notes': 'Coaching outline; not official commission syllabus'},
+        {'id': 'SRC-MOD-10', 'title': '3 Governors1773 1828infographic', 'edition': '2022',
+         'required_for': ['MH-04'],
+         'notes': 'Infographic; OCR pending'},
+        {'id': 'SRC-MOD-11', 'title': '4 GGofIndia1833 1856infographics', 'edition': '2022',
+         'required_for': ['MH-04'],
+         'notes': 'Infographic; OCR pending'},
+        {'id': 'SRC-MOD-12', 'title': '5 Viceroys1856 1948infographics', 'edition': '2022',
+         'required_for': ['MH-07'],
+         'notes': 'Infographic; OCR pending'},
+        {'id': 'SRC-MOD-13', 'title': '6 ModernHistory EuropeanExpansionbefore1857supM 1', 'edition': '2022',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04'],
+         'notes': 'Supplement; OCR pending'},
+        {'id': 'SRC-MOD-14', 'title': '7 ModeratePhase1858 1905', 'edition': '2022',
+         'required_for': ['MH-09', 'MH-10'],
+         'notes': 'Supplement'},
+        {'id': 'SRC-MOD-15', 'title': '8 ModernHistory 1905 1918supM', 'edition': '2022',
+         'required_for': ['MH-10', 'MH-11'],
+         'notes': 'Supplement; OCR pending'},
+        {'id': 'SRC-MOD-16', 'title': '9 ModernHistory 1918 27supM', 'edition': '2022',
+         'required_for': ['MH-11', 'MH-12'],
+         'notes': 'Supplement; OCR pending'},
+        {'id': 'SRC-MOD-17', 'title': '10 ModernHistory 1927 35supM', 'edition': '2022',
+         'required_for': ['MH-12', 'MH-13', 'MH-14'],
+         'notes': 'Supplement; OCR pending'},
+        {'id': 'SRC-MOD-18', 'title': '11 ModernHistory 1935 47supM', 'edition': '2022',
+         'required_for': ['MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18'],
+         'notes': 'Supplement; OCR pending'},
+
+        # Topic-specific sources (5)
+        {'id': 'SRC-MOD-19', 'title': '12 NewspapersandJournals', 'edition': '2022',
+         'required_for': ['MH-19'],
+         'notes': 'Chart PDF; OCR pending'},
+        {'id': 'SRC-MOD-20', 'title': '13 Reformers', 'edition': '2022',
+         'required_for': ['MH-08'],
+         'notes': 'Topic-specific'},
+        {'id': 'SRC-MOD-21', 'title': '14 TheRevoltof1857', 'edition': '2022',
+         'required_for': ['MH-06'],
+         'notes': 'Topic-specific'},
+        {'id': 'SRC-MOD-22', 'title': '15 TribalandPeasantsRevolt', 'edition': '2022',
+         'required_for': ['MH-05', 'MH-15', 'MH-20'],
+         'notes': 'Topic-specific; OCR pending'},
+        {'id': 'SRC-MOD-23', 'title': 'Modern History 10000 MCQs', 'edition': '2023',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19', 'MH-20'],
+         'notes': 'Question bank; not narrative source'},
+
+        # Additional reference works (5)
+        {'id': 'SRC-MOD-24', 'title': 'Spectrum Revision Notes Ch1 to Ch38', 'edition': '2020',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19', 'MH-20'],
+         'notes': 'Revision notes duplicate of Spectrum 2020'},
+        {'id': 'SRC-MOD-25', 'title': 'Spectrum Short Notes', 'edition': '2020',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19', 'MH-20'],
+         'notes': 'Short notes duplicate of Spectrum 2020'},
+        {'id': 'SRC-MOD-26', 'title': 'Vision 2021 Modern History', 'edition': '2021',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19', 'MH-20'],
+         'notes': 'Encrypted; NEEDS_AUTHORIZED_COPY'},
+        {'id': 'SRC-MOD-27', 'title': 'Krishna Reddy Indian History Comprehensive', 'edition': '2018',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19', 'MH-20'],
+         'notes': 'General history; not modern-specific'},
+        {'id': 'SRC-MOD-28', 'title': 'MCQs Based on History NCERTs', 'edition': '2022',
+         'required_for': ['MH-01', 'MH-02', 'MH-03', 'MH-04', 'MH-05', 'MH-06', 'MH-07', 'MH-08', 'MH-09', 'MH-10',
+                          'MH-11', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-17', 'MH-18', 'MH-19', 'MH-20'],
+         'notes': 'Question bank'},
+
+        # MP Regional sources (8) - BLOCKED_MISSING_CORPUS
+        {'id': 'SRC-MP-01', 'title': 'MP GK History Resource', 'edition': 'N/A',
+         'required_for': ['MH-02', 'MH-05', 'MH-06', 'MH-09', 'MH-12', 'MH-13', 'MH-14', 'MH-15', 'MH-16', 'MH-18', 'MH-20'],
+         'notes': 'BLOCKED_MISSING_CORPUS: history/resource/mp_gk/ absent'},
+        {'id': 'SRC-MP-02', 'title': 'MP Gazetteer Colonial Period', 'edition': 'N/A',
+         'required_for': ['MH-02', 'MH-04', 'MH-06', 'MH-14', 'MH-18', 'MH-20'],
+         'notes': 'BLOCKED_MISSING_CORPUS'},
+        {'id': 'SRC-MP-03', 'title': 'MP Gazetteer 1857 Centers', 'edition': 'N/A',
+         'required_for': ['MH-06'],
+         'notes': 'BLOCKED_MISSING_CORPUS'},
+        {'id': 'SRC-MP-04', 'title': 'MP Tribal and Regional Freedom Fighters', 'edition': 'N/A',
+         'required_for': ['MH-05', 'MH-15', 'MH-20'],
+         'notes': 'BLOCKED_MISSING_CORPUS'},
+        {'id': 'SRC-MP-05', 'title': 'MP Early Resistance Kunwar Chain Singh', 'edition': 'N/A',
+         'required_for': ['MH-05'],
+         'notes': 'BLOCKED_MISSING_CORPUS'},
+        {'id': 'SRC-MP-06', 'title': 'MP Flag Satyagraha 1923', 'edition': 'N/A',
+         'required_for': ['MH-12'],
+         'notes': 'BLOCKED_MISSING_CORPUS'},
+        {'id': 'SRC-MP-07', 'title': 'MP Jungle Satyagraha 1930', 'edition': 'N/A',
+         'required_for': ['MH-13'],
+         'notes': 'BLOCKED_MISSING_CORPUS'},
+        {'id': 'SRC-MP-08', 'title': 'MP Bhopal Merger 1949', 'edition': 'N/A',
+         'required_for': ['MH-18', 'MH-20'],
+         'notes': 'BLOCKED_MISSING_CORPUS'},
+    )
+
+    NOISE_TOKENS = ('unlocked', 'z library', 'z-lib', 'z lib', '1lib', 'pdf', 'ocr')
+
+    @staticmethod
+    def _normalize_title(title: str) -> str:
+        """Normalize a title for comparison: lowercase, collapse whitespace, strip punctuation."""
+        import re
+        if not title:
+            return ''
+        text = str(title).lower().strip()
+        text = re.sub(r'[_\-\.]+', ' ', text)
+        text = re.sub(r'[^a-z0-9 ]+', ' ', text)
+        text = re.sub(r'\s+', ' ', text)
+        return text.strip()
+
+    @staticmethod
+    def _base_title_key(text: str) -> str:
+        """Title key with noise tokens removed (unlocked, z-library, etc.)."""
+        import re
+        if not text:
+            return ''
+        raw = str(text).lower().replace('_', ' ').replace('-', ' ')
+        cleaned = re.sub(r'[^a-z0-9 ]+', ' ', raw)
+        words = [word for word in cleaned.split() if word not in Step1Service.NOISE_TOKENS]
+        return ' '.join(words)
+
+    @staticmethod
+    def _is_empty_or_hindi_title(title: str) -> bool:
+        """Check if title is empty or appears to be Hindi/non-Latin script."""
+        if not title or not title.strip():
+            return True
+        normalized = title.strip()
+        # Check for empty after normalization
+        if not normalized:
+            return True
+        # Check for Hindi/Devanagari script presence (common Hindi titles in catalog)
+        # Simple heuristic: if title contains Devanagari characters
+        import re
+        if re.search(r'[\u0900-\u097F]', normalized):
+            return True
+        return False
+
+    def _evidence_rank(self, book_id, catalog_title, md_entry):
+        """Rank one catalog candidate: usable title, then COMPLETED + converted, then book_id.
+
+        Deterministic tie-break so duplicate editions are never silently collapsed.
+        """
+        return (
+            0 if not self._is_empty_or_hindi_title(catalog_title) else 1,
+            0 if str(md_entry.get('md_status') or '').upper() == 'COMPLETED' else 1,
+            0 if bool(md_entry.get('md_ready') and md_entry.get('md_path')) else 1,
+            str(book_id),
+        )
+
+    def _catalog_title_indexes(self, catalog):
+        """Index catalog books by normalized title and base title key.
+
+        Returns (by_title, by_base): each maps a normalized key to a list of
+        (book_id, book) pairs. More than one pair for one key is a duplicate
+        edition and is flagged, never guessed away.
+        """
+        by_title = {}
+        by_base = {}
+        for book_id, book in (catalog or {}).items():
+            if not isinstance(book, dict):
+                continue
+            norm = self._normalize_title(book.get('title') or '')
+            base = self._base_title_key(book.get('title') or '')
+            if norm:
+                by_title.setdefault(norm, []).append((str(book_id), book))
+            if base:
+                by_base.setdefault(base, []).append((str(book_id), book))
+        return by_title, by_base
+
+    def reconcile_books(self, required_book_ids=None) -> Dict[str, Any]:
+        """Reconcile required Modern History books against the catalog and runs.
+
+        required_book_ids: required book ids from MODERN_HISTORY_REQUIRED_BOOKS.
+            When None, all 36 required Modern History book ids are reconciled.
+
+        Each required book is matched to the catalog by normalized title. More
+        than one catalog candidate is a duplicate edition (flagged, never
+        silently collapsed). Linked run directories that resolve to neither a
+        catalog book_id nor a unique catalog title surface as 'unresolved'
+        through get_unresolved_runs(); they are never bound by fuzzy matching.
+        Empty or Hindi titles are excluded. Partial coverage is never labeled
+        full-corpus fidelity.
+        """
+        if required_book_ids is None:
+            required_book_ids = [str(item['id']) for item in self.MODERN_HISTORY_REQUIRED_BOOKS]
+        seen_ids = set()
+        required_book_ids = [
+            str(item) for item in (required_book_ids or [])
+            if str(item).strip() and not (str(item) in seen_ids or seen_ids.add(str(item)))
+        ]
+
+        catalog = getattr(self.store, 'catalog', {}) or {}
+        index = load_book_md_index()
+        md_books = {str(b.get('book_id')): b for b in (index.get('books') or []) if isinstance(b, dict)}
+
+        toc_book_ids = set()
+        toc = read_json(self.root / 'toc.json', {})
+        raw_books = toc.get('books') if isinstance(toc, dict) else None
+        if isinstance(raw_books, dict):
+            raw_books = list(raw_books.values())
+        for book in raw_books or []:
+            if isinstance(book, dict) and book.get('book_id'):
+                toc_book_ids.add(str(book.get('book_id')))
+
+        by_title, by_base = self._catalog_title_indexes(catalog)
+        unresolved_runs = self.get_unresolved_runs()
+        unresolved_by_title = {}
+        unresolved_by_base = {}
+        for run in unresolved_runs:
+            norm = self._normalize_title(run.get('observed_title') or '')
+            base = self._base_title_key(run.get('observed_title') or '')
+            if norm:
+                unresolved_by_title.setdefault(norm, []).append(run)
+            if base:
+                unresolved_by_base.setdefault(base, []).append(run)
+
+        required_map = {str(item['id']): item for item in self.MODERN_HISTORY_REQUIRED_BOOKS}
+
+        details = []
+        for req_id in required_book_ids:
+            spec = required_map.get(req_id)
+            entry = {
+                'book_id': req_id,
+                'title': str(spec.get('title') or '') if spec is not None else '',
+                'catalog_book_id': None,
+                'catalog_title': None,
+                'status': 'excluded',
+                'reason': '',
+                'duplicate_edition': False,
+                'empty_or_hindi_title': False,
+                'converted': False,
+                'fidelity_reviewed': False,
+                'used_in_toc': False,
+            }
+            if spec is None:
+                entry['reason'] = 'Not in required Modern History list'
+                details.append(entry)
+                continue
+
+            req_title = str(spec.get('title') or '')
+            if self._is_empty_or_hindi_title(req_title):
+                entry['empty_or_hindi_title'] = True
+                entry['status'] = 'excluded'
+                entry['reason'] = 'Empty or Hindi title'
+                details.append(entry)
+                continue
+
+            req_norm = self._normalize_title(req_title)
+            req_base = self._base_title_key(req_title)
+            candidates = list(by_title.get(req_norm, []))
+            seen = {candidate[0] for candidate in candidates}
+            for candidate in by_base.get(req_base, []):
+                if candidate[0] not in seen:
+                    candidates.append(candidate)
+                    seen.add(candidate[0])
+
+            if not candidates:
+                hit = unresolved_by_title.get(req_norm) or unresolved_by_base.get(req_base)
+                if hit:
+                    entry['status'] = 'unresolved'
+                    entry['reason'] = ('Linked run directory observed with title '
+                                       + str(hit[0].get('observed_title') or '')
+                                       + '; not bound to a catalog book_id, refusing fuzzy auto-binding')
+                elif str(spec.get('notes', '')).startswith('BLOCKED_MISSING_CORPUS'):
+                    entry['status'] = 'excluded'
+                    entry['reason'] = 'BLOCKED_MISSING_CORPUS'
+                else:
+                    entry['status'] = 'excluded'
+                    entry['reason'] = 'Not in catalog'
+                details.append(entry)
+                continue
+
+            entry['duplicate_edition'] = len(candidates) > 1
+            candidates.sort(key=lambda candidate: self._evidence_rank(
+                candidate[0], str(candidate[1].get('title') or ''),
+                md_books.get(candidate[0], {}) or {}))
+            book_id, book = candidates[0]
+            entry['catalog_book_id'] = book_id
+            entry['catalog_title'] = str(book.get('title') or '')
+
+            if self._is_empty_or_hindi_title(entry['catalog_title']):
+                entry['empty_or_hindi_title'] = True
+                entry['status'] = 'excluded'
+                entry['reason'] = 'Empty or Hindi title'
+                details.append(entry)
+                continue
+
+            md_entry = md_books.get(book_id, {}) or {}
+            entry['converted'] = bool(md_entry.get('md_ready') and md_entry.get('md_path'))
+            entry['fidelity_reviewed'] = str(md_entry.get('md_status') or '').upper() == 'COMPLETED'
+            entry['used_in_toc'] = book_id in toc_book_ids
+
+            if entry['used_in_toc']:
+                entry['status'] = 'used'
+            elif entry['fidelity_reviewed']:
+                entry['status'] = 'fidelity-reviewed'
+            elif entry['converted']:
+                entry['status'] = 'converted'
+            else:
+                entry['status'] = 'available'
+
+            details.append(entry)
+
+        required_count = len(details)
+        available_count = sum(1 for entry in details
+                            if entry['status'] in ('available', 'converted', 'fidelity-reviewed', 'used'))
+        converted_count = sum(1 for entry in details if entry['converted'])
+        fidelity_count = sum(1 for entry in details if entry['fidelity_reviewed'])
+        used_count = sum(1 for entry in details if entry['used_in_toc'])
+        excluded_count = sum(1 for entry in details if entry['status'] == 'excluded')
+        unresolved_count = sum(1 for entry in details if entry['status'] == 'unresolved')
+        duplicate_count = sum(1 for entry in details if entry['duplicate_edition'])
+        empty_hindi_count = sum(1 for entry in details if entry['empty_or_hindi_title'])
+
+        full_corpus_achieved = bool(required_count and available_count == required_count)
+
+        metric_warnings = []
+        if not full_corpus_achieved:
+            metric_warnings.append(
+                'Catalog coverage ' + str(available_count) + '/' + str(required_count)
+                + ' required books; full-corpus fidelity requires every required book matched'
+            )
+        if converted_count < available_count:
+            metric_warnings.append(
+                'Conversion ' + str(converted_count) + '/' + str(available_count)
+                + ' matched books have book.md'
+            )
+        if fidelity_count < converted_count:
+            metric_warnings.append(
+                'Fidelity review ' + str(fidelity_count) + '/' + str(converted_count)
+                + ' converted books are COMPLETED'
+            )
+        if used_count < fidelity_count:
+            metric_warnings.append(
+                'TOC use ' + str(used_count) + '/' + str(fidelity_count)
+                + ' fidelity-reviewed books are used in the TOC'
+            )
+
+        report = {
+            'schema_version': 'step1.reconcile.v1',
+            'generated_at': utc_now(),
+            'subject': 'Modern History',
+            'required_count': required_count,
+            'available_count': available_count,
+            'converted_count': converted_count,
+            'fidelity_reviewed_count': fidelity_count,
+            'used_count': used_count,
+            'excluded_count': excluded_count,
+            'unresolved_count': unresolved_count,
+            'duplicate_edition_count': duplicate_count,
+            'empty_hindi_title_count': empty_hindi_count,
+            'full_corpus_achieved': full_corpus_achieved,
+            'metric_warnings': metric_warnings,
+            'details': details,
+        }
+
+        # Persist beside this service's artifacts
+        self.root.mkdir(parents=True, exist_ok=True)
+        atomic_json(self.root / 'book_reconciliation.json', report)
+        return report
+
+    def get_unresolved_runs(self) -> List[Dict[str, str]]:
+        """Scan runtime/step0/runs/ for directories not resolved to catalog book_ids.
+
+        Returns [{run_dir, observed_title, reason}] for each unresolved linked
+        run directory. Directories are never bound by fuzzy matching and no
+        private source paths are disclosed beyond the run directory itself.
+        """
+        runs_dir = self._runs_dir()
+        if runs_dir is None:
+            runs_dir = PROJECT / 'runtime' / 'step0' / 'runs'
+        catalog = getattr(self.store, 'catalog', {}) or {}
+        try:
+            _, unresolved = discover_linked_runs(runs_dir, catalog)
+        except OSError:
+            unresolved = []
+        out = []
+        for entry in unresolved or []:
+            out.append({
+                'run_dir': str(entry.get('run_dir') or ''),
+                'observed_title': str(entry.get('title') or ''),
+                'reason': str(entry.get('reason') or ''),
+            })
+        return out
+
     def get_acceptance_status(self) -> Dict[str, Any]:
         """Get current Step 1 acceptance status for gating."""
         Session, _, ConsolidatedToc, Step1Acceptance, _ = _get_db_models()
