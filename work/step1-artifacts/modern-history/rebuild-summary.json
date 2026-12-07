@@ -1,6 +1,6 @@
 {
   "acceptance_status": "PENDING_M4_REVIEW",
-  "built_at": "2026-12-07T08:20:11Z",
+  "built_at": "2026-12-07T08:25:38Z",
   "c1_verdicts": {
     "BLOCKED": 1,
     "PASS": 10,
@@ -11,8 +11,8 @@
     "built_without_pages_json": 0,
     "catalog_books_total": 206,
     "coverage_nodes": 118,
-    "coverage_nodes_total": 146,
-    "gaps_in_skeleton": 8,
+    "coverage_nodes_total": 156,
+    "gaps_in_skeleton": 18,
     "gaps_in_toc": 8,
     "inventory_books_discovered_total": 183,
     "inventory_by_discovery": {
@@ -24,14 +24,15 @@
     "modern_history_defined": 36,
     "modern_history_without_md_on_host": 11,
     "skeleton_kind_split": {
+      "CURRENT_AFFAIRS_SLOT": 10,
       "GAP_CANDIDATE": 8,
       "LEGACY_REFERENCE": 20,
       "SOURCE_DERIVED": 118
     },
-    "skeleton_nodes": 146,
+    "skeleton_nodes": 156,
     "skeleton_status_split": {
       "COVERED": 118,
-      "GAP": 8,
+      "GAP": 18,
       "LEGACY_REFERENCE": 20
     },
     "toc_books": 25,
@@ -66,10 +67,10 @@
     "skeleton.json": true,
     "toc.json": true
   },
-  "skeleton_sha256": "83022de76b768b4ec3121e9eca3ce1bd847e449390e2f75289291cf3fc316dad",
+  "skeleton_sha256": "890c307f72751b1f8d41866e0d1ae4b84c4aadd638697e959288370ad916cc2a",
   "testing_status": "PASSED",
-  "toc_sha256": "a0ca8f79d39fc4af5cb684c2eee67b6f5e909b1947320c8314a9d7709bb91ea7",
+  "toc_sha256": "aeb26ee2c90de902e7e5bb89740384f9cf8792b70c0267222ef0303ae997fc70",
   "validation_checks": 7,
-  "validation_checks_passed": 6,
+  "validation_checks_passed": 5,
   "validation_status": "FAILED"
 }

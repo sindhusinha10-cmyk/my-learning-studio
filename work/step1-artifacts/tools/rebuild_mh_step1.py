@@ -39,6 +39,8 @@ def main():
     parser.add_argument('--out', default=str(WORK / 'step1-artifacts' / 'modern-history'))
     parser.add_argument('--skip-unittest-run', action='store_true',
                         help='skip the embedded pytest fan-out when the caller runs pytest itself')
+    parser.add_argument('--current-affairs', default=None,
+                        help='candidate slots JSON merged as GAP nodes before export')
     args = parser.parse_args()
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -65,6 +67,17 @@ def main():
     state = svc.build(book_ids=built_ids, include_ai=False)
     toc = json.loads((runtime / 'step1' / 'toc.json').read_text(encoding='utf-8'))
     skel = json.loads((runtime / 'step1' / 'skeleton.json').read_text(encoding='utf-8'))
+    candidate_report = None
+    if args.current_affairs:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from merge_current_affairs import inject as inject_candidates
+        candidates = json.loads(Path(args.current_affairs).read_text(encoding='utf-8-sig'))
+        skel, candidate_report = inject_candidates(skel, candidates.get('proposals') or [],
+                                                  toc.get('books') or [], toc)
+        (runtime / 'step1' / 'skeleton.json').write_text(
+            json.dumps(skel, ensure_ascii=False, indent=1), encoding='utf-8')
+        print('CANDIDATES', json.dumps({'added': len(candidate_report['added']),
+                                        'skipped': len(candidate_report['skipped'])}))
 
     export_packet = svc.export()
     validation = svc.validate()
