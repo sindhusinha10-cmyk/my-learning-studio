@@ -61,10 +61,40 @@ class PipelineRunner:
         self.steps: List[Dict[str, Any]] = []
 
     # ---- sub-step execution helpers ------------------------------------
+    def _guard(self, result: Any) -> Any:
+        """Credibility gate: refuse a PASS that the report itself contradicts.
+
+        A validator that claims ok=True while its own detail discloses a ratio
+        below the configured minimum is not a pass. This is the mechanism that
+        would have caught the 1.1% coverage reported as PASS on 2026-12-07.
+        """
+        try:
+            import sys
+            if str(PROJECT) not in sys.path:
+                sys.path.insert(0, str(PROJECT))
+            if str(PROJECT / "step1") not in sys.path:
+                sys.path.insert(0, str(PROJECT / "step1"))
+            from step1 import validator_guard
+        except Exception:  # noqa: BLE001
+            return result
+        try:
+            validator_guard.assert_ratio_checks_real(result)
+        except validator_guard.ValidatorGuardError as exc:
+            if isinstance(result, dict):
+                guarded = dict(result)
+                guarded["ok"] = False
+                guarded["guard_failure"] = str(exc)
+                checks = list(guarded.get("checks") or [])
+                checks.append({"check": "validator_credibility", "ok": False, "detail": str(exc)})
+                guarded["checks"] = checks
+                return guarded
+            return {"ok": False, "guard_failure": str(exc)}
+        return result
+
     def _run_substep(self, step_no: int, name: str, fn, *args, **kwargs) -> Dict[str, Any]:
         started = _now()
         try:
-            result = fn(*args, **kwargs)
+            result = self._guard(fn(*args, **kwargs))
             status = "PASS" if _report_ok(result) else "FAIL"
         except Exception as exc:  # noqa: BLE001 - pipeline records any failure
             result = {"ok": False, "error": str(exc)}

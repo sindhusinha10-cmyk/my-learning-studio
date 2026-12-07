@@ -14,6 +14,12 @@ REPO = PROJECT.parent
 RUNTIME_STEP1 = PROJECT / 'runtime' / 'step1'
 LEGACY_CANDIDATE = REPO / 'data' / 'modern-history' / 'CANDIDATE-MH-TOC-SKELETON-01.json'
 PACKET_FILES = ('manifest.json', 'skeleton.json', 'coverage.md', 'GAPS.md')
+# Real Step 1 gates. A skeleton that maps almost nothing to source pages cannot
+# be accepted: every later step would teach from unsourced nodes. These were
+# previously hardcoded 'ok': True, which let 117/10277 nodes (1.1% coverage) be
+# reported as a PASS. They are now enforced.
+COVERAGE_MIN_PCT = 90.0
+GAP_SHARE_MAX_PCT = 10.0
 
 try:
     from step0.book_index_loader import load_book_md_index
@@ -760,25 +766,42 @@ class Step1Service:
         else:
             checks.append({'check': 'p0_blockers', 'ok': True, 'detail': 'No P0 encrypted blockers'})
 
-        # Check 5: Gap coverage
+        # Check 5: Gap coverage. Gaps are DISCLOSED, not silently passed: a
+        # skeleton whose gap share is above the threshold is not acceptable for
+        # the Owner gate, so the check fails and names the ratio.
         gaps = skeleton.get('gaps') or []
         if isinstance(gaps, dict):
             gaps = list(gaps.values())
         gap_count = len(gaps) if isinstance(gaps, list) else 0
-        if gap_count > 0:
-            checks.append({'check': 'gap_coverage', 'ok': True, 'detail': f'{gap_count} skeleton gaps documented (not a validation failure)'})
+        cov_for_gap = skeleton.get('coverage') if isinstance(skeleton.get('coverage'), dict) else {}
+        gap_total = cov_for_gap.get('nodes_total') or 0
+        gap_pct = round((gap_count / gap_total) * 100, 1) if gap_total else 0.0
+        if gap_total and gap_pct > GAP_SHARE_MAX_PCT:
+            ok = False
+            checks.append({'check': 'gap_coverage', 'ok': False,
+                           'detail': f'{gap_count}/{gap_total} skeleton nodes are gaps ({gap_pct}%), above the {GAP_SHARE_MAX_PCT}% limit'})
         else:
-            checks.append({'check': 'gap_coverage', 'ok': True, 'detail': 'No skeleton gaps'})
+            checks.append({'check': 'gap_coverage', 'ok': True,
+                           'detail': f'{gap_count} skeleton gaps documented ({gap_pct}% of {gap_total})'})
 
-        # Check 6: Coverage map
+        # Check 6: Coverage map. This is a real gate: a skeleton that maps almost
+        # nothing to source pages cannot be accepted, because every later step
+        # would be teaching from unsourced nodes.
         coverage = skeleton.get('coverage') if isinstance(skeleton.get('coverage'), dict) else {}
         cov_nodes = coverage.get('nodes_covered', 0)
         cov_total = coverage.get('nodes_total', 0)
         if cov_total > 0:
             pct = round((cov_nodes / cov_total) * 100, 1)
-            checks.append({'check': 'coverage_map', 'ok': True, 'detail': f'Coverage: {cov_nodes}/{cov_total} nodes ({pct}%)'})
+            if pct < COVERAGE_MIN_PCT:
+                ok = False
+                checks.append({'check': 'coverage_map', 'ok': False,
+                               'detail': f'Coverage {cov_nodes}/{cov_total} nodes ({pct}%), below the {COVERAGE_MIN_PCT}% minimum'})
+            else:
+                checks.append({'check': 'coverage_map', 'ok': True,
+                               'detail': f'Coverage: {cov_nodes}/{cov_total} nodes ({pct}%)'})
         else:
-            checks.append({'check': 'coverage_map', 'ok': True, 'detail': 'Coverage map not populated'})
+            ok = False
+            checks.append({'check': 'coverage_map', 'ok': False, 'detail': 'Coverage map not populated'})
 
         # Check 7: Forbidden dashes
         skeleton_json = json.dumps(skeleton, ensure_ascii=False)
