@@ -6,7 +6,7 @@
   },
   "generated_at": "2026-12-07T05:11:08Z",
   "html_latest": "runtime/reports/subjects/polity/step1/latest.html",
-  "html_report": "20261207T051108Z_step1_implementation_27c4ef7e.html",
+  "html_report": "20261207T221517Z_step1_implementation_4eba8d76.html",
   "kind": "implementation",
   "ok": true,
   "report": {
@@ -47,7 +47,7 @@
       }
     ]
   },
-  "report_id": "20261207T051108Z_step1_implementation_27c4ef7e",
+  "report_id": "20261207T221517Z_step1_implementation_4eba8d76",
   "report_sha256": "b09320a772553c1cad8cd9576caf372f1af0926de377d9e394de8cf89c21b21a",
   "rollup_path": "runtime/step1/latest_step1_implementation.json",
   "schema_version": "step1.implementation.v1",

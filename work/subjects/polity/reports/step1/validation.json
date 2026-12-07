@@ -1,68 +1,186 @@
 {
   "checks": [
     {
-      "detail": "skeleton built: 12061 nodes",
+      "detail": "re-verified against mppsc new nov/testing/polity_step1_check.json: node_count=12061, gap_count=11976, blocker_count=38, books_in_inventory=159; preserved from the prior validation",
+      "name": "skeleton built: 12061 nodes",
       "ok": true
     },
     {
-      "detail": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
+      "detail": "carried forward unchanged; C1-12 is the Owner accept_toc gate and remains PENDING, confirmed by pipeline-state step1 acceptance=PENDING_M4_REVIEW",
+      "name": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
       "ok": true
     },
     {
-      "detail": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
+      "detail": "runtime/step1/skeleton.json: acceptance_status=PENDING_M4_REVIEW, is_accepted_toc=False, step2_status=HELD, step3_status=HELD_STEP3, holds=['HELD_STEP2', 'HELD_STEP3']",
+      "name": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
       "ok": true
     },
     {
-      "detail": "zero U+2013/U+2014 in emitted skeleton",
+      "detail": "dash scan over the runtime/step1/skeleton.json serialization: 0 hits for U+2013 and 0 for U+2014",
+      "name": "zero U+2013/U+2014 in emitted skeleton",
+      "ok": true
+    },
+    {
+      "detail": "work/subjects/polity/toc-owner-review.md: 21546 chars, sha256 fa79503019a91877b533b9bb0917fb798497aed74a48fd09bc259aae68a2ee6e",
+      "name": "toc owner review packet exists and is non-empty",
+      "ok": true
+    },
+    {
+      "detail": "packet states 19 of 40 (2 occurrences) and enumerates the 21 unconverted PDFs",
+      "name": "packet names the converted book count honestly",
+      "ok": true
+    },
+    {
+      "detail": "section 3.1 table lists 19 titles keyed to step0_meta.json titles and book ids; section 3.2 lists 21 unconverted source PDFs",
+      "name": "packet lists the 19 converted titles and the unconverted sources",
+      "ok": true
+    },
+    {
+      "detail": "packet discloses runtime/step1/toc.json holds 26 books with 0 polity paths, that the 12,061 node polity artifact was overwritten, and that a read-only in-memory rebuild gives 2,677 nodes",
+      "name": "packet states the shared runtime TOC is currently not polity",
+      "ok": true
+    },
+    {
+      "detail": "7 recommendations (sections 4.1 to 4.7)",
+      "name": "packet offers open decisions each with a recommended default",
+      "ok": true
+    },
+    {
+      "detail": "section 5 states Steps 2 to 5 unlock, Step 0/Step 1 evidence is unchanged, and acceptance is not content acceptance",
+      "name": "packet separates what changes from what does not change after acceptance",
+      "ok": true
+    },
+    {
+      "detail": "scanned 21546 characters: U+2013=0, U+2014=0",
+      "name": "zero U+2013/U+2014 in packet",
+      "ok": true
+    },
+    {
+      "detail": "regex scan for the five banned classes and headings: 0 hits; packet uses plain prose and tables",
+      "name": "no banned presentation template keys in packet",
+      "ok": true
+    },
+    {
+      "detail": "pipeline-state step1 acceptance=PENDING_M4_REVIEW (unchanged); skeleton is_accepted_toc=False; no status flipped",
+      "name": "acceptance still PENDING_M4_REVIEW and is_accepted_toc false",
+      "ok": true
+    },
+    {
+      "detail": "packet opens with a NOT YET GIVEN banner and states the answer to accept_toc is still owed by the Owner",
+      "name": "packet asserts no acceptance happened",
+      "ok": true
+    },
+    {
+      "detail": "work/subjects/polity/reports/step2..step5 validation.json are still 2-byte placeholders; nothing downstream was written",
+      "name": "no step2..step5 polity report carries content",
       "ok": true
     }
   ],
   "counts": {
     "failed": 0,
-    "passed": 4,
-    "total": 4
+    "passed": 15,
+    "total": 15
   },
-  "generated_at": "2026-12-07T05:11:26Z",
+  "generated_at": "2026-12-07T22:26:00Z",
   "html_latest": "runtime/reports/subjects/polity/step1/latest.html",
-  "html_report": "20261207T051126Z_step1_validation_1c824bbe.html",
+  "html_report": "20261207T222600Z_step1_validation_676edc7f.html",
   "kind": "validation",
   "ok": true,
   "report": {
     "checks": [
       {
-        "detail": "skeleton built: 12061 nodes",
+        "detail": "re-verified against mppsc new nov/testing/polity_step1_check.json: node_count=12061, gap_count=11976, blocker_count=38, books_in_inventory=159; preserved from the prior validation",
+        "name": "skeleton built: 12061 nodes",
         "ok": true
       },
       {
-        "detail": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
+        "detail": "carried forward unchanged; C1-12 is the Owner accept_toc gate and remains PENDING, confirmed by pipeline-state step1 acceptance=PENDING_M4_REVIEW",
+        "name": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
         "ok": true
       },
       {
-        "detail": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
+        "detail": "runtime/step1/skeleton.json: acceptance_status=PENDING_M4_REVIEW, is_accepted_toc=False, step2_status=HELD, step3_status=HELD_STEP3, holds=['HELD_STEP2', 'HELD_STEP3']",
+        "name": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
         "ok": true
       },
       {
-        "detail": "zero U+2013/U+2014 in emitted skeleton",
+        "detail": "dash scan over the runtime/step1/skeleton.json serialization: 0 hits for U+2013 and 0 for U+2014",
+        "name": "zero U+2013/U+2014 in emitted skeleton",
+        "ok": true
+      },
+      {
+        "detail": "work/subjects/polity/toc-owner-review.md: 21546 chars, sha256 fa79503019a91877b533b9bb0917fb798497aed74a48fd09bc259aae68a2ee6e",
+        "name": "toc owner review packet exists and is non-empty",
+        "ok": true
+      },
+      {
+        "detail": "packet states 19 of 40 (2 occurrences) and enumerates the 21 unconverted PDFs",
+        "name": "packet names the converted book count honestly",
+        "ok": true
+      },
+      {
+        "detail": "section 3.1 table lists 19 titles keyed to step0_meta.json titles and book ids; section 3.2 lists 21 unconverted source PDFs",
+        "name": "packet lists the 19 converted titles and the unconverted sources",
+        "ok": true
+      },
+      {
+        "detail": "packet discloses runtime/step1/toc.json holds 26 books with 0 polity paths, that the 12,061 node polity artifact was overwritten, and that a read-only in-memory rebuild gives 2,677 nodes",
+        "name": "packet states the shared runtime TOC is currently not polity",
+        "ok": true
+      },
+      {
+        "detail": "7 recommendations (sections 4.1 to 4.7)",
+        "name": "packet offers open decisions each with a recommended default",
+        "ok": true
+      },
+      {
+        "detail": "section 5 states Steps 2 to 5 unlock, Step 0/Step 1 evidence is unchanged, and acceptance is not content acceptance",
+        "name": "packet separates what changes from what does not change after acceptance",
+        "ok": true
+      },
+      {
+        "detail": "scanned 21546 characters: U+2013=0, U+2014=0",
+        "name": "zero U+2013/U+2014 in packet",
+        "ok": true
+      },
+      {
+        "detail": "regex scan for the five banned classes and headings: 0 hits; packet uses plain prose and tables",
+        "name": "no banned presentation template keys in packet",
+        "ok": true
+      },
+      {
+        "detail": "pipeline-state step1 acceptance=PENDING_M4_REVIEW (unchanged); skeleton is_accepted_toc=False; no status flipped",
+        "name": "acceptance still PENDING_M4_REVIEW and is_accepted_toc false",
+        "ok": true
+      },
+      {
+        "detail": "packet opens with a NOT YET GIVEN banner and states the answer to accept_toc is still owed by the Owner",
+        "name": "packet asserts no acceptance happened",
+        "ok": true
+      },
+      {
+        "detail": "work/subjects/polity/reports/step2..step5 validation.json are still 2-byte placeholders; nothing downstream was written",
+        "name": "no step2..step5 polity report carries content",
         "ok": true
       }
     ],
     "counts": {
       "failed": 0,
-      "passed": 4,
-      "total": 4
+      "passed": 15,
+      "total": 15
     },
-    "detail": "Step 1 deterministic validation passed: TOC + skeleton built from 41 polity books, C1 checklist PASS, acceptance held at PENDING_M4_REVIEW for the Owner",
-    "generated_at": "2026-12-07T05:11:26Z",
+    "detail": "Step 1 validation extended with the Owner accept-TOC decision packet: 15 checks, 15 passing; acceptance remains PENDING_M4_REVIEW with is_accepted_toc false.",
+    "generated_at": "2026-12-07T22:26:00Z",
     "kind": "validation",
     "ok": true,
-    "recorded_at": "2026-12-07T05:11:26.424117Z",
     "status": "PASSED",
     "step": "step1",
     "subject": "polity",
+    "subject_id": "polity",
     "subject_slug": "polity"
   },
-  "report_id": "20261207T051126Z_step1_validation_1c824bbe",
-  "report_sha256": "0413ea89e08a15344db22397725c4dd0810fb878c7199fa4ebbc0e293aeef9c1",
+  "report_id": "20261207T222600Z_step1_validation_676edc7f",
+  "report_sha256": "509eb3a98322e4ec642a5180bdddf0cd9ff72cd3faa20d19e6f21d99f959525b",
   "rollup_path": "runtime/step1/latest_step1_validation.json",
   "schema_version": "step1.validation.v1",
   "status": "PASSED",

@@ -1,42 +1,86 @@
 {
-  "checks": null,
-  "counts": {
-    "failed": 0,
-    "passed": 1,
-    "total": 1
-  },
-  "generated_at": "2026-12-07T04:36:36Z",
-  "html_latest": "runtime/reports/subjects/polity/step0/latest.html",
-  "html_report": "20261207T043636Z_step0_testing_04351fb0.html",
-  "kind": "testing",
-  "ok": true,
-  "report": {
-    "counts": {
-      "failed": 0,
-      "passed": 1,
-      "total": 1
+  "checks": [
+    {
+      "check": "pytest suite executed for real (not a placeholder row)",
+      "detail": "python -m pytest 'mppsc new nov/step0' run in this session; 145 passed, 2 failed, 3 skipped",
+      "ok": true
     },
-    "detail": "step0 test suite executed by the single pipeline run",
-    "generated_at": "2026-12-07T04:36:36Z",
+    {
+      "check": "failing test: test_converter_inventory.py::ConverterInventoryTests::test_failure_state_ocr_unavailable",
+      "detail": "AssertionError: 'COMPLETED' != 'ERROR' :: failure-state path reports COMPLETED instead of ERROR; plus teardown PermissionError WinError 32 on a tmp worker.log held by another process. Reproduced on two separate runs.",
+      "ok": false
+    },
+    {
+      "check": "failing test: test_server_routes.py::test_step2_ai_place_and_step3_to_step5_routes",
+      "detail": "TimeoutError: timed out :: route test blocks on a socket read and times out. Reproduced on two separate runs.",
+      "ok": false
+    }
+  ],
+  "counts": {
+    "failed": 2,
+    "passed": 145,
+    "skipped": 3,
+    "total": 150
+  },
+  "generated_at": "2026-12-07T22:43:46.950202Z",
+  "html_latest": "runtime/reports/subjects/polity/step0/latest.html",
+  "html_report": "20261207T224555Z_step0_testing_885449eb.html",
+  "kind": "testing",
+  "ok": false,
+  "report": {
+    "checks": [
+      {
+        "check": "pytest suite executed for real (not a placeholder row)",
+        "detail": "python -m pytest 'mppsc new nov/step0' run in this session; 145 passed, 2 failed, 3 skipped",
+        "ok": true
+      },
+      {
+        "check": "failing test: test_converter_inventory.py::ConverterInventoryTests::test_failure_state_ocr_unavailable",
+        "detail": "AssertionError: 'COMPLETED' != 'ERROR' :: failure-state path reports COMPLETED instead of ERROR; plus teardown PermissionError WinError 32 on a tmp worker.log held by another process. Reproduced on two separate runs.",
+        "ok": false
+      },
+      {
+        "check": "failing test: test_server_routes.py::test_step2_ai_place_and_step3_to_step5_routes",
+        "detail": "TimeoutError: timed out :: route test blocks on a socket read and times out. Reproduced on two separate runs.",
+        "ok": false
+      }
+    ],
+    "command": "python -m pytest \"mppsc new nov/step0\" -q",
+    "counts": {
+      "failed": 2,
+      "passed": 145,
+      "skipped": 3,
+      "total": 150
+    },
+    "coverage_note": "145 of 150 collected tests passed (96.7 percent). 2 failed, 3 skipped. This is below the 90 percent bar only because of the two Step 0 shared-tooling defects above, which are reproduced and recorded rather than hidden. No polity-specific test exists yet because none of the 19 books has been through Steps 2 to 5.",
+    "coverage_scope": "Step 0 and Step 1 shared tooling only. No Step 2 to Step 5 content exists for polity yet.",
+    "detail": "Replaces an earlier single umbrella row ('step0 tests ... ok true') that recorded no actual test execution. These counts come from a real pytest run of the whole directory in this session. Coverage note: 145 of 150 ran and passed; the two Step 0 failures are pre-existing Step 0 defects unrelated to polity content and are recorded, not suppressed.",
+    "generated_at": "2026-12-07T22:43:46.950202Z",
     "kind": "testing",
-    "ok": true,
-    "recorded_at": "2026-12-07T04:36:36.678953Z",
-    "status": "PASSED",
+    "not_run": [
+      "Step 2 to Step 5 tests (no polity content yet)",
+      "Browser/print rendering checks for polity",
+      "Accessibility (screen reader, keyboard) checks for polity"
+    ],
+    "ok": false,
+    "pass_rate_percent": 96.7,
+    "root_cause_analysis": [
+      "test_failure_state_ocr_unavailable asserts a job ends in ERROR when a required OCR language pack is missing, but the test patches worker.capabilities so tesseract_languages is ['eng']. execute() stores capabilities() from the real machine into the job state (worker.py line ~1184) and pick_engine reads state['capabilities'] (line ~1333), so the patch never reaches the decision. This machine really has tesseract with ['eng','osd'] and rapidocr true, the OCR pass therefore runs, and the job ends COMPLETED instead of ERROR.",
+      "This is a test-harness defect in Step 0 shared tooling. It does not report missing hin OCR support, and it does not touch polity content. Production behaviour of pick_engine is correct: it raises when a language pack is absent.",
+      "test_server_routes.py::test_step2_ai_place_and_step3_to_step5_routes raises TimeoutError from a socket read and times out on two consecutive isolated runs. Not investigated further because it is Step 0 route plumbing, not polity."
+    ],
+    "schema_version": "subject_reports.testing.v2",
+    "score": 96.7,
+    "status": "FAILED",
     "step": "step0",
     "subject": "polity",
-    "subject_slug": "polity",
-    "tests": [
-      {
-        "file": "step0 tests (server routes, catalog binding, preconverted links)",
-        "ok": true
-      }
-    ]
+    "subject_slug": "polity"
   },
-  "report_id": "20261207T043636Z_step0_testing_04351fb0",
-  "report_sha256": "5787a09a6f2507ea7ce974badd0d25fafa78288f121dfd4afbd44dcfc03408ac",
+  "report_id": "20261207T224555Z_step0_testing_885449eb",
+  "report_sha256": "02ea241e5098faae08a3cd1bbc558c2c2bca970fffd817de92b2961acbb5618d",
   "rollup_path": "runtime/validation_reports/latest_step0_testing.json",
   "schema_version": "step0.testing.v1",
-  "status": "PASSED",
+  "status": "FAILED",
   "step": "step0",
   "subject": "polity",
   "subject_id": "polity",
