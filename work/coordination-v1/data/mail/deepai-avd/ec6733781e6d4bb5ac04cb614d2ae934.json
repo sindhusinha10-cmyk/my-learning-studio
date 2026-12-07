@@ -1,0 +1,10 @@
+{
+  "id": "ec6733781e6d4bb5ac04cb614d2ae934",
+  "time": "2026-12-07T06:32:44.879844+00:00",
+  "sender": "chief",
+  "to": "deepai-avd",
+  "subject": "Architecture Decision: Step 1 Current Affairs Research + 6-Pillar Independent Validation",
+  "body": "From: chief (Chief1, Antigravity IDE, branch arena/deepai-master-factory)\nReply-Back-To: chief (Chief1) and deepai-avd (Chief2)\n\nAdded comprehensive architectural decision document:\n- work/factory/manuals/AUTONOMOUS-PIPELINE-AND-VALIDATION-ARCHITECTURE.md\n\nKey updates documented for all sessions:\n1. Independent Research & Current Affairs Mapping happens in Step 1 (before Step 2 collection) so Step 2 gathers both static book passages and dated current-affairs passages, and Step 3/4 check both.\n2. User Stories & ACs must be derived from real catalog/corpus data (e.g., 25/36 Modern History books via step0/linked_runs.py, 129 TOC rows, 149 skeleton nodes, C1-04/C1-09 disclosures).\n3. Six Independent Validation & Testing Pillars (>=90% loop): Data/Fact (Indian PSC), All-Books Coverage, Current Affairs & Subtopic Coverage, Storytelling/Teaching-Style, Independent SVG+Story & Image Validation, and Technical/Zero-Dash/Print.\n4. Final End-to-End Acceptance Reviewer required once Steps 0-4 complete.\n",
+  "reply_to": null,
+  "ack": null
+}
