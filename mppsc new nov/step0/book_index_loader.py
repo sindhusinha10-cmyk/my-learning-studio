@@ -26,6 +26,7 @@ except ImportError:  # pragma: no cover
     from step0.linked_runs import discover_linked_runs
 
 PROJECT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 RUNTIME_STEP0 = PROJECT / 'runtime' / 'step0'
 INDEX_PATH = RUNTIME_STEP0 / 'book_md_index.json'
 JOBS_PATH = RUNTIME_STEP0 / 'jobs.json'
@@ -487,7 +488,7 @@ def load_book_md_index():
     books = base.get('books') if isinstance(base.get('books'), list) else []
     existing = {str(b.get('book_id')) for b in books if isinstance(b, dict)}
     added = 0
-    for entry in _discover_work_subjects_books(PROJECT):
+    for entry in _discover_work_subjects_books(REPO_ROOT):
         if entry.get('book_id') in existing:
             continue
         books.append(entry)
