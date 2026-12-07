@@ -1,59 +1,102 @@
 {
+  "schema_version": "subagent3.step1.validation.v1",
+  "generated_at": "2026-12-07T08:38:52Z",
+  "method": "Read-only reproduction: Step1Service loaded exactly as work/step1-artifacts/tools/rebuild_mh_step1.py loads it (server.Store([ROOT], runtime/step0, 1); Step1Service(store, root=runtime/step1)); svc.validate() and svc.test() called; build() NOT called; core artifacts toc.json/skeleton.json untouched (sha256 verified before and after); the two report files validate()/test() persist were snapshotted and restored from the build lane bytes afterwards.",
+  "reproduced_driver_numbers": {
+    "toc_rows_126": true,
+    "skeleton_nodes_156": true,
+    "status_split_118_18_20": true,
+    "books_25": true,
+    "books_with_pages_ledger_25": true,
+    "validation_checks_7_passed_5": true,
+    "failing_gap_coverage_and_coverage_map": true,
+    "c1_verdicts_10_1_1": true,
+    "coverage_118_of_156": true
+  },
+  "deterministic_checks_ok": false,
+  "subject": "Modern History",
+  "checks_total": 7,
+  "checks_passed": 5,
+  "pass_ratio_percent": 71.4,
   "checks": [
     {
-      "check": "toc_nodes_complete",
-      "detail": "All 40 TOC nodes have id and title",
-      "ok": true
+      "index": 0,
+      "id": "toc_nodes_complete",
+      "ok": true,
+      "detail": "All 126 TOC nodes have id and title"
     },
     {
-      "check": "skeleton_nodes_complete",
-      "detail": "All 60 skeleton nodes have id, title, and level",
-      "ok": true
+      "index": 1,
+      "id": "skeleton_nodes_complete",
+      "ok": true,
+      "detail": "All 156 skeleton nodes have id, title, and level"
     },
     {
-      "check": "duplicate_node_ids",
-      "detail": "No duplicate node IDs",
-      "ok": true
+      "index": 2,
+      "id": "duplicate_node_ids",
+      "ok": true,
+      "detail": "No duplicate node IDs"
     },
     {
-      "check": "p0_blockers",
-      "detail": "No P0 encrypted blockers",
-      "ok": true
+      "index": 3,
+      "id": "p0_blockers",
+      "ok": true,
+      "detail": "No P0 encrypted blockers"
     },
     {
-      "check": "gap_coverage",
-      "detail": "15 skeleton gaps documented (not a validation failure)",
-      "ok": true
+      "index": 4,
+      "id": "gap_coverage",
+      "ok": false,
+      "detail": "18/156 skeleton nodes are gaps (11.5%), above the 10.0% limit"
     },
     {
-      "check": "coverage_map",
-      "detail": "Coverage: 25/60 nodes (41.7%)",
-      "ok": true
+      "index": 5,
+      "id": "coverage_map",
+      "ok": false,
+      "detail": "Coverage 118/156 nodes (75.6%), below the 90.0% minimum"
     },
     {
-      "check": "forbidden_dashes",
-      "detail": "No forbidden dashes (U+2013/U+2014) in skeleton",
-      "ok": true
+      "index": 6,
+      "id": "forbidden_dashes",
+      "ok": true,
+      "detail": "No forbidden dashes (U+2013/U+2014) in skeleton"
     }
   ],
-  "counts": {
-    "books_in_subject": 26,
-    "books_with_md": 10,
-    "coverage_nodes": 25,
-    "gaps": 15,
-    "skeleton_nodes": 60,
-    "toc_rows": 40
+  "c1_verdicts": {
+    "PASS": 10,
+    "BLOCKED": 1,
+    "PENDING": 1
   },
-  "duration_ms": 0.0,
-  "generated_at": "2026-12-06T19:40:22Z",
-  "kind": "validation",
-  "mode": "deterministic",
-  "model": "auto",
-  "ok": true,
-  "report_path": "",
-  "schema_version": "step1.validation.v1",
-  "status": "PASSED",
-  "step": "step1",
-  "subject": "Modern History",
-  "subject_slug": "modern-history"
+  "c1_total_rows": 12,
+  "c1_pass_ratio_percent": 83.3,
+  "artifact_measures": {
+    "toc_rows": 126,
+    "toc_books": 25,
+    "skeleton_nodes": 156,
+    "skeleton_status_split": {
+      "LEGACY_REFERENCE": 20,
+      "COVERED": 118,
+      "GAP": 18
+    },
+    "coverage_nodes_covered": 118,
+    "coverage_nodes_total": 156,
+    "coverage_percent": 75.6,
+    "gap_percent": 11.5,
+    "books_with_pages_ledger_in_toc": 25,
+    "acceptance_status_in_artifacts": "PENDING_M4_REVIEW"
+  },
+  "limitations": [
+    "Every built book carries a pages.json ledger on this host.",
+    "1 built books were discovered only through linked run directories (no jobs.json entry): b20525439a15ce8107181afe.",
+    "1 built books carry GENERATED_UNREVIEWED in their book.md status header; the markdown is extraction evidence, not reviewed content: b20525439a15ce8107181afe.",
+    "45 linked run directories with a book.md could not be resolved to a catalog book_id or a unique catalog title and are excluded from this build (refusing to guess identity).",
+    "Owner Accept TOC stays PENDING_M4_REVIEW by instruction; nothing in this build is accepted."
+  ],
+  "acceptance_status_observed": "PENDING_M4_REVIEW",
+  "is_accepted_toc_observed": false,
+  "side_effect_disclosure": [
+    "svc.validate() overwrote runtime/step1/latest_step1_validation.json with the plain check report; restored from work/step1-artifacts/modern-history/latest_step1_validation.rollup.json (build-lane bytes). Data fields of that rollup were proven identical to a fresh in-memory rebuild_rollup() regeneration (only the rollup-level generated_at differs from the pre-run file, whose exact bytes were not otherwise recoverable; runtime/ is gitignored).",
+    "svc.test() overwrote runtime/step1/latest_step1_testing.json; restored BYTE-EXACT from work/step1-artifacts/modern-history/latest_step1_testing.rollup.json (sha256 match proven).",
+    "Step1Service.state() marks P0 encrypted books BLOCKED in runtime/step1/step1.db (by-value idempotent BookState write; same state/actor/reason any validate() run sets, including the rebuild driver). toc.json, skeleton.json and state.json sha256 verified unchanged."
+  ]
 }
