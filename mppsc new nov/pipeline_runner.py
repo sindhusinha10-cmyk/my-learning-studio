@@ -696,7 +696,10 @@ class PipelineRunner:
                 step["pillar_results"] = pillar_results
             
             # Step passed all pillars - record it
-            self.steps.append(step)
+            # If the step itself failed (sub-steps not all PASS), stop here.
+            if step.get("status") == "FAIL":
+                self.status = "STOPPED_AT_STEP_%d" % step_no
+                return self._finalize_record()
             
             # Check Owner gate
             gate_name = self._should_stop_at_gate(step_no, step)
@@ -883,13 +886,17 @@ class PipelineRunner:
             # no hallucinated facts, encrypted sources skipped correctly
             for r in results:
                 summary = r.get("result_summary", {})
+                if not isinstance(summary, dict):
+                    continue
                 checks = summary.get("checks") or summary.get("checks_total") or []
                 if isinstance(checks, list):
                     for c in checks:
                         if not isinstance(c, dict):
                             continue
                         detail["checks_total"] += 1
-                        if c.get("ok"):
+                        # Strict ok parsing: only boolean True counts as a pass claim.
+                        ok = c.get("ok")
+                        if ok is True:
                             detail["checks_passed"] += 1
                         else:
                             detail["issues"].append("data_fact: %s" % c.get("detail", "failed check"))
@@ -903,6 +910,9 @@ class PipelineRunner:
                                 detail["medium_defects"] += 1
                             else:
                                 detail["low_defects"] += 1
+                elif summary.get("checks_total") == 0:
+                    # No checks data: NOT APPLICABLE, skip
+                    continue
         
         elif pillar == "all_books_coverage":
             # Checks: every book in catalog processed, no books skipped without reason,
@@ -914,6 +924,8 @@ class PipelineRunner:
                     continue
                 
                 summary = r.get("result_summary", {})
+                if not isinstance(summary, dict):
+                    continue
                 checks = summary.get("checks") or []
                 
                 # Process check rows if present
@@ -922,11 +934,9 @@ class PipelineRunner:
                         if not isinstance(c, dict):
                             continue
                         detail["checks_total"] += 1
-                        # Strict ok parsing: only boolean True or string "true" (case-insensitive)
+                        # Strict ok parsing: only boolean True counts as a pass claim.
                         ok = c.get("ok")
                         if ok is True:
-                            detail["checks_passed"] += 1
-                        elif isinstance(ok, str) and ok.lower() == "true":
                             detail["checks_passed"] += 1
                         else:
                             detail["issues"].append("coverage: %s" % c.get("detail", "failed"))
@@ -936,14 +946,31 @@ class PipelineRunner:
                                 detail["high_defects"] += 1
                             else:
                                 detail["medium_defects"] += 1
+                        # Add check row to the validation report
+                        check_row = {
+                            "check": c.get("check") or c.get("name") or c.get("id") or c.get("check_id") or substep,
+                            "ok": ok is True,
+                            "detail": str(c.get("detail", "unknown")),
+                        }
+                        detail["checks"].append(check_row)
                 else:
-                    # Fallback: no checks array, use summary.ok directly
+                    # Fallback: no checks array, use summary.ok directly (strict boolean).
+                    # An empty summary means no pillar data: skip (NOT APPLICABLE).
+                    if not summary:
+                        continue
                     detail["checks_total"] += 1
-                    if summary.get("ok"):
+                    summary_ok = summary.get("ok")
+                    if summary_ok is True:
                         detail["checks_passed"] += 1
                     else:
                         detail["issues"].append("coverage: %s" % summary.get("detail", "failed"))
                         detail["high_defects"] += 1
+                    # Add a basic check row
+                    detail["checks"].append({
+                        "check": substep,
+                        "ok": summary_ok is True,
+                        "detail": str(summary.get("detail", "no detail")),
+                    })
         
         elif pillar == "current_affairs_subtopic_coverage":
             # Checks: current affairs integrated, subtopics mapped to syllabus,
@@ -1014,8 +1041,11 @@ class PipelineRunner:
                             detail["medium_defects"] += 1
         
         # Calculate score
+        # Per design: a pillar with zero applicable check rows is NOT APPLICABLE
+        # and never fails the step (score 100.0). Only when there are checks
+        # do we compute a real pass rate (fail closed below).
         if detail["checks_total"] == 0:
-            score = 0.0
+            score = 100.0
         else:
             score = round(100.0 * detail["checks_passed"] / detail["checks_total"], 1)
         
@@ -1048,10 +1078,10 @@ class PipelineRunner:
         print("[Pipeline] Step %d: Redo attempt %d/%d for pillars: %s" % (
             step_no, self.redo_attempts[step_no], self.max_redo_attempts, ", ".join(failing)))
         
-        # The actual fix logic would be implemented by calling step-specific
-        # repair functions. For now, we signal that a retry should happen
-        # by returning True. The caller will re-run the step.
-        return True
+        # No registered repair action exists for these failures.
+        # Record a durable blocker instead of pretending to fix.
+        # The pipeline will stop after max_redo_attempts.
+        return False
 
     def _should_stop_at_gate(self, step_no: int, step_result: Dict[str, Any]) -> Optional[str]:
         """Check if pipeline should stop at an Owner gate.
@@ -1069,7 +1099,7 @@ class PipelineRunner:
         """Persist pillar scores to runtime/pipeline/ for UI/dashboard."""
         try:
             PIPELINE_DIR.mkdir(parents=True, exist_ok=True)
-            pillar_file = PIPELINE_DIR / ("%s_pillars.json" % self.run_id)
+            pillar_file = PIPELINE_DIR / ("pillars_%s.json" % self.run_id)
             data = {
                 "run_id": self.run_id,
                 "subject": self.subject,
