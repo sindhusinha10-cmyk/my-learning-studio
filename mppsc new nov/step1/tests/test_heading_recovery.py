@@ -98,6 +98,55 @@ class TestNumberedSections:
         assert headings[0]['level'] == 3
 
 
+class TestRomanNumeralHeadings:
+    def test_roman_numeral_heading_with_period(self):
+        text = '## Page 10\nI. Raja Rammohan Roy and Brahmo Samaj\nbody text follows.\n'
+        headings = hr.extract_headings(text)
+        assert len(headings) == 1
+        assert headings[0]['title'] == 'I. Raja Rammohan Roy and Brahmo Samaj'
+        assert headings[0]['sheet'] == 10
+        assert headings[0]['source'] == 'roman'
+        assert headings[0]['level'] == 2
+
+    def test_roman_numeral_heading_without_period(self):
+        text = '## Page 11\nIV Socio-Religious Reform\nbody text follows.\n'
+        headings = hr.extract_headings(text)
+        assert len(headings) == 1
+        assert headings[0]['title'] == 'IV Socio-Religious Reform'
+        assert headings[0]['source'] == 'roman'
+        assert headings[0]['level'] == 2
+
+    def test_roman_numeral_body_sentence_is_not_a_heading(self):
+        text = '## Page 12\nI saw the reforms spread across the province.\n'
+        assert hr.extract_headings(text) == []
+
+
+class TestTitleCaseHeadings:
+    def test_title_case_section_heading(self):
+        text = '## Page 15\nSocio-Cultural Reform Movements\nbody text follows.\n'
+        headings = hr.extract_headings(text)
+        assert len(headings) == 1
+        assert headings[0]['title'] == 'Socio-Cultural Reform Movements'
+        assert headings[0]['sheet'] == 15
+        assert headings[0]['source'] == 'titlecase'
+        assert headings[0]['level'] == 3
+
+    def test_short_title_case_heading(self):
+        text = '## Page 16\nThe Revolt\nbody text.\n'
+        headings = hr.extract_headings(text)
+        assert len(headings) == 1
+        assert headings[0]['title'] == 'The Revolt'
+        assert headings[0]['source'] == 'titlecase'
+
+    def test_title_case_ending_in_period_is_not_a_heading(self):
+        text = '## Page 17\nSocio-Cultural Reform Movements.\nbody text.\n'
+        assert hr.extract_headings(text) == []
+
+    def test_body_sentence_is_not_title_case_heading(self):
+        text = '## Page 18\nThe reforms were introduced by the government in the year.\n'
+        assert hr.extract_headings(text) == []
+
+
 class TestBoilerplateRejection:
     def test_isbn_is_rejected(self):
         text = '## Page 2\nISBN-13: 978-93-6444-767-6\n'

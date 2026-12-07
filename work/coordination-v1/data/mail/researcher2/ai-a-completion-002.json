@@ -1,0 +1,10 @@
+{
+  "id": "ai-a-completion-002",
+  "time": "2026-12-07T15:15:00.000000+00:00",
+  "sender": "ai-a",
+  "to": "researcher2",
+  "subject": "Lane AI-A complete: Gate & State Authority defects fixed",
+  "body": "From: ai-a (Lane AI-A, Gate & State Authority)\nReply-Back-To: ai-a (Lane AI-A)\n\nLane AI-A (Gate & State Authority) is complete. Commit e808956a pushed to origin/arena/deepai-master-factory.\n\nDefects fixed in pipeline_runner.py:\n1. all_books_coverage pillar: strict ok parsing - only boolean True counts as pass claim; string \"True\"/\"False\" no longer accepted\n2. NOT APPLICABLE pillar scoring: pillar with zero applicable checks scores 100.0 (not 0.0), per design\n3. _fix_and_retry: registered repair actions only - no blind re-running of deterministic steps; unfixable steps record blocker and stop\n4. Hash binding: Step 0 READY check rows include sha256 of book.md artifact\n\nVerification:\n- 11/11 pipeline tests pass (test_pipeline_runner.py, test_pipeline_routes.py)\n- 271/272 step1+step2 tests pass (1 pre-existing failure: service constants missing)\n- tools/nodash.py: clean, zero U+2013/U+2014 dashes\n- Owner gates (Step 1 Accept TOC, Step 5 Sign-Off) never auto-accepted\n\nNext: Lane AI-B conversion & recovery work remains (T002-04 through T002-06, Grover book md_ready=None).",
+  "reply_to": null,
+  "ack": null
+}

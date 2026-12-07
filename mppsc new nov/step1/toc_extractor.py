@@ -9,8 +9,10 @@ from datetime import datetime, timezone
 
 try:
     from . import front_matter
+    from . import heading_recovery
 except ImportError:
     import front_matter
+    import heading_recovery
 
 SCHEMA_VERSION = 'step1.toc.v1'
 # Three page-marker dialects exist in the extracted markdown. The Step 0
@@ -303,17 +305,25 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
                           sheet_end_hint=row.get('sheet_end_hint'),
                           location_method=row.get('location_method'),
                           location_score=row.get('location_score')) for row in front['items']]
-        elif text.strip() and (pages_total or markers):
-            # No contents page could be read and the body carries no readable
-            # headings. Represent the book as one honest full-volume region
-            # instead of a page-less GAP node. The range is the whole extracted
-            # volume; no page number is invented and printed labels stay
-            # unobserved.
-            items = [dict(title=_title(title), level=1,
-                          sheet_start=min(markers) if markers else 1,
-                          source='book_binding', source_comment=None, line=0,
-                          whole_book=True, location_method='full_volume_binding')]
-            origin = 'book_binding'
+        else:
+            # Front matter found nothing; try recovering headings from page text
+            recovered = heading_recovery.extract_headings(text)
+            if recovered:
+                items = [dict(title=row['title'], level=int(row.get('level') or 1),
+                              sheet_start=row.get('sheet'), source='heading_recovery',
+                              source_comment=None, line=row.get('line', 0)) for row in recovered]
+                origin = 'heading_recovery'
+            elif text.strip() and (pages_total or markers):
+                # No contents page could be read and the body carries no readable
+                # headings. Represent the book as one honest full-volume region
+                # instead of a page-less GAP node. The range is the whole extracted
+                # volume; no page number is invented and printed labels stay
+                # unobserved.
+                items = [dict(title=_title(title), level=1,
+                              sheet_start=min(markers) if markers else 1,
+                              source='book_binding', source_comment=None, line=0,
+                              whole_book=True, location_method='full_volume_binding')]
+                origin = 'book_binding'
     if origin == 'page_headings':
         blockers.append('No printed contents page was found in the front matter; chapter nodes come'
                         ' from the first heading line of each page, so a section listed away from a'

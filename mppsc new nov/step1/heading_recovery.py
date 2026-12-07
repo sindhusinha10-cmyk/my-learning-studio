@@ -46,6 +46,10 @@ CAPS_LINE_RE = re.compile(r"^[A-Z][A-Z0-9 ,.\-'&()/:]{2,79}$")
 # A numbered section heading such as "1.2 Salient Features" or "12.4 The".
 NUMBERED_RE = re.compile(r'^([0-9]{1,2})\.([0-9]{1,2})[ \t]+([A-Z][^.]{2,90})$')
 
+# A Roman numeral section heading such as "I. Raja Rammohan Roy and Brahmo Samaj"
+# or "IV Something". Roman numeral letters, optional period, then title text.
+ROMAN_NUMERAL_RE = re.compile(r'^([IVXLC]{1,6})[ \t]*\.?[ \t]+([A-Z][^.]{2,90})$')
+
 # "PART I", "PART II", "PART A"
 PART_RE = re.compile(r'^PART[ \t]+([IVXLC]{1,6}|[A-Z])[ \t]*$')
 
@@ -235,6 +239,27 @@ def extract_headings(text, max_headings=4000):
                 headings.append(dict(title=title, level=2, sheet=sheet,
                                      line=index + 1, source='caps'))
             index = look
+            continue
+
+        # Roman numeral section heading such as "I. Raja Rammohan Roy and ...".
+        roman = ROMAN_NUMERAL_RE.match(line)
+        if roman:
+            headings.append(dict(title=line, level=2, sheet=sheet,
+                                 line=index + 1, source='roman'))
+            index += 1
+            continue
+
+        # Title-case section heading such as "Socio-Cultural Reform Movements".
+        # _looks_like_title does not reject catalogue boilerplate, page
+        # furniture, or front-matter metadata ("Key: Value" lines), so guard
+        # against those here before promoting a line to a heading.
+        if (not FURNITURE_RE.match(line)
+                and not BOILERPLATE_RE.search(line)
+                and not re.match(r'^[A-Z][A-Za-z0-9 /-]+:\s*\S', line)
+                and _looks_like_title(line)):
+            headings.append(dict(title=line, level=3, sheet=sheet,
+                                 line=index + 1, source='titlecase'))
+            index += 1
             continue
 
         index += 1
