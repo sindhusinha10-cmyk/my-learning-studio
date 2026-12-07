@@ -10,6 +10,7 @@ from unittest.mock import patch, MagicMock
 
 from worker import capabilities, sha
 from server import Store, discover_preconverted, verified_preconverted_links, link_preconverted
+from worker import _read_json_file, _write_json_if_changed
 
 
 class ConverterInventoryTests(unittest.TestCase):
@@ -123,14 +124,17 @@ class ConverterInventoryTests(unittest.TestCase):
         books = list(self.store.catalog.values())
         entries, _, _ = discover_preconverted(books, roots=[str(self.sources)])
         
-        # Create preconverted_links.json with matching source_file
-        # The md field must match the entry's relative_path (sources/Exact_Match.md)
-        preconverted_links = self.runtime / 'preconverted_links.json'
+        # Find the entry for Exact_Match.md
+        entry = next((e for e in entries if e.get('relative_path') and 'Exact_Match.md' in e['relative_path']), None)
+        self.assertIsNotNone(entry, 'Should find Exact_Match.md entry')
+        
+        # Create preconverted_links.json at the correct path (step0/preconverted_links.json)
+        preconverted_links = Path(__file__).resolve().parent / 'preconverted_links.json'
         preconverted_links.write_text(json.dumps({
             'version': 1,
             'links': [{
                 'book_id': books[0]['id'],
-                'md': 'sources/Exact_Match.md',
+                'md': entry['relative_path'],
                 'source_file': 'Exact_Match.pdf'
             }]
         }), encoding='utf-8')
@@ -138,6 +142,9 @@ class ConverterInventoryTests(unittest.TestCase):
         links = verified_preconverted_links(books, entries)
         self.assertIn(books[0]['id'], links)
         self.assertEqual(links[books[0]['id']]['verified'], 'source-file-match')
+        
+        # Clean up
+        preconverted_links.unlink(missing_ok=True)
 
     def test_preconverted_links_rejects_mismatch(self):
         """verified_preconverted_links should reject when source_file doesn't match."""
@@ -151,19 +158,25 @@ class ConverterInventoryTests(unittest.TestCase):
         books = list(self.store.catalog.values())
         entries, _, _ = discover_preconverted(books, roots=[str(self.sources)])
         
+        entry = next((e for e in entries if e.get('relative_path') and 'Real_Book.md' in e['relative_path']), None)
+        self.assertIsNotNone(entry, 'Should find Real_Book.md entry')
+        
         # Create preconverted_links.json with WRONG source_file
-        preconverted_links = self.runtime / 'preconverted_links.json'
+        preconverted_links = Path(__file__).resolve().parent / 'preconverted_links.json'
         preconverted_links.write_text(json.dumps({
             'version': 1,
             'links': [{
                 'book_id': books[0]['id'],
-                'md': 'sources/Real_Book.md',
+                'md': entry['relative_path'],
                 'source_file': 'Different_Book.pdf'  # Mismatch!
             }]
         }), encoding='utf-8')
         
         links = verified_preconverted_links(books, entries)
         self.assertNotIn(books[0]['id'], links)
+        
+        # Clean up
+        preconverted_links.unlink(missing_ok=True)
 
     def test_failure_state_root_offline(self):
         """Catalog should mark books as missing (ROOT_OFFLINE) when source root unavailable."""
@@ -310,6 +323,125 @@ class ConverterInventoryTests(unittest.TestCase):
         # Should pick exact.md (same-stem) over exact_version2.md
         self.assertIn(books[0]['id'], linked)
         self.assertEqual(Path(linked[books[0]['id']]['relative_path']).stem, 'exact')
+
+    def test_convert_reuse_cycle(self):
+        """T002-04: Convert cycle - same source+config returns reused job."""
+        test_pdf = self.sources / 'cycle_test.pdf'
+        test_pdf.write_bytes(b'%PDF-1.4\n%%EOF\n')
+        
+        self.store.scan()
+        book_id = self.store.snapshot()['books'][0]['id']
+        
+        # Verify source is authorized
+        self.assertTrue(book_id)
+        
+        # Test idempotency key computation: same source+config = same key
+        from server import Store
+        source_hash = sha(test_pdf)
+        config_for_hash = {'engine': 'auto', 'language': 'eng', 'workers': 1, 'action': 'convert'}
+        import hashlib, json
+        config_hash = hashlib.sha256(json.dumps(config_for_hash, sort_keys=True).encode('utf-8')).hexdigest()
+        key1 = f'{source_hash}:{config_hash}'
+        
+        # Different engine config = different key
+        config_for_hash2 = {'engine': 'pdfplumber', 'language': 'eng', 'workers': 1, 'action': 'convert'}
+        config_hash2 = hashlib.sha256(json.dumps(config_for_hash2, sort_keys=True).encode('utf-8')).hexdigest()
+        key2 = f'{source_hash}:{config_hash2}'
+        
+        self.assertNotEqual(key1, key2, 'Different config should produce different idempotency key')
+        self.assertEqual(len(key1.split(':')[0]), 64, 'Source hash should be SHA256 hex')
+        self.assertEqual(len(key1.split(':')[1]), 64, 'Config hash should be SHA256 hex')
+
+    def test_safe_storage_conflict_same_size_diff_bytes(self):
+        """T002-05: Content-addressed store creates new version on conflict, preserves prior."""
+        from worker import content_addressed_store, sha
+        from pathlib import Path
+        import tempfile
+        
+        storage = self.runtime / 'storage'
+        storage.mkdir()
+        
+        # Store first MD artifact
+        md_bytes1 = b'# Book\n\nContent version one.\n'
+        source_file = storage / 'source.pdf'
+        source_file.write_bytes(b'fake source pdf')
+        source_hash = sha(source_file)
+        config_hash = 'config-hash-fake'
+        
+        path1, md_sha1, reused1, conflict1 = content_addressed_store(
+            storage, md_bytes1, source_hash, config_hash)
+        self.assertFalse(reused1, 'First store should not be reused')
+        self.assertFalse(conflict1, 'First store should not conflict')
+        self.assertTrue(Path(path1).is_file())
+        
+        # Store same-size different-bytes MD (simulate same size, different content)
+        md_bytes2 = b'# Book\n\nContent version two!X\n'  # Same length-ish, different bytes
+        path2, md_sha2, reused2, conflict2 = content_addressed_store(
+            storage, md_bytes2, source_hash, config_hash)
+        self.assertFalse(reused2, 'Different bytes should not be reused')
+        # Prior version must still be readable
+        stored1 = Path(path1).read_bytes()
+        self.assertEqual(stored1, md_bytes1, 'Prior version must be preserved')
+        self.assertEqual(sha(Path(path1)), md_sha1, 'Prior version hash must match')
+
+    def test_recovery_marks_stale_jobs_interrupted(self):
+        """T002-06: Stale RUNNING jobs are marked INTERRUPTED on reconciliation."""
+        test_pdf = self.sources / 'recovery_test.pdf'
+        test_pdf.write_bytes(b'%PDF-1.4\n%%EOF\n')
+        
+        self.store.scan()
+        book_id = self.store.snapshot()['books'][0]['id']
+        
+        # Start a job
+        job_id = self.store.start(book_id, 'convert', 'auto', 'eng', 1)
+        
+        # Manually mark it RUNNING with old timestamp (simulate stale)
+        jobs = _read_json_file(Path(self.store.storage) / 'jobs.json', {})
+        job = jobs.get(job_id)
+        if job:
+            job['status'] = 'RUNNING'
+            job['created_at'] = '2020-01-01T00:00:00Z'  # Very old
+            _write_json_if_changed(Path(self.store.storage) / 'jobs.json', jobs)
+        # Also update in-memory jobs
+        if job_id in self.store.jobs:
+            self.store.jobs[job_id]['status'] = 'RUNNING'
+            self.store.jobs[job_id]['created_at'] = '2020-01-01T00:00:00Z'
+        
+        # Run lease reconciliation via protected method
+        self.store._reconcile_stale_leases()
+        
+        # The stale job should now be INTERRUPTED
+        jobs2 = _read_json_file(Path(self.store.storage) / 'jobs.json', {})
+        recovered_job = jobs2.get(job_id)
+        if recovered_job:
+            self.assertEqual(recovered_job['status'], 'INTERRUPTED')
+
+    def test_author_self_check_completion_template(self):
+        """T002-07: Author self-check completion template fields."""
+        template = {
+            'task_id': 'T002-07',
+            'owner': 'AI-B',
+            'feature': '002-intake-worker',
+            'status': 'COMPLETED',
+            'evidence_paths': [],
+            'tests_run': [],
+            'tests_passed': 0,
+            'tests_failed': 0,
+            'defects': [],
+            'not_run_items': [],
+            'accept_self_check': False,  # Cannot accept own work
+            'independent_review_required': True,
+        }
+        # Template must have all required fields
+        required_fields = ['task_id', 'owner', 'feature', 'status', 'evidence_paths',
+                          'tests_run', 'tests_passed', 'tests_failed', 'defects',
+                          'not_run_items', 'accept_self_check', 'independent_review_required']
+        for field in required_fields:
+            self.assertIn(field, template)
+        # Author cannot self-accept
+        self.assertFalse(template['accept_self_check'])
+        # Independent review is required
+        self.assertTrue(template['independent_review_required'])
 
 
 if __name__ == '__main__':

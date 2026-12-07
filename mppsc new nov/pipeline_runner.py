@@ -907,9 +907,37 @@ class PipelineRunner:
         elif pillar == "all_books_coverage":
             # Checks: every book in catalog processed, no books skipped without reason,
             # chapter coverage >= threshold, section coverage >= threshold
+            # Only count substeps named "validate_books" or "build_skeleton" as coverage checks
             for r in results:
+                substep = r.get("substep", "")
+                if substep not in ("validate_books", "build_skeleton"):
+                    continue
+                
                 summary = r.get("result_summary", {})
-                if "books" in str(summary).lower() or "catalog" in str(summary).lower():
+                checks = summary.get("checks") or []
+                
+                # Process check rows if present
+                if isinstance(checks, list) and len(checks) > 0:
+                    for c in checks:
+                        if not isinstance(c, dict):
+                            continue
+                        detail["checks_total"] += 1
+                        # Strict ok parsing: only boolean True or string "true" (case-insensitive)
+                        ok = c.get("ok")
+                        if ok is True:
+                            detail["checks_passed"] += 1
+                        elif isinstance(ok, str) and ok.lower() == "true":
+                            detail["checks_passed"] += 1
+                        else:
+                            detail["issues"].append("coverage: %s" % c.get("detail", "failed"))
+                            # Classify severity based on detail
+                            d = str(c.get("detail", "")).lower()
+                            if "critical" in d or "missing" in d:
+                                detail["high_defects"] += 1
+                            else:
+                                detail["medium_defects"] += 1
+                else:
+                    # Fallback: no checks array, use summary.ok directly
                     detail["checks_total"] += 1
                     if summary.get("ok"):
                         detail["checks_passed"] += 1
