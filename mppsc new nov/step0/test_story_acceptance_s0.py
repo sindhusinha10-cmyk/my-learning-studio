@@ -299,11 +299,12 @@ def test_s0_tc04_index_loader_reconciles_counts(tmp_path, monkeypatch):
     assert rebuilt["books"][0]["md_path"].endswith(str(Path("run-new") / "book.md"))
     by_subject = rebuilt["by_subject"]
     assert sum(v["total"] for v in by_subject.values()) == rebuilt["total_books"]
-    # The loader buckets by the first path segment, so "history/modern/b9.pdf"
-    # is counted under "history". That coarser bucket is a documented trait of
-    # this fallback, asserted here so a future change cannot silently move it.
-    assert by_subject["history"] == {"total": 1, "linked_md": 1}
-    assert by_subject["polity"] == {"total": 1, "linked_md": 0}
+    # The fallback buckets by display subject, so "history/modern/b9.pdf" is
+    # counted under "Modern History". The earlier coarse "history" bucket made
+    # the Studio subject cards read 0 of 26 ready while 26 files were present,
+    # so the display label is the contract this fallback must satisfy.
+    assert by_subject["Modern History"] == {"total": 1, "linked_md": 1}
+    assert by_subject["Polity"] == {"total": 1, "linked_md": 0}
 
 
 def test_s0_tc05_page_ledger_flags_missing_sheet(tmp_path):

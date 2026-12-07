@@ -43,10 +43,31 @@ def _sha256_file(path):
         return None
 
 
+SUBJECT_TOKENS = {
+    'modern': 'Modern History',
+    'ancient': 'Ancient History',
+    'medieval': 'Medieval History',
+    'polity': 'Polity',
+    'economy': 'Economy',
+    'geography': 'Geography',
+    'environment': 'Environment',
+    'science': 'Science and Technology',
+    'current': 'Current Affairs',
+    'mp': 'Madhya Pradesh',
+}
+
+
 def _subject_from_path(relative_path):
     if not isinstance(relative_path, str) or not relative_path:
         return None
     parts = [part for part in relative_path.replace('\\', '/').split('/') if part]
+    lowered = [part.lower() for part in parts]
+    for token, label in SUBJECT_TOKENS.items():
+        if any(token in part for part in lowered[:-1]):
+            return label
+    for token, label in SUBJECT_TOKENS.items():
+        if any(part.startswith(token) for part in lowered[:-1]):
+            return label
     if len(parts) >= 2:
         return parts[0]
     return None
