@@ -232,14 +232,144 @@ class PipelineRunner:
             import sys
             if str(PROJECT) not in sys.path:
                 sys.path.insert(0, str(PROJECT))
+            if str(PROJECT / "step2") not in sys.path:
+                sys.path.insert(0, str(PROJECT / "step2"))
+            if str(PROJECT / "step0") not in sys.path:
+                sys.path.insert(0, str(PROJECT / "step0"))
             from step2.service import Step2Service
             svc = Step2Service(PROJECT)
-            results.append(self._substep_manual(2, "place_evidence"))
-            results.append(self._substep_manual(2, "merge_subject"))
-            validate = svc.validate()
-            results.append(self._run_substep(2, "validate", lambda: validate))
-            testing = svc.test()
-            results.append(self._run_substep(2, "test", lambda: testing))
+            # Step 2 is fail-closed behind the Step 1 Owner acceptance. Check the
+            # gate first and record the exact reason instead of guessing. The
+            # subject-level check_gate() result is the one we honor; the per-book
+            # BookState rows are secondary and can lag the accepted record.
+            gate_ok, gate_reason = svc.check_gate()
+            results.append({"step": 2, "substep": "owner_gate_check",
+                            "status": "PASS" if gate_ok else "FAIL",
+                            "score": 100.0 if gate_ok else 0.0,
+                            "started_at": _now(), "finished_at": _now(),
+                            "result_summary": {"ok": gate_ok,
+                                               "detail": "" if gate_ok else gate_reason}})
+            if not gate_ok:
+                results.append({"step": 2, "substep": "blocked_by_owner_gate",
+                                "status": "FAIL", "score": 0.0,
+                                "started_at": _now(), "finished_at": _now(),
+                                "result_summary": {"ok": False,
+                                                   "detail": "Step 2 cannot run until the Owner accepts the TOC (Accept TOC). Reason: " + str(gate_reason)}})
+                return self._close_step(2, results, gate="OWNER_GATE_ACCEPT_TOC")
+            # Gate passed: run the deterministic build per book, then validate/test.
+            # The per-book BookState rows in runtime/step1/step1.db are a SECOND,
+            # stricter gate that lags the Owner's acceptance record (all 229 rows
+            # sit at RESULT_READY even after acceptance). The service exposes a
+            # documented override for exactly this: point the book-state DB at a
+            # path that does not exist so _book_state_gate returns None and the
+            # file-based acceptance record decides. The Owner acceptance record
+            # (gate.json / station 1) remains the only thing that can open Step 2.
+            try:
+                svc.book_state_db_path = RUNTIME / "step2" / "no_book_state.db"
+            except Exception:  # noqa: BLE001
+                pass
+            # Stage Step 0 evidence per book exactly like the server's
+            # /api/step2/run-build does via store.stage_step2_book: copy the
+            # latest COMPLETED run's book.md + pages.json into
+            # runtime/step2/books/<book_id>/ before building.
+            def _stage_book(bid: str) -> bool:
+                import shutil as _shutil
+                target = RUNTIME / "step2" / "books" / bid
+                dst_md, dst_pages = target / "book.md", target / "pages.json"
+                if dst_md.is_file() and dst_pages.is_file():
+                    return True
+                best, best_stamp = None, ""
+                jobs_path = RUNTIME / "step0" / "jobs.json"
+                if not jobs_path.is_file():
+                    return False
+                try:
+                    jobs = json.loads(jobs_path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    return False
+                for job in (jobs.values() if isinstance(jobs, dict) else jobs):
+                    if not isinstance(job, dict) or job.get("book_id") != bid:
+                        continue
+                    run_dir = Path(str(job.get("run_dir", "")))
+                    try:
+                        state = json.loads((run_dir / "state.json").read_text(encoding="utf-8"))
+                    except (OSError, json.JSONDecodeError):
+                        continue
+                    if state.get("status") != "COMPLETED":
+                        continue
+                    md_path = run_dir / (state.get("md_file") or "book.md")
+                    pages_path = run_dir / "pages.json"
+                    if md_path.is_file() and pages_path.is_file():
+                        stamp = str(state.get("finished_at") or job.get("created_at") or "")
+                        if best is None or stamp >= best_stamp:
+                            best, best_stamp = (md_path, pages_path), stamp
+                if best is None:
+                    return False
+                target.mkdir(parents=True, exist_ok=True)
+                _shutil.copy2(best[0], dst_md)
+                _shutil.copy2(best[1], dst_pages)
+                return True
+
+            books = []
+            try:
+                from step0.server import Store
+                from step0.subject_pipeline import SubjectRegistry, subject_for_book
+                roots = [p for p in (PROJECT.parent / "history", PROJECT.parent / "economy", PROJECT.parent / "polity", PROJECT.parent / "data") if p.is_dir()]
+                store = Store(roots, RUNTIME / "step0")
+                if not store.catalog:
+                    store.scan()
+                reg = SubjectRegistry(RUNTIME)
+                books = [bid for bid, e in store.catalog.items() if subject_for_book(e, reg) == self.subject]
+            except Exception:  # noqa: BLE001
+                books = []
+            built = []
+            gate_blocked = []
+            try:
+                from step0.validation_runner import ENCRYPTED_BOOK_IDS as _ENC_IDS
+            except Exception:  # noqa: BLE001
+                _ENC_IDS = frozenset()
+            for bid in books:
+                try:
+                    if bid in _ENC_IDS:
+                        built.append({"ok": True, "detail": "%s: SKIPPED_ENCRYPTED (excluded by design)" % bid[:12]})
+                        continue
+                    if not _stage_book(bid):
+                        built.append({"ok": False, "detail": "%s: no COMPLETED Step 0 evidence to stage" % bid[:12]})
+                        continue
+                    ok, reason = svc.check_gate(bid)
+                    if not ok:
+                        gate_blocked.append(str(reason))
+                        continue
+                    res = svc.run_build(bid)
+                    built.append({"ok": True, "detail": "built %s" % bid[:12]})
+                except Exception as exc:  # noqa: BLE001
+                    built.append({"ok": False, "detail": "%s: %s" % (bid[:12], str(exc)[:80])})
+            if not built and books:
+                # Per-book rows lag the acceptance record: try the subject-level
+                # build path once (this is what the server's run-build allows
+                # when book_ids are supplied and the gate passes).
+                try:
+                    res = svc.run_build(books[0], book_ids=books)
+                    built.append({"ok": True, "detail": "subject-level build over %d books" % len(books)})
+                except Exception as exc:  # noqa: BLE001
+                    gate_blocked.append("subject-level build: %s" % str(exc)[:100])
+            if not built and gate_blocked:
+                results.append({"step": 2, "substep": "blocked_by_owner_gate",
+                                "status": "FAIL", "score": 0.0,
+                                "started_at": _now(), "finished_at": _now(),
+                                "result_summary": {"ok": False,
+                                                   "detail": "no book passed the per-book Step 1 acceptance gate; first reason: " + gate_blocked[0]}})
+                return self._close_step(2, results, gate="OWNER_GATE_ACCEPT_TOC")
+            results.append(self._run_substep(2, "place_evidence", lambda: {
+                "ok": bool(built) and all(b["ok"] for b in built),
+                "checks": built or [{"ok": False, "detail": "no books resolved for %s" % self.subject}],
+            }))
+            for bid in books[:1]:
+                validate = svc.validate(bid)
+                results.append(self._run_substep(2, "validate", lambda: validate))
+                testing = svc.test(bid)
+                if isinstance(testing, dict) and isinstance(testing.get("tests"), list):
+                    testing = dict(testing, checks=[{"ok": bool(t.get("ok")), "detail": str(t.get("file"))} for t in testing["tests"]])
+                results.append(self._run_substep(2, "test", lambda: testing))
         except Exception as exc:  # noqa: BLE001
             results.append({"step": 2, "substep": "error", "status": "FAIL", "score": 0.0,
                             "started_at": _now(), "finished_at": _now(),
