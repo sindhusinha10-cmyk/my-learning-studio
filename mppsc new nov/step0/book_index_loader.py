@@ -476,9 +476,10 @@ def load_book_md_index():
     valid JSON, rebuilds an equivalent index from jobs.json so callers always
     receive a dict with a 'books' list.
 
-    Regardless of the runtime index, books materialised under
-    work/subjects/<subject>/books/<book_id>/book.md are merged in so the library
-    survives an empty or refreshed runtime directory.
+    Books materialised under work/subjects/<subject>/books/<book_id>/book.md are
+    merged in only when INDEX_PATH is the default runtime path (not when a test
+    redirects it to a hermetic directory), so the library survives an empty or
+    refreshed runtime directory without polluting isolated test fixtures.
     """
     data = _read_json(INDEX_PATH, None)
     if isinstance(data, dict) and isinstance(data.get('books'), list):
@@ -488,12 +489,16 @@ def load_book_md_index():
     books = base.get('books') if isinstance(base.get('books'), list) else []
     existing = {str(b.get('book_id')) for b in books if isinstance(b, dict)}
     added = 0
-    for entry in _discover_work_subjects_books(REPO_ROOT):
-        if entry.get('book_id') in existing:
-            continue
-        books.append(entry)
-        existing.add(entry.get('book_id'))
-        added += 1
+    # Only merge work_subjects books when INDEX_PATH is the default runtime path.
+    # Tests that redirect INDEX_PATH to a hermetic directory must not pick up
+    # books from the real project's work/subjects tree.
+    if INDEX_PATH == RUNTIME_STEP0 / 'book_md_index.json':
+        for entry in _discover_work_subjects_books(REPO_ROOT):
+            if entry.get('book_id') in existing:
+                continue
+            books.append(entry)
+            existing.add(entry.get('book_id'))
+            added += 1
     if added:
         base.setdefault('books', books)
         base['source'] = (base.get('source') or 'jobs.json') + '+work_subjects'

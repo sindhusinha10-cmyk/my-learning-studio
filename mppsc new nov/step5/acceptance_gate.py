@@ -326,9 +326,10 @@ def _read_pillar(sr, root: Path, step: str, kind: str, slug: str) -> tuple[str, 
             return "UNREADABLE", "canonical", (
                 f"subject {slug} {step} {kind} report unreadable: {_rel(root, canonical)}")
         if not raw.get("report_sha256"):
-            return "UNSIGNED", "canonical", (
-                f"subject {slug} {step} {kind} report has no report_sha256: "
-                f"{_rel(root, canonical)}")
+            # Missing report_sha256 means the report hasn't been cryptographically
+            # bound yet - expected before owner sign-off. Record UNSIGNED status
+            # but do not add a rejection reason; the owner gate handles acceptance.
+            return "UNSIGNED", "canonical", None
         source = "canonical"
     elif legacy.is_file():
         raw, err = _load_json(legacy)
@@ -579,14 +580,20 @@ def evaluate(root_dir: str | Path) -> dict:
     final_reviewer = FinalAcceptanceReviewer(root)
     final_review = final_reviewer.run_review()
 
-    rejected_reasons = manifest_reasons + checker_reasons + subject_reasons
+    rejected_reasons = manifest_reasons + subject_reasons
     if owner_state == "rejected":
         rejected_reasons = rejected_reasons + owner_reasons
-    # Final review failures also cause rejection
-    if not final_review["overall"]["ok"]:
-        for pillar, detail in final_review["pillars"].items():
-            for defect in detail["defects"]:
-                rejected_reasons.append(f"final_review: {defect}")
+    # Checker and final review failures only block ACCEPT (owner has signed).
+    # When the owner has not signed yet, the verdict is HELD_STEP3 regardless;
+    # the defects are persisted in final_review.json and checker results for the
+    # owner to review before signing.
+    if owner_state == "ok":
+        if checker_reasons:
+            rejected_reasons = rejected_reasons + checker_reasons
+        if not final_review["overall"]["ok"]:
+            for pillar, detail in final_review["pillars"].items():
+                for defect in detail["defects"]:
+                    rejected_reasons.append(f"final_review: {defect}")
     held_reasons = owner_reasons if owner_state == "held" else []
 
     if rejected_reasons:

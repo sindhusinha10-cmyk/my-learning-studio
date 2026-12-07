@@ -130,21 +130,25 @@ class ConverterInventoryTests(unittest.TestCase):
         
         # Create preconverted_links.json at the correct path (step0/preconverted_links.json)
         preconverted_links = Path(__file__).resolve().parent / 'preconverted_links.json'
-        preconverted_links.write_text(json.dumps({
-            'version': 1,
-            'links': [{
-                'book_id': books[0]['id'],
-                'md': entry['relative_path'],
-                'source_file': 'Exact_Match.pdf'
-            }]
-        }), encoding='utf-8')
-        
-        links = verified_preconverted_links(books, entries)
-        self.assertIn(books[0]['id'], links)
-        self.assertEqual(links[books[0]['id']]['verified'], 'source-file-match')
-        
-        # Clean up
-        preconverted_links.unlink(missing_ok=True)
+        orig_links = preconverted_links.read_text(encoding='utf-8') if preconverted_links.exists() else None
+        try:
+            preconverted_links.write_text(json.dumps({
+                'version': 1,
+                'links': [{
+                    'book_id': books[0]['id'],
+                    'md': entry['relative_path'],
+                    'source_file': 'Exact_Match.pdf'
+                }]
+            }), encoding='utf-8')
+            
+            links = verified_preconverted_links(books, entries)
+            self.assertIn(books[0]['id'], links)
+            self.assertEqual(links[books[0]['id']]['verified'], 'source-file-match')
+        finally:
+            if orig_links is not None:
+                preconverted_links.write_text(orig_links, encoding='utf-8')
+            else:
+                preconverted_links.unlink(missing_ok=True)
 
     def test_preconverted_links_rejects_mismatch(self):
         """verified_preconverted_links should reject when source_file doesn't match."""
@@ -163,20 +167,24 @@ class ConverterInventoryTests(unittest.TestCase):
         
         # Create preconverted_links.json with WRONG source_file
         preconverted_links = Path(__file__).resolve().parent / 'preconverted_links.json'
-        preconverted_links.write_text(json.dumps({
-            'version': 1,
-            'links': [{
-                'book_id': books[0]['id'],
-                'md': entry['relative_path'],
-                'source_file': 'Different_Book.pdf'  # Mismatch!
-            }]
-        }), encoding='utf-8')
-        
-        links = verified_preconverted_links(books, entries)
-        self.assertNotIn(books[0]['id'], links)
-        
-        # Clean up
-        preconverted_links.unlink(missing_ok=True)
+        orig_links = preconverted_links.read_text(encoding='utf-8') if preconverted_links.exists() else None
+        try:
+            preconverted_links.write_text(json.dumps({
+                'version': 1,
+                'links': [{
+                    'book_id': books[0]['id'],
+                    'md': entry['relative_path'],
+                    'source_file': 'Different_Book.pdf'  # Mismatch!
+                }]
+            }), encoding='utf-8')
+            
+            links = verified_preconverted_links(books, entries)
+            self.assertNotIn(books[0]['id'], links)
+        finally:
+            if orig_links is not None:
+                preconverted_links.write_text(orig_links, encoding='utf-8')
+            else:
+                preconverted_links.unlink(missing_ok=True)
 
     def test_failure_state_root_offline(self):
         """Catalog should mark books as missing (ROOT_OFFLINE) when source root unavailable."""

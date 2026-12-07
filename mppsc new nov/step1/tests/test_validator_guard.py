@@ -124,6 +124,6 @@ def test_unknown_ok_type_is_not_a_claim():
 
 
 def test_service_constants_are_real_gates():
-    import service
+    from step1 import service
     assert service.COVERAGE_MIN_PCT == 90.0
     assert service.GAP_SHARE_MAX_PCT == 10.0

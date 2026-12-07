@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "book_id": "7d62cfcf5275723740a44d1c",
+      "md": "mppsc new nov/runtime/step2/books/7d62cfcf5275723740a44d1c/book.md",
+      "source_file": "1.MODERNHISTORYSlides (1)"
+    },
+    {
+      "book_id": "95bf457ec97500f059b60143",
+      "md": "mppsc new nov/runtime/step2/books/95bf457ec97500f059b60143/book.md",
+      "source_file": "10.ModernHistory-1927-35supM"
+    },
+    {
+      "book_id": "c565c929122349b3ef1187f9",
+      "md": "mppsc new nov/runtime/step2/books/c565c929122349b3ef1187f9/book.md",
+      "source_file": "11.ModernHistory-1935-47supM"
+    },
+    {
+      "book_id": "504e89bd1cf90a5f8e861d5a",
+      "md": "mppsc new nov/runtime/step2/books/504e89bd1cf90a5f8e861d5a/book.md",
+      "source_file": "12.NewspapersandJournals"
+    },
+    {
+      "book_id": "29f190009d3c276ace4feb21",
+      "md": "mppsc new nov/runtime/step2/books/29f190009d3c276ace4feb21/book.md",
+      "source_file": "13.reformers"
+    },
+    {
+      "book_id": "d789623af1696b08fac73e60",
+      "md": "mppsc new nov/runtime/step2/books/d789623af1696b08fac73e60/book.md",
+      "source_file": "14.TheRevoltof1857"
+    },
+    {
+      "book_id": "fffa63cebbf5ec4bcb020ff7",
+      "md": "mppsc new nov/runtime/step2/books/fffa63cebbf5ec4bcb020ff7/book.md",
+      "source_file": "15.tribalandpeasantsrevolt"
+    },
+    {
+      "book_id": "482159c8aee881539f2028d3",
+      "md": "mppsc new nov/runtime/step2/books/482159c8aee881539f2028d3/book.md",
+      "source_file": "2.ModernHistory-syllabus (1)"
+    },
+    {
+      "book_id": "324ad6d48f6965187dae4e1c",
+      "md": "mppsc new nov/runtime/step2/books/324ad6d48f6965187dae4e1c/book.md",
+      "source_file": "3.Governors1773-1828infographic"
+    },
+    {
+      "book_id": "427d6bfa5964622328e5ea99",
+      "md": "mppsc new nov/runtime/step2/books/427d6bfa5964622328e5ea99/book.md",
+      "source_file": "4.GGofIndia1833-1856infographics"
+    },
+    {
+      "book_id": "c48c58f88a2c05bb76f8d4a9",
+      "md": "mppsc new nov/runtime/step2/books/c48c58f88a2c05bb76f8d4a9/book.md",
+      "source_file": "5.Viceroys1856-1948infographics"
+    }
+  ]
+}
