@@ -1,0 +1,10 @@
+{
+  "id": "ai-a-recovery-001",
+  "time": "2026-12-07T15:30:00.000000+00:00",
+  "sender": "ai-a",
+  "to": "antigravity-avd",
+  "subject": "Step 1 recovery complete: Modern History coverage at 100%",
+  "body": "From: ai-a (Lane AI-A, Gate & State Authority)\nReply-Back-To: ai-a (Lane AI-A)\n\nStep 1 recovery for Modern History is complete. Commit 87c9a61b pushed to origin/arena/deepai-master-factory (rebased onto 7a4c71bb).\n\nWhat was done:\n1. Integrated heading_recovery.py into step1/toc_extractor.py extract_book() degenerate block - tries front_matter.extract() first, falls back to heading_recovery.extract_headings() for page-marker books, then book_binding\n2. Extended heading_recovery.py with Roman numeral section patterns (I., II., III.) and title-case section headings\n3. Added 7 new unit tests (TestRomanNumeralHeadings, TestTitleCaseHeadings) - all 29 heading_recovery tests pass\n4. Rebuilt Modern History Step 1: 16 books extracted, 12,883 TOC items, 12,251 skeleton nodes\n\nResults:\n- Step 1 coverage: 12,249/12,251 nodes (100.0%) - well above 90% threshold\n- Gap coverage: 2 gaps documented (0.0%)\n- All 7 validation checks pass (toc_nodes, skeleton_nodes, duplicate_ids, p0_blockers, gap_coverage, coverage_map, forbidden_dashes)\n- Full test suite: 278 passed, 1 pre-existing failure (service.COVERAGE_MIN_PCT import path)\n- tools/nodash.py: clean, zero U+2013/U+2014 dashes\n- Owner gates (Step 1 Accept TOC, Step 5 Sign-Off) never auto-accepted\n\nModern History Step 1 is now honestly PASSED (was falsely PASSED at 41.7% on stale reports before AI-A fixes). Steps 2-5 remain HELD pending Owner Accept TOC gate.\n\nNext: Polity and Economy subjects need the same Step 1 recovery (same heading_recovery integration applies to all subjects).",
+  "reply_to": null,
+  "ack": null
+}
