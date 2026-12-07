@@ -84,10 +84,11 @@ def criticize(subject: str, step_no: int, results: List[Dict[str, Any]]) -> Dict
     # CRIT-DATE / CRIT-STAKES / CRIT-FLOW / CRIT-FRAME / CRIT-MP are content
     # judgments; mark as ADVISORY (needs human or free-model review) rather than
     # asserting a deterministic verdict on prose we did not author here.
-    for crit_id, ac, question in RUBRIC:
+    for item in RUBRIC:
+        crit_id = item["id"]
         if crit_id in ("CRIT-TEMPLATE", "CRIT-NOFAKE", "CRIT-SVG"):
             continue
-        issues.append({"id": crit_id, "detail": "ADVISORY: " + question, "ac": ac})
+        issues.append({"id": crit_id, "detail": "ADVISORY: " + item["question"], "ac": item["ac"]})
 
     score = round(100.0 * passed / len(RUBRIC), 1) if RUBRIC else 0.0
     return {

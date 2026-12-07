@@ -1,0 +1,56 @@
+{
+  "policy": {
+    "history": [],
+    "note": "State may only be reset with --confirm USER_APPROVED_RESET",
+    "reset": "explicit_user_only"
+  },
+  "revision": {
+    "branch": "arena/deepai-master-factory",
+    "commit": "f606f024"
+  },
+  "schema_version": "factory.pipeline-state.v1",
+  "steps": {
+    "step0": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-07T22:11:14Z",
+      "evidence": [
+        {
+          "path": "work/subjects/polity/reports/step0/validation.json",
+          "sha256": "72a5cbb08c018e897fab4ae3e1010db0724e68af14fcad9261a424148f4dac64"
+        },
+        {
+          "path": "work/subjects/polity/reports/step0/testing.json",
+          "sha256": "b89d5130be7823d5d7846ac15e3ce676de77d05c84fb486c929c69d873237563"
+        },
+        {
+          "path": "work/subjects/polity/reports/step0/implementation.json",
+          "sha256": "b386421940b803ba7223530e0299015c63b6e6e09cd9c62468f62a100df08142"
+        }
+      ],
+      "note": "hash-bound reports verified with subject_reports.report_sha; 3/3 checks passed; 19 converted polity books of 40 source PDFs",
+      "verdict": "PASS"
+    },
+    "step1": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-07T22:11:15Z",
+      "evidence": [
+        {
+          "path": "work/subjects/polity/reports/step1/validation.json",
+          "sha256": "381e13bd6d1bec8b164062cd3f843974cd4c7ccb164cb5e1b291b6641dd5c8c0"
+        },
+        {
+          "path": "work/subjects/polity/reports/step1/testing.json",
+          "sha256": "7f7a1f3a9fad8bdf058d4e52b417ac32763d23c292b80f95e3b892cff0d1b15c"
+        },
+        {
+          "path": "work/subjects/polity/reports/step1/implementation.json",
+          "sha256": "708b57c306d50ebf46b385e18502e4adfc8df114c904b7492999139dea2b3c1c"
+        }
+      ],
+      "note": "skeleton 12061 nodes; C1-12 PENDING Owner accept_toc; is_accepted_toc false",
+      "verdict": "PASS"
+    }
+  },
+  "subject": "polity",
+  "updated_at": "2026-12-07T22:11:15Z"
+}
