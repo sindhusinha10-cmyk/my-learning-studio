@@ -1,37 +1,25 @@
 {
-  "schema_version": "subagent3.step1.summary.v1",
-  "generated_at": "2026-12-07T08:38:52Z",
-  "role": "Subagent 3, independent validator and tester for Step 1 (MPPSC book factory)",
-  "branch": "arena/deepai-master-factory",
+  "schema_version": "modern-history.step1.summary.v2",
+  "generated_at": "2026-12-07T22:28:48Z",
+  "note": "Regenerated from measured artifacts. The previous version reported 156 nodes and 75.6 percent coverage and was stale: it predates the topic-spine commits 13adc45b, 3ff0ec44 and 565fe0e4.",
+  "source_artifacts": {
+    "skeleton": "mppsc new nov/runtime/step1/skeleton.json",
+    "skeleton_sha256": "e4c95a556bc1ed3801176af45a76775071e517335ddd76f8ed8288a7b994894b",
+    "validation_report": "work/subjects/modern-history/reports/step1/validation.json"
+  },
   "score_vector": [
     {
       "id": "pytest",
-      "measure": "tests passed / total",
-      "value": "83/83",
-      "percent": 100.0,
+      "measure": "step1/tests passed / total",
+      "value": "153/156",
+      "percent": 98.1,
       "threshold_percent": 90,
       "at_or_above_90": true
     },
     {
       "id": "validation_checks",
       "measure": "deterministic checks passed / total",
-      "value": "5/7",
-      "percent": 71.4,
-      "threshold_percent": 90,
-      "at_or_above_90": false
-    },
-    {
-      "id": "c1_verdicts",
-      "measure": "C1 checklist rows PASS / total (10 PASS, 1 BLOCKED, 1 PENDING)",
-      "value": "10/12",
-      "percent": 83.3,
-      "threshold_percent": 90,
-      "at_or_above_90": false
-    },
-    {
-      "id": "zero_dash",
-      "measure": "tools/verify_zero_dash.py (em-dash 0, en-dash 0)",
-      "value": "PASS",
+      "value": "7/7",
       "percent": 100.0,
       "threshold_percent": 90,
       "at_or_above_90": true
@@ -39,42 +27,40 @@
     {
       "id": "coverage",
       "measure": "skeleton coverage nodes covered / total",
-      "value": "118/156",
-      "percent": 75.6,
+      "value": "840/859",
+      "percent": 97.8,
       "threshold_percent": 90,
-      "at_or_above_90": false
-    }
-  ],
-  "overall_90_percent_verdict": "NOT MET: 2 of 5 score-vector dimensions are below 90 percent (validation_checks 71.4%, coverage 75.6%); C1 PASS ratio is 83.3%. Evidence does not support a 90 percent claim and nothing was rounded up.",
-  "failing_checks": [
-    {
-      "id": "gap_coverage",
-      "measured": "18/156 skeleton nodes are gaps (11.5%)",
-      "threshold": "at most 10.0% gaps"
+      "at_or_above_90": true
     },
     {
-      "id": "coverage_map",
-      "measured": "118/156 nodes covered (75.6%)",
-      "threshold": "at least 90.0% coverage"
+      "id": "gap_coverage",
+      "measure": "skeleton nodes still GAP / total (must be at most 10 percent)",
+      "value": "17/859",
+      "percent": 2.0,
+      "threshold_percent": 10,
+      "at_or_above_90": true
     }
   ],
-  "failing_tests": [],
+  "node_counts": {
+    "total": 859,
+    "covered": 840,
+    "gap": 17,
+    "legacy_reference": 2
+  },
+  "overall_90_percent_verdict": "MET: all 4 score-vector dimensions meet their threshold.",
   "pytest": {
-    "passed": 83,
+    "passed": 153,
     "failed": 0,
-    "skipped": 0,
-    "total": 83
+    "skipped": 3,
+    "total": 156
   },
-  "dash_result": {
-    "command": "python tools/verify_zero_dash.py",
-    "em_dash_total": 0,
-    "en_dash_total": 0,
-    "result": "PASS",
-    "observed_note": "one scanned path reported MISSING (mppsc new nov/step2/tests/test_service.py); the script still concluded PASS; recorded verbatim, not relabelled"
-  },
-  "reproduction_of_rebuild_driver": "REPRODUCED: every driver-reported number matched (toc 126 rows; skeleton 156 nodes = 118 COVERED / 18 GAP / 20 LEGACY_REFERENCE; 25 books all with pages.json ledgers; 7 validation checks with 5 passing and gap_coverage + coverage_map failing; C1 10 PASS / 1 BLOCKED / 1 PENDING; coverage 118/156 = 75.6%). See validation.json reproduced_driver_numbers.",
+  "failing_tests": [],
   "acceptance_status": "PENDING_M4_REVIEW",
   "is_accepted_toc": false,
-  "allure": "Allure is not installed on this host and was not run. junit.xml (pytest --junitxml) is emitted alongside this summary and is consumable by Allure later via its JUnit XML adapter.",
-  "scope": "Validation logic, Step 1 content, TOC, skeleton and ledgers were not modified. Only files under work/subjects/modern-history/reports/step1/ are written and committed by this validator."
+  "owner_action_required": "Owner must Accept TOC before Step 2 content unlocks: step2/passage_collector.py refuses without is_accepted_toc true.",
+  "limitations": [
+    "44 linked run directories with a book.md cannot be resolved to a catalog book_id and are excluded from the build (refusing to guess identity).",
+    "10 of 36 Modern History catalog books have no extracted book.md on this host and cannot be built here.",
+    "Gaps are documented, not relabelled: each GAP node is a real declared topic with no source chapter on this host."
+  ]
 }

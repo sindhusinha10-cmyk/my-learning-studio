@@ -2,13 +2,13 @@
   "checks": [
     {
       "check": "toc_nodes_complete",
-      "detail": "All 903 TOC nodes have id and title",
+      "detail": "All 1092 TOC nodes have id and title",
       "ok": true,
       "subject": "modern-history"
     },
     {
       "check": "skeleton_nodes_complete",
-      "detail": "All 682 skeleton nodes have id, title, and level",
+      "detail": "All 859 skeleton nodes have id, title, and level",
       "ok": true,
       "subject": "modern-history"
     },
@@ -26,13 +26,13 @@
     },
     {
       "check": "gap_coverage",
-      "detail": "29 skeleton gaps documented (4.3% of 682)",
+      "detail": "19 skeleton gaps documented (2.2% of 859)",
       "ok": true,
       "subject": "modern-history"
     },
     {
       "check": "coverage_map",
-      "detail": "Coverage: 653/682 nodes (95.7%)",
+      "detail": "Coverage: 840/859 nodes (97.8%)",
       "ok": true,
       "subject": "modern-history"
     },
@@ -41,31 +41,51 @@
       "detail": "No forbidden dashes (U+2013/U+2014) in skeleton",
       "ok": true,
       "subject": "modern-history"
+    },
+    {
+      "detail": "skeleton built: 12061 nodes",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "zero U+2013/U+2014 in emitted skeleton",
+      "ok": true,
+      "subject": "polity"
     }
   ],
   "counts": {
     "blocked": 0,
     "failed": 0,
     "not_run": 0,
-    "passed": 1,
-    "total": 1
+    "passed": 2,
+    "total": 2
   },
-  "generated_at": "2026-12-07T09:43:11Z",
+  "generated_at": "2026-12-07T22:18:15Z",
   "kind": "validation",
   "ok": true,
   "schema_version": "step1.validation.rollup.v1",
   "status": "PASSED",
   "step": "step1",
-  "subject_count": 1,
+  "subject_count": 2,
   "subjects": {
     "modern-history": {
       "counts": {
         "built_with_pages_json": 25,
         "built_without_pages_json": 1,
         "catalog_books_total": 206,
-        "coverage_nodes": 653,
-        "coverage_nodes_total": 682,
-        "gaps_in_skeleton": 29,
+        "coverage_nodes": 840,
+        "coverage_nodes_total": 859,
+        "gaps_in_skeleton": 19,
         "gaps_in_toc": 24,
         "inventory_books_discovered_total": 184,
         "inventory_by_discovery": {
@@ -78,27 +98,39 @@
         "modern_history_without_md_on_host": 10,
         "skeleton_kind_split": {
           "CANONICAL_TOPIC": 18,
-          "CURRENT_AFFAIRS_SLOT": 10,
           "GAP_CANDIDATE": 17,
           "LEGACY_REFERENCE": 2,
-          "SOURCE_DERIVED": 635
+          "SOURCE_DERIVED": 822
         },
-        "skeleton_nodes": 682,
+        "skeleton_nodes": 859,
         "skeleton_status_split": {
-          "COVERED": 653,
-          "GAP": 27,
+          "COVERED": 840,
+          "GAP": 17,
           "LEGACY_REFERENCE": 2
         },
         "toc_books": 26,
-        "toc_rows": 903,
+        "toc_rows": 1092,
         "unit_test_files_run": 5
       },
       "duration_ms": null,
-      "generated_at": "2026-12-07T09:43:11Z",
+      "generated_at": "2026-12-07T22:18:13Z",
       "ok": true,
       "report_path": null,
       "status": "PASSED",
       "subject": "Modern History"
+    },
+    "polity": {
+      "counts": {
+        "failed": 0,
+        "passed": 4,
+        "total": 4
+      },
+      "duration_ms": null,
+      "generated_at": "2026-12-07T05:11:26Z",
+      "ok": true,
+      "report_path": null,
+      "status": "PASSED",
+      "subject": "Polity"
     }
   }
 }

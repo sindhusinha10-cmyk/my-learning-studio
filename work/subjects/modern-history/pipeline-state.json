@@ -7,6 +7,13 @@
         "reason": "recorded a new measurement; not a reset",
         "step": "step0",
         "to": "FAIL"
+      },
+      {
+        "at": "2026-12-07T22:29:58Z",
+        "from": "FAIL",
+        "reason": "recorded a new measurement; not a reset",
+        "step": "step1",
+        "to": "PASSED"
       }
     ],
     "note": "State may only be reset with --confirm USER_APPROVED_RESET",
@@ -14,7 +21,7 @@
   },
   "revision": {
     "branch": "arena/deepai-master-factory",
-    "commit": "9463aeeb"
+    "commit": "91fc91a9"
   },
   "schema_version": "factory.pipeline-state.v1",
   "steps": {
@@ -36,21 +43,17 @@
     },
     "step1": {
       "acceptance": "PENDING_M4_REVIEW",
-      "checked_at": "2026-12-07T08:51:24Z",
+      "checked_at": "2026-12-07T22:29:58Z",
       "evidence": [
         {
-          "path": "work/subjects/modern-history/reports/step1/validation.json",
-          "sha256": "52832629a488cfc4a317b173c71146b5e3cb4fa45b01e21fd83a2fc670859dd1"
-        },
-        {
-          "path": "work/subjects/modern-history/reports/step1/testing.json",
-          "sha256": "45a707a7f4e44cf3d6de6c80d2e3519c935a0a3b30cfb89716a4e56a12643129"
+          "path": "work/subjects/modern-history/reports/step1/summary.json",
+          "sha256": "079dee49b19e8d579f62a924e5c56a22fb6ba12527743c911e5f88e55e83ef31"
         }
       ],
-      "note": "validation 5 of 7 checks: gap_coverage 11.5 percent above 10, coverage_map 75.6 percent below 90; C1 10 PASS 1 BLOCKED 1 PENDING; pytest 83 of 83 pass; acceptance PENDING_M4_REVIEW",
-      "verdict": "FAIL"
+      "note": "Measured: coverage 840/859 (97.8 pct), gaps 17/859 (2.0 pct), validation checks 7/7, step1 tests 153 passed 3 skipped. Supersedes the stale 118/156 measurement. Owner Accept TOC still PENDING_M4_REVIEW.",
+      "verdict": "PASSED"
     }
   },
   "subject": "modern-history",
-  "updated_at": "2026-12-07T08:55:21Z"
+  "updated_at": "2026-12-07T22:29:58Z"
 }

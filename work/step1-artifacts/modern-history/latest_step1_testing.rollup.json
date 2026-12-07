@@ -2,27 +2,40 @@
   "checks": [],
   "counts": {
     "blocked": 0,
-    "failed": 0,
+    "failed": 1,
     "not_run": 0,
     "passed": 1,
-    "total": 1
+    "total": 2
   },
-  "generated_at": "2026-12-07T09:43:11Z",
+  "generated_at": "2026-12-07T22:18:15Z",
   "kind": "testing",
-  "ok": true,
+  "ok": false,
   "schema_version": "step1.testing.rollup.v1",
-  "status": "PASSED",
+  "status": "FAILED",
   "step": "step1",
-  "subject_count": 1,
+  "subject_count": 2,
   "subjects": {
     "modern-history": {
       "counts": null,
       "duration_ms": null,
-      "generated_at": "2026-12-07T09:43:11Z",
+      "generated_at": "2026-12-07T22:18:14Z",
+      "ok": false,
+      "report_path": null,
+      "status": "FAILED",
+      "subject": "Modern History"
+    },
+    "polity": {
+      "counts": {
+        "failed": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "duration_ms": null,
+      "generated_at": "2026-12-07T05:11:26Z",
       "ok": true,
       "report_path": null,
       "status": "PASSED",
-      "subject": "Modern History"
+      "subject": "Polity"
     }
   }
 }

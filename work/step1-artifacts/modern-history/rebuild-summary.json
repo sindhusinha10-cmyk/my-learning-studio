@@ -1,19 +1,19 @@
 {
   "acceptance_status": "PENDING_M4_REVIEW",
-  "built_at": "2026-12-07T09:43:11Z",
+  "built_at": "2026-12-07T22:18:16Z",
   "c1_verdicts": {
     "BLOCKED": 1,
-    "FAIL": 2,
-    "PASS": 8,
+    "FAIL": 3,
+    "PASS": 7,
     "PENDING": 1
   },
   "counts": {
     "built_with_pages_json": 25,
     "built_without_pages_json": 1,
     "catalog_books_total": 206,
-    "coverage_nodes": 653,
-    "coverage_nodes_total": 682,
-    "gaps_in_skeleton": 29,
+    "coverage_nodes": 840,
+    "coverage_nodes_total": 859,
+    "gaps_in_skeleton": 19,
     "gaps_in_toc": 24,
     "inventory_books_discovered_total": 184,
     "inventory_by_discovery": {
@@ -26,19 +26,18 @@
     "modern_history_without_md_on_host": 10,
     "skeleton_kind_split": {
       "CANONICAL_TOPIC": 18,
-      "CURRENT_AFFAIRS_SLOT": 10,
       "GAP_CANDIDATE": 17,
       "LEGACY_REFERENCE": 2,
-      "SOURCE_DERIVED": 635
+      "SOURCE_DERIVED": 822
     },
-    "skeleton_nodes": 682,
+    "skeleton_nodes": 859,
     "skeleton_status_split": {
-      "COVERED": 653,
-      "GAP": 27,
+      "COVERED": 840,
+      "GAP": 17,
       "LEGACY_REFERENCE": 2
     },
     "toc_books": 26,
-    "toc_rows": 903,
+    "toc_rows": 1092,
     "unit_test_files_run": 5
   },
   "deterministic_checks_ok": true,
@@ -69,9 +68,9 @@
     "skeleton.json": true,
     "toc.json": true
   },
-  "skeleton_sha256": "ed17fec315b40b4927820c72185bf0680ef7597d7b451fba5c9e508788def95e",
-  "testing_status": "PASSED",
-  "toc_sha256": "f275914c08c44a7ccace9b7a7b1201e732afc5c5316d3dd9a46dd36da7e16075",
+  "skeleton_sha256": "e4c95a556bc1ed3801176af45a76775071e517335ddd76f8ed8288a7b994894b",
+  "testing_status": "FAILED",
+  "toc_sha256": "530a93ef7e665c536deaf489760a69edac38d4688d918085a58cbabfd162128d",
   "validation_checks": 7,
   "validation_checks_passed": 7,
   "validation_status": "PASSED"

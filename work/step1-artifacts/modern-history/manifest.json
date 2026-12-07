@@ -1,38 +1,46 @@
 {
   "acceptance_status": "PENDING_M4_REVIEW",
   "coverage": {
-    "books_total": 26,
-    "coverage_percent": 95.7,
+    "is_accepted_toc": false,
     "nodes_ai_draft": 0,
-    "nodes_covered": 653,
-    "nodes_gap": 27,
+    "nodes_coverage": {
+      "denominator": 859,
+      "numerator": 840
+    },
+    "nodes_covered": 840,
+    "nodes_gap": 17,
     "nodes_legacy": 2,
-    "nodes_total": 682,
-    "sheets_mapped": 502,
-    "source_maps": 1506
+    "nodes_total": 859,
+    "pages_total": 4037,
+    "sheets_coverage": {
+      "denominator": 4037,
+      "numerator": 3905
+    },
+    "sheets_mapped": 3905,
+    "source_maps": 1734
   },
   "files": [
     {
-      "bytes": 670838,
+      "bytes": 784673,
       "name": "skeleton.json",
-      "sha256": "ef1755b1fc8233717cdf6a8bad2871cd8a934c60aa4ffd2f1236c919564a628a"
+      "sha256": "e4c95a556bc1ed3801176af45a76775071e517335ddd76f8ed8288a7b994894b"
     },
     {
-      "bytes": 438,
+      "bytes": 442,
       "name": "coverage.md",
-      "sha256": "fab5e0557b83118a7d918238cf056dd291d62fd348c1cea52e305eaf60103cce"
+      "sha256": "bb3c14369de27f54320fbee714f19c828f9c48990bc8471e988d7684c72f219c"
     },
     {
-      "bytes": 3129,
+      "bytes": 2273,
       "name": "GAPS.md",
-      "sha256": "0273af525717d0b952830503ff50a3e8cabfb16102f6820d707f386a11265feb"
+      "sha256": "aa2f6692b27668ac3bec62faec660f01e4e99c994986c8e093825d72f5b8cdeb"
     }
   ],
-  "gap_count": 29,
-  "generated_at": "2026-12-07T09:42:23Z",
+  "gap_count": 19,
+  "generated_at": "2026-12-07T22:11:01Z",
   "is_accepted_toc": false,
-  "node_count": 682,
+  "node_count": 859,
   "schema_version": "step1.skeleton.v1",
-  "toc_evidence_sha256": "25eef95687e34b24f89bf07eadbd3e13c063ff840e03416b8598f1b38c96c53d",
+  "toc_evidence_sha256": "82a247c407b0459a2832afd3c9fdc7541cf5eb94154864d4ed2ca95fbd139220",
   "toc_schema_version": "step1.toc.v1"
 }
