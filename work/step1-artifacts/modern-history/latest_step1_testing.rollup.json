@@ -2,26 +2,26 @@
   "checks": [],
   "counts": {
     "blocked": 0,
-    "failed": 1,
+    "failed": 0,
     "not_run": 0,
-    "passed": 0,
+    "passed": 1,
     "total": 1
   },
-  "generated_at": "2026-12-07T09:39:13Z",
+  "generated_at": "2026-12-07T09:43:11Z",
   "kind": "testing",
-  "ok": false,
+  "ok": true,
   "schema_version": "step1.testing.rollup.v1",
-  "status": "FAILED",
+  "status": "PASSED",
   "step": "step1",
   "subject_count": 1,
   "subjects": {
     "modern-history": {
       "counts": null,
       "duration_ms": null,
-      "generated_at": "2026-12-07T09:39:12Z",
-      "ok": false,
+      "generated_at": "2026-12-07T09:43:11Z",
+      "ok": true,
       "report_path": null,
-      "status": "FAILED",
+      "status": "PASSED",
       "subject": "Modern History"
     }
   }

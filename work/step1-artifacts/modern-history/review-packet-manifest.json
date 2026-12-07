@@ -15,7 +15,7 @@
     {
       "bytes": 670838,
       "name": "skeleton.json",
-      "sha256": "54c8527abb567c04d2f28082e6f7cdeb862be9a2482ce557acfa4d5dd0ae17e5"
+      "sha256": "ef1755b1fc8233717cdf6a8bad2871cd8a934c60aa4ffd2f1236c919564a628a"
     },
     {
       "bytes": 438,
@@ -29,10 +29,10 @@
     }
   ],
   "gap_count": 29,
-  "generated_at": "2026-12-07T09:38:17Z",
+  "generated_at": "2026-12-07T09:42:23Z",
   "is_accepted_toc": false,
   "node_count": 682,
   "schema_version": "step1.skeleton.v1",
-  "toc_evidence_sha256": "82d7d8a482a58c56842efb9efa5ea5eb4ba8b6ee82ee3820674cca00136d70ed",
+  "toc_evidence_sha256": "25eef95687e34b24f89bf07eadbd3e13c063ff840e03416b8598f1b38c96c53d",
   "toc_schema_version": "step1.toc.v1"
 }
