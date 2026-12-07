@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
+import { stepReportHref } from '../lib/reports.js';
 import { subjectFromPath } from '../lib/subjects.js';
 
 const STEP_STAGES = [
@@ -851,7 +852,7 @@ export default function Step1View() {
                     </div>
                   )}
                   <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-                    <a href="/api/reports/html?step=step1" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <a href={stepReportHref('step1', selectedSubject)} target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                       <Eye size={14} /> Open Step 1 Allure Report
                     </a>
                   </div>

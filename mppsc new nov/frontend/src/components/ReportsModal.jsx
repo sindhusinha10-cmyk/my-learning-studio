@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { X, FileCheck2, RefreshCw, Download, CheckCircle, AlertTriangle, ListChecks, AlertCircle, BarChart2, ShieldCheck, ClipboardList, TrendingUp } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { subjectLabel } from '../lib/subjects.js';
+import { reportHref } from '../lib/reports.js';
 
 const PILLAR_INFO = {
   pillar1: { name: 'Data & Fact Checker (MPPSC/UPSC/State PSC)', short: 'Data/Fact', icon: ShieldCheck },
@@ -177,7 +178,7 @@ export default function ReportsModal({ open, onClose, initialStep, subject }) {
         </div>
 
         <p className="muted" style={{ fontSize: 11, margin: '0 0 8px' }}>
-          Stored report entries carry step, kind, timestamp and SHA-256 only. They contain no subject field, so a report listed here is run-wide evidence, not proof for {subject ? subjectLabel(subject) : 'a single subject'}. The authoritative per-subject status is the report ledger behind /api/pipeline/subject-status, which is what the step badges above the views read.
+          Each entry records its step, kind, timestamp, SHA-256 and, when the writer scoped it, its subject. An entry marked run-wide was written without a subject and is not proof for {subject ? subjectLabel(subject) : 'a single subject'}. The authoritative per-subject gate is the report ledger behind /api/pipeline/subject-status, which is what the step badges above the views read.
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: selected ? '1fr 1.2fr' : '1fr', gap: 12, flex: 1, minHeight: 0 }}>
@@ -217,7 +218,7 @@ export default function ReportsModal({ open, onClose, initialStep, subject }) {
                       {r.ts} · sha256:{String(r.sha256 || '').slice(0, 12)} · {r.bytes || 0} B
                     </span>
                     <a
-                      href={`/api/reports/html?id=${encodeURIComponent(r.id)}${r.step ? `&step=${encodeURIComponent(r.step)}` : ''}${r.subject_id ? `&subject=${encodeURIComponent(r.subject_id)}` : ''}`}
+                      href={reportHref({ id: r.id, step: r.step })}
                       target="_blank"
                       rel="noreferrer"
                       className="btn"
@@ -238,7 +239,7 @@ export default function ReportsModal({ open, onClose, initialStep, subject }) {
                 <span style={{ fontSize: 12, fontWeight: 700 }}>{selected.id}</span>
                 <div className="flex items-center gap-1.5">
                   <a
-                    href={`/api/reports/html?id=${encodeURIComponent(selected.id)}${selected.step ? `&step=${encodeURIComponent(selected.step)}` : ''}${selected.subject_id ? `&subject=${encodeURIComponent(selected.subject_id)}` : ''}`}
+                    href={reportHref({ id: selected.id })}
                     target="_blank"
                     rel="noreferrer"
                     className="btn"

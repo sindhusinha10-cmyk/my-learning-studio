@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
+import { stepReportHref } from '../lib/reports.js';
 
 /* Step tracker: Steps 0-5 pipeline nodes rendered horizontally, wrapping on narrow widths. */
 const PIPELINE_STEPS = [0, 1, 2, 3, 4, 5];
@@ -526,7 +527,7 @@ export default function Step4View() {
           {['step0', 'step1', 'step2', 'step3', 'step4', 'step5'].map((s) => (
             <a
               key={s}
-              href={`/api/reports/html?step=${s}`}
+              href={stepReportHref(s, subject)}
               target="_blank"
               rel="noreferrer"
               className="btn"
@@ -602,7 +603,7 @@ export default function Step4View() {
                     <Download size={14} /> Download Proof PDF ({(pdf.bytes / 1024).toFixed(1)} KB)
                   </a>
                   )}
-                  <a href="/api/reports/html?step=step4" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 4 Allure Report</a>
+                  <a href={stepReportHref('step4', subject)} target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 4 Allure Report</a>
               </div>
             </div>
           )}

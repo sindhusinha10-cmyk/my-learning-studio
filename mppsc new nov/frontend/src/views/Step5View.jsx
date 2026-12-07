@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
+import { stepReportHref } from '../lib/reports.js';
 
 export default function Step5View() {
   const ctx = useContext(ApiContext);
@@ -121,7 +122,7 @@ export default function Step5View() {
           <button type="button" className="btn btn-primary" onClick={runEvaluate} disabled={loading}>
             <ShieldCheck size={14} /> Evaluate &amp; Persist Verdict
           </button>
-          <a href="/api/reports/html?step=step5" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 5 Allure Report</a>
+          <a href={stepReportHref('step5', selectedSubject)} target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 5 Allure Report</a>
         </div>
       </div>
 

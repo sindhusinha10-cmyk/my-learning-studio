@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
+import { stepReportHref } from '../lib/reports.js';
 import { subjectFromPath } from '../lib/subjects.js';
 
 export default function Step2View() {
@@ -357,7 +358,7 @@ export default function Step2View() {
           <button type="button" className="btn" onClick={runTest} disabled={loading || testingStep2 || !builtReady}>
             <CheckCircle size={14} /> Test
           </button>
-          <a href="/api/reports/html?step=step2" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 2 Allure Report</a>
+          <a href={stepReportHref('step2', subjectScope)} target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 2 Allure Report</a>
           <button type="button" className="btn" onClick={() => { setFullHtmlPreview(!fullHtmlPreview); if (!fullHtmlPreview) loadHtmlPreview(); }} disabled={loading || !bookId || !builtReady}>
             {fullHtmlPreview ? 'Hide' : 'Full HTML Preview'}
           </button>

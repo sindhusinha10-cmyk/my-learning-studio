@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
-import { Home, ChevronRight, Lock, ClipboardList, FlaskConical, ShieldCheck, CheckCircle, AlertTriangle, MinusCircle, BarChart2, AlertCircle, TrendingUp } from 'lucide-react';
+import { Home, ChevronRight, Lock, ClipboardList, FlaskConical, ShieldCheck, CheckCircle, AlertTriangle, MinusCircle, BarChart2, AlertCircle, TrendingUp, FileCheck2 } from 'lucide-react';
 import { ApiContext } from '../lib/api.js';
+import { stepReportHref } from '../lib/reports.js';
 import { REPORT_KINDS, STEPS, gateForStep, subjectLabel, stepIndex } from '../lib/subjects.js';
 
 const KIND_ICON = {
@@ -66,7 +67,7 @@ function PillarBadge({ pillar, score, onClick }) {
   const isPass = pct >= 90;
   const badgeCls = isPass ? 'badge-ok' : 'badge-danger';
   const badgeText = isPass ? 'PASS' : 'FAIL';
-  const badgeIcon = isPass ? CheckCircle : AlertTriangle;
+  const BadgeIcon = isPass ? CheckCircle : AlertTriangle;
 
   return (
     <button
@@ -79,7 +80,7 @@ function PillarBadge({ pillar, score, onClick }) {
       <Icon size={12} />
       <span style={{ fontWeight: 600, fontSize: 11 }}>{info.short}</span>
       <span className={'badge ' + badgeCls} style={{ fontSize: 10 }}>
-        <badgeIcon size={10} /> {pct.toFixed(1)}%
+        <BadgeIcon size={10} /> {pct.toFixed(1)}%
       </span>
     </button>
   );
@@ -170,7 +171,19 @@ export default function StepGateBar({ step }) {
           </>
         )}
 
-        <span className="muted" style={{ fontSize: 11, marginLeft: 'auto' }}>
+        <a
+          className="btn"
+          href={stepReportHref(step, subjectId)}
+          target="_blank"
+          rel="noreferrer"
+          style={{ padding: '4px 9px', fontSize: 11, textDecoration: 'none', marginLeft: 'auto' }}
+          title={'Open the ' + subjectLabel(subjectId) + ' Allure HTML report for this step'}
+          aria-label={'Open the ' + subjectLabel(subjectId) + ' Allure HTML report for this step'}
+        >
+          <FileCheck2 size={12} /> Allure HTML
+        </a>
+
+        <span className="muted" style={{ fontSize: 11 }}>
           {source === 'pipeline'
             ? 'Per-subject gate from /api/pipeline/subject-status'
             : 'Scoped to ' + subjectLabel(subjectId) + '. The backend returned no per-subject step status, so only Step 0 is derived from this subject own books and steps 1 to 5 stay NOT TRACKED instead of borrowing another subject.'}

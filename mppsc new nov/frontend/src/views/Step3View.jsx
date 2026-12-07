@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
+import { stepReportHref } from '../lib/reports.js';
 
 const EXTENDED_SCOPE = [
   {
@@ -284,7 +285,7 @@ export default function Step3View() {
           <button type="button" className="btn btn-primary" onClick={() => handleRunCheckers()} disabled={loading || chapters.length === 0}>
             <ShieldCheck size={14} /> Run All Checkers
           </button>
-          <a href="/api/reports/html?step=step3" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 3 Allure Report</a>
+          <a href={stepReportHref('step3', ctx?.selectedSubject || null)} target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: "none" }}>Open Step 3 Allure Report</a>
           <button type="button" className="btn" onClick={runCritique} disabled={loading || critiquing || !aiStatus.configured}>
             <ShieldCheck size={14} /> Run Non-Author Critique
           </button>
