@@ -6,7 +6,7 @@ This is a read-only source map for implementation planning, not a live-host audi
 
 - Factory ref observed: `refs/remotes/origin/arena/deepai-master-factory` at `e2eab09768d02621cff88ebad2b014f3cf5b02c1`.
 - The project subtree `mppsc new nov/` had no diff between that mail-tip and `bef2c22ff7b5894157deaba7e321d9e65a7f23aa`; source snippets/path inventory below therefore refer to the latter code state, with `e2eab...` as the fetched factory snapshot containing later mailbox state.
-- Git commit and incoming-mail timestamps in that snapshot say 2026-12-07, later than the controlling session date 2026-11-16 UTC. Treat chronology and claims of current liveness as unverified; ask Chief to reconcile against the actual host and actual pool. Do not treat a future-dated record as an observed running session.
+- Git commit and incoming-mail timestamps in that snapshot say 2026-12-07, later than the controlling session date 2026-11-16 UTC. A sandbox shell clock also returned `2026-12-07T12:11:18Z`, which conflicts with the controlling date and is not used to revise it. The chronology mismatch is unresolved; treat all such timestamps and claims of current liveness as unverified and ask Chief to reconcile against the actual host/pool. Do not treat a future-dated record as an observed running session.
 - No server/browser/Windows host was launched or tested by this specification-writing work. No implementation tests were run on the new tree.
 
 ## Application layout actually present in the fetched factory tree
