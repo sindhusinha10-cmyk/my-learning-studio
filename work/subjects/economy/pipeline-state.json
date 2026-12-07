@@ -1,0 +1,48 @@
+{
+  "policy": {
+    "history": [],
+    "note": "State may only be reset with --confirm USER_APPROVED_RESET",
+    "reset": "explicit_user_only"
+  },
+  "revision": {
+    "branch": "arena/deepai-master-factory",
+    "commit": "f606f024"
+  },
+  "schema_version": "factory.pipeline-state.v1",
+  "steps": {
+    "step0": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-07T22:14:34Z",
+      "evidence": [
+        {
+          "path": "work/subjects/economy/reports/step0/validation.json",
+          "sha256": "76005057289a2c74ddbb5f3a1037b5d7878b4202d20c66f38771b0a21285a9f8"
+        },
+        {
+          "path": "work/subjects/economy/reports/step0/implementation.json",
+          "sha256": "364865fb066cf8d593f9d0db3671c0190883eb0ec38931f3e089efe470b8af3e"
+        }
+      ],
+      "note": "validation 3/3 (100%), implementation 2/3, testing 1/1; catalog 137 books enumerated, book.md 100%, zero-dash clean",
+      "verdict": "PASS"
+    },
+    "step1": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-07T22:13:07Z",
+      "evidence": [
+        {
+          "path": "work/subjects/economy/reports/step1/validation.json",
+          "sha256": "46adc13bb3e6e61378380d2016442ed5b621aeb496902a6e97958bcdfa39938e"
+        },
+        {
+          "path": "work/subjects/economy/reports/step1/implementation.json",
+          "sha256": "10266d23c8b85ef3058c39d2517a7ff6a5da268a449f18c8c40de68ff88ff312"
+        }
+      ],
+      "note": "validation 4/4 recorded but C1-12 PENDING Owner gate; is_accepted_toc=false (never auto-accepted). Step 2+ BLOCKED pending Owner Accept TOC per workflow.",
+      "verdict": "PASS"
+    }
+  },
+  "subject": "economy",
+  "updated_at": "2026-12-07T22:14:36Z"
+}
