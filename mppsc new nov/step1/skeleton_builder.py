@@ -286,7 +286,11 @@ def _coverage(nodes, books, toc):
     gaps = [node for node in nodes if node['status'] == 'GAP']
     legacy = [node for node in nodes if node['status'] == 'LEGACY_REFERENCE']
     ai = [node for node in nodes if node['status'] == 'AI_DRAFT']
-    maps = [item for node in nodes for item in node.get('source_map', [])]
+    # A parent topic copies its children's ranges, so counting them twice would
+    # inflate or deflate the sheet ratio. Only leaf nodes carry distinct evidence.
+    parent_ids = {str(node.get('parent_id')) for node in nodes if node.get('parent_id')}
+    leaves = [node for node in nodes if str(node.get('id')) not in parent_ids]
+    maps = [item for node in leaves for item in node.get('source_map', [])]
     sheets = set()
     for item in maps:
         for number in range(int(item['sheet_start']), int(item['sheet_end']) + 1):
@@ -309,6 +313,35 @@ def _coverage(nodes, books, toc):
 # Tokens too generic to evidence a legacy topic on their own. A legacy
 # canonical topic is promoted to COVERED only when a real source-mapped child
 # heading shares at least two tokens outside this set with the topic title.
+def _apply_topic_spine(nodes, spine):
+    """Re-parent the extracted chapters under the derived topic spine.
+
+    Returns the spine nodes in order. Chapters that no pin claims keep their own
+    top level row, so a design spine never hides real extracted evidence.
+    """
+    by_key = {}
+    for node in nodes:
+        if node.get('source') in ('legacy', 'derived_topic'):
+            continue
+        by_key.setdefault(_norm(node.get('title')), []).append(node)
+    claimed = set()
+    for topic in spine.get('topics') or []:
+        for child in (spine.get('children') or {}).get(topic['id']) or []:
+            for node in by_key.get(_norm(child.get('title')), []):
+                if node['id'] in claimed or node.get('source') == 'legacy':
+                    continue
+                node['parent_id'] = topic['id']
+                node['level'] = 2
+                node['spine'] = 'derived_topic'
+                claimed.add(node['id'])
+    ordered = []
+    for topic in spine.get('topics') or []:
+        topic = dict(topic)
+        topic['order'] = len(ordered)
+        ordered.append(topic)
+    return ordered
+
+
 _STOP_TOKENS = frozenset((
     'the', 'and', 'for', 'with', 'from', 'into', 'onto', 'upon', 'that', 'this',
     'these', 'those', 'were', 'been', 'being', 'over', 'under', 'after', 'before',
@@ -381,16 +414,26 @@ def _map_subtopics_to_topics(toc_nodes, legacy_nodes):
     return ordered
 
 
-def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router=None):
+def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router=None,
+                   spine=None):
     rows, books = _toc_items(toc)
     nodes = _build_toc_nodes(rows)
     legacy_nodes, legacy_refs = _legacy_nodes(legacy, len(nodes))
-    if legacy_nodes:
+    # The derived topic spine names learning goals and owns the real chapters as
+    # its children. While it is present the legacy outline stays declared
+    # reference only: it carries no book and no sheet, so it cannot be coverage
+    # and it must not compete for the same children.
+    spine_nodes = []
+    if spine and spine.get('topics'):
+        spine_nodes = _apply_topic_spine(nodes, spine)
+    elif legacy_nodes:
         nodes = _map_subtopics_to_topics(nodes, legacy_nodes)
     ai_gap = None
     if include_ai:
         ai_nodes, ai_gap = _ai_nodes(router, toc)
         nodes.extend(ai_nodes)
+    if spine_nodes:
+        nodes = spine_nodes + nodes
     _validate_nodes(nodes)
     for node in nodes:
         title = str(node.get('title') or '')
@@ -403,6 +446,8 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
         # stay distinct from gap candidates, canonical topics and AI drafts.
         if node.get('source') == 'legacy':
             node['kind'] = 'CANONICAL_TOPIC' if node['status'] == 'COVERED' else 'LEGACY_REFERENCE'
+        elif node.get('source') == 'derived_topic':
+            node['kind'] = 'CANONICAL_TOPIC' if node['status'] == 'COVERED' else 'GAP_CANDIDATE'
         elif node.get('source') == 'ai_draft':
             node['kind'] = 'AI_DRAFT'
         elif node['status'] == 'GAP':

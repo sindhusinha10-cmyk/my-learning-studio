@@ -690,6 +690,37 @@ class Step1Service:
             return []
         return [dict(source_file=source_name, item=item, is_accepted=False) for item in raw if isinstance(item, dict)]
 
+    def _topic_spine(self, toc):
+        """Derive the canonical topic spine from the declared design topics.
+
+        The spine is design evidence: it groups real extracted chapters under the
+        pinned topic labels and copies their book and sheet ranges. It never
+        accepts anything; the Owner gate stays PENDING_M4_REVIEW.
+        """
+        try:
+            import topic_spine
+        except ImportError:
+            return None
+        rows = []
+        for item in (toc or {}).get('toc') or []:
+            if not isinstance(item, dict) or not item.get('book_id') or not item.get('title'):
+                continue
+            # Only chapter-level headings can parent a topic. Section rows sit
+            # under their own chapter and are already counted through it.
+            try:
+                level = int(item.get('level') or 0)
+            except (TypeError, ValueError):
+                continue
+            if level != 1 or item.get('whole_book'):
+                continue
+            rows.append(dict(title=item.get('title'), book_id=item.get('book_id'),
+                             sheet_start=item.get('sheet_start'), sheet_end=item.get('sheet_end')))
+        # A design spine is optional: the deterministic skeleton must still build.
+        try:
+            return topic_spine.derive_topic_spine(rows, root=RUNTIME_STEP1.parent.parent)
+        except Exception:
+            return None
+
     def _ai_router(self, model=None):
         try:
             from step0.free_model_router import route_free_completion
@@ -750,8 +781,9 @@ class Step1Service:
                 else:
                     book.setdefault('discovery', 'job')
                     book['page_ledger_present'] = bool(str(book.get('pages_sha256') or ''))
+            spine = self._topic_spine(toc)
             skeleton = skeleton_module.build_skeleton(toc, legacy=self._legacy(), generated_at=generated_at,
-                                                       include_ai=bool(include_ai), router=router)
+                                                       include_ai=bool(include_ai), router=router, spine=spine)
             if not isinstance(skeleton, dict):
                 raise ValueError('The skeleton builder returned no data.')
             skeleton['acceptance_status'] = 'PENDING_M4_REVIEW'

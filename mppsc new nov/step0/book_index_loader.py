@@ -292,17 +292,115 @@ def _build_from_jobs():
     }
 
 
+def _discover_work_subjects_books(root):
+    """Discover books from work/subjects/<subject>/books/<book_id>/book.md.
+
+    The canonical subject folder layout keeps a durable copy of every extracted
+    book.md beside its pages.json and step0_meta.json, outside runtime/, so the
+    library survives an empty or refreshed runtime directory.
+    """
+    work_subjects_root = Path(root) / 'work' / 'subjects'
+    if not work_subjects_root.is_dir():
+        return []
+    books = []
+    for subject_dir in sorted(work_subjects_root.iterdir()):
+        if not subject_dir.is_dir():
+            continue
+        subject_slug = subject_dir.name
+        books_dir = subject_dir / 'books'
+        if not books_dir.is_dir():
+            continue
+        for book_dir in sorted(books_dir.iterdir()):
+            if not book_dir.is_dir():
+                continue
+            book_id = book_dir.name
+            book_md = book_dir / 'book.md'
+            if not book_md.is_file():
+                continue
+            pages_path = book_dir / 'pages.json'
+            meta_path = book_dir / 'step0_meta.json'
+            title = book_id
+            subject = subject_slug
+            total_pages = None
+            method = 'extracted'
+            meta = _read_json(meta_path, None)
+            if isinstance(meta, dict):
+                title = meta.get('title') or title
+                method = meta.get('method') or method
+                if meta.get('total_pages'):
+                    total_pages = meta.get('total_pages')
+            if title == book_id:
+                try:
+                    with book_md.open('r', encoding='utf-8') as handle:
+                        first = handle.readline().strip()
+                    if first.startswith('# '):
+                        title = first[2:].strip()
+                    elif first:
+                        title = first
+                except OSError:
+                    pass
+            pages = _read_json(pages_path, None)
+            pages_done = len(pages.get('pages') or []) if isinstance(pages, dict) else 0
+            if total_pages is None and isinstance(pages, dict):
+                total_pages = pages.get('page_count')
+            entry = {
+                'book_id': book_id,
+                'title': title,
+                'subject': subject,
+                'relative_path': 'work/subjects/%s/books/%s/book.md' % (subject_slug, book_id),
+                'pdf_path': '',
+                'status': 'COMPLETED',
+                'md_ready': True,
+                'md_path': str(book_md),
+                'md_sha256': _sha256_file(book_md),
+                'pages_done': pages_done,
+                'total_pages': total_pages,
+                'method': method,
+                'discovery': 'work_subjects',
+                'error': None,
+            }
+            books.append(entry)
+    return books
+
+
 def load_book_md_index():
     """Return the book Markdown index dict.
 
     Prefers runtime/step0/book_md_index.json. When that file is missing or not
     valid JSON, rebuilds an equivalent index from jobs.json so callers always
     receive a dict with a 'books' list.
+
+    Regardless of the runtime index, books materialised under
+    work/subjects/<subject>/books/<book_id>/book.md are merged in so the library
+    survives an empty or refreshed runtime directory.
     """
     data = _read_json(INDEX_PATH, None)
     if isinstance(data, dict) and isinstance(data.get('books'), list):
-        return data
-    return _build_from_jobs()
+        base = data
+    else:
+        base = _build_from_jobs()
+    books = base.get('books') if isinstance(base.get('books'), list) else []
+    existing = {str(b.get('book_id')) for b in books if isinstance(b, dict)}
+    added = 0
+    for entry in _discover_work_subjects_books(PROJECT):
+        if entry.get('book_id') in existing:
+            continue
+        books.append(entry)
+        existing.add(entry.get('book_id'))
+        added += 1
+    if added:
+        base.setdefault('books', books)
+        base['source'] = (base.get('source') or 'jobs.json') + '+work_subjects'
+        base['total_books'] = int(base.get('total_books') or 0) + added
+        base['linked_md_count'] = int(base.get('linked_md_count') or 0) + added
+        by_subject = base.get('by_subject') if isinstance(base.get('by_subject'), dict) else {}
+        for entry in books:
+            if isinstance(entry, dict) and entry.get('discovery') == 'work_subjects':
+                bucket = by_subject.setdefault(entry.get('subject') or 'unknown', {'total': 0, 'linked_md': 0})
+                bucket['total'] += 1
+                bucket['linked_md'] += 1
+        base['by_subject'] = by_subject
+    return base
 
 
 def get_book_md(book_id):
