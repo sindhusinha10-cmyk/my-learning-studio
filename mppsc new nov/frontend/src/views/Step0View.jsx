@@ -728,38 +728,63 @@ export default function Step0View() {
 
   function reportCard(kind, report) {
     if (!report) return null;
-    const rows = Array.isArray(report.results) ? report.results : [];
-    const passed = rows.filter((r) => r.status === 'PASS' || r.ok === true).length;
-    const failed = rows.filter((r) => r.status === 'FAIL' || (r.ok === false && r.status !== 'PASS')).length;
-    const total = rows.length || (report.total || 0);
+    // The persisted pillar report carries `counts` and `checks` (or `tests`).
+    // It never carries `results`, which is what this card used to read, so the
+    // card rendered 0/0 and 0% while the top bar correctly showed PASSED.
+    const rows = Array.isArray(report.results) ? report.results
+      : Array.isArray(report.checks) ? report.checks
+      : Array.isArray(report.tests) ? report.tests
+      : [];
+    const counts = (report.counts && typeof report.counts === 'object') ? report.counts : {};
+    const passed = rows.length
+      ? rows.filter((r) => r.status === 'PASS' || r.ok === true).length
+      : Number(counts.passed || 0);
+    const failed = rows.length
+      ? rows.filter((r) => r.status === 'FAIL' || (r.ok === false && r.status !== 'PASS')).length
+      : Number(counts.failed || 0);
+    const total = rows.length || Number(counts.total || 0);
     const pct = total ? Math.round((passed / total) * 100) : 0;
     const advisories = rows.flatMap((r) => Array.isArray(r.advisory_warnings) ? r.advisory_warnings : []).slice(0, 6);
     const failures = rows.flatMap((r) => (r.status === 'FAIL' ? [r.title || r.book_id || 'book'] : []));
     const model = rows.find((r) => r.ai_diff && r.ai_diff.model_used)?.ai_diff?.model_used || '';
+    const detail = typeof report.detail === 'string' ? report.detail : '';
+    const recordedAt = report.recorded_at || report.generated_at || '';
+    const htmlReport = report.html_report || report.html_latest || '';
     return (
       <article style={{ marginBottom: 10, padding: '12px 14px', border: '1px solid #cbd5e1', borderRadius: 8, background: '#fff' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 6 }}>
             <strong style={{ fontSize: 15 }}>{kind}</strong>
-          <span style={{ fontSize: 13, fontWeight: 700, color: failed ? '#b91c1c' : passed === total && total ? '#166534' : '#b45309' }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: failed ? '#b91c1c' : (total && passed === total) ? '#166534' : '#b45309' }}>
             {passed}/{total} passed · {pct}%
           </span>
         </div>
+        {detail && <div style={{ fontSize: 12, color: '#334155', marginBottom: 6 }}>{detail}</div>}
+        {recordedAt && <div style={{ fontSize: 11, color: '#64748b', marginBottom: 6 }}>Recorded: {recordedAt}</div>}
+        {htmlReport && (
+          <div style={{ fontSize: 12, marginBottom: 6 }}>
+            <a href={`/api/reports/html?step=step0&subject=${encodeURIComponent(report.subject_slug || report.subject || '')}`} target="_blank" rel="noreferrer">
+              Open Allure report
+            </a>
+          </div>
+        )}
         {model && <div style={{ fontSize: 12, color: '#475569', marginBottom: 6 }}>AI model: {model}</div>}
-        {advisories.length && (
+        {advisories.length > 0 && (
           <div style={{ fontSize: 12, color: '#b45309', marginBottom: 6 }}>
             <strong>Advisories:</strong> {advisories.join('; ')}
           </div>
         )}
-        {failures.length && (
+        {failures.length > 0 && (
           <div style={{ fontSize: 12, color: '#b91c1c', marginBottom: 6 }}>
             <strong>Failures:</strong> {failures.join('; ')}
           </div>
         )}
-        {rows.length && (
+        {rows.length > 0 && (
           <div style={{ fontSize: 12, color: '#334155', lineHeight: 1.5 }}>
-            {rows.map((r) => (
-              <div key={r.book_id || r.title} style={{ marginBottom: 4 }}>
-                {String(r.title || r.book_id || 'book')} - <strong>{r.status || (r.ok ? 'PASS' : 'FAIL')}</strong>{r.reasons && r.reasons.length ? ` · ${r.reasons.join('; ')}` : ''}
+            {rows.map((r, i) => (
+              <div key={r.book_id || r.title || r.check || r.file || i} style={{ marginBottom: 4 }}>
+                {String(r.title || r.book_id || r.check || r.file || 'check')} - <strong>{r.status || (r.ok ? 'PASS' : 'FAIL')}</strong>
+                {r.detail ? ` · ${String(r.detail).slice(0, 160)}` : ''}
+                {r.reasons && r.reasons.length ? ` · ${r.reasons.join('; ')}` : ''}
               </div>
             ))}
           </div>
