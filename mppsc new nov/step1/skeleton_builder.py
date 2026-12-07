@@ -306,8 +306,34 @@ def _coverage(nodes, books, toc):
                 is_accepted_toc=False)
 
 
+# Tokens too generic to evidence a legacy topic on their own. A legacy
+# canonical topic is promoted to COVERED only when a real source-mapped child
+# heading shares at least two tokens outside this set with the topic title.
+_STOP_TOKENS = frozenset((
+    'the', 'and', 'for', 'with', 'from', 'into', 'onto', 'upon', 'that', 'this',
+    'these', 'those', 'were', 'been', 'being', 'over', 'under', 'after', 'before',
+    'during', 'since', 'when', 'where', 'which', 'what', 'how', 'why', 'than',
+    'then', 'not', 'but', 'all', 'any', 'each', 'one', 'two', 'its', 'his', 'her',
+    'our', 'their', 'there', 'here', 'about', 'above', 'below', 'through',
+    'between', 'while', 'because', 'against', 'toward', 'towards', 'across',
+    'along', 'among', 'per', 'via', 'also', 'only', 'india', 'indian',
+))
+
+
+def _specific_tokens(title):
+    return {t for t in _norm(title).split() if len(t) >= 3 and t not in _STOP_TOKENS}
+
+
 def _map_subtopics_to_topics(toc_nodes, legacy_nodes):
-    """Map extracted book chapters as Level 2 subtopics under Level 1 canonical topics."""
+    """Map extracted book chapters as Level 2 subtopics under Level 1 canonical topics.
+
+    A canonical topic is promoted from LEGACY_REFERENCE to COVERED only when at
+    least one attached child has a concrete source range and its heading shares
+    two or more specific (non stopword) title tokens with the topic. Weak
+    one-token collisions (for example 'fort' under a Bose/INA topic) never
+    fabricate coverage; those topics remain visible references and are
+    disclosed as LEGACY_UNRESOLVED gaps by build_skeleton.
+    """
     if not legacy_nodes:
         return toc_nodes
     topic_tokens = []
@@ -336,8 +362,16 @@ def _map_subtopics_to_topics(toc_nodes, legacy_nodes):
                 best_topic.get('source_map') or [],
                 node.get('source_map') or [],
             )
+            if node.get('source_map'):
+                shared_specific = _specific_tokens(best_topic['title']) & _specific_tokens(node['title'])
+                if len(shared_specific) >= 2:
+                    best_topic['_legacy_evidence'] = True
         else:
             unmatched.append(node)
+
+    for topic in legacy_nodes:
+        if topic.pop('_legacy_evidence', False) and topic['status'] == 'LEGACY_REFERENCE' and topic['source_map']:
+            topic['status'] = 'COVERED'
 
     ordered = []
     for topic in legacy_nodes:
@@ -385,6 +419,16 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
     if ai_gap:
         gaps.append(dict(id='gap-ai-draft', kind=ai_gap['kind'], node_id=None, book_id='', sheet=None,
                          detail=ai_gap['detail']))
+    # Honest disclosure for every legacy reference that stayed unresolved: no
+    # built book.md heading with a concrete range matched it with two or more
+    # specific title tokens. These nodes are visible and are not coverage.
+    for node in nodes:
+        if node['status'] == 'LEGACY_REFERENCE':
+            gaps.append(dict(id='gap-' + node['id'][5:], kind='LEGACY_UNRESOLVED', node_id=node['id'],
+                             book_id=node.get('book_id') or '', sheet=None,
+                             detail='Legacy reference kept, not coverage: no built book.md heading with a '
+                                    'concrete book and sheet range shares two or more specific title tokens '
+                                    'with: ' + node['title']))
     coverage = _coverage(nodes, books, toc)
     payload = dict(schema_version=SCHEMA_VERSION, generated_at=generated_at or utc_now(),
                    acceptance_status=ACCEPTANCE_STATUS, is_accepted_toc=False,
