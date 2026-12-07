@@ -888,7 +888,8 @@ class Step1Service:
                 break
         if ledger is None:
             return ('blocked', 'pages.json ledger absent; PDF sheet numbers come only from inline'
-                    ' "## PDF sheet" markers in book.md and printed labels were not observable')
+                    ' page markers ("## PDF sheet", "## Page", or "<!-- page -->") in book.md and'
+                    ' printed labels were not observable')
         pages = [p for p in (ledger.get('pages') or []) if isinstance(p, dict)]
         if not pages:
             return 'fail', 'pages.json ledger carries no sheet records'
@@ -1339,7 +1340,8 @@ class Step1Service:
         if no_ledger:
             limitations.append('pages.json is missing for ' + str(len(no_ledger)) + '/' + str(len(books))
                                + ' built books; their sheet locators come only from inline'
-                               ' "## PDF sheet" markers in book.md (verified against the source PDFs'
+                               ' page markers ("## PDF sheet", "## Page", or "<!-- page -->") in'
+                               ' book.md (verified against the source PDFs'
                                ' on 3 books, see inline_page_marker_verification.json) and their'
                                ' printed page labels are'
                                ' unobserved: ' + ', '.join(no_ledger[:6]) + '.')

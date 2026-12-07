@@ -13,14 +13,19 @@ except ImportError:
     import front_matter
 
 SCHEMA_VERSION = 'step1.toc.v1'
-# Two different page-marker dialects exist in the extracted markdown. The Step 0
+# Three page-marker dialects exist in the extracted markdown. The Step 0
 # runs that carry a pages.json ledger write "## PDF sheet N". The runs that were
-# extracted without a ledger write "## Page N" instead. Recognising only the
-# first spelling silently turned 10335 real headings in 32 books into page-less
-# GAP nodes, which is why coverage read 1.1 percent. Both spellings name the same
-# thing: the integer PDF sheet the following text came from.
+# extracted without a ledger write "## Page N" instead. A third writer emitted
+# the marker as an HTML comment, "<!-- page N -->", with no ATX heading at all.
+# Recognising only the first spelling silently turned 10335 real headings in 32
+# books into page-less GAP nodes, which is why coverage read 1.1 percent; the
+# comment dialect made an entire Vision IAS volume look like a heading-less book
+# because its single wrapper heading survived filtering and no front matter page
+# map could be built. All three spellings name the same thing: the integer PDF
+# sheet the following text came from.
 SHEET_RE = re.compile(
-    r'^[ \t]*##[ \t]+(?:PDF[ \t]+sheet|Page)[ \t]+([0-9]{1,6})[ \t]*$', re.M | re.I)
+    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page)[ \t]+([0-9]{1,6})'
+    r'[ \t]*(?:-->)?[ \t]*$', re.M | re.I)
 ATX_RE = re.compile(r'^[ \t]{0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$')
 SETEXT_RE = re.compile(r'^[ \t]{0,3}(=+|-+)[ \t]*$')
 SOURCE_RE = re.compile(r'<!--\s*(?:source|sheet)\s*:\s*(.*?)\s*-->', re.I)
@@ -245,12 +250,34 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
     # title of every mapped book into a page-less GAP row.
     def _norm_title(value):
         return re.sub(r'[^a-z0-9]+', ' ', str(value or '').casefold()).strip()
+
+    def _is_wrapper(heading):
+        # The unmarked wrapper heading repeats the file title. Sanitisers append
+        # words such as 'unlocked' to that title, so an equality test let the
+        # wrapper survive and hid the fact that the book had no other heading.
+        # A whole-word prefix in either direction is the same repetition.
+        text = _norm_title(heading)
+        if not text:
+            return False
+        for key in wrapper_keys:
+            if not key:
+                continue
+            if text == key or text.startswith(key + ' ') or key.startswith(text + ' '):
+                return True
+        return False
+
+    wrapper_keys = {_norm_title(title), _norm_title(Path(md_path).stem)}
     first_marked = next((idx for idx, item in enumerate(items) if item['sheet_start'] is not None), None)
     if first_marked:
-        wrapper_keys = {_norm_title(title), _norm_title(Path(md_path).stem)}
         items = [item for idx, item in enumerate(items)
                  if not (idx < first_marked and item['sheet_start'] is None
-                         and _norm_title(item['title']) in wrapper_keys)]
+                         and _is_wrapper(item['title']))]
+    elif markers:
+        # Every remaining heading sits before the first page marker, so it is
+        # document framing, not a chapter. Drop only the wrapper repeats; any
+        # other unmarked heading keeps its GAP row and its title untouched.
+        items = [item for item in items
+                 if not (item['sheet_start'] is None and _is_wrapper(item['title']))]
     if md_path.is_file() and not ledger_present and not markers:
         blockers.append('No pages.json ledger and no inline PDF sheet markers: headings are left'
                         ' without page locators and become GAP rows; no page number is invented.')
@@ -273,6 +300,7 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
             items = [dict(title=row['title'], level=int(row.get('level') or 1),
                           sheet_start=row.get('sheet_start'), source=row.get('source') or origin,
                           source_comment=None, line=0,
+                          sheet_end_hint=row.get('sheet_end_hint'),
                           location_method=row.get('location_method'),
                           location_score=row.get('location_score')) for row in front['items']]
         elif text.strip() and (pages_total or markers):
@@ -286,6 +314,10 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
                           source='book_binding', source_comment=None, line=0,
                           whole_book=True, location_method='full_volume_binding')]
             origin = 'book_binding'
+    if origin == 'page_headings':
+        blockers.append('No printed contents page was found in the front matter; chapter nodes come'
+                        ' from the first heading line of each page, so a section listed away from a'
+                        ' page opening may be missed.')
     edition = front_matter.edition_evidence(page_map)
     if not items and not blockers:
         items.append(dict(title=_title(title), level=1,
@@ -313,12 +345,19 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
         if start is not None and item.get('whole_book'):
             end = max(start, pages_total if ledger_present else (last_marker or start))
         elif start is not None:
+            hint = item.get('sheet_end_hint')
             for later in items[position + 1:]:
                 if later['sheet_start'] is not None and later['level'] <= item['level']:
                     end = max(start, later['sheet_start'] - 1)
                     break
             else:
                 end = max(start, (pages_total or last_marker) or start)
+            if hint is not None:
+                # A contents block names the span its own lines cover: the last
+                # sheet where the title actually appears. The node extends to
+                # whichever bound is larger, and never past an observed page.
+                cap = pages_total or last_marker
+                end = max(end, min(int(hint), cap) if cap else int(hint))
             if ledger_present and (start > pages_total or end > pages_total):
                 blockers.append('Heading ' + item['title'] + ' maps outside the page ledger')
                 start = None

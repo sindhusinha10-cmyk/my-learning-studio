@@ -19,8 +19,16 @@ import json
 import re
 from pathlib import Path
 
-SHEET_RE = re.compile(r'^[ \t]*##[ \t]+PDF sheet[ \t]+([0-9]{1,6})[ \t]*$', re.M)
-NUM_LINE_RE = re.compile(r'^([ \t]{0,6})([0-9]{1,3})[ \t]*[\.\)\-:][ \t]*(\S.*)$')
+# Same three dialects as toc_extractor.SHEET_RE. Without the '<!-- page N -->'
+# comment form the page map stayed empty for whole books and every front matter
+# reader reported 'no front matter' for a file that had 245 pages.
+SHEET_RE = re.compile(r'^[ \t]*(?:##[ \t]+PDF sheet|<!--[ \t]*page)[ \t]+([0-9]{1,6})'
+                      r'[ \t]*(?:-->)?[ \t]*$', re.M | re.I)
+# Decimal section numbers ('1.1.', '2.13.') are contents entries too. Requiring a
+# bare integer broke every run on the first subsection line, so an outline that
+# interleaves sections and subsections yielded no run at all.
+NUM_LINE_RE = re.compile(r'^([ \t]{0,6})([0-9]{1,3}(?:\.[0-9]{1,3})*[.]?)[ \t]*[\.\)\-:]?'
+                         r'[ \t]*(\S.*)$')
 CONTENTS_HINT_RE = re.compile(r'\b(contents|table of contents|index|syllabus|chapters|lessons|topics)\b', re.I)
 TRAILING_DOTS_RE = re.compile(r'[\.\s]{2,}[0-9]{1,4}\s*$')
 QUESTION_TAIL_RE = re.compile(r'\?\s*$')
@@ -69,6 +77,11 @@ def clean_title(value):
     return text[:MAX_TITLE]
 
 
+def _number_depth(number):
+    """Outline depth of a section number: '4' is 1, '4.3' is 2, '4.3.1' is 3."""
+    return min(4, str(number or '').strip('.').count('.') + 1)
+
+
 def _tokens(title):
     words = re.split(r'[^A-Za-z0-9]+', str(title or '').lower())
     return [word for word in words if len(word) >= 4 and word not in STOPWORDS]
@@ -84,6 +97,11 @@ def _front_page_numbers(page_map):
     total = max(page_map) if page_map else 0
     limit = max(3, min(MAX_FRONT_PAGES, max(1, total // 8)))
     return [page for page in sorted(page_map) if page <= limit]
+
+
+CONTENTS_LABELS = frozenset(('contents', 'content', 'table of contents',
+                            'chapters', 'lessons', 'topics'))
+PLATE_MAX = 90
 
 
 def _numbered_run(lines):
@@ -103,10 +121,126 @@ def _numbered_run(lines):
         if len(_tokens(title)) < 2:
             current = []
             continue
-        current.append({'title': title, 'level': 2 if len(indent.expandtabs(4)) >= 2 else 1})
+        depth = _number_depth(match.group(2))
+        if depth == 1 and len(indent.expandtabs(4)) >= 2:
+            depth = 2
+        current.append({'title': title, 'level': min(4, depth)})
         if len(current) > len(best):
             best = list(current)
     return best
+
+
+def _is_all_caps_plate(title):
+    """A bare all-capital section plate such as 'INDIA IN 18TH CENTURY'.
+
+    Two to eight words, mostly capital letters and digits, no sentence
+    punctuation. The running-header banner of the printer is excluded by the
+    contents-label proximity rule in outline_entries, not by this test.
+    """
+    words = str(title or '').split()
+    if not 2 <= len(words) <= 8 or len(title) > PLATE_MAX:
+        return False
+    letters = sum(1 for char in title if char.isalpha())
+    if letters < 6 or letters < len(title) * 0.6:
+        return False
+    caps = sum(1 for char in title if char.isalpha() and char.isupper())
+    if caps < letters:
+        return False
+    if any(word.lower() in STOPWORDS or len(word) <= 2 for word in words[:-1]) \
+            and sum(1 for word in words if len(word) >= 4) < 2:
+        return False
+    return True
+
+
+def outline_entries(page_map):
+    """Structured contents blocks that sit at a chapter opening, not up front.
+
+    Study-note volumes often carry no separate TOC page. Instead every chapter
+    opens with a contents block: an all-capital chapter plate, a 'Contents'
+    label, then dotted and undotted numbered section lines, and the body then
+    repeats those titles as its own numbered heading lines. These are real
+    headings in the file; the front-pages-only printed reader cannot see them
+    because the blocks appear deep in the volume. A plate is taken only within
+    a few lines of a 'Contents' label, so running banners are not mistaken for
+    chapters. Occurrences merge across the contents listing and the body
+    heading lines. Titles are copied verbatim from the lines.
+
+    Anchoring: a node starts on a page where its title heads the page text (a
+    candidate in the opening lines of a page that is not itself a dense
+    listing), which is where the body heading sits; a title that is only ever
+    listed falls back to its first listing page. The end hint is the last
+    sheet where the title actually appears; ranges are never extended past an
+    observed page. Dotted section numbers (1.1, 2.13) give their own outline
+    depth; when the volume carries chapter plates, numbered sections step one
+    level below them.
+
+    Returns (nodes, plate_sheets).
+    """
+    occurrences = {}
+    candidate_counts = {}
+    plate_titles = set()
+    for page in sorted(page_map):
+        raw_lines = page_map[page].splitlines()
+        lines = []
+        for line in raw_lines:
+            line = line.strip()
+            if not line or line.startswith(('<', '#', '[FIGURE')):
+                continue
+            lines.append(line)
+        label_rows = [row for row, line in enumerate(lines)
+                      if clean_title(line).lower() in CONTENTS_LABELS]
+        found = 0
+        for row, line in enumerate(lines):
+            if row in label_rows:
+                continue
+            match = NUM_LINE_RE.match(line)
+            if match and _looks_like_heading(match.group(3)):
+                found += 1
+                title = clean_title(match.group(3))
+                key = 'num|' + match.group(2) + '|' + title.lower()
+                record = occurrences.setdefault(key, dict(title=title, number=match.group(2),
+                                                          sheets=[], rows=[], order=(page, row)))
+                if page not in record['sheets']:
+                    record['sheets'].append(page)
+                record['rows'].append((page, row))
+                continue
+            text = clean_title(line)
+            if not text or not _is_all_caps_plate(text):
+                continue
+            if not any(abs(row - label) <= 3 for label in label_rows):
+                continue
+            plate_titles.add(text.lower())
+            key = 'plate|' + text.lower()
+            record = occurrences.setdefault(key, dict(title=text, number='', sheets=[], rows=[],
+                                                      order=(page, row)))
+            if page not in record['sheets']:
+                record['sheets'].append(page)
+            record['rows'].append((page, row))
+        candidate_counts[page] = found
+    # A page carrying four or more numbered heading lines is a listing, not a
+    # body heading page.
+    dense = {page for page, count in candidate_counts.items() if count >= 4}
+    plate_sheets = set()
+    entries = []
+    for key, record in occurrences.items():
+        body = [page for page, row in record['rows'] if row <= 3 and page not in dense]
+        if key.startswith('plate|'):
+            plate_sheets.update(body or record['sheets'])
+        depth = _number_depth(record['number']) if record['number'] else 1
+        if record['number'] and plate_titles:
+            depth += 1
+        anchor = body or record['sheets']
+        entries.append(dict(title=record['title'], level=min(4, depth), number=record['number'],
+                            first=min(anchor), last=max(record['sheets']),
+                            order=(min(anchor), record['order'][1])))
+    if len(entries) < 3:
+        return [], []
+    nodes = []
+    for row in sorted(entries, key=lambda item: item['order']):
+        nodes.append({'title': row['title'], 'level': row['level'], 'sheet_start': row['first'],
+                      'sheet_end_hint': row['last'], 'source': 'contents_block',
+                      'location_method': 'contents_block_and_body_heading', 'location_score': 1.0})
+    return nodes, sorted(plate_sheets)
 
 
 def printed_toc_entries(page_map):
@@ -147,12 +281,18 @@ def locate_title(title, page_map, after_page=0):
 
     Returns (sheet, overlap) or (None, 0.0). The overlap is the share of the
     title's distinctive words found on that page, so the match is evidence and
-    not a guess.
+    not a guess. The search starts after the printed contents run, but it still
+    needs the whole body: a floor tied to the front-matter window made every
+    title longer than that window unlocatable, which turned an entire listed
+    contents page into GAP rows and hid that the volume had a real TOC.
     """
     tokens = set(_tokens(title))
     if not tokens:
         return None, 0.0
     phrase = ' '.join(str(title or '').lower().split())
+    total = max(page_map) if page_map else 0
+    if after_page < total // 8:
+        after_page = total // 8
     best = (None, 0.0)
     for page in sorted(page_map):
         if page <= after_page:
@@ -456,7 +596,16 @@ def extract(text, page_map, pdf_path=None, router=None):
     entries, front_pages = printed_toc_entries(page_map)
     result['front_pages'] = front_pages
     result['notes'].append('printed contents pages: ' + (', '.join(str(p) for p in front_pages) or 'none'))
-    if entries:
+    blocks, plate_sheets = outline_entries(page_map)
+    result['notes'].append('contents block lines: ' + str(len(blocks))
+                           + '; chapter plates at sheets: '
+                           + (', '.join(str(p) for p in plate_sheets) or 'none'))
+    # A chapter-plate book repeats its contents block at every chapter opening,
+    # so the front-pages-only printed reader sees chapter one only and the rest
+    # of the volume would be lost: in that shape the merged chapter blocks win.
+    # Without chapter plates the front printed TOC stays preferred when found.
+    prefer_blocks = bool(blocks) and (not entries or len(plate_sheets) >= 3)
+    if entries and not prefer_blocks:
         last_front = max(front_pages) if front_pages else 0
         located = []
         missing = 0
@@ -473,6 +622,11 @@ def extract(text, page_map, pdf_path=None, router=None):
         result['items'] = located
         result['method'] = 'printed_contents'
         result['notes'].append('contents entries: ' + str(len(located)) + '; unlocated: ' + str(missing))
+        return result
+
+    if blocks:
+        result['items'] = blocks
+        result['method'] = 'contents_block'
         return result
 
     ai_rows, ai_note = ai_entries(router, page_map, max(page_map))
