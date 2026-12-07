@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import os
 import re
@@ -403,7 +404,26 @@ def _per_book_status(root: Path) -> dict:
 
 
 def _md_index(root: Path) -> dict:
-    raw = read_json(Path(root) / "runtime" / "step0" / "book_md_index.json", {})
+    """book_id -> index entry, read through the canonical loader.
+
+    The saved runtime/step0/book_md_index.json can be stale: a run directory may
+    hold a complete book.md while the file still says NO_RUN. Reading the file
+    directly made Step 0 report a built book as unbuilt. The loader repairs the
+    index from evidence on disk and still never invents an entry.
+    """
+    raw = None
+    try:
+        step0_dir = str(Path(root).resolve() / "step0")
+        if step0_dir not in sys.path:
+            sys.path.insert(0, step0_dir)
+        # Import the module in package form rather than using the store's own
+        # import first, so redirecting the loader paths in a test is honoured.
+        loader = importlib.import_module("step0.book_index_loader")
+        raw = loader.load_book_md_index()
+    except Exception:
+        raw = None
+    if not isinstance(raw, dict):
+        raw = read_json(Path(root) / "runtime" / "step0" / "book_md_index.json", {})
     index = {}
     for entry in (raw.get("books") if isinstance(raw, dict) else []) or []:
         if isinstance(entry, dict) and entry.get("book_id"):

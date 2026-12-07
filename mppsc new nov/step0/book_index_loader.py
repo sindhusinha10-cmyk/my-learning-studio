@@ -363,6 +363,111 @@ def _discover_work_subjects_books(root):
     return books
 
 
+def _apply_runtime_runs(base):
+    """Attach book.md evidence that exists on this host but is not in the index.
+
+    A run directory can hold a complete book.md while jobs.json was pruned or
+    never written (the AVD lane layout) and while the saved index still lists the
+    book as NO_RUN. Step 0 validation then reports the book as unbuilt even
+    though the transcript exists, so the index is repaired in place from the
+    evidence on disk. Only a real file is trusted: no entry is invented and no
+    missing book is hidden.
+    """
+    if not isinstance(base, dict) or not isinstance(base.get('books'), list):
+        return base, []
+    books = base['books']
+    by_id = {str(entry.get('book_id')): entry for entry in books
+             if isinstance(entry, dict) and entry.get('book_id')}
+    non_completed = base.get('non_completed') if isinstance(base.get('non_completed'), list) else []
+    catalog = _read_json(CATALOG_PATH, {})
+    if not isinstance(catalog, dict):
+        catalog = {}
+    # Runs sit beside the index actually in use. A caller (a test, a sibling
+    # store) can redirect INDEX_PATH to its own runtime, and reading the real
+    # runtime here would mix one host's evidence into another's index.
+    runs_root = Path(INDEX_PATH).parent / 'runs'
+    repaired = []
+    for run_dir in sorted(p for p in runs_root.glob('*') if p.is_dir()) if runs_root.is_dir() else []:
+        book_md = run_dir / 'book.md'
+        if not book_md.is_file():
+            continue
+        try:
+            head = book_md.open('r', encoding='utf-8', errors='replace').readline().strip()
+        except OSError:
+            continue
+        title = head[2:].strip() if head.startswith('# ') else head
+        book = _match_book_id(title, by_id, non_completed, catalog)
+        if not book:
+            continue
+        book_id = str(book.get('book_id'))
+        stale = by_id.get(book_id)
+        if stale is not None and str(stale.get('md_path') or '') and Path(str(stale.get('md_path'))).is_file():
+            continue
+        if stale is None:
+            stale = next((row for row in non_completed
+                          if isinstance(row, dict) and row.get('book_id') == book_id), None)
+        entry_book = catalog.get(book_id) if isinstance(catalog.get(book_id), dict) else {}
+        pages_path = run_dir / 'pages.json'
+        pages = _read_json(pages_path, {}) or {}
+        entry = {
+            'book_id': book_id,
+            'title': entry_book.get('title') or (stale or {}).get('title') or title,
+            'subject': entry_book.get('subject') or (stale or {}).get('subject'),
+            'relative_path': entry_book.get('relative_path') or (stale or {}).get('relative_path') or '',
+            'pdf_path': entry_book.get('path') or (stale or {}).get('pdf_path'),
+            'status': 'COMPLETED',
+            'md_ready': True,
+            'md_path': str(book_md),
+            'md_sha256': _sha256_file(book_md),
+            'pages_done': len(pages.get('pages') or []) if isinstance(pages, dict) else None,
+            'total_pages': pages.get('page_count') if isinstance(pages, dict) else None,
+            'discovery': 'runtime_run_repair',
+            'repaired_from_index_entry': bool(stale),
+            'error': None,
+        }
+        if stale is not None:
+            # Replacing a NO_RUN row in place is the whole repair, so an entry
+            # the index already lists is not reported twice: the caller sees one
+            # book with evidence instead of two rows for one book.
+            stale.clear()
+            stale.update(entry)
+        else:
+            # A book whose run exists but that no index row mentions is appended
+            # and declared in the repairs list, so it is visible, not silent.
+            books.append(entry)
+            by_id[book_id] = entry
+            base['non_completed'] = [row for row in non_completed
+                                     if not (isinstance(row, dict) and row.get('book_id') == book_id)]
+            repaired.append(book_id)
+    if repaired:
+        declared = {str(row.get('book_id')) for row in base.get('repairs') or [] if isinstance(row, dict)}
+        for book_id in repaired:
+            if book_id in declared:
+                continue
+            base.setdefault('repairs', []).append(
+                dict(book_id=book_id, reason='book.md exists on this host but the saved index had none'))
+            base['source'] = str(base.get('source') or '') + '+runtime_run_repair'
+    return base, repaired
+
+
+def _match_book_id(title, by_id, non_completed, catalog):
+    """Match a run's book.md title to one catalog book id, refusing to guess."""
+    plain = ' '.join(str(title or '').replace('_unlocked', '').split()).casefold()
+    if not plain:
+        return None
+    candidates = []
+    for book_id, book in catalog.items():
+        name = ' '.join(str(book.get('title') or '').split()).casefold() if isinstance(book, dict) else ''
+        if not name:
+            continue
+        if name == plain or name.replace(' ', '') == plain.replace(' ', ''):
+            candidates.append(book_id)
+    known = [book_id for book_id in candidates if book_id in by_id or
+             any(isinstance(row, dict) and row.get('book_id') == book_id for row in non_completed)]
+    unique = sorted(set(known or candidates))
+    return {'book_id': unique[0]} if len(unique) == 1 else None
+
+
 def load_book_md_index():
     """Return the book Markdown index dict.
 
@@ -400,6 +505,19 @@ def load_book_md_index():
                 bucket['total'] += 1
                 bucket['linked_md'] += 1
         base['by_subject'] = by_subject
+    # Attach book.md evidence that exists on this host but is missing from the
+    # saved index, so Step 0 never reports a built book as unbuilt.
+    base, repaired = _apply_runtime_runs(base)
+    if repaired:
+        # A repaired book moved out of non_completed, so the counts declared by
+        # the saved index no longer describe the books it returns.
+        base['total_books'] = len(books) + len(base.get('non_completed') or [])
+        base['linked_md_count'] = len(books)
+        base['non_completed_count'] = len(base.get('non_completed') or [])
+        summary = base.get('summary')
+        if isinstance(summary, dict):
+            summary['count'] = len(books)
+            summary['md_ready'] = len(books)
     return base
 
 
