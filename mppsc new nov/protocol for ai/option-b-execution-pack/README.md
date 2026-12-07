@@ -1,5 +1,5 @@
 # Option B execution pack: R2-101
-Status: SPECIFICATION PUBLISHED at pack baseline `6f152d3cbef53793ed08685016b7d5f348c40624`; Chief1 review and prior Chief2-route identity/review requests are being published with this checkpoint. Receipt, active session, substantive disposition and acceptance remain UNCONFIRMED; implementation NOT STARTED by this pack.
+Status: SPECIFICATION PUBLISHED at pack baseline `6f152d3cbef53793ed08685016b7d5f348c40624`; review/identity requests `c161a0b3e16f42749ed4d1f4a2285602` (Chief1) and `8c3c39452a014048a6deedd802813e8d` (prior Chief2 route) are published in checkpoint commit `bbdcdaf478ac74d76999cc633d430f944dc7b3fa`. Receipt, active session, substantive disposition and acceptance remain UNCONFIRMED; implementation NOT STARTED by this pack.
 
 ## Start here
 1. Read root `AGENTS.md`, `mppsc new nov/HANDOVER-AND-OWNER-DECISIONS.md`, `EXISTING-CRITERIA-CROSSWALK.md` and `CURRENT-SYSTEM-MAP.md` before interpreting any stage or editing source.
