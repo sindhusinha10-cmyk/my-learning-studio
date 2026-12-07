@@ -35,24 +35,24 @@
       "verdict": "PASS"
     },
     {
-      "detail": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 25/25 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 8cefbfc6509c28cc528c0fd9 (printed labels unobserved on 215/215 sheets (Step 0 recorded none for this corpus)); ae2c2359f43a581487765405 (printed labels unobserved on 29/29 sheets (Step 0 recorded none for this corpus)).",
-      "evidence": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 25/25 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 8cefbfc6509c28cc528c0fd9 (printed labels unobserved on 215/215 sheets (Step 0 recorded none for this corpus)); ae2c2359f43a581487765405 (printed labels unobserved on 29/29 sheets (Step 0 recorded none for this corpus)).",
+      "detail": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 24/25 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 8cefbfc6509c28cc528c0fd9 (printed labels unobserved on 215/215 sheets (Step 0 recorded none for this corpus)); ae2c2359f43a581487765405 (printed labels unobserved on 29/29 sheets (Step 0 recorded none for this corpus)).",
+      "evidence": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 24/25 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 8cefbfc6509c28cc528c0fd9 (printed labels unobserved on 215/215 sheets (Step 0 recorded none for this corpus)); ae2c2359f43a581487765405 (printed labels unobserved on 29/29 sheets (Step 0 recorded none for this corpus)).",
       "evidence_required": "Both locator values for every mapped region",
       "id": "C1-04",
       "label": "Are printed page and PDF sheet separate, observed fields?",
       "question": "Are printed page and PDF sheet separate, observed fields?",
-      "reason": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 25/25 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 8cefbfc6509c28cc528c0fd9 (printed labels unobserved on 215/215 sheets (Step 0 recorded none for this corpus)); ae2c2359f43a581487765405 (printed labels unobserved on 29/29 sheets (Step 0 recorded none for this corpus)).",
+      "reason": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 24/25 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 8cefbfc6509c28cc528c0fd9 (printed labels unobserved on 215/215 sheets (Step 0 recorded none for this corpus)); ae2c2359f43a581487765405 (printed labels unobserved on 29/29 sheets (Step 0 recorded none for this corpus)).",
       "status": "BLOCKED",
       "verdict": "BLOCKED"
     },
     {
-      "detail": "All 25 TOC books mapped with headings; 1 books carry only the disclosed missing-ledger note, no unread-region blocker.",
-      "evidence": "All 25 TOC books mapped with headings; 1 books carry only the disclosed missing-ledger note, no unread-region blocker.",
+      "detail": "All 25 TOC books mapped with headings; 0 books carry only the disclosed missing-ledger note, no unread-region blocker.",
+      "evidence": "All 25 TOC books mapped with headings; 0 books carry only the disclosed missing-ledger note, no unread-region blocker.",
       "evidence_required": "Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN",
       "id": "C1-05",
       "label": "Is region coverage complete for the assigned chapter?",
       "question": "Is region coverage complete for the assigned chapter?",
-      "reason": "All 25 TOC books mapped with headings; 1 books carry only the disclosed missing-ledger note, no unread-region blocker.",
+      "reason": "All 25 TOC books mapped with headings; 0 books carry only the disclosed missing-ledger note, no unread-region blocker.",
       "status": "PASS",
       "verdict": "PASS"
     },
@@ -134,7 +134,7 @@
       "verdict": "PASS"
     }
   ],
-  "checked_at": "2026-12-07T06:03:27Z",
+  "checked_at": "2026-12-07T08:19:41Z",
   "checks": [
     {
       "check": "toc_nodes_complete",
@@ -173,13 +173,13 @@
     }
   ],
   "counts": {
-    "built_with_pages_json": 24,
-    "built_without_pages_json": 1,
+    "built_with_pages_json": 25,
+    "built_without_pages_json": 0,
     "catalog_books_total": 206,
     "coverage_nodes": 118,
     "coverage_nodes_total": 146,
     "gaps_in_skeleton": 8,
-    "gaps_in_toc": 9,
+    "gaps_in_toc": 8,
     "inventory_books_discovered_total": 183,
     "inventory_by_discovery": {
       "job": 24,
@@ -206,7 +206,7 @@
   },
   "is_accepted_toc": false,
   "limitations": [
-    "pages.json is missing for 1/25 built books; their sheet locators come only from inline \"## PDF sheet\" markers in book.md (verified against the source PDFs on 3 books, see inline_page_marker_verification.json) and their printed page labels are unobserved: b20525439a15ce8107181afe.",
+    "Every built book carries a pages.json ledger on this host.",
     "1 built books were discovered only through linked run directories (no jobs.json entry): b20525439a15ce8107181afe.",
     "1 built books carry GENERATED_UNREVIEWED in their book.md status header; the markdown is extraction evidence, not reviewed content: b20525439a15ce8107181afe.",
     "45 linked run directories with a book.md could not be resolved to a catalog book_id or a unique catalog title and are excluded from this build (refusing to guess identity).",
@@ -214,7 +214,7 @@
     "11 of 36 Modern History catalog books have no extracted book.md in any visible run directory on this host; they cannot be built here."
   ],
   "ok": false,
-  "rebuilt_at": "2026-12-07T06:03:56Z",
+  "rebuilt_at": "2026-12-07T08:20:08Z",
   "schema_version": "step1.validation.v1",
   "subject": "Modern History"
 }

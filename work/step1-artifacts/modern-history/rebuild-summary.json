@@ -1,19 +1,19 @@
 {
   "acceptance_status": "PENDING_M4_REVIEW",
-  "built_at": "2026-12-07T06:03:59Z",
+  "built_at": "2026-12-07T08:20:11Z",
   "c1_verdicts": {
     "BLOCKED": 1,
     "PASS": 10,
     "PENDING": 1
   },
   "counts": {
-    "built_with_pages_json": 24,
-    "built_without_pages_json": 1,
+    "built_with_pages_json": 25,
+    "built_without_pages_json": 0,
     "catalog_books_total": 206,
     "coverage_nodes": 118,
     "coverage_nodes_total": 146,
     "gaps_in_skeleton": 8,
-    "gaps_in_toc": 9,
+    "gaps_in_toc": 8,
     "inventory_books_discovered_total": 183,
     "inventory_by_discovery": {
       "job": 24,
@@ -47,7 +47,7 @@
   ],
   "is_accepted_toc": false,
   "limitations": [
-    "pages.json is missing for 1/25 built books; their sheet locators come only from inline \"## PDF sheet\" markers in book.md (verified against the source PDFs on 3 books, see inline_page_marker_verification.json) and their printed page labels are unobserved: b20525439a15ce8107181afe.",
+    "Every built book carries a pages.json ledger on this host.",
     "1 built books were discovered only through linked run directories (no jobs.json entry): b20525439a15ce8107181afe.",
     "1 built books carry GENERATED_UNREVIEWED in their book.md status header; the markdown is extraction evidence, not reviewed content: b20525439a15ce8107181afe.",
     "45 linked run directories with a book.md could not be resolved to a catalog book_id or a unique catalog title and are excluded from this build (refusing to guess identity).",
@@ -66,9 +66,9 @@
     "skeleton.json": true,
     "toc.json": true
   },
-  "skeleton_sha256": "fea219bf336be3dd0bcb3cab8cd01a2bb6d426ac1aa1b17fb95f3bf427c666ca",
+  "skeleton_sha256": "83022de76b768b4ec3121e9eca3ce1bd847e449390e2f75289291cf3fc316dad",
   "testing_status": "PASSED",
-  "toc_sha256": "4af85f98266bff3ac7087039be989ac80f961b9c9fb414bbf59e99a88052fc14",
+  "toc_sha256": "a0ca8f79d39fc4af5cb684c2eee67b6f5e909b1947320c8314a9d7709bb91ea7",
   "validation_checks": 7,
   "validation_checks_passed": 6,
   "validation_status": "FAILED"

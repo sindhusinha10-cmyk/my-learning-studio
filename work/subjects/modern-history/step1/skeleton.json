@@ -4,22 +4,22 @@
     "is_accepted_toc": false,
     "nodes_ai_draft": 0,
     "nodes_coverage": {
-      "denominator": 149,
-      "numerator": 111
+      "denominator": 146,
+      "numerator": 118
     },
-    "nodes_covered": 111,
-    "nodes_gap": 18,
+    "nodes_covered": 118,
+    "nodes_gap": 8,
     "nodes_legacy": 20,
-    "nodes_total": 149,
-    "pages_total": 3892,
+    "nodes_total": 146,
+    "pages_total": 4037,
     "sheets_coverage": {
-      "denominator": 3892,
-      "numerator": 3530
+      "denominator": 4037,
+      "numerator": 3666
     },
-    "sheets_mapped": 3530,
-    "source_maps": 111
+    "sheets_mapped": 3666,
+    "source_maps": 118
   },
-  "evidence_sha256": "348655a43c2ead15d127d631915cec1f7ea58b578e033812f7fb327cd61ce6ad",
+  "evidence_sha256": "b6cf98720cc4184f79982d0c383a7253ceb62a5cfabf45c45d3520d816bc01a0",
   "gaps": [
     {
       "book_id": "d2dae83f64d9c0a98e62c7f8",
@@ -46,35 +46,11 @@
       "sheet": null
     },
     {
-      "book_id": "daad5a047e2f24b25659e266",
-      "detail": "No concrete source range for: 9.ModernHistory-1918-27supM",
-      "id": "gap-889a46c757b4111a",
-      "kind": "GAP",
-      "node_id": "node-889a46c757b4111a",
-      "sheet": null
-    },
-    {
       "book_id": "d2dae83f64d9c0a98e62c7f8",
       "detail": "No concrete source range for: World Today360",
       "id": "gap-8fe7320d9304c362",
       "kind": "GAP",
       "node_id": "node-8fe7320d9304c362",
-      "sheet": null
-    },
-    {
-      "book_id": "1d687c3be4f438bbd85f41f4",
-      "detail": "No concrete source range for: 14.TheRevoltof1857",
-      "id": "gap-5dec79a9337bfcea",
-      "kind": "GAP",
-      "node_id": "node-5dec79a9337bfcea",
-      "sheet": null
-    },
-    {
-      "book_id": "326231c24602cbfb923d7673",
-      "detail": "No concrete source range for: Spectrum_Short_Notes",
-      "id": "gap-7474b979a70082e4",
-      "kind": "GAP",
-      "node_id": "node-7474b979a70082e4",
       "sheet": null
     },
     {
@@ -94,46 +70,6 @@
       "sheet": null
     },
     {
-      "book_id": "453dfa8956520b61d2aba2e4",
-      "detail": "No concrete source range for: 12.NewspapersandJournals",
-      "id": "gap-3a8d3f747264865e",
-      "kind": "GAP",
-      "node_id": "node-3a8d3f747264865e",
-      "sheet": null
-    },
-    {
-      "book_id": "51979895e7d719352104c776",
-      "detail": "No concrete source range for: Udaan_Modern_History_2021",
-      "id": "gap-e87bf8d4d2211daa",
-      "kind": "GAP",
-      "node_id": "node-e87bf8d4d2211daa",
-      "sheet": null
-    },
-    {
-      "book_id": "5a3fdd2f816fdbc49241efd6",
-      "detail": "No concrete source range for: 15.tribalandpeasantsrevolt",
-      "id": "gap-aa79be8ac16a5034",
-      "kind": "GAP",
-      "node_id": "node-aa79be8ac16a5034",
-      "sheet": null
-    },
-    {
-      "book_id": "5bf9fa2c5477ecdda7e32eb4",
-      "detail": "No concrete source range for: 4.GGofIndia1833-1856infographics",
-      "id": "gap-fccf05534cfe07a1",
-      "kind": "GAP",
-      "node_id": "node-fccf05534cfe07a1",
-      "sheet": null
-    },
-    {
-      "book_id": "8cefbfc6509c28cc528c0fd9",
-      "detail": "No concrete source range for: 1.MODERNHISTORYSlides (1)",
-      "id": "gap-b7b8523f713ea81b",
-      "kind": "GAP",
-      "node_id": "node-b7b8523f713ea81b",
-      "sheet": null
-    },
-    {
       "book_id": "d2dae83f64d9c0a98e62c7f8",
       "detail": "No concrete source range for: Geographical Discoveries234",
       "id": "gap-7ce0a5cd860e27e9",
@@ -148,25 +84,13 @@
       "kind": "GAP",
       "node_id": "node-9ff6a21fa38323d0",
       "sheet": null
-    },
-    {
-      "book_id": "debf89f8ec02f30b4fd4d514",
-      "detail": "No concrete source range for: Spectrum_Revision_Notes_Ch1_to_Ch38",
-      "id": "gap-ec8d2939e0f2b20d",
-      "kind": "GAP",
-      "node_id": "node-ec8d2939e0f2b20d",
-      "sheet": null
-    },
-    {
-      "book_id": "fd702b9a13709f32dcc9f9be",
-      "detail": "No concrete source range for: 13.reformers",
-      "id": "gap-f774ffa7ddbc262b",
-      "kind": "GAP",
-      "node_id": "node-f774ffa7ddbc262b",
-      "sheet": null
     }
   ],
-  "generated_at": "2026-12-07T05:29:39Z",
+  "generated_at": "2026-12-07T08:19:18Z",
+  "holds": [
+    "HELD_STEP2",
+    "HELD_STEP3"
+  ],
   "is_accepted_toc": false,
   "legacy_refs": [
     {
@@ -1412,13 +1336,21 @@
     {
       "book_id": "daad5a047e2f24b25659e266",
       "id": "node-889a46c757b4111a",
-      "kind": "GAP_CANDIDATE",
+      "kind": "SOURCE_DERIVED",
       "level": 2,
       "order": 6,
       "parent_id": "legacy-5f10e082e66e188e",
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
+      "source": "book_binding",
+      "source_map": [
+        {
+          "book_id": "daad5a047e2f24b25659e266",
+          "md_rel": "mppsc new nov/runtime/step0/runs/daad5a047e2f24b25659e266/4c26ad8af7eab576096536ba/book.md",
+          "printed_label": null,
+          "sheet_end": 9,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
       "title": "9.ModernHistory-1918-27supM"
     },
     {
@@ -1687,7 +1619,7 @@
         {
           "book_id": "debf89f8ec02f30b4fd4d514",
           "md_rel": "mppsc new nov/runtime/step0/runs/debf89f8ec02f30b4fd4d514/ed89505e69996409018b5734/book.md",
-          "printed_label": null,
+          "printed_label": "143",
           "sheet_end": 156,
           "sheet_start": 143
         }
@@ -2118,13 +2050,21 @@
     {
       "book_id": "1d687c3be4f438bbd85f41f4",
       "id": "node-5dec79a9337bfcea",
-      "kind": "GAP_CANDIDATE",
+      "kind": "SOURCE_DERIVED",
       "level": 1,
       "order": 21,
       "parent_id": null,
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
+      "source": "book_binding",
+      "source_map": [
+        {
+          "book_id": "1d687c3be4f438bbd85f41f4",
+          "md_rel": "mppsc new nov/runtime/step0/runs/1d687c3be4f438bbd85f41f4/bf99c870634d02cab1c38aae/book.md",
+          "printed_label": null,
+          "sheet_end": 7,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
       "title": "14.TheRevoltof1857"
     },
     {
@@ -2148,23 +2088,11 @@
       "title": "January 1930."
     },
     {
-      "book_id": "326231c24602cbfb923d7673",
-      "id": "node-7474b979a70082e4",
-      "kind": "GAP_CANDIDATE",
-      "level": 1,
-      "order": 23,
-      "parent_id": null,
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
-      "title": "Spectrum_Short_Notes"
-    },
-    {
       "book_id": "42ac944848cdfc9267480053",
       "id": "node-cf89de3c1020da77",
       "kind": "GAP_CANDIDATE",
       "level": 1,
-      "order": 24,
+      "order": 23,
       "parent_id": null,
       "source": "front_matter",
       "source_map": [],
@@ -2176,7 +2104,7 @@
       "id": "node-4d118dc3e0690cd4",
       "kind": "GAP_CANDIDATE",
       "level": 1,
-      "order": 25,
+      "order": 24,
       "parent_id": null,
       "source": "front_matter",
       "source_map": [],
@@ -2186,25 +2114,41 @@
     {
       "book_id": "453dfa8956520b61d2aba2e4",
       "id": "node-3a8d3f747264865e",
-      "kind": "GAP_CANDIDATE",
+      "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 26,
+      "order": 25,
       "parent_id": null,
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
+      "source": "book_binding",
+      "source_map": [
+        {
+          "book_id": "453dfa8956520b61d2aba2e4",
+          "md_rel": "mppsc new nov/runtime/step0/runs/453dfa8956520b61d2aba2e4/38eb3351ccb664900a09862f/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
       "title": "12.NewspapersandJournals"
     },
     {
       "book_id": "51979895e7d719352104c776",
       "id": "node-e87bf8d4d2211daa",
-      "kind": "GAP_CANDIDATE",
+      "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 27,
+      "order": 26,
       "parent_id": null,
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
+      "source": "book_binding",
+      "source_map": [
+        {
+          "book_id": "51979895e7d719352104c776",
+          "md_rel": "mppsc new nov/runtime/step0/runs/51979895e7d719352104c776/11ace6dded0e9c64406d54ab/book.md",
+          "printed_label": null,
+          "sheet_end": 104,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
       "title": "Udaan_Modern_History_2021"
     },
     {
@@ -2212,7 +2156,7 @@
       "id": "node-9a871ffae74d479b",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 28,
+      "order": 27,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2232,7 +2176,7 @@
       "id": "node-9f09f28f0363e31d",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 29,
+      "order": 28,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2250,25 +2194,41 @@
     {
       "book_id": "5a3fdd2f816fdbc49241efd6",
       "id": "node-aa79be8ac16a5034",
-      "kind": "GAP_CANDIDATE",
+      "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 30,
+      "order": 29,
       "parent_id": null,
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
+      "source": "book_binding",
+      "source_map": [
+        {
+          "book_id": "5a3fdd2f816fdbc49241efd6",
+          "md_rel": "mppsc new nov/runtime/step0/runs/5a3fdd2f816fdbc49241efd6/b354ea79bd64ea4ff90d421d/book.md",
+          "printed_label": null,
+          "sheet_end": 2,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
       "title": "15.tribalandpeasantsrevolt"
     },
     {
       "book_id": "5bf9fa2c5477ecdda7e32eb4",
       "id": "node-fccf05534cfe07a1",
-      "kind": "GAP_CANDIDATE",
+      "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 31,
+      "order": 30,
       "parent_id": null,
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
+      "source": "book_binding",
+      "source_map": [
+        {
+          "book_id": "5bf9fa2c5477ecdda7e32eb4",
+          "md_rel": "mppsc new nov/runtime/step0/runs/5bf9fa2c5477ecdda7e32eb4/f45746993a789e42ecc8aca5/book.md",
+          "printed_label": null,
+          "sheet_end": 4,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
       "title": "4.GGofIndia1833-1856infographics"
     },
     {
@@ -2276,7 +2236,7 @@
       "id": "node-66605c02e52f0d65",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 32,
+      "order": 31,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2296,7 +2256,7 @@
       "id": "node-2d723feb1d65894b",
       "kind": "SOURCE_DERIVED",
       "level": 2,
-      "order": 33,
+      "order": 32,
       "parent_id": null,
       "source": "setext",
       "source_map": [
@@ -2316,7 +2276,7 @@
       "id": "node-aaedceda57b0b012",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 34,
+      "order": 33,
       "parent_id": null,
       "source": "setext",
       "source_map": [
@@ -2332,23 +2292,11 @@
       "title": "et -"
     },
     {
-      "book_id": "8cefbfc6509c28cc528c0fd9",
-      "id": "node-b7b8523f713ea81b",
-      "kind": "GAP_CANDIDATE",
-      "level": 1,
-      "order": 35,
-      "parent_id": null,
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
-      "title": "1.MODERNHISTORYSlides (1)"
-    },
-    {
       "book_id": "abc021c84ea23a05eeeb7a4f",
       "id": "node-6e4dcb0b8c8922f6",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 36,
+      "order": 34,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2368,7 +2316,7 @@
       "id": "node-e3a9f024c308b198",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 37,
+      "order": 35,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2388,7 +2336,7 @@
       "id": "node-a17126718307a494",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 38,
+      "order": 36,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2408,7 +2356,7 @@
       "id": "node-52e1edc866f18c16",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 39,
+      "order": 37,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2428,7 +2376,7 @@
       "id": "node-34255fc84057914b",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 40,
+      "order": 38,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2448,7 +2396,7 @@
       "id": "node-541511d62cf631e5",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 41,
+      "order": 39,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2468,7 +2416,7 @@
       "id": "node-42b88723dac9b4c2",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 42,
+      "order": 40,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2488,7 +2436,7 @@
       "id": "node-4341a4cb8405d19d",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 43,
+      "order": 41,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2508,7 +2456,7 @@
       "id": "node-ca4367e770234b42",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 44,
+      "order": 42,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2528,7 +2476,7 @@
       "id": "node-5f25e40c486bdb6e",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 45,
+      "order": 43,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2548,7 +2496,7 @@
       "id": "node-4e110077d0c36ccd",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 46,
+      "order": 44,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2568,7 +2516,7 @@
       "id": "node-c8a1d8ed5266f094",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 47,
+      "order": 45,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2588,7 +2536,7 @@
       "id": "node-3e86c268c1577a06",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 48,
+      "order": 46,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2608,7 +2556,7 @@
       "id": "node-c34d355f90d2644f",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 49,
+      "order": 47,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2628,7 +2576,7 @@
       "id": "node-218c9007c9f4cf1e",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 50,
+      "order": 48,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2648,7 +2596,7 @@
       "id": "node-eb81c870b2cbffdb",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 51,
+      "order": 49,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2668,7 +2616,7 @@
       "id": "node-633593a87f668553",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 52,
+      "order": 50,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2688,7 +2636,7 @@
       "id": "node-971088666e608f74",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 53,
+      "order": 51,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2708,7 +2656,7 @@
       "id": "node-f9b59f6611acfa35",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 54,
+      "order": 52,
       "parent_id": null,
       "source": "pdf_outline",
       "source_map": [
@@ -2728,7 +2676,7 @@
       "id": "node-d0be90559a028ed6",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 55,
+      "order": 53,
       "parent_id": null,
       "source": "front_matter",
       "source_map": [
@@ -2748,7 +2696,7 @@
       "id": "node-c35bb983f0a26ad5",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 56,
+      "order": 54,
       "parent_id": null,
       "source": "front_matter",
       "source_map": [
@@ -2768,7 +2716,7 @@
       "id": "node-8532e682ef06fde6",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 57,
+      "order": 55,
       "parent_id": null,
       "source": "front_matter",
       "source_map": [
@@ -2788,7 +2736,7 @@
       "id": "node-a2ecd2488f109661",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 58,
+      "order": 56,
       "parent_id": null,
       "source": "front_matter",
       "source_map": [
@@ -2808,7 +2756,7 @@
       "id": "node-f752d667a51a7ebc",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 59,
+      "order": 57,
       "parent_id": null,
       "source": "front_matter",
       "source_map": [
@@ -2828,7 +2776,7 @@
       "id": "node-7ce0a5cd860e27e9",
       "kind": "GAP_CANDIDATE",
       "level": 1,
-      "order": 60,
+      "order": 58,
       "parent_id": null,
       "source": "front_matter",
       "source_map": [],
@@ -2840,7 +2788,7 @@
       "id": "node-9ff6a21fa38323d0",
       "kind": "GAP_CANDIDATE",
       "level": 1,
-      "order": 61,
+      "order": 59,
       "parent_id": null,
       "source": "front_matter",
       "source_map": [],
@@ -2852,7 +2800,7 @@
       "id": "node-1e5611e2c921ca1e",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 62,
+      "order": 60,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2872,7 +2820,7 @@
       "id": "node-4de58bdf97159f31",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 63,
+      "order": 61,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2892,7 +2840,7 @@
       "id": "node-8af894f8b2266d8b",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 64,
+      "order": 62,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2908,23 +2856,11 @@
       "title": "WOd'STEITS}JCUISET MMM"
     },
     {
-      "book_id": "debf89f8ec02f30b4fd4d514",
-      "id": "node-ec8d2939e0f2b20d",
-      "kind": "GAP_CANDIDATE",
-      "level": 1,
-      "order": 65,
-      "parent_id": null,
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
-      "title": "Spectrum_Revision_Notes_Ch1_to_Ch38"
-    },
-    {
       "book_id": "ed11b12c2b591f750430fc91",
       "id": "node-0e53a6e2387c96ff",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 66,
+      "order": 63,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2944,7 +2880,7 @@
       "id": "node-848206b86025d305",
       "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 67,
+      "order": 64,
       "parent_id": null,
       "source": "page_heading",
       "source_map": [
@@ -2962,16 +2898,26 @@
     {
       "book_id": "fd702b9a13709f32dcc9f9be",
       "id": "node-f774ffa7ddbc262b",
-      "kind": "GAP_CANDIDATE",
+      "kind": "SOURCE_DERIVED",
       "level": 1,
-      "order": 68,
+      "order": 65,
       "parent_id": null,
-      "source": "heading",
-      "source_map": [],
-      "status": "GAP",
+      "source": "book_binding",
+      "source_map": [
+        {
+          "book_id": "fd702b9a13709f32dcc9f9be",
+          "md_rel": "mppsc new nov/runtime/step0/runs/fd702b9a13709f32dcc9f9be/afe5f8299c96cffc51c14e50/book.md",
+          "printed_label": null,
+          "sheet_end": 8,
+          "sheet_start": 1
+        }
+      ],
+      "status": "COVERED",
       "title": "13.reformers"
     }
   ],
   "schema_version": "step1.skeleton.v1",
-  "toc_evidence_sha256": "aaa6ec6bd39b7a6d0790ed76c5523639fe7b1133ad37c95a39fce5c242e2a4ae"
+  "step2_status": "HELD",
+  "step3_status": "HELD_STEP3",
+  "toc_evidence_sha256": "cd4374c7af72556bbf79fc00e82f7ddbe1eafde8465f66370397ec8b1467d1a2"
 }

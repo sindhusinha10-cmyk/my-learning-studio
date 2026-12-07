@@ -11,15 +11,15 @@
     "nodes_gap": 8,
     "nodes_legacy": 20,
     "nodes_total": 146,
-    "pages_total": 3892,
+    "pages_total": 4037,
     "sheets_coverage": {
-      "denominator": 3892,
+      "denominator": 4037,
       "numerator": 3666
     },
     "sheets_mapped": 3666,
     "source_maps": 118
   },
-  "evidence_sha256": "e94d39d9940e1c76e12b55501dfb2a55ffab4530409c231b9b4b1fdb6c44f3f9",
+  "evidence_sha256": "b6cf98720cc4184f79982d0c383a7253ceb62a5cfabf45c45d3520d816bc01a0",
   "gaps": [
     {
       "book_id": "d2dae83f64d9c0a98e62c7f8",
@@ -86,7 +86,7 @@
       "sheet": null
     }
   ],
-  "generated_at": "2026-12-07T06:03:00Z",
+  "generated_at": "2026-12-07T08:19:18Z",
   "holds": [
     "HELD_STEP2",
     "HELD_STEP3"
@@ -1619,7 +1619,7 @@
         {
           "book_id": "debf89f8ec02f30b4fd4d514",
           "md_rel": "mppsc new nov/runtime/step0/runs/debf89f8ec02f30b4fd4d514/ed89505e69996409018b5734/book.md",
-          "printed_label": null,
+          "printed_label": "143",
           "sheet_end": 156,
           "sheet_start": 143
         }
@@ -2919,5 +2919,5 @@
   "schema_version": "step1.skeleton.v1",
   "step2_status": "HELD",
   "step3_status": "HELD_STEP3",
-  "toc_evidence_sha256": "e85cd3bb6047886b399c2150e501458318353ce834fff55ed61d656781d66b69"
+  "toc_evidence_sha256": "cd4374c7af72556bbf79fc00e82f7ddbe1eafde8465f66370397ec8b1467d1a2"
 }

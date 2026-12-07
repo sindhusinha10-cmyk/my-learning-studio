@@ -1,0 +1,220 @@
+{
+  "acceptance_status": "PENDING_M4_REVIEW",
+  "c1_checklist": [
+    {
+      "detail": "Identity tuple (id, title, path, sha256) present for 25/25 TOC books in scope: Modern History, history.",
+      "evidence": "Identity tuple (id, title, path, sha256) present for 25/25 TOC books in scope: Modern History, history.",
+      "evidence_required": "Source ID, file name, bytes, SHA-256, repository path",
+      "id": "C1-01",
+      "label": "Does each mapped source have an identity tuple?",
+      "question": "Does each mapped source have an identity tuple?",
+      "reason": "Identity tuple (id, title, path, sha256) present for 25/25 TOC books in scope: Modern History, history.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Edition or version recorded from inspected title or copyright pages for 5/25 TOC books; the remaining 20 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: Modern History, history; sample: copyright year 2012.",
+      "evidence": "Edition or version recorded from inspected title or copyright pages for 5/25 TOC books; the remaining 20 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: Modern History, history; sample: copyright year 2012.",
+      "evidence_required": "Title page or metadata observation, not an assumed reprint",
+      "id": "C1-02",
+      "label": "Is the edition or version recorded?",
+      "question": "Is the edition or version recorded?",
+      "reason": "Edition or version recorded from inspected title or copyright pages for 5/25 TOC books; the remaining 20 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: Modern History, history; sample: copyright year 2012.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Readable extraction (md_ready) for 25 books.",
+      "evidence": "Readable extraction (md_ready) for 25 books.",
+      "evidence_required": "Extraction method plus a rendered page sample",
+      "id": "C1-03",
+      "label": "Was the region actually readable?",
+      "question": "Was the region actually readable?",
+      "reason": "Readable extraction (md_ready) for 25 books.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 24/25 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 8cefbfc6509c28cc528c0fd9 (printed labels unobserved on 215/215 sheets (Step 0 recorded none for this corpus)); ae2c2359f43a581487765405 (printed labels unobserved on 29/29 sheets (Step 0 recorded none for this corpus)).",
+      "evidence": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 24/25 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 8cefbfc6509c28cc528c0fd9 (printed labels unobserved on 215/215 sheets (Step 0 recorded none for this corpus)); ae2c2359f43a581487765405 (printed labels unobserved on 29/29 sheets (Step 0 recorded none for this corpus)).",
+      "evidence_required": "Both locator values for every mapped region",
+      "id": "C1-04",
+      "label": "Are printed page and PDF sheet separate, observed fields?",
+      "question": "Are printed page and PDF sheet separate, observed fields?",
+      "reason": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 24/25 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 8cefbfc6509c28cc528c0fd9 (printed labels unobserved on 215/215 sheets (Step 0 recorded none for this corpus)); ae2c2359f43a581487765405 (printed labels unobserved on 29/29 sheets (Step 0 recorded none for this corpus)).",
+      "status": "BLOCKED",
+      "verdict": "BLOCKED"
+    },
+    {
+      "detail": "All 25 TOC books mapped with headings; 0 books carry only the disclosed missing-ledger note, no unread-region blocker.",
+      "evidence": "All 25 TOC books mapped with headings; 0 books carry only the disclosed missing-ledger note, no unread-region blocker.",
+      "evidence_required": "Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN",
+      "id": "C1-05",
+      "label": "Is region coverage complete for the assigned chapter?",
+      "question": "Is region coverage complete for the assigned chapter?",
+      "reason": "All 25 TOC books mapped with headings; 0 books carry only the disclosed missing-ledger note, no unread-region blocker.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Explicit non empty kind present on 146/146 nodes.",
+      "evidence": "Explicit non empty kind present on 146/146 nodes.",
+      "evidence_required": "Explicit kind on every topic",
+      "id": "C1-06",
+      "label": "Are source-derived topics separated from gap candidates?",
+      "question": "Are source-derived topics separated from gap candidates?",
+      "reason": "Explicit non empty kind present on 146/146 nodes.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Classified blockers with status and reason: 1 in scope (NO_RUN). Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence": "Classified blockers with status and reason: 1 in scope (NO_RUN). Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence_required": "BLOCKED_ENCRYPTED, BLOCKED_MISSING_CORPUS, OCR_PENDING with paths or attempts",
+      "id": "C1-07",
+      "label": "Are blockers classified with evidence?",
+      "question": "Are blockers classified with evidence?",
+      "reason": "Classified blockers with status and reason: 1 in scope (NO_RUN). Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Unread regions disclosed: 1 non-completed books named with reasons.",
+      "evidence": "Unread regions disclosed: 1 non-completed books named with reasons.",
+      "evidence_required": "Named regions and reason, not an empty list by default",
+      "id": "C1-08",
+      "label": "Are unread regions disclosed?",
+      "question": "Are unread regions disclosed?",
+      "reason": "Unread regions disclosed: 1 non-completed books named with reasons.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence_required": "Diff or explicit proposal to Chief1",
+      "id": "C1-09",
+      "label": "Does the chapter agree with the candidate skeleton?",
+      "question": "Does the chapter agree with the candidate skeleton?",
+      "reason": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "status": "PENDING",
+      "verdict": "PENDING"
+    },
+    {
+      "detail": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence_required": "legacy_id_crosswalk_v2 join status and missing file names",
+      "id": "C1-10",
+      "label": "Do legacy references join to real files?",
+      "question": "Do legacy references join to real files?",
+      "reason": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence_required": "HELD_STEP2 and HELD_STEP3 markers",
+      "id": "C1-11",
+      "label": "Are Step 2 and Step 3 held?",
+      "question": "Are Step 2 and Step 3 held?",
+      "reason": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence_required": "Zero U+2013 and U+2014 in authored text; claims traced to a region",
+      "id": "C1-12",
+      "label": "Is the return free of invented facts and forbidden dashes?",
+      "question": "Is the return free of invented facts and forbidden dashes?",
+      "reason": "Zero U+2013/U+2014 in skeleton output: True.",
+      "status": "PASS",
+      "verdict": "PASS"
+    }
+  ],
+  "checked_at": "2026-12-07T08:19:41Z",
+  "checks": [
+    {
+      "check": "toc_nodes_complete",
+      "detail": "All 126 TOC nodes have id and title",
+      "ok": true
+    },
+    {
+      "check": "skeleton_nodes_complete",
+      "detail": "All 146 skeleton nodes have id, title, and level",
+      "ok": true
+    },
+    {
+      "check": "duplicate_node_ids",
+      "detail": "No duplicate node IDs",
+      "ok": true
+    },
+    {
+      "check": "p0_blockers",
+      "detail": "No P0 encrypted blockers",
+      "ok": true
+    },
+    {
+      "check": "gap_coverage",
+      "detail": "8 skeleton gaps documented (5.5% of 146)",
+      "ok": true
+    },
+    {
+      "check": "coverage_map",
+      "detail": "Coverage 118/146 nodes (80.8%), below the 90.0% minimum",
+      "ok": false
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "No forbidden dashes (U+2013/U+2014) in skeleton",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "built_with_pages_json": 25,
+    "built_without_pages_json": 0,
+    "catalog_books_total": 206,
+    "coverage_nodes": 118,
+    "coverage_nodes_total": 146,
+    "gaps_in_skeleton": 8,
+    "gaps_in_toc": 8,
+    "inventory_books_discovered_total": 183,
+    "inventory_by_discovery": {
+      "job": 24,
+      "linked_run": 1
+    },
+    "linked_runs_unresolved": 45,
+    "modern_history_built_with_md": 25,
+    "modern_history_defined": 36,
+    "modern_history_without_md_on_host": 11,
+    "skeleton_kind_split": {
+      "GAP_CANDIDATE": 8,
+      "LEGACY_REFERENCE": 20,
+      "SOURCE_DERIVED": 118
+    },
+    "skeleton_nodes": 146,
+    "skeleton_status_split": {
+      "COVERED": 118,
+      "GAP": 8,
+      "LEGACY_REFERENCE": 20
+    },
+    "toc_books": 25,
+    "toc_rows": 126,
+    "unit_test_files_run": 5
+  },
+  "is_accepted_toc": false,
+  "limitations": [
+    "Every built book carries a pages.json ledger on this host.",
+    "1 built books were discovered only through linked run directories (no jobs.json entry): b20525439a15ce8107181afe.",
+    "1 built books carry GENERATED_UNREVIEWED in their book.md status header; the markdown is extraction evidence, not reviewed content: b20525439a15ce8107181afe.",
+    "45 linked run directories with a book.md could not be resolved to a catalog book_id or a unique catalog title and are excluded from this build (refusing to guess identity).",
+    "Owner Accept TOC stays PENDING_M4_REVIEW by instruction; nothing in this build is accepted.",
+    "11 of 36 Modern History catalog books have no extracted book.md in any visible run directory on this host; they cannot be built here."
+  ],
+  "ok": false,
+  "rebuilt_at": "2026-12-07T08:20:08Z",
+  "schema_version": "step1.validation.v1",
+  "subject": "Modern History"
+}

@@ -1,0 +1,28 @@
+{
+  "checks": [],
+  "counts": {
+    "blocked": 0,
+    "failed": 0,
+    "not_run": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-07T08:20:10Z",
+  "kind": "testing",
+  "ok": true,
+  "schema_version": "step1.testing.rollup.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject_count": 1,
+  "subjects": {
+    "modern-history": {
+      "counts": null,
+      "duration_ms": null,
+      "generated_at": "2026-12-07T08:20:10Z",
+      "ok": true,
+      "report_path": null,
+      "status": "PASSED",
+      "subject": "Modern History"
+    }
+  }
+}

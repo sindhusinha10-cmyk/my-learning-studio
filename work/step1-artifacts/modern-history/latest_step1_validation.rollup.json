@@ -50,7 +50,7 @@
     "passed": 0,
     "total": 1
   },
-  "generated_at": "2026-12-07T06:03:59Z",
+  "generated_at": "2026-12-07T08:20:10Z",
   "kind": "validation",
   "ok": false,
   "schema_version": "step1.validation.rollup.v1",
@@ -60,13 +60,13 @@
   "subjects": {
     "modern-history": {
       "counts": {
-        "built_with_pages_json": 24,
-        "built_without_pages_json": 1,
+        "built_with_pages_json": 25,
+        "built_without_pages_json": 0,
         "catalog_books_total": 206,
         "coverage_nodes": 118,
         "coverage_nodes_total": 146,
         "gaps_in_skeleton": 8,
-        "gaps_in_toc": 9,
+        "gaps_in_toc": 8,
         "inventory_books_discovered_total": 183,
         "inventory_by_discovery": {
           "job": 24,
@@ -92,7 +92,7 @@
         "unit_test_files_run": 5
       },
       "duration_ms": null,
-      "generated_at": "2026-12-07T06:03:58Z",
+      "generated_at": "2026-12-07T08:20:10Z",
       "ok": false,
       "report_path": null,
       "status": "FAILED",

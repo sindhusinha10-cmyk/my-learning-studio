@@ -1,0 +1,46 @@
+{
+  "acceptance_status": "PENDING_M4_REVIEW",
+  "coverage": {
+    "is_accepted_toc": false,
+    "nodes_ai_draft": 0,
+    "nodes_coverage": {
+      "denominator": 146,
+      "numerator": 118
+    },
+    "nodes_covered": 118,
+    "nodes_gap": 8,
+    "nodes_legacy": 20,
+    "nodes_total": 146,
+    "pages_total": 4037,
+    "sheets_coverage": {
+      "denominator": 4037,
+      "numerator": 3666
+    },
+    "sheets_mapped": 3666,
+    "source_maps": 118
+  },
+  "files": [
+    {
+      "bytes": 90134,
+      "name": "skeleton.json",
+      "sha256": "83022de76b768b4ec3121e9eca3ce1bd847e449390e2f75289291cf3fc316dad"
+    },
+    {
+      "bytes": 441,
+      "name": "coverage.md",
+      "sha256": "9e1d78b1062a1c23f0e6a667cdbd5543496c144653ca39488398a030f514bbf7"
+    },
+    {
+      "bytes": 608,
+      "name": "GAPS.md",
+      "sha256": "5b2e4ce95963f9ffa50e7569ec291448108dd07052738ff77bdcde7122420ac4"
+    }
+  ],
+  "gap_count": 8,
+  "generated_at": "2026-12-07T08:19:18Z",
+  "is_accepted_toc": false,
+  "node_count": 146,
+  "schema_version": "step1.skeleton.v1",
+  "toc_evidence_sha256": "cd4374c7af72556bbf79fc00e82f7ddbe1eafde8465f66370397ec8b1467d1a2",
+  "toc_schema_version": "step1.toc.v1"
+}
