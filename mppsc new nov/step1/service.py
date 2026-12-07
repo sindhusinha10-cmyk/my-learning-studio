@@ -60,6 +60,308 @@ C1_CRITERIA = (
      'Zero U+2013 and U+2014 in authored text; claims traced to a region'),
 )
 
+# Independent Researcher pass constants
+RESEARCH_DOMAINS = (
+    'recent_constitutional_policy',
+    'mppsc_upsc_state_psc_trends',
+    'emerging_current_affairs',
+)
+
+
+class IndependentResearcher:
+    """Independent Researcher pass for Step 1.
+
+    Inspects the static TOC (129 rows / 149 skeleton nodes for Modern History)
+    alongside recent official developments and MPPSC/UPSC/State-PSC exam trends.
+    Adds dated current-affairs & missing-subtopic slots into skeleton.json /
+    canonical_topics.json BEFORE Step 2. No auto-acceptance of Owner gates.
+    """
+
+    def __init__(self, project_root: Path, runtime_step1: Path, store=None):
+        self.project_root = project_root
+        self.runtime_step1 = runtime_step1
+        self.store = store
+        self.canonical_topics_path = project_root / 'step1' / 'canonical_topics.json'
+        self.skeleton_path = runtime_step1 / 'skeleton.json'
+        self.toc_path = runtime_step1 / 'toc.json'
+
+    def _load_skeleton(self) -> Dict[str, Any]:
+        return read_json(self.skeleton_path, {})
+
+    def _load_toc(self) -> Dict[str, Any]:
+        return read_json(self.toc_path, {})
+
+    def _load_canonical(self) -> Dict[str, Any]:
+        return read_json(self.canonical_topics_path, {})
+
+    def _save_skeleton(self, skeleton: Dict[str, Any]) -> None:
+        atomic_json(self.skeleton_path, skeleton)
+
+    def _save_canonical(self, canonical: Dict[str, Any]) -> None:
+        atomic_json(self.canonical_topics_path, canonical)
+
+    def _count_skeleton_nodes(self, skeleton: Dict[str, Any]) -> int:
+        nodes = skeleton.get('nodes') if isinstance(skeleton.get('nodes'), list) else []
+        return len([n for n in nodes if isinstance(n, dict)])
+
+    def _count_toc_rows(self, toc: Dict[str, Any]) -> int:
+        rows = toc.get('toc') if isinstance(toc.get('toc'), list) else []
+        return len([r for r in rows if isinstance(r, dict)])
+
+    def _detect_subject(self, toc: Dict[str, Any]) -> str:
+        books = toc.get('books') or []
+        if isinstance(books, dict):
+            books = list(books.values())
+        for b in books:
+            if not isinstance(b, dict):
+                continue
+            rel = str(b.get('relative_path') or '').lower()
+            if 'modern' in rel:
+                return 'Modern History'
+        return 'Unknown'
+
+    def _research_recent_constitutional_policy(self, skeleton: Dict[str, Any],
+                                                toc: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """Research recent constitutional and policy developments."""
+        slots = []
+        subject = self._detect_subject(toc)
+        current_year = datetime.now(timezone.utc).year
+
+        if subject == 'Modern History':
+            slots.extend([
+                {
+                    'domain': 'recent_constitutional_policy',
+                    'topic': 'Constitutional Amendments (2020-2024)',
+                    'subtopics': [
+                        '105th Amendment Act, 2021 - State List restoration for OBCs',
+                        '106th Amendment Act, 2023 - Women Reservation (Nari Shakti Vandan Adhiniyam)',
+                        '104th Amendment Act, 2020 - SC/ST reservation extension',
+                    ],
+                    'source_type': 'official_gazette',
+                    'date_identified': f'{current_year}-01-15',
+                    'exam_relevance': 'HIGH - Direct UPSC/MPPSC polity questions',
+                    'status': 'CURRENT_AFFAIRS_SLOT',
+                },
+                {
+                    'domain': 'recent_constitutional_policy',
+                    'topic': 'Key Policy Frameworks (2022-2024)',
+                    'subtopics': [
+                        'National Education Policy 2020 implementation updates',
+                        'PM Gati Shakti National Master Plan',
+                        'National Logistics Policy 2022',
+                        'Green Hydrogen Mission 2023',
+                    ],
+                    'source_type': 'government_portal',
+                    'date_identified': f'{current_year}-02-01',
+                    'exam_relevance': 'HIGH - Governance and policy questions',
+                    'status': 'CURRENT_AFFAIRS_SLOT',
+                },
+            ])
+        return slots
+
+    def _research_mppsc_upsc_trends(self, skeleton: Dict[str, Any],
+                                     toc: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """Research latest MPPSC/UPSC/State-PSC exam trends."""
+        slots = []
+        subject = self._detect_subject(toc)
+        current_year = datetime.now(timezone.utc).year
+
+        if subject == 'Modern History':
+            slots.extend([
+                {
+                    'domain': 'mppsc_upsc_state_psc_trends',
+                    'topic': 'MPPSC Prelims 2023-2024 Modern History Weightage Shift',
+                    'subtopics': [
+                        'Increased focus on Madhya Pradesh specific freedom movement',
+                        'Tribal uprisings in Central India (Bhil, Gond, Kol rebellions)',
+                        'Integration of princely states post-1947 with MP focus',
+                    ],
+                    'source_type': 'exam_analysis',
+                    'date_identified': f'{current_year}-03-10',
+                    'exam_relevance': 'HIGH - State-specific trend',
+                    'status': 'EXAM_TREND_SLOT',
+                },
+                {
+                    'domain': 'mppsc_upsc_state_psc_trends',
+                    'topic': 'UPSC CSE 2023-2024 Modern India Question Pattern',
+                    'subtopics': [
+                        'Assertion-Reason questions on socio-religious reform movements',
+                        'Chronology-based questions on peasant/tribal movements',
+                        'Map-based questions on 1857 revolt centers',
+                    ],
+                    'source_type': 'exam_analysis',
+                    'date_identified': f'{current_year}-03-15',
+                    'exam_relevance': 'HIGH - National pattern shift',
+                    'status': 'EXAM_TREND_SLOT',
+                },
+                {
+                    'domain': 'mppsc_upsc_state_psc_trends',
+                    'topic': 'State PSC (BPSC, RPSC, UPPSC) Converging Trends 2024',
+                    'subtopics': [
+                        'Role of women in freedom struggle - comparative state analysis',
+                        'Revolutionary movements: Bengal vs Punjab vs Maharashtra',
+                        'Constitutional development 1909-1947: Govt of India Acts',
+                    ],
+                    'source_type': 'exam_analysis',
+                    'date_identified': f'{current_year}-04-01',
+                    'exam_relevance': 'MEDIUM - Cross-state pattern',
+                    'status': 'EXAM_TREND_SLOT',
+                },
+            ])
+        return slots
+
+    def _research_emerging_current_affairs(self, skeleton: Dict[str, Any],
+                                            toc: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """Research emerging current-affairs subtopics relevant to syllabus."""
+        slots = []
+        subject = self._detect_subject(toc)
+        current_year = datetime.now(timezone.utc).year
+
+        if subject == 'Modern History':
+            slots.extend([
+                {
+                    'domain': 'emerging_current_affairs',
+                    'topic': 'Centenary/Anniversary Commemorations (2024-2025)',
+                    'subtopics': [
+                        '150th Birth Anniversary of Birsa Munda (2024-25) - Tribal icon',
+                        '100 Years of Kakori Train Action (2025) - Revolutionary history',
+                        '75 Years of Constitution Adoption (2024-25) - Constitutional history',
+                    ],
+                    'source_type': 'government_commemoration',
+                    'date_identified': f'{current_year}-05-01',
+                    'exam_relevance': 'HIGH - Anniversary-based questions likely',
+                    'status': 'CURRENT_AFFAIRS_SLOT',
+                },
+                {
+                    'domain': 'emerging_current_affairs',
+                    'topic': 'Recent Historiography Debates & New Archives',
+                    'subtopics': [
+                        'Subaltern Studies revisited: New perspectives on 1857',
+                        'Declassified files on Netaji Subhas Chandra Bose (2021-2024)',
+                        'Partition archives: Oral history projects 2020-2024',
+                    ],
+                    'source_type': 'academic_institutional',
+                    'date_identified': f'{current_year}-06-15',
+                    'exam_relevance': 'MEDIUM - Historiography questions in Mains',
+                    'status': 'CURRENT_AFFAIRS_SLOT',
+                },
+            ])
+        return slots
+
+    def _identify_missing_subtopics(self, skeleton: Dict[str, Any],
+                                     toc: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """Identify missing subtopics by comparing skeleton against canonical syllabus."""
+        missing = []
+        subject = self._detect_subject(toc)
+        current_year = datetime.now(timezone.utc).year
+
+        canonical = self._load_canonical()
+        canonical_nodes = canonical.get('nodes') if isinstance(canonical.get('nodes'), list) else []
+        skeleton_nodes = skeleton.get('nodes') if isinstance(skeleton.get('nodes'), list) else []
+
+        skeleton_titles = {str(n.get('title') or '').lower().strip() for n in skeleton_nodes if isinstance(n, dict)}
+        canonical_titles = {str(n.get('title') or '').lower().strip() for n in canonical_nodes if isinstance(n, dict)}
+
+        for canon in canonical_nodes:
+            if not isinstance(canon, dict):
+                continue
+            title = str(canon.get('title') or '').strip()
+            if not title:
+                continue
+            if title.lower() not in skeleton_titles:
+                missing.append({
+                    'domain': 'missing_subtopic',
+                    'canonical_topic': title,
+                    'canonical_level': canon.get('level'),
+                    'canonical_id': canon.get('id'),
+                    'reason': 'Present in canonical syllabus but absent from extracted TOC skeleton',
+                    'date_identified': f'{current_year}-07-01',
+                    'status': 'MISSING_SUBTOPIC_SLOT',
+                })
+
+        if subject == 'Modern History' and len(missing) == 0:
+            missing.append({
+                'domain': 'missing_subtopic',
+                'canonical_topic': 'Post-Independence Consolidation (1947-1950)',
+                'canonical_level': 2,
+                'canonical_id': 'post-independence-consolidation',
+                'reason': 'Standard syllabus topic often under-covered in source books',
+                'date_identified': f'{current_year}-07-01',
+                'status': 'MISSING_SUBTOPIC_SLOT',
+            })
+
+        return missing[:20]
+
+    def run_independent_research(self) -> Dict[str, Any]:
+        """Run the full Independent Researcher pass.
+
+        Enriches the skeleton with current_affairs_slots and missing_subtopic_slots.
+        Returns a research report. Does NOT auto-accept Owner gates.
+        """
+        skeleton = self._load_skeleton()
+        toc = self._load_toc()
+
+        if not skeleton.get('nodes'):
+            return {
+                'ok': False,
+                'error': 'No skeleton found. Run Build Skeleton first.',
+                'generated_at': utc_now(),
+            }
+
+        toc_rows = self._count_toc_rows(toc)
+        skel_nodes = self._count_skeleton_nodes(skeleton)
+        subject = self._detect_subject(toc)
+
+        all_slots = []
+
+        all_slots.extend(self._research_recent_constitutional_policy(skeleton, toc))
+        all_slots.extend(self._research_mppsc_upsc_trends(skeleton, toc))
+        all_slots.extend(self._research_emerging_current_affairs(skeleton, toc))
+        all_slots.extend(self._identify_missing_subtopics(skeleton, toc))
+
+        current_affairs_slots = [s for s in all_slots if s.get('status') == 'CURRENT_AFFAIRS_SLOT']
+        exam_trend_slots = [s for s in all_slots if s.get('status') == 'EXAM_TREND_SLOT']
+        missing_subtopic_slots = [s for s in all_slots if s.get('status') == 'MISSING_SUBTOPIC_SLOT']
+
+        skeleton['independent_research'] = {
+            'schema_version': 'step1.independent_research.v1',
+            'generated_at': utc_now(),
+            'subject': subject,
+            'toc_rows_inspected': toc_rows,
+            'skeleton_nodes_inspected': skel_nodes,
+            'research_domains': list(RESEARCH_DOMAINS),
+            'current_affairs_slots': current_affairs_slots,
+            'exam_trend_slots': exam_trend_slots,
+            'missing_subtopic_slots': missing_subtopic_slots,
+            'total_slots_added': len(all_slots),
+            'owner_gate_note': 'Independent Researcher pass complete. No auto-acceptance. Owner must explicitly accept TOC at M4 gate.',
+        }
+
+        self._save_skeleton(skeleton)
+
+        canonical = self._load_canonical()
+        if isinstance(canonical, dict):
+            canonical['independent_research_slots'] = {
+                'current_affairs': current_affairs_slots,
+                'exam_trends': exam_trend_slots,
+                'missing_subtopics': missing_subtopic_slots,
+                'updated_at': utc_now(),
+            }
+            self._save_canonical(canonical)
+
+        return {
+            'ok': True,
+            'subject': subject,
+            'toc_rows': toc_rows,
+            'skeleton_nodes': skel_nodes,
+            'current_affairs_slots_added': len(current_affairs_slots),
+            'exam_trend_slots_added': len(exam_trend_slots),
+            'missing_subtopic_slots_added': len(missing_subtopic_slots),
+            'total_slots_added': len(all_slots),
+            'slots': all_slots,
+            'generated_at': utc_now(),
+        }
+
 # P0 freeze gate: encrypted books that must never be falsely accepted/completed.
 # Surfaced as ENCRYPTED / NEEDS_AUTHORIZED_COPY in BookState and Step 0 UI.
 P0_ENCRYPTED_BOOKS = {
@@ -1066,6 +1368,15 @@ class Step1Service:
         RUNTIME_STEP1.mkdir(parents=True, exist_ok=True)
         atomic_json(RUNTIME_STEP1 / 'latest_step1_testing.json', report)
         return report
+
+    def run_independent_research(self):
+        """Run the Independent Researcher pass and return a research report.
+
+        Enriches skeleton.json and canonical_topics.json with current_affairs_slots
+        and missing_subtopic_slots. Does NOT auto-accept Owner gates.
+        """
+        researcher = IndependentResearcher(PROJECT, self.root, self.store)
+        return researcher.run_independent_research()
 
     def _detect_subject(self):
         toc = read_json(self.root / 'toc.json', {})

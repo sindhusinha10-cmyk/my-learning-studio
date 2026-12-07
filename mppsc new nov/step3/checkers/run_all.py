@@ -1,6 +1,14 @@
 """
 run_all.py: Run all Step 3 checkers and write checker_results.json.
 
+Includes the six independent validation pillars:
+1. Data & Fact Checker (MPPSC/UPSC/State PSC)
+2. All-Books Coverage Checker
+3. Current Affairs & Subtopic Coverage Checker
+4. Storytelling & Teaching-Style Checker
+5. Independent SVG & Image Validation Checker
+6. Technical, Zero-Dash & Print/Accessibility Checker
+
 Deterministic, stdlib-only.
 """
 from __future__ import annotations
@@ -16,6 +24,10 @@ from .image_provenance import check_image_provenance
 from .missing_facts import check_missing_facts
 from .mp_coverage import check_mp_coverage
 from .section_10 import check_section_10
+from .data_fact_checker import check_data_fact_checker, check_all_books_coverage, check_current_affairs_subtopic_coverage
+from .storytelling_teaching_style import check_storytelling_teaching_style
+from .svg_image_validation import check_svg_image_validation
+from .technical_zero_dash_print import check_technical_zero_dash_print
 
 
 def _as_dict(result: Any, name: str) -> dict:
@@ -38,12 +50,17 @@ def run_all_checkers(
     html_path: str | Path | None = None,
     runtime_dir: str | Path | None = None,
     output_path: str | Path | None = None,
+    subject_slug: str = "modern-history",
+    project_root: Path | None = None,
+    step1_toc: dict[str, Any] | None = None,
+    pdf_path: Path | None = None,
+    test_dirs: list[Path] | None = None,
 ) -> dict[str, Any]:
     """
-    Run all Step 3 checkers.
+    Run all Step 3 checkers including six validation pillars.
 
     Returns a dict with checker_results.json shape:
-      {"ok": bool, "checkers": [{"name": ..., "ok": ..., ...}, ...]}
+      {"ok": bool, "checkers": [{"name": ..., "ok": ..., "pillar": ..., "score": ..., ...}, ...]}
     Also writes to output_path or runtime_dir/step3/checker_results.json when provided.
     """
     chapter_data = chapter_data if isinstance(chapter_data, dict) else {}
@@ -111,6 +128,7 @@ def run_all_checkers(
 
     results: list[dict[str, Any]] = []
 
+    # --- Original checkers ---
     # missing_facts
     try:
         r = check_missing_facts(chapter_data)
@@ -145,7 +163,6 @@ def run_all_checkers(
     except Exception as e:
         r = {"ok": False, "error": str(e)}
     d = _as_dict(r, "section_10")
-    # also provide X-0 alias in details/name for gate compatibility
     d.setdefault("aliases", ["X-0", "x0", "section_10"])
     results.append(d)
 
@@ -165,10 +182,78 @@ def run_all_checkers(
         dup_res = {"name": "duplicate_ids", "checker": "duplicate_ids", "ok": False, "error": str(e)}
     results.append(dup_res)
 
+    # --- Six Validation Pillars ---
+    hp = Path(html_path) if html_path else None
+    pr = project_root or Path(".")
+
+    # Pillar 1: Data & Fact Checker
+    try:
+        r = check_data_fact_checker(chapter_data, chapter_html or "", subject_slug)
+    except Exception as e:
+        r = {"ok": False, "error": str(e), "pillar": 1, "pillar_name": "Data & Fact Checker", "score": 0.0}
+    results.append(_as_dict(r, "data_fact_checker"))
+
+    # Pillar 2: All-Books Coverage Checker
+    try:
+        r = check_all_books_coverage(pr, subject_slug, chapter_data, chapter_html or "")
+    except Exception as e:
+        r = {"ok": False, "error": str(e), "pillar": 2, "pillar_name": "All-Books Coverage Checker", "score": 0.0}
+    results.append(_as_dict(r, "all_books_coverage"))
+
+    # Pillar 3: Current Affairs & Subtopic Coverage Checker
+    try:
+        r = check_current_affairs_subtopic_coverage(chapter_data, chapter_html or "", step1_toc)
+    except Exception as e:
+        r = {"ok": False, "error": str(e), "pillar": 3, "pillar_name": "Current Affairs & Subtopic Coverage", "score": 0.0}
+    results.append(_as_dict(r, "current_affairs_subtopic_coverage"))
+
+    # Pillar 4: Storytelling & Teaching-Style Checker
+    try:
+        r = check_storytelling_teaching_style(chapter_html or "", chapter_data, hp)
+    except Exception as e:
+        r = {"ok": False, "error": str(e), "pillar": 4, "pillar_name": "Storytelling & Teaching-Style Checker", "score": 0.0}
+    results.append(_as_dict(r, "storytelling_teaching_style"))
+
+    # Pillar 5: Independent SVG & Image Validation Checker
+    try:
+        r = check_svg_image_validation(chapter_html or "", chapter_data, hp)
+    except Exception as e:
+        r = {"ok": False, "error": str(e), "pillar": 5, "pillar_name": "Independent SVG & Image Validation", "score": 0.0}
+    results.append(_as_dict(r, "svg_image_validation"))
+
+    # Pillar 6: Technical, Zero-Dash & Print/Accessibility Checker
+    try:
+        r = check_technical_zero_dash_print(
+            chapter_html or "",
+            chapter_data,
+            hp,
+            pr,
+            pdf_path,
+            test_dirs,
+        )
+    except Exception as e:
+        r = {"ok": False, "error": str(e), "pillar": 6, "pillar_name": "Technical Zero-Dash Print", "score": 0.0}
+    results.append(_as_dict(r, "technical_zero_dash_print"))
+
+    # Overall: all original checkers AND all six pillars must pass
     overall_ok = all(bool(r.get("ok")) for r in results)
+
+    # Pillar-specific summary
+    pillar_results = [r for r in results if r.get("pillar")]
+    pillar_scores = {r.get("pillar_name", r.get("name", "")): r.get("score", 0) for r in pillar_results}
+    all_pillars_ok = all(r.get("ok") for r in pillar_results)
+    min_pillar_score = min(pillar_scores.values()) if pillar_scores else 0
+
     payload = {
         "ok": overall_ok,
         "checkers": results,
+        "pillar_summary": {
+            "all_pillars_ok": all_pillars_ok,
+            "pillar_scores": pillar_scores,
+            "min_pillar_score": min_pillar_score,
+            "pillars_passed": sum(1 for r in pillar_results if r.get("ok")),
+            "pillars_total": len(pillar_results),
+        },
     }
 
     # determine output path
@@ -191,12 +276,17 @@ run_all = run_all_checkers
 
 def main() -> int:
     import argparse, sys
-    ap = argparse.ArgumentParser(description="Run all Step 3 checkers")
+    ap = argparse.ArgumentParser(description="Run all Step 3 checkers including six validation pillars")
     ap.add_argument("--html", help="Path to chapter HTML")
     ap.add_argument("--data", help="Path to chapter data JSON")
     ap.add_argument("--manifest", help="Path to manifest JSON")
     ap.add_argument("--runtime-dir", help="Runtime dir (writes step3/checker_results.json)")
     ap.add_argument("--output", help="Explicit output path for checker_results.json")
+    ap.add_argument("--subject", default="modern-history", help="Subject slug")
+    ap.add_argument("--project-root", help="Project root path")
+    ap.add_argument("--step1-toc", help="Path to Step 1 TOC JSON")
+    ap.add_argument("--pdf", help="Path to PDF proof")
+    ap.add_argument("--test-dirs", nargs="*", help="Test directories for pytest")
     args = ap.parse_args()
 
     chapter_data = None
@@ -209,6 +299,14 @@ def main() -> int:
     if args.html:
         chapter_html = Path(args.html).read_text(encoding="utf-8")
 
+    step1_toc = None
+    if args.step1_toc:
+        step1_toc = json.loads(Path(args.step1_toc).read_text(encoding="utf-8"))
+
+    pdf_path = Path(args.pdf) if args.pdf else None
+    test_dirs = [Path(d) for d in args.test_dirs] if args.test_dirs else None
+    project_root = Path(args.project_root) if args.project_root else Path(".")
+
     payload = run_all_checkers(
         chapter_data=chapter_data,
         chapter_html=chapter_html,
@@ -216,6 +314,11 @@ def main() -> int:
         html_path=args.html,
         runtime_dir=args.runtime_dir,
         output_path=args.output,
+        subject_slug=args.subject,
+        project_root=project_root,
+        step1_toc=step1_toc,
+        pdf_path=pdf_path,
+        test_dirs=test_dirs,
     )
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0 if payload.get("ok") else 1

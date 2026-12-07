@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import {
   RefreshCw, ShieldCheck, CheckCircle, AlertTriangle,
-  FileCheck2, UserCheck, X, ShieldAlert
+  FileCheck2, UserCheck, X, ShieldAlert, ListChecks, AlertCircle
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
@@ -231,6 +231,77 @@ export default function Step5View() {
             )}
           </div>
         </div>
+      </div>
+
+      {/* Gate 4: Final Independent Validation Review */}
+      <div className="card" style={{ padding: 16, marginTop: 14 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+          <h3 style={{ margin: 0, fontSize: 16 }}><ListChecks size={15} style={{ verticalAlign: 'middle', marginRight: 6 }} />4. Final Independent Validation Review</h3>
+          {state?.final_review?.overall && (
+            <span className={`badge ${state.final_review.overall.ok ? 'badge-ok' : 'badge-danger'}`}>
+              {state.final_review.overall.ok ? 'PASSED' : 'FAILED'} (Score: {state.final_review.overall.score}%)
+            </span>
+          )}
+        </div>
+        <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>
+          Holistic review of assembled book.html + PDF proof across all six validation pillars.
+          Distinct from prior authors and step-level fixers. Outputs per-pillar verdict, defect list, and improvement suggestions.
+        </div>
+        {state?.final_review?.pillars && (
+          <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+            {Object.entries(state.final_review.pillars).map(([pillar, result]) => (
+              <div key={pillar} className="card-2" style={{ padding: 12, borderLeft: `4px solid ${result.ok ? 'var(--success)' : 'var(--danger)'}` }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                  <span style={{ fontWeight: 600, fontSize: 13, textTransform: 'capitalize' }}>{pillar.replace(/_/g, ' ')}</span>
+                  <span className={`badge ${result.ok ? 'badge-ok' : 'badge-danger'}`}>
+                    {result.ok ? <CheckCircle size={10} style={{ display: 'inline', marginRight: 3 }} /> : <AlertCircle size={10} style={{ display: 'inline', marginRight: 3 }} />}
+                    {result.ok ? 'PASS' : 'FAIL'} ({result.score}%)
+                  </span>
+                </div>
+                {result.defects.length > 0 && (
+                  <div style={{ fontSize: 11, color: 'var(--danger)', marginBottom: 6 }}>
+                    <strong>Defects:</strong>
+                    <ul style={{ margin: '4px 0 0', paddingLeft: 16 }}>
+                      {result.defects.map((d, i) => <li key={i}>{d}</li>)}
+                    </ul>
+                  </div>
+                )}
+                {result.suggestions.length > 0 && (
+                  <div style={{ fontSize: 11, color: 'var(--warning)' }}>
+                    <strong>Suggestions:</strong>
+                    <ul style={{ margin: '4px 0 0', paddingLeft: 16 }}>
+                      {result.suggestions.map((s, i) => <li key={i}>{s}</li>)}
+                    </ul>
+                  </div>
+                )}
+                {result.defects.length === 0 && result.suggestions.length === 0 && (
+                  <div className="muted" style={{ fontSize: 11 }}>No defects or suggestions.</div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+        {state?.final_review?.defects && state.final_review.defects.length > 0 && (
+          <div style={{ marginTop: 12, padding: 10, background: 'rgba(239,68,68,0.1)', borderRadius: 6, border: '1px solid var(--danger)' }}>
+            <strong>All Defects ({state.final_review.defects.length}):</strong>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12 }}>
+              {state.final_review.defects.map((d, i) => <li key={i}>{d}</li>)}
+            </ul>
+          </div>
+        )}
+        {state?.final_review?.suggestions && state.final_review.suggestions.length > 0 && (
+          <div style={{ marginTop: 10, padding: 10, background: 'rgba(245,158,11,0.1)', borderRadius: 6, border: '1px solid var(--warning)' }}>
+            <strong>All Suggestions ({state.final_review.suggestions.length}):</strong>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: 12 }}>
+              {state.final_review.suggestions.map((s, i) => <li key={i}>{s}</li>)}
+            </ul>
+          </div>
+        )}
+        {state?.final_review?.book_sha256 && (
+          <div className="muted" style={{ fontSize: 11, marginTop: 10 }}>
+            Book SHA-256: {state.final_review.book_sha256.slice(0, 16)}... &middot; Reviewed: {state.final_review.reviewed_at}
+          </div>
+        )}
       </div>
     </section>
   );

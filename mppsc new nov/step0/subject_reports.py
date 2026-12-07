@@ -41,7 +41,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 STEPS = ("step0", "step1", "step2", "step3", "step4", "step5")
-KINDS = ("implementation", "validation", "testing")
+KINDS = ("implementation", "validation", "testing", "pillar1", "pillar2", "pillar3", "pillar4", "pillar5", "pillar6")
 PILLARS = KINDS
 STATUS_NOT_RUN = "NOT_RUN"
 STATUS_RUNNING = "RUNNING"
@@ -197,6 +197,9 @@ def flat_paths(root: Path, step: str, kind: str) -> Path:
     step = str(step)
     if step == "step0":
         return home / "validation_reports" / ("latest_step0_" + kind + ".json")
+    # For pillars, store under step3
+    if kind.startswith("pillar"):
+        return home / "step3" / ("latest_step3_" + kind + ".json")
     return home / step / ("latest_" + step + "_" + kind + ".json")
 
 
@@ -812,7 +815,7 @@ def write_report(root: Path, step: str, kind: str, subject_slug: str, report: di
     if step not in STEPS:
         raise SubjectError("unknown step: " + str(step))
     if kind not in KINDS:
-        raise SubjectError("kind must be implementation, validation, or testing")
+        raise SubjectError("kind must be one of: " + ", ".join(KINDS))
     slug = sanitize_slug(subject_slug)
     root = Path(root)
     target = report_path(root, step, kind, slug)
@@ -862,7 +865,7 @@ def write_report(root: Path, step: str, kind: str, subject_slug: str, report: di
 
     # Compatibility mirror: the Step 5 acceptance gate reads the pre canonical tree and
     # only knows the validation and testing pillars, so an implementation file must not
-    # appear there as a half known subject directory.
+    # appear there as a half known subject directory. Pillars also don't need mirrors.
     if kind in ("validation", "testing"):
         legacy = legacy_report_path(root, step, kind, slug)
         legacy.parent.mkdir(parents=True, exist_ok=True)

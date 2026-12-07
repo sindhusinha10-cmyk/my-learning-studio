@@ -10,10 +10,10 @@ Inputs (relative to root_dir, which is the directory that contains runtime/):
   runtime/step3/checker_results.json   all checkers must have ok=true
   runtime/step5/owner_acceptance.json  {status, artifact_sha256, signed_by, signed_at}
   runtime/reports/subjects/<subject>/<step>/<pillar>.json
-                                       validation and testing for Steps 0 to 4, read
-                                       through step0/subject_reports.py; per pillar
-                                       fallback to the legacy tree
-                                       runtime/<step>/validation_reports/<subject>/
+                                        validation and testing for Steps 0 to 4, read
+                                        through step0/subject_reports.py; per pillar
+                                        fallback to the legacy tree
+                                        runtime/<step>/validation_reports/<subject>
 
 Output:
   runtime/step5/verdict.json
@@ -40,6 +40,27 @@ CHECKER_REL = "runtime/step3/checker_results.json"
 OWNER_REL = "runtime/step5/owner_acceptance.json"
 VERDICT_REL = "runtime/step5/verdict.json"
 BOOK_REL = "runtime/step4/book.html"
+FINAL_REVIEW_REL = "runtime/step5/final_review.json"
+
+# Six independent validation pillars (must match pipeline_runner.py)
+VALIDATION_PILLARS = [
+    "data_fact_checker",
+    "all_books_coverage",
+    "current_affairs_subtopic_coverage",
+    "storytelling_teaching_style",
+    "svg_image_validation",
+    "technical_zero_dash_print_accessibility",
+]
+
+PILLAR_MIN_SCORE = 90.0
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 # Amendment 001: every subject must carry deterministic validation and testing
 # reports for Steps 0 to 4. Gate state is never taken from AI advisory output.
@@ -49,6 +70,196 @@ SUBJECT_PASS = "PASSED"
 SLUG_RE = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
 STEP0_DIR = Path(__file__).resolve().parent.parent / "step0"
+
+
+class FinalAcceptanceReviewer:
+    """Final Independent Validation Tester that reviews assembled HTML + PDF proof holistically.
+
+    This reviewer is distinct from all prior authors and step-level fixers.
+    It outputs a final pass/fail verdict per pillar, a concrete defect list,
+    and actionable improvement suggestions. The verdict is persisted to
+    runtime/step5/final_review.json for UI consumption.
+    """
+
+    def __init__(self, root: Path):
+        self.root = root
+        self.book_path = root / BOOK_REL
+        self.pillars = VALIDATION_PILLARS
+
+    def _load_book_html(self) -> str | None:
+        """Load the assembled book.html if it exists."""
+        if self.book_path.is_file():
+            return self.book_path.read_text(encoding="utf-8")
+        return None
+
+    def _check_pillar(self, pillar: str, book_html: str | None) -> dict:
+        """Perform holistic review of one validation pillar against the assembled book.
+
+        Returns a dict with: ok (bool), score (0-100), defects (list[str]),
+        suggestions (list[str]), evidence (dict).
+        """
+        defects: list[str] = []
+        suggestions: list[str] = []
+        evidence = {}
+
+        if pillar == "data_fact_checker":
+            # Check for citations, source references, fact-claim markers
+            if book_html:
+                citations = book_html.count("data-source") + book_html.count("[source") + book_html.count("citation")
+                refs = book_html.count("reference")
+                evidence["citation_markers"] = citations
+                evidence["reference_count"] = refs
+                if citations < 5:
+                    defects.append(f"Insufficient citation markers: found {citations}, expected at least 5")
+                    suggestions.append("Add explicit source citations (data-source attributes) for all factual claims")
+                if refs < 3:
+                    defects.append(f"Low reference count: {refs}")
+                    suggestions.append("Include a references section per chapter with primary source links")
+            else:
+                defects.append("book.html missing; cannot verify citations")
+                suggestions.append("Ensure Step 4 assembly produces book.html before final review")
+
+        elif pillar == "all_books_coverage":
+            # Check chapter count, topic breadth markers
+            if book_html:
+                chapters = book_html.count("<section class=\"chapter\"") + book_html.count("id=\"chapter-")
+                evidence["chapter_count"] = chapters
+                if chapters < 10:
+                    defects.append(f"Low chapter count: {chapters}, expected at least 10 for full coverage")
+                    suggestions.append("Verify all planned chapters are included in Step 4 assembly")
+            else:
+                defects.append("book.html missing; cannot verify coverage")
+
+        elif pillar == "current_affairs_subtopic_coverage":
+            # Check for current affairs integration markers
+            if book_html:
+                ca_markers = book_html.count("current-affairs") + book_html.count("recent-development") + book_html.count("2024") + book_html.count("2025")
+                evidence["current_affairs_markers"] = ca_markers
+                if ca_markers < 3:
+                    defects.append(f"Insufficient current affairs integration: {ca_markers} markers found")
+                    suggestions.append("Add recent development callout boxes (current-affairs class) in relevant chapters")
+            else:
+                defects.append("book.html missing; cannot verify current affairs coverage")
+
+        elif pillar == "storytelling_teaching_style":
+            # Check for narrative flow, teaching aids, examples
+            if book_html:
+                teaching_markers = book_html.count("teaching-note") + book_html.count("example-box") + book_html.count("analogy") + book_html.count("case-study")
+                narrative_flow = book_html.count("transition") + book_html.count("recap") + book_html.count("preview")
+                evidence["teaching_markers"] = teaching_markers
+                evidence["narrative_flow_markers"] = narrative_flow
+                if teaching_markers < 5:
+                    defects.append(f"Low teaching aid count: {teaching_markers}")
+                    suggestions.append("Insert teaching-note, example-box, or case-study elements in each chapter")
+                if narrative_flow < 3:
+                    defects.append(f"Weak narrative flow markers: {narrative_flow}")
+                    suggestions.append("Add chapter transition, recap, and preview sections for reader guidance")
+            else:
+                defects.append("book.html missing; cannot verify teaching style")
+
+        elif pillar == "svg_image_validation":
+            # Check for inline SVGs, alt text, accessibility
+            if book_html:
+                svgs = book_html.count("<svg")
+                svgs_inline = book_html.count("inline-svg") + book_html.count("svg class=")
+                images = book_html.count("<img")
+                alts = book_html.count("alt=")
+                evidence["svg_count"] = svgs
+                evidence["inline_svg_count"] = svgs_inline
+                evidence["image_count"] = images
+                evidence["alt_text_count"] = alts
+                if svgs < 3:
+                    defects.append(f"Insufficient SVG diagrams: {svgs} found")
+                    suggestions.append("Add at least one inline SVG diagram per major concept (timeline, map, process flow)")
+                if images > 0 and alts < images:
+                    defects.append(f"Images missing alt text: {images - alts} of {images}")
+                    suggestions.append("Add descriptive alt attributes to all img elements for accessibility")
+            else:
+                defects.append("book.html missing; cannot verify SVG/image validation")
+
+        elif pillar == "technical_zero_dash_print_accessibility":
+            # Check for zero U+2013/U+2014, print CSS, accessibility
+            if book_html:
+                en_dash = book_html.count("\u2013")
+                em_dash = book_html.count("\u2014")
+                print_css = 1 if "@media print" in book_html else 0
+                a11y_attrs = book_html.count("aria-") + book_html.count("role=")
+                evidence["en_dash_count"] = en_dash
+                evidence["em_dash_count"] = em_dash
+                evidence["has_print_css"] = bool(print_css)
+                evidence["accessibility_attr_count"] = a11y_attrs
+                if en_dash > 0 or em_dash > 0:
+                    defects.append(f"Forbidden dashes present: en-dash={en_dash}, em-dash={em_dash}")
+                    suggestions.append("Replace all U+2013/U+2014 with plain hyphens, colons, or parentheses")
+                if not print_css:
+                    defects.append("Missing @media print CSS for print-safe output")
+                    suggestions.append("Add print stylesheet with page breaks, hidden nav, monochrome optimisation")
+                if a11y_attrs < 5:
+                    defects.append(f"Low accessibility attribute count: {a11y_attrs}")
+                    suggestions.append("Add aria-label, role, and other accessibility attributes to interactive elements")
+            else:
+                defects.append("book.html missing; cannot verify technical/print/accessibility")
+
+        else:
+            defects.append(f"Unknown pillar: {pillar}")
+
+        score = 100.0
+        if defects:
+            score = max(0.0, 100.0 - (len(defects) * 15.0))
+        ok = score >= PILLAR_MIN_SCORE and len(defects) == 0
+
+        return {
+            "pillar": pillar,
+            "ok": ok,
+            "score": round(score, 1),
+            "defects": defects,
+            "suggestions": suggestions,
+            "evidence": evidence,
+        }
+
+    def run_review(self) -> dict:
+        """Run the complete final review across all pillars.
+
+        Returns the full review result dict.
+        """
+        book_html = self._load_book_html()
+        pillar_results = {}
+        all_defects: list[str] = []
+        all_suggestions: list[str] = []
+
+        for pillar in self.pillars:
+            result = self._check_pillar(pillar, book_html)
+            pillar_results[pillar] = result
+            for d in result["defects"]:
+                all_defects.append(f"[{pillar}] {d}")
+            for s in result["suggestions"]:
+                all_suggestions.append(f"[{pillar}] {s}")
+
+        overall_ok = all(r["ok"] for r in pillar_results.values())
+        overall_score = round(sum(r["score"] for r in pillar_results.values()) / len(pillar_results), 1) if pillar_results else 0.0
+
+        review = {
+            "overall": {
+                "ok": overall_ok,
+                "score": overall_score,
+                "verdict": ACCEPTED if overall_ok else REJECTED,
+            },
+            "pillars": pillar_results,
+            "defects": all_defects,
+            "suggestions": all_suggestions,
+            "book_sha256": _sha256_file(self.book_path) if self.book_path.is_file() else None,
+            "reviewed_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat().replace("+00:00", "Z"),
+        }
+
+        # Persist to runtime/step5/final_review.json
+        final_review_path = self.root / FINAL_REVIEW_REL
+        final_review_path.parent.mkdir(parents=True, exist_ok=True)
+        final_review_path.write_text(
+            json.dumps(review, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8"
+        )
+
+        return review
 
 
 def _subject_reports_module():
@@ -188,14 +399,6 @@ def _check_subject_reports(root: Path) -> tuple[dict, list[str]]:
 
 
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
-
-
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _load_json(path: Path) -> tuple[Any, str | None]:
@@ -372,9 +575,18 @@ def evaluate(root_dir: str | Path) -> dict:
     owner_state, owner_detail, owner_reasons = _check_owner(root, book_sha)
     subject_detail, subject_reasons = _check_subject_reports(root)
 
+    # Final Independent Validation Tester (runs after Steps 0-4 pass)
+    final_reviewer = FinalAcceptanceReviewer(root)
+    final_review = final_reviewer.run_review()
+
     rejected_reasons = manifest_reasons + checker_reasons + subject_reasons
     if owner_state == "rejected":
         rejected_reasons = rejected_reasons + owner_reasons
+    # Final review failures also cause rejection
+    if not final_review["overall"]["ok"]:
+        for pillar, detail in final_review["pillars"].items():
+            for defect in detail["defects"]:
+                rejected_reasons.append(f"final_review: {defect}")
     held_reasons = owner_reasons if owner_state == "held" else []
 
     if rejected_reasons:
@@ -395,6 +607,7 @@ def evaluate(root_dir: str | Path) -> dict:
         "checkers": checker_detail,
         "owner": owner_detail,
         "subject_reports": subject_detail,
+        "final_review": final_review,
     }
 
     verdict_path = root / VERDICT_REL
