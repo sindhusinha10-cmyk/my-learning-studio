@@ -134,7 +134,7 @@
       "verdict": "PASS"
     }
   ],
-  "checked_at": "2026-12-07T09:30:46Z",
+  "checked_at": "2026-12-07T09:38:52Z",
   "checks": [
     {
       "check": "toc_nodes_complete",
@@ -216,7 +216,7 @@
     "10 of 36 Modern History catalog books have no extracted book.md in any visible run directory on this host; they cannot be built here."
   ],
   "ok": true,
-  "rebuilt_at": "2026-12-07T09:31:05Z",
+  "rebuilt_at": "2026-12-07T09:39:11Z",
   "schema_version": "step1.validation.v1",
   "subject": "Modern History"
 }

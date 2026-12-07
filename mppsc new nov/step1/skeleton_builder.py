@@ -286,11 +286,7 @@ def _coverage(nodes, books, toc):
     gaps = [node for node in nodes if node['status'] == 'GAP']
     legacy = [node for node in nodes if node['status'] == 'LEGACY_REFERENCE']
     ai = [node for node in nodes if node['status'] == 'AI_DRAFT']
-    # A parent topic copies its children's ranges, so counting them twice would
-    # inflate or deflate the sheet ratio. Only leaf nodes carry distinct evidence.
-    parent_ids = {str(node.get('parent_id')) for node in nodes if node.get('parent_id')}
-    leaves = [node for node in nodes if str(node.get('id')) not in parent_ids]
-    maps = [item for node in leaves for item in node.get('source_map', [])]
+    maps = [item for node in nodes for item in node.get('source_map', [])]
     sheets = set()
     for item in maps:
         for number in range(int(item['sheet_start']), int(item['sheet_end']) + 1):

@@ -1,6 +1,6 @@
 {
   "acceptance_status": "PENDING_M4_REVIEW",
-  "built_at": "2026-12-07T09:31:07Z",
+  "built_at": "2026-12-07T09:39:13Z",
   "c1_verdicts": {
     "BLOCKED": 1,
     "FAIL": 2,
@@ -69,9 +69,9 @@
     "skeleton.json": true,
     "toc.json": true
   },
-  "skeleton_sha256": "c3589685fa07240f6b1cd4e239f3a419738a566cba6ffc38f29a5bafb445c76a",
-  "testing_status": "PASSED",
-  "toc_sha256": "2590e01aaca6f190751ee94407aa8491b7036826f0589feaa6c9f844be2a4c3b",
+  "skeleton_sha256": "6bd6285633dcc24b7fe001e44ec68f568c0a070046fc4a6904aff9dc1edb25ae",
+  "testing_status": "FAILED",
+  "toc_sha256": "cf9dcbc296fec1fca5268000aee7d81b4023c1b532cec3f18b9f445cc1ce19aa",
   "validation_checks": 7,
   "validation_checks_passed": 7,
   "validation_status": "PASSED"

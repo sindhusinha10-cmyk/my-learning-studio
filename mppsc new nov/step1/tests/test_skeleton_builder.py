@@ -46,6 +46,9 @@ def test_hierarchy_merge_gap_and_levels():
     assert nodes[4]['status'] == 'GAP' and nodes[4]['source_map'] == []
     assert skeleton['coverage']['nodes_covered'] == 4
     assert skeleton['coverage']['nodes_gap'] == 1
+    # Chapter One owns sheets 1 and 2 and Section A copies sheet 1 as its child
+    # range. Counting every node would report sheet 1 twice, so the ratio walks
+    # leaf nodes only: Section A (1), Deep Note (2) and Chapter Two (3).
     assert skeleton['coverage']['sheets_mapped'] == 3
 
 

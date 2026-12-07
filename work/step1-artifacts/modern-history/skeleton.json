@@ -11,7 +11,7 @@
   "books_total": 26,
   "coverage_percent": 95.7
  },
- "evidence_sha256": "4b3fb902032c88bbeb26c45b3a77e0eca8ff2f9f17c17c65469ba0dd2cbef65e",
+ "evidence_sha256": "f272d93c13af8cb72d424122623118c8f52688cfae378118c2dc3134eaac20c5",
  "gaps": [
   {
    "id": "gap-8ba756b181516882",
@@ -246,7 +246,7 @@
    "sheet": null
   }
  ],
- "generated_at": "2026-12-07T09:30:19Z",
+ "generated_at": "2026-12-07T09:38:17Z",
  "holds": [
   "HELD_STEP2",
   "HELD_STEP3"
@@ -19922,7 +19922,7 @@
  "schema_version": "step1.skeleton.v1",
  "step2_status": "HELD",
  "step3_status": "HELD_STEP3",
- "toc_evidence_sha256": "735986458ce59cfe459ffed08eefe25353fabba9c65b12d7de26f89923180fbc",
+ "toc_evidence_sha256": "82d7d8a482a58c56842efb9efa5ea5eb4ba8b6ee82ee3820674cca00136d70ed",
  "candidate_layer": {
   "kind": "CURRENT_AFFAIRS_SLOT",
   "count": 10,
