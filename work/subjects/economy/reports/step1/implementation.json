@@ -1,0 +1,59 @@
+{
+  "checks": null,
+  "counts": {
+    "passed": 3,
+    "total": 4
+  },
+  "generated_at": "2026-12-07T05:10:45Z",
+  "html_latest": "runtime/reports/subjects/economy/step1/latest.html",
+  "html_report": "20261207T051045Z_step1_implementation_3560665c.html",
+  "kind": "implementation",
+  "ok": true,
+  "report": {
+    "counts": {
+      "passed": 3,
+      "total": 4
+    },
+    "generated_at": "2026-12-07T05:10:45Z",
+    "kind": "implementation",
+    "ok": true,
+    "recorded_at": "2026-12-07T05:10:45.899569Z",
+    "run_id": "run-b0ab71709f9c",
+    "score": 100.0,
+    "status": "PASSED",
+    "step": "step1",
+    "subject": "economy",
+    "subject_slug": "economy",
+    "substeps": [
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": "build_skeleton"
+      },
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": "validate"
+      },
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": "test"
+      },
+      {
+        "score": 37.5,
+        "status": "CRITIQUE",
+        "substep": "critic"
+      }
+    ]
+  },
+  "report_id": "20261207T051045Z_step1_implementation_3560665c",
+  "report_sha256": "92c160b16b222a2a52e2edbd3d545c42da317c969182f28bf8cc9200835983f7",
+  "rollup_path": "runtime/step1/latest_step1_implementation.json",
+  "schema_version": "step1.implementation.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "economy",
+  "subject_id": "economy",
+  "subject_slug": "economy"
+}

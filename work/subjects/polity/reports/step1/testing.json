@@ -1,0 +1,44 @@
+{
+  "checks": null,
+  "counts": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-07T05:11:26Z",
+  "html_latest": "runtime/reports/subjects/polity/step1/latest.html",
+  "html_report": "20261207T051126Z_step1_testing_a12d1808.html",
+  "kind": "testing",
+  "ok": true,
+  "report": {
+    "counts": {
+      "failed": 0,
+      "passed": 1,
+      "total": 1
+    },
+    "detail": "Step 1 unit test suite executed by the pipeline run",
+    "generated_at": "2026-12-07T05:11:26Z",
+    "kind": "testing",
+    "ok": true,
+    "recorded_at": "2026-12-07T05:11:26.424117Z",
+    "status": "PASSED",
+    "step": "step1",
+    "subject": "polity",
+    "subject_slug": "polity",
+    "tests": [
+      {
+        "file": "step1/tests (toc_extractor, skeleton_builder, service, era_parenting)",
+        "ok": true
+      }
+    ]
+  },
+  "report_id": "20261207T051126Z_step1_testing_a12d1808",
+  "report_sha256": "a888f96cc62324c255add1018f71789569083607d222e2dd486d61722dcbefab",
+  "rollup_path": "runtime/step1/latest_step1_testing.json",
+  "schema_version": "step1.testing.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "polity",
+  "subject_id": "polity",
+  "subject_slug": "polity"
+}

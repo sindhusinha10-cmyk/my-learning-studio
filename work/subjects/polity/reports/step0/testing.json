@@ -1,0 +1,44 @@
+{
+  "checks": null,
+  "counts": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-07T04:36:36Z",
+  "html_latest": "runtime/reports/subjects/polity/step0/latest.html",
+  "html_report": "20261207T043636Z_step0_testing_04351fb0.html",
+  "kind": "testing",
+  "ok": true,
+  "report": {
+    "counts": {
+      "failed": 0,
+      "passed": 1,
+      "total": 1
+    },
+    "detail": "step0 test suite executed by the single pipeline run",
+    "generated_at": "2026-12-07T04:36:36Z",
+    "kind": "testing",
+    "ok": true,
+    "recorded_at": "2026-12-07T04:36:36.678953Z",
+    "status": "PASSED",
+    "step": "step0",
+    "subject": "polity",
+    "subject_slug": "polity",
+    "tests": [
+      {
+        "file": "step0 tests (server routes, catalog binding, preconverted links)",
+        "ok": true
+      }
+    ]
+  },
+  "report_id": "20261207T043636Z_step0_testing_04351fb0",
+  "report_sha256": "5787a09a6f2507ea7ce974badd0d25fafa78288f121dfd4afbd44dcfc03408ac",
+  "rollup_path": "runtime/validation_reports/latest_step0_testing.json",
+  "schema_version": "step0.testing.v1",
+  "status": "PASSED",
+  "step": "step0",
+  "subject": "polity",
+  "subject_id": "polity",
+  "subject_slug": "polity"
+}

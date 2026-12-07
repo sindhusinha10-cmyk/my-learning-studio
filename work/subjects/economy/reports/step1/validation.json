@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "detail": "skeleton built: 5616 nodes",
+      "ok": true
+    },
+    {
+      "detail": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
+      "ok": true
+    },
+    {
+      "detail": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
+      "ok": true
+    },
+    {
+      "detail": "zero U+2013/U+2014 in emitted skeleton",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 4,
+    "total": 4
+  },
+  "generated_at": "2026-12-07T05:11:26Z",
+  "html_latest": "runtime/reports/subjects/economy/step1/latest.html",
+  "html_report": "20261207T051126Z_step1_validation_6efbd625.html",
+  "kind": "validation",
+  "ok": true,
+  "report": {
+    "checks": [
+      {
+        "detail": "skeleton built: 5616 nodes",
+        "ok": true
+      },
+      {
+        "detail": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
+        "ok": true
+      },
+      {
+        "detail": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
+        "ok": true
+      },
+      {
+        "detail": "zero U+2013/U+2014 in emitted skeleton",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 4,
+      "total": 4
+    },
+    "detail": "Step 1 deterministic validation passed: TOC + skeleton built from 137 economy books, C1 checklist PASS, acceptance held at PENDING_M4_REVIEW for the Owner",
+    "generated_at": "2026-12-07T05:11:26Z",
+    "kind": "validation",
+    "ok": true,
+    "recorded_at": "2026-12-07T05:11:26.424117Z",
+    "status": "PASSED",
+    "step": "step1",
+    "subject": "economy",
+    "subject_slug": "economy"
+  },
+  "report_id": "20261207T051126Z_step1_validation_6efbd625",
+  "report_sha256": "c312d9f0d9df4ef905f1ab0a54274599d052f384b52b93b51260ab4c394f0bf2",
+  "rollup_path": "runtime/step1/latest_step1_validation.json",
+  "schema_version": "step1.validation.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "economy",
+  "subject_id": "economy",
+  "subject_slug": "economy"
+}

@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "detail": "catalog scan: all 41 books enumerated",
+      "ok": true
+    },
+    {
+      "detail": "book.md presence + substance: 100%",
+      "ok": true
+    },
+    {
+      "detail": "dash scan: zero U+2013/U+2014 in resolved MDs",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 3,
+    "total": 3
+  },
+  "generated_at": "2026-12-07T04:36:36Z",
+  "html_latest": "runtime/reports/subjects/polity/step0/latest.html",
+  "html_report": "20261207T043636Z_step0_validation_b5c9fd7c.html",
+  "kind": "validation",
+  "ok": true,
+  "report": {
+    "checks": [
+      {
+        "detail": "catalog scan: all 41 books enumerated",
+        "ok": true
+      },
+      {
+        "detail": "book.md presence + substance: 100%",
+        "ok": true
+      },
+      {
+        "detail": "dash scan: zero U+2013/U+2014 in resolved MDs",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 3,
+      "total": 3
+    },
+    "detail": "subject-scoped deterministic validation: all 41 books READY or SKIPPED_ENCRYPTED",
+    "generated_at": "2026-12-07T04:36:36Z",
+    "kind": "validation",
+    "ok": true,
+    "recorded_at": "2026-12-07T04:36:36.678953Z",
+    "status": "PASSED",
+    "step": "step0",
+    "subject": "polity",
+    "subject_slug": "polity"
+  },
+  "report_id": "20261207T043636Z_step0_validation_b5c9fd7c",
+  "report_sha256": "ca8e69d505d7a658715bd383f7b306794dfa34676b61e3e7503f984e552d86e9",
+  "rollup_path": "runtime/validation_reports/latest_step0_validation.json",
+  "schema_version": "step0.validation.v1",
+  "status": "PASSED",
+  "step": "step0",
+  "subject": "polity",
+  "subject_id": "polity",
+  "subject_slug": "polity"
+}

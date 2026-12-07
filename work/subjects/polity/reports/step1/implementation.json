@@ -1,0 +1,59 @@
+{
+  "checks": null,
+  "counts": {
+    "passed": 3,
+    "total": 4
+  },
+  "generated_at": "2026-12-07T05:11:08Z",
+  "html_latest": "runtime/reports/subjects/polity/step1/latest.html",
+  "html_report": "20261207T051108Z_step1_implementation_27c4ef7e.html",
+  "kind": "implementation",
+  "ok": true,
+  "report": {
+    "counts": {
+      "passed": 3,
+      "total": 4
+    },
+    "generated_at": "2026-12-07T05:11:08Z",
+    "kind": "implementation",
+    "ok": true,
+    "recorded_at": "2026-12-07T05:11:08.306193Z",
+    "run_id": "run-b3beed0a998d",
+    "score": 100.0,
+    "status": "PASSED",
+    "step": "step1",
+    "subject": "polity",
+    "subject_slug": "polity",
+    "substeps": [
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": "build_skeleton"
+      },
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": "validate"
+      },
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": "test"
+      },
+      {
+        "score": 37.5,
+        "status": "CRITIQUE",
+        "substep": "critic"
+      }
+    ]
+  },
+  "report_id": "20261207T051108Z_step1_implementation_27c4ef7e",
+  "report_sha256": "b09320a772553c1cad8cd9576caf372f1af0926de377d9e394de8cf89c21b21a",
+  "rollup_path": "runtime/step1/latest_step1_implementation.json",
+  "schema_version": "step1.implementation.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "polity",
+  "subject_id": "polity",
+  "subject_slug": "polity"
+}

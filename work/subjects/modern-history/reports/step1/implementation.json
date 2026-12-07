@@ -1,0 +1,49 @@
+{
+  "checks": null,
+  "counts": {
+    "passed": 1,
+    "total": 2
+  },
+  "generated_at": "2026-12-07T04:46:21Z",
+  "html_latest": "runtime/reports/subjects/modern-history/step1/latest.html",
+  "html_report": "20261207T044621Z_step1_implementation_b78a7b70.html",
+  "kind": "implementation",
+  "ok": true,
+  "report": {
+    "counts": {
+      "passed": 1,
+      "total": 2
+    },
+    "generated_at": "2026-12-07T04:46:21Z",
+    "kind": "implementation",
+    "ok": true,
+    "recorded_at": "2026-12-07T04:46:21.184131Z",
+    "run_id": "run-a27439973f6d",
+    "score": 100.0,
+    "status": "PASSED",
+    "step": "step1",
+    "subject": "modern-history",
+    "subject_slug": "modern-history",
+    "substeps": [
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": null
+      },
+      {
+        "score": 37.5,
+        "status": "CRITIQUE",
+        "substep": "critic"
+      }
+    ]
+  },
+  "report_id": "20261207T044621Z_step1_implementation_b78a7b70",
+  "report_sha256": "e1bd18352e40a089da23c1ad8a7a03b40bdae3e84a910e53372aac654ea8add4",
+  "rollup_path": "runtime/step1/latest_step1_implementation.json",
+  "schema_version": "step1.implementation.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "modern-history",
+  "subject_id": "modern-history",
+  "subject_slug": "modern-history"
+}

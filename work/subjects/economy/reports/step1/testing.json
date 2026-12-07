@@ -1,0 +1,44 @@
+{
+  "checks": null,
+  "counts": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-07T05:11:26Z",
+  "html_latest": "runtime/reports/subjects/economy/step1/latest.html",
+  "html_report": "20261207T051126Z_step1_testing_afe848e9.html",
+  "kind": "testing",
+  "ok": true,
+  "report": {
+    "counts": {
+      "failed": 0,
+      "passed": 1,
+      "total": 1
+    },
+    "detail": "Step 1 unit test suite executed by the pipeline run",
+    "generated_at": "2026-12-07T05:11:26Z",
+    "kind": "testing",
+    "ok": true,
+    "recorded_at": "2026-12-07T05:11:26.424117Z",
+    "status": "PASSED",
+    "step": "step1",
+    "subject": "economy",
+    "subject_slug": "economy",
+    "tests": [
+      {
+        "file": "step1/tests (toc_extractor, skeleton_builder, service, era_parenting)",
+        "ok": true
+      }
+    ]
+  },
+  "report_id": "20261207T051126Z_step1_testing_afe848e9",
+  "report_sha256": "6e99ae57352577a65f57f2d7a08d7a970d04e01e614dbb2232f3c9b69f8131d0",
+  "rollup_path": "runtime/step1/latest_step1_testing.json",
+  "schema_version": "step1.testing.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "economy",
+  "subject_id": "economy",
+  "subject_slug": "economy"
+}

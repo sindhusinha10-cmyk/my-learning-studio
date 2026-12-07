@@ -1,0 +1,54 @@
+{
+  "checks": null,
+  "counts": {
+    "passed": 2,
+    "total": 3
+  },
+  "generated_at": "2026-12-07T05:11:08Z",
+  "html_latest": "runtime/reports/subjects/polity/step0/latest.html",
+  "html_report": "20261207T051108Z_step0_implementation_ba092482.html",
+  "kind": "implementation",
+  "ok": true,
+  "report": {
+    "counts": {
+      "passed": 2,
+      "total": 3
+    },
+    "generated_at": "2026-12-07T05:11:08Z",
+    "kind": "implementation",
+    "ok": true,
+    "recorded_at": "2026-12-07T05:10:47.442056Z",
+    "run_id": "run-b3beed0a998d",
+    "score": 100.0,
+    "status": "PASSED",
+    "step": "step0",
+    "subject": "polity",
+    "subject_slug": "polity",
+    "substeps": [
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": "catalog_scan"
+      },
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": "validate_books"
+      },
+      {
+        "score": 37.5,
+        "status": "CRITIQUE",
+        "substep": "critic"
+      }
+    ]
+  },
+  "report_id": "20261207T051108Z_step0_implementation_ba092482",
+  "report_sha256": "81428991c075236e3bef76f29d8246a97ff014c713a1950bd91db7ced56e9c5e",
+  "rollup_path": "runtime/validation_reports/latest_step0_implementation.json",
+  "schema_version": "step0.implementation.v1",
+  "status": "PASSED",
+  "step": "step0",
+  "subject": "polity",
+  "subject_id": "polity",
+  "subject_slug": "polity"
+}

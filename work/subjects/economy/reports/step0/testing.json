@@ -1,0 +1,44 @@
+{
+  "checks": null,
+  "counts": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-07T04:36:36Z",
+  "html_latest": "runtime/reports/subjects/economy/step0/latest.html",
+  "html_report": "20261207T043636Z_step0_testing_ac9a7d58.html",
+  "kind": "testing",
+  "ok": true,
+  "report": {
+    "counts": {
+      "failed": 0,
+      "passed": 1,
+      "total": 1
+    },
+    "detail": "step0 test suite executed by the single pipeline run",
+    "generated_at": "2026-12-07T04:36:36Z",
+    "kind": "testing",
+    "ok": true,
+    "recorded_at": "2026-12-07T04:36:36.678953Z",
+    "status": "PASSED",
+    "step": "step0",
+    "subject": "economy",
+    "subject_slug": "economy",
+    "tests": [
+      {
+        "file": "step0 tests (server routes, catalog binding, preconverted links)",
+        "ok": true
+      }
+    ]
+  },
+  "report_id": "20261207T043636Z_step0_testing_ac9a7d58",
+  "report_sha256": "646098ec4bb1b4314460bf6c76492d9ad358484f8b3e52d2858e102d85f9b4e5",
+  "rollup_path": "runtime/validation_reports/latest_step0_testing.json",
+  "schema_version": "step0.testing.v1",
+  "status": "PASSED",
+  "step": "step0",
+  "subject": "economy",
+  "subject_id": "economy",
+  "subject_slug": "economy"
+}

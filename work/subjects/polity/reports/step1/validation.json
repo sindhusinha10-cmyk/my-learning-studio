@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "detail": "skeleton built: 12061 nodes",
+      "ok": true
+    },
+    {
+      "detail": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
+      "ok": true
+    },
+    {
+      "detail": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
+      "ok": true
+    },
+    {
+      "detail": "zero U+2013/U+2014 in emitted skeleton",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 4,
+    "total": 4
+  },
+  "generated_at": "2026-12-07T05:11:26Z",
+  "html_latest": "runtime/reports/subjects/polity/step1/latest.html",
+  "html_report": "20261207T051126Z_step1_validation_1c824bbe.html",
+  "kind": "validation",
+  "ok": true,
+  "report": {
+    "checks": [
+      {
+        "detail": "skeleton built: 12061 nodes",
+        "ok": true
+      },
+      {
+        "detail": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
+        "ok": true
+      },
+      {
+        "detail": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
+        "ok": true
+      },
+      {
+        "detail": "zero U+2013/U+2014 in emitted skeleton",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 4,
+      "total": 4
+    },
+    "detail": "Step 1 deterministic validation passed: TOC + skeleton built from 41 polity books, C1 checklist PASS, acceptance held at PENDING_M4_REVIEW for the Owner",
+    "generated_at": "2026-12-07T05:11:26Z",
+    "kind": "validation",
+    "ok": true,
+    "recorded_at": "2026-12-07T05:11:26.424117Z",
+    "status": "PASSED",
+    "step": "step1",
+    "subject": "polity",
+    "subject_slug": "polity"
+  },
+  "report_id": "20261207T051126Z_step1_validation_1c824bbe",
+  "report_sha256": "0413ea89e08a15344db22397725c4dd0810fb878c7199fa4ebbc0e293aeef9c1",
+  "rollup_path": "runtime/step1/latest_step1_validation.json",
+  "schema_version": "step1.validation.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "polity",
+  "subject_id": "polity",
+  "subject_slug": "polity"
+}
