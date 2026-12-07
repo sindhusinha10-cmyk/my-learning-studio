@@ -1079,3 +1079,77 @@ SECTION 10: GRANULAR VERIFICATION ASSERTIONS (PRE-RELEASE GATE)
 ================================================================================
 END OF DEEPAI MASTER EXECUTION PLAN
 ================================================================================
+--------------------------------------------------------------------------------
+SECTION 11: VERIFIED PROGRESS & COMPREHENSIVE SESSION UPDATE (2026-12-07)
+--------------------------------------------------------------------------------
+
+11.1 VERIFIED COMMITS & WHAT IS ALREADY BUILT ON `arena/deepai-master-factory`
+  - [antigravity] `40f3e517` / `cf60487d`:
+    * `MIN_PASSPHRASE = 6` in `mppsc new nov/step0/secret_vault.py`.
+    * `mppsc new nov/secrets.enc` re-sealed with 8 provider keys (`OPENROUTER_API_KEY`,
+      `COARENA_API_KEY`, `COMETAPI_API_KEY`, `ORCAROUTER_API_KEY`, `OPENCODE_API_KEY`,
+      `CLINE_API_KEY`, `DEEPAI_API_KEY`, `RUNCRATE_API_KEY`) unlockable via `akshay`,
+      `mayank`, or `jabalpur`.
+    * `SettingsDrawer.jsx` fixed to default `slot_id` cleanly.
+  - [zai] `61d83e3d`:
+    * Fixed Step 0 `Source outside authorized roots` for `polity/resource/` and all
+      cataloged repo-root subject folders.
+    * Added subject-scoped `/api/step0/latest-reports?subject=<slug>` + `Step0View.jsx`.
+  - [genspark] `d4572641`..`cdfccfd0` (C1 to C6):
+    * Unified canonical per-subject report tree in `step0/subject_reports.py`:
+      `runtime/reports/subjects/<subject>/<step>/{implementation,testing,validation}.json`
+      and `latest.html`.
+    * Wired `audit_log.save_report`, Steps 0-5 subject pillars, `realpath` containment,
+      and `&subject=` report links across `Step0View`..`Step5View` & `ReportsModal`.
+  - [deepai-legion] `a37fd537` / `e569a504`:
+    * Rebuilt Modern History Step 1 from linked Step 0 Markdown (`25` books, `129` TOC rows,
+      `149` skeleton nodes, `work/subjects/modern-history/step1/`).
+  - [kilo] `d441a324` / `b8381934` / `a3d258f9`:
+    * Redesigned `Step1View.jsx` (4-stage stepper + 3-tab layout + Owner freeze gate).
+    * Auto-superseded `Vision_2021_Modern_History.pdf` when `_unlocked` is ready (`blockers: 0`).
+    * Implemented continuous `pipeline_runner.py` with mandatory `< 90%` redo loop.
+    * Implemented `IndependentResearcher` pass in Step 1 (`current_affairs_slots`,
+      `exam_trend_slots`, `missing_subtopic_slots`).
+    * Implemented all 6 Validation Pillars (`data_fact_checker.py`, `linked_runs`,
+      `current_affairs`, `storytelling_teaching_style.py`, `svg_image_validation.py`,
+      `technical_zero_dash_print.py`) + `FinalAcceptanceReviewer` in `step5/acceptance_gate.py`.
+    * Verified `85 passed` (`step1` + `test_ui_e2e.py`) and `nodash.py` clean.
+  - [qwen] `1af8f0d0` / `bf6fb64e`:
+    * Fixed `Step0View.jsx` report card (`report.results` -> `counts`/`checks`) so real
+      counts, checks, and Allure links render instead of `0/0` / `0%`.
+    * Consolidated handover in `work/coordination-v1/HANDOVER.txt`.
+  - [agnt] `66de0a4e`:
+    * Created `tools/perchance_image.mjs` (`playwright-core` + Edge `channel: 'msedge'`,
+      `frameLocator('#outputIframeEl')`, `textarea:visible`, `Painted Anime`).
+
+11.2 PLANNED UX & IMAGE WORKFLOW DETAILS (MUST BE FOLLOWED)
+  1. One-Button Per Step Simplicity:
+     - Each step (0-5) should execute its required substeps cleanly via one primary action
+       (Execute -> Validate -> Test -> Save Allure HTML) and stop only at Owner gates
+       (`Step 1 accept_toc` and `Step 5 sign-off`).
+     - Deterministic steps (Step 0, Step 1, Step 2, Step 4 SVGs/HTML/PDF, Step 5) must
+       NEVER waste AI credits.
+     - AI steps (Step 3 writing & non-author critique, Step 1 optional research) use
+       `Claude Sonnet` / `GPT Luna` / `DeepSeek Flash` / `OpenRouter :free` via
+       `free_model_router.py` with automatic model rotation on failure.
+  2. Step 4 Image Prompt Manager & Perchance / Flow / Cloudflare Integration:
+     - "All Image Prompts" drawer: auto-saves comprehensive prompts in 20-prompt batches
+       (up to 100/step) before generation.
+     - Each prompt card has Copy (shows green tick), Done/Attach Image (unlocks next),
+       and Generate via `tools/perchance_image.mjs` or Cloudflare Workers AI (`cloudfare.txt`).
+     - Dynamic "Arena / Flow Prompt" button: during review, regenerates a single
+       comprehensive prompt for ONLY rejected/missing images (exact count, camera angle,
+       Indian-style anime for persons, clearest info layout, paired inline SVG + `sr-only`
+       context + short relatable story directly underneath every SVG).
+
+11.3 IMMEDIATE NEXT ACTIONS FOR CHIEF1 / DEEPAI
+  1. Pull `origin/arena/deepai-master-factory` and read `work/coordination-v1/HANDOVER.txt`.
+  2. Finish Modern History Step 1 TOC quality cleanup (no generic `Chapter N`, no
+     cross-century mis-parenting, no boilerplate) and notify Owner for `Accept TOC`.
+  3. Once Owner clicks `Accept TOC`, run Modern History Steps 2 -> 3 -> 4 -> 5 end-to-end
+     with all 6 validation pillars >= 90%, `book.html`, `book_proof.pdf`, and all 6
+     Allure HTML reports, then present to Owner for final Sign-Off.
+
+================================================================================
+END OF DEEPAI MASTER EXECUTION PLAN (UPDATED 2026-12-07)
+================================================================================
