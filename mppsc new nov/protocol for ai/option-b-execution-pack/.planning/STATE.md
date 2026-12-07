@@ -1,0 +1,17 @@
+# Execution state
+
+Status: SPECIFICATION PUBLISHED. Normative pack baseline: `6f152d3cbef53793ed08685016b7d5f348c40624` on `arena/0bc8aeb1-mp`. Mail/checkpoint commit: `bbdcdaf478ac74d76999cc633d430f944dc7b3fa`. Chief1 review request `c161a0b3e16f42749ed4d1f4a2285602` and prior-Chief2-route identity/conditional review request `8c3c39452a014048a6deedd802813e8d` were published and are visible in remote route scans with `ack: null`. Receipt, active session, substantive disposition and acceptance remain UNCONFIRMED. Implementation NOT_STARTED by this pack.
+
+Spec author: researcher2, this Arena session. No application source changes, app tests, host/browser/Windows tests, Owner TOC acceptance, book release or implementation acceptance are claimed. All feature/task/story checkboxes remain intentionally unchecked.
+
+Local engineering branch: `arena/0bc8aeb1-mp`. No branch switch. The source map is a read-only snapshot from factory ref `e2eab09768d02621cff88ebad2b014f3cf5b02c1`; the project subtree matched `bef2c22ff7b5894157deaba7e321d9e65a7f23aa`. These refs are evidence baselines only, not proof of live host/current code.
+
+Chronology conflict: Arena's controlling date is 2026-11-16 UTC. Git/mail and sandbox wall-clock reports say 2026-12-07. The mismatch is unresolved; do not reinterpret the controlling date or use the records to prove current liveness/elapsed time. Chief must reconcile against actual host/pool evidence.
+
+Fresh remote observations after dispatch: researcher2 scan found the same 36 unacknowledged incoming IDs as before dispatch, 64 pool records, 8 READY candidates, zero researcher2 assignments, no errors; no new incoming mail was observed. deepai-avd scan found 28 unacknowledged messages and seven structured assignments: `R2-034-H18-BASELINE` RESULT_SUBMITTED, `R2-034-H22-BASELINE` READY, and `US-10`, `US-11`, `US-12`, `US-16`, `US-17` RESULT_SUBMITTED. The two requests are visible on the corresponding route scans with ACK null. The Chief scan reports invalid JSON on the factory branch, so that inbox/pool could not be fully verified. The `antigravity-avd` self-identified alias is not registered; Chief1 must reconcile and relay only to a confirmed authorized route. These statuses do not prove session availability. No old mail was mass-ACKed.
+
+Post-task all-sender waiter: the event file was committed before invocation. `wait_for_any_mail.py --message c161a0b3e16f42749ed4d1f4a2285602` returned `REPLY_OBSERVED_REQUIRES_READING_AND_ACTION` at baseline because those same 36 already-unacknowledged messages were present. It performed zero timed checks and sent no reminders; this was not a Chief reply and not completion of a five-check cycle. Relevant current task messages were inspected; older unresolved mail remains pending separate reconciliation. No continuing monitoring is claimed.
+
+Final structural validation: 56 pack files (55 Markdown), 24 stories/trace rows, 46 mapped tasks, 37 verification IDs, UTF-8, zero U+2013/U+2014, balanced code fences, relative links, and story/task/test coverage passed. Mail publication commit `bbdcdaf478ac74d76999cc633d430f944dc7b3fa` and final status/event update `2809e0d672630abc6c17739d9a2e78423bd91a9b` were pushed to the assigned branch. No application tests were run.
+
+Pending: actual Chief1 and authorized Chief2 substantive disposition, identity/ownership reconciliation, and later implementation authorization. Chief1 integrates/fails over. No current session has been assumed active or assigned a task by this pack.

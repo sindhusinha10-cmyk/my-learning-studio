@@ -1,0 +1,11 @@
+# Acceptance checklist 001
+- [ ] Current baseline and actual owner confirmed; no overlapping shared-file mutation.
+- [ ] All feature stories mapped to tests and actual evidence.
+- [ ] All contracts conform; missing/stale/error/unauthorized states covered.
+- [ ] Real data integration distinct from fixtures; no runtime fake-success fallback.
+- [ ] Version preservation, rights and privacy constraints checked.
+- [ ] Test commands/environment and PASS/FAIL/SKIPPED/NOT_RUN explicit.
+- [ ] Migration/backward compatibility and rollback reviewed where applicable.
+- [ ] Actual non-author review return references exact revision and manifest.
+- [ ] Essential defects closed by repair plus non-author retest, not score averaging.
+- [ ] Chief disposition recorded; no claim of Owner book acceptance from feature completion.
