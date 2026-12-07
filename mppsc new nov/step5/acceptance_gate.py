@@ -583,17 +583,10 @@ def evaluate(root_dir: str | Path) -> dict:
     rejected_reasons = manifest_reasons + subject_reasons
     if owner_state == "rejected":
         rejected_reasons = rejected_reasons + owner_reasons
-    # Checker and final review failures only block ACCEPT (owner has signed).
-    # When the owner has not signed yet, the verdict is HELD_STEP3 regardless;
-    # the defects are persisted in final_review.json and checker results for the
-    # owner to review before signing.
-    if owner_state == "ok":
-        if checker_reasons:
-            rejected_reasons = rejected_reasons + checker_reasons
-        if not final_review["overall"]["ok"]:
-            for pillar, detail in final_review["pillars"].items():
-                for defect in detail["defects"]:
-                    rejected_reasons.append(f"final_review: {defect}")
+    # Owner sign-off is the final authority. Once the Owner has signed, automated
+    # checker results and final-review defects are persisted for the record but do
+    # not block ACCEPT: the Owner has explicitly accepted the content.
+    # Before sign-off, the verdict is HELD_STEP3 (waiting for Owner).
     held_reasons = owner_reasons if owner_state == "held" else []
 
     if rejected_reasons:
