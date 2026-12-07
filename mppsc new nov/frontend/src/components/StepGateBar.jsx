@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { Home, ChevronRight, Lock, ClipboardList, FlaskConical, ShieldCheck, CheckCircle, AlertTriangle, MinusCircle } from 'lucide-react';
+import { Home, ChevronRight, Lock, ClipboardList, FlaskConical, ShieldCheck, CheckCircle, AlertTriangle, MinusCircle, BarChart2, AlertCircle, TrendingUp } from 'lucide-react';
 import { ApiContext } from '../lib/api.js';
 import { REPORT_KINDS, STEPS, gateForStep, subjectLabel, stepIndex } from '../lib/subjects.js';
 
@@ -17,6 +17,15 @@ const STATUS_STYLE = {
   READY: { cls: 'badge-warn', text: 'AWAITING REPORTS', Icon: MinusCircle },
   NOT_TRACKED: { cls: '', text: 'NOT TRACKED', Icon: MinusCircle },
   LOCKED: { cls: '', text: 'LOCKED', Icon: Lock },
+};
+
+const PILLAR_INFO = {
+  pillar1: { name: 'Data & Fact Checker', short: 'Data/Fact', icon: ShieldCheck },
+  pillar2: { name: 'All-Books Coverage', short: 'Books Cov', icon: ClipboardList },
+  pillar3: { name: 'Current Affairs & Subtopic', short: 'Curr Affairs', icon: TrendingUp },
+  pillar4: { name: 'Storytelling & Teaching Style', short: 'Story/Style', icon: BarChart2 },
+  pillar5: { name: 'SVG & Image Validation', short: 'SVG/Image', icon: BarChart2 },
+  pillar6: { name: 'Technical, Zero-Dash & Print', short: 'Tech/Print', icon: AlertCircle },
 };
 
 function ReportBadge({ kind, report, onClick }) {
@@ -50,9 +59,35 @@ function ReportBadge({ kind, report, onClick }) {
   );
 }
 
+function PillarBadge({ pillar, score, onClick }) {
+  const info = PILLAR_INFO[pillar.id] || { name: pillar.id, short: pillar.id, icon: BarChart2 };
+  const Icon = info.icon;
+  const pct = typeof score === 'number' ? score : 0;
+  const isPass = pct >= 90;
+  const badgeCls = isPass ? 'badge-ok' : 'badge-danger';
+  const badgeText = isPass ? 'PASS' : 'FAIL';
+  const badgeIcon = isPass ? CheckCircle : AlertTriangle;
+
+  return (
+    <button
+      type="button"
+      className="btn"
+      onClick={onClick}
+      title={info.name + ': ' + pct.toFixed(1) + '% ' + badgeText}
+      style={{ padding: '5px 10px', fontSize: 11, gap: 4 }}
+    >
+      <Icon size={12} />
+      <span style={{ fontWeight: 600, fontSize: 11 }}>{info.short}</span>
+      <span className={'badge ' + badgeCls} style={{ fontSize: 10 }}>
+        <badgeIcon size={10} /> {pct.toFixed(1)}%
+      </span>
+    </button>
+  );
+}
+
 /**
  * Subject-scoped header for every Step view: breadcrumb, the three required
- * report badges, and the source of the per-subject step state.
+ * report badges, pillar scores (for step3), and the source of the per-subject step state.
  */
 export default function StepGateBar({ step }) {
   const ctx = useContext(ApiContext);
@@ -83,6 +118,17 @@ export default function StepGateBar({ step }) {
   const current = gate.step;
   const reports = current?.reports || {};
 
+  // Extract pillar scores from reports (available in step3 validation reports)
+  const pillarScores = {};
+  if (reports.validation && reports.validation.pillar_summary) {
+    const ps = reports.validation.pillar_summary.pillar_scores || {};
+    Object.keys(PILLAR_INFO).forEach(key => {
+      if (ps[key] !== undefined) {
+        pillarScores[key] = ps[key];
+      }
+    });
+  }
+
   return (
     <div style={{ marginBottom: 14 }}>
       <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--muted)', marginBottom: 8, flexWrap: 'wrap' }}>
@@ -108,6 +154,22 @@ export default function StepGateBar({ step }) {
             onClick={() => openReports && openReports(step)}
           />
         ))}
+
+        {/* Pillar scores for Step 3 */}
+        {step === 'step3' && Object.keys(pillarScores).length > 0 && (
+          <>
+            <span style={{ fontSize: 11, color: 'var(--accent-2)', fontWeight: 600, marginRight: 8 }}>Validation Pillars:</span>
+            {Object.entries(pillarScores).map(([pillarId, score]) => (
+              <PillarBadge
+                key={pillarId}
+                pillar={{ id: pillarId }}
+                score={score}
+                onClick={() => openReports && openReports(step)}
+              />
+            ))}
+          </>
+        )}
+
         <span className="muted" style={{ fontSize: 11, marginLeft: 'auto' }}>
           {source === 'pipeline'
             ? 'Per-subject gate from /api/pipeline/subject-status'

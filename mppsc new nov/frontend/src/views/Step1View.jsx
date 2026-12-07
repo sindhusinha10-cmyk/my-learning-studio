@@ -4,7 +4,7 @@ import {
   Hammer, Download, ArrowRight, Search, ChevronRight, X,
   ChevronDown, FolderOpen, FileText, AlertCircle, Trash2,
   Edit3, Eye, Layers, ClipboardList, FlaskConical, ShieldCheck,
-  MinusCircle, Info
+  MinusCircle, Info, Brain, Zap, BookOpen
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
@@ -13,6 +13,7 @@ import { subjectFromPath } from '../lib/subjects.js';
 const STEP_STAGES = [
   { key: 'build', label: 'Build TOC & Skeleton', desc: 'Extract book TOCs and map to syllabus skeleton' },
   { key: 'merge', label: 'Merge TOC', desc: 'Consolidate per-book TOCs into unified skeleton' },
+  { key: 'research', label: 'Independent Research', desc: 'Current affairs, exam trends & missing subtopics scan' },
   { key: 'validate', label: 'Validate & Test', desc: 'Run deterministic validation and unit tests' },
   { key: 'accept', label: 'Owner Freeze TOC', desc: 'Explicit Owner acceptance (M4 gate)' },
 ];
@@ -115,6 +116,8 @@ export default function Step1View() {
   const [acceptedBy, setAcceptedBy] = useState('Owner');
   const [validation, setValidation] = useState(null);
   const [testing, setTesting] = useState(null);
+  const [research, setResearch] = useState(null);
+  const [researching, setResearching] = useState(false);
   const [validating, setValidating] = useState(false);
   const [testingStep1, setTestingStep1] = useState(false);
   const [nodeSearch, setNodeSearch] = useState('');
@@ -153,6 +156,11 @@ export default function Step1View() {
   const coverage = data?.coverage || {};
   const packetFiles = data?.export?.files || [];
   const availableModels = aiInfo?.models?.models || [];
+  const researchReport = data?.independent_research || research;
+  const currentAffairsSlots = researchReport?.current_affairs_slots || [];
+  const examTrendSlots = researchReport?.exam_trend_slots || [];
+  const missingSubtopicSlots = researchReport?.missing_subtopic_slots || [];
+  const totalResearchSlots = researchReport?.total_slots_added || 0;
 
   const filteredNodes = useMemo(() => {
     const q = nodeSearch.trim().toLowerCase();
@@ -211,6 +219,30 @@ export default function Step1View() {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const runResearch = async () => {
+    setResearching(true);
+    setBanner(null);
+    if (ctx?.setAiStatus) {
+      ctx.setAiStatus({
+        status: 'running',
+        model: 'Independent Researcher',
+        task: 'Scanning current affairs, exam trends & missing subtopics...',
+      });
+    }
+    try {
+      const subjectParam = selectedSubject ? `?subject=${selectedSubject}` : '';
+      const report = await api.post(`/api/step1/research${subjectParam}`, {});
+      setResearch(report);
+      setBanner({ type: report.ok ? 'ok' : 'warn', text: `Independent Research ${report.ok ? 'completed' : 'failed'} (${report.total_slots_added || 0} slots added).` });
+      await load();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setResearching(false);
+      if (ctx?.setAiStatus) ctx.setAiStatus({ status: 'idle', model: '', task: '' });
     }
   };
 
@@ -284,7 +316,7 @@ export default function Step1View() {
     }
   };
 
-  const currentStageIndex = isAccepted ? 3 : (validation?.ok && testing?.ok ? 3 : (data?.has_skeleton ? (data?.toc?.consolidated_id ? 2 : 1) : 0));
+  const currentStageIndex = isAccepted ? 4 : (validation?.ok && testing?.ok ? 4 : (research?.ok ? 3 : (data?.has_skeleton ? (data?.toc?.consolidated_id ? 2 : 1) : 0)));
 
   return (
     <section style={{ fontFamily: 'inherit' }}>
@@ -354,6 +386,9 @@ export default function Step1View() {
           <button type="button" className={`btn ${currentStageIndex === 1 ? 'btn-primary' : ''}`} onClick={merge} disabled={loading || nodes.length === 0} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <GitMerge size={14} /> Merge TOC
           </button>
+          <button type="button" className={`btn ${currentStageIndex === 2 ? 'btn-primary' : ''}`} onClick={runResearch} disabled={researching || !data?.toc?.consolidated_id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Brain size={14} /> Independent Research
+          </button>
           <button type="button" className="btn" onClick={() => setShowOptions(!showOptions)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
             <ChevronDown size={14} /> Options
           </button>
@@ -420,6 +455,80 @@ export default function Step1View() {
         </div>
       )}
 
+      {/* Independent Research Results */}
+      {(researchReport && totalResearchSlots > 0) && (
+        <div className="card" style={{ padding: 16, marginBottom: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Brain size={20} style={{ color: 'var(--accent)' }} />
+              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Independent Researcher Pass Results</h3>
+            </div>
+            <span className="badge badge-ok">{totalResearchSlots} slots added</span>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 12 }}>
+            Subject: {researchReport.subject || 'Unknown'} \u00B7 TOC Rows: {researchReport.toc_rows || 0} \u00B7 Skeleton Nodes: {researchReport.skeleton_nodes || 0} \u00B7 Generated: {researchReport.generated_at || 'N/A'}
+          </div>
+          <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
+            {currentAffairsSlots.length > 0 && (
+              <div style={{ padding: 12, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--success)' }}>
+                  <Zap size={14} /> Current Affairs Slots ({currentAffairsSlots.length})
+                </div>
+                <div style={{ display: 'grid', gap: 6, maxHeight: 200, overflow: 'auto' }}>
+                  {currentAffairsSlots.map((slot, i) => (
+                    <div key={i} style={{ padding: 8, background: 'var(--surface)', borderRadius: 6, fontSize: 11, borderLeft: '3px solid var(--success)' }}>
+                      <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.topic}</div>
+                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{slot.domain} \u00B7 {slot.source_type} \u00B7 {slot.date_identified} \u00B7 {slot.exam_relevance}</div>
+                      <ul style={{ margin: 0, paddingLeft: 16, fontSize: 10 }}>
+                        {slot.subtopics?.map((st, si) => <li key={si}>{st}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {examTrendSlots.length > 0 && (
+              <div style={{ padding: 12, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--info)' }}>
+                  <BookOpen size={14} /> Exam Trend Slots ({examTrendSlots.length})
+                </div>
+                <div style={{ display: 'grid', gap: 6, maxHeight: 200, overflow: 'auto' }}>
+                  {examTrendSlots.map((slot, i) => (
+                    <div key={i} style={{ padding: 8, background: 'var(--surface)', borderRadius: 6, fontSize: 11, borderLeft: '3px solid var(--info)' }}>
+                      <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.topic}</div>
+                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{slot.domain} \u00B7 {slot.source_type} \u00B7 {slot.date_identified} \u00B7 {slot.exam_relevance}</div>
+                      <ul style={{ margin: 0, paddingLeft: 16, fontSize: 10 }}>
+                        {slot.subtopics?.map((st, si) => <li key={si}>{st}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {missingSubtopicSlots.length > 0 && (
+              <div style={{ padding: 12, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--warning)' }}>
+                  <AlertTriangle size={14} /> Missing Subtopic Slots ({missingSubtopicSlots.length})
+                </div>
+                <div style={{ display: 'grid', gap: 6, maxHeight: 200, overflow: 'auto' }}>
+                  {missingSubtopicSlots.map((slot, i) => (
+                    <div key={i} style={{ padding: 8, background: 'var(--surface)', borderRadius: 6, fontSize: 11, borderLeft: '3px solid var(--warning)' }}>
+                      <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.canonical_topic}</div>
+                      <div style={{ color: 'var(--muted)', fontSize: 10 }}>{slot.reason} \u00B7 Level: {slot.canonical_level} \u00B7 Identified: {slot.date_identified}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+          {researchReport.owner_gate_note && (
+            <div style={{ marginTop: 12, padding: 10, background: 'var(--warning)', color: 'var(--warning-foreground)', borderRadius: 6, fontSize: 11, fontStyle: 'italic' }}>
+              {researchReport.owner_gate_note}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* 3-Tab Content Area */}
       <div className="card" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
         {/* Tab Navigation */}
@@ -427,6 +536,7 @@ export default function Step1View() {
           {[
             { key: 'toc', label: 'Syllabus & Book TOC Tree', icon: Layers },
             { key: 'blockers', label: `Blockers & Gaps (${p0Blockers.length + gaps.length})`, icon: AlertCircle },
+            { key: 'research', label: `Independent Research (${totalResearchSlots})`, icon: Brain },
             { key: 'checklist', label: 'Checklist (C1-01 to C1-12) & QA', icon: ClipboardList },
           ].map((tab) => (
             <button
@@ -568,7 +678,103 @@ export default function Step1View() {
             </div>
           )}
 
-          {/* Tab 3: Checklist & QA Reports */}
+          {/* Tab 3: Independent Research Details */}
+          {activeTab === 'research' && (
+            <div>
+              {researchReport && totalResearchSlots > 0 ? (
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
+                    <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Independent Researcher Pass Details</h3>
+                    <span className="badge badge-ok">{totalResearchSlots} total slots</span>
+                  </div>
+                  <div style={{ marginBottom: 16, padding: 12, background: 'var(--card)', borderRadius: 8, border: '1px solid var(--border)' }}>
+                    <div style={{ fontWeight: 600, fontSize: 12, marginBottom: 8 }}>Research Summary</div>
+                    <div style={{ display: 'grid', gap: 4, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', fontSize: 11 }}>
+                      <div><strong>Subject:</strong> {researchReport.subject || 'Unknown'}</div>
+                      <div><strong>TOC Rows Inspected:</strong> {researchReport.toc_rows || 0}</div>
+                      <div><strong>Skeleton Nodes Inspected:</strong> {researchReport.skeleton_nodes || 0}</div>
+                      <div><strong>Research Domains:</strong> {researchReport.research_domains?.join(', ') || 'N/A'}</div>
+                      <div><strong>Generated:</strong> {researchReport.generated_at || 'N/A'}</div>
+                      <div><strong>Status:</strong> {researchReport.ok ? 'COMPLETED' : 'FAILED'}</div>
+                    </div>
+                  </div>
+                  {currentAffairsSlots.length > 0 && (
+                    <div style={{ marginBottom: 16 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--success)' }}>
+                        <Zap size={14} /> Current Affairs Slots ({currentAffairsSlots.length})
+                      </div>
+                      <div style={{ display: 'grid', gap: 8 }}>
+                        {currentAffairsSlots.map((slot, i) => (
+                          <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--success)', fontSize: 12 }}>
+                            <div style={{ fontWeight: 600, marginBottom: 6 }}>{slot.topic}</div>
+                            <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 6 }}>
+                              Domain: {slot.domain} \u00B7 Source: {slot.source_type} \u00B7 Date: {slot.date_identified} \u00B7 Relevance: {slot.exam_relevance}
+                            </div>
+                            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11 }}>
+                              {slot.subtopics?.map((st, si) => <li key={si} style={{ marginBottom: 2 }}>{st}</li>)}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {examTrendSlots.length > 0 && (
+                    <div style={{ marginBottom: 16 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--info)' }}>
+                        <BookOpen size={14} /> Exam Trend Slots ({examTrendSlots.length})
+                      </div>
+                      <div style={{ display: 'grid', gap: 8 }}>
+                        {examTrendSlots.map((slot, i) => (
+                          <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--info)', fontSize: 12 }}>
+                            <div style={{ fontWeight: 600, marginBottom: 6 }}>{slot.topic}</div>
+                            <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 6 }}>
+                              Domain: {slot.domain} \u00B7 Source: {slot.source_type} \u00B7 Date: {slot.date_identified} \u00B7 Relevance: {slot.exam_relevance}
+                            </div>
+                            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11 }}>
+                              {slot.subtopics?.map((st, si) => <li key={si} style={{ marginBottom: 2 }}>{st}</li>)}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {missingSubtopicSlots.length > 0 && (
+                    <div style={{ marginBottom: 16 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--warning)' }}>
+                        <AlertTriangle size={14} /> Missing Subtopic Slots ({missingSubtopicSlots.length})
+                      </div>
+                      <div style={{ display: 'grid', gap: 8 }}>
+                        {missingSubtopicSlots.map((slot, i) => (
+                          <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--warning)', fontSize: 12 }}>
+                            <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.canonical_topic}</div>
+                            <div style={{ color: 'var(--muted)', fontSize: 10 }}>
+                              Reason: {slot.reason} \u00B7 Canonical Level: {slot.canonical_level} \u00B7 Canonical ID: {slot.canonical_id} \u00B7 Identified: {slot.date_identified}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {researchReport.owner_gate_note && (
+                    <div style={{ padding: 12, background: 'var(--warning)', color: 'var(--warning-foreground)', borderRadius: 8, fontSize: 11, fontStyle: 'italic' }}>
+                      {researchReport.owner_gate_note}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)' }}>
+                  <Brain size={48} style={{ marginBottom: 12, color: 'var(--accent)' }} />
+                  <div style={{ fontWeight: 600, marginBottom: 4 }}>No Independent Research Run Yet</div>
+                  <div style={{ fontSize: 12, marginBottom: 16 }}>Click \u201CIndependent Research\u201D in the workflow to scan for current affairs, exam trends, and missing subtopics.</div>
+                  <button type="button" className="btn btn-primary" onClick={runResearch} disabled={researching || !data?.toc?.consolidated_id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <Brain size={14} /> Run Independent Research
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Tab 4: Checklist & QA Reports */}
           {activeTab === 'checklist' && (
             <div>
               {/* C1 Checklist */}

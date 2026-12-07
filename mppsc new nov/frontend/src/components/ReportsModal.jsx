@@ -1,7 +1,16 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { X, FileCheck2, RefreshCw, Download, CheckCircle, AlertTriangle } from 'lucide-react';
+import { X, FileCheck2, RefreshCw, Download, CheckCircle, AlertTriangle, ListChecks, AlertCircle, BarChart2, ShieldCheck, ClipboardList, TrendingUp } from 'lucide-react';
 import { api } from '../lib/api.js';
 import { subjectLabel } from '../lib/subjects.js';
+
+const PILLAR_INFO = {
+  pillar1: { name: 'Data & Fact Checker (MPPSC/UPSC/State PSC)', short: 'Data/Fact', icon: ShieldCheck },
+  pillar2: { name: 'All-Books Coverage Checker', short: 'Books Cov', icon: ClipboardList },
+  pillar3: { name: 'Current Affairs & Subtopic Coverage', short: 'Curr Affairs', icon: TrendingUp },
+  pillar4: { name: 'Storytelling & Teaching-Style Checker', short: 'Story/Style', icon: BarChart2 },
+  pillar5: { name: 'Independent SVG & Image Validation', short: 'SVG/Image', icon: BarChart2 },
+  pillar6: { name: 'Technical, Zero-Dash & Print/Accessibility', short: 'Tech/Print', icon: AlertCircle },
+};
 
 export default function ReportsModal({ open, onClose, initialStep, subject }) {
   const [reports, setReports] = useState([]);
@@ -49,6 +58,70 @@ export default function ReportsModal({ open, onClose, initialStep, subject }) {
     a.download = `${id}.json`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const renderPillarDetails = (data) => {
+    if (!data?.pillar_summary?.pillar_scores) return null;
+
+    const scores = data.pillar_summary.pillar_scores;
+    const details = data.pillar_summary.pillar_details || {};
+    const allPass = data.pillar_summary.all_pillars_ok;
+    const minScore = data.pillar_summary.min_pillar_score;
+
+    return (
+      <div style={{ flex: 1, overflow: 'auto', padding: '8px 0' }}>
+        <div style={{ marginBottom: 12 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <h4 style={{ margin: 0, fontSize: 14 }}>
+              <ListChecks size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />Six Validation Pillars
+            </h4>
+            <span className={`badge ${allPass ? 'badge-ok' : 'badge-danger'}`}>
+              {allPass ? 'ALL PASSED' : 'FAILED'} (Min: {minScore.toFixed(1)}%)
+            </span>
+          </div>
+          <div className="muted" style={{ fontSize: 11 }}>Each pillar requires ≥90% to pass. Mandatory redo loop triggers on failure.</div>
+        </div>
+        <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+          {Object.entries(scores).map(([pillar, score]) => {
+            const info = PILLAR_INFO[pillar] || { name: pillar, short: pillar, icon: BarChart2 };
+            const Icon = info.icon;
+            const pct = typeof score === 'number' ? score : 0;
+            const isPass = pct >= 90;
+            const pillarDetail = details[pillar] || {};
+            const componentChecks = pillarDetail.component_checks || {};
+            const failedChecks = Object.entries(componentChecks)
+              .filter(([, v]) => v === false)
+              .map(([k]) => k);
+
+            return (
+              <div key={pillar} style={{ padding: 12, borderLeft: `4px solid ${isPass ? 'var(--success)' : 'var(--danger)'}`, background: isPass ? 'rgba(34,197,94,0.05)' : 'rgba(239,68,68,0.05)', borderRadius: '0 8px 8px 0', border: '1px solid var(--border)', borderLeftWidth: 4 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Icon size={14} style={{ color: isPass ? 'var(--success)' : 'var(--danger)' }} />
+                    <span style={{ fontWeight: 600, fontSize: 13 }}>{info.name}</span>
+                  </div>
+                  <span className={`badge ${isPass ? 'badge-ok' : 'badge-danger'}`}>
+                    {isPass ? <CheckCircle size={10} style={{ display: 'inline', marginRight: 3 }} /> : <AlertCircle size={10} style={{ display: 'inline', marginRight: 3 }} />}
+                    {pct.toFixed(1)}%
+                  </span>
+                </div>
+                {failedChecks.length > 0 && (
+                  <div style={{ fontSize: 11, color: 'var(--danger)', marginBottom: 6 }}>
+                    <strong>Failed checks:</strong>
+                    <ul style={{ margin: '4px 0 0', paddingLeft: 16 }}>
+                      {failedChecks.map((d, i) => <li key={i}>{d}</li>)}
+                    </ul>
+                  </div>
+                )}
+                {failedChecks.length === 0 && (
+                  <div className="muted" style={{ fontSize: 11 }}>All component checks passed.</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
   };
 
   if (!open) return null;
@@ -183,9 +256,57 @@ export default function ReportsModal({ open, onClose, initialStep, subject }) {
                   </button>
                 </div>
               </div>
-              <pre style={{ flex: 1, overflow: 'auto', margin: '8px 0 0', fontSize: 11, lineHeight: 1.45 }}>
-                {JSON.stringify(selected.data, null, 2)}
-              </pre>
+              {selected.step === 'step5' && selected.kind === 'final_review' && selected.data?.pillars ? (
+                <div style={{ flex: 1, overflow: 'auto', padding: '8px 0' }}>
+                  <div style={{ marginBottom: 12 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                      <h4 style={{ margin: 0, fontSize: 14 }}><ListChecks size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />Final Independent Validation Review</h4>
+                      <span className={`badge ${selected.data.overall?.ok ? 'badge-ok' : 'badge-danger'}`}>
+                        {selected.data.overall?.ok ? 'PASSED' : 'FAILED'} (Score: {selected.data.overall?.score}%)
+                      </span>
+                    </div>
+                    <div className="muted" style={{ fontSize: 11 }}>Book SHA-256: {selected.data.book_sha256?.slice(0, 16)}... &middot; Reviewed: {selected.data.reviewed_at}</div>
+                  </div>
+                  <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+                    {Object.entries(selected.data.pillars).map(([pillar, result]) => (
+                      <div key={pillar} style={{ padding: 12, borderLeft: `4px solid ${result.ok ? 'var(--success)' : 'var(--danger)'}` }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                          <span style={{ fontWeight: 600, fontSize: 13, textTransform: 'capitalize' }}>{pillar.replace(/_/g, ' ')}</span>
+                          <span className={`badge ${result.ok ? 'badge-ok' : 'badge-danger'}`}>
+                            {result.ok ? <CheckCircle size={10} style={{ display: 'inline', marginRight: 3 }} /> : <AlertCircle size={10} style={{ display: 'inline', marginRight: 3 }} />}
+                            {result.ok ? 'PASS' : 'FAIL'} ({result.score}%)
+                          </span>
+                        </div>
+                        {result.defects.length > 0 && (
+                          <div style={{ fontSize: 11, color: 'var(--danger)', marginBottom: 6 }}>
+                            <strong>Defects:</strong>
+                            <ul style={{ margin: '4px 0 0', paddingLeft: 16 }}>
+                              {result.defects.map((d, i) => <li key={i}>{d}</li>)}
+                            </ul>
+                          </div>
+                        )}
+                        {result.suggestions.length > 0 && (
+                          <div style={{ fontSize: 11, color: 'var(--warning)' }}>
+                            <strong>Suggestions:</strong>
+                            <ul style={{ margin: '4px 0 0', paddingLeft: 16 }}>
+                              {result.suggestions.map((s, i) => <li key={i}>{s}</li>)}
+                            </ul>
+                          </div>
+                        )}
+                        {result.defects.length === 0 && result.suggestions.length === 0 && (
+                          <div className="muted" style={{ fontSize: 11 }}>No defects or suggestions.</div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : selected.step === 'step3' && selected.data?.pillar_summary ? (
+                renderPillarDetails(selected.data)
+              ) : (
+                <pre style={{ flex: 1, overflow: 'auto', margin: '8px 0 0', fontSize: 11, lineHeight: 1.45 }}>
+                  {JSON.stringify(selected.data, null, 2)}
+                </pre>
+              )}
             </div>
           )}
         </div>

@@ -3533,6 +3533,204 @@ def build_handler(store):
                     save_report(RUNTIME, 'step3', 'check', payload)
                     write_artifact_pillar('step3', 'validation', payload, None, data.get('subject'))
                     return self.output(200, payload)
+                if self.path == '/api/step3/run-pillars':
+                    # POST /api/step3/run-pillars - Run all six validation pillars for a subject
+                    _, run_all_mod = _get_step3_modules()
+                    if run_all_mod is None:
+                        return self.output(503, {'error': 'Step 3 checkers unavailable'})
+                    run_all_fn = getattr(run_all_mod, 'run_all_checkers', run_all_mod)
+                    
+                    subject_slug = data.get('subject_slug') or 'modern-history'
+                    # Load Step 1 TOC for current affairs subtopic check
+                    step1_toc = None
+                    toc_path = PROJECT / 'runtime' / 'step1' / 'toc.json'
+                    if toc_path.is_file():
+                        try:
+                            step1_toc = json.loads(toc_path.read_text(encoding='utf-8'))
+                        except Exception:
+                            pass
+                    
+                    # Load PDF proof path
+                    pdf_path = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
+                    
+                    # Test directories
+                    test_dirs = [
+                        PROJECT / 'tests',
+                        PROJECT / 'test',
+                        PROJECT / 'step3' / 'checkers',
+                    ]
+                    
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    all_html = [f for f in sorted(chapters_dir.glob('*.html')) if not f.name.endswith('.exam_companion.html')] if chapters_dir.is_dir() else []
+                    real_html = [f for f in all_html if f.name.lower() != 'sample_chapter.html' and not f.name.lower().startswith('test-')]
+                    html_files = real_html if real_html else all_html
+                    
+                    if not html_files:
+                        return self.output(400, {'error': 'No Step 3 chapter HTML files found. Generate chapters first.'})
+                    
+                    all_pillar_scores = {}
+                    all_pillar_details = {}
+                    all_pass = True
+                    min_score = 100.0
+                    
+                    for hf in html_files:
+                        chapter_data = {'chapter_id': hf.stem, 'title': hf.stem, 'sections': [{'type': 'text', 'content': hf.read_text(encoding='utf-8', errors='replace')}]}
+                        ch_html = hf.read_text(encoding='utf-8', errors='replace')
+                        res = run_all_fn(
+                            chapter_data=chapter_data,
+                            chapter_html=ch_html,
+                            runtime_dir=PROJECT / 'runtime',
+                            subject_slug=subject_slug,
+                            project_root=PROJECT,
+                            step1_toc=step1_toc,
+                            pdf_path=pdf_path,
+                            test_dirs=test_dirs,
+                        )
+                        pillar_summary = res.get('pillar_summary', {})
+                        for pillar, score in pillar_summary.get('pillar_scores', {}).items():
+                            if pillar not in all_pillar_scores:
+                                all_pillar_scores[pillar] = []
+                            all_pillar_scores[pillar].append(score)
+                        for pillar, detail in pillar_summary.get('pillar_details', {}).items():
+                            if pillar not in all_pillar_details:
+                                all_pillar_details[pillar] = detail
+                        
+                        if not pillar_summary.get('all_pillars_ok', False):
+                            all_pass = False
+                        ms = pillar_summary.get('min_pillar_score', 0)
+                        if ms < min_score:
+                            min_score = ms
+                    
+                    # Average scores across chapters
+                    avg_pillar_scores = {p: round(sum(s) / len(s), 1) for p, s in all_pillar_scores.items()}
+                    
+                    payload = {
+                        'ok': all_pass,
+                        'pillar_summary': {
+                            'all_pillars_ok': all_pass,
+                            'pillar_scores': avg_pillar_scores,
+                            'pillar_details': all_pillar_details,
+                            'min_pillar_score': min_score,
+                            'pillars_passed': sum(1 for s in avg_pillar_scores.values() if s >= 90),
+                            'pillars_total': len(avg_pillar_scores),
+                        },
+                    }
+                    atomic_json(PROJECT / 'runtime' / 'step3' / 'pillar_results.json', payload)
+                    save_report(RUNTIME, 'step3', 'pillars', payload)
+                    return self.output(200, payload)
+                if self.path == '/api/step3/validate-subject':
+                    # POST /api/step3/validate-subject - Run validation for a subject (deterministic)
+                    subject_slug = data.get('subject_slug') or 'modern-history'
+                    mode = str(data.get('mode') or 'deterministic').lower()
+                    
+                    # Run the pillar checks
+                    _, run_all_mod = _get_step3_modules()
+                    if run_all_mod is None:
+                        return self.output(503, {'error': 'Step 3 checkers unavailable'})
+                    run_all_fn = getattr(run_all_mod, 'run_all_checkers', run_all_mod)
+                    
+                    # Load Step 1 TOC
+                    step1_toc = None
+                    toc_path = PROJECT / 'runtime' / 'step1' / 'toc.json'
+                    if toc_path.is_file():
+                        try:
+                            step1_toc = json.loads(toc_path.read_text(encoding='utf-8'))
+                        except Exception:
+                            pass
+                    
+                    pdf_path = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
+                    test_dirs = [PROJECT / 'tests', PROJECT / 'test', PROJECT / 'step3' / 'checkers']
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    all_html = [f for f in sorted(chapters_dir.glob('*.html')) if not f.name.endswith('.exam_companion.html')] if chapters_dir.is_dir() else []
+                    real_html = [f for f in all_html if f.name.lower() != 'sample_chapter.html' and not f.name.lower().startswith('test-')]
+                    html_files = real_html if real_html else all_html
+                    
+                    if not html_files:
+                        return self.output(400, {'error': 'No Step 3 chapter HTML files found. Generate chapters first.'})
+                    
+                    all_reports = []
+                    for hf in html_files:
+                        chapter_data = {'chapter_id': hf.stem, 'title': hf.stem, 'sections': [{'type': 'text', 'content': hf.read_text(encoding='utf-8', errors='replace')}]}
+                        ch_html = hf.read_text(encoding='utf-8', errors='replace')
+                        res = run_all_fn(
+                            chapter_data=chapter_data,
+                            chapter_html=ch_html,
+                            runtime_dir=PROJECT / 'runtime',
+                            subject_slug=subject_slug,
+                            project_root=PROJECT,
+                            step1_toc=step1_toc,
+                            pdf_path=pdf_path,
+                            test_dirs=test_dirs,
+                        )
+                        res['chapter_id'] = hf.stem
+                        all_reports.append(res)
+                    
+                    # Merge checkers
+                    merged = {}
+                    for r in all_reports:
+                        for c in r.get('checkers', []):
+                            cname = c.get('name')
+                            prev = merged.get(cname)
+                            if prev is None or (prev.get('ok') and not c.get('ok')):
+                                merged[cname] = dict(c)
+                    
+                    payload = {
+                        'ok': all(r.get('ok') for r in all_reports) and all(c.get('ok') for c in merged.values()),
+                        'checkers': list(merged.values()),
+                        'chapters': all_reports,
+                        'pillar_summary': all_reports[0].get('pillar_summary', {}) if all_reports else {},
+                    }
+                    atomic_json(PROJECT / 'runtime' / 'step3' / 'checker_results.json', payload)
+                    save_report(RUNTIME, 'step3', 'check', payload)
+                    write_artifact_pillar('step3', 'validation', payload, None, subject_slug)
+                    return self.output(200, payload)
+                if self.path == '/api/step3/test-subject':
+                    # POST /api/step3/test-subject - Run testing for a subject
+                    subject_slug = data.get('subject_slug') or 'modern-history'
+                    
+                    # Run deterministic testing using the same checkers
+                    _, run_all_mod = _get_step3_modules()
+                    if run_all_mod is None:
+                        return self.output(503, {'error': 'Step 3 checkers unavailable'})
+                    run_all_fn = getattr(run_all_mod, 'run_all_checkers', run_all_mod)
+                    
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    all_html = [f for f in sorted(chapters_dir.glob('*.html')) if not f.name.endswith('.exam_companion.html')] if chapters_dir.is_dir() else []
+                    real_html = [f for f in all_html if f.name.lower() != 'sample_chapter.html' and not f.name.lower().startswith('test-')]
+                    html_files = real_html if real_html else all_html
+                    
+                    if not html_files:
+                        return self.output(400, {'error': 'No Step 3 chapter HTML files found. Generate chapters first.'})
+                    
+                    tests = []
+                    for hf in html_files:
+                        chapter_data = {'chapter_id': hf.stem, 'title': hf.stem, 'sections': [{'type': 'text', 'content': hf.read_text(encoding='utf-8', errors='replace')}]}
+                        ch_html = hf.read_text(encoding='utf-8', errors='replace')
+                        res = run_all_fn(
+                            chapter_data=chapter_data,
+                            chapter_html=ch_html,
+                            runtime_dir=PROJECT / 'runtime',
+                            subject_slug=subject_slug,
+                            project_root=PROJECT,
+                        )
+                        for c in res.get('checkers', []):
+                            tests.append({
+                                'file': hf.stem + ':' + c.get('name', ''),
+                                'ok': c.get('ok', False),
+                                'details': c.get('failures', c.get('details', [])),
+                            })
+                    
+                    passed = sum(1 for t in tests if t['ok'])
+                    total = len(tests)
+                    payload = {
+                        'ok': passed == total and total > 0,
+                        'tests': tests,
+                        'counts': {'passed': passed, 'failed': total - passed, 'total': total},
+                    }
+                    atomic_json(PROJECT / 'runtime' / 'step3' / 'test_results.json', payload)
+                    save_report(RUNTIME, 'step3', 'test', payload)
+                    write_artifact_pillar('step3', 'testing', payload, None, subject_slug)
+                    return self.output(200, payload)
                 if self.path == '/api/step3/critique':
                     # POST /api/step3/critique - Non-author model critique of generated chapters
                     writer_mod, _ = _get_step3_modules()

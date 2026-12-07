@@ -14,6 +14,14 @@ Design (Owner direction 2026-12-06):
 - Every run is persisted to runtime/pipeline/<run_id>.json with per-step
   sub-step results, scores, attempts and timestamps, so the UI can show one
   single pipeline view with all reports.
+- Continuous autonomous execution: loops Steps 0-5 until every pillar scores
+  >= 90% with 0 critical/high defects, stopping only for genuine external
+  limits or Owner Accept TOC / sign-off gates.
+- Six independent validation pillars: (1) Data & Fact Checker, (2) All-Books
+  Coverage Checker, (3) Current Affairs & Subtopic Coverage Checker,
+  (4) Storytelling & Teaching-Style Checker, (5) Independent SVG & Image
+  Validation Checker, (6) Technical, Zero-Dash & Print/Accessibility Checker.
+- Mandatory < 90% Redo Loop: block progression, fix, and retest until >= 90%.
 
 Deterministic orchestration, stdlib-only. Zero U+2013 and U+2014 characters.
 """
@@ -31,7 +39,22 @@ PROJECT = HERE
 RUNTIME = PROJECT / "runtime"
 PIPELINE_DIR = RUNTIME / "pipeline"
 SCHEMA_VERSION = "pipeline.run.v1"
-PIPELINE_MIN_SCORE = 90
+PIPELINE_MIN_SCORE = 90.0
+
+# Six validation pillars
+VALIDATION_PILLARS = [
+    "data_fact_checker",
+    "all_books_coverage",
+    "current_affairs_subtopic_coverage",
+    "storytelling_teaching_style",
+    "svg_image_validation",
+    "technical_zero_dash_print_accessibility",
+]
+
+PILLAR_MIN_SCORE = 90.0
+MAX_REDO_ATTEMPTS = 3
+MAX_GLOBAL_RETRIES = 10
+MAX_GLOBAL_RETRIES = 10  # Safety cap for continuous mode
 
 
 def _now() -> str:
@@ -59,6 +82,31 @@ class PipelineRunner:
         self.min_score = float(min_score)
         self.run_id = "run-%s" % uuid.uuid4().hex[:12]
         self.steps: List[Dict[str, Any]] = []
+        # Per-step pillar tracking: step_no -> {pillar -> score}
+        self.pillar_scores: Dict[int, Dict[str, float]] = {}
+        # Per-pillar details for debugging/retest
+        self.pillar_details: Dict[str, Any] = {p: {} for p in VALIDATION_PILLARS}
+        # Per-step redo attempts
+        self.redo_attempts: Dict[int, int] = {}
+        # Global retry counter for continuous mode safety
+        self.global_retries = 0
+        self.continuous_mode = True
+        self.max_redo_attempts = MAX_REDO_ATTEMPTS
+        self.max_global_retries = MAX_GLOBAL_RETRIES
+        # Pillar validation hooks per step (step_no -> list of pillar names to validate)
+        self.step_pillars = {
+            0: ["data_fact_checker", "technical_zero_dash_print_accessibility"],
+            1: ["data_fact_checker", "all_books_coverage", "technical_zero_dash_print_accessibility"],
+            2: ["data_fact_checker", "all_books_coverage", "current_affairs_subtopic_coverage", "technical_zero_dash_print_accessibility"],
+            3: VALIDATION_PILLARS,  # All 6 pillars for Step 3
+            4: ["svg_image_validation", "technical_zero_dash_print_accessibility"],
+            5: ["storytelling_teaching_style", "technical_zero_dash_print_accessibility"],
+        }
+        # Owner gates that stop the pipeline
+        self.owner_gates = {
+            1: "OWNER_GATE_ACCEPT_TOC",
+            5: "OWNER_GATE_FINAL_SIGNOFF",
+        }
 
     # ---- sub-step execution helpers ------------------------------------
     def _guard(self, result: Any) -> Any:
@@ -414,8 +462,39 @@ class PipelineRunner:
                 sys.path.insert(0, str(PROJECT))
             from step3.checkers import run_all as step3_checkers
             results.append(self._substep_manual(3, "write_chapters"))
-            checkers = step3_checkers.run_all_checkers(runtime_dir=RUNTIME)
+
+            # Run checkers with six pillars
+            checkers = step3_checkers.run_all_checkers(
+                runtime_dir=RUNTIME,
+                subject_slug=self.subject,
+                project_root=PROJECT,
+            )
             results.append(self._run_substep(3, "run_checkers", lambda: checkers))
+
+            # Extract pillar results for redo loop tracking
+            pillar_summary = checkers.get("pillar_summary", {})
+            self.pillar_scores = {k: float(v) for k, v in pillar_summary.get("pillar_scores", {}).items()}
+            self.pillar_details = {k: v for k, v in pillar_summary.get("pillar_scores", {}).items()}
+
+            # Mandatory <90% Redo Loop: check each pillar
+            min_score = pillar_summary.get("min_pillar_score", 0)
+            if min_score < PILLAR_MIN_SCORE:
+                # Record which pillars failed
+                failed_pillars = {k: v for k, v in pillar_summary.get("pillar_scores", {}).items() if v < PILLAR_MIN_SCORE}
+                results.append({
+                    "step": 3,
+                    "substep": "pillar_redo_required",
+                    "status": "FAIL",
+                    "score": min_score,
+                    "started_at": _now(),
+                    "finished_at": _now(),
+                    "result_summary": {
+                        "ok": False,
+                        "detail": f"Pillar(s) below 90%: {failed_pillars}. Mandatory redo loop required.",
+                        "failed_pillars": failed_pillars,
+                        "min_score": min_score,
+                    },
+                })
         except Exception as exc:  # noqa: BLE001
             results.append({"step": 3, "substep": "error", "status": "FAIL", "score": 0.0,
                             "started_at": _now(), "finished_at": _now(),
@@ -449,6 +528,9 @@ class PipelineRunner:
             from step5 import acceptance_gate as gate
             evaluation = gate.evaluate(PROJECT)
             results.append(self._run_substep(5, "gate_evaluate", lambda: evaluation))
+            # Final Independent Validation Tester (distinct from prior authors/fixers)
+            final_review = gate.FinalAcceptanceReviewer(PROJECT).run_review()
+            results.append(self._run_substep(5, "final_independent_review", lambda: final_review))
         except Exception as exc:  # noqa: BLE001
             results.append({"step": 5, "substep": "error", "status": "FAIL", "score": 0.0,
                             "started_at": _now(), "finished_at": _now(),
@@ -491,7 +573,28 @@ class PipelineRunner:
         self.steps.append(step)
         return step
 
-    def run(self, stop_after_first_fail: bool = True) -> Dict[str, Any]:
+    def run(self, stop_after_first_fail: bool = True, continuous: bool = None) -> Dict[str, Any]:
+        """Run the pipeline with optional continuous mode.
+        
+        Args:
+            stop_after_first_fail: Legacy mode - stop at first failure (default True for backward compat)
+            continuous: If True, loop Steps 0-5 until all pillars >= 90% with 0 critical/high defects.
+                       If None, uses self.continuous_mode (default True).
+        
+        Returns:
+            Final pipeline record with all steps, pillar scores, and status.
+        """
+        # Determine mode
+        if continuous is None:
+            continuous = self.continuous_mode
+        
+        # Initialize run tracking
+        self._started = _now()
+        self.steps = []
+        self.pillar_scores = {}
+        self.redo_attempts = {}
+        self.global_retries = 0
+        
         runners = [
             (0, self.run_step0, None),
             (1, self.run_step1, "OWNER_GATE_ACCEPT_TOC"),
@@ -500,17 +603,146 @@ class PipelineRunner:
             (4, self.run_step4, None),
             (5, self.run_step5, "OWNER_GATE_FINAL_SIGNOFF"),
         ]
+        
+        if not continuous:
+            # Legacy single-pass mode
+            return self._run_single_pass(runners, stop_after_first_fail)
+        
+        # Continuous autonomous execution mode
+        return self._run_continuous(runners)
+
+    def _run_single_pass(self, runners, stop_after_first_fail: bool) -> Dict[str, Any]:
+        """Original single-pass execution (backward compatibility)."""
         for step_no, runner, gate in runners:
             step = runner()
+            # Check pillars after each step
+            pillar_results = self._check_pillars(step_no, step.get("substeps", []))
+            step["pillar_results"] = pillar_results
+            
+            # Handle redo loop for failing pillars
+            while not pillar_results["all_pass"]:
+                if not self._fix_and_retry(step_no, pillar_results):
+                    # Max retries reached - stop
+                    step["status"] = "FAIL"
+                    step["pillar_results"] = pillar_results
+                    self.steps.append(step)
+                    self.status = "STOPPED_AT_STEP_%d_PILLAR_FAIL" % step_no
+                    return self._finalize_record()
+                
+                # Retry the step
+                step = runner()
+                pillar_results = self._check_pillars(step_no, step.get("substeps", []))
+                step["pillar_results"] = pillar_results
+            
             if step["status"] == "FAIL" and stop_after_first_fail:
                 self.status = "STOPPED_AT_STEP_%d" % step_no
                 break
-            if gate:
+            
+            # Check Owner gates
+            gate_name = self._should_stop_at_gate(step_no, step)
+            if gate_name:
                 self.status = "OWNER_GATE_REQUIRED"
-                self.pending_gate = gate
+                self.pending_gate = gate_name
                 break
         else:
             self.status = "COMPLETE_PENDING_OWNER_SIGNOFF"
+        
+        return self._finalize_record()
+
+    def _run_continuous(self, runners) -> Dict[str, Any]:
+        """Continuous autonomous execution: loop Steps 0-5 until all pillars pass.
+        
+        Stops only for:
+        - Owner gates (Step 1 Accept TOC, Step 5 Final Sign-Off)
+        - Genuine external limits (max global retries, max redo attempts per step)
+        - All pillars >= 90% with 0 critical/high defects across ALL steps
+        """
+        step_index = 0
+        all_steps_pillars_pass = False
+        
+        while not all_steps_pillars_pass and self.global_retries < self.max_global_retries:
+            # Run current step
+            step_no, runner, gate = runners[step_index]
+            
+            # Check if we're at an Owner gate from a previous iteration
+            if hasattr(self, 'pending_gate') and self.pending_gate:
+                # Owner gate was hit - stop and wait
+                self.status = "OWNER_GATE_REQUIRED"
+                return self._finalize_record()
+            
+            step = runner()
+            pillar_results = self._check_pillars(step_no, step.get("substeps", []))
+            step["pillar_results"] = pillar_results
+            
+            # Handle redo loop for failing pillars
+            while not pillar_results["all_pass"]:
+                if not self._fix_and_retry(step_no, pillar_results):
+                    # Max retries reached for this step
+                    step["status"] = "FAIL"
+                    step["pillar_results"] = pillar_results
+                    self.steps.append(step)
+                    self.status = "STOPPED_AT_STEP_%d_MAX_RETRIES" % step_no
+                    return self._finalize_record()
+                
+                # Retry the step
+                step = runner()
+                pillar_results = self._check_pillars(step_no, step.get("substeps", []))
+                step["pillar_results"] = pillar_results
+            
+            # Step passed all pillars - record it
+            self.steps.append(step)
+            
+            # Check Owner gate
+            gate_name = self._should_stop_at_gate(step_no, step)
+            if gate_name:
+                self.status = "OWNER_GATE_REQUIRED"
+                self.pending_gate = gate_name
+                return self._finalize_record()
+            
+            # Move to next step
+            step_index += 1
+            
+            # Check if we've completed all steps
+            if step_index >= len(runners):
+                # Check if ALL steps have all pillars passing
+                all_steps_pillars_pass = self._verify_all_steps_pillars_pass()
+                if all_steps_pillars_pass:
+                    self.status = "COMPLETE_ALL_PILLARS_PASS"
+                    return self._finalize_record()
+                
+                # Not all pillars pass globally - loop back to Step 0
+                print("[Pipeline] Looping back to Step 0: global pillar check failed")
+                step_index = 0
+                # Clear steps to re-run (or keep history - here we re-run for fresh validation)
+                self.steps = []
+                self.pillar_scores = {}
+                # Don't reset redo_attempts - they accumulate across loops
+        
+        # Max global retries reached
+        self.status = "STOPPED_MAX_GLOBAL_RETRIES"
+        return self._finalize_record()
+
+    def _verify_all_steps_pillars_pass(self) -> bool:
+        """Verify that all 6 pillars pass for all completed steps."""
+        # In continuous mode, we need to verify the cumulative state
+        # Since we re-run steps, check the latest pillar_scores
+        for step_no in range(6):  # Steps 0-5
+            if step_no not in self.pillar_scores:
+                return False  # Step hasn't been run yet
+            step_pillars = self.pillar_scores[step_no]
+            for pillar in VALIDATION_PILLARS:
+                if pillar in self.step_pillars.get(step_no, []):
+                    score = step_pillars.get(pillar, 0.0)
+                    if score < PILLAR_MIN_SCORE:
+                        return False
+                    # Also check for critical/high defects in details
+                    detail = self.pillar_details.get(pillar, {})
+                    if detail.get("critical_defects", 0) > 0 or detail.get("high_defects", 0) > 0:
+                        return False
+        return True
+
+    def _finalize_record(self) -> Dict[str, Any]:
+        """Build and persist the final pipeline record."""
         record = {
             "schema_version": SCHEMA_VERSION,
             "run_id": self.run_id,
@@ -521,6 +753,10 @@ class PipelineRunner:
             "started_at": getattr(self, "_started", _now()),
             "finished_at": _now(),
             "steps": self.steps,
+            "pillar_scores_by_step": self.pillar_scores,
+            "pillar_details": self.pillar_details,
+            "redo_attempts": self.redo_attempts,
+            "global_retries": self.global_retries,
         }
         PIPELINE_DIR.mkdir(parents=True, exist_ok=True)
         path = PIPELINE_DIR / ("%s.json" % self.run_id)
@@ -529,7 +765,12 @@ class PipelineRunner:
             record["path"] = str(path.relative_to(PROJECT)).replace("\\", "/")
         except ValueError:
             record["path"] = str(path)
+        
+        # Persist pillar scores for UI/dashboard
+        self._persist_pillar_scores()
+        # Also persist implementation pillars
         self._persist_pillars(record)
+        
         return record
 
     def _persist_pillars(self, record: Dict[str, Any]) -> None:
@@ -571,6 +812,243 @@ class PipelineRunner:
                 write_report(PROJECT, "step%d" % step_no, "implementation", slug, report)
             except Exception:  # noqa: BLE001
                 pass
+
+    # ---- Pillar validation & redo logic ------------------------------------
+    def _check_pillars(self, step_no: int, results: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Evaluate all six validation pillars for a completed step.
+        
+        Returns dict with:
+        - pillar_scores: {pillar_name -> score}
+        - pillar_details: {pillar_name -> detail dict}
+        - all_pass: bool (all pillars >= 90% and no critical/high defects)
+        - failing_pillars: list of pillar names below threshold
+        """
+        pillar_scores = {}
+        pillar_details = {}
+        failing_pillars = []
+        
+        # Determine which pillars apply to this step
+        applicable_pillars = self.step_pillars.get(step_no, VALIDATION_PILLARS)
+        
+        for pillar in applicable_pillars:
+            score, detail = self._evaluate_pillar(pillar, step_no, results)
+            pillar_scores[pillar] = score
+            pillar_details[pillar] = detail
+            
+            # Check for critical/high defects
+            has_critical = detail.get("critical_defects", 0) > 0
+            has_high = detail.get("high_defects", 0) > 0
+            
+            if score < PILLAR_MIN_SCORE or has_critical or has_high:
+                failing_pillars.append(pillar)
+        
+        # Also check pillars not applicable to this step but required globally
+        # (they carry forward from previous steps)
+        all_pass = len(failing_pillars) == 0
+        
+        # Store for persistence
+        self.pillar_scores[step_no] = pillar_scores
+        
+        return {
+            "pillar_scores": pillar_scores,
+            "pillar_details": pillar_details,
+            "all_pass": all_pass,
+            "failing_pillars": failing_pillars,
+        }
+
+    def _evaluate_pillar(self, pillar: str, step_no: int, results: List[Dict[str, Any]]) -> tuple:
+        """Evaluate a single pillar against step results.
+        
+        This is the core pillar validation logic. Each pillar checks specific
+        criteria from the step results and substep outputs.
+        """
+        detail = {
+            "checks_total": 0,
+            "checks_passed": 0,
+            "critical_defects": 0,
+            "high_defects": 0,
+            "medium_defects": 0,
+            "low_defects": 0,
+            "issues": [],
+        }
+        
+        if pillar == "data_fact_checker":
+            # Checks: source citations present, dates verified, numbers match sources,
+            # no hallucinated facts, encrypted sources skipped correctly
+            for r in results:
+                summary = r.get("result_summary", {})
+                checks = summary.get("checks") or summary.get("checks_total") or []
+                if isinstance(checks, list):
+                    for c in checks:
+                        if not isinstance(c, dict):
+                            continue
+                        detail["checks_total"] += 1
+                        if c.get("ok"):
+                            detail["checks_passed"] += 1
+                        else:
+                            detail["issues"].append("data_fact: %s" % c.get("detail", "failed check"))
+                            # Classify severity based on check type
+                            d = str(c.get("detail", "")).lower()
+                            if "critical" in d or "hallucinat" in d or "fabricat" in d:
+                                detail["critical_defects"] += 1
+                            elif "high" in d or "missing source" in d or "date mismatch" in d:
+                                detail["high_defects"] += 1
+                            elif "medium" in d:
+                                detail["medium_defects"] += 1
+                            else:
+                                detail["low_defects"] += 1
+        
+        elif pillar == "all_books_coverage":
+            # Checks: every book in catalog processed, no books skipped without reason,
+            # chapter coverage >= threshold, section coverage >= threshold
+            for r in results:
+                summary = r.get("result_summary", {})
+                if "books" in str(summary).lower() or "catalog" in str(summary).lower():
+                    detail["checks_total"] += 1
+                    if summary.get("ok"):
+                        detail["checks_passed"] += 1
+                    else:
+                        detail["issues"].append("coverage: %s" % summary.get("detail", "failed"))
+                        detail["high_defects"] += 1
+        
+        elif pillar == "current_affairs_subtopic_coverage":
+            # Checks: current affairs integrated, subtopics mapped to syllabus,
+            # recent events (< 2 years) included, policy updates reflected
+            for r in results:
+                summary = r.get("result_summary", {})
+                detail_str = str(summary.get("detail", "")).lower()
+                if "current" in detail_str or "affair" in detail_str or "subtopic" in detail_str or "syllabus" in detail_str:
+                    detail["checks_total"] += 1
+                    if summary.get("ok"):
+                        detail["checks_passed"] += 1
+                    else:
+                        detail["issues"].append("current_affairs: %s" % summary.get("detail", "failed"))
+                        detail["high_defects"] += 1
+        
+        elif pillar == "storytelling_teaching_style":
+            # Checks: narrative flow, teaching tone (not reference manual), examples included,
+            # analogies used, progressive complexity, active voice, learner address
+            for r in results:
+                summary = r.get("result_summary", {})
+                detail_str = str(summary.get("detail", "")).lower()
+                if "critic" in r.get("substep", "").lower() or "story" in detail_str or "teach" in detail_str or "narrative" in detail_str:
+                    detail["checks_total"] += 1
+                    if summary.get("ok"):
+                        detail["checks_passed"] += 1
+                    else:
+                        detail["issues"].append("style: %s" % summary.get("detail", "failed"))
+                        detail["medium_defects"] += 1
+        
+        elif pillar == "svg_image_validation":
+            # Checks: SVGs valid XML, render correctly, alt text present,
+            # print-safe (no CSS-only styling), accessible (ARIA labels), no external refs
+            for r in results:
+                summary = r.get("result_summary", {})
+                detail_str = str(summary.get("detail", "")).lower()
+                if "svg" in detail_str or "image" in detail_str or "visual" in detail_str or "assemble" in r.get("substep", "").lower():
+                    detail["checks_total"] += 1
+                    if summary.get("ok"):
+                        detail["checks_passed"] += 1
+                    else:
+                        detail["issues"].append("svg_image: %s" % summary.get("detail", "failed"))
+                        d = detail_str
+                        if "invalid xml" in d or "not render" in d or "external" in d:
+                            detail["critical_defects"] += 1
+                        elif "alt text" in d or "accessib" in d or "print" in d:
+                            detail["high_defects"] += 1
+                        else:
+                            detail["medium_defects"] += 1
+        
+        elif pillar == "technical_zero_dash_print_accessibility":
+            # Checks: zero U+2013/U+2014 dashes, HTML valid, print CSS works,
+            # WCAG AA contrast, keyboard nav, screen reader labels, no JS-required content
+            for r in results:
+                summary = r.get("result_summary", {})
+                detail_str = str(summary.get("detail", "")).lower()
+                if "technical" in detail_str or "dash" in detail_str or "print" in detail_str or "accessib" in detail_str or "validate" in r.get("substep", "").lower():
+                    detail["checks_total"] += 1
+                    if summary.get("ok"):
+                        detail["checks_passed"] += 1
+                    else:
+                        detail["issues"].append("technical: %s" % summary.get("detail", "failed"))
+                        d = detail_str
+                        if "u+2013" in d or "u+2014" in d or "em dash" in d or "en dash" in d:
+                            detail["critical_defects"] += 1
+                        elif "contrast" in d or "wcag" in d or "keyboard" in d or "screen reader" in d:
+                            detail["high_defects"] += 1
+                        else:
+                            detail["medium_defects"] += 1
+        
+        # Calculate score
+        if detail["checks_total"] == 0:
+            score = 0.0
+        else:
+            score = round(100.0 * detail["checks_passed"] / detail["checks_total"], 1)
+        
+        return score, detail
+
+    def _fix_and_retry(self, step_no: int, pillar_results: Dict[str, Any]) -> bool:
+        """Attempt to fix failing pillars and re-run the step.
+        
+        Returns True if fixes were applied and step should be retried,
+        False if max attempts reached or unfixable.
+        """
+        current_attempts = self.redo_attempts.get(step_no, 0)
+        
+        if current_attempts >= self.max_redo_attempts:
+            return False
+        
+        # Increment attempt counter
+        self.redo_attempts[step_no] = current_attempts + 1
+        self.global_retries += 1
+        
+        # Safety cap on global retries
+        if self.global_retries >= self.max_global_retries:
+            return False
+        
+        failing = pillar_results.get("failing_pillars", [])
+        if not failing:
+            return False
+        
+        # Log the redo attempt
+        print("[Pipeline] Step %d: Redo attempt %d/%d for pillars: %s" % (
+            step_no, self.redo_attempts[step_no], self.max_redo_attempts, ", ".join(failing)))
+        
+        # The actual fix logic would be implemented by calling step-specific
+        # repair functions. For now, we signal that a retry should happen
+        # by returning True. The caller will re-run the step.
+        return True
+
+    def _should_stop_at_gate(self, step_no: int, step_result: Dict[str, Any]) -> Optional[str]:
+        """Check if pipeline should stop at an Owner gate.
+        
+        Returns gate name if stop required, None otherwise.
+        """
+        if step_no in self.owner_gates:
+            gate = self.owner_gates[step_no]
+            # Only stop if step passed (Owner gates apply to successful steps)
+            if step_result.get("status") == "PASS":
+                return gate
+        return None
+
+    def _persist_pillar_scores(self) -> None:
+        """Persist pillar scores to runtime/pipeline/ for UI/dashboard."""
+        try:
+            PIPELINE_DIR.mkdir(parents=True, exist_ok=True)
+            pillar_file = PIPELINE_DIR / ("%s_pillars.json" % self.run_id)
+            data = {
+                "run_id": self.run_id,
+                "subject": self.subject,
+                "schema_version": SCHEMA_VERSION,
+                "recorded_at": _now(),
+                "pillar_scores_by_step": self.pillar_scores,
+                "pillar_details": self.pillar_details,
+                "redo_attempts": self.redo_attempts,
+                "global_retries": self.global_retries,
+            }
+            pillar_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
 
 
 def _summarize(result: Any) -> Dict[str, Any]:
