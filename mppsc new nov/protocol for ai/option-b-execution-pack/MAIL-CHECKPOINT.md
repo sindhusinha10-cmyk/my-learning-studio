@@ -5,7 +5,7 @@
 - `python tools/coordination/check_remote_work.py --actor researcher2`: no scan errors; 36 unacknowledged incoming records, 64 authoritative factory pool records, 8 READY candidates, and zero researcher2 assignments. This exact 36-ID set matched the pre-dispatch scan, so no new incoming message was observed. Unacknowledged is not equivalent to new.
 - `--actor deepai-avd`: no scan errors; 28 unacknowledged incoming records, 64 pool records, 8 READY candidates, and seven structured assignments: `R2-034-H18-BASELINE` RESULT_SUBMITTED, `R2-034-H22-BASELINE` READY, and `US-10`, `US-11`, `US-12`, `US-16`, `US-17` RESULT_SUBMITTED. The new request is visible in this route's remote view with `ack: null`. The assignments do not prove a live AVD session; do not reuse or duplicate this lane until Chief1 reconciles actual identity, session availability, ownership and outstanding results.
 - `--actor chief`: the scan reports malformed JSON on `arena/deepai-master-factory` (`Expecting property name enclosed in double quotes: line 2 column 1`). It returned 122 records from the other available scan source and shows the new Chief1 request with `ack: null`, but cannot fully verify Chief's inbox/pool. Chief1 is asked to inspect in an authorized context. No malformed record was repaired or acknowledged here.
-- Fresh factory pool revision observed: `b5e1d892791b7d716a26adee656b2edbab33a7b2`. Mail publication commit: `bbdcdaf478ac74d76999cc633d430f944dc7b3fa` on `arena/0bc8aeb1-mp`.
+- Fresh factory pool revision observed: `b5e1d892791b7d716a26adee656b2edbab33a7b2`. Mail publication commit: `bbdcdaf478ac74d76999cc633d430f944dc7b3fa`; final state/event checkpoint commit: `2809e0d672630abc6c17739d9a2e78423bd91a9b` on `arena/0bc8aeb1-mp`.
 
 ## Chronology and mail read
 
