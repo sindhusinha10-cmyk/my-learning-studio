@@ -562,10 +562,20 @@ def write_step0_pillars(books_by_id, rows, kind, mode, duration_ms):
         checks = []
         for item in items:
             reasons = item.get('reasons') or []
-            detail = str(item.get('status') or ('PASS' if item.get('ok') else 'FAIL'))
+            raw_ok = item.get('ok')
+            if isinstance(raw_ok, str):
+                # Legacy cached rows can carry ok as the string "True"/"False" (str(bool) output);
+                # coerce explicitly so the stored check always holds a real boolean.
+                ok_value = raw_ok.strip().lower() == 'true'
+            else:
+                ok_value = bool(raw_ok)
+            detail = str(item.get('status') or ('PASS' if ok_value else 'FAIL'))
             if reasons:
                 detail = detail + ': ' + '; '.join(str(reason) for reason in reasons[:3])
-            checks.append({'name': str(item.get('book_id') or ''), 'ok': bool(item.get('ok')), 'detail': detail})
+            md_sha = str(item.get('md_sha256') or '')
+            if md_sha:
+                detail = detail + ' sha256=' + md_sha[:12]
+            checks.append({'name': str(item.get('book_id') or ''), 'ok': ok_value, 'detail': detail, 'md_sha256': md_sha})
         ok = bool(checks) and all(check['ok'] for check in checks)
         report = {
             'ok': ok,
@@ -3066,6 +3076,7 @@ def build_handler(store):
                                 'skipped_encrypted': True,
                                 'status': 'SKIPPED_ENCRYPTED',
                                 'bytes': 0,
+                                'md_sha256': None,
                                 'dash_count': 0,
                                 'checks_run': ['encrypted_pdf_ignored'],
                                 'duration_ms': 0.0,
@@ -3089,6 +3100,8 @@ def build_handler(store):
                                 cache_hits += 1
                                 if cached.get('ok'):
                                     passed += 1
+                                # Cached rows keep a stored md_sha256 when present; old cache rows stay None.
+                                cached.setdefault('md_sha256', None)
                                 results.append(cached)
                                 log_event(RUNTIME, 'step0_validation', f'validate_cache:{title}', cached.get('status', 'PASS'), {
                                     'book_id': bid, 'from_cache': True, 'cached_ts': cached.get('ts'),
@@ -3098,12 +3111,14 @@ def build_handler(store):
                         reasons = []
                         checks_run = ['md_path_exists', 'substantive_content', 'dash_check']
                         md_bytes = 0
+                        md_sha256 = None
                         dash_count = 0
                         if md_path is None or not md_path.is_file():
                             reasons.append('No book.md or linked_md file found on disk')
                         else:
                             try:
                                 md_bytes = md_path.stat().st_size
+                                md_sha256 = hashlib.sha256(md_path.read_bytes()).hexdigest()
                                 if not _md_has_substantive_content(md_path):
                                     reasons.append('book.md has no substantive non-watermark text')
                                 sample_txt = md_path.read_text(encoding='utf-8', errors='replace')[:262144]
@@ -3158,6 +3173,8 @@ def build_handler(store):
                             'ok': ok,
                             'status': 'PASS' if ok else 'FAIL',
                             'bytes': md_bytes,
+                            'md_bytes': md_bytes,
+                            'md_sha256': md_sha256,
                             'dash_count': dash_count,
                             'checks_run': checks_run,
                             'duration_ms': b_ms,
@@ -3246,6 +3263,7 @@ def build_handler(store):
                                 'skipped_encrypted': True,
                                 'status': 'SKIPPED_ENCRYPTED',
                                 'bytes': 0,
+                                'md_sha256': None,
                                 'dash_count': 0,
                                 'checks_run': ['encrypted_pdf_ignored'],
                                 'duration_ms': 0.0,
@@ -3269,6 +3287,8 @@ def build_handler(store):
                                 cache_hits += 1
                                 if cached.get('ok'):
                                     passed += 1
+                                # Cached rows keep a stored md_sha256 when present; old cache rows stay None.
+                                cached.setdefault('md_sha256', None)
                                 results.append(cached)
                                 log_event(RUNTIME, 'step0_testing', f'test_cache:{title}', cached.get('status', 'PASS'), {
                                     'book_id': bid, 'from_cache': True, 'cached_ts': cached.get('ts'),
@@ -3278,11 +3298,13 @@ def build_handler(store):
                         reasons = []
                         checks_run = ['md_exists_nonempty', 'substantive_non_watermark', 'utf8_clean_ratio', 'structure_markers_present']
                         md_bytes = 0
+                        md_sha256 = None
                         if md_path is None or not md_path.is_file():
                             reasons.append('No book.md or linked_md file found on disk')
                         else:
                             try:
                                 md_bytes = md_path.stat().st_size
+                                md_sha256 = hashlib.sha256(md_path.read_bytes()).hexdigest()
                                 if md_bytes < 200 or not _md_has_substantive_content(md_path):
                                     reasons.append('Empty or watermark-only Markdown')
                                 sample_txt = md_path.read_text(encoding='utf-8', errors='replace')[:262144]
@@ -3307,6 +3329,8 @@ def build_handler(store):
                             'ok': ok,
                             'status': 'PASS' if ok else 'FAIL',
                             'bytes': md_bytes,
+                            'md_bytes': md_bytes,
+                            'md_sha256': md_sha256,
                             'checks_run': checks_run,
                             'duration_ms': b_ms,
                             'reasons': reasons,

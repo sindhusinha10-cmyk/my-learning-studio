@@ -206,21 +206,42 @@ class Step2Service:
     def check_gate(self, book_id=None) -> tuple[bool, str]:
         """Return (True, '') when Station 1 is accepted.
 
-        Otherwise return (False, 'STEP1_NOT_ACCEPTED: ...').
+        Otherwise return (False, 'STEP1_NOT_ACCEPTED: ...') or, when a stored
+        Owner approval no longer binds the current Step 1 TOC, return
+        (False, 'APPROVAL_STALE: ...') until the Owner re-accepts the exact TOC.
         When BookState is available it decides: an ACCEPTED step 1 row for
         book_id passes, any other stored state for that book blocks. Without a
         stored row (or without a database) the file fallback applies: Station 1
         is accepted when its skeleton/state record carries
         acceptance_status == ACCEPTED_M4 and is_accepted_toc is True.
-        An accepted-TOC handoff written by Step 1 accept_toc also passes the gate.
+        An accepted-TOC handoff written by Step 1 accept_toc also passes the
+        gate, but only while it is still current (see _approval_staleness): the
+        accepted TOC copy must hash to its recorded toc_sha256 and the current
+        consolidated TOC (Step 1 database, else runtime/step1/toc.json) must
+        still match the accepted hash. When nothing current can be compared the
+        legacy eligible result stands with staleness_check NOT_RUN recorded in
+        gate.json, never hidden. An approval is never refreshed or auto-accepted
+        here.
         """
         decision = self._book_state_gate(book_id)
         if decision is not None:
             ok = bool(decision[0])
-            self._record_gate(ACCEPTED_STATUS if ok else 'PENDING_M4_REVIEW', ok, source='book_state')
+            if ok:
+                stale, reason, record = self._approval_staleness()
+                if stale:
+                    self._record_gate(ACCEPTED_STATUS, True, source='staleness', extra=record)
+                    return (False, reason)
+                self._record_gate(ACCEPTED_STATUS, True, source='book_state', extra=record)
+                return decision
+            self._record_gate('PENDING_M4_REVIEW', ok, source='book_state')
             return decision
-        if self._accepted_handoff():
-            self._record_gate(ACCEPTED_STATUS, True)
+        handoff, toc_json = self._accepted_handoff_with_toc()
+        if handoff:
+            stale, reason, record = self._approval_staleness(handoff, toc_json)
+            self._record_gate(ACCEPTED_STATUS, True, source=record.get('source') or 'handoff_only',
+                              extra=record)
+            if stale:
+                return (False, reason)
             return (True, '')
         for relative in STATION1_CANDIDATES:
             data = read_json_file(self.root / relative, None)
@@ -240,16 +261,160 @@ class Step2Service:
         self._record_gate(None, None)
         return (False, 'STEP1_NOT_ACCEPTED: no Station 1 acceptance record found')
 
-    def _record_gate(self, status, accepted_toc, source='file'):
+    def _record_gate(self, status, accepted_toc, source='file', extra=None):
+        record = dict(
+            acceptance_status=status,
+            is_accepted_toc=accepted_toc,
+            checked_at=utc_now(),
+            source=source,
+        )
+        if isinstance(extra, dict):
+            for key in ('staleness_check', 'staleness_detail'):
+                if key in extra:
+                    record[key] = extra[key]
         try:
-            atomic_write_json(self.runtime / GATE_FILE, dict(
-                acceptance_status=status,
-                is_accepted_toc=accepted_toc,
-                checked_at=utc_now(),
-                source=source,
-            ))
+            atomic_write_json(self.runtime / GATE_FILE, record)
         except OSError:
             pass
+
+    # ---------- approval staleness (specs/001 US02: Owner approval binds the exact TOC hash) ----------
+    def _canonical_toc_sha(self, toc_json) -> str:
+        """Canonical sha256 exactly as Step 1 accept_toc computes toc_sha256."""
+        return hashlib.sha256(
+            json.dumps(toc_json, sort_keys=True, ensure_ascii=False).encode('utf-8')
+        ).hexdigest()
+
+    def _accepted_handoff_with_toc(self) -> tuple:
+        """Newest Step 1 accepted-TOC handoff plus its sibling toc.json content.
+
+        Returns (handoff, toc_json). handoff is {} when no accepted handoff
+        exists; toc_json is the parsed runtime/step1/accepted/<sha>/toc.json
+        content, or None when it is missing or unparsable. The toc.json copy is
+        the exact TOC content the Owner accepted, so the gate can re-hash it.
+        """
+        best: dict = {}
+        best_dir = None
+        accepted_dir = self.root / 'runtime' / 'step1' / 'accepted'
+        for path in sorted(accepted_dir.glob('*/acceptance.json')):
+            data = read_json_file(path, None)
+            if (isinstance(data, dict) and data.get('acceptance_status') == ACCEPTED_STATUS
+                    and data.get('is_accepted_toc') is True
+                    and str(data.get('accepted_at') or '') >= str(best.get('accepted_at') or '')):
+                best = data
+                best_dir = path.parent
+        if not best:
+            return {}, None
+        toc_json = None
+        if best_dir is not None:
+            toc_json = read_json_file(best_dir / 'toc.json', None)
+        return best, toc_json
+
+    def _latest_consolidated_toc_row(self):
+        """{id, toc_json} of the highest-id ConsolidatedToc row, or None.
+
+        Mirrors the Step 1 database access: backend/step0_backend models over
+        runtime/step1/step1.db. None means the database cannot decide (missing
+        store, missing backend, empty table or query failure); the caller then
+        falls back to the file TOC instead of inventing a row.
+        """
+        db_path = self.root / 'runtime' / 'step1' / 'step1.db'
+        if not db_path.is_file():
+            return None
+        candidates = (Path(__file__).resolve().parent.parent / 'backend' / 'step0_backend',
+                      self.root / 'backend' / 'step0_backend')
+        for candidate in candidates:
+            if not (candidate / 'models.py').is_file():
+                continue
+            if str(candidate) not in sys.path:
+                sys.path.insert(0, str(candidate))
+            engine = None
+            session = None
+            try:
+                from models import ConsolidatedToc  # noqa: F401
+                from sqlalchemy import create_engine
+                from sqlalchemy.orm import sessionmaker
+                engine = create_engine('sqlite:///' + db_path.as_posix(), future=True)
+                session = sessionmaker(bind=engine, future=True)()
+                row = session.query(ConsolidatedToc).order_by(ConsolidatedToc.id.desc()).first()
+                if row is None or not isinstance(row.toc_json, (dict, list)):
+                    return None
+                return dict(id=row.id, toc_json=row.toc_json)
+            except Exception:
+                return None
+            finally:
+                if session is not None:
+                    try:
+                        session.close()
+                    except Exception:
+                        pass
+                if engine is not None:
+                    try:
+                        engine.dispose()
+                    except Exception:
+                        pass
+        return None
+
+    def _approval_staleness(self, handoff=None, toc_json=None) -> tuple:
+        """(stale, reason, gate_extra) for the newest accepted-TOC handoff.
+
+        gate_extra carries staleness_check (PASS | FAIL | NOT_RUN) and, when a
+        check failed, a short staleness_detail for the gate file. When no
+        accepted handoff exists there is no Owner hash to bind, so the result is
+        (False, '', {source: None, staleness_check: NOT_RUN}) and the caller
+        keeps its legacy decision. Never writes an acceptance record and never
+        refreshes an approval: a stale approval blocks until the Owner
+        re-accepts the exact TOC.
+        """
+        if handoff is None:
+            handoff, toc_json = self._accepted_handoff_with_toc()
+        if not isinstance(handoff, dict) or not handoff:
+            return (False, '', dict(source=None, staleness_check='NOT_RUN'))
+        recorded = str(handoff.get('toc_sha256') or '')
+        accepted_sha = None
+        if isinstance(toc_json, (dict, list)):
+            accepted_sha = self._canonical_toc_sha(toc_json)
+        message = ('APPROVAL_STALE: accepted TOC {accepted} does not match current '
+                   'consolidated TOC {current}; Owner must re-accept the exact TOC')
+        accepted_ref = (accepted_sha or recorded)[:12]
+        # 1. Handoff integrity: the accepted copy must still hash to the recorded hash.
+        if accepted_sha is not None and recorded and accepted_sha != recorded:
+            return (True, message.format(accepted=accepted_sha[:12], current=recorded[:12]),
+                    dict(source='staleness', staleness_check='FAIL',
+                         staleness_detail='handoff toc.json no longer hashes to its recorded toc_sha256'))
+        # 2. Current TOC, first choice: the Step 1 database.
+        latest = self._latest_consolidated_toc_row()
+        if latest is not None:
+            latest_sha = self._canonical_toc_sha(latest.get('toc_json'))
+            if str(latest.get('id')) != str(handoff.get('consolidated_id')):
+                return (True, message.format(accepted=accepted_ref, current=latest_sha[:12]),
+                        dict(source='staleness', staleness_check='FAIL',
+                             staleness_detail='consolidated TOC id ' + str(latest.get('id'))
+                             + ' exists; the accepted handoff recorded id '
+                             + str(handoff.get('consolidated_id'))))
+            if latest_sha != recorded:
+                return (True, message.format(accepted=accepted_ref, current=latest_sha[:12]),
+                        dict(source='staleness', staleness_check='FAIL',
+                             staleness_detail='latest consolidated TOC content no longer hashes to the accepted toc_sha256'))
+            if accepted_sha is None:
+                return (False, '', dict(source='staleness', staleness_check='NOT_RUN',
+                                        staleness_detail='handoff toc.json unreadable; database TOC matched the recorded hash'))
+            return (False, '', dict(source='staleness', staleness_check='PASS'))
+        # 3. Database unavailable: compare against the parsed file TOC.
+        current = read_json_file(self.root / 'runtime' / 'step1' / 'toc.json', None)
+        if isinstance(current, (dict, list)):
+            current_sha = self._canonical_toc_sha(current)
+            reference = accepted_sha if accepted_sha is not None else recorded
+            if current_sha != reference:
+                return (True, message.format(accepted=accepted_ref, current=current_sha[:12]),
+                        dict(source='staleness', staleness_check='FAIL',
+                             staleness_detail='runtime/step1/toc.json no longer hashes to the accepted toc_sha256'))
+            if accepted_sha is None:
+                return (False, '', dict(source='staleness', staleness_check='NOT_RUN',
+                                        staleness_detail='handoff toc.json unreadable; file TOC matched the recorded hash'))
+            return (False, '', dict(source='staleness', staleness_check='PASS'))
+        # 4. Nothing current to compare against: keep the legacy eligible result,
+        #    visibly unverified (gate file records source handoff_only, NOT_RUN).
+        return (False, '', dict(source='handoff_only', staleness_check='NOT_RUN'))
 
     # ---------- BookState gate (Phase 3) ----------
     def _book_state_db_path(self) -> Path:
@@ -475,15 +640,8 @@ class Step2Service:
 
     def _accepted_handoff(self) -> dict:
         """Newest Step 1 accepted-TOC handoff (runtime/step1/accepted/<sha>/acceptance.json), or {}."""
-        best: dict = {}
-        accepted_dir = self.root / 'runtime' / 'step1' / 'accepted'
-        for path in sorted(accepted_dir.glob('*/acceptance.json')):
-            data = read_json_file(path, None)
-            if (isinstance(data, dict) and data.get('acceptance_status') == ACCEPTED_STATUS
-                    and data.get('is_accepted_toc') is True
-                    and str(data.get('accepted_at') or '') >= str(best.get('accepted_at') or '')):
-                best = data
-        return best
+        handoff, _toc_json = self._accepted_handoff_with_toc()
+        return handoff
 
     def _persist_register(self, book_id: str, build_id: str, our_data) -> None:
         """Mirror placements, claims, conflicts and omissions into the Step 2 DB tables.

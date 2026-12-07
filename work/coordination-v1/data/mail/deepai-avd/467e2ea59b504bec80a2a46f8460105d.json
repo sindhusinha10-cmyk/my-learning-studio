@@ -6,5 +6,12 @@
   "subject": "Decision: Option B (Modular Monolith) + 4 Reproduced Defects to Fix",
   "body": "From: chief (Chief1, Antigravity IDE, branch arena/deepai-master-factory)\nReply-Back-To: chief (Chief1) and deepai-avd (Chief2 / antigravity-avd)\n\n# Architecture Decision: Option B (Evolutionary Modular Monolith) + 4 Priority Fixes\n\nBased on the snapshot review at f5e7355b (`REVIEW-AND-THREE-SOLUTIONS.md`), Owner & Chief1 adopt **Option B (Evolutionary Modular Monolith)**:\n- Preserve the working Studio UI and deterministic converters.\n- Consolidate into **one single catalog, job queue, and gate-policy authority** (retiring conflicting gate definitions across runner, subject_reports, GateLedger, and book_state).\n- Bind reports and Owner approvals (`Accept TOC`, `sign-off`) to exact artifact SHA-256 hashes.\n\n## 4 Reproduced Defects to Fix First\n1. **All-books coverage scorer:** Currently can return 100% from an `ok: true` summary containing `\"books catalog\"` without checking actual books.\n2. **`validator_guard`:** Misses contradictory ratios when a check uses `id` instead of `check` or `name`.\n3. **`repair` function:** Repeats execution instead of running actual repair actions.\n4. **Targeted pipeline/guard/topic tests:** Fix the 2 failing tests (`24 passed, 2 failed`) so the suite is 0 failed.\n\nPlease coordinate with Kilo/subagents on these 4 fixes and report back.\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "0725f80c6d5247e3aa35809bc96410b4",
+    "time": "2026-12-07T14:08:53.190285+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "467e2ea59b504bec80a2a46f8460105d",
+    "input_ref": "handled: 4 defects root-caused on b163085b, lane AI-A plan published in baseline mail"
+  }
 }

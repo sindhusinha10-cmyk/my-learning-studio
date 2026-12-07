@@ -14,6 +14,11 @@ Two checks:
    detail text discloses a ratio below the configured minimum.
 2. assert_ratio_checks_real(report, minimums): parse ratio-style details
    ("a/b nodes (x%)") and fail when x is below the minimum for that check name.
+   Check rows are identified by the "check", "name", "id" or "check_id" key
+   (in that order), and ok is parsed strictly: only boolean True and the
+   string "true" (case-insensitive) count as claiming success; "False",
+   None, 0, empty string, dicts and any other unknown value never claim,
+   so an unrecognized ok is never treated as a pass.
 
 Deterministic, stdlib-only. Zero U+2013/U+2014 in authored text.
 """
@@ -44,14 +49,30 @@ def _checks(report: Any) -> List[Dict[str, Any]]:
     return []
 
 
+def _claim_ok(check: Dict[str, Any]) -> bool:
+    """Decide whether a check row actually claims success via its ok field.
+
+    Strict, fail-safe parsing: only boolean True and the string "true"
+    (case-insensitive) claim success. Boolean False, None, 0, empty string,
+    the string "false", other numbers, dicts and any unknown type or value
+    never claim, so an unrecognized ok is never treated as a pass.
+    """
+    ok = check.get("ok")
+    if ok is True:
+        return True
+    if isinstance(ok, str):
+        return ok.lower() == "true"
+    return False
+
+
 def find_ratio_violations(report: Any, minimums: Optional[Dict[str, float]] = None) -> List[Dict[str, Any]]:
     """Return checks that claim ok=True but disclose a ratio below the minimum."""
     minimums = minimums or DEFAULT_MINIMUMS
     violations: List[Dict[str, Any]] = []
     for check in _checks(report):
-        if not check.get("ok"):
+        if not _claim_ok(check):
             continue
-        name = str(check.get("check") or check.get("name") or "")
+        name = str(check.get("check") or check.get("name") or check.get("id") or check.get("check_id") or "")
         floor = minimums.get(name)
         if floor is None:
             continue
@@ -84,7 +105,7 @@ def summarize(report: Any) -> Dict[str, Any]:
     """Compact, honest summary for pipeline logs and reports."""
     checks = _checks(report)
     total = len(checks)
-    passed = sum(1 for c in checks if c.get("ok"))
+    passed = sum(1 for c in checks if _claim_ok(c))
     return {
         "checks_total": total,
         "checks_passed": passed,

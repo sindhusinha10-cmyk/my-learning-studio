@@ -21,7 +21,13 @@ Design (Owner direction 2026-12-06):
   Coverage Checker, (3) Current Affairs & Subtopic Coverage Checker,
   (4) Storytelling & Teaching-Style Checker, (5) Independent SVG & Image
   Validation Checker, (6) Technical, Zero-Dash & Print/Accessibility Checker.
-- Mandatory < 90% Redo Loop: block progression, fix, and retest until >= 90%.
+- Mandatory < 90% Redo Loop: block progression, apply a registered repair
+  action, and retest until >= 90%. A step with no registered repair action
+  records a blocker and stops instead of blind re-running the same
+  deterministic step.
+- Pillars are evidence based: a pillar with zero applicable check rows in a
+  step's results is NOT APPLICABLE there and never fails the step; the step
+  reports and Owner gates remain the real acceptance control.
 
 Deterministic orchestration, stdlib-only. Zero U+2013 and U+2014 characters.
 """

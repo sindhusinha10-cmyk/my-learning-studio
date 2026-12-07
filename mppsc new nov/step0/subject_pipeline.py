@@ -168,6 +168,49 @@ def _counts_from_report(report: Any) -> dict[str, int]:
     return counts
 
 
+def _normalize_check_rows(report: dict[str, Any]) -> dict[str, Any]:
+    """Coerce legacy per-check rows to typed booleans at the single write path.
+
+    Historical writers stored per-check ok as the STRING 'True'/'False'; plain
+    truthiness treats both as passed, which let a failed check ride through as
+    green. This is the adapter named by the Option B contracts: identifier
+    aliases (name, id, check_id) normalize to 'check' here only, and an
+    unparseable ok value becomes False with an explicit disclosure instead of
+    an implicit pass.
+    """
+    normalized = dict(report)
+    checks = normalized.get("checks")
+    if not isinstance(checks, list):
+        return normalized
+    rows: list[Any] = []
+    for item in checks:
+        if not isinstance(item, dict):
+            rows.append(item)
+            continue
+        row = dict(item)
+        raw_ok = row.get("ok")
+        if isinstance(raw_ok, bool):
+            ok = raw_ok
+        elif isinstance(raw_ok, str) and raw_ok.strip().lower() in ("true", "false"):
+            ok = raw_ok.strip().lower() == "true"
+        else:
+            ok = False
+            detail = str(row.get("detail") or "")
+            note = "invalid_ok_type disclosed (typed fact missing, not passed)"
+            row["detail"] = (detail + "; " + note) if detail else note
+            row["invalid_ok"] = True
+        row["ok"] = ok
+        if not row.get("check"):
+            for alias in ("name", "id", "check_id"):
+                value = row.get(alias)
+                if value:
+                    row["check"] = str(value)
+                    break
+        rows.append(row)
+    normalized["checks"] = rows
+    return normalized
+
+
 class SubjectRegistry:
     """Persisted subject catalog shared by state, intake, and gate readers."""
 
@@ -336,6 +379,10 @@ class GateLedger:
             raise ValueError("report kind must be implementation, testing, or validation")
         if not isinstance(report, dict):
             raise ValueError("report must be an object")
+        # The ledger is the adapter: legacy string ok values and identifier
+        # aliases are normalized once here, at the single write path, before
+        # counts and hashes are computed. An unparseable ok never passes.
+        report = _normalize_check_rows(report)
         normalized = normalize_status(status)
         if normalized == "MISSING" and "ok" in report:
             normalized = normalize_status(None, report.get("ok"))
