@@ -13,10 +13,18 @@ except ImportError:
     import front_matter
 
 SCHEMA_VERSION = 'step1.toc.v1'
-SHEET_RE = re.compile(r'^[ \t]*##[ \t]+PDF sheet[ \t]+([0-9]{1,6})[ \t]*$', re.M)
+# Two different page-marker dialects exist in the extracted markdown. The Step 0
+# runs that carry a pages.json ledger write "## PDF sheet N". The runs that were
+# extracted without a ledger write "## Page N" instead. Recognising only the
+# first spelling silently turned 10335 real headings in 32 books into page-less
+# GAP nodes, which is why coverage read 1.1 percent. Both spellings name the same
+# thing: the integer PDF sheet the following text came from.
+SHEET_RE = re.compile(
+    r'^[ \t]*##[ \t]+(?:PDF[ \t]+sheet|Page)[ \t]+([0-9]{1,6})[ \t]*$', re.M | re.I)
 ATX_RE = re.compile(r'^[ \t]{0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$')
 SETEXT_RE = re.compile(r'^[ \t]{0,3}(=+|-+)[ \t]*$')
 SOURCE_RE = re.compile(r'<!--\s*(?:source|sheet)\s*:\s*(.*?)\s*-->', re.I)
+PAGE_TITLE_RE = re.compile(r'^(?:PDF[ \t]+sheet|Page)[ \t]+[0-9]{1,6}$', re.I)
 TITLE_MAX = 400
 IGNORED_PREFIXES = (
     'ocr additions',
@@ -193,7 +201,7 @@ def _parse_markdown(text, pages):
         setext = None
         if atx:
             title = _title(atx.group(2))
-            if title.upper().startswith('PDF SHEET') or _ignored_title(title):
+            if PAGE_TITLE_RE.match(title) or _ignored_title(title):
                 index += 1
                 continue
             items.append(dict(title=title, level=min(4, len(atx.group(1))), sheet_start=current_sheet,
@@ -205,7 +213,7 @@ def _parse_markdown(text, pages):
             previous = items[-1] if items else None
             if not (previous and previous['line'] == index and previous['source'] == 'setext'):
                 title = _title(line)
-                if not title.upper().startswith('PDF SHEET') and not _ignored_title(title):
+                if not PAGE_TITLE_RE.match(title) and not _ignored_title(title):
                     level = 1 if '=' in lines[index + 1] else 2
                     items.append(dict(title=title, level=level, sheet_start=current_sheet, source='setext',
                                       source_comment=current_comment, line=index + 1))

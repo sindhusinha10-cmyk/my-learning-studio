@@ -494,6 +494,23 @@ class Step1Service:
         self.lock = threading.Lock()
         self.building = False
         self.linked_unresolved = []
+        # The subject this service instance is scoped to, taken from the root
+        # directory name. A per-subject root is runtime/step1/<slug>/, so the
+        # leaf name is the slug. The legacy shared root has no subject.
+        self.subject_slug = self._slug_from_root()
+
+    def _slug_from_root(self):
+        """Subject slug implied by the root directory, or None for the shared root."""
+        try:
+            leaf = self.root.name
+            legacy = Path(RUNTIME_STEP1).name
+            if leaf == legacy:
+                return None
+            if not leaf or leaf in ('step1', '.'):
+                return None
+            return leaf
+        except Exception:
+            return None
 
     def _toc_module(self):
         from step1 import toc_extractor
@@ -1350,24 +1367,40 @@ class Step1Service:
         skeleton = read_json(self.root / 'skeleton.json', {})
         report = self._validate_deterministic(toc, skeleton)
         report['schema_version'] = 'step1.validation.v1'
-        report['subject'] = self._detect_subject()
+        report['subject'] = self._subject_label()
         report['limitations'] = self._validation_limitations(toc if isinstance(toc, dict) else {})
         report['c1_checklist'] = state.get('c1_checklist') or []
-        # Persist report
-        RUNTIME_STEP1 = PROJECT / 'runtime' / 'step1'
-        RUNTIME_STEP1.mkdir(parents=True, exist_ok=True)
-        atomic_json(RUNTIME_STEP1 / 'latest_step1_validation.json', report)
+        # Persist beside this service's own artifacts, not in the shared root.
+        # Writing to the shared root let one subject overwrite another's latest
+        # report, which is how a stale PASSED survived a failing rebuild.
+        self.root.mkdir(parents=True, exist_ok=True)
+        atomic_json(self.root / 'latest_step1_validation.json', report)
         return report
 
     def test(self):
         """Run Step 1 tests and return report."""
         report = self._run_unit_tests()
         report['schema_version'] = 'step1.testing.v1'
-        report['subject'] = self._detect_subject()
-        RUNTIME_STEP1 = PROJECT / 'runtime' / 'step1'
-        RUNTIME_STEP1.mkdir(parents=True, exist_ok=True)
-        atomic_json(RUNTIME_STEP1 / 'latest_step1_testing.json', report)
+        report['subject'] = self._subject_label()
+        self.root.mkdir(parents=True, exist_ok=True)
+        atomic_json(self.root / 'latest_step1_testing.json', report)
         return report
+
+    def _subject_label(self):
+        """The display label for this service's subject, or a detected fallback.
+
+        A scoped service knows its own subject from its root directory, so it
+        never has to guess from a shared TOC. Only the legacy unscoped root
+        falls back to detection.
+        """
+        slug = getattr(self, 'subject_slug', None)
+        if slug:
+            try:
+                from subject_reports import display_name
+                return display_name(slug)
+            except Exception:
+                return slug
+        return self._detect_subject()
 
     def run_independent_research(self):
         """Run the Independent Researcher pass and return a research report.

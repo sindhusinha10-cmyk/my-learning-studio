@@ -149,6 +149,62 @@ def _get_step1_service():
         return None, None
 
 
+def _step1_root(subject=None):
+    """Resolve the Step 1 artifact root for one subject.
+
+    Step 1 state used to live in a single shared directory. Every subject build
+    overwrote the previous one, so coverage ended up measured against every book
+    in the repository instead of the subject's own books. Each subject now gets
+    its own directory under runtime/step1/<slug>/.
+
+    A missing subject falls back to the legacy shared root so an unscoped read
+    still resolves, but every write path is expected to pass a subject.
+    """
+    legacy = PROJECT / 'runtime' / 'step1'
+    if not subject:
+        return legacy
+    try:
+        from subject_reports import canonical_slug
+        slug = canonical_slug(subject)
+    except Exception:
+        slug = re.sub(r'[^a-z0-9]+', '-', str(subject).strip().lower()).strip('-')
+    if not slug:
+        return legacy
+    return legacy / slug
+
+
+def _subject_from_body_or_query(data, query=''):
+    """Best-effort subject for a Step 1 request, from body then query string."""
+    for key in ('subject_slug', 'subject'):
+        value = (data or {}).get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    try:
+        args = parse_qs(query or '')
+        for key in ('subject_slug', 'subject'):
+            value = (args.get(key) or [''])[0].strip()
+            if value:
+                return value
+    except Exception:
+        pass
+    return None
+
+
+def _subject_for_book_ids(book_ids):
+    """Resolve a subject from a set of book ids, only when they agree."""
+    ids = [str(b) for b in (book_ids or []) if b]
+    if not ids:
+        return None
+    found = set()
+    for book_id in ids[:50]:
+        slug = subject_for_book(book_id)
+        if slug:
+            found.add(slug)
+    if len(found) == 1:
+        return found.pop()
+    return None
+
+
 def _get_step2_errors():
     try:
         STEP2_DIR = PROJECT / 'step2'
@@ -554,15 +610,23 @@ def write_step0_implementation(books_by_id):
     return written
 
 
-def write_step1_pillar(svc, kind, report):
-    """Persist a Step 1 pillar, attributed to the TOC's own subject."""
-    subject = (report or {}).get('subject')
-    if not subject or str(subject).lower() in ('unknown', 'none'):
+def write_step1_pillar(svc, kind, report, subject=None):
+    """Persist a Step 1 pillar, attributed to the subject the run actually covered.
+
+    Attribution order: the caller's explicit subject, then the report's own
+    subject, then the service's scoped root slug. Only a legacy unscoped service
+    falls back to _detect_subject(), which reads a shared toc.json and is
+    therefore a last resort rather than a default.
+    """
+    resolved = subject or (report or {}).get('subject')
+    if not resolved or str(resolved).lower() in ('unknown', 'none', 'other'):
+        resolved = getattr(svc, 'subject_slug', None)
+    if not resolved:
         try:
-            subject = svc._detect_subject()
+            resolved = svc._detect_subject()
         except Exception:
-            subject = None
-    return write_pillar('step1', kind, subject, report)
+            resolved = None
+    return write_pillar('step1', kind, resolved, report)
 
 
 def step1_build_report(state):
@@ -1980,7 +2044,7 @@ def build_handler(store):
                 Step1Service, _ = _get_step1_service()
                 if Step1Service is None:
                     return self.output(503, {'error': 'Step 1 service unavailable'})
-                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                svc = Step1Service(store, root=_step1_root(subject))
                 try:
                     if hasattr(svc, 'state'):
                         state_data = svc.state(subject=subject) if subject else svc.state()
@@ -1999,7 +2063,7 @@ def build_handler(store):
                 Step1Service, _ = _get_step1_service()
                 if Step1Service is None:
                     return self.output(503, {'error': 'Step 1 service unavailable'})
-                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query({}, url.query)))
                 try:
                     name = args.get('name', [''])[0]
                     path = svc.packet_file(name)
@@ -2017,7 +2081,7 @@ def build_handler(store):
                 Step1Service, _ = _get_step1_service()
                 if Step1Service is None:
                     return self.output(503, {'error': 'Step 1 service unavailable'})
-                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                svc = Step1Service(store, root=_step1_root(subject_for_book(book_id)))
                 try:
                     nodes = svc.load_toc_nodes(book_id)
                     return self.output(200, {'book_id': book_id, 'nodes': nodes})
@@ -2028,7 +2092,7 @@ def build_handler(store):
                 Step1Service, _ = _get_step1_service()
                 if Step1Service is None:
                     return self.output(503, {'error': 'Step 1 service unavailable'})
-                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query({}, url.query)))
                 try:
                     consolidated = svc.load_latest_consolidated_toc()
                     if not consolidated:
@@ -2041,7 +2105,7 @@ def build_handler(store):
                 Step1Service, _ = _get_step1_service()
                 if Step1Service is None:
                     return self.output(503, {'error': 'Step 1 service unavailable'})
-                svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query({}, url.query)))
                 try:
                     status = svc.get_acceptance_status()
                     return self.output(200, status)
@@ -3093,11 +3157,11 @@ def build_handler(store):
                     Step1Service, Step1Busy = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
                     s1_bid = data.get('book_id')
                     s1_bids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else None
                     s1_ai = bool(data.get('include_ai', False))
                     s1_model = data.get('model')
+                    svc = Step1Service(store, root=_step1_root(_subject_for_book_ids(s1_bids) or subject_for_book(s1_bid)))
                     log_event(RUNTIME, 'step1_build', f"step1_build_start:{s1_bid or 'all'}", 'RUNNING', {
                         'step': 'step1', 'book_id': s1_bid or 'all', 'include_ai': s1_ai, 'model': s1_model or 'auto',
                     })
@@ -3118,7 +3182,7 @@ def build_handler(store):
                     Step1Service, Step1Busy = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query(data, getattr(self, '_query', ''))))
                     try:
                         packet = svc.export()
                         return self.output(200, packet)
@@ -3131,8 +3195,8 @@ def build_handler(store):
                     Step1Service, _ = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
                     book_ids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else None
+                    svc = Step1Service(store, root=_step1_root(_subject_for_book_ids(book_ids) or _subject_from_body_or_query(data, getattr(self, '_query', ''))))
                     try:
                         consolidated_id = svc.merge_toc(book_ids)
                         log_event(RUNTIME, 'step1_build', 'step1_toc_merge', 'PASS', {
@@ -3149,7 +3213,7 @@ def build_handler(store):
                     Step1Service, _ = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query(data, getattr(self, '_query', ''))))
                     consolidated_id = data.get('consolidated_id')
                     try:
                         handoff = svc.accept_toc(accepted_by=data.get('accepted_by', 'Owner'),
@@ -3162,7 +3226,7 @@ def build_handler(store):
                     Step1Service, _ = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query(data, getattr(self, '_query', ''))))
                     try:
                         # Required fields for four-hash binding
                         required = ['consolidated_id', 'accepted_by', 'skeleton_sha256', 'toc_sha256',
@@ -3189,7 +3253,7 @@ def build_handler(store):
                     Step1Service, _ = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query(data, getattr(self, '_query', ''))))
                     log_event(RUNTIME, 'step1_validation', 'step1_validate', 'RUNNING', {'step': 'step1'})
                     try:
                         report = svc.validate()
@@ -3209,7 +3273,7 @@ def build_handler(store):
                     Step1Service, _ = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    svc = Step1Service(store, root=PROJECT / 'runtime' / 'step1')
+                    svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query(data, getattr(self, '_query', ''))))
                     log_event(RUNTIME, 'step1_testing', 'step1_test', 'RUNNING', {'step': 'step1'})
                     try:
                         report = svc.test()
@@ -3543,14 +3607,12 @@ def build_handler(store):
                     subject_slug = data.get('subject_slug') or 'modern-history'
                     # Load Step 1 TOC for current affairs subtopic check
                     step1_toc = None
-                    toc_path = PROJECT / 'runtime' / 'step1' / 'toc.json'
+                    toc_path = _step1_root(subject_slug) / 'toc.json'
                     if toc_path.is_file():
                         try:
                             step1_toc = json.loads(toc_path.read_text(encoding='utf-8'))
                         except Exception:
                             pass
-                    
-                    # Load PDF proof path
                     pdf_path = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
                     
                     # Test directories
@@ -3631,7 +3693,7 @@ def build_handler(store):
                     
                     # Load Step 1 TOC
                     step1_toc = None
-                    toc_path = PROJECT / 'runtime' / 'step1' / 'toc.json'
+                    toc_path = _step1_root(data.get('subject_slug') or data.get('subject')) / 'toc.json'
                     if toc_path.is_file():
                         try:
                             step1_toc = json.loads(toc_path.read_text(encoding='utf-8'))

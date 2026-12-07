@@ -380,6 +380,47 @@ class GateLedger:
             "html_report": entry.get("html_report"),
         }
 
+    def _artifact_mtime(self, subject_id: str, step: str):
+        """Newest mtime of the artifacts a step's reports claim to describe.
+
+        A report is only credible if it was produced after the artifact it
+        describes. Without this, a PASSED report from an older build keeps the
+        gate green while the artifact underneath it has been rebuilt and now
+        fails. Returns None when no artifact is known for the step.
+        """
+        try:
+            runtime = Path(self.root) / 'runtime'
+            if not runtime.is_dir():
+                runtime = Path(self.root)
+            step_dir = runtime / step
+            if not step_dir.is_dir():
+                return None
+            candidates = []
+            if step == 'step1':
+                scoped = step_dir / subject_id
+                if scoped.is_dir():
+                    candidates = [scoped / 'skeleton.json', scoped / 'toc.json']
+                else:
+                    candidates = [step_dir / 'skeleton.json', step_dir / 'toc.json']
+            else:
+                candidates = [p for p in step_dir.glob('*.json') if p.is_file()]
+            stamps = [p.stat().st_mtime for p in candidates if p.is_file()]
+            return max(stamps) if stamps else None
+        except OSError:
+            return None
+
+    @staticmethod
+    def _parse_iso(value):
+        try:
+            text = str(value or '').strip()
+            if not text:
+                return None
+            if text.endswith('Z'):
+                text = text[:-1] + '+00:00'
+            return datetime.fromisoformat(text).timestamp()
+        except (ValueError, TypeError):
+            return None
+
     def read(self, subject_id: str, step: str, kind: str) -> dict[str, Any]:
         from subject_reports import read_report as read_subject_report
         payload = read_subject_report(self.root, step, kind, subject_id)
@@ -397,6 +438,15 @@ class GateLedger:
             }
         raw_status = str(payload.get("status") or "").upper()
         status = "PASSED" if raw_status == "PASSED" else "FAILED"
+        # A passing report that predates the artifact it describes is stale, not
+        # passing. Downgrade it so the gate cannot go green on old evidence.
+        stale = False
+        if status == "PASSED":
+            recorded = self._parse_iso(payload.get("generated_at"))
+            artifact = self._artifact_mtime(subject_id, step)
+            if recorded is not None and artifact is not None and recorded < artifact:
+                stale = True
+                status = "FAILED"
         return {
             "kind": kind,
             "label": REPORT_LABELS[kind],
@@ -408,6 +458,7 @@ class GateLedger:
             "report_id": payload.get("report_id"),
             "html_report": payload.get("html_report"),
             "tampered": bool(payload.get("tampered")),
+            "stale": stale,
         }
 
     def step_view(self, subject_id: str, step: str, previous_status: str | None = None) -> dict[str, Any]:

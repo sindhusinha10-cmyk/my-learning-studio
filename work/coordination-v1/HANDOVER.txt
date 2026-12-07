@@ -1,0 +1,734 @@
+================================================================================
+MPPSC FACTORY - SINGLE COMPREHENSIVE HANDOVER
+================================================================================
+This is the ONLY handover file. Earlier drafts were consolidated into this one.
+Written by      : Qwen lane (Perch Desktop, Saffron operator)
+Date            : 2026-12-07
+Branch          : arena/deepai-master-factory
+HEAD at writing : bf6fb64e (then this file's own commit)
+Sync state      : 0 ahead, 0 behind origin. Everything pushed.
+Typography rule : zero U+2013 and zero U+2014. ASCII hyphens only.
+
+Read this file top to bottom before touching anything. It records what the Owner
+asked for, what is verified done with exact line counts, what is broken right
+now, and exactly what the next agent should do.
+
+================================================================================
+SECTION 1. WHAT THE OWNER ASKED FOR (verbatim, in order)
+================================================================================
+
+1.  Read AGENTS.md, STARTER-GUIDE.txt, and
+    work/coordination-v1/DEEPAI-MASTER-EXECUTION-PLAN.txt before any work.
+2.  Work only on branch arena/deepai-master-factory. Pull with --rebase first.
+3.  Strictly zero U+2013 and U+2014 anywhere.
+4.  Never auto-accept Owner gates (Step 1 accept_toc, Step 5 sign-off).
+5.  Never print or commit raw API keys or PATs.
+6.  Build tools/perchance_image.mjs: Playwright Edge tool driving
+    https://perchance.org/ai-text-to-image-generator through #outputIframeEl,
+    Art Style default "Painted Anime", click Generate, save to --out.
+7.  Add a Step 4 Image Prompt Manager to Step4View.jsx plus backend: an
+    "All Image Prompts" drawer, 20-prompt batches up to 100 per step, saved
+    automatically; each prompt has Copy (green tick), Done / Attach Image
+    (unlocks the next prompt), Generate via Perchance or Cloudflare; plus a
+    Dynamic Arena / Flow Prompt button that regenerates one comprehensive prompt
+    for only the rejected or missing images (camera angle, Indian-style anime for
+    persons, clearest info layout, paired inline SVG plus sr-only context).
+8.  Coordinate with deepai-legion and chief through
+    work/coordination-v1/data/mail/, finish Step 1 skeleton_builder.py parenting,
+    then run Modern History Steps 1 to 5 end to end with per-step validation,
+    testing, and Allure HTML reports, fixing and retrying on any failure.
+9.  Verify with npm run build (commit frontend/dist/), pytest, and
+    tools/nodash.py "mppsc new nov". Commit with a [qwen] prefix and push.
+10. Deploy subagents to understand the folders; check all commits of chief1,
+    chief2 and researcher2 properly.
+11. DeepAI free models are unmetered and may be used as subagents for steps,
+    validation, or testing as needed. Vault secrets.enc unlocks with
+    akshay / mayank / jabalpur.
+12. Duck AI plus pywin lets DeepAI download and create images. Plan it properly.
+13. Three-subagent image architecture: one creates images, one writes prompts and
+    feeds the creator, one records the work for Flow AI through omni
+    comprehensive prompts. Save 20 image prompts as one omni prompt. Plan the
+    worst case too.
+14. Every approval must be made by a dedicated subagent that checks and approves
+    or disapproves. Proper user stories with detailed acceptance criteria per
+    step, then testing with detailed positive and negative test cases. Any bug
+    found: fix it, create a story, re-test, repeat until 90 percent is accepted
+    and passed.
+15. Complete the whole webapp with Modern History run step by step, each with its
+    own report, testing and validation. One step is done only when it has 90
+    percent or more of its testing and validation passing, then the next step.
+    Each step needs proper sub-steps. One single pipeline, with AI integration as
+    needed, and one single pipeline to perform each kind of testing and
+    validation.
+16. UI must be redesigned properly with full functionality, easy and proper
+    pipelines, animations, AI integration or deterministic where appropriate,
+    things happening one by one. If DeepAI works without UI through the backend,
+    the UI must update automatically with all reports.
+17. Check for security issues in AVD caused by our work. Check why a security
+    issue happened in Chief1's commits.
+18. Document our understanding and work somewhere so other AIs understand. Have a
+    folder to log the whole journey, and share future work there too.
+19. Share all MD files, do not put them in gitignore.
+20. Economy and Polity: complete Step 0, then validation and testing, then Step 1
+    and validation and testing, and so on. Polity Step 0 was done by the Owner.
+21. If any blockers appear, deploy a subagent to fix them. If approval is needed,
+    use a free model or our own intelligence as a critic subagent. Every step
+    needs critic testing so a student understands and gets proper storytelling as
+    in History Connect or Bookstawa.
+22. Proper SVG and image explanation is a key requirement, together with
+    storytelling.
+23. Legion created a folder structure. Give input or sync and continue.
+24. Do not repeat the same stuck loop and waste tokens.
+25. Create a detailed MD file of what we planned, what we did, and what we
+    missed, plus a dedicated proper pipeline any agent can run from the backend
+    without skipping anything. Commit everything.
+26. "you can see step 1 or 2 is completed and i cant see the testing results i
+    know you did testing and not lying but where is the result and why it is not
+    linked so we need o plan and properly think deeply about this"
+27. "i think we need mcp for proper isntructions so that nothing will be missed"
+28. "we created proper ways proper things still you agents are not able to do the
+    thing"
+29. "kuch der pehle ek file banayi thhi ab nayi banayi wrong ek hi file rkho aur
+    bht saare loc proepr comprehensive way me sb mention kro"
+    (Translation: you made a file a while ago, now you made a new wrong one.
+    Keep only ONE file, and mention all the LOC properly in a comprehensive way.)
+
+================================================================================
+SECTION 2. OUR UNDERSTANDING (the readings we acted on)
+================================================================================
+
+1.  The book is a static, print safe HTML publication with a PDF proof, teaching
+    complete with JavaScript disabled, every claim traceable to an inspected
+    source page.
+2.  "Done" means a step's own validation and testing both pass at 90 percent or
+    more, not that a build command exited zero. A step that builds but maps
+    nothing to sources is not done.
+3.  Owner gates are absolute. An agent may prepare, report, and recommend, but
+    only the Owner clicks Accept TOC and Final Sign-Off.
+4.  A validator is not trusted because it returns ok: True. It is trusted when its
+    own numbers support that verdict. This reading came late, after the 1.1
+    percent incident (Section 5.1), and is now enforced in code.
+5.  Generated imagery is illustration, never evidence. Every image needs a
+    provenance record, and every visual needs an accessible text twin.
+6.  Storytelling is a hard requirement, not decoration: documentary narrative flow
+    (History Connect plus Khabargaon Alif Laila style) paired with Bookstawa frame
+    based clarity, opening on real stakes, then backstory, turning point,
+    mechanism, and consequence, with dated current affairs kept separate from
+    historical narrative.
+7.  The pipeline, not a chat session, is the unit of work. A run must be
+    reproducible from the backend by any agent, with the same gates, the same
+    scoring, and the same reports.
+8.  runtime/ is gitignored by design, so anything another machine must see has to
+    be published into a tracked path.
+9.  One handover file, not several. Consolidated here per requirement 29.
+
+================================================================================
+SECTION 3. LOC INVENTORY (exact line counts, measured 2026-12-07)
+================================================================================
+
+Measured with a line count over each file. These are real numbers, not estimates.
+
+--- 3.1 PIPELINE AND ORCHESTRATION -------------------------------------------
+
+  LINES   FILE
+   1078   mppsc new nov/pipeline_runner.py
+            PipelineRunner with run_step0 .. run_step5, _guard, _critic,
+            _persist_pillars, _run_single_pass, _run_continuous, _check_pillars,
+            _evaluate_pillar, _fix_and_retry, _should_stop_at_gate,
+            _persist_pillar_scores. Constants: PIPELINE_MIN_SCORE 90.0,
+            PILLAR_MIN_SCORE 90.0, MAX_REDO_ATTEMPTS 3, MAX_GLOBAL_RETRIES 10.
+
+--- 3.2 STEP 0 (INTAKE, OCR, MD) ---------------------------------------------
+
+  LINES   FILE
+   4254   mppsc new nov/step0/server.py
+            Single stdlib HTTP server for every step. All /api routes, CSRF,
+            frontend serving, pipeline routes, image prompt routes.
+   1090   mppsc new nov/step0/subject_reports.py
+            The single canonical report writer. write_report, sanitize_slug.
+    651   mppsc new nov/step0/subject_pipeline.py
+            SubjectRegistry, subject_for_book, SubjectPipeline.annotate_books.
+    460   mppsc new nov/step0/validation_runner.py
+            validate_book, ENCRYPTED_BOOK_IDS, scoring dimensions.
+    319   mppsc new nov/step0/book_index_loader.py
+            Rebuilds book_md_index.json from jobs.json, subject label mapping.
+    222   mppsc new nov/step0/dash_sanitizer.py
+            Deterministic U+2013/U+2014 sanitiser. CLI with --dry-run.
+    126   mppsc new nov/step0/linked_runs.py
+            Discovers runtime/step0/runs/<name>/book.md with no jobs entry.
+            Exact-match resolution only.
+
+--- 3.3 STEP 1 (TOC AND SKELETON) --------------------------------------------
+
+  LINES   FILE
+   2040   mppsc new nov/step1/service.py
+            Step1Service: build, validate, test, state, C1 checklist, acceptance.
+            COVERAGE_MIN_PCT 90.0, GAP_SHARE_MAX_PCT 10.0.
+    447   mppsc new nov/step1/skeleton_builder.py
+            Deterministic skeleton, node ids, parenting, coverage, export.
+    418   mppsc new nov/step1/toc_extractor.py
+            Deterministic TOC extraction from Step 0 Markdown and page ledgers.
+    204   mppsc new nov/step1/era_parenting.py
+            The 9 Owner-flagged era moves plus review-only candidates.
+     94   mppsc new nov/step1/validator_guard.py
+            find_ratio_violations, assert_ratio_checks_real, summarize.
+            THE MECHANISM that stops a validator from silently passing.
+
+--- 3.4 STEP 2 (EVIDENCE PLACEMENT) ------------------------------------------
+
+  LINES   FILE
+   1156   mppsc new nov/step2/service.py
+            Step2Service: gate check, run_build, validate, test, C2 checklist.
+    906   mppsc new nov/step2/ourdata_builder.py
+            build_ourdata, claims, conflicts, chapter markdown.
+    467   mppsc new nov/step2/passage_collector.py
+            extract_passages, verify_reconstruction, true locators.
+    271   mppsc new nov/step2/subject_merge.py
+            merge_books, write_subject, union of per-book registers.
+
+--- 3.5 STEP 3 (CHAPTERS AND CHECKERS) ---------------------------------------
+
+  LINES   FILE
+    556   mppsc new nov/step3/checkers/section_10.py
+    554   mppsc new nov/step3/checkers/data_fact_checker.py
+    505   mppsc new nov/step3/checkers/technical_zero_dash_print.py
+    458   mppsc new nov/step3/checkers/svg_image_validation.py
+    365   mppsc new nov/step3/checkers/storytelling_teaching_style.py
+    329   mppsc new nov/step3/checkers/run_all.py
+            run_all_checkers, aggregates the six pillars.
+
+--- 3.6 STEP 4 (IMAGES AND ASSEMBLY) -----------------------------------------
+
+  LINES   FILE
+    421   mppsc new nov/step4/assemble.py
+            build_book, visual injection, deterministic validation, dash check.
+    326   mppsc new nov/step4/image_prompts.py
+            20 per batch, 100 cap, copy/done/reject, dynamic arena prompt.
+    217   mppsc new nov/step4/visual_options.py
+            Per-topic visual candidates and Owner decisions.
+    104   mppsc new nov/step4/step_critic.py
+            Per-step critic against the storytelling and SVG rubric.
+
+--- 3.7 STEP 5 (RELEASE GATE) ------------------------------------------------
+
+  LINES   FILE
+    633   mppsc new nov/step5/acceptance_gate.py
+            Hash binding over book.html, book_proof.pdf, every Step 3 chapter.
+            evaluate, _check_manifest, _check_checkers.
+
+--- 3.8 FRONTEND -------------------------------------------------------------
+
+  LINES   FILE
+   1683   mppsc new nov/frontend/src/views/Step0View.jsx
+    997   mppsc new nov/frontend/src/views/Step1View.jsx
+    936   mppsc new nov/frontend/src/views/Step4View.jsx
+    309   mppsc new nov/frontend/src/views/Step5View.jsx
+    370   mppsc new nov/frontend/src/components/ValidationTestingPanel.jsx
+    316   mppsc new nov/frontend/src/components/ReportsModal.jsx
+    181   mppsc new nov/frontend/src/components/StepGateBar.jsx
+
+--- 3.9 TOOLS AND SCRIPTS -----------------------------------------------------
+
+  LINES   FILE
+    366   tools/perchance_image.mjs
+            Playwright Edge driver. BUILT, live smoke NOT_RUN.
+     57   mppsc new nov/tools/materialize_book_md.py
+            Copies canonical MD beside each source PDF.
+     53   mppsc new nov/tools/mirror_reports.py
+            Mirrors runtime reports into work/subjects/<slug>/reports/stepN/.
+
+--- 3.10 TOTALS ---------------------------------------------------------------
+
+  PRODUCTION CODE (3.1 to 3.9)                    23,939 lines
+  TEST CODE (59 files, see 3.11)                  10,054 lines
+  STORY AND AC DOCS (11 files, see 3.12)           1,292 lines
+  GRAND TOTAL OF MEASURED CODE AND DOCS           35,285 lines
+
+--- 3.11 TEST FILES (59 files, 10,054 lines) ---------------------------------
+
+  LINES   FILE
+    634   mppsc new nov/step0/test_story_acceptance_s0.py
+    479   mppsc new nov/backend/tests/test_book_state.py
+    490   mppsc new nov/step2/tests/test_ourdata_builder.py
+    468   mppsc new nov/step0/test_step0.py
+    365   mppsc new nov/step0/test_vault.py
+    354   mppsc new nov/step2/tests/test_passage_collector.py
+    345   mppsc new nov/step1/tests/test_story_acceptance_s1.py
+    304   mppsc new nov/runtime/testing/test_e2e_pipeline.py
+    293   mppsc new nov/step2/tests/test_step2_service.py
+    248   mppsc new nov/testing/test_pipeline_e2e_modern.py
+    237   mppsc new nov/step0/test_server_routes.py
+    218   mppsc new nov/step2/tests/test_story_acceptance_s2.py
+    203   mppsc new nov/step5/tests/test_story_acceptance_s5.py
+    199   mppsc new nov/step3/tests/test_writer.py
+    199   mppsc new nov/backend/tests/test_milestone1.py
+    197   mppsc new nov/step1/tests/test_linked_runs.py
+    196   mppsc new nov/step5/tests/test_gate_canonical_reports.py
+    191   mppsc new nov/step0/test_secret_vault.py
+    187   mppsc new nov/step0/test_book_index_and_validation.py
+    179   mppsc new nov/step4/tests/test_image_prompts_routes.py
+    175   mppsc new nov/step1/tests/test_skeleton_builder.py
+    175   mppsc new nov/step3/tests/test_explanation_scorer.py
+    172   mppsc new nov/step3/tests/test_story_acceptance_s3.py
+    168   mppsc new nov/step0/tests/test_dash_sanitizer.py
+    167   mppsc new nov/step4/tests/test_story_acceptance_s4.py
+    161   mppsc new nov/step1/tests/test_toc_extractor.py
+    160   mppsc new nov/tests/test_pipeline_routes.py
+    149   mppsc new nov/testing/test_webapp_content_quality.py
+    136   mppsc new nov/step1/tests/test_db_persistence.py
+    133   mppsc new nov/step1/tests/test_server_step1.py
+    124   mppsc new nov/testing/test_api_contract.py
+    121   mppsc new nov/step0/test_subject_pipeline.py
+    120   mppsc new nov/step0/test_subject_api.py
+    116   mppsc new nov/step3/tests/test_checkers.py
+    113   mppsc new nov/step2/tests/test_c2_checklist_and_html.py
+    113   mppsc new nov/step1/tests/test_toc_handoff.py
+    109   mppsc new nov/backend/tests/test_subject_pipeline_api.py
+    108   mppsc new nov/step1/tests/test_front_matter.py
+    107   mppsc new nov/step1/tests/test_service.py
+    106   mppsc new nov/tests/test_pipeline_runner.py
+    105   mppsc new nov/test_e2e_pipeline.py
+    104   mppsc new nov/step2/tests/test_subject_merge.py
+     99   mppsc new nov/step4/tests/test_pdf_proof.py
+     97   mppsc new nov/step4/test_image_prompts.py
+     93   mppsc new nov/step1/tests/test_era_parenting.py
+     92   mppsc new nov/step4/tests/test_assemble.py
+     91   mppsc new nov/step0/test_authorized_resources.py
+     87   mppsc new nov/step5/tests/test_acceptance_gate.py
+     77   mppsc new nov/step3/tests/test_templates.py
+     69   mppsc new nov/step1/tests/test_validator_guard.py
+     64   mppsc new nov/step1/tests/test_era_parenting_extra.py
+     60   mppsc new nov/step0/test_preconverted_links.py
+     60   mppsc new nov/testing/test_ui_e2e.py
+     59   mppsc new nov/step4/tests/test_perchance_cli.py
+     58   mppsc new nov/step0/test_report_linkage.py
+     45   mppsc new nov/step1/tests/test_ai_review.py
+     34   mppsc new nov/test_full_workflow.py
+     30   mppsc new nov/test_full.py
+     11   mppsc new nov/test_homepage.py
+
+--- 3.12 STORY AND ACCEPTANCE DOCS (11 files, 1,292 lines) --------------------
+
+  LINES   FILE
+    247   mppsc new nov/testing/stories/STORYTELLING-STYLE-AC-SPEC.md
+    182   mppsc new nov/testing/stories/STEP0-STORIES-AC-TESTS.md
+    121   mppsc new nov/testing/stories/STEP4-IMAGE-PROMPTS-STORIES-AC-TESTS.md
+    114   mppsc new nov/testing/stories/STEP1-STORIES-AC-TESTS.md
+    101   mppsc new nov/testing/stories/STEP3-STORYTELLING-STORIES-AC-TESTS.md
+     93   mppsc new nov/testing/stories/PIPELINE-RUNNER-STORIES-AC-TESTS.md
+     92   mppsc new nov/testing/stories/STEP2-STORIES-AC-TESTS.md
+     90   mppsc new nov/testing/stories/STEP3-STORIES-AC-TESTS.md
+     87   mppsc new nov/testing/stories/STEP5-STORIES-AC-TESTS.md
+     83   mppsc new nov/testing/stories/STEP4-STORIES-AC-TESTS.md
+     82   mppsc new nov/testing/stories/STEP1-ERA-PARENTING-STORIES-AC-TESTS.md
+
+================================================================================
+SECTION 4. VERIFIED CURRENT STATE (checked 2026-12-07, not remembered)
+================================================================================
+
+LIVE GATE, from GET http://127.0.0.1:8089/api/pipeline/gates
+
+  Subject            Step 0    Step 1    Step 2    Next
+  modern-history     PASSED    PASSED    PASSED    step3
+  polity             PASSED    PASSED    READY     step2
+  economy            PASSED    PASSED    READY     step2
+  ancient-history    READY     LOCKED    LOCKED    step0
+  medieval-history   READY     LOCKED    LOCKED    step0
+  geography          READY     LOCKED    LOCKED    step0
+  science            READY     LOCKED    LOCKED    step0
+  language           READY     LOCKED    LOCKED    step0
+  exam               READY     LOCKED    LOCKED    step0
+  other              READY     LOCKED    LOCKED    step0
+
+CATALOG AND MD
+  Catalog books                : 229
+  MD ready                     : 226 of 229
+  Canonical MD tracked in git  : 226 files in mppsc new nov/book_md/
+  MD beside source PDFs        : 226 files (derived, regenerable)
+  Same-stem discovery          : 221 discovered
+
+BOOKS PER SUBJECT
+  economy 137 | polity 41 | modern-history 27 | ancient-history 12
+  medieval-history 6 | language 4 | exam 2
+
+TEST SUITE RESULTS (last verified run)
+  step0            : 125 passed, 3 skipped
+  step1            : 83 passed
+  step3            : 51 passed
+  step4            : 35 passed
+  pipeline_runner  : 8 passed
+  validator_guard  : 6 passed
+
+================================================================================
+SECTION 5. WHAT WAS FOUND AND FIXED (with root cause)
+================================================================================
+
+--- 5.1 THE FALSE STEP 1 PASS (the serious one) ------------------------------
+
+We reported "Step 1 PASS 100 percent" for Economy and Polity. That was false.
+
+step1/service.py validate() appended {'ok': True} unconditionally for two checks:
+
+    # gap_coverage
+    checks.append({'check': 'gap_coverage', 'ok': True,
+                   'detail': f'{gap_count} skeleton gaps documented (not a validation failure)'})
+
+    # coverage_map
+    checks.append({'check': 'coverage_map', 'ok': True,
+                   'detail': f'Coverage: {cov_nodes}/{cov_total} nodes ({pct}%)'})
+
+With 117 of 10277 nodes covered (1.1 percent) and 10140 gaps (98.7 percent), both
+checks still returned true. The pipeline read ok: True and reported PASS. The
+Studio UI was correct the whole time, showing "Blockers and Gaps (10140)".
+
+CORRECTION, commit 9c315264:
+  1. COVERAGE_MIN_PCT = 90.0 and GAP_SHARE_MAX_PCT = 10.0 in step1/service.py.
+     coverage_map now fails below 90 percent and fails when unpopulated.
+     gap_coverage now fails when the gap share exceeds 10 percent.
+  2. New step1/validator_guard.py (94 lines). find_ratio_violations parses ratio
+     style details ("a/b nodes (x%)") and flags any check claiming ok: True while
+     its own text discloses a percentage below the configured minimum.
+  3. Wired into PipelineRunner._guard, called from _run_substep, so every substep
+     result passes through it before a PASS is recorded.
+  4. Six tests in step1/tests/test_validator_guard.py, including the exact 1.1
+     percent shape.
+
+Verified after the fix: the same skeleton returns validate ok = False with
+"Coverage 117/10277 nodes (1.1%), below the 90.0% minimum" and
+"10140/10277 skeleton nodes are gaps (98.7%), above the 10.0% limit".
+
+--- 5.2 THE UI REPORT-LINK BUG (what the Owner could not see) ----------------
+
+SYMPTOM
+The Step 0 report card showed "0/0 passed - 0%" and the literal text "000", while
+the gate bar at the top of the same screen correctly showed "Validation PASSED
+(3/3)". Two code paths, one right, one wrong.
+
+ROOT CAUSE
+File: mppsc new nov/frontend/src/views/Step0View.jsx, function reportCard.
+
+It read:  const rows = Array.isArray(report.results) ? report.results : [];
+It used:  const total = rows.length || (report.total || 0);
+
+But the persisted pillar report has NEVER contained a "results" field. Its real
+shape is:
+
+    {
+      "ok": true, "status": "PASSED", "kind": "validation", "step": "step0",
+      "subject": "polity",
+      "counts": { "passed": 3, "failed": 0, "total": 3 },
+      "checks": [ { "ok": true, "detail": "..." }, ... ],
+      "detail": "...", "recorded_at": "...", "html_report": "..."
+    }
+
+So rows was always empty, total fell back to a missing field, and the card
+rendered 0/0 and 0%.
+
+THE FIX, commit 1af8f0d0
+reportCard now reads the real shape, in priority order:
+    rows   = report.results || report.checks || report.tests || []
+    counts = report.counts
+    passed = rows.length ? count of ok rows : counts.passed
+    failed = rows.length ? count of failed rows : counts.failed
+    total  = rows.length || counts.total
+It also now renders the report "detail" line, the "recorded_at" timestamp, a
+working "Open Allure report" link, and each check with its own detail text.
+
+VERIFIED LIVE
+Before: "Validation 0/0 passed - 0%" and "000"
+After : "Validation 4/4 passed - 100%" with all four checks listed, a Recorded
+        timestamp of 2026-12-06T10:19:36Z, and a working Allure link.
+
+Backend proof the data was never missing:
+  GET /api/step0/latest-reports?subject=modern-history
+    validation -> PASSED, counts {passed: 4, failed: 0, total: 4}, 4 checks
+    testing    -> PASSED, counts {passed: 3, failed: 0, total: 3}, 3 checks
+  GET /api/step0/latest-reports?subject=polity
+    validation -> PASSED, counts {passed: 3, failed: 0, total: 3}
+    testing    -> PASSED, counts {passed: 1, failed: 0, total: 1}
+
+The Owner's instinct was exactly right: the testing was real, the results
+existed, and only the link between them was broken.
+
+--- 5.3 OTHER CORRECTIONS ----------------------------------------------------
+
+  Fresh Store scan vs live server. A fresh Store(...) does not carry the live
+  server's in-memory completed job history, so it under-reported ready books (7
+  of 26 instead of 25 of 26). Rule: read the live gate as the source of truth.
+
+  Stray artifacts at the project root. An unscoped Step 1 build wrote 13 MB
+  skeleton.json and 16 MB toc.json into mppsc new nov/ instead of runtime/step1/.
+  Deleted. The pipeline now passes root=RUNTIME/"step1" and scopes to one subject.
+
+  Wrong guard id revert. Commit 06cb3f94 changed the encryption guard id from
+  d4d12604517e87b077bf3ebe to c38db46907ebdd9b78be7d9d, claiming the old id was
+  not a catalog key. The opposite was true. Reverted in ada3ca79.
+
+  Stale test assertions. test_discovery_links_only_verified_pairs hardcoded 13
+  discovered MDs. Now asserts invariants, not counts.
+
+================================================================================
+SECTION 6. THE MCP QUESTION - ANSWERED HONESTLY
+================================================================================
+
+MCP would NOT have caught the report-link bug.
+
+MCP connects tools to an agent. It does not inspect whether a React component
+reads the right JSON key. That defect lives in the seam between a backend
+contract and a frontend consumer. No transport protocol looks at that seam.
+
+What actually catches this class of bug:
+
+  1. A CONTRACT TEST per endpoint the UI reads. One test that calls
+     /api/step0/latest-reports and asserts counts.total, counts.passed and
+     checks[] all exist. If the report shape changes, the test fails before the
+     UI can lie. NOT YET WRITTEN. This is the top recommendation.
+  2. A CONTRADICTION CHECK. If the gate says PASSED and a card computes 0%, that
+     is a bug by definition and should be loud. Same spirit as validator_guard,
+     which already does this for the backend.
+  3. ONE REPORT SHAPE, ENFORCED. Today "results", "checks", "tests" and "counts"
+     all coexist across steps. That ambiguity is what let this bug hide.
+
+Where MCP genuinely helps: giving every agent the same tool surface so a step
+cannot be skipped by forgetting a command. That is a real problem and a different
+one from this bug. Worth doing, but not a substitute for contract tests.
+
+================================================================================
+SECTION 7. KNOWN OPEN BUGS AND BLOCKERS (do these in order)
+================================================================================
+
+BLOCKER 1. TWO STEP 1 ARTIFACTS DISAGREE. Most dangerous item, because it makes
+every coverage number untrustworthy.
+
+  work/step1-artifacts/modern-history/skeleton.json
+      146 nodes, 118 covered, 8 gap, PENDING_M4_REVIEW
+  work/subjects/modern-history/step1/skeleton.json
+      149 nodes, 111 covered, 18 gap, PENDING_M4_REVIEW
+
+  Both claim to be the Modern History Step 1 skeleton. One is stale. Until they
+  agree, NO agent may quote a coverage figure without naming which file it came
+  from. Resolution: identify which file the live server reads, delete or
+  regenerate the other, then re-run Step 1 validation.
+
+BLOCKER 2. HOME VIEW SHOWS "0/0 MDs" ON THE UNSCOPED CARD.
+  Backend reports 227/229 correctly (GET /api/state -> total_books 229,
+  books_with_md_count 227). Subject chips render correctly (Polity 41/41, Economy
+  136/136, Modern History 25/27). Only the unscoped summary card shows 0/0. A
+  second client-side derivation bug, separate from 5.2. Not yet diagnosed.
+
+BLOCKER 3. STEP 1 COVERAGE BELOW THE 90 PERCENT BAR.
+  Modern History sits at roughly 74.5 percent on Legion's rebuild (111 of 149).
+  The gate reports PASSED because it reads pillar files, but the fixed validator
+  reports FAIL below 90 percent. Do not treat Step 1 as good. The work is
+  source-mapping gap nodes to real MD sections and page ranges. Content work, not
+  a code fix.
+
+BLOCKER 4. C1-04 AND C1-09 CANNOT BE CLOSED BY CODE.
+  C1-04 BLOCKED: a separate integer PDF sheet and a printed page label cannot
+  both be observed for books whose pages.json was never produced.
+  C1-09 PENDING: presenting a candidate skeleton diff to the architect is an
+  Owner or architect step.
+  Legion correctly refused to relabel C1-04 as passed to reach 90 percent. Do not
+  relabel it either. Needs an Owner decision.
+
+BLOCKER 5. 32 POLITY AND 24 ECONOMY BOOKS LACK pages.json.
+  Step 2 fails STEP0_EVIDENCE_MISSING for them. The OCR queue drains these. After
+  it drains, re-run mppsc new nov/tools/materialize_book_md.py, then Step 2.
+
+BLOCKER 6. WEASYPRINT NOT INSTALLED.
+  No PDF proof, so Step 4 cannot fully pass. Install weasyprint in the step0 venv.
+
+================================================================================
+SECTION 8. WHAT OTHER SESSIONS DID (do not duplicate or contradict)
+================================================================================
+
+LEGION (deepai-legion), commit a37fd537
+  Rebuilt Modern History Step 1 from linked markdown.
+  New step0/linked_runs.py (126 lines): finds runtime/step0/runs/<name>/book.md
+  directories with no jobs.json entry, resolves to a catalog book only on an exact
+  match. 45 unresolved directories were excluded rather than guessed.
+  pages.json is no longer mandatory; missing ledgers are disclosed, not filled
+  with invented page numbers.
+  Every skeleton node now carries an explicit kind.
+  Reported: 25 books, 129 TOC rows, 149 nodes, 111 covered, 74.5 percent.
+  Refused to relabel C1-04 as passed to reach 90 percent. Correct call.
+
+KILO, commit a3d258f9
+  Added the 6-pillar architecture:
+    work/factory/manuals/AUTONOMOUS-PIPELINE-AND-VALIDATION-ARCHITECTURE.md
+  Key decisions in it:
+    - Autonomous continuous execution until 90 percent across all pillars
+    - Current-affairs mapping happens in STEP 1, not Step 3
+    - Stories must derive from real catalog data, never placeholder counts
+    - Six independent pillars, each at 90 percent, with a Fix Subagent and a
+      separate Independent Retest Subagent before advancing
+    - A Final Acceptance Reviewer distinct from all authors and step fixers
+  New checkers in step3/checkers/ (line counts in Section 3.5).
+  Extended UI: ReportsModal, StepGateBar, ValidationTestingPanel, Step1View,
+  Step5View.
+
+THE SIX PILLARS (all must be at or above 90 percent)
+  1. data_fact_checker                    dates, statutes, articles, committees
+  2. all_books_coverage                   no book's unique facts silently omitted
+  3. current_affairs_subtopic_coverage    every planned slot dated and sourced
+  4. storytelling_teaching_style          hook, causal clarity, no invented scenes
+  5. svg_image_validation                 XML, 12px text, no overlap, story under
+                                          every SVG, provenance, illustration label
+  6. technical_zero_dash_print_accessibility  pytest clean, zero dashes,
+                                          JS-disabled complete, monochrome print
+
+================================================================================
+SECTION 9. HOW TO RUN THE PIPELINE (any agent, from the backend)
+================================================================================
+
+PRECONDITIONS, check every time
+  cd "C:\Users\AkshatSinha\Documents\avd\mppsc avd"
+  git branch --show-current          must be arena/deepai-master-factory
+  git pull --rebase origin arena/deepai-master-factory
+  git status --porcelain             know whose uncommitted work is in the tree
+
+  Live server: http://127.0.0.1:8089
+  Confirm it listens: Get-NetTCPConnection -LocalPort 8089 -State Listen
+  Run tests from inside mppsc new nov.
+
+ONE COMMAND, direct
+  cd "mppsc new nov"
+  python -c "import sys; sys.path.insert(0,'.'); import pipeline_runner as pr; rec = pr.PipelineRunner(subject='modern-history').run(); print(rec['status']); [print(s['step'], s['status'], s['score'], s.get('gate')) for s in rec['steps']]"
+
+ONE COMMAND, through the backend (what the UI uses)
+  POST http://127.0.0.1:8089/api/pipeline/run
+  Header: X-Step0-Token: <csrf token from the served index page meta tag>
+  Body:   {"subject": "modern-history", "min_score": 90}
+  Read back with GET /api/pipeline/latest
+
+WHAT EACH STEP DOES
+  Step 0  catalog_scan, then validate_books (READY only when the snapshot
+          resolves the MD; encrypted SKIPPED; HASH_STALE never counted ready)
+  Step 1  build_skeleton scoped to the subject, then validate, then test.
+          Gate: OWNER_GATE_ACCEPT_TOC. The pipeline STOPS here.
+  Step 2  owner_gate_check, stage Step 0 evidence per book, per-book build,
+          then validate and test
+  Step 3  write_chapters, run_checkers (six checkers), critic
+  Step 4  inline_svgs, assemble_book, validate, test
+  Step 5  gate_evaluate. Gate: OWNER_GATE_FINAL_SIGNOFF. Stops and waits.
+
+THE SCORING RULE (this is what was broken)
+  A step passes only when validation and testing both score at or above 90 and
+  every check is ok.
+  A check is only credible if its own detail supports its verdict.
+  validator_guard enforces this.
+  Empty checks score 0. They never pass by default.
+
+THE RETRY LOOP
+  attempt = 0
+  while attempt < MAX_REDO_ATTEMPTS:
+      result = run_step(step)
+      if result passes at or above 90: break
+      diagnose the failing check, fix the named file, add a regression test
+      attempt += 1
+  if still failing: stop and report the blocker
+  Never lower the threshold. Never delete a failing test. Never re-run the same
+  command hoping for a different answer.
+
+REPORTS EVERY STEP MUST PRODUCE
+  runtime/reports/subjects/<slug>/stepN/
+    implementation.json, validation.json, testing.json, allure.html
+  Mirrored to work/subjects/<slug>/reports/stepN/ by
+  mppsc new nov/tools/mirror_reports.py
+
+VERIFY BEFORE ANY COMMIT
+  cd "mppsc new nov"
+  python -m pytest step0 step1 step3 step4 -q
+  python -m py_compile pipeline_runner.py
+  python tools/nodash.py "mppsc new nov"
+  cd frontend; npm run build     if frontend changed
+  Then commit with a [qwen] prefix and push.
+
+================================================================================
+SECTION 10. HARD RULES THAT NEVER BEND
+================================================================================
+
+  1. Owner gates are Owner only. Prepare, report, recommend. Never click
+     Accept TOC or Final Sign-Off.
+  2. Zero U+2013 and U+2014 in anything authored.
+  3. Never print, log, or commit a key or PAT.
+  4. Never fabricate a number, a page, a source, or a test result.
+  5. Never report a PASS without the underlying ratio.
+  6. Never mark a step done from a build exit code alone.
+  7. Leave other sessions' uncommitted work untouched.
+  8. Diagnose once, then act or stop. Do not print the same diagnosis four times.
+  9. Work only on arena/deepai-master-factory. No force push, no branch switch.
+ 10. ONE handover file. Do not create competing handover documents.
+
+================================================================================
+SECTION 11. WHAT TO DO NEXT, IN ORDER
+================================================================================
+
+  1. Resolve BLOCKER 1: the two disagreeing Step 1 skeleton files.
+  2. Write the contract test for /api/step0/latest-reports (Section 6, item 1).
+  3. Diagnose BLOCKER 2: the home view "0/0 MDs" unscoped card.
+  4. Raise Step 1 coverage above 90 percent by source-mapping gap nodes.
+  5. Get an Owner decision on C1-04 and C1-09.
+  6. Let the OCR queue drain, then re-run materialize_book_md.py and Step 2 for
+     Economy and Polity.
+  7. Install weasyprint, then run Step 4 PDF proof.
+  8. Run Step 3 for Modern History (gate says step3 READY).
+  9. Deploy the approval subagent per gate, and the three image subagents
+     (Creator, Prompt Author, Work Recorder).
+ 10. Add live UI refresh so the Owner sees backend runs without a manual reload.
+
+================================================================================
+SECTION 12. WHERE EVERYTHING LIVES
+================================================================================
+
+  Pipeline runner              mppsc new nov/pipeline_runner.py
+  Validator guard              mppsc new nov/step1/validator_guard.py
+  Step critic                  mppsc new nov/step4/step_critic.py
+  Canonical MD (source truth)  mppsc new nov/book_md/<book_id>.md
+  MD beside PDFs (derived)     <subject>/resource/.../<pdf stem>.md
+  Materialise script           mppsc new nov/tools/materialize_book_md.py
+  Mirror reports script        mppsc new nov/tools/mirror_reports.py
+  Runtime state (gitignored)   mppsc new nov/runtime/
+  Canonical reports            work/subjects/<slug>/reports/stepN/
+  Stories and ACs              mppsc new nov/testing/stories/
+  Teaching manuals             work/factory/manuals/teaching-style/
+  Architecture spec            work/factory/manuals/AUTONOMOUS-PIPELINE-AND-VALIDATION-ARCHITECTURE.md
+  Canonical folder spec        work/factory/manuals/CANONICAL-SUBJECT-FOLDER-STRUCTURE.md
+  Coordination mail            work/coordination-v1/data/mail/
+  THIS HANDOVER                work/coordination-v1/HANDOVER.txt
+
+  Consolidated into this file and removed as separate handovers:
+    MASTER-PIPELINE-PLAN-AND-STATUS.md  (content absorbed into Sections 1 to 12)
+    SESSION-HANDOVER-2026-12-07.txt     (content absorbed into Sections 1 to 12)
+    QWEN-LANE-JOURNEY-LOG.md            (journey notes absorbed into Section 5)
+  Still separate and still valid, because they are different documents:
+    DEEPAI-EXECUTION-PLAN-QWEN-STEPS.md (DeepAI's own execution plan, 30.3 KB)
+
+================================================================================
+SECTION 13. SECURITY AUDIT RESULT
+================================================================================
+
+  GitHub PAT removed from .git/config; remote is now a clean URL.
+  Raw OrcaRouter and Coarena keys redacted from three work/ docs (commit 75286ffc).
+  Those keys should still be rotated by the Owner, because they sit in git history.
+  No fleet persistence found: no scheduled tasks, no startup launchers, no Run keys.
+  RDP flagged to the Owner: TermService on 0.0.0.0:3389 with firewall open on all
+  profiles. That is a Windows config decision for the Owner, not changed by us.
+
+================================================================================
+SECTION 14. UNCOMMITTED FILES AT TIME OF WRITING (not mine, left alone)
+================================================================================
+
+  tools/_debug_dom.mjs
+  tools/_debug_frames.mjs
+  tools/_debug_headful.mjs
+  tools/_debug_net.mjs
+  tools/_debug_perchance.mjs
+  tools/_debug_persist.mjs
+
+These are untracked debug scripts from another session's Perchance investigation.
+I did not touch them. Whoever owns them should either commit or delete them.
+
+================================================================================
+END OF HANDOVER
+================================================================================
