@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-12-07T08:03:20Z",
+  "reviewer": "Subagent 1 (Step 1 current-affairs and subtopic researcher); not independently reviewed",
+  "method": "web_search excerpts (not full-page fetches) plus read-only inspection of runtime/step1/skeleton.json (146 nodes) and runtime/step1/toc.json (126 rows)",
+  "proposals": [
+    {
+      "id": "CA-01",
+      "title": "Vande Mataram 150th year commemoration",
+      "parent_id": "node-71660297b5d8e65e",
+      "parent_title": "Beginning of Modern Nationalism in India",
+      "kind": "current_affairs",
+      "date": "2025-11-07 (inauguration of the 150-year commemoration)",
+      "rationale": "Government commemoration of Vande Mataram marks the song's 150 years, relevant to nationalist cultural symbols. Placement is provisional; the 1875 composition date was not verified in this run.",
+      "evidence": [
+        {"type": "web", "source": "Ministry of Culture event page", "url": "web_search result: Vande Mataram 150 years, inauguration 7 Nov 2025, Indira Gandhi Indoor Stadium, New Delhi; portal vandemataram150.in; commemorative coin and stamp released"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CA-02",
+      "title": "Janjatiya Gaurav Varsh: Birsa Munda 150th birth anniversary",
+      "parent_id": "node-aa79be8ac16a5034",
+      "parent_title": "15.tribalandpeasantsrevolt",
+      "kind": "current_affairs",
+      "date": "2024-11-15 to 2025-11-15 (Janjatiya Gaurav Varsh; Janjatiya Gaurav Divas 15 Nov 2025)",
+      "rationale": "Year-long national commemoration of Birsa Munda's 150th birth anniversary, tied to the 1895-1900 tribal movement. A dated regional-tribal subtopic with no current hook in the skeleton.",
+      "evidence": [
+        {"type": "web", "source": "PIB press release, 14 Nov 2024", "url": "https://www.pib.gov.in (Janjatiya Gaurav Varsh)"},
+        {"type": "web", "source": "PIB press note, 14 Nov 2025", "url": "https://www.pib.gov.in (Janjatiya Gaurav Divas, 15 Nov, birth year 1874)"},
+        {"type": "web", "source": "PIB release, 31 Oct 2025", "url": "https://www.pib.gov.in (Janjatiya Gaurav Varsh Pakhwada, 1-15 Nov 2025)"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CA-03",
+      "title": "Samvidhan Hatya Diwas (25 June) and 50 years of the Emergency",
+      "parent_id": null,
+      "parent_title": "No post-1964 parent node found in runtime/step1/skeleton.json; placement for architect decision",
+      "kind": "current_affairs",
+      "date": "2024-06-25 to 2026-06-25 (50th-year observance); annual 25 June",
+      "rationale": "The Emergency (1975-77) has no matching title in the skeleton, so post-1964 constitutional and political history appears to be a gap. Placement must be decided by the architect.",
+      "evidence": [
+        {"type": "web", "source": "Ministry of Culture page", "url": "web_search result: observed annually 25 June; 50th-year observance 25 June 2024 to 25 June 2026"},
+        {"type": "web", "source": "PMO release, 25 June 2025", "url": "web_search result: Cabinet resolution marking 50 years since the Emergency"}
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "CA-04",
+      "title": "Sardar Patel 150th birth anniversary and Rashtriya Ekta Diwas (Run for Unity)",
+      "parent_id": "node-23997c420fe7a46c",
+      "parent_title": "The Indian States",
+      "kind": "current_affairs",
+      "date": "2025-10-31",
+      "rationale": "Integration of princely states is the historical content; the 150th anniversary and Rashtriya Ekta Diwas are dated national events. Parent is provisional and the node's scope should be checked.",
+      "evidence": [
+        {"type": "web", "source": "PIB releases dated 31 Oct 2025", "url": "https://www.pib.gov.in (Run for Unity, flag-off by Amit Shah)"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CA-05",
+      "title": "Samvidhan Diwas and 75 years of the Constitution (Lok Sabha special discussion)",
+      "parent_id": "node-b24a5abca6331513",
+      "parent_title": "Making of the Constitution for India",
+      "kind": "current_affairs",
+      "date": "2024-11-26 (10th Samvidhan Diwas); 2024-12-14 (PM address to Lok Sabha)",
+      "rationale": "Dated constitutional commemoration tied to the Constitution's adoption on 26 Nov 1949; gives the constitution-making node a current hook.",
+      "evidence": [
+        {"type": "web", "source": "PIB, 14 Dec 2024", "url": "https://www.pib.gov.in (PM address to Lok Sabha special discussion)"},
+        {"type": "web", "source": "PIB, 26 Nov 2024", "url": "https://www.pib.gov.in (10th Samvidhan Diwas, Samvidhan Sadan)"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CA-06",
+      "title": "Rani Avantibai Lodhi martyrdom day (Ramgarh, MP)",
+      "parent_id": "legacy-e421fba16c687c42",
+      "parent_title": "Madhya Pradesh & Subaltern Freedom Fighters Master Chronicle (1818-1956)",
+      "kind": "regional_subtopic",
+      "date": "2026-03-20 (martyrdom day tribute); observed each year",
+      "rationale": "Madhya Pradesh regional figure of 1857. The skeleton's MP master chronicle is a LEGACY_REFERENCE with no child nodes, so this is a missing regional subtopic.",
+      "evidence": [
+        {"type": "web", "source": "PIB, 20 Mar 2026", "url": "https://www.pib.gov.in (Amit Shah tribute on martyrdom day)"},
+        {"type": "web", "source": "MP Today, 2 Mar 2025 (Hindi)", "url": "web_search result: Shivpuri commemoration planning"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CA-07",
+      "title": "Bhopal State merger (1949) and formation of Madhya Pradesh (1 Nov 1956)",
+      "parent_id": "legacy-e421fba16c687c42",
+      "parent_title": "Madhya Pradesh & Subaltern Freedom Fighters Master Chronicle (1818-1956)",
+      "kind": "regional_subtopic",
+      "date": "1949-04-30 (merger agreement); 1949-06-01 (Chief Commissioner); 1956-11-01 (formation of MP)",
+      "rationale": "Core MP state-formation history with no node: Bhopal merger, and amalgamation of Madhya Bharat and Vindhya Pradesh under the States Reorganisation Act 1956.",
+      "evidence": [
+        {"type": "web", "source": "States Reorganisation Act 1956 (Act No. 37 of 1956)", "url": "https://thc.nic.in/Central%20Governmental%20Acts/States%20Re-Organisation%20Act,%201956.pdf (section 9; appointed day 1 Nov 1956)"},
+        {"type": "web", "source": "District Bhopal government history", "url": "https://bhopal.nic.in/en/history/ (merger agreement 30 Apr 1949; takeover 1 Jun 1949)"},
+        {"type": "web", "source": "Lok Bhavan MP", "url": "https://governor.mp.gov.in/Mp_Formation.aspx (MP came into existence 1 Nov 1956)"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CA-08",
+      "title": "Declassification of Netaji files (2014-2016)",
+      "parent_id": "legacy-71296e91de0040f5",
+      "parent_title": "Subhas Chandra Bose, Azad Hind Fauj (INA), Red Fort Trials & RIN Mutiny (1943-1946)",
+      "kind": "archival_development",
+      "date": "2014-12-17 (MHA declassification); 2015-12-04 (PMO handover); 2016-01-23 (digital release)",
+      "rationale": "Archival release of Netaji Subhas Chandra Bose papers, relevant to INA-era historiography. Parent is a legacy reference, so placement is provisional.",
+      "evidence": [
+        {"type": "web", "source": "National Archives of India page", "url": "web_search result: declassified Netaji Papers; PMO handover 4 Dec 2015; digital release 23 Jan 2016"},
+        {"type": "web", "source": "PIB, 17 Dec 2014", "url": "https://www.pib.gov.in (MHA declassification)"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CA-09",
+      "title": "Kakori Train Action centenary (9 Aug 2025)",
+      "parent_id": "legacy-d87aafa5b16ce736",
+      "parent_title": "Second Phase Revolutionaries, Left, Peasant, Tribal & Labour Movements (1920-1945)",
+      "kind": "current_affairs",
+      "date": "2025-08-09",
+      "rationale": "Centenary of the 1925 Kakori Train Action by HRA revolutionaries; a dated national commemoration tied to the revolutionary-movement subtopic.",
+      "evidence": [
+        {"type": "web", "source": "PIB, 9 Aug 2025", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2154655 (PM tribute on 100th anniversary)"},
+        {"type": "web", "source": "DD News", "url": "https://ddnews.gov.in/en/pm-modi-cm-yogi-pay-tribute-to-revolutionaries-on-centenary-of-kakori-rail-conspiracy/"}
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CA-10",
+      "title": "Partition Horrors Remembrance Day (14 August)",
+      "parent_id": "node-3d00150365816009",
+      "parent_title": "Independence with Partition",
+      "kind": "current_affairs",
+      "date": "2021-08-14 (declared; observed annually)",
+      "rationale": "Annual national day declared in 2021 by gazette notification; a dated commemoration tied to the Partition node.",
+      "evidence": [
+        {"type": "web", "source": "PIB, 14 Aug 2021", "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1745768 (declaration)"},
+        {"type": "web", "source": "Hindustan Times, 14 Aug 2021", "url": "https://www.hindustantimes.com/india-news/home-ministry-notifies-august-14-as-partition-horrors-remembrance-day-101628944798955.html (gazette notification)"}
+      ],
+      "confidence": "high"
+    }
+  ],
+  "dropped": [
+    {"title": "Subhas Chandra Bose Parakram Diwas (23 Jan)", "reason": "Not searched in this run; no dated evidence gathered. Not proposed."},
+    {"title": "1857 150th anniversary and Mangal Pandey", "reason": "Commemoration was in 2007; not current. Not proposed."}
+  ]
+}
