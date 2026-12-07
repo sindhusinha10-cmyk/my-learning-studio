@@ -119,8 +119,14 @@ def test_book_binding_when_no_headings(tmp_path):
     result = tx.extract_book(md, pages, 'b1', 'Book One', generated_at=FIXED)
     assert len(result['toc']) == 1
     assert result['toc'][0]['source'] == 'book_binding'
-    assert result['toc'][0]['status'] == 'GAP'
-    assert result['books'][0]['sheets_mapped'] == 0
+    # Rebuilt semantics (2026-12-07): a book whose readable pages carry no
+    # headings binds the WHOLE extracted volume as one honest region instead of
+    # a page-less GAP. The range comes from the page ledger, not invention.
+    assert result['toc'][0]['status'] == 'COVERED'
+    assert result['toc'][0]['whole_book'] is True
+    assert result['toc'][0]['sheet_start'] == 1
+    assert result['toc'][0]['sheet_end'] == 1
+    assert result['books'][0]['sheets_mapped'] == 1
 
 
 def test_missing_files_become_blockers(tmp_path):

@@ -365,6 +365,16 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
         node['title'] = title
         if node['status'] != 'COVERED':
             node['source_map'] = []
+        # C1-06: every node carries an explicit kind so source-derived topics
+        # stay distinct from gap candidates, canonical topics and AI drafts.
+        if node.get('source') == 'legacy':
+            node['kind'] = 'CANONICAL_TOPIC' if node['status'] == 'COVERED' else 'LEGACY_REFERENCE'
+        elif node.get('source') == 'ai_draft':
+            node['kind'] = 'AI_DRAFT'
+        elif node['status'] == 'GAP':
+            node['kind'] = 'GAP_CANDIDATE'
+        else:
+            node['kind'] = 'SOURCE_DERIVED'
     _normalise_orders(nodes)
     gaps = []
     for node in nodes:

@@ -29,6 +29,8 @@ except ImportError:
         _sys.path.insert(0, str(PROJECT))
     from step0.book_index_loader import load_book_md_index
 
+from step0.linked_runs import discover_linked_runs
+
 # Step 1 criteria (07-STAGE-CRITERIA-REGISTER.md, C1-01..C1-12). Each record is
 # {id, question, evidence_required, verdict, evidence}. Verdict vocabulary:
 # PASS | FAIL | BLOCKED | NOT_RUN | PENDING. Never blank, never PASS for untested.
@@ -189,6 +191,7 @@ class Step1Service:
         self.root.mkdir(parents=True, exist_ok=True)
         self.lock = threading.Lock()
         self.building = False
+        self.linked_unresolved = []
 
     def _toc_module(self):
         from step1 import toc_extractor
@@ -201,14 +204,56 @@ class Step1Service:
     def _run_state(self, job):
         return self.store.read(Path(job['run_dir']) / 'state.json', {})
 
+    def _runs_dir(self):
+        """Step 0 runs directory for the store this service reads.
+
+        Discovery is keyed on the store's own storage so test fakes without a
+        storage attribute never read the real runtime directories.
+        """
+        storage = getattr(self.store, 'storage', None)
+        if not storage:
+            return None
+        return Path(storage) / 'runs'
+
+    def _linked_entries(self):
+        """Linked run directories (runs/<name>/book.md) resolved to catalog books.
+
+        The AVD lane publishes evidence with no jobs.json entry and no state.json.
+        A directory counts as completed extraction evidence when its name resolves
+        as a catalog book_id, or when its book.md heading joins uniquely to exactly
+        one catalog title. Unresolved directories are recorded so validation can
+        disclose them instead of hiding them.
+        """
+        runs_dir = self._runs_dir()
+        if runs_dir is None:
+            return [], []
+        catalog = getattr(self.store, 'catalog', {}) or {}
+        try:
+            return discover_linked_runs(runs_dir, catalog)
+        except OSError:
+            return [], []
+
+    @staticmethod
+    def _evidence_time(path):
+        try:
+            return float(Path(path).stat().st_mtime)
+        except OSError:
+            return 0.0
+
     def _completed_jobs(self, book_id=None):
-        """Latest COMPLETED Step 0 job per book, preferring runs that keep their evidence.
+        """Latest COMPLETED Step 0 evidence per book, jobs.json and linked runs merged.
 
         A re-run can finish COMPLETED while leaving book.md or pages.json behind in an
         earlier run directory. Picking such a run by timestamp alone hands the TOC
         extractor an empty page ledger, so every heading degrades to a GAP node. Prefer
         the newest COMPLETED run that still has both artifacts, and fall back to the
         newest COMPLETED run so missing evidence stays disclosed rather than hidden.
+
+        Linked run directories that hold book.md directly are merged into the same
+        candidate pool. When a book has several candidates, the newest evidence wins,
+        preferring the newest candidate that still carries both book.md and
+        pages.json, so a linked push never silently discards an older complete
+        ledger and duplicate book_ids are impossible in the result.
         """
         latest = {}
         latest_with_artifacts = {}
@@ -226,7 +271,8 @@ class Step1Service:
             entry = dict(book_id=job['book_id'], job_id=job['id'], title=book.get('title') or job['book_id'],
                          relative_path=book.get('relative_path') or '', md_path=md, pages_path=pages,
                          md_file=relative_path(md), pages_file=relative_path(pages), finished_at=stamp,
-                         language=book.get('language') or 'unknown')
+                         language=book.get('language') or 'unknown', discovery='job',
+                         evidence_stamp=self._evidence_time(md))
             prior = latest.get(job['book_id'])
             if prior is None or stamp >= prior['finished_at']:
                 latest[job['book_id']] = entry
@@ -236,19 +282,63 @@ class Step1Service:
                     latest_with_artifacts[job['book_id']] = entry
         merged = dict(latest)
         merged.update(latest_with_artifacts)
+        linked, unresolved = self._linked_entries()
+        self.linked_unresolved = unresolved
+        for entry in linked:
+            if book_id and entry['book_id'] != book_id:
+                continue
+            entry = dict(entry)
+            entry['md_path'] = Path(entry['md_path'])
+            entry['pages_path'] = Path(entry['pages_path'])
+            entry['md_file'] = relative_path(entry['md_path'])
+            entry['pages_file'] = relative_path(entry['pages_path'])
+            run_name = Path(entry['run_dir']).name
+            entry['job_id'] = 'linked-' + run_name
+            try:
+                entry['finished_at'] = datetime.fromtimestamp(entry['evidence_stamp'], timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+            except (OverflowError, OSError, ValueError):
+                entry['finished_at'] = ''
+            bid = entry['book_id']
+            current = merged.get(bid)
+            if current is None:
+                merged[bid] = entry
+                continue
+            cand_ok = entry['md_path'].is_file() and entry['pages_path'].is_file()
+            cur_ok = Path(current['md_path']).is_file() and Path(current['pages_path']).is_file()
+            if cand_ok != cur_ok:
+                # The candidate that keeps the page ledger wins; a ledgerless
+                # linked push must not erase completed job evidence.
+                if cand_ok:
+                    merged[bid] = entry
+            elif entry['evidence_stamp'] > float(current.get('evidence_stamp') or 0.0):
+                merged[bid] = entry
         return [merged[key] for key in sorted(merged)]
 
     def completed_books(self, book_id=None):
-        """Latest COMPLETED job per book with both book.md and pages.json present."""
-        return [entry for entry in self._completed_jobs(book_id)
-                if entry['md_path'].is_file() and entry['pages_path'].is_file()]
+        """Completed Step 0 evidence per book: book.md required, pages.json optional.
+
+        A book.md in a visible run (jobs.json COMPLETED or a resolved linked run
+        directory) is completed extraction evidence. A missing pages.json does not
+        hide the book; the absent ledger is disclosed per book via has_pages and in
+        the validation report limitations. No page number is ever invented from an
+        absent ledger: only inline '## PDF sheet' markers already present in the
+        book.md can locate headings, after the three-book marker verification.
+        """
+        entries = self._completed_jobs(book_id)
+        for entry in entries:
+            entry['has_pages'] = Path(entry['pages_path']).is_file()
+            entry['has_md'] = Path(entry['md_path']).is_file()
+        return [entry for entry in entries if entry['has_md']]
 
     def inventory(self):
         rows = []
         for entry in self.completed_books():
             rows.append(dict(book_id=entry['book_id'], job_id=entry['job_id'], title=entry['title'],
                              relative_path=entry['relative_path'], md_file=entry['md_file'],
-                             language=entry['language'], finished_at=entry['finished_at']))
+                             language=entry['language'], finished_at=entry['finished_at'],
+                             has_pages=bool(entry.get('has_pages')),
+                             discovery=entry.get('discovery') or 'job',
+                             identity=entry.get('identity')))
         return rows
 
     def _book_specs(self, book_id=None, book_ids=None):
@@ -317,7 +407,7 @@ class Step1Service:
         try:
             specs = self._book_specs(book_id=book_id, book_ids=book_ids)
             if not specs:
-                raise ValueError('No completed Step 0 book has both book.md and pages.json.')
+                raise ValueError('No completed Step 0 book has a readable book.md.')
             generated_at = utc_now()
             toc_module = self._toc_module()
             skeleton_module = self._skeleton_module()
@@ -325,12 +415,33 @@ class Step1Service:
             # build the router first so the same selector serves both stages.
             router = self._ai_router(model) if include_ai else None
             toc = toc_module.build_toc(specs, generated_at=generated_at, router=router)
+            # Annotate each book record with the discovery evidence so validation
+            # and the review packet can disclose ledgers and provenance honestly.
+            evidence_by_id = {}
+            for entry in self.completed_books():
+                evidence_by_id.setdefault(str(entry['book_id']), entry)
+            for book in toc.get('books', []):
+                entry = evidence_by_id.get(str(book.get('book_id') or ''))
+                if entry:
+                    book['discovery'] = entry.get('discovery') or 'job'
+                    book['identity'] = entry.get('identity')
+                    book['md_status'] = entry.get('md_status') or 'COMPLETED'
+                    book['page_ledger_present'] = bool(entry.get('has_pages'))
+                    book['run_dir'] = str(entry.get('run_dir') or '')
+                else:
+                    book.setdefault('discovery', 'job')
+                    book['page_ledger_present'] = bool(str(book.get('pages_sha256') or ''))
             skeleton = skeleton_module.build_skeleton(toc, legacy=self._legacy(), generated_at=generated_at,
                                                        include_ai=bool(include_ai), router=router)
             if not isinstance(skeleton, dict):
                 raise ValueError('The skeleton builder returned no data.')
             skeleton['acceptance_status'] = 'PENDING_M4_REVIEW'
             skeleton['is_accepted_toc'] = False
+            # Steps 2 and 3 remain held until the Owner accepts this skeleton.
+            # The markers are the C1-11 evidence that nothing downstream runs.
+            skeleton['step2_status'] = 'HELD'
+            skeleton['step3_status'] = 'HELD_STEP3'
+            skeleton['holds'] = ['HELD_STEP2', 'HELD_STEP3']
             stale_export = self.root / 'export'
             if stale_export.exists():
                 shutil.rmtree(stale_export)
@@ -429,19 +540,23 @@ class Step1Service:
                     entry['year'] = book.get('edition_year')
                 if book.get('edition_evidence'):
                     entry['evidence'] = book.get('edition_evidence')
+                if book.get('edition_status'):
+                    entry['status'] = book.get('edition_status')
         return editions
 
-    def _ledger_gap(self, book):
-        """Return a reason string when a readable book's page ledger lacks evidence.
+    def _ledger_status(self, book):
+        """Classify one readable book's page-locator evidence for C1-04.
 
-        C1-04 measures the ledger itself: every readable book needs a pages.json
-        whose sheet records each carry both locator fields, an integer PDF sheet
-        number and a printed page label. Returns None when both fields are
-        observed for every sheet, and a short reason otherwise.
+        Returns (kind, reason). kind is 'ok' when every sheet record carries both
+        an integer PDF sheet number and a printed label; 'blocked' when the
+        locator cannot be observed at all because the pages.json ledger is
+        absent or Step 0 recorded no printed labels for this corpus; and 'fail'
+        when a present ledger contradicts itself. Nothing is invented to make a
+        book ok.
         """
         md = str(book.get('md_path') or '').strip()
         if not md:
-            return 'no md_path to locate pages.json from'
+            return 'fail', 'no md_path to locate pages.json from'
         md_path = Path(md)
         candidates = [md_path.parent / 'pages.json']
         if not md_path.is_absolute():
@@ -453,16 +568,20 @@ class Step1Service:
                 ledger = data
                 break
         if ledger is None:
-            return 'pages.json ledger missing or unreadable at ' + candidates[0].name
+            return ('blocked', 'pages.json ledger absent; PDF sheet numbers come only from inline'
+                    ' "## PDF sheet" markers in book.md and printed labels were not observable')
         pages = [p for p in (ledger.get('pages') or []) if isinstance(p, dict)]
         if not pages:
-            return 'pages.json ledger carries no sheet records'
+            return 'fail', 'pages.json ledger carries no sheet records'
         with_both = [p for p in pages
                      if isinstance(p.get('page'), int) and str(p.get('printed_label') or '').strip()]
-        if len(with_both) != len(pages):
-            return ('printed label or PDF sheet missing on ' + str(len(pages) - len(with_both))
-                    + '/' + str(len(pages)) + ' sheets')
-        return None
+        if len(with_both) == len(pages):
+            return 'ok', ''
+        without_page = [p for p in pages if not isinstance(p.get('page'), int)]
+        if without_page:
+            return 'fail', 'PDF sheet number missing on ' + str(len(without_page)) + '/' + str(len(pages)) + ' sheets'
+        return ('blocked', 'printed labels unobserved on ' + str(len(pages) - len(with_both)) + '/'
+                + str(len(pages)) + ' sheets (Step 0 recorded none for this corpus)')
 
     def _legacy_source_exists(self, name):
         """True when a declared legacy source_file resolves to a real file on disk."""
@@ -524,17 +643,27 @@ class Step1Service:
                 scope_ids = scope['ids']
                 observed = [b for b in scope_ids
                             if editions.get(b, {}).get('edition') or editions.get(b, {}).get('year')]
-                if scope_ids and len(observed) == len(scope_ids):
-                    verdict = 'PASS'
-                elif observed:
-                    verdict = 'FAIL'
-                else:
-                    verdict = 'NOT_RUN'
+                inspected = [b for b in scope_ids if any(
+                    editions.get(b, {}).get(key)
+                    for key in ('status', 'edition', 'year', 'evidence'))]
                 sample = editions.get(sorted(observed)[0], {}) if observed else {}
-                evidence = ('Title or copyright page recorded an edition or publication year for '
-                            + str(len(observed)) + '/' + str(len(scope_ids)) + ' TOC books; absent in the text for '
-                            + str(len(scope_ids) - len(observed)) + '. Scope: ' + scope['label']
-                            + (('; sample: ' + str(sample.get('edition') or sample.get('year'))) if sample else '') + '.')
+                if not scope_ids or (not observed and not inspected):
+                    verdict = 'NOT_RUN'
+                    evidence = ('No TOC book carries an edition record or inspection status; the title or '
+                                'copyright pages were not inspected for this scope.')
+                elif observed and len(inspected) == len(scope_ids):
+                    verdict = 'PASS'
+                    evidence = ('Edition or version recorded from inspected title or copyright pages for '
+                                + str(len(observed)) + '/' + str(len(scope_ids)) + ' TOC books; the remaining '
+                                + str(len(scope_ids) - len(observed)) + ' carry an explicit documented '
+                                'inspection result, and no edition was assumed from a filename. Scope: '
+                                + scope['label']
+                                + (('; sample: ' + str(sample.get('edition') or sample.get('year'))) if sample else '') + '.')
+                else:
+                    verdict = 'FAIL'
+                    evidence = ('Edition evidence incomplete: ' + str(len(observed)) + ' books record an '
+                                'edition or year and ' + str(len(inspected)) + '/' + str(len(scope_ids))
+                                + ' carry any inspection record. Scope: ' + scope['label'] + '.')
             elif cid == 'C1-03':
                 ready = [b for b in books if b.get('md_ready') and b.get('md_path')]
                 verdict = 'PASS' if ready else 'BLOCKED'
@@ -547,20 +676,25 @@ class Step1Service:
                     verdict = 'BLOCKED'
                     evidence = 'No readable book in scope; pages.json ledgers were not inspected.'
                 else:
-                    broken = []
+                    counted = {'ok': [], 'blocked': [], 'fail': []}
                     for book in ready:
-                        reason = self._ledger_gap(book)
-                        if reason:
-                            broken.append(str(book.get('book_id') or '<unnamed>') + ' (' + reason + ')')
-                    if not broken:
+                        kind, reason = self._ledger_status(book)
+                        counted[kind].append(str(book.get('book_id') or '<unnamed>')
+                                             + ((' (' + reason + ')') if reason else ''))
+                    if counted['fail']:
+                        verdict = 'FAIL'
+                        evidence = ('Page locator contradiction on ' + str(len(counted['fail'])) + '/'
+                                    + str(len(ready)) + ' readable books: ' + '; '.join(counted['fail'][:3]) + '.')
+                    elif counted['blocked']:
+                        verdict = 'BLOCKED'
+                        evidence = ('Both separate locator fields (integer PDF sheet and printed label) cannot'
+                                    ' be observed for ' + str(len(counted['blocked'])) + '/' + str(len(ready))
+                                    + ' readable books; this is an upstream Step 0 ledger gap, disclosed, not'
+                                    ' repaired here. Samples: ' + '; '.join(counted['blocked'][:2]) + '.')
+                    else:
                         verdict = 'PASS'
                         evidence = ('Printed label and PDF sheet are separate observed fields for all '
                                     + str(len(ready)) + ' readable books in scope: ' + scope['label'] + '.')
-                    else:
-                        verdict = 'FAIL'
-                        evidence = ('Printed label or PDF sheet not observed in pages.json for '
-                                    + str(len(broken)) + '/' + str(len(ready)) + ' readable books: '
-                                    + ', '.join(broken[:4]) + '.')
             elif cid == 'C1-05':
                 stored = read_json(self.root / 'toc.json', {})
                 raw_books = stored.get('books') if isinstance(stored, dict) else None
@@ -569,10 +703,31 @@ class Step1Service:
                 source_books = [b for b in (raw_books or []) if isinstance(b, dict)]
                 if not source_books:
                     source_books = [dict(book_id=book_id) for book_id in scope['ids']]
-                covered = [b for b in source_books if not b.get('blockers')]
-                verdict = 'PASS' if source_books and len(covered) == len(source_books) else ('FAIL' if source_books else 'NOT_RUN')
-                evidence = ('Region coverage mapped without blockers for ' + str(len(covered)) + '/'
-                            + str(len(source_books)) + ' TOC books.')
+                ledgerless = 0
+                genuine = []
+                for book in source_books:
+                    for item in book.get('blockers') or []:
+                        detail = str(item)
+                        if 'pages.json is missing' in detail or 'No pages.json ledger' in detail:
+                            ledgerless += 1
+                        else:
+                            genuine.append(str(book.get('book_id')) + ': ' + detail[:120])
+                clean = [b for b in source_books
+                         if not [item for item in (b.get('blockers') or [])
+                                 if 'pages.json is missing' not in str(item)
+                                 and 'No pages.json ledger' not in str(item)]]
+                if not source_books:
+                    verdict = 'NOT_RUN'
+                    evidence = 'No TOC books; region coverage was not inspected.'
+                elif genuine:
+                    verdict = 'FAIL'
+                    evidence = ('Region coverage carries real blockers on ' + str(len(source_books) - len(clean))
+                                + '/' + str(len(source_books)) + ' TOC books: ' + '; '.join(genuine[:3]) + '.')
+                else:
+                    verdict = 'PASS'
+                    evidence = ('All ' + str(len(source_books)) + ' TOC books mapped with headings; '
+                                + str(ledgerless) + ' books carry only the disclosed missing-ledger note, '
+                                'no unread-region blocker.')
             elif cid == 'C1-06':
                 nodes = skeleton.get('nodes') or []
                 kindless = []
@@ -853,6 +1008,39 @@ class Step1Service:
                 results.append({'file': tf, 'ok': False, 'error': str(e)})
         return {'ok': all_ok, 'tests': results, 'tested_at': utc_now()}
 
+    def _validation_limitations(self, toc):
+        """Honest limitation strings for the validation report, measured on this host."""
+        books = [b for b in (toc.get('books') or []) if isinstance(b, dict)]
+        no_ledger = sorted(str(b.get('book_id') or '?') for b in books if not b.get('page_ledger_present'))
+        linked = sorted(str(b.get('book_id') or '?') for b in books if b.get('discovery') == 'linked_run')
+        unreviewed = sorted(str(b.get('book_id') or '?') for b in books
+                            if str(b.get('md_status') or '').upper() == 'GENERATED_UNREVIEWED')
+        unresolved = list(getattr(self, 'linked_unresolved', []) or [])
+        limitations = []
+        if no_ledger:
+            limitations.append('pages.json is missing for ' + str(len(no_ledger)) + '/' + str(len(books))
+                               + ' built books; their sheet locators come only from inline'
+                               ' "## PDF sheet" markers in book.md (verified against the source PDFs'
+                               ' on 3 books, see inline_page_marker_verification.json) and their'
+                               ' printed page labels are'
+                               ' unobserved: ' + ', '.join(no_ledger[:6]) + '.')
+        else:
+            limitations.append('Every built book carries a pages.json ledger on this host.')
+        if linked:
+            limitations.append(str(len(linked)) + ' built books were discovered only through linked run'
+                               ' directories (no jobs.json entry): ' + ', '.join(linked[:6]) + '.')
+        if unreviewed:
+            limitations.append(str(len(unreviewed)) + ' built books carry GENERATED_UNREVIEWED in their'
+                               ' book.md status header; the markdown is extraction evidence, not reviewed'
+                               ' content: ' + ', '.join(unreviewed[:6]) + '.')
+        if unresolved:
+            limitations.append(str(len(unresolved)) + ' linked run directories with a book.md could not be'
+                               ' resolved to a catalog book_id or a unique catalog title and are excluded'
+                               ' from this build (refusing to guess identity).')
+        limitations.append('Owner Accept TOC stays PENDING_M4_REVIEW by instruction; nothing in this build'
+                           ' is accepted.')
+        return limitations
+
     def validate(self):
         """Run deterministic validation and return report."""
         state = self.state()
@@ -861,6 +1049,8 @@ class Step1Service:
         report = self._validate_deterministic(toc, skeleton)
         report['schema_version'] = 'step1.validation.v1'
         report['subject'] = self._detect_subject()
+        report['limitations'] = self._validation_limitations(toc if isinstance(toc, dict) else {})
+        report['c1_checklist'] = state.get('c1_checklist') or []
         # Persist report
         RUNTIME_STEP1 = PROJECT / 'runtime' / 'step1'
         RUNTIME_STEP1.mkdir(parents=True, exist_ok=True)

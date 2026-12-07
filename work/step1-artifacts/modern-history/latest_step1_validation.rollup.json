@@ -2,13 +2,13 @@
   "checks": [
     {
       "check": "toc_nodes_complete",
-      "detail": "All 40 TOC nodes have id and title",
+      "detail": "All 126 TOC nodes have id and title",
       "ok": true,
       "subject": "modern-history"
     },
     {
       "check": "skeleton_nodes_complete",
-      "detail": "All 60 skeleton nodes have id, title, and level",
+      "detail": "All 146 skeleton nodes have id, title, and level",
       "ok": true,
       "subject": "modern-history"
     },
@@ -26,14 +26,14 @@
     },
     {
       "check": "gap_coverage",
-      "detail": "15 skeleton gaps documented (not a validation failure)",
+      "detail": "8 skeleton gaps documented (5.5% of 146)",
       "ok": true,
       "subject": "modern-history"
     },
     {
       "check": "coverage_map",
-      "detail": "Coverage: 25/60 nodes (41.7%)",
-      "ok": true,
+      "detail": "Coverage 118/146 nodes (80.8%), below the 90.0% minimum",
+      "ok": false,
       "subject": "modern-history"
     },
     {
@@ -45,33 +45,57 @@
   ],
   "counts": {
     "blocked": 0,
-    "failed": 0,
+    "failed": 1,
     "not_run": 0,
-    "passed": 1,
+    "passed": 0,
     "total": 1
   },
-  "generated_at": "2026-12-06T20:05:18Z",
+  "generated_at": "2026-12-07T06:03:59Z",
   "kind": "validation",
-  "ok": true,
+  "ok": false,
   "schema_version": "step1.validation.rollup.v1",
-  "status": "PASSED",
+  "status": "FAILED",
   "step": "step1",
   "subject_count": 1,
   "subjects": {
     "modern-history": {
       "counts": {
-        "books_in_subject": 26,
-        "books_with_md": 10,
-        "coverage_nodes": 25,
-        "gaps": 15,
-        "skeleton_nodes": 60,
-        "toc_rows": 40
+        "built_with_pages_json": 24,
+        "built_without_pages_json": 1,
+        "catalog_books_total": 206,
+        "coverage_nodes": 118,
+        "coverage_nodes_total": 146,
+        "gaps_in_skeleton": 8,
+        "gaps_in_toc": 9,
+        "inventory_books_discovered_total": 183,
+        "inventory_by_discovery": {
+          "job": 24,
+          "linked_run": 1
+        },
+        "linked_runs_unresolved": 45,
+        "modern_history_built_with_md": 25,
+        "modern_history_defined": 36,
+        "modern_history_without_md_on_host": 11,
+        "skeleton_kind_split": {
+          "GAP_CANDIDATE": 8,
+          "LEGACY_REFERENCE": 20,
+          "SOURCE_DERIVED": 118
+        },
+        "skeleton_nodes": 146,
+        "skeleton_status_split": {
+          "COVERED": 118,
+          "GAP": 8,
+          "LEGACY_REFERENCE": 20
+        },
+        "toc_books": 25,
+        "toc_rows": 126,
+        "unit_test_files_run": 5
       },
       "duration_ms": null,
-      "generated_at": "2026-12-06T20:05:17Z",
-      "ok": true,
+      "generated_at": "2026-12-07T06:03:58Z",
+      "ok": false,
       "report_path": null,
-      "status": "PASSED",
+      "status": "FAILED",
       "subject": "Modern History"
     }
   }

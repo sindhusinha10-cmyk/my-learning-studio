@@ -16,6 +16,15 @@ import hashlib
 import json
 from pathlib import Path
 
+try:
+    from step0.linked_runs import discover_linked_runs
+except ImportError:  # pragma: no cover
+    import sys as _sys
+    _HERE = Path(__file__).resolve().parents[1]
+    if str(_HERE) not in _sys.path:
+        _sys.path.insert(0, str(_HERE))
+    from step0.linked_runs import discover_linked_runs
+
 PROJECT = Path(__file__).resolve().parents[1]
 RUNTIME_STEP0 = PROJECT / 'runtime' / 'step0'
 INDEX_PATH = RUNTIME_STEP0 / 'book_md_index.json'
@@ -76,10 +85,12 @@ def _subject_from_path(relative_path):
 def _build_from_jobs():
     """Rebuild an index-shaped dict from jobs.json when the index is absent.
 
-    Each COMPLETED job whose run_dir holds book.md contributes one linked entry.
-    The most recent COMPLETED job per book wins, matching the server's own
-    latest-completed selection. Jobs that never produced a book.md are reported
-    as non_completed with their recorded error.
+    Latest COMPLETED job per book wins, matching the server's own
+    latest-completed selection. Linked run directories that hold book.md
+    directly (the AVD lane layout with no jobs.json entry and no state.json) are
+    merged with the same evidence and recency rules used by Step 1. Jobs that
+    never produced a visible book.md are reported as non_completed with their
+    recorded error.
     """
     jobs = _read_json(JOBS_PATH, {})
     if not isinstance(jobs, dict):
@@ -109,6 +120,10 @@ def _build_from_jobs():
             pages = _read_json(pages_path, {}) or {}
             total_pages = pages.get('page_count') if isinstance(pages, dict) else None
             pages_done = len(pages.get('pages') or []) if isinstance(pages, dict) else None
+            try:
+                md_stamp = md_path.stat().st_mtime
+            except OSError:
+                md_stamp = 0.0
             entry = {
                 'book_id': book_id,
                 'title': title,
@@ -121,11 +136,14 @@ def _build_from_jobs():
                 'md_sha256': _sha256_file(md_path),
                 'pages_done': pages_done,
                 'total_pages': total_pages,
+                'discovery': 'job',
+                '_stamp': max(md_stamp, 0.0),
+                '_has_pages': pages_path.is_file(),
                 'error': None,
             }
             prior = latest.get(book_id)
-            if prior is None or stamp >= prior.get('_stamp', ''):
-                entry['_stamp'] = stamp
+            if prior is None or stamp >= prior.get('_job_stamp', ''):
+                entry['_job_stamp'] = stamp
                 latest[book_id] = entry
         else:
             non_completed.append({
@@ -143,9 +161,112 @@ def _build_from_jobs():
                 'error': job.get('error'),
             })
 
+    # Merge linked run directories: runs/<name>/book.md with no jobs.json entry.
+    # The runs root sits beside jobs.json so tests that redirect JOBS_PATH keep
+    # reading a hermetic directory instead of the real runtime.
+    linked, unresolved = discover_linked_runs(Path(JOBS_PATH).parent / 'runs', catalog)
+    for item in linked:
+        book_id = str(item.get('book_id'))
+        entry_book = catalog.get(book_id) if isinstance(catalog.get(book_id), dict) else {}
+        pages = _read_json(Path(item['pages_path']), {}) or {}
+        total_pages = pages.get('page_count') if isinstance(pages, dict) else None
+        pages_done = len(pages.get('pages') or []) if isinstance(pages, dict) else None
+        entry = {
+            'book_id': book_id,
+            'title': entry_book.get('title') or item.get('title') or book_id,
+            'subject': entry_book.get('subject') or _subject_from_path(entry_book.get('relative_path') or ''),
+            'relative_path': entry_book.get('relative_path') or '',
+            'pdf_path': entry_book.get('path') or entry_book.get('pdf_path'),
+            'status': 'COMPLETED',
+            'md_ready': True,
+            'md_path': item['md_path'],
+            'md_sha256': item['md_sha256'] or _sha256_file(Path(item['md_path'])),
+            'pages_done': pages_done,
+            'total_pages': total_pages,
+            'discovery': 'linked_run',
+            'identity': item.get('identity'),
+            'md_status': item.get('md_status'),
+            '_stamp': float(item.get('evidence_stamp') or 0.0),
+            '_has_pages': Path(item['pages_path']).is_file(),
+            'error': None,
+        }
+        current = latest.get(book_id)
+        if current is None:
+            # A linked book.md makes an earlier failed job's evidence visible.
+            non_completed = [n for n in non_completed if n.get('book_id') != book_id]
+            latest[book_id] = entry
+            continue
+        cand_ok = entry['_has_pages']
+        cur_ok = bool(current.get('_has_pages'))
+        if cand_ok != cur_ok:
+            if cand_ok:
+                entry['_job_stamp'] = current.get('_job_stamp', '')
+                latest[book_id] = entry
+        elif entry['_stamp'] > float(current.get('_stamp') or 0.0):
+            entry['_job_stamp'] = current.get('_job_stamp', '')
+            latest[book_id] = entry
+    for item in unresolved:
+        non_completed.append({
+            'book_id': None,
+            'name': item.get('name'),
+            'title': item.get('title'),
+            'subject': None,
+            'relative_path': '',
+            'pdf_path': None,
+            'status': 'LINKED_UNRESOLVED',
+            'md_ready': False,
+            'md_path': item.get('run_dir'),
+            'md_sha256': None,
+            'pages_done': None,
+            'total_pages': None,
+            'error': item.get('reason'),
+        })
+
+    # The same book can appear as an older failed job and a later successful
+    # extraction (or a linked run directory). Visible evidence wins; a book with
+    # readable book.md must never be double counted as non completed.
+    non_completed = [n for n in non_completed
+                     if not (n.get('book_id') and str(n.get('book_id')) in latest)]
+
+    # Catalog books with neither a visible book.md nor any job row are disclosed
+    # too, so "no run" is never silently the same as "nothing missing".
+    listed = {str(n.get('book_id')) for n in non_completed if n.get('book_id')}
+    listed |= {str(k) for k in latest}
+    linked_book_ids = {str(item.get('book_id')) for item in linked}
+    for book_id, entry in catalog.items():
+        if not isinstance(entry, dict) or str(book_id) in listed or str(book_id) in linked_book_ids:
+            continue
+        if entry.get('missing'):
+            status, reason = 'SOURCE_MISSING', 'catalog entry but the PDF is missing on this host'
+        else:
+            # Reuse a failure already recorded through jobs (any job row, even a
+            # non terminal status) instead of inventing a NO_RUN entry.
+            corresponding = [j for j in jobs.values()
+                             if isinstance(j, dict) and str(j.get('book_id')) == str(book_id)]
+            if corresponding:
+                continue
+            status, reason = 'NO_RUN', 'no Step 0 job and no book.md on this host'
+        relative_path = entry.get('relative_path') or ''
+        non_completed.append({
+            'book_id': str(book_id),
+            'title': entry.get('title') or str(book_id),
+            'subject': entry.get('subject') or _subject_from_path(relative_path),
+            'relative_path': relative_path,
+            'pdf_path': entry.get('path') or entry.get('pdf_path'),
+            'status': status,
+            'md_ready': False,
+            'md_path': None,
+            'md_sha256': None,
+            'pages_done': None,
+            'total_pages': None,
+            'error': reason,
+        })
+
     books = []
     for entry in latest.values():
         entry.pop('_stamp', None)
+        entry.pop('_job_stamp', None)
+        entry.pop('_has_pages', None)
         books.append(entry)
     books.sort(key=lambda item: (item.get('subject') or '', item.get('title') or ''))
 

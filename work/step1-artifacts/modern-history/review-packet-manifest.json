@@ -4,43 +4,43 @@
     "is_accepted_toc": false,
     "nodes_ai_draft": 0,
     "nodes_coverage": {
-      "denominator": 60,
-      "numerator": 25
+      "denominator": 146,
+      "numerator": 118
     },
-    "nodes_covered": 25,
-    "nodes_gap": 15,
+    "nodes_covered": 118,
+    "nodes_gap": 8,
     "nodes_legacy": 20,
-    "nodes_total": 60,
-    "pages_total": 313,
+    "nodes_total": 146,
+    "pages_total": 3892,
     "sheets_coverage": {
-      "denominator": 313,
-      "numerator": 110
+      "denominator": 3892,
+      "numerator": 3666
     },
-    "sheets_mapped": 110,
-    "source_maps": 25
+    "sheets_mapped": 3666,
+    "source_maps": 118
   },
   "files": [
     {
-      "bytes": 32682,
+      "bytes": 90133,
       "name": "skeleton.json",
-      "sha256": "b2630b4963253dd8a941d0cc96132a03e4da498bcc96ad3c587665a3211d6e02"
+      "sha256": "fea219bf336be3dd0bcb3cab8cd01a2bb6d426ac1aa1b17fb95f3bf427c666ca"
     },
     {
-      "bytes": 437,
+      "bytes": 441,
       "name": "coverage.md",
-      "sha256": "2c763ce16328ae840b778a73d32ab014f707c462876fff7464bf9d0fd438f796"
+      "sha256": "55f770f0020d0d7d3c034c09445b5d7a99a81f7bfdff5a47194babcf8ef2f42d"
     },
     {
-      "bytes": 1089,
+      "bytes": 608,
       "name": "GAPS.md",
-      "sha256": "eb02d75def44b7f72a7218b5f083bdcfeedb4645c4c2b8134ca126ed6884c36a"
+      "sha256": "5b2e4ce95963f9ffa50e7569ec291448108dd07052738ff77bdcde7122420ac4"
     }
   ],
-  "gap_count": 15,
-  "generated_at": "2026-12-06T20:04:26Z",
+  "gap_count": 8,
+  "generated_at": "2026-12-07T06:03:00Z",
   "is_accepted_toc": false,
-  "node_count": 60,
+  "node_count": 146,
   "schema_version": "step1.skeleton.v1",
-  "toc_evidence_sha256": "2f79a6a7407f1f281c0bb96b29f75d6c9bcf5fbc3f1337a8b3635fb8b6c44609",
+  "toc_evidence_sha256": "e85cd3bb6047886b399c2150e501458318353ce834fff55ed61d656781d66b69",
   "toc_schema_version": "step1.toc.v1"
 }

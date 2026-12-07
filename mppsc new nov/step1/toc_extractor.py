@@ -229,7 +229,23 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
     text = md_bytes.decode('utf-8', errors='replace')
     pages_payload = read_json(pages_path, {}) if pages_path.is_file() else {}
     pages, pages_total = _page_ledger(pages_payload)
+    ledger_present = pages_total > 0 or bool(pages)
     items, markers = _parse_markdown(text, pages)
+    # The Step 0 markdown writer opens every book.md with an unmarked wrapper
+    # heading that merely repeats the file title before the first '## PDF sheet'
+    # marker. It is document framing, not a chapter: keeping it turns the book
+    # title of every mapped book into a page-less GAP row.
+    def _norm_title(value):
+        return re.sub(r'[^a-z0-9]+', ' ', str(value or '').casefold()).strip()
+    first_marked = next((idx for idx, item in enumerate(items) if item['sheet_start'] is not None), None)
+    if first_marked:
+        wrapper_keys = {_norm_title(title), _norm_title(Path(md_path).stem)}
+        items = [item for idx, item in enumerate(items)
+                 if not (idx < first_marked and item['sheet_start'] is None
+                         and _norm_title(item['title']) in wrapper_keys)]
+    if md_path.is_file() and not ledger_present and not markers:
+        blockers.append('No pages.json ledger and no inline PDF sheet markers: headings are left'
+                        ' without page locators and become GAP rows; no page number is invented.')
     items = _enrich_generic_chapters(items)
     page_map = front_matter.page_texts(text)
     # A book whose only heading repeats its own title, or that has no heading at
@@ -251,29 +267,51 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
                           source_comment=None, line=0,
                           location_method=row.get('location_method'),
                           location_score=row.get('location_score')) for row in front['items']]
+        elif text.strip() and (pages_total or markers):
+            # No contents page could be read and the body carries no readable
+            # headings. Represent the book as one honest full-volume region
+            # instead of a page-less GAP node. The range is the whole extracted
+            # volume; no page number is invented and printed labels stay
+            # unobserved.
+            items = [dict(title=_title(title), level=1,
+                          sheet_start=min(markers) if markers else 1,
+                          source='book_binding', source_comment=None, line=0,
+                          whole_book=True, location_method='full_volume_binding')]
+            origin = 'book_binding'
     edition = front_matter.edition_evidence(page_map)
     if not items and not blockers:
-        items.append(dict(title=_title(title), level=1, sheet_start=None, source='book_binding',
-                          source_comment=None, line=0))
+        items.append(dict(title=_title(title), level=1,
+                          sheet_start=(min(markers) if markers else 1) if (pages_total or markers) else None,
+                          source='book_binding', source_comment=None, line=0,
+                          whole_book=bool(pages_total or markers),
+                          location_method='full_volume_binding' if (pages_total or markers) else None))
     for marker in markers:
+        if not ledger_present:
+            # Without a page ledger the marker lines are themselves the only
+            # visible page evidence; the missing ledger is already a blocker and
+            # the three-book marker verification authorizes their use.
+            continue
         if marker > pages_total:
             blockers.append('PDF sheet ' + str(marker) + ' is outside the page ledger')
         elif marker not in pages:
             blockers.append('PDF sheet ' + str(marker) + ' is missing from the page ledger')
+    last_marker = max(markers) if markers else 0
     toc = []
     for position, item in enumerate(items):
         identifier = 'toc-' + hashlib.sha256(canonical_json([book_id, position, item['title'], item['level'],
                                                              item['sheet_start']]).encode('utf-8')).hexdigest()[:16]
         start = item['sheet_start']
         end = start
-        if start is not None:
+        if start is not None and item.get('whole_book'):
+            end = max(start, pages_total if ledger_present else (last_marker or start))
+        elif start is not None:
             for later in items[position + 1:]:
                 if later['sheet_start'] is not None and later['level'] <= item['level']:
                     end = max(start, later['sheet_start'] - 1)
                     break
             else:
-                end = max(start, pages_total or start)
-            if start > pages_total or end > pages_total:
+                end = max(start, (pages_total or last_marker) or start)
+            if ledger_present and (start > pages_total or end > pages_total):
                 blockers.append('Heading ' + item['title'] + ' maps outside the page ledger')
                 start = None
                 end = None
@@ -285,7 +323,8 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
                         sheet_start=start, sheet_end=end, printed_label=printed,
                         source=item['source'], source_comment=item.get('source_comment'), status=status,
                         location_method=item.get('location_method') or 'markdown_heading',
-                        location_score=item.get('location_score')))
+                        location_score=item.get('location_score'),
+                        whole_book=bool(item.get('whole_book'))))
     headings_by_sheet = {}
     covered_sheets = set()
     for item in toc:

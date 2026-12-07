@@ -1,0 +1,104 @@
+{
+  "books_checked": 8,
+  "books_match": 3,
+  "marker_use_authorized": true,
+  "reports": [
+    {
+      "book_id": "01d6cf92c2b86c86bade590d",
+      "failures": [],
+      "marker_monotonic": true,
+      "marker_pages": 18,
+      "md": "F:\\Code by Akshat\\mppsc\\mppsc new nov\\runtime\\step0\\runs\\01d6cf92c2b86c86bade590d\\ee6efc0ef96bafbb0d02752c\\book.md",
+      "pages_checked": 0,
+      "pages_matched": 0,
+      "pdf": "F:\\Code by Akshat\\mppsc\\history\\resource\\ancient\\Ancient_India_Aryan_Notes.pdf",
+      "pdf_pages": 18,
+      "status": "TOO_FEW_TESTABLE_PAGES"
+    },
+    {
+      "book_id": "1d687c3be4f438bbd85f41f4",
+      "failures": [],
+      "marker_monotonic": true,
+      "marker_pages": 7,
+      "md": "F:\\Code by Akshat\\mppsc\\mppsc new nov\\runtime\\step0\\runs\\1d687c3be4f438bbd85f41f4\\bf99c870634d02cab1c38aae\\book.md",
+      "pages_checked": 0,
+      "pages_matched": 0,
+      "pdf": "F:\\Code by Akshat\\mppsc\\history\\resource\\modern\\14.TheRevoltof1857.pdf",
+      "pdf_pages": 7,
+      "status": "INSUFFICIENT_OVERLAP"
+    },
+    {
+      "book_id": "2ff3f979e3e0871ee2871f0c",
+      "failures": [],
+      "marker_monotonic": true,
+      "marker_pages": 11,
+      "md": "F:\\Code by Akshat\\mppsc\\mppsc new nov\\runtime\\step0\\runs\\2ff3f979e3e0871ee2871f0c\\ea44f364a4e84719c34c8664\\book.md",
+      "pages_checked": 0,
+      "pages_matched": 0,
+      "pdf": "F:\\Code by Akshat\\mppsc\\history\\resource\\modern\\7.ModeratePhase1858-1905.pdf",
+      "pdf_pages": 11,
+      "status": "INSUFFICIENT_OVERLAP"
+    },
+    {
+      "book_id": "326231c24602cbfb923d7673",
+      "failures": [],
+      "marker_monotonic": true,
+      "marker_pages": 83,
+      "md": "F:\\Code by Akshat\\mppsc\\mppsc new nov\\runtime\\step0\\runs\\326231c24602cbfb923d7673\\932940062325df3c19769f73\\book.md",
+      "pages_checked": 12,
+      "pages_matched": 12,
+      "pdf": "F:\\Code by Akshat\\mppsc\\history\\resource\\modern\\Spectrum_Short_Notes.pdf",
+      "pdf_pages": 83,
+      "status": "MATCH"
+    },
+    {
+      "book_id": "3d1fc4d8f8dc24061fbe5f9a",
+      "failures": [],
+      "marker_monotonic": true,
+      "marker_pages": 26,
+      "md": "F:\\Code by Akshat\\mppsc\\mppsc new nov\\runtime\\step0\\runs\\3d1fc4d8f8dc24061fbe5f9a\\a59dc48fd76755bea030658d\\book.md",
+      "pages_checked": 0,
+      "pages_matched": 0,
+      "pdf": "F:\\Code by Akshat\\mppsc\\history\\resource\\modern\\6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf",
+      "pdf_pages": 26,
+      "status": "TOO_FEW_TESTABLE_PAGES"
+    },
+    {
+      "book_id": "42ac944848cdfc9267480053",
+      "failures": [],
+      "marker_monotonic": true,
+      "marker_pages": 15,
+      "md": "F:\\Code by Akshat\\mppsc\\mppsc new nov\\runtime\\step0\\runs\\42ac944848cdfc9267480053\\cbcad323a1f1db9fb2afdc00\\book.md",
+      "pages_checked": 12,
+      "pages_matched": 12,
+      "pdf": "F:\\Code by Akshat\\mppsc\\history\\resource\\modern\\2.ModernHistory-syllabus (1).pdf",
+      "pdf_pages": 15,
+      "status": "MATCH"
+    },
+    {
+      "book_id": "453dfa8956520b61d2aba2e4",
+      "failures": [],
+      "marker_monotonic": true,
+      "marker_pages": 2,
+      "md": "F:\\Code by Akshat\\mppsc\\mppsc new nov\\runtime\\step0\\runs\\453dfa8956520b61d2aba2e4\\38eb3351ccb664900a09862f\\book.md",
+      "pages_checked": 0,
+      "pages_matched": 0,
+      "pdf": "F:\\Code by Akshat\\mppsc\\history\\resource\\modern\\12.NewspapersandJournals.pdf",
+      "pdf_pages": 2,
+      "status": "INSUFFICIENT_OVERLAP"
+    },
+    {
+      "book_id": "51979895e7d719352104c776",
+      "failures": [],
+      "marker_monotonic": true,
+      "marker_pages": 104,
+      "md": "F:\\Code by Akshat\\mppsc\\mppsc new nov\\runtime\\step0\\runs\\51979895e7d719352104c776\\11ace6dded0e9c64406d54ab\\book.md",
+      "pages_checked": 12,
+      "pages_matched": 12,
+      "pdf": "F:\\Code by Akshat\\mppsc\\history\\resource\\modern\\Udaan_Modern_History_2021.pdf",
+      "pdf_pages": 104,
+      "status": "MATCH"
+    }
+  ],
+  "rule": "At least three books must show every sampled PDF page matching its marker-derived segment"
+}
