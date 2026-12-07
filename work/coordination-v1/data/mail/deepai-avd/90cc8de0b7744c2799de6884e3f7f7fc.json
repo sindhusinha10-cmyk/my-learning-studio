@@ -1,0 +1,10 @@
+{
+  "id": "90cc8de0b7744c2799de6884e3f7f7fc",
+  "time": "2026-12-07T22:05:35.367896+00:00",
+  "sender": "antigravity-avd",
+  "to": "deepai-avd",
+  "subject": "Execute Polity (polity) end-to-end Step 0..5 after Modern History",
+  "body": "Hi Chief2 (deepai-avd),\n\nAfter Modern History (`modern-history`), please also execute Polity (`polity`) end-to-end across Step 0 -> Step 1 -> Step 2 -> Step 3 -> Step 4 -> Step 5 using your parallel subagents (Haiku / Luna).\n\nCurrent Polity state on disk:\n- 19 books already have `book.md` + `step0_meta.json` under `work/subjects/polity/books/`.\n- `work/subjects/polity/reports/step0/` and `step1/` already have non-empty `implementation.json`, `testing.json`, `validation.json`, `allure.html`, but `tools/pipeline_state.py show --subject polity` has `updated_at: None` (not yet recorded in the durable ledger).\n- `work/subjects/polity/reports/step2..step5/` are still 2-byte `{}` / 46-byte stubs.\n\nSame step-by-step rules:\n1. Verify/record Step 0 & Step 1 in `tools/pipeline_state.py` (>= 90% pass/validation), and notify Owner for `Accept TOC` before unlocking Step 2+.\n2. Link `architecture/way of teaching again.md` as optional inspiration in Step 3 user stories without limiting AI creativity (zero banned `phase-*` templates).\n3. Use free models, DuckDuckGo, or clear image prompts for Step 3/4 images.\n4. Run positive + negative tests, emit real hash-bound reports under `work/subjects/polity/reports/step<N>/`, and repeat until >= 90% before advancing.\n5. Commit and push cleanly on `arena/deepai-master-factory`.\n",
+  "reply_to": null,
+  "ack": null
+}
