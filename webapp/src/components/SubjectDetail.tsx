@@ -44,6 +44,8 @@ import {
   PipelinePhase 
 } from '@/lib/polityApi';
 import { getSubjectData, getSubjectChapters, Subject, Chapter } from '@/lib/subjectData';
+import SubjectPipelineView from '@/components/pipeline/SubjectPipelineView';
+import { getSubjectPipeline } from '@/lib/subjectPipelines';
 
 interface SubjectDetailProps {
   subjectSlug: string;
@@ -304,7 +306,13 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
           </div>
 
           {viewMode === 'overview' && <OverviewTab subject={subject} chapters={chapters} backendStats={backendStats} backendConnected={backendConnected} />}
-          {viewMode === 'pipeline' && <PipelineTab subject={subject} chapters={chapters} livePhases={pipelinePhases} />}
+          {viewMode === 'pipeline' && (
+            <SubjectPipelineView
+              subjectSlug={subject.slug}
+              subjectName={subject.name}
+              stages={getSubjectPipeline(subject.slug)?.stages ?? []}
+            />
+          )}
           {viewMode === 'blueprints' && <BlueprintsTab subject={subject} chapters={chapters} />}
           {viewMode === 'chapters' && <ChaptersTab subject={subject} chapters={chapters} />}
           {viewMode === 'hierarchy' && <HierarchyTab subject={subject} chapters={chapters} />}

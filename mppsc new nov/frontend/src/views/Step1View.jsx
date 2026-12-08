@@ -128,6 +128,7 @@ export default function Step1View() {
   const [includeAi, setIncludeAi] = useState(false);
   const [model, setModel] = useState('');
   const [acceptedBy, setAcceptedBy] = useState('Owner');
+  const [rejectReason, setRejectReason] = useState('');
   const [ackBlockers, setAckBlockers] = useState('');
   const [validation, setValidation] = useState(null);
   const [testing, setTesting] = useState(null);
@@ -349,6 +350,43 @@ export default function Step1View() {
       } else {
         await api.post('/api/step1/toc/accept', { accepted_by: actor });
         setBanner({ type: 'ok', text: `Consolidated TOC accepted by ${actor}. Step 2 unlocked.` });
+      }
+      await load();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const reject = async () => {
+    const actor = acceptedBy.trim();
+    if (!actor) {
+      setBanner({ type: 'warn', text: 'Enter Owner / reviewer name before rejecting TOC.' });
+      return;
+    }
+    if (!rejectReason.trim()) {
+      setBanner({ type: 'warn', text: 'Enter a rejection reason before rejecting TOC.' });
+      return;
+    }
+    if (!window.confirm(`Reject TOC by "${actor}"? Reason: ${rejectReason.trim()}. This will require revision before acceptance.`)) return;
+    setLoading(true);
+    setBanner(null);
+    try {
+      if (selectedSubject) {
+        const res = await api.post('/api/step1/prepared-toc/reject', {
+          rejected_by: actor,
+          subject: selectedSubject,
+          reject_reason: rejectReason.trim(),
+        });
+        const rej = res?.rejection || {};
+        setBanner({
+          type: 'ok',
+          text: `TOC rejected by ${actor} (${selectedSubject}): ${rejectReason.trim()}. Revision required before acceptance.`,
+        });
+      } else {
+        await api.post('/api/step1/toc/reject', { rejected_by: actor, reject_reason: rejectReason.trim() });
+        setBanner({ type: 'ok', text: `TOC rejected by ${actor}: ${rejectReason.trim()}` });
       }
       await load();
     } catch (e) {
@@ -978,6 +1016,24 @@ export default function Step1View() {
             placeholder="Reviewer name"
             style={{ flex: 1, minWidth: 160, fontSize: 13 }}
           />
+          <input
+            type="text"
+            className="field"
+            value={rejectReason}
+            onChange={(e) => setRejectReason(e.target.value)}
+            placeholder="Rejection reason (required)"
+            style={{ flex: 1, minWidth: 200, fontSize: 13 }}
+          />
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={reject}
+            disabled={loading || !rejectReason.trim() || !acceptedBy.trim()}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}
+            title={isAccepted ? 'TOC already accepted' : 'Reject TOC and require revision'}
+          >
+            <MinusCircle size={14} /> {isAccepted ? 'TOC already accepted' : 'Reject TOC'}
+          </button>
           <button
             type="button"
             className="btn btn-success"

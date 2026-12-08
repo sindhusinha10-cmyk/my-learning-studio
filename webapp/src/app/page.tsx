@@ -10,6 +10,26 @@ import {
   BackendStats, 
   PipelinePhase 
 } from '@/lib/polityApi';
+
+async function fetchSubjects(): Promise<Subject[]> {
+  try {
+    const res = await fetch('/api/subjects', { cache: 'no-store' });
+    if (!res.ok) return [];
+    return await res.json();
+  } catch {
+    return [];
+  }
+}
+
+async function fetchSubjectChaptersApi(slug: string): Promise<Chapter[]> {
+  try {
+    const res = await fetch(`/api/subjects/${slug}/chapters`, { cache: 'no-store' });
+    if (!res.ok) return [];
+    return await res.json();
+  } catch {
+    return [];
+  }
+}
 import { 
   BookOpen, 
   FolderOpen, 
@@ -40,6 +60,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import IntakeSubPipeline from '@/components/home/IntakeSubPipeline';
 
 interface Subject {
   name: string;
@@ -65,123 +86,16 @@ interface Chapter {
   tasks: { id: string; title: string; agent: string; status: 'pending' | 'active' | 'review' | 'done'; branch: string }[];
 }
 
-const SUBJECTS: Subject[] = [
-  {
-    name: 'Polity',
-    slug: 'polity',
-    progress: 74,
-    totalChapters: 39,
-    completedChapters: 21,
-    status: 'active',
-    color: 'blue',
-    parts: [
-      { number: 1, name: 'Constitutional Foundations', chapters: 3 },
-      { number: 2, name: 'Constituent Assembly & Features', chapters: 4 },
-      { number: 3, name: 'Rights & Principles', chapters: 5 },
-      { number: 4, name: 'Union Executive & Legislature', chapters: 4 },
-      { number: 5, name: 'State Government', chapters: 3 },
-      { number: 6, name: 'Judiciary', chapters: 3 },
-      { number: 7, name: 'Federalism & Emergency', chapters: 3 },
-      { number: 8, name: 'Local & Tribal Governance', chapters: 2 },
-      { number: 9, name: 'Constitutional Bodies', chapters: 4 },
-      { number: 10, name: 'Elections & Reforms', chapters: 8 },
-    ],
-  },
-  {
-    name: 'History',
-    slug: 'history',
-    progress: 0,
-    totalChapters: 20,
-    completedChapters: 0,
-    status: 'active',
-    color: 'gold',
-    parts: [
-      { number: 1, name: 'Modern India Rebuild (MH-01 to MH-20, Step 1 Open)', chapters: 20 },
-    ],
-  },
-  {
-    name: 'Economy',
-    slug: 'economy',
-    progress: 28,
-    totalChapters: 26,
-    completedChapters: 7,
-    status: 'active',
-    color: 'sage',
-    parts: [
-      { number: 1, name: 'Macroeconomics & Fiscal Policy', chapters: 10 },
-      { number: 2, name: 'Indian Economic Development', chapters: 16 },
-    ],
-  },
-  {
-    name: 'Geography',
-    slug: 'geography',
-    progress: 15,
-    totalChapters: 22,
-    completedChapters: 3,
-    status: 'planned',
-    color: 'blue',
-    parts: [
-      { number: 1, name: 'Physical Geography', chapters: 8 },
-      { number: 2, name: 'Geography of India & MP', chapters: 14 },
-    ],
-  },
-  {
-    name: 'Science & Tech',
-    slug: 'science',
-    progress: 5,
-    totalChapters: 20,
-    completedChapters: 1,
-    status: 'planned',
-    color: 'crimson',
-    parts: [
-      { number: 1, name: 'General Science', chapters: 10 },
-      { number: 2, name: 'Emerging Technologies', chapters: 10 },
-    ],
-  },
-];
-
-const PHASES_FALLBACK = [
-  { id: '0', num: 'P0', name: 'Setup & Scaffold', group: 'Foundation', desc: 'Environment, .forge configs, templates', agent: 'Antigravity Chief', status: 'completed', deliverables: ['configs', 'schemas'] },
-  { id: '1', num: 'P1', name: 'Source Ingestion', group: 'Foundation', desc: 'PDFs to Markdown & JSON knowledge', agent: 'Antigravity', status: 'completed', deliverables: ['markdown dossiers', 'sqlite index'] },
-  { id: '1.5', num: 'P1.5', name: 'Fact Dossier Extraction', group: 'Foundation', desc: 'Atomic historical & legal data points', agent: 'Kilo Code', status: 'completed', deliverables: ['atomic facts', 'statutory tables'] },
-  { id: '2', num: 'P2', name: 'Syllabus Taxonomy', group: 'Foundation', desc: 'Master tree: 39 Chapters, 369 Stations', agent: 'Arena AI Architect', status: 'completed', deliverables: ['syllabus tree', 'station IDs'] },
-  { id: '2.5', num: 'P2.5', name: 'Subaltern & MP Linkage', group: 'Foundation', desc: 'CP&Berar archives & MP judicial footprint', agent: 'Researcher', status: 'completed', deliverables: ['MP linkages', 'state judicial footprints'] },
-  { id: '3', num: 'P3', name: 'Coverage & Gap Matrix', group: 'Foundation', desc: 'Cross-reference across 4 canonical authorities', agent: 'iCline + Auditor 1', status: 'completed', deliverables: ['coverage matrix', 'gap analysis'] },
-  { id: '4', num: 'P4', name: 'Visual Planning', group: 'Micro Synthesis', desc: 'SVGs, 16:9 scene plates, 45s exam sketches', agent: 'Cline', status: 'in-progress', deliverables: ['SVG blueprints', 'scene prompts'] },
-  { id: '5', num: 'P5', name: 'Deep Blueprint Creation', group: 'Micro Synthesis', desc: '4-Pillar Scaffolding (Why, How, Result, Trap)', agent: 'Implementor 1', status: 'in-progress', deliverables: ['pedagogy scaffolds', 'exam traps'] },
-  { id: '6', num: 'P6', name: 'Content Authoring', group: 'Micro Synthesis', desc: 'Authoritative prose adhering to Zero-Dash rule', agent: 'Implementor 1', status: 'in-progress', deliverables: ['HTML chapters', 'verified copy'] },
-  { id: '7', num: 'P7', name: 'Visual Production', group: 'Micro Synthesis', desc: 'Static zero-JS SVGs & accessible text twins', agent: 'Cline + Antigravity', status: 'in-progress', deliverables: ['production SVGs', 'textual twins'] },
-  { id: '7.5', num: 'P7.5', name: 'Consolidation & Anchors', group: 'Micro Synthesis', desc: 'Anchor deep-linking and cross-chapter ties', agent: 'Antigravity Hub', status: 'ready', deliverables: ['cross references', 'subtopic anchors'] },
-  { id: '8', num: 'P8', name: 'Depth Enhancement', group: 'Micro Synthesis', desc: 'Editorial depth & statutory mechanisms', agent: 'Implementor 1', status: 'ready', deliverables: ['case law citations', 'statutory mechanisms'] },
-  { id: '9', num: 'P9', name: 'Artistic Refinement', group: 'Micro Synthesis', desc: 'Pacing, calm matte styling, visual hierarchy', agent: 'Auditor 1', status: 'ready', deliverables: ['matte styling', 'typography audits'] },
-  { id: '10', num: 'P10', name: 'Multi-Stage Validation', group: 'Verification', desc: 'Stage I Blueprint + Stage II Factual & CA Audit', agent: 'Auditors 1, 2, 3', status: 'ready', deliverables: ['scorecards', 'patch directives'] },
-  { id: '11', num: 'P11', name: 'Cross-Volume Consistency', group: 'Verification', desc: 'Polity-History-Economy timeline coherence', agent: 'Auditor 2', status: 'ready', deliverables: ['timeline sync', 'cross volume alignment'] },
-  { id: '12', num: 'P12', name: 'Production Build', group: 'Publication', desc: 'Compile standalone production HTML books', agent: 'Antigravity', status: 'completed', deliverables: ['compiled books', 'reading surfaces'] },
-  { id: '13', num: 'P13', name: 'Live Deployment', group: 'Publication', desc: 'Deploy subject portal and API services', agent: 'Chief', status: 'completed', deliverables: ['FastAPI services', 'Next.js portals'] },
-  { id: '14', num: 'P14', name: 'Sovereign Consensus', group: 'Publication', desc: 'Definitive 100/100 publication scorecard', agent: 'Chief Auditor', status: 'in-progress', deliverables: ['consensus certificate', 'gate audits'] },
-  { id: '15', num: 'P15', name: 'Continuous CA Engine', group: 'Publication', desc: '2020-2026 Supreme Court updates', agent: 'Automated Scanner', status: 'completed', deliverables: ['Assam Accord 2024', 'Electoral Bonds 2024'] },
-];
-
-const CHAPTERS: Chapter[] = [
-  { id: '01a', title: 'Trading Company (1600 to 1765)', part: 'Constitutional Foundations', partNumber: 1, chapterNumber: '01A', status: 'completed', phase: 'P14', progress: 100, stations: 12, tasks: [] },
-  { id: '01b', title: 'Parliamentary Control (1765 to 1853)', part: 'Constitutional Foundations', partNumber: 1, chapterNumber: '01B', status: 'in-progress', phase: 'P5', progress: 78, stations: 18, tasks: [
-    { id: 't1', title: 'Blueprint: Regulating Act 1773', agent: 'implementor1', status: 'done', branch: 'arena/fee670f7-mp' },
-    { id: 't2', title: 'Blueprint: Pitt\'s India Act 1784', agent: 'implementor1', status: 'done', branch: 'arena/fee670f7-mp' },
-    { id: 't3', title: 'Charter Acts 1793 to 1853', agent: 'kilo', status: 'active', branch: 'arena/fee670f7-mp' },
-    { id: 't4', title: 'SVG: 12-Member Mini-Parliament', agent: 'kilo', status: 'active', branch: 'arena/fee670f7-mp' },
-    { id: 't5', title: 'Research: Calcutta Supreme Court Clash', agent: 'researcher', status: 'done', branch: 'arena/457a4487-mp' },
-  ]},
-  { id: '01c', title: 'Crown Rule (1858 to 1947)', part: 'Constitutional Foundations', partNumber: 1, chapterNumber: '01C', status: 'in-progress', phase: 'P5', progress: 65, stations: 13, tasks: [] },
-  { id: '02', title: 'Making of the Constitution (1946 to 1950)', part: 'Constitutional Foundations', partNumber: 1, chapterNumber: '02', status: 'completed', phase: 'P14', progress: 95, stations: 18, tasks: [] },
-  { id: '03', title: 'Salient Features of the Constitution', part: 'Constitutional Foundations', partNumber: 1, chapterNumber: '03', status: 'in-progress', phase: 'P6', progress: 60, stations: 12, tasks: [] },
-  { id: '05', title: 'Union and its Territory (Articles 1 to 4)', part: 'Constituent Assembly & Features', partNumber: 2, chapterNumber: '05', status: 'in-progress', phase: 'P6', progress: 55, stations: 10, tasks: [] },
-  { id: '06', title: 'Citizenship (Articles 5 to 11)', part: 'Constituent Assembly & Features', partNumber: 2, chapterNumber: '06', status: 'in-progress', phase: 'P6', progress: 55, stations: 8, tasks: [] },
-  { id: '07', title: 'Fundamental Rights (Articles 12 to 35)', part: 'Rights & Principles', partNumber: 3, chapterNumber: '07', status: 'in-progress', phase: 'P6', progress: 62, stations: 24, tasks: [] },
-];
-
 export default function Home() {
   const [viewMode, setViewMode] = useState<'dashboard' | 'pipeline' | 'hierarchy' | 'agents' | 'search'>('dashboard');
-  const [activeSubject, setActiveSubject] = useState<string>('polity');
+  const [activeSubject, setActiveSubject] = useState<string>(() => {
+    const slug = parseHashSubject();
+    return slug || 'polity';
+  });
+  const [currentStep, setCurrentStep] = useState<string>(() => {
+    const step = parseHashStep();
+    return step || 'step1';
+  });
   const [backendStats, setBackendStats] = useState<BackendStats | null>(null);
   const [backendConnected, setBackendConnected] = useState<boolean>(false);
   const [pipelinePhases, setPipelinePhases] = useState<PipelinePhase[]>([]);
@@ -191,6 +105,42 @@ export default function Home() {
   const [isSearching, setIsSearching] = useState<boolean>(false);
   const [searchHasExecuted, setSearchHasExecuted] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [gateOwner, setGateOwner] = useState<string>('Owner');
+  const [gateRejectReason, setGateRejectReason] = useState<string>('');
+  const [gateLoading, setGateLoading] = useState<boolean>(false);
+  const [gateBanner, setGateBanner] = useState<{ type: string; text: string } | null>(null);
+
+  const [subjects, setSubjects] = useState<Subject[]>([]);
+  const [chapters, setChapters] = useState<Chapter[]>([]);
+  const [phases, setPhases] = useState<PipelinePhase[]>([]);
+
+  function parseHashSubject(): string {
+    if (typeof window === 'undefined') return '';
+    try {
+      const hash = window.location.hash.replace(/^#\/?/, '');
+      if (!hash) return '';
+      const [, query] = hash.split('?');
+      return new URLSearchParams(query || '').get('subject') || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function parseHashStep(): string {
+    if (typeof window === 'undefined') return 'step1';
+    try {
+      const hash = window.location.hash.replace(/^#\/?/, '');
+      if (!hash) return 'step1';
+      return hash.split('?')[0] || 'step1';
+    } catch {
+      return 'step1';
+    }
+  }
+
+  function setSubjectHash(slug: string, step: string): void {
+    if (typeof window === 'undefined') return;
+    window.location.hash = `/${step}?subject=${encodeURIComponent(slug)}`;
+  }
 
   const loadBackendData = async () => {
     setIsRefreshing(true);
@@ -210,12 +160,45 @@ export default function Home() {
       if (models && models.total_free_models) {
         setFreeModelsCount(models.total_free_models);
       }
+      const loadedSubjects = await fetchSubjects();
+      if (loadedSubjects.length > 0) {
+        setSubjects(loadedSubjects);
+        if (!loadedSubjects.some((s) => s.slug === activeSubject)) {
+          setActiveSubject(loadedSubjects[0].slug);
+        }
+      }
     } catch (err) {
       setBackendConnected(false);
     } finally {
       setIsRefreshing(false);
     }
   };
+
+  useEffect(() => {
+    if (!activeSubject) return;
+    const loadSubjectChapters = async () => {
+      const subjectChapters = await fetchSubjectChaptersApi(activeSubject);
+      if (subjectChapters.length > 0) {
+        setChapters(subjectChapters);
+      }
+    };
+    loadSubjectChapters();
+    setSubjectHash(activeSubject, currentStep);
+  }, [activeSubject, currentStep]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onHashChange = () => {
+      const slug = parseHashSubject();
+      if (slug && subjects.some((s) => s.slug === slug)) {
+        setActiveSubject(slug);
+      }
+      const step = parseHashStep();
+      if (step) setCurrentStep(step);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [subjects]);
 
   useEffect(() => {
     loadBackendData();
@@ -233,11 +216,84 @@ export default function Home() {
     setIsSearching(false);
   };
 
-  const subject = SUBJECTS.find(s => s.slug === activeSubject) || SUBJECTS[0];
-  const activeChapter = CHAPTERS.find(c => c.status === 'in-progress');
-  const completedChapters = CHAPTERS.filter(c => c.status === 'completed').length;
+  const acceptToc = async () => {
+    if (!activeSubject) {
+      setGateBanner({ type: 'error', text: 'No subject selected.' });
+      return;
+    }
+    setGateLoading(true);
+    setGateBanner(null);
+    try {
+      const res = await fetch(`/api/step1/prepared-toc/accept`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subject: activeSubject, accepted_by: gateOwner.trim() || 'Owner' }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setGateBanner({ type: 'error', text: err.error || `Accept failed (${res.status})` });
+        return;
+      }
+      setGateBanner({ type: 'ok', text: `TOC accepted for ${activeSubject} by ${gateOwner.trim() || 'Owner'}.` });
+    } catch (err) {
+      setGateBanner({ type: 'error', text: err instanceof Error ? err.message : 'Accept failed.' });
+    } finally {
+      setGateLoading(false);
+    }
+  };
 
-  const displayPhases = pipelinePhases.length > 0 ? pipelinePhases : PHASES_FALLBACK;
+  const rejectToc = async () => {
+    const owner = gateOwner.trim();
+    if (!owner) {
+      setGateBanner({ type: 'warn', text: 'Enter Owner / reviewer name before rejecting TOC.' });
+      return;
+    }
+    if (!gateRejectReason.trim()) {
+      setGateBanner({ type: 'warn', text: 'Enter a rejection reason before rejecting TOC.' });
+      return;
+    }
+    if (!activeSubject) {
+      setGateBanner({ type: 'error', text: 'No subject selected.' });
+      return;
+    }
+    if (!window.confirm(`Reject TOC by "${owner}"? Reason: ${gateRejectReason.trim()}. Revision required before acceptance.`)) return;
+    setGateLoading(true);
+    setGateBanner(null);
+    try {
+      const res = await fetch('/api/pipeline/reports', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          subject_id: activeSubject,
+          step: 'step1',
+          kind: 'implementation',
+          status: 'REJECTED',
+          report: {
+            status: 'REJECTED',
+            reason: gateRejectReason.trim(),
+            rejected_by: owner,
+            step: 'step1',
+            subject: activeSubject,
+          },
+        }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setGateBanner({ type: 'error', text: err.error || `Reject failed (${res.status})` });
+        return;
+      }
+      setGateBanner({ type: 'ok', text: `TOC rejected for ${activeSubject} by ${owner}: ${gateRejectReason.trim()}. Revision required before acceptance.` });
+    } catch (err) {
+      setGateBanner({ type: 'error', text: err instanceof Error ? err.message : 'Reject failed.' });
+    } finally {
+      setGateLoading(false);
+    }
+  };
+
+  const subject = subjects.find(s => s.slug === activeSubject) || subjects[0];
+  const activeChapter = chapters.find(c => c.status === 'in-progress');
+  const completedChapters = chapters.filter(c => c.status === 'completed').length;
+  const displayPhases = pipelinePhases.length > 0 ? pipelinePhases : phases;
 
   return (
     <div className="min-h-screen bg-parchment-50 flex flex-col font-sans">
@@ -341,7 +397,7 @@ export default function Home() {
           />
           <StatCard 
             title="Evidence Vault" 
-            value={backendStats ? `${backendStats.pdfs_count} PDFs / ${backendStats.research_docs_count} Vaults` : `${completedChapters} / ${CHAPTERS.length} Chapters`} 
+            value={backendStats ? `${backendStats.pdfs_count} PDFs / ${backendStats.research_docs_count} Vaults` : `${completedChapters} / ${chapters.length} Chapters`} 
             subtitle="Canonical reference library"
             icon="✓" 
             color="gold" 
@@ -353,6 +409,122 @@ export default function Home() {
             icon="🛡️" 
             color="sage" 
           />
+        </div>
+
+        {/* HOME INTAKE SUB-PIPELINE + PENDING INPUTS */}
+        <div className="mb-8">
+          <IntakeSubPipeline
+            pipeline={{
+              id: 'home-intake',
+              title: 'Home Intake',
+              items: [
+                {
+                  id: 'home-intake-1',
+                  title: 'Confirm polity Step1 source scope',
+                  note: 'Bound the permitted source passages for Polity Step1 before TOC mapping.',
+                  fileRef: 'evidence/polity-source-manifest.json',
+                  scopeChecked: false,
+                  rightsChecked: false,
+                  suggestedDestination: '/subject/polity/pipeline',
+                  routed: false,
+                  reviewed: false,
+                  status: 'needs_user_input',
+                },
+                {
+                  id: 'home-intake-2',
+                  title: 'Confirm history (modern) Step1 source scope',
+                  note: 'Bound the permitted source passages for Modern History Step1 before TOC mapping.',
+                  fileRef: 'evidence/history-source-manifest.json',
+                  scopeChecked: false,
+                  rightsChecked: false,
+                  suggestedDestination: '/subject/history/pipeline',
+                  routed: false,
+                  reviewed: false,
+                  status: 'needs_user_input',
+                },
+                {
+                  id: 'home-intake-3',
+                  title: 'Confirm economy Step1 source scope',
+                  note: 'Bound the permitted source passages for Economy Step1 before TOC mapping.',
+                  fileRef: 'evidence/economy-source-manifest.json',
+                  scopeChecked: false,
+                  rightsChecked: false,
+                  suggestedDestination: '/subject/economy/pipeline',
+                  routed: false,
+                  reviewed: false,
+                  status: 'needs_user_input',
+                },
+              ],
+            }}
+            onChange={() => {}}
+          />
+        </div>
+
+        {/* OWNER FREEZE GATE - Step 1 TOC Acceptance */}
+        <div className="card p-6 mb-8 border-l-4 border-amber bg-amber/5">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+            <div>
+              <h3 className="font-bold text-ink-900 text-lg">Owner Freeze Gate: Step 1 TOC Acceptance</h3>
+              <p className="text-sm text-ink-600 mt-1">
+                Subject: <span className="font-mono font-semibold text-ink-800">{activeSubject}</span>{' '}
+                &bull; Gate: {subject ? (subject.progress === 100 ? 'READY' : 'PENDING') : 'PENDING'}
+              </p>
+            </div>
+            {gateBanner && (
+              <div className={cn(
+                'px-3 py-2 rounded text-xs font-medium',
+                gateBanner.type === 'ok' ? 'bg-emerald-50 text-emerald-800 border border-emerald-100' :
+                gateBanner.type === 'error' ? 'bg-rose-50 text-rose-800 border border-rose-100' :
+                'bg-amber-50 text-amber-800 border border-amber-100'
+              )}>
+                {gateBanner.text}
+              </div>
+            )}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="space-y-2">
+              <label className="text-xs font-semibold text-ink-700 uppercase tracking-wider">Owner / reviewer name</label>
+              <input
+                type="text"
+                value={gateOwner}
+                onChange={(e) => setGateOwner(e.target.value)}
+                placeholder="Owner"
+                className="input w-full"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-xs font-semibold text-ink-700 uppercase tracking-wider">Rejection reason (required to reject)</label>
+              <textarea
+                value={gateRejectReason}
+                onChange={(e) => setGateRejectReason(e.target.value)}
+                placeholder="Describe why the prepared TOC is rejected..."
+                className="input w-full min-h-[80px]"
+              />
+            </div>
+            <div className="flex items-end gap-2 col-span-2 sm:col-span-auto">
+              <button
+                onClick={acceptToc}
+                disabled={gateLoading}
+                className="btn-primary text-xs px-4 py-2 flex items-center justify-center gap-2"
+              >
+                {gateLoading ? <RefreshCw className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3 h-3" />}
+                <span>Accept Prepared Subject TOC</span>
+              </button>
+              <button
+                onClick={rejectToc}
+                disabled={gateLoading || !gateRejectReason.trim() || !gateOwner.trim()}
+                className="btn-destructive text-xs px-4 py-2 flex items-center justify-center gap-2"
+              >
+                {gateLoading ? <RefreshCw className="w-3 h-3 animate-spin" /> : <AlertTriangle className="w-3 h-3" />}
+                <span>Reject TOC</span>
+              </button>
+            </div>
+          </div>
+          <p className="mt-3 text-xs text-ink-500">
+            Rejection writes a <code className="font-mono text-ink-700">REJECTED</code> report to{' '}
+            <code className="font-mono text-ink-700">runtime/reports/subjects/{activeSubject}/step1/</code>{' '}
+            and blocks downstream promotion until a revised TOC is accepted.
+          </p>
         </div>
 
         {/* SEARCH BAR WIDGET (Always visible or in Search view) */}
@@ -455,7 +627,7 @@ export default function Home() {
                 <span className="text-xs text-ink-500">Legacy registry figures, not acceptance records</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {SUBJECTS.map((s) => (
+                {subjects.map((s) => (
                   <div key={s.slug} className={cn('card-hover p-5 border-l-4', s.slug === activeSubject ? 'border-blue bg-blue/5' : 'border-parchment-300')}>
                     <div className="flex justify-between items-start mb-2">
                       <h3 className="font-bold text-ink-900 text-lg">{s.name}</h3>
@@ -468,9 +640,12 @@ export default function Home() {
                     <div className="flex justify-between items-center pt-3 border-t border-parchment-200 text-xs">
                       <span className="font-semibold text-ink-700">{s.progress}% Done</span>
                       <div className="flex items-center gap-3">
-                        <Link href={`/subject/${s.slug}`} className="text-blue font-semibold hover:underline">
+                        <button
+                          onClick={() => setSubjectHash(s.slug, 'step1')}
+                          className="text-blue font-semibold hover:underline flex items-center gap-1"
+                        >
                           View Details &rarr;
-                        </Link>
+                        </button>
                         <a 
                           href="/fastapi/blueprint" 
                           target="_blank" 
@@ -496,7 +671,7 @@ export default function Home() {
                 <span className="badge badge-info">Branch: arena/fee670f7-mp</span>
               </div>
               <div className="divide-y divide-parchment-200">
-                {CHAPTERS[1].tasks.map((t) => (
+                {chapters[1]?.tasks.map((t) => (
                   <div key={t.id} className="py-3 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <span className={cn('badge', t.status === 'done' ? 'badge-success' : t.status === 'active' ? 'badge-info' : 'badge-warning')}>

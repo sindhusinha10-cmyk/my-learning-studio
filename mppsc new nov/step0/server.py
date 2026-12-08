@@ -3620,6 +3620,27 @@ def build_handler(store):
                         return self.output(200, {'status': 'accepted', 'subject': subject, 'acceptance': handoff})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/prepared-toc/reject':
+                    # POST /api/step1/prepared-toc/reject - Owner rejection of prepared TOC artifact
+                    Step1Service, _ = _get_step1_service()
+                    if Step1Service is None:
+                        return self.output(503, {'error': 'Step 1 service unavailable'})
+                    subject = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if not subject:
+                        return self.output(400, {'error': 'subject is required'})
+                    svc = Step1Service(store, root=_step1_root(subject))
+                    try:
+                        rej = svc.reject_prepared_toc(
+                            rejected_by=data.get('rejected_by', 'Owner'),
+                            reject_reason=data.get('reject_reason') or data.get('reason') or '',
+                        )
+                        log_event(RUNTIME, 'step1_build', 'step1_prepared_toc_rejected', 'FAIL', {
+                            'step': 'step1', 'subject': subject,
+                            'reject_reason': data.get('reject_reason') or data.get('reason') or '',
+                        })
+                        return self.output(200, {'status': 'rejected', 'subject': subject, 'rejection': rej})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
                 if self.path == '/api/step1/accept':
                     # POST /api/step1/accept - Owner acceptance of consolidated TOC (four-hash binding)
                     Step1Service, _ = _get_step1_service()

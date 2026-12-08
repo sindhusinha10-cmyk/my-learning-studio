@@ -47,9 +47,9 @@ export interface FreeModelsResponse {
   note: string;
 }
 
-const BACKEND_BASE = typeof window === 'undefined' 
-  ? 'http://127.0.0.1:8095' 
-  : '/api/polity';
+const BACKEND_BASE = typeof window === 'undefined'
+  ? '/api'
+  : '/api';
 
 export async function fetchBackendStats(): Promise<BackendStats | null> {
   try {
