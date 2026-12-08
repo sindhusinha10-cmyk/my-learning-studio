@@ -48,15 +48,18 @@ function readRoute() {
   const raw = String((typeof window !== 'undefined' && window.location.hash) || '')
     .replace(/^#\/?/, '')
     .toLowerCase();
-  const tab = TABS.find((item) => item.id === raw);
-  return { home: !tab, tab: tab ? tab.id : 'step0' };
+  const [path, query] = raw.split('?');
+  const params = new URLSearchParams(query || '');
+  const subject = params.get('subject') || '';
+  const tab = TABS.find((item) => item.id === path);
+  return { home: !tab, tab: tab ? tab.id : 'step0', subject: subject || null };
 }
 
 export default function App() {
   const initialRoute = useMemo(readRoute, []);
   const [showHome, setShowHome] = useState(initialRoute.home);
   const [activeTab, setActiveTab] = useState(initialRoute.tab);
-  const [selectedSubject, setSelectedSubjectState] = useState(readStoredSubject);
+  const [selectedSubject, setSelectedSubjectState] = useState(initialRoute.subject || readStoredSubject());
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState('ai');
   const [theme, setTheme] = useState(() => {
@@ -179,11 +182,11 @@ export default function App() {
   }, []);
 
   const openStep = useCallback((id) => {
-    const hash = '#/' + id;
+    const hash = selectedSubject ? `#/${id}?subject=${selectedSubject}` : `#/${id}`;
     if (window.location.hash !== hash) window.location.hash = hash;
     setActiveTab(id);
     setShowHome(false);
-  }, []);
+  }, [selectedSubject]);
 
   // Seed one history entry so the first Back press lands on Home rather than
   // outside the application, then follow every hash change (Back/Forward).
@@ -193,6 +196,7 @@ export default function App() {
       const route = readRoute();
       setShowHome(route.home);
       setActiveTab(route.tab);
+      setSelectedSubjectState(route.subject || null);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);

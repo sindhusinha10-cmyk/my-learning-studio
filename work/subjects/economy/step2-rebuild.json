@@ -1,0 +1,24 @@
+{
+  "register": {
+    "acceptance_status": "PENDING_M4_REVIEW",
+    "counts": {
+      "nodes_covered": 512,
+      "total_books": 136,
+      "total_books_missing": 0,
+      "total_claims": 6753,
+      "total_conflicts": 3222,
+      "total_figures": 3408,
+      "total_mentions": 244780,
+      "total_nodes": 2978,
+      "total_omissions": 4087,
+      "total_placements": 6753,
+      "total_tables": 278
+    },
+    "evidence_sha256": "f06e689e43ddcb17d6ee72266364fd837ddfe0d62d4fd7042567b0e3efb64490",
+    "missing_book_ids": [],
+    "path": "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\\runtime\\step2\\subject\\economy\\our_data.json",
+    "step3_status": "HELD_STEP3",
+    "subject": "economy"
+  },
+  "subject": "economy"
+}

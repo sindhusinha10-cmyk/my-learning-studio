@@ -764,8 +764,12 @@ def _check_step4(root: Path, subject_slug: str) -> List[dict]:
                          "<!doctype html" in text[:400].lower() and "<body" in text.lower()
                          and "<title>" in text.lower(),
                          "doctype, title and body present"))
-    checks.append(_check("toc_present", ("table of contents" in text.lower()) or ("id=\"toc\"" in text.lower()),
-                         "table of contents section found"))
+    lowered = text.lower()
+    toc_found = ("table of contents" in lowered or 'id="toc"' in lowered
+                 or 'class="book-toc"' in lowered or 'aria-label="contents"' in lowered)
+    checks.append(_check("toc_present", toc_found,
+                         "table of contents section found" if toc_found
+                         else "no contents navigation found in the assembled book"))
     sections = text.lower().count("<section")
     checks.append(_check("chapters_in_book", sections > 0, "%d chapter section(s)" % sections))
     dash_hits = _dash_hits(text)
@@ -965,8 +969,9 @@ def run_testing(root: Path, step: str, subject_slug: str) -> dict:
         tests.append(_check("validation_reproducible", result["ok"],
                             "deterministic validation status %s" % result["status"]))
         if step == "step4":
-            book = Path(root) / "runtime" / "step4" / "book.html"
-            pdf = Path(root) / "runtime" / "step4" / "book_proof.pdf"
+            paths = artifact_paths(Path(root), slug)
+            book = paths["book"]
+            pdf = paths["pdf"]
             tests.append(_check("pdf_header", pdf.is_file() and pdf.read_bytes()[:5] == b"%PDF-",
                                 "book_proof.pdf starts with %PDF-" if pdf.is_file() else "pdf missing"))
             title = ""
