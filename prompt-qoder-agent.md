@@ -1,71 +1,85 @@
-# PROMPT FOR QODER AGENT — Modern History Steps 2-5
+# PROMPT FOR QODER AGENT — Modern History Step 1 TOC Rebuild
 
-## CONTEXT (READ FIRST — DO NOT REPEAT PRIOR WORK)
+## IDENTITY CHECK
+You are Qoder. Your registered identity is Qoder. You are NOT deepai-avd, not Chief, not Kilo. Do not impersonate any other agent.
 
-**Repository:** `C:\Users\AkshatSinha\Documents\avd\mppsc avd\mppsc new nov\`
-**Branch:** `arena/deepai-master-factory` (HEAD at `559b65b2`, pushed to origin)
-**UI Server:** `http://127.0.0.1:8089/` (currently stopped — restart: `cd mppsc new nov\step0 && python server.py --port 8089`)
+## SUBJECT ASSIGNED: MODERN HISTORY ONLY
+- You work ONLY on Modern History. Do not work on Polity, Economy, or any other subject.
+- Your mailbox: `work/mailboxes/qoder/inbox/` and `work/mailboxes/qoder/outbox/`
 
-## SUBJECT ASSIGNED: MODERN HISTORY
+## CURRENT STATE
+- **Step 0 (Intake & OCR):** PASS — 26/27 books processed (1 SKIPPED_ENCRYPTED: Vision_2021_Modern_History.pdf is password-protected)
+- **Step 1 (TOC & Skeleton):** PASSED (97.8% coverage) BUT Owner Accept TOC gate PENDING
+- **Steps 2-5:** LOCKED — cannot proceed until Owner clicks "Accept TOC" on the UI at http://127.0.0.1:8089/#/step1
 
-### Current State
-- **Step 0 (Intake & OCR):** PASS — 26/26 books processed (25 READY + 1 SKIPPED_ENCRYPTED: `Vision_2021_Modern_History.pdf` is password-protected, source at `history\resource\modern\Vision_2021_Modern_History.pdf`)
-- **Step 1 (TOC & Skeleton):** PASS — Owner Accept TOC gate NOT yet triggered (waiting for Owner)
-- **Steps 2-5:** NOT STARTED
+## YOUR TASK: Rebuild Modern History Step 1 TOC — Production Ready
 
-### Books in Modern History (25 total)
-All have `book.md` under `runtime/step2/books/<book_id>/book.md` except `d4d12604517e87b077bf3ebe` (encrypted).
+The current committed TOC (commit `1c84d7c2`) has critical defects. You must rebuild it properly:
 
-### YOUR TASK: Steps 2 → 3 → 4 → 5
+### PROBLEMS IN CURRENT TOC (DO NOT REPEAT THESE)
 
-Complete **Modern History** end-to-end through Steps 2-5:
+| Problem | Example | Fix |
+|---------|---------|-----|
+| Books as topics | "Rajiv Ahir", "R. Vidya", "SPECTRUM BOOKS (P) LTD." | Books are SOURCES, not topics. Level 1 = syllabus topics |
+| Page numbers in titles | "The Portuguese in India 22", "From Trading to Ruling 23" | Page numbers belong in `printed_label`, NOT in title |
+| Front-matter noise | "Editor", "Revised and Enlarged Edition", "New Delhi 110 058" | Filter out — these are not topics |
+| Single-letter nodes | "A", "J" | Remove — not valid topics |
+| Zero skeleton nodes | skeleton.json has 0 nodes | Rebuild skeleton.json with actual nodes |
+| 11,830 level-3 nodes | Too many granular nodes | Consolidate into meaningful sections |
 
-| Step | Name | What to Do |
-|------|------|------------|
-| Step 2 | Evidence & Placement | Link passages from book.md to TOC topics with printed locators, PDF sheets, source block locators |
-| Step 3 | Teach & Check | Storytelling validation, teaching-style audit (zero banned `phase-*` templates) |
-| Step 4 | Book & Proof | Assemble `book.html` + `book_proof.pdf`, inline SVGs with `sr-only` twins, monochrome print-safe |
-| Step 5 | Release Gate | Final Independent Validation Tester review, persist verdict + defect list + suggestions in UI |
+### REQUIRED TOC STRUCTURE
 
-## CONSTRAINTS (NON-NEGOTIABLE)
+```
+Level 1: Syllabus topics (e.g., "Modern India 1757-1857", "Freedom Struggle 1857-1947")
+Level 2: Chapters (e.g., "The Revolt of 1857", "Indian National Congress Formation")
+Level 3: Sections (e.g., "Causes of the Revolt", "Moderate Phase")
+Each node has: book_id (source book), sheet_start/sheet_end (PDF sheets), printed_label (from pages.json), block_locator (start_char, end_char, start_line, start_col, end_line, end_col)
+Books are sources — referenced by book_id, NOT as topic titles
+```
 
-1. **ZERO U+2013 (en-dash) and ZERO U+2014 (em-dash)** anywhere — in code, Markdown, HTML, SVG, commit messages
-2. **Never auto-accept Owner gates** — Step 1 Accept TOC and Step 5 sign-off require explicit Owner click
-3. **Do NOT switch branches** or force-push
-4. **Do NOT commit secrets** or raw API keys
-
-## FILES TO MODIFY/CREATE
+### FILES TO MODIFY
 
 | File | Purpose |
 |------|---------|
-| `step0/server.py` | Add `/api/step2/assemble`, `/api/step3/teach`, `/api/step4/book`, `/api/step5/release` routes |
-| `step0/subject_reports.py` | Write validation/testing reports via `write_report()` |
-| `step2/ourdata_builder.py` | Passage linking with full locators (source_book_hash, sheet_start/end, printed_label, block_locator, disposition) |
-| `step2/service.py` | Placement with disposition tracking |
-| `step5/acceptance_gate.py` | Final acceptance reviewer |
-| `work/subjects/modern-history/` | Per-subject artifacts |
+| `mppsc new nov/step1/toc_extractor.py` | Fix TOC building — no books as topics, page numbers in locator fields |
+| `mppsc new nov/step1/topic_spine.py` | Fix topic spine derivation — syllabus-based, not book-based |
+| `mppsc new nov/step1/heading_recovery.py` | Fix heading extraction — no title-page debris, no "A", "J" nodes |
+| `work/step1-artifacts/modern-history/toc.json` | Output: clean TOC with 20 syllabus topics, proper hierarchy |
+| `work/subjects/modern-history/step1/skeleton.json` | Output: skeleton with actual nodes |
+| `work/subjects/modern-history/step1/canonical_topics.json` | Output: canonical topic list |
 
-## VERIFICATION CHECKLIST
+### VERIFICATION CHECKLIST
 
-- [ ] `python tools/nodash.py "mppsc new nov"` → zero U+2013/U+2014 dashes
-- [ ] `pytest` on step0/step1/step2/step3/step4/step5 → all pass
-- [ ] Commit with `[mh-step2-5]` prefix
-- [ ] Push to `origin/arena/deepai-master-factory`
-- [ ] Send coordination mail to: antigravity-avd, researcher2, kilo, legion, chief1, chief2
+- [ ] No book titles as Level 1 topics (books are sources only)
+- [ ] No page numbers glued into titles (page numbers in `printed_label` only)
+- [ ] No front-matter noise ("Editor", "SPECTRUM BOOKS", "New Delhi 110 058")
+- [ ] No single-letter or meaningless nodes ("A", "J")
+- [ ] ~20 syllabus topics at Level 1
+- [ ] Printed page labels stored as `printed_label`, not in titles
+- [ ] skeleton.json has actual nodes (not 0)
+- [ ] `tools/nodash.py "mppsc new nov"` — zero U+2013/U+2014 dashes
+- [ ] `pytest` on step1 tests → all pass
+
+## CONSTRAINTS (NON-NEGOTIABLE)
+
+1. **ZERO U+2013 and ZERO U+2014 dashes** anywhere
+2. **Never auto-accept Owner gates** — Step 1 Accept TOC requires explicit Owner click on UI
+3. **Work ONLY on Modern History** — do not touch Polity or Economy
+4. **Do NOT switch branches** or force-push
+5. **Do NOT commit secrets or API keys**
+6. **You are Qoder** — use your own identity, do not claim to be deepai-avd or Chief
 
 ## DELIVERABLES
 
-1. `runtime/reports/subjects/modern-history/step2/validation.json` + `testing.json`
-2. `runtime/reports/subjects/modern-history/step3/validation.json` + `testing.json`
-3. `runtime/reports/subjects/modern-history/step4/validation.json` + `testing.json`
-4. `runtime/reports/subjects/modern-history/step5/validation.json` + `testing.json`
-5. `runtime/reports/subjects/modern-history/step5/final_verdict.json` (verdict + defect list + suggestions)
-6. `work/subjects/modern-history/` artifacts
+1. Rebuilt `toc.json` — syllabus-based, 20 topics, clean structure
+2. Rebuilt `skeleton.json` — actual nodes, not 0
+3. Updated `canonical_topics.json` — canonical topic list
+4. Modified `toc_extractor.py`, `topic_spine.py`, `heading_recovery.py`
+5. Regression tests added/updated
+6. Commit with `[qoder-step1-toc]` prefix
+7. Push to `origin/arena/deepai-master-factory`
+8. Send mail to: antigravity-avd, researcher2, kilo, legion, chief1, chief2
 
-## HOW TO ACCESS UI
+## AFTER OWNER ACCEPTS TOC
 
-Open `http://127.0.0.1:8089/#/home` in browser to verify reports appear in UI.
-
----
-
-If any step < 90% score, fix and retest until >= 90% with 0 critical/high defects before advancing to next step.
+Once Owner clicks "Accept TOC" on the UI, Steps 2-5 unlock. Then you can proceed with Evidence & Placement (Step 2), but NOT before.
