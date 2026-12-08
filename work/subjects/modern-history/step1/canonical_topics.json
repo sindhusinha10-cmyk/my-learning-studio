@@ -1,0 +1,170 @@
+{
+  "chapters": [
+    {
+      "level": 1,
+      "title": "Advent of Europeans and British Expansion"
+    },
+    {
+      "level": 1,
+      "title": "British Policies and Administrative Structure"
+    },
+    {
+      "level": 1,
+      "title": "Socio-Religious Reform Movements"
+    },
+    {
+      "level": 1,
+      "title": "Revolt of 1857 and Its Aftermath"
+    },
+    {
+      "level": 1,
+      "title": "Growth of Nationalism and Early Congress"
+    },
+    {
+      "level": 1,
+      "title": "Extremist Phase and Swadeshi Movement"
+    },
+    {
+      "level": 1,
+      "title": "Gandhian Phase: Non-Cooperation Movement"
+    },
+    {
+      "level": 1,
+      "title": "Gandhian Phase: Civil Disobedience Movement"
+    },
+    {
+      "level": 1,
+      "title": "Revolutionary Movements"
+    },
+    {
+      "level": 1,
+      "title": "World War II and Quit India Movement"
+    },
+    {
+      "level": 1,
+      "title": "Partition and Independence"
+    },
+    {
+      "level": 1,
+      "title": "Post-Independence Consolidation and Reorganisation"
+    },
+    {
+      "level": 1,
+      "title": "Madhya Pradesh: Formation and Reorganisation"
+    },
+    {
+      "level": 1,
+      "title": "Madhya Pradesh in the Freedom Struggle"
+    },
+    {
+      "level": 1,
+      "title": "Tribal and Peasant Movements in Madhya Pradesh"
+    },
+    {
+      "level": 1,
+      "title": "Cultural Heritage of Madhya Pradesh"
+    },
+    {
+      "level": 1,
+      "title": "Madhya Pradesh Polity and Administration"
+    },
+    {
+      "level": 1,
+      "title": "Madhya Pradesh Economy and Development"
+    },
+    {
+      "level": 1,
+      "title": "Current Affairs 2020-2024"
+    },
+    {
+      "level": 1,
+      "title": "Post-2024 Current Affairs"
+    }
+  ],
+  "note": "Organizational Level-1 syllabus topics for Step 1 TOC mapping. Chapters extracted from books are mapped as Level 2 subtopics under these. These are structural scaffolds, not factual claims; the Owner confirms or replaces before TOC freeze.",
+  "schema_version": "step1.canonical_topics.v1",
+  "status": "DRAFT_ORGANIZATIONAL_SCAFFOLD_PENDING_OWNER_CONFIRMATION",
+  "subject": "Modern History",
+  "topics": [
+    {
+      "level": 1,
+      "title": "Advent of Europeans and British Expansion"
+    },
+    {
+      "level": 1,
+      "title": "British Policies and Administrative Structure"
+    },
+    {
+      "level": 1,
+      "title": "Socio-Religious Reform Movements"
+    },
+    {
+      "level": 1,
+      "title": "Revolt of 1857 and Its Aftermath"
+    },
+    {
+      "level": 1,
+      "title": "Growth of Nationalism and Early Congress"
+    },
+    {
+      "level": 1,
+      "title": "Extremist Phase and Swadeshi Movement"
+    },
+    {
+      "level": 1,
+      "title": "Gandhian Phase: Non-Cooperation Movement"
+    },
+    {
+      "level": 1,
+      "title": "Gandhian Phase: Civil Disobedience Movement"
+    },
+    {
+      "level": 1,
+      "title": "Revolutionary Movements"
+    },
+    {
+      "level": 1,
+      "title": "World War II and Quit India Movement"
+    },
+    {
+      "level": 1,
+      "title": "Partition and Independence"
+    },
+    {
+      "level": 1,
+      "title": "Post-Independence Consolidation and Reorganisation"
+    },
+    {
+      "level": 1,
+      "title": "Madhya Pradesh: Formation and Reorganisation"
+    },
+    {
+      "level": 1,
+      "title": "Madhya Pradesh in the Freedom Struggle"
+    },
+    {
+      "level": 1,
+      "title": "Tribal and Peasant Movements in Madhya Pradesh"
+    },
+    {
+      "level": 1,
+      "title": "Cultural Heritage of Madhya Pradesh"
+    },
+    {
+      "level": 1,
+      "title": "Madhya Pradesh Polity and Administration"
+    },
+    {
+      "level": 1,
+      "title": "Madhya Pradesh Economy and Development"
+    },
+    {
+      "level": 1,
+      "title": "Current Affairs 2020-2024"
+    },
+    {
+      "level": 1,
+      "title": "Post-2024 Current Affairs"
+    }
+  ]
+}

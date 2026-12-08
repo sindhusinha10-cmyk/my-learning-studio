@@ -32,9 +32,66 @@ class TestPageMarkers:
         assert len(headings) == 1
         assert headings[0]['sheet'] == 12
 
+    def test_comment_page_marker_sets_sheet(self):
+        text = '<!-- page 5 -->\nA REAL HEADING\n'
+        headings = hr.extract_headings(text)
+        assert len(headings) == 1
+        assert headings[0]['sheet'] == 5
+
+    def test_comment_page_marker_is_not_a_heading(self):
+        text = '<!-- page 5 -->\nSome body text.\n'
+        assert hr.extract_headings(text) == []
+
     def test_no_text_page_is_skipped(self):
         text = '## Page 3\n[No extractable text - scanned/image page; OCR unavailable in this environment]\n'
         assert hr.extract_headings(text) == []
+
+
+class TestFrontMatterDebris:
+    def test_editor_is_not_a_heading(self):
+        text = '## Page 1\nEDITOR\nbody text follows.\n'
+        assert hr.extract_headings(text) == []
+
+    def test_spectrum_books_is_not_a_heading(self):
+        text = '## Page 1\nSPECTRUM BOOKS (P) LTD.\nbody text follows.\n'
+        assert hr.extract_headings(text) == []
+
+    def test_revised_and_enlarged_edition_is_not_a_heading(self):
+        text = '## Page 1\nREVISED AND ENLARGED EDITION\nbody text follows.\n'
+        assert hr.extract_headings(text) == []
+
+    def test_new_delhi_address_is_not_a_heading(self):
+        text = '## Page 1\nNEW DELHI 110 058\nbody text follows.\n'
+        assert hr.extract_headings(text) == []
+
+    def test_deepak_photostat_is_not_a_heading(self):
+        text = '## Page 2\nDEEPAK PHOTOSTAT 9310521834\nbody text follows.\n'
+        assert hr.extract_headings(text) == []
+
+    def test_x_factor_notes_is_not_a_heading(self):
+        text = '## Page 1\nX-FACTOR NOTES FOR UPSC MAINS 2026\nbody text follows.\n'
+        assert hr.extract_headings(text) == []
+
+    def test_real_caps_heading_still_detected(self):
+        text = '## Page 1\nTHE COMPANY RULE\nbody text follows.\n'
+        headings = hr.extract_headings(text)
+        assert len(headings) == 1
+        assert headings[0]['title'] == 'THE COMPANY RULE'
+
+
+class TestSingleLetterNodes:
+    def test_single_letter_a_is_not_a_heading(self):
+        text = '## Page 1\nA\nbody text follows.\n'
+        assert hr.extract_headings(text) == []
+
+    def test_single_letter_j_is_not_a_heading(self):
+        text = '## Page 1\nJ\nbody text follows.\n'
+        assert hr.extract_headings(text) == []
+
+    def test_mcq_options_are_not_headings(self):
+        text = '## Page 1\nA B C D\nbody text follows.\n'
+        assert hr.extract_headings(text) == []
+
 
 
 class TestCapsHeadings:

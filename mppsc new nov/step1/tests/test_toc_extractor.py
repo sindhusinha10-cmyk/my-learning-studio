@@ -351,3 +351,86 @@ def test_month_year_page_label_is_dropped():
     ])
     assert [row['title'] for row in kept] == ['January 1930 Movements']
     assert dropped == 2
+
+
+def test_trailing_printed_page_number_is_stripped_from_title(tmp_path):
+    markdown = (
+        '## PDF sheet 1\n'
+        '# The Portuguese in India 22\n'
+        'body one\n'
+        '## PDF sheet 2\n'
+        '# From Trading to Ruling 23\n'
+        'body two\n'
+    )
+    md, pages = _book(tmp_path, name='pages', markdown=markdown,
+                      pages={'page_count': 2, 'pages': [{'page': n} for n in (1, 2)]})
+    result = tx.extract_book(md, pages, 'b1', 'Book One', generated_at=FIXED)
+    titles = [item['title'] for item in result['toc']]
+    assert 'The Portuguese in India' in titles
+    assert 'From Trading to Ruling' in titles
+    assert 'The Portuguese in India 22' not in titles
+    assert 'From Trading to Ruling 23' not in titles
+
+
+def test_real_chapter_number_is_not_stripped(tmp_path):
+    markdown = (
+        '## PDF sheet 1\n'
+        '# Chapter 12\n'
+        'body one\n'
+    )
+    md, pages = _book(tmp_path, name='chap', markdown=markdown,
+                      pages={'page_count': 1, 'pages': [{'page': 1}]})
+    result = tx.extract_book(md, pages, 'b1', 'Book One', generated_at=FIXED)
+    titles = [item['title'] for item in result['toc']]
+    assert titles == ['Chapter 12']
+
+
+def test_year_in_title_is_not_stripped(tmp_path):
+    markdown = (
+        '## PDF sheet 1\n'
+        '# The Revolt of 1857\n'
+        'body one\n'
+    )
+    md, pages = _book(tmp_path, name='revolt', markdown=markdown,
+                      pages={'page_count': 1, 'pages': [{'page': 1}]})
+    result = tx.extract_book(md, pages, 'b1', 'Book One', generated_at=FIXED)
+    titles = [item['title'] for item in result['toc']]
+    assert titles == ['The Revolt of 1857']
+
+
+def test_front_matter_debris_is_not_a_heading(tmp_path):
+    markdown = (
+        '## PDF sheet 1\n'
+        '# EDITOR\n'
+        '# SPECTRUM BOOKS (P) LTD.\n'
+        '# REVISED AND ENLARGED EDITION\n'
+        '# NEW DELHI 110 058\n'
+        '# Real Chapter\n'
+        'body\n'
+    )
+    md, pages = _book(tmp_path, name='debris', markdown=markdown,
+                      pages={'page_count': 1, 'pages': [{'page': 1}]})
+    result = tx.extract_book(md, pages, 'b1', 'Book One', generated_at=FIXED)
+    titles = [item['title'] for item in result['toc']]
+    assert 'EDITOR' not in titles
+    assert 'SPECTRUM BOOKS (P) LTD.' not in titles
+    assert 'REVISED AND ENLARGED EDITION' not in titles
+    assert 'NEW DELHI 110 058' not in titles
+    assert 'Real Chapter' in titles
+
+
+def test_single_letter_nodes_are_dropped(tmp_path):
+    markdown = (
+        '## PDF sheet 1\n'
+        '# A\n'
+        '# J\n'
+        '# Real Chapter\n'
+        'body\n'
+    )
+    md, pages = _book(tmp_path, name='letters', markdown=markdown,
+                      pages={'page_count': 1, 'pages': [{'page': 1}]})
+    result = tx.extract_book(md, pages, 'b1', 'Book One', generated_at=FIXED)
+    titles = [item['title'] for item in result['toc']]
+    assert 'A' not in titles
+    assert 'J' not in titles
+    assert 'Real Chapter' in titles

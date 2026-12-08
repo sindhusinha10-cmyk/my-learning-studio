@@ -38,7 +38,8 @@ import re
 
 NOTEXT_MARKER = '[No extractable text'
 
-PAGE_MARKER_RE = re.compile(r'^[ \t]*##[ \t]+(?:PDF[ \t]+sheet|Page)[ \t]+([0-9]{1,6})[ \t]*$', re.I)
+PAGE_MARKER_RE = re.compile(
+    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page)[ \t]+([0-9]{1,6})[ \t]*(?:-->)?[ \t]*$', re.I)
 
 # An all caps line: mostly letters, digits, spaces and a few punctuation marks.
 CAPS_LINE_RE = re.compile(r"^[A-Z][A-Z0-9 ,.\-'&()/:]{2,79}$")
@@ -76,7 +77,10 @@ BOILERPLATE_RE = re.compile(
     r'(?:ISBN|CIN[ :]|WWW\.|HTTPS?://|@|\.COM\b|\.IN\b|'
     r'PRICE[ :]|EDITION\b.*EDITI|ALL RIGHTS RESERVED|'
     r'FREE BOOKS|OPTIONAL SUBJECTS|TEST SERIES|BANKING|'
-    r'PUBLISHED BY|PRINTED AT|DOWNLOAD|TELEGRAM|YOUTUBE)', re.I)
+    r'PUBLISHED BY|PRINTED AT|DOWNLOAD|TELEGRAM|YOUTUBE|'
+    r'\bEDITOR\b|\bREVISED\b|\bENLARGED\b|NEW DELHI|PHOTOSTAT|'
+    r'SPECTRUM BOOKS|X-FACTOR|STUDY ?IQ|STUDYIQ|HINTS &? SOLUTIONS|'
+    r'ANSWER\.[A-D]|PAGE ?NO\.?|S\.?N\.?|\bTOPIC\b)', re.I)
 
 SENTENCE_END = ('.', ';', ':', ',', '?', '!')
 
@@ -302,7 +306,11 @@ def _looks_like_title(text):
     first = words[0]
     if not first[:1].isupper():
         return False
-    # Body prose usually contains a lowercase function word early on.
+    # A heading needs at least one real word of three or more letters. Single
+    # letters (A, J) and MCQ option runs (A B C D) are running heads or debris,
+    # not headings.
+    if not any(len(w) >= 3 for w in words):
+        return False
     lowered = {w.lower().strip('.,;:()') for w in words}
     if lowered & {'the', 'of', 'and', 'was', 'were', 'is', 'are', 'in', 'to'} and len(words) > 5:
         return False

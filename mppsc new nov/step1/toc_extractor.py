@@ -59,6 +59,14 @@ TRAILING_INCOMPLETE_RE = re.compile(
     re.I,
 )
 
+# Front matter that is not a chapter: an editor credit, an edition statement, a
+# publisher label, a city address or a PIN code. A line that matches is debris,
+# not a heading, whatever source it arrived through.
+FRONT_MATTER_DEBRIS_RE = re.compile(
+    r'(?:\beditor\b|\brevised\b|\benlarged\b|\bedition\b|new delhi|'
+    r'photostat|spectrum books|pvt|private|ltd|limited|'
+    r'\b[0-9]{3}[ \t]?[0-9]{3}\b|janakpuri)', re.I)
+
 # Rows that name the page rather than a chapter. A publisher's own contents
 # list can carry a chapter genuinely called 'Contents' or 'Index', so the two
 # printed sources are never subjected to the label rules.
@@ -132,6 +140,17 @@ def _title(value):
     text = ' '.join(str(value or '').split())
     text = text.replace('**', '').replace('__', '').strip()
     text = text.replace(chr(8211), '-').replace(chr(8212), '-')
+    # Strip a printed page number the typesetter glued to the end of a title
+    # (for example 'The Portuguese in India 22'). Page numbers are 1-3 digits;
+    # a four digit run is a year and stays. A real chapter number such as
+    # 'Chapter 2' is left alone because 'chapter' heads the exclusion list.
+    match = re.search(r' ([0-9]{1,3})$', text)
+    if match:
+        head = text[:match.start()].strip()
+        if len(head) >= 3:
+            before = head.split()[-1].lower() if head.split() else ''
+            if before not in ('chapter', 'part', 'section', 'unit', 'lesson'):
+                text = head
     return text[:TITLE_MAX] or '(untitled)'
 
 
@@ -178,6 +197,8 @@ def _ignored_title(title):
     if low in IGNORED_EXACT or any(low.startswith(prefix) for prefix in IGNORED_PREFIXES):
         return True
     if TRAILING_INCOMPLETE_RE.search(clean):
+        return True
+    if FRONT_MATTER_DEBRIS_RE.search(clean):
         return True
     return False
 
@@ -444,6 +465,12 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
     if md_path.is_file() and not ledger_present and not markers:
         blockers.append('No pages.json ledger and no inline PDF sheet markers: headings are left'
                         ' without page locators and become GAP rows; no page number is invented.')
+    # A heading that merely repeats the book title is document framing, not a
+    # chapter, wherever it appears in the file. Drop it so the book is never its
+    # own topic.
+    book_norm = _norm_title(title)
+    items = [item for item in items
+             if not (book_norm and _norm_title(item['title']) == book_norm)]
     items = _enrich_generic_chapters(items)
     page_map = front_matter.page_texts(text)
     # A book whose only heading repeats its own title, or that has no heading at
