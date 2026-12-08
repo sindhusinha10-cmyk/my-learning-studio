@@ -1,0 +1,12 @@
+{
+  "book_id": "a36c02a2504c961816b18d8c",
+  "title": "Physics.pdf",
+  "subject": "science",
+  "sha256": "a36c02a2504c961816b18d8c48bde8cb7e8f1f470302977977e81d0fb8b165d5",
+  "bytes": 15199000,
+  "status": "completed",
+  "method": "extracted",
+  "total_pages": null,
+  "coverage": "full",
+  "source_path": "E:\\download docs\\Physics.pdf"
+}
