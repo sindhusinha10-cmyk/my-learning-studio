@@ -2436,13 +2436,26 @@ def build_handler(store):
                 except Exception as e:  # noqa: BLE001
                     c1 = [{'id': 'C1', 'verdict': 'NOT_RUN', 'detail': str(e)}]
                 accepted = None
+                stale_reason = None
+                # A handoff only proves acceptance of the bytes it was signed
+                # against. An acceptance written for another prepared TOC (or
+                # another subject) must not keep this rebuild looking accepted.
                 for path in sorted((svc.root / 'accepted').glob('*/acceptance.json')):
                     try:
                         candidate = json.loads(path.read_text(encoding='utf-8'))
                     except (OSError, json.JSONDecodeError):
                         continue
-                    if isinstance(candidate, dict) and candidate.get('is_accepted_toc') is True:
-                        accepted = candidate
+                    if not isinstance(candidate, dict) or candidate.get('is_accepted_toc') is not True:
+                        continue
+                    if candidate.get('prepared_toc_sha256') != prepared_sha:
+                        stale_reason = stale_reason or (
+                            'acceptance was recorded for a different prepared TOC hash')
+                        continue
+                    if candidate.get('subject_slug') != subject:
+                        stale_reason = stale_reason or (
+                            'acceptance was recorded for a different subject')
+                        continue
+                    accepted = candidate
                 return self.output(200, {
                     'subject': subject,
                     'prepared_toc_path': 'runtime/step1/' + subject + '/toc.json',
@@ -2455,6 +2468,8 @@ def build_handler(store):
                     'c1_checklist': c1,
                     'is_accepted': bool(accepted),
                     'acceptance': accepted,
+                    'acceptance_stale': bool(accepted is None and stale_reason),
+                    'acceptance_stale_reason': (stale_reason if accepted is None else None),
                 })
             if url.path == '/api/step2/state':
                 args = parse_qs(url.query)

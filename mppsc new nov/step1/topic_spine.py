@@ -9,14 +9,18 @@ this host and both are design, not source:
   - design/ai_toc_approval.json, the topic labels the factory pinned while it
     built the TOC. Administrative rows stay reference only.
 
-A pinned topic is kept as a node only when it is a deliverable topic of this
-subject and at least one real extracted chapter shares a specific title token
-with it. A topic that no chapter can support is reported as a design request and
-never becomes a node, so the backlog is visible instead of silently inflating or
-deflating a percentage. A chapter belongs to one topic: the scaffold is tried
-first so the Owner-visible spine stays stable, and chapters that nothing claims
-stay top level rows rather than being hidden. A topic copies the concrete book
-and sheet ranges of its own children, so nothing is restated from another edition.
+Every deliverable topic of this subject becomes a node, so the reader-facing TOC
+always shows the whole syllabus backlog. A topic starts as GAP with an empty
+source_map and is promoted to COVERED only when a claimed child contributes a
+concrete book and sheet range. A topic that no chapter can support also gets a
+NO_SOURCE_CHAPTER design request, so the missing evidence is visible instead of
+silently inflating or deflating a percentage. A chapter belongs to one topic: the
+scaffold is tried first so the Owner-visible spine stays stable, and chapters
+that nothing claims stay top level rows rather than being hidden. A topic copies
+the concrete book and sheet ranges of its own children, so nothing is restated
+from another edition. Locators come from the child row itself (a source_map list
+or the sheet_start and sheet_end bounds); a row missing a bound contributes
+nothing and no range is ever invented.
 
 Pins and the scaffold are design evidence, not acceptance. The Owner gate stays
 PENDING_M4_REVIEW and is_accepted_toc stays false.
@@ -43,8 +47,9 @@ STOP_TOKENS = frozenset((
 ))
 ADMIN_KINDS = frozenset(('admin', 'administrative', 'draft', 'scratch', 'todo',
                           'misc', 'unassigned', 'placeholder'))
-ADMIN_WORDS = frozenset(('admin', 'administrative', 'draft', 'scratch', 'todo',
-                          'unassigned', 'placeholder'))
+ADMIN_WORDS = frozenset(('admin', 'administrative', 'draft', 'drafts', 'scratch',
+                          'todo', 'unassigned', 'placeholder', 'note', 'notes',
+                          'list', 'item', 'items', 'content', 'contents'))
 # Topic families owned by another subject. Their pins are ordinary design
 # requests, not part of this subject's spine.
 FOREIGN_FAMILIES = (
@@ -59,6 +64,12 @@ MODULE_DIR = Path(__file__).resolve().parent
 SCAFFOLD = MODULE_DIR / 'canonical_topics.json'
 PIN_FILE = Path('design') / 'ai_toc_approval.json'
 MIN_SHARED_TOKENS = 1
+# A topic that names a geographic scope can only be evidenced by a chapter that
+# names the same scope. Without this, "Madhya Pradesh Economy and Development"
+# was marked COVERED by an all-India chapter called "Development of Education"
+# because the single shared word was enough; the corpus holds no Madhya Pradesh
+# book, so those topics are honestly GAP.
+SCOPE_GROUPS = (frozenset(('madhya', 'pradesh')),)
 
 
 def _norm(value):
@@ -73,6 +84,14 @@ def specific_tokens(title):
 
 def shared_specific(left, right):
     return specific_tokens(left) & specific_tokens(right)
+
+
+def scope_satisfied(topic_tokens, chapter_tokens):
+    """True unless the topic names a scope the chapter does not share."""
+    for group in SCOPE_GROUPS:
+        if group <= topic_tokens and not group <= chapter_tokens:
+            return False
+    return True
 
 
 def _clean(value, limit=400):
@@ -126,16 +145,34 @@ def load_design_topics(root):
     return declared
 
 
+def is_administrative(topic):
+    """True only for a row that declares an admin kind or names nothing else.
+
+    A real syllabus topic such as 'British Policies and Administrative Structure'
+    contains administrative vocabulary but is a teaching topic, so the bare word
+    list is not enough on its own.
+    """
+    if _norm(topic.get('kind')) in ADMIN_KINDS:
+        return True
+    tokens = specific_tokens(topic.get('title'))
+    return bool(tokens) and tokens <= ADMIN_WORDS
+
+
 def split_design_topics(declared):
-    """Split declared topics into (this subject, other subject, administrative)."""
+    """Split declared topics into (this subject, other subject, administrative).
+
+    A foreign family is only recognised when the row declares it: a missing
+    family is not evidence that another subject owns the topic, and the
+    Owner-visible scaffold is this subject's own syllabus list.
+    """
     here, foreign, admin = [], [], []
     for topic in declared:
         words = set(_norm(topic.get('title')).split())
-        if _norm(topic.get('kind')) in ADMIN_KINDS or (words & ADMIN_WORDS):
+        if is_administrative(topic):
             admin.append(topic)
             continue
         family = _norm(topic.get('family'))
-        if any(token in words for token in _foreign_tokens(family)):
+        if family and any(token in words for token in _foreign_tokens(family)):
             foreign.append(topic)
         else:
             here.append(topic)
@@ -143,45 +180,86 @@ def split_design_topics(declared):
 
 
 def _foreign_tokens(family):
+    """Vocabulary of the foreign family the row actually names, if any."""
     for group in FOREIGN_FAMILIES:
         if family and family in group:
             return set(group)
-    out = set()
-    for group in FOREIGN_FAMILIES:
-        out |= set(group)
-    return out
+    return set()
+
+
+def _sheet_value(value):
+    """A 1-based sheet number, or None. Never guesses a missing bound."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number >= 1 else None
+
+
+def chapter_source_map(chapter):
+    """The real locators of one chapter row, or an empty list.
+
+    Extraction passes rows with separate sheet_start and sheet_end fields and no
+    source_map list, so the range is rebuilt from those two bounds. A row that is
+    missing a bound, or whose range runs backwards, contributes nothing.
+    """
+    items = []
+    for item in chapter.get('source_map') or []:
+        if isinstance(item, dict) and item:
+            items.append(dict(item))
+    if items:
+        return items
+    start = _sheet_value(chapter.get('sheet_start'))
+    end = _sheet_value(chapter.get('sheet_end'))
+    if start is None or end is None or end < start:
+        return []
+    return [dict(book_id=_clean(chapter.get('book_id'), 120), sheet_start=start, sheet_end=end)]
+
+
+def _topic_id(title, used):
+    slug = re.sub(r'[^a-z0-9]+', '-', str(title or '').casefold()).strip('-')[:48]
+    base = 'topic-' + (slug or 'unnamed')
+    identifier = base
+    suffix = 2
+    while identifier in used:
+        identifier = base + '-' + str(suffix)
+        suffix += 1
+    used.add(identifier)
+    return identifier
+
+
+def _design_request(topic):
+    return dict(title=topic['title'], kind='NO_SOURCE_CHAPTER',
+                evidence_file=topic.get('evidence_file') or '',
+                approval=topic.get('approval') or '',
+                requested='Find or build a source chapter for this topic.')
 
 
 def derive_topic_spine(chapters, declared=None, root=None):
     """Roll extracted chapters up under declared topic labels.
 
-    chapters: iterable of dicts with title, book_id and source_map. The mapping is
-    written back onto those dicts as parent_id and level.
+    Every declared topic of this subject becomes a level 1 node. It starts as GAP
+    with an empty source_map and becomes COVERED only when a claimed child brings
+    a concrete book and sheet range, so a topic is never empty in the TOC and is
+    never marked covered without evidence.
+
+    chapters: iterable of dicts with title, book_id and either source_map or
+    sheet_start and sheet_end. The mapping is written back onto those dicts as
+    parent_id and level.
     """
     if declared is None:
         declared = load_design_topics(root or Path('.'))
     here, foreign, admin = split_design_topics(declared)
     chapters = [chapter for chapter in chapters if isinstance(chapter, dict)]
 
-    owner = {}
     topics = []
-    children = {}
+    topic_design = []
     requests = []
-    for index, topic in enumerate(here):
-        tokens = specific_tokens(topic['title'])
-        matches = []
-        for position, chapter in enumerate(chapters):
-            shared = tokens & specific_tokens(chapter.get('title'))
-            if shared:
-                matches.append((len(shared), -position, position))
-        if not matches:
-            requests.append(dict(title=topic['title'], kind='NO_SOURCE_CHAPTER',
-                                  evidence_file=topic.get('evidence_file') or '',
-                                  approval=topic.get('approval') or '',
-                                  requested='Find or build a source chapter for this topic.'))
-            continue
-        matches.sort(key=lambda row: (-row[0], row[1]))
-        identifier = 'topic-' + re.sub(r'[^a-z0-9]+', '-', topic['title'].casefold()).strip('-')[:48]
+    used_ids = set()
+    for topic in here:
+        identifier = _topic_id(topic['title'], used_ids)
         node = dict(id=identifier, parent_id=None, level=1, title=topic['title'],
                     order=len(topics), book_id='', source_map=[], status='GAP',
                     source='derived_topic', kind='CANONICAL_TOPIC',
@@ -191,12 +269,37 @@ def derive_topic_spine(chapters, declared=None, root=None):
                                       proposal_id=topic.get('proposal_id') or '',
                                       origin=topic.get('origin') or '')])
         topics.append(node)
-        children[identifier] = []
-        for _score, _negative_position, position in matches:
-            if position in owner:
+        topic_design.append(topic)
+
+    # One global pass over every (topic, chapter) pair that shares a specific
+    # token, ranked by how many tokens are shared. Walking the topics in declared
+    # order instead let an early topic with a single weak token take a chapter a
+    # later topic matched on several tokens, and that stronger topic was then
+    # reported as a gap. The ranking breaks ties by declared topic order and then
+    # by chapter position, so the same inputs always give the same spine.
+    candidates = []
+    for topic_index, topic in enumerate(topic_design):
+        tokens = specific_tokens(topic['title'])
+        for position, chapter in enumerate(chapters):
+            chapter_tokens = specific_tokens(chapter.get('title'))
+            if not scope_satisfied(tokens, chapter_tokens):
                 continue
-            owner[position] = identifier
-            children[identifier].append(chapters[position])
+            shared_count = len(tokens & chapter_tokens)
+            if shared_count >= MIN_SHARED_TOKENS:
+                candidates.append((shared_count, topic_index, position))
+    candidates.sort(key=lambda row: (-row[0], row[1], row[2]))
+
+    owner = {}
+    for _shared_count, topic_index, position in candidates:
+        if position in owner:
+            continue
+        owner[position] = topics[topic_index]['id']
+
+    children = {node['id']: [] for node in topics}
+    for position, chapter in enumerate(chapters):
+        identifier = owner.get(position)
+        if identifier is not None:
+            children[identifier].append(chapter)
 
     unassigned = []
     for position, chapter in enumerate(chapters):
@@ -208,15 +311,16 @@ def derive_topic_spine(chapters, declared=None, root=None):
         chapter['level'] = 2
         chapter['spine'] = 'derived_topic'
 
-    by_id = {node['id']: node for node in topics}
-    for identifier, members in children.items():
-        node = by_id[identifier]
+    for node, topic in zip(topics, topic_design):
+        members = children[node['id']]
         for chapter in members:
-            for item in chapter.get('source_map') or []:
+            for item in chapter_source_map(chapter):
                 if item not in node['source_map']:
                     node['source_map'].append(item)
         if node['source_map']:
             node['status'] = 'COVERED'
+        if not members:
+            requests.append(_design_request(topic))
 
     return dict(schema_version=SCHEMA_VERSION, topics=topics, children=children,
                 unassigned=unassigned, design_requests=requests,

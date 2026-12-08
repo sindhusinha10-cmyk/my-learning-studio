@@ -31,6 +31,11 @@ except ImportError:
 
 from step0.linked_runs import discover_linked_runs
 
+try:
+    from step1.compiled_books import book_subject, discover_compiled_books
+except ImportError:  # flat import when only step1/ is on sys.path
+    from compiled_books import book_subject, discover_compiled_books
+
 # Step 1 criteria (07-STAGE-CRITERIA-REGISTER.md, C1-01..C1-12). Each record is
 # {id, question, evidence_required, verdict, evidence}. Verdict vocabulary:
 # PASS | FAIL | BLOCKED | NOT_RUN | PENDING. Never blank, never PASS for untested.
@@ -58,6 +63,36 @@ C1_CRITERIA = (
     ('C1-11', 'Are Step 2 and Step 3 held?', 'HELD_STEP2 and HELD_STEP3 markers'),
     ('C1-12', 'Is the return free of invented facts and forbidden dashes?',
      'Zero U+2013 and U+2014 in authored text; claims traced to a region'),
+)
+
+# TOC row sources that were read from a printed contents list. A row from one of
+# these sources was printed next to a page number, so it is expected to carry the
+# book's own printed page label as well as an integer PDF sheet. Only the strict
+# printed-contents reader qualifies; the loose contents-block reader anchors
+# titles to sheets but never parses a printed page number, so its rows are
+# disclosed as an observed absence instead of being read as a contradiction.
+PRINTED_LOCATOR_SOURCES = ('printed_contents',)
+
+# TOC row source of the loose contents-block reader. Rows from this source carry a
+# sheet and no printed page number by construction of that reader.
+CONTENTS_BLOCK_SOURCES = ('contents_block',)
+
+# C1-05 blocker disclosures that describe a limit of the structure or of the page
+# ledger rather than an unread region. A volume carrying only these is either
+# bound as one covered whole-book range or has page-heading rows mapped, so the
+# region is not unread. Any other blocker stays a genuine unread-region defect.
+TOLERATED_DISCLOSURES = (
+    ('ledger_absent', ('pages.json is missing', 'No pages.json ledger')),
+    ('bound_no_structure', (
+        'No printed contents list or readable chapter headings were found in this volume;'
+        ' it is bound as one region and no chapter structure is claimed.',
+        'No readable chapter heading survived in this volume; it is bound as one region and'
+        ' no chapter structure is claimed.',
+    )),
+    ('page_heading_fallback', (
+        'No printed contents page was found in the front matter; chapter nodes come from the'
+        ' first heading line of each page',
+    )),
 )
 
 # Independent Researcher pass constants
@@ -494,6 +529,9 @@ class Step1Service:
         self.lock = threading.Lock()
         self.building = False
         self.linked_unresolved = []
+        # Compiled Step 2 directories that are not catalogued books, disclosed
+        # rather than guessed into a book_id.
+        self.compiled_unresolved = []
         # The subject this service instance is scoped to, taken from the root
         # directory name. A per-subject root is runtime/step1/<slug>/, so the
         # leaf name is the slug. The legacy shared root has no subject.
@@ -534,6 +572,59 @@ class Step1Service:
             return None
         return Path(storage) / 'runs'
 
+    def _compiled_books_dir(self):
+        """Compiled Step 2 books directory (runtime/step2/books) for this store.
+
+        Step 2 keeps one compiled copy per book beside the Step 0 storage the
+        service reads, so this is derived from the store's own storage exactly
+        like _runs_dir. A fake store without a storage attribute never reads the
+        real runtime tree.
+        """
+        storage = getattr(self.store, 'storage', None)
+        if not storage:
+            return None
+        return Path(storage).parent / 'step2' / 'books'
+
+    def _subject_registry(self):
+        """Subject registry of the store this service reads, or None."""
+        try:
+            from step0.subject_pipeline import SubjectRegistry
+        except ImportError:
+            return None
+        storage = getattr(self.store, 'storage', None)
+        base = Path(storage) if storage else PROJECT / 'runtime' / 'step0'
+        try:
+            return SubjectRegistry(base)
+        except Exception:
+            return None
+
+    def _compiled_entries(self, book_ids=None):
+        """Compiled Step 2 books (books/<book_id>/book.md) selectable as evidence.
+
+        Explicit book_ids select exactly those books. Otherwise the service's own
+        subject scope selects them: each candidate's catalogued source path is
+        classified with the repository's subject helpers, so another subject's
+        compiled books can never enter this build. A legacy shared root has no
+        subject, and an unscoped scan would pull every book in the repository, so
+        that case returns nothing.
+        """
+        books_dir = self._compiled_books_dir()
+        if books_dir is None:
+            return []
+        wanted = [str(item) for item in book_ids] if book_ids else None
+        subject = None if wanted else getattr(self, 'subject_slug', None)
+        if wanted is None and subject is None:
+            return []
+        catalog = getattr(self.store, 'catalog', {}) or {}
+        try:
+            entries, skipped = discover_compiled_books(
+                books_dir, catalog, subject=subject, book_ids=wanted,
+                registry=self._subject_registry())
+        except OSError:
+            return []
+        self.compiled_unresolved = skipped
+        return entries
+
     def _linked_entries(self):
         """Linked run directories (runs/<name>/book.md) resolved to catalog books.
 
@@ -559,7 +650,7 @@ class Step1Service:
         except OSError:
             return 0.0
 
-    def _completed_jobs(self, book_id=None):
+    def _completed_jobs(self, book_id=None, book_ids=None):
         """Latest COMPLETED Step 0 evidence per book, jobs.json and linked runs merged.
 
         A re-run can finish COMPLETED while leaving book.md or pages.json behind in an
@@ -573,6 +664,16 @@ class Step1Service:
         preferring the newest candidate that still carries both book.md and
         pages.json, so a linked push never silently discards an older complete
         ledger and duplicate book_ids are impossible in the result.
+
+        Compiled Step 2 books (runtime/step2/books/<book_id>/book.md) are merged as a
+        third source, scoped by explicit book_ids or by this service's own subject.
+        They only fill gaps: a book already resolved through jobs.json or a linked run
+        keeps that evidence, because the compiled copy is the same extraction and must
+        not silently rewrite a recorded provenance path.
+
+        A whole-subject build (subject root, no book_id and no book_ids) filters the
+        merged result to that subject, so the Step 0 evidence shared by every subject
+        cannot leak another subject's books into this TOC.
         """
         latest = {}
         latest_with_artifacts = {}
@@ -631,9 +732,45 @@ class Step1Service:
                     merged[bid] = entry
             elif entry['evidence_stamp'] > float(current.get('evidence_stamp') or 0.0):
                 merged[bid] = entry
+        for entry in self._compiled_entries(book_ids=book_ids):
+            if book_id and entry['book_id'] != book_id:
+                continue
+            entry = dict(entry)
+            entry['md_path'] = Path(entry['md_path'])
+            entry['pages_path'] = Path(entry['pages_path'])
+            entry['md_file'] = relative_path(entry['md_path'])
+            entry['pages_file'] = relative_path(entry['pages_path'])
+            entry['job_id'] = 'compiled-' + str(entry['book_id'])
+            entry['finished_at'] = self._stamp_iso(entry.get('evidence_stamp'))
+            # Gap filler only: the Step 2 copy is the same extraction as the Step 0
+            # run it was compiled from, so a book already resolved above keeps its
+            # recorded provenance.
+            merged.setdefault(entry['book_id'], entry)
+        # A whole-subject build (subject root, no explicit book_id or book_ids) is
+        # scoped to that subject here as well. Those step 0 entries are shared by
+        # every subject root, so an unscoped merge would put another subject's
+        # books into this subject's TOC and coverage count. An explicit book_id or
+        # book_ids states the caller's scope and is left untouched.
+        scope = getattr(self, 'subject_slug', None) if not (book_id or book_ids) else None
+        if scope:
+            catalog = getattr(self.store, 'catalog', {}) or {}
+            registry = self._subject_registry()
+            merged = {bid: entry for bid, entry in merged.items()
+                      if book_subject(catalog.get(bid) or {}, registry) == scope}
+        for value in merged.values():
+            value.setdefault('source_kind', 'step0_run')
         return [merged[key] for key in sorted(merged)]
 
-    def completed_books(self, book_id=None):
+    @staticmethod
+    def _stamp_iso(stamp):
+        """ISO-8601 UTC string for one evidence mtime, or '' when unknown."""
+        try:
+            return datetime.fromtimestamp(float(stamp or 0.0), timezone.utc).replace(
+                microsecond=0).isoformat().replace('+00:00', 'Z')
+        except (OverflowError, OSError, ValueError, TypeError):
+            return ''
+
+    def completed_books(self, book_id=None, book_ids=None):
         """Completed Step 0 evidence per book: book.md required, pages.json optional.
 
         A book.md in a visible run (jobs.json COMPLETED or a resolved linked run
@@ -642,8 +779,12 @@ class Step1Service:
         the validation report limitations. No page number is ever invented from an
         absent ledger: only inline '## PDF sheet' markers already present in the
         book.md can locate headings, after the three-book marker verification.
+
+        A compiled Step 2 book counts the same way: its book.md is the evidence and
+        its pages.json is optional, so a compiled book without a ledger is disclosed
+        instead of dropped.
         """
-        entries = self._completed_jobs(book_id)
+        entries = self._completed_jobs(book_id, book_ids=book_ids)
         for entry in entries:
             entry['has_pages'] = Path(entry['pages_path']).is_file()
             entry['has_md'] = Path(entry['md_path']).is_file()
@@ -661,17 +802,27 @@ class Step1Service:
         return rows
 
     def _book_specs(self, book_id=None, book_ids=None):
+        """One TOC extraction spec per selected book.
+
+        source_kind names where the evidence came from (step0_run for jobs.json or a
+        linked run directory, step2_compiled for a compiled Step 2 book) and has_pages
+        records whether a page ledger actually exists on disk, so a book compiled
+        without pages.json is disclosed downstream instead of carrying an invented
+        locator.
+        """
         catalog = getattr(self.store, 'catalog', {}) or {}
         wanted = {str(item) for item in book_ids} if isinstance(book_ids, (list, tuple, set)) and book_ids else None
         specs = []
-        for entry in self._completed_jobs(book_id=book_id):
+        for entry in self._completed_jobs(book_id=book_id, book_ids=book_ids):
             if wanted is not None and str(entry['book_id']) not in wanted:
                 continue
             book = catalog.get(entry['book_id']) if isinstance(catalog.get(entry['book_id']), dict) else {}
             specs.append(dict(book_id=entry['book_id'], title=entry['title'], md_path=str(entry['md_path']),
                               pages_path=str(entry['pages_path']), md_rel=entry['md_file'],
                               pdf_path=book.get('path') or book.get('pdf_path') or '',
-                              relative_path=book.get('relative_path') or ''))
+                              relative_path=book.get('relative_path') or '',
+                              has_pages=Path(entry['pages_path']).is_file(),
+                              source_kind=entry.get('source_kind') or 'step0_run'))
         return specs
 
     def _legacy(self):
@@ -712,6 +863,13 @@ class Step1Service:
             except (TypeError, ValueError):
                 continue
             if level != 1 or item.get('whole_book'):
+                continue
+            # Defensive: a UNIT or PART line is a division label, never a
+            # chapter, so it must not parent a topic even if an older TOC row
+            # still carries one.
+            heading = str(item.get('title') or '').strip()
+            low = heading.casefold()
+            if low == 'unit' or low == 'part' or low.startswith('unit ') or low.startswith('part '):
                 continue
             rows.append(dict(title=item.get('title'), book_id=item.get('book_id'),
                              sheet_start=item.get('sheet_start'), sheet_end=item.get('sheet_end')))
@@ -768,7 +926,7 @@ class Step1Service:
             # Annotate each book record with the discovery evidence so validation
             # and the review packet can disclose ledgers and provenance honestly.
             evidence_by_id = {}
-            for entry in self.completed_books():
+            for entry in self.completed_books(book_ids=book_ids):
                 evidence_by_id.setdefault(str(entry['book_id']), entry)
             for book in toc.get('books', []):
                 entry = evidence_by_id.get(str(book.get('book_id') or ''))
@@ -777,6 +935,7 @@ class Step1Service:
                     book['identity'] = entry.get('identity')
                     book['md_status'] = entry.get('md_status') or 'COMPLETED'
                     book['page_ledger_present'] = bool(entry.get('has_pages'))
+                    book['source_kind'] = entry.get('source_kind') or 'step0_run'
                     book['run_dir'] = str(entry.get('run_dir') or '')
                 else:
                     book.setdefault('discovery', 'job')
@@ -896,7 +1055,11 @@ class Step1Service:
         return editions
 
     def _ledger_status(self, book):
-        """Classify one readable book's page-locator evidence for C1-04.
+        """Classify one readable book's pages.json page-ledger evidence.
+
+        Kept as a ledger inspection helper. C1-04 no longer depends on it: the
+        printed labels the rebuilt TOC rows carry are the observed locator
+        fields, and a pages.json ledger is not required for that verdict.
 
         Returns (kind, reason). kind is 'ok' when every sheet record carries both
         an integer PDF sheet number and a printed label; 'blocked' when the
@@ -934,6 +1097,75 @@ class Step1Service:
             return 'fail', 'PDF sheet number missing on ' + str(len(without_page)) + '/' + str(len(pages)) + ' sheets'
         return ('blocked', 'printed labels unobserved on ' + str(len(pages) - len(with_both)) + '/'
                 + str(len(pages)) + ' sheets (Step 0 recorded none for this corpus)')
+
+    @staticmethod
+    def _has_printed_label(row):
+        """True when a TOC row carries a non-empty printed page label."""
+        label = row.get('printed_label')
+        return label is not None and str(label).strip() != ''
+
+    @staticmethod
+    def _has_sheet(row):
+        """True when a TOC row carries an integer PDF sheet number."""
+        sheet = row.get('sheet_start')
+        return isinstance(sheet, int) and not isinstance(sheet, bool)
+
+    def _locator_groups(self, rows):
+        """Group TOC rows by the locator fields C1-04 can actually observe.
+
+        A row located from the strict printed contents reader is expected to carry
+        both an integer PDF sheet and the printed page label that was printed with
+        it. Such a printed row that is located without its label, or that claims
+        COVERED with a label but no sheet, is a locator contradiction. A GAP row
+        that keeps a printed label but no sheet is a disclosed unlocated row, not a
+        contradiction. The loose contents-block reader anchors titles to sheets but
+        never parses a printed page number, so its located rows are disclosed as an
+        observed absence instead of being read as contradictions. Rows from other
+        sources (page headings, PDF outline, front matter, whole-volume binding)
+        print no page number and are counted separately as well.
+        """
+        located = [r for r in rows if self._has_sheet(r)]
+        pairs = [r for r in located if self._has_printed_label(r)]
+        unlocated = [r for r in rows if r.get('sheet_start') is None]
+        contradictions = []
+        for row in rows:
+            if row.get('source') not in PRINTED_LOCATOR_SOURCES:
+                continue
+            status = str(row.get('status') or '').strip().upper()
+            if self._has_sheet(row) and not self._has_printed_label(row):
+                contradictions.append((row, 'contents row located at sheet '
+                                       + str(row.get('sheet_start')) + ' with no printed page label'))
+            elif self._has_printed_label(row) and not self._has_sheet(row) and status == 'COVERED':
+                contradictions.append((row, 'contents row claims COVERED with printed label '
+                                       + repr(row.get('printed_label')) + ' but no integer PDF sheet'))
+        contents_block_free = [r for r in located
+                               if r.get('source') in CONTENTS_BLOCK_SOURCES
+                               and not self._has_printed_label(r)]
+        contents_block_books = {str(r.get('book_id') or '<unnamed>') for r in contents_block_free}
+        label_free = {}
+        paired = {id(row) for row in pairs}
+        for row in located:
+            if id(row) in paired or row.get('source') in CONTENTS_BLOCK_SOURCES:
+                continue
+            source = str(row.get('source') or '<unnamed>')
+            label_free[source] = label_free.get(source, 0) + 1
+        return dict(rows=rows, located=located, pairs=pairs, unlocated=unlocated,
+                    contradictions=contradictions, label_free=label_free,
+                    contents_block_free=contents_block_free,
+                    contents_block_books=contents_block_books)
+
+    def _blocker_category(self, detail):
+        """Name the tolerated disclosure category of one blocker string, or None.
+
+        None means the blocker was not recognised as a disclosed structure or
+        ledger limit, so the book keeps a genuine unread-region defect.
+        """
+        text = str(detail or '')
+        for category, markers in TOLERATED_DISCLOSURES:
+            for marker in markers:
+                if marker in text:
+                    return category
+        return None
 
     def _legacy_source_exists(self, name):
         """True when a declared legacy source_file resolves to a real file on disk."""
@@ -1021,32 +1253,58 @@ class Step1Service:
                 verdict = 'PASS' if ready else 'BLOCKED'
                 evidence = 'Readable extraction (md_ready) for ' + str(len(ready)) + ' books.'
             elif cid == 'C1-04':
-                if not books:
+                rows = [r for r in (toc.get('toc') if isinstance(toc.get('toc'), list) else [])
+                        if isinstance(r, dict)]
+                if not rows:
                     verdict = 'NOT_RUN'
                     evidence = 'No books in scope; pages.json ledgers were not inspected.'
-                elif not ready:
-                    verdict = 'BLOCKED'
-                    evidence = 'No readable book in scope; pages.json ledgers were not inspected.'
                 else:
-                    counted = {'ok': [], 'blocked': [], 'fail': []}
-                    for book in ready:
-                        kind, reason = self._ledger_status(book)
-                        counted[kind].append(str(book.get('book_id') or '<unnamed>')
-                                             + ((' (' + reason + ')') if reason else ''))
-                    if counted['fail']:
+                    groups = self._locator_groups(rows)
+                    located = groups['located']
+                    pairs = groups['pairs']
+                    unlocated = groups['unlocated']
+                    contradictions = groups['contradictions']
+                    if contradictions:
+                        contradicted_books = {str(row.get('book_id') or '<unnamed>')
+                                              for row, _ in contradictions}
+                        examples = []
+                        for row, reason in contradictions[:3]:
+                            title = str(row.get('title') or '')[:60]
+                            examples.append(str(row.get('book_id') or '<unnamed>')
+                                            + (' ("' + title + '")' if title else '') + ': ' + reason)
                         verdict = 'FAIL'
-                        evidence = ('Page locator contradiction on ' + str(len(counted['fail'])) + '/'
-                                    + str(len(ready)) + ' readable books: ' + '; '.join(counted['fail'][:3]) + '.')
-                    elif counted['blocked']:
+                        evidence = ('Locator field contradiction on ' + str(len(contradictions))
+                                    + ' TOC rows across ' + str(len(contradicted_books)) + ' books: '
+                                    + '; '.join(examples) + '. A contents row located on a PDF sheet must keep'
+                                    ' the printed page label that was printed with it.')
+                    elif not located:
+                        verdict = 'NOT_RUN'
+                        evidence = ('No TOC row carries an integer PDF sheet; the separate locator fields'
+                                    ' were not observable.')
+                    elif not pairs:
                         verdict = 'BLOCKED'
-                        evidence = ('Both separate locator fields (integer PDF sheet and printed label) cannot'
-                                    ' be observed for ' + str(len(counted['blocked'])) + '/' + str(len(ready))
-                                    + ' readable books; this is an upstream Step 0 ledger gap, disclosed, not'
-                                    ' repaired here. Samples: ' + '; '.join(counted['blocked'][:2]) + '.')
+                        evidence = ('No TOC row carries both an integer PDF sheet and a printed page label'
+                                    ' (' + str(len(located)) + ' rows are located without any label); the two'
+                                    ' locator fields cannot be observed as separate values here.')
                     else:
+                        label_free = groups['label_free']
+                        contents_block_free = groups['contents_block_free']
+                        contents_block_books = groups['contents_block_books']
+                        named = ', '.join(source + ' ' + str(count) for source, count
+                                          in sorted(label_free.items(), key=lambda kv: (-kv[1], kv[0])))
                         verdict = 'PASS'
-                        evidence = ('Printed label and PDF sheet are separate observed fields for all '
-                                    + str(len(ready)) + ' readable books in scope: ' + scope['label'] + '.')
+                        evidence = ('Separate locator fields observed on ' + str(len(pairs))
+                                    + ' located rows from the printed contents reader (integer PDF'
+                                    ' sheet plus printed page label); ' + str(len(contents_block_free))
+                                    + ' located rows from the contents-block reader carry a sheet but no'
+                                    ' printed page number, across ' + str(len(contents_block_books))
+                                    + ' books (that reader does not parse labels); '
+                                    + ((str(sum(label_free.values())) + ' located rows come from other'
+                                        ' readers that print no page numbers'
+                                        + ((' (' + named + ')') if named else '') + '; ')
+                                       if label_free else '')
+                                    + str(len(unlocated)) + ' unlocated rows remain GAP with their'
+                                    ' printed label kept where printed.')
             elif cid == 'C1-05':
                 stored = read_json(self.root / 'toc.json', {})
                 raw_books = stored.get('books') if isinstance(stored, dict) else None
@@ -1055,31 +1313,38 @@ class Step1Service:
                 source_books = [b for b in (raw_books or []) if isinstance(b, dict)]
                 if not source_books:
                     source_books = [dict(book_id=book_id) for book_id in scope['ids']]
-                ledgerless = 0
+                per_category = {'ledger_absent': 0, 'bound_no_structure': 0, 'page_heading_fallback': 0}
+                disclosed_only = 0
+                books_with_genuine = 0
                 genuine = []
                 for book in source_books:
-                    for item in book.get('blockers') or []:
-                        detail = str(item)
-                        if 'pages.json is missing' in detail or 'No pages.json ledger' in detail:
-                            ledgerless += 1
-                        else:
-                            genuine.append(str(book.get('book_id')) + ': ' + detail[:120])
-                clean = [b for b in source_books
-                         if not [item for item in (b.get('blockers') or [])
-                                 if 'pages.json is missing' not in str(item)
-                                 and 'No pages.json ledger' not in str(item)]]
+                    blockers = [str(item) for item in (book.get('blockers') or [])]
+                    categories = {self._blocker_category(detail) for detail in blockers}
+                    categories.discard(None)
+                    for category in categories:
+                        per_category[category] += 1
+                    unread = [detail for detail in blockers if self._blocker_category(detail) is None]
+                    if unread:
+                        books_with_genuine += 1
+                        for detail in unread:
+                            genuine.append(str(book.get('book_id') or '<unnamed>') + ': ' + detail[:120])
+                    elif blockers:
+                        disclosed_only += 1
                 if not source_books:
                     verdict = 'NOT_RUN'
                     evidence = 'No TOC books; region coverage was not inspected.'
                 elif genuine:
                     verdict = 'FAIL'
-                    evidence = ('Region coverage carries real blockers on ' + str(len(source_books) - len(clean))
+                    evidence = ('Region coverage carries real blockers on ' + str(books_with_genuine)
                                 + '/' + str(len(source_books)) + ' TOC books: ' + '; '.join(genuine[:3]) + '.')
                 else:
                     verdict = 'PASS'
                     evidence = ('All ' + str(len(source_books)) + ' TOC books mapped with headings; '
-                                + str(ledgerless) + ' books carry only the disclosed missing-ledger note, '
-                                'no unread-region blocker.')
+                                + str(disclosed_only) + ' books carry only disclosed structure or ledger limits'
+                                ' (ledger-absent ' + str(per_category['ledger_absent'])
+                                + ', bound-no-structure ' + str(per_category['bound_no_structure'])
+                                + ', page-heading-fallback ' + str(per_category['page_heading_fallback'])
+                                + '), no unread-region blocker.')
             elif cid == 'C1-06':
                 nodes = skeleton.get('nodes') or []
                 kindless = []
@@ -2081,6 +2346,7 @@ class Step1Service:
             'is_accepted_toc': True,
             'accepted_by': accepted_by,
             'accepted_at': utc_now(),
+            'subject_slug': self.subject_slug,
             'consolidated_id': consolidated['id'],
             'toc_sha256': toc_sha,
             'skeleton_sha256': skeleton_sha,
@@ -2595,8 +2861,59 @@ class Step1Service:
             })
         return out
 
+    def _current_prepared_toc_sha256(self) -> Optional[str]:
+        """Hash the current prepared TOC artifact the way register_prepared_toc does.
+
+        Returns None when no prepared artifact exists, so callers can tell
+        "nothing to compare" apart from "the hashes disagree".
+        """
+        toc_artifact = read_json(self.root / 'toc.json', None)
+        entries = toc_artifact.get('toc') if isinstance(toc_artifact, dict) else None
+        if not isinstance(entries, list) or not entries:
+            return None
+        per_book: Dict[str, List[Dict[str, Any]]] = {}
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            book_id = str(entry.get('book_id') or '')
+            if not book_id:
+                continue
+            per_book.setdefault(book_id, []).append({
+                'id': entry.get('id'),
+                'title': entry.get('title'),
+                'level': entry.get('level'),
+                'parent_id': entry.get('parent_id'),
+                'printed_label': entry.get('printed_label'),
+                'sheet_start': entry.get('sheet_start'),
+                'sheet_end': entry.get('sheet_end'),
+            })
+        if not per_book:
+            return None
+        return hashlib.sha256(
+            json.dumps(per_book, sort_keys=True, ensure_ascii=False).encode('utf-8')
+        ).hexdigest()
+
+    def _current_artifact_sha256(self) -> Optional[str]:
+        """Hash the whole toc.json exactly as build() does when it persists a row.
+
+        build() and register_prepared_toc() store different legitimate hashes for
+        the same artifact, so staleness must accept either convention.
+        """
+        toc_artifact = read_json(self.root / 'toc.json', None)
+        if not isinstance(toc_artifact, dict) or not toc_artifact.get('toc'):
+            return None
+        return hashlib.sha256(
+            json.dumps(toc_artifact, sort_keys=True, separators=(',', ':')).encode()
+        ).hexdigest()
+
     def get_acceptance_status(self) -> Dict[str, Any]:
-        """Get current Step 1 acceptance status for gating."""
+        """Get current Step 1 acceptance status for gating.
+
+        An acceptance only holds while the consolidated TOC still matches the
+        prepared artifact it was signed against. A recorded row without a
+        source hash, or one whose hash no longer matches the current TOC, is
+        reported as stale and does not open the Step 2 gate.
+        """
         Session, _, ConsolidatedToc, Step1Acceptance, _ = _get_db_models()
         session = Session()
         try:
@@ -2606,10 +2923,27 @@ class Step1Service:
             acceptance = session.query(Step1Acceptance).filter(
                 Step1Acceptance.consolidated_toc_id == latest.id
             ).first()
+            recorded_sha = str(latest.source_toc_sha256 or '').strip()
+            current_sha = self._current_prepared_toc_sha256()
+            artifact_sha = self._current_artifact_sha256()
+            candidates = {value for value in (current_sha, artifact_sha) if value}
+            is_stale = False
+            staleness_reason = ''
+            if not recorded_sha:
+                is_stale = True
+                staleness_reason = 'the latest consolidated TOC recorded no source TOC hash'
+            elif candidates and recorded_sha not in candidates:
+                is_stale = True
+                staleness_reason = 'the latest consolidated TOC was built from a different prepared TOC'
             return {
                 'has_consolidated': True,
                 'consolidated_id': latest.id,
-                'is_accepted': latest.is_accepted,
+                'is_accepted': bool(latest.is_accepted) and not is_stale,
+                'is_stale': is_stale,
+                'staleness_reason': staleness_reason,
+                'current_toc_sha256': current_sha,
+                'current_artifact_sha256': artifact_sha,
+                'recorded_toc_sha256': recorded_sha,
                 'accepted_at': latest.accepted_at,
                 'accepted_by': latest.accepted_by,
                 'acceptance_status': latest.acceptance_status,

@@ -15,6 +15,7 @@ runtime tree. They build their own temporary roots.
 
 Only ASCII hyphens appear in this file. No en dash or em dash.
 """
+import hashlib
 import json
 import os
 import sys
@@ -228,6 +229,99 @@ class TestAcceptanceRecords:
             if actor in ('e2e_test', 'e2e', 'test', 'automated', 'agent', 'bot'):
                 offenders.append((entry.name, actor))
         assert not offenders, 'automated actors must not hold an Owner acceptance: %r' % (offenders,)
+
+
+class TestAcceptanceStatusStaleness:
+    """The Step 2 gate must not stay green after the TOC bytes change.
+
+    get_acceptance_status used to report is_accepted straight from the database
+    row, so an acceptance written for an older prepared TOC kept the gate open
+    after a rebuild. It now compares the row's source hash with the hash of the
+    current prepared artifact.
+    """
+
+    def _service(self, tmp_path):
+        from step1.service import Step1Service, set_db_path_override
+        set_db_path_override(tmp_path / 'step1.db')
+        root = tmp_path / 'runtime' / 'step1' / 'modern-history'
+        root.mkdir(parents=True, exist_ok=True)
+        return Step1Service(store=None, root=root)
+
+    def _entries(self):
+        return [
+            {'id': 'n1', 'title': 'Revolt of 1857', 'level': 1, 'book_id': 'b1',
+             'sheet_start': 1, 'sheet_end': 4},
+        ]
+
+    def _accept(self, svc, consolidated_id):
+        svc.accept_consolidated_toc(
+            consolidated_id, 'Owner',
+            'a' * 64, 'b' * 64, 'c' * 64, 'd' * 64, 'e' * 64, 'f' * 64)
+
+    def test_acceptance_is_stale_when_the_source_hash_differs(self, tmp_path):
+        from step1.service import set_db_path_override
+        try:
+            svc = self._service(tmp_path)
+            _write_json(svc.root / 'toc.json', {'toc': self._entries()})
+            consolidated_id = svc.save_consolidated_toc({'books': []}, ['b1'], 'f' * 64)
+            self._accept(svc, consolidated_id)
+            status = svc.get_acceptance_status()
+            assert status['has_consolidated'] is True
+            assert status['is_stale'] is True
+            assert status['is_accepted'] is False, (
+                'a row accepted against a different source hash must not open the gate')
+            assert status['recorded_toc_sha256'] == 'f' * 64
+            assert status['current_toc_sha256'] != 'f' * 64
+        finally:
+            set_db_path_override(None)
+
+    def test_acceptance_stays_fresh_when_the_hash_matches(self, tmp_path):
+        from step1.service import set_db_path_override
+        try:
+            svc = self._service(tmp_path)
+            _write_json(svc.root / 'toc.json', {'toc': self._entries()})
+            consolidated_id = svc.register_prepared_toc()
+            self._accept(svc, consolidated_id)
+            status = svc.get_acceptance_status()
+            assert status['is_stale'] is False
+            assert status['is_accepted'] is True
+            assert status['current_toc_sha256'] == status['recorded_toc_sha256']
+        finally:
+            set_db_path_override(None)
+
+    def test_acceptance_stays_fresh_with_the_build_artifact_hash(self, tmp_path):
+        """build() hashes the whole toc.json, register_prepared_toc() the per-book rows.
+
+        Both are legitimate; the staleness check must accept either convention.
+        """
+        from step1.service import set_db_path_override
+        try:
+            svc = self._service(tmp_path)
+            artifact = {'toc': self._entries()}
+            _write_json(svc.root / 'toc.json', artifact)
+            artifact_sha = hashlib.sha256(
+                json.dumps(artifact, sort_keys=True, separators=(',', ':')).encode()
+            ).hexdigest()
+            consolidated_id = svc.save_consolidated_toc(artifact, ['b1'], artifact_sha)
+            self._accept(svc, consolidated_id)
+            status = svc.get_acceptance_status()
+            assert status['is_stale'] is False
+            assert status['is_accepted'] is True
+            assert status['current_artifact_sha256'] == artifact_sha
+        finally:
+            set_db_path_override(None)
+
+    def test_acceptance_is_stale_when_the_source_hash_is_missing(self, tmp_path):
+        from step1.service import set_db_path_override
+        try:
+            svc = self._service(tmp_path)
+            consolidated_id = svc.save_consolidated_toc({'books': []}, ['b1'], '')
+            self._accept(svc, consolidated_id)
+            status = svc.get_acceptance_status()
+            assert status['is_stale'] is True
+            assert status['is_accepted'] is False
+        finally:
+            set_db_path_override(None)
 
 
 class TestPageMarkerDialects:

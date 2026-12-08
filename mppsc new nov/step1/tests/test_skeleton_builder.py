@@ -175,3 +175,54 @@ def test_no_dash_characters():
     text = json.dumps(skeleton, ensure_ascii=False)
     assert chr(8211) not in text
     assert chr(8212) not in text
+
+
+def _spine(title='Revolt of 1857 and Its Aftermath', children=(), source_map=()):
+    topic_id = 'topic-' + sb._norm(title).replace(' ', '-')
+    return {'topics': [dict(id=topic_id, parent_id=None, level=1, title=title, order=0,
+                            book_id='', source_map=list(source_map), status='GAP',
+                            source='derived_topic', kind='CANONICAL_TOPIC')],
+            'children': {topic_id: [dict(title=child) for child in children]}}
+
+
+def test_topic_with_a_source_mapped_child_becomes_covered():
+    items = [{'id': 't1', 'book_id': 'b1', 'title': 'The Revolt of 1857', 'level': 1,
+              'sheet_start': 3, 'sheet_end': 6, 'printed_label': '3', 'source': 'heading'}]
+    spine = _spine(children=['The Revolt of 1857'],
+                   source_map=[dict(book_id='b1', sheet_start=3, sheet_end=6)])
+    skeleton = sb.build_skeleton(_toc(items), generated_at=FIXED, spine=spine)
+    topic = [node for node in skeleton['nodes'] if node['source'] == 'derived_topic'][0]
+    child = [node for node in skeleton['nodes'] if node['title'] == 'The Revolt of 1857'][0]
+    assert topic['status'] == 'COVERED'
+    assert topic['kind'] == 'CANONICAL_TOPIC'
+    assert child['parent_id'] == topic['id'] and child['level'] == 2
+    # The spine range and the child range are the same sheets, so the merged map
+    # keeps one entry and takes the concrete book and sheet bounds from the child.
+    assert len(topic['source_map']) == 1
+    entry = topic['source_map'][0]
+    assert entry['book_id'] == 'b1' and entry['sheet_start'] == 3 and entry['sheet_end'] == 6
+    assert skeleton['coverage']['nodes_covered'] == 2  # the topic and its child
+
+
+def test_unmapped_topic_stays_a_gap_candidate():
+    items = [{'id': 't1', 'book_id': 'b1', 'title': 'Chapter One', 'level': 1,
+              'sheet_start': 1, 'sheet_end': 2, 'printed_label': '1', 'source': 'heading'}]
+    skeleton = sb.build_skeleton(_toc(items), generated_at=FIXED, spine=_spine())
+    topic = [node for node in skeleton['nodes'] if node['source'] == 'derived_topic'][0]
+    assert topic['status'] == 'GAP'
+    assert topic['kind'] == 'GAP_CANDIDATE'
+    assert topic['source_map'] == []
+    assert any(gap['kind'] == 'GAP' and gap['node_id'] == topic['id'] for gap in skeleton['gaps'])
+    # The unclaimed chapter is still visible at the top level.
+    chapter = [node for node in skeleton['nodes'] if node['title'] == 'Chapter One'][0]
+    assert chapter['parent_id'] is None
+
+
+def test_a_verified_topic_range_survives_a_missing_child_node():
+    spine = _spine(children=['Heading Not In This TOC'],
+                   source_map=[dict(book_id='b1', sheet_start=3, sheet_end=6)])
+    skeleton = sb.build_skeleton(_toc(), generated_at=FIXED, spine=spine)
+    topic = [node for node in skeleton['nodes'] if node['source'] == 'derived_topic'][0]
+    assert topic['status'] == 'COVERED'
+    assert topic['source_map'] == [dict(book_id='b1', sheet_start=3, sheet_end=6)]
+

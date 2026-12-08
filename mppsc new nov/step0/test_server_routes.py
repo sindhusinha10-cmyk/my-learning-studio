@@ -1,4 +1,5 @@
 """Focused HTTP regression tests for new and repaired server.py routes across Steps 0-5."""
+import hashlib
 import importlib.util
 import json
 import re
@@ -276,3 +277,88 @@ def test_subject_step_routes_guard_inputs_and_never_auto_accept(tmp_path, monkey
         httpd.shutdown()
         httpd.server_close()
 
+
+
+def _prepared_toc_sha(entries):
+    """The exact hash the prepared-toc route recomputes for the artifact."""
+    return hashlib.sha256(
+        json.dumps(entries, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+
+
+def _prepared_toc_fixture(tmp_path):
+    """Write a prepared TOC artifact for one subject and return its entries."""
+    subject = "modern-history"
+    root = tmp_path / "runtime" / "step1" / subject
+    root.mkdir(parents=True)
+    entries = [
+        {"id": "n1", "title": "Revolt of 1857", "level": 1, "book_id": "b1",
+         "sheet_start": 1, "sheet_end": 4},
+        {"id": "n2", "title": "Sanchi Stupa", "level": 1, "book_id": "b1",
+         "sheet_start": 5, "sheet_end": 9},
+    ]
+    (root / "toc.json").write_text(
+        json.dumps({"toc": entries, "books": [{"book_id": "b1"}]}), encoding="utf-8")
+    (root / "skeleton.json").write_text(
+        json.dumps({"nodes": [{"id": "n1"}, {"id": "n2"}]}), encoding="utf-8")
+    return subject, root, entries
+
+
+def _write_acceptance(root, run_name, payload):
+    acc_dir = root / "accepted" / run_name
+    acc_dir.mkdir(parents=True)
+    (acc_dir / "acceptance.json").write_text(json.dumps(payload), encoding="utf-8")
+
+
+def test_prepared_toc_accepts_only_the_signed_hash(tmp_path, monkeypatch):
+    """A handoff whose prepared hash matches the artifact still reads as accepted."""
+    monkeypatch.setattr(server, "PROJECT", tmp_path)
+    monkeypatch.setattr(server, "RUNTIME", tmp_path / "runtime" / "step0")
+    subject, root, entries = _prepared_toc_fixture(tmp_path)
+    _write_acceptance(root, "b" * 64, {
+        "acceptance_status": "ACCEPTED_M4",
+        "is_accepted_toc": True,
+        "accepted_by": "Owner",
+        "subject_slug": subject,
+        "prepared_toc_sha256": _prepared_toc_sha(entries),
+    })
+    store = server.Store([tmp_path / "sources" / "pdfs"], tmp_path / "runtime" / "step0", 1)
+    httpd = _serve(store)
+    port = httpd.server_address[1]
+    try:
+        payload = json.load(_get(port, "/api/step1/prepared-toc?subject=" + subject))
+        assert payload["prepared_toc_sha256"] == _prepared_toc_sha(entries)
+        assert payload["is_accepted"] is True
+        assert payload["acceptance_stale"] is False
+        assert payload["acceptance"] is not None
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+def test_prepared_toc_marks_a_stale_hash_acceptance_not_accepted(tmp_path, monkeypatch):
+    """An acceptance recorded against different bytes must not keep the gate open."""
+    monkeypatch.setattr(server, "PROJECT", tmp_path)
+    monkeypatch.setattr(server, "RUNTIME", tmp_path / "runtime" / "step0")
+    subject, root, entries = _prepared_toc_fixture(tmp_path)
+    _write_acceptance(root, "c" * 64, {
+        "acceptance_status": "ACCEPTED_M4",
+        "is_accepted_toc": True,
+        "accepted_by": "Owner",
+        "subject_slug": subject,
+        "prepared_toc_sha256": "f" * 64,
+    })
+    assert "f" * 64 != _prepared_toc_sha(entries)
+    store = server.Store([tmp_path / "sources" / "pdfs"], tmp_path / "runtime" / "step0", 1)
+    httpd = _serve(store)
+    port = httpd.server_address[1]
+    try:
+        payload = json.load(_get(port, "/api/step1/prepared-toc?subject=" + subject))
+        assert payload["is_accepted"] is False
+        assert payload["acceptance_stale"] is True
+        assert payload["acceptance"] is None
+        assert isinstance(payload["acceptance_stale_reason"], str)
+        assert payload["acceptance_stale_reason"]
+    finally:
+        httpd.shutdown()
+        httpd.server_close()

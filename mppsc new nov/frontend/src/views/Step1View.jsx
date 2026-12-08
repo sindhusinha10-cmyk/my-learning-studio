@@ -37,10 +37,22 @@ const C1_CRITERIA = [
 const STATUS_BADGE = {
   PASS: { cls: 'badge-ok', icon: CheckCircle, label: 'PASS' },
   FAIL: { cls: 'badge-error', icon: AlertTriangle, label: 'FAIL' },
+  GAP: { cls: 'badge-warn', icon: AlertTriangle, label: 'GAP' },
   BLOCKED: { cls: 'badge-warn', icon: ShieldAlert, label: 'BLOCKED' },
   NOT_RUN: { cls: 'badge-warn', icon: MinusCircle, label: 'NOT RUN' },
   PENDING: { cls: 'badge-warn', icon: AlertCircle, label: 'PENDING' },
 };
+
+function nodeBadgeStatus(node) {
+  const status = String(node.status || '').toUpperCase();
+  const kind = String(node.kind || '').toUpperCase();
+  if (status === 'COVERED') return 'PASS';
+  if (status === 'BLOCKED') return 'BLOCKED';
+  if (status === 'LEGACY_REFERENCE') return 'PENDING';
+  if (status === 'GAP' || kind === 'GAP_CANDIDATE') return 'GAP';
+  if (status === 'FAIL' || status === 'NOT_RUN' || status === 'PENDING') return status;
+  return 'PENDING';
+}
 
 function StatusBadge({ status }) {
   const cfg = STATUS_BADGE[status] || STATUS_BADGE.PENDING;
@@ -1030,7 +1042,7 @@ function NodeAccordion({ node, depth, allNodes }) {
             {depth === 0 ? 'Main Topic' : `Subtopic (Level ${node.level || 1})`} \u00B7 {(node.source_map || []).length > 0 ? `${(node.source_map || []).length} MD source section(s)` : 'No MD page range mapped'}
           </div>
         </div>
-        <StatusBadge status={node.status === 'COVERED' ? 'PASS' : node.status === 'LEGACY_REFERENCE' ? 'PENDING' : 'BLOCKED'} />
+        <StatusBadge status={nodeBadgeStatus(node)} />
       </div>
       {open && children.length > 0 && (
         <div style={{ display: 'grid', gap: 2 }}>

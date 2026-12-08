@@ -306,22 +306,67 @@ def _coverage(nodes, books, toc):
                 is_accepted_toc=False)
 
 
-# Tokens too generic to evidence a legacy topic on their own. A legacy
-# canonical topic is promoted to COVERED only when a real source-mapped child
-# heading shares at least two tokens outside this set with the topic title.
+# Locators are merged as one entry per book and sheet range, so a topic never
+# restates the same range and never drops a verified one.
+def _range_key(item):
+    return (str(item.get('book_id') or ''), item.get('sheet_start'), item.get('sheet_end'))
+
+
+def _merge_range_maps(existing, incoming):
+    """Merge locator entries, keeping one entry per book and sheet range.
+
+    The spine derives its own copy of a child range from sheet bounds while the
+    TOC node carries the richer printed label and markdown file, so a duplicate
+    range enriches the kept entry instead of appearing twice.
+    """
+    kept = {}
+    merged = []
+    for item in existing:
+        if not isinstance(item, dict) or not item:
+            continue
+        entry = dict(item)
+        kept[_range_key(entry)] = entry
+        merged.append(entry)
+    for item in incoming:
+        if not isinstance(item, dict) or not item:
+            continue
+        anchor = kept.get(_range_key(item))
+        if anchor is None:
+            entry = dict(item)
+            kept[_range_key(entry)] = entry
+            merged.append(entry)
+            continue
+        for name, value in item.items():
+            if value not in (None, '') and not anchor.get(name):
+                anchor[name] = value
+    return merged
+
+
 def _apply_topic_spine(nodes, spine):
     """Re-parent the extracted chapters under the derived topic spine.
 
-    Returns the spine nodes in order. Chapters that no pin claims keep their own
-    top level row, so a design spine never hides real extracted evidence.
+    A claimed child hands its real source range to its topic, so a topic is
+    COVERED exactly when at least one child carries a concrete book and sheet
+    range. Returns the spine nodes in order. Chapters that no pin claims keep
+    their own top level row, so a design spine never hides real extracted
+    evidence.
     """
     by_key = {}
     for node in nodes:
         if node.get('source') in ('legacy', 'derived_topic'):
             continue
         by_key.setdefault(_norm(node.get('title')), []).append(node)
-    claimed = set()
+    topics = []
     for topic in spine.get('topics') or []:
+        copy = dict(topic)
+        copy['source_map'] = _merge_range_maps([], copy.get('source_map') or [])
+        # The status is re-derived from the merged ranges below, so a topic is
+        # never reported covered without locators and never loses the locators
+        # it already carried.
+        copy['status'] = 'GAP'
+        topics.append(copy)
+    claimed = set()
+    for topic in topics:
         for child in (spine.get('children') or {}).get(topic['id']) or []:
             for node in by_key.get(_norm(child.get('title')), []):
                 if node['id'] in claimed or node.get('source') == 'legacy':
@@ -330,9 +375,13 @@ def _apply_topic_spine(nodes, spine):
                 node['level'] = 2
                 node['spine'] = 'derived_topic'
                 claimed.add(node['id'])
+                topic['source_map'] = _merge_range_maps(topic['source_map'], node.get('source_map') or [])
+        # A source range without a surviving child node is not coverage, but a
+        # range the spine already verified is never discarded either.
+        if topic['source_map']:
+            topic['status'] = 'COVERED'
     ordered = []
-    for topic in spine.get('topics') or []:
-        topic = dict(topic)
+    for topic in topics:
         topic['order'] = len(ordered)
         ordered.append(topic)
     return ordered
@@ -353,6 +402,9 @@ def _specific_tokens(title):
     return {t for t in _norm(title).split() if len(t) >= 3 and t not in _STOP_TOKENS}
 
 
+# Tokens too generic to evidence a legacy topic on their own. A legacy
+# canonical topic is promoted to COVERED only when a real source-mapped child
+# heading shares at least two tokens outside this set with the topic title.
 def _map_subtopics_to_topics(toc_nodes, legacy_nodes):
     """Map extracted book chapters as Level 2 subtopics under Level 1 canonical topics.
 

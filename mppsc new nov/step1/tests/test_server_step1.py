@@ -47,6 +47,12 @@ class FakeStore:
         return dict(models=[], auto=True, configured=False, reason='No key.')
 
 
+def _scaffold_titles():
+    """The level-1 syllabus topics the Owner-visible scaffold declares."""
+    payload = json.loads((ROOT / 'step1' / 'canonical_topics.json').read_text(encoding='utf-8'))
+    return [row['title'] for row in payload['topics'] if row.get('title')]
+
+
 def _run_dir(tmp_path):
     run = tmp_path / 'run'
     run.mkdir()
@@ -111,7 +117,16 @@ def test_step1_routes_require_token_and_export_packet(tmp_path, monkeypatch):
         else:
             raise AssertionError('cross-origin request was accepted')
         built = json.load(_post(port, '/api/step1/build', {}, token, origin='http://127.0.0.1:' + str(port)))
-        assert built['nodes'] and built['coverage']['nodes_covered'] == 1
+        # The route returns the whole level-1 syllabus spine. The one extracted
+        # chapter shares no specific token with a topic title, so every topic stays
+        # GAP with an empty source_map and only the chapter itself is covered.
+        topic_rows = [node for node in built['nodes'] if node.get('source') == 'derived_topic']
+        assert [node['title'] for node in topic_rows] == _scaffold_titles()
+        assert all(node['level'] == 1 and node['parent_id'] is None for node in topic_rows)
+        assert all(node['status'] == 'GAP' and node['source_map'] == [] for node in topic_rows)
+        covered = [node for node in built['nodes'] if node['status'] == 'COVERED']
+        assert [node['title'] for node in covered] == ['Chapter One']
+        assert built['coverage']['nodes_covered'] == len(covered)
         packet = json.load(_post(port, '/api/step1/export', {}, token))
         assert packet['acceptance_status'] == 'PENDING_M4_REVIEW'
         assert {item['name'] for item in packet['files']} == {'manifest.json', 'skeleton.json', 'coverage.md', 'GAPS.md'}

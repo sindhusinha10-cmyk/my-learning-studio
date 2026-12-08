@@ -178,14 +178,15 @@ def test_tc_s1_05_printed_label_taken_from_ledger(tmp_path):
 
 def test_tc_s1_06_c104_requires_both_locator_fields(service):
     """TC-S1-06 | AC-S1-04 | C1-04 | story US-04
-    Given: a readable book whose pages.json has no printed_label for its sheets
+    Given: a readable book whose TOC carries no row with an observed PDF sheet
     When: the C1 checklist is built
     Then: C1-04 is not PASS, because both locator values must be observed
-    Source: step1/service.py:488-490 (defect candidate: reuses C1-03 ready list)
+    Source: step1/service.py, C1-04 branch of _c1_checklist
     """
     service._state['books'] = [_book('b1')]
     row = _verdict(service._c1_checklist({'books': [{'book_id': 'b1'}]}, {}), 'C1-04')
     assert row['verdict'] != 'PASS'
+    assert row['verdict'] == 'NOT_RUN'
 
 
 def test_tc_s1_07_heading_without_sheet_is_gap(tmp_path):
@@ -342,3 +343,197 @@ def test_tc_s1_16_meta_markdown_and_index_consistency():
             assert dash not in content, 'forbidden dash in ' + str(path)
     for module in ('socket', 'urllib', 'requests', 'http.client'):
         assert not re.search(r'^\s*(import|from)\s+' + re.escape(module), own, re.M)
+
+
+# ---------- C1-04 and C1-05 locator/coverage classification -------------------
+# These tests pin the classification rules, not a pass: a strict printed contents
+# row that is located without the printed page that was printed with it still
+# fails, a loose contents-block row that carries a sheet and no label is disclosed
+# and does not fail, and a blocker that names an unread region still fails.
+
+def _row(book_id, title, source, sheet_start=None, printed_label=None, status='COVERED'):
+    return dict(book_id=book_id, id='toc-' + title.replace(' ', '-').lower(), title=title,
+                source=source, sheet_start=sheet_start, printed_label=printed_label,
+                status=status, level=1)
+
+
+def _write_toc(service, books):
+    (service.root / 'toc.json').write_text(json.dumps({'books': books}), encoding='utf-8')
+
+
+def test_c104_printed_pairs_pass_with_gap_row_kept(service):
+    """C1-04 | printed contents locator pairs with a disclosed unlocated GAP row
+    Given: two printed contents rows carrying both an integer PDF sheet and a printed
+           label, one GAP row keeping only its printed label, and one whole-volume
+           binding row that prints no page number
+    When: the C1 checklist is built
+    Then: C1-04 is PASS and the evidence names the pair count, the label-free source
+          and the unlocated row count
+    Source: step1/service.py, C1-04 branch and _locator_groups
+    """
+    toc = {'books': [{'book_id': 'b1'}], 'toc': [
+        _row('b1', 'Chapter One', 'printed_contents', 3, '2'),
+        _row('b1', 'Chapter Two', 'printed_contents', 5, '4'),
+        _row('b1', 'Chapter Three', 'printed_contents', None, '7', status='GAP'),
+        _row('b1', 'Whole Volume', 'book_binding', 1),
+    ]}
+    row = _verdict(service._c1_checklist(toc, {}), 'C1-04')
+    assert row['verdict'] == 'PASS'
+    assert 'Separate locator fields observed on 2 located rows' in row['evidence']
+    assert 'book_binding 1' in row['evidence']
+    assert '1 unlocated rows remain GAP' in row['evidence']
+
+
+def test_c104_contents_block_sheet_without_label_is_disclosed(service):
+    """C1-04 | a loose contents-block row located without a page number is disclosed
+    Given: two strict printed contents rows carrying both an integer PDF sheet and a
+           printed label, three loose contents-block rows on two books that carry a
+           sheet but no printed page number, and a GAP row keeping only its label
+    When: the C1 checklist is built
+    Then: C1-04 is PASS, the evidence names the contents-block row count and its book
+          count, and no locator contradiction is claimed
+    Source: step1/service.py, C1-04 branch, _locator_groups and CONTENTS_BLOCK_SOURCES
+    """
+    toc = {'books': [{'book_id': 'b1'}, {'book_id': 'b2'}], 'toc': [
+        _row('b1', 'Chapter One', 'printed_contents', 3, '2'),
+        _row('b1', 'Chapter Two', 'printed_contents', 5, '4'),
+        _row('b1', 'Loose One', 'contents_block', 7),
+        _row('b2', 'Loose Two', 'contents_block', 9),
+        _row('b2', 'Loose Three', 'contents_block', 11),
+        _row('b2', 'Chapter Three', 'printed_contents', None, '7', status='GAP'),
+    ]}
+    row = _verdict(service._c1_checklist(toc, {}), 'C1-04')
+    assert row['verdict'] == 'PASS'
+    assert 'Separate locator fields observed on 2 located rows' in row['evidence']
+    assert ('3 located rows from the contents-block reader carry a sheet but no printed'
+            ' page number, across 2 books') in row['evidence']
+    assert 'contradiction' not in row['evidence']
+    assert '1 unlocated rows remain GAP' in row['evidence']
+
+
+def test_c104_located_contents_row_without_label_fails(service):
+    """C1-04 | a located printed contents row without its printed page is a contradiction
+    Given: a printed contents row that is located on a PDF sheet but carries no printed
+           page label, alongside a clean pair
+    When: the C1 checklist is built
+    Then: C1-04 is FAIL, the evidence gives row and book counts and an example
+    Source: step1/service.py, C1-04 branch and _locator_groups
+    """
+    toc = {'books': [{'book_id': 'b1'}], 'toc': [
+        _row('b1', 'Chapter One', 'printed_contents', 3, '2'),
+        _row('b1', 'Chapter Two', 'printed_contents', 9),
+    ]}
+    row = _verdict(service._c1_checklist(toc, {}), 'C1-04')
+    assert row['verdict'] == 'FAIL'
+    assert '1 TOC rows across 1 books' in row['evidence']
+    assert 'Chapter Two' in row['evidence']
+
+
+def test_c104_covered_contents_row_with_label_but_no_sheet_fails(service):
+    """C1-04 | a COVERED printed row may not keep a label without a sheet
+    Given: a printed contents row marked COVERED that carries a printed label but no
+           integer PDF sheet
+    When: the C1 checklist is built
+    Then: C1-04 is FAIL
+    Source: step1/service.py, C1-04 branch and _locator_groups
+    """
+    toc = {'books': [{'book_id': 'b1'}], 'toc': [
+        _row('b1', 'Chapter One', 'printed_contents', 3, '2'),
+        _row('b1', 'Chapter Two', 'printed_contents', None, '4', status='COVERED'),
+    ]}
+    row = _verdict(service._c1_checklist(toc, {}), 'C1-04')
+    assert row['verdict'] == 'FAIL'
+    assert 'claims COVERED' in row['evidence']
+
+
+def test_c104_no_locator_pairs_blocked(service):
+    """C1-04 | no row carries both locator fields
+    Given: located rows from sources that print no page numbers, so no row carries
+           both an integer PDF sheet and a printed label
+    When: the C1 checklist is built
+    Then: C1-04 is BLOCKED, not PASS
+    Source: step1/service.py, C1-04 branch
+    """
+    toc = {'books': [{'book_id': 'b1'}], 'toc': [
+        _row('b1', 'Chapter One', 'pdf_outline', 3),
+        _row('b1', 'Chapter Two', 'page_heading', 8),
+    ]}
+    row = _verdict(service._c1_checklist(toc, {}), 'C1-04')
+    assert row['verdict'] == 'BLOCKED'
+    assert 'cannot be observed as separate values' in row['evidence']
+
+
+def test_c104_no_toc_rows_not_run(service):
+    """C1-04 | no TOC rows to inspect
+    Given: a TOC artifact without any row
+    When: the C1 checklist is built
+    Then: C1-04 is NOT_RUN
+    Source: step1/service.py, C1-04 branch
+    """
+    row = _verdict(service._c1_checklist({'books': [{'book_id': 'b1'}]}, {}), 'C1-04')
+    assert row['verdict'] == 'NOT_RUN'
+
+
+BOUND = ('No readable chapter heading survived in this volume; it is bound as one'
+         ' region and no chapter structure is claimed.')
+BOUND_NO_LIST = ('No printed contents list or readable chapter headings were found in'
+                 ' this volume; it is bound as one region and no chapter structure is claimed.')
+HEADING_FALLBACK = ('No printed contents page was found in the front matter; chapter nodes'
+                    ' come from the first heading line of each page, so a section listed away'
+                    ' from a page opening may be missed.')
+
+
+def test_c105_tolerated_disclosures_pass_with_category_counts(service):
+    """C1-05 | disclosed structure and ledger limits are not unread regions
+    Given: books carrying only the missing-ledger note, the whole-volume binding notes
+           and the page-heading fallback note, plus one book with no blocker
+    When: the C1 checklist is built
+    Then: C1-05 is PASS and the evidence gives the total, the books carrying only
+          disclosed limits, and a per-category count
+    Source: step1/service.py, C1-05 branch and _blocker_category
+    """
+    _write_toc(service, [
+        dict(book_id='b1', blockers=[BOUND]),
+        dict(book_id='b2', blockers=[BOUND_NO_LIST]),
+        dict(book_id='b3', blockers=[HEADING_FALLBACK]),
+        dict(book_id='b4', blockers=['pages.json is missing for this volume; sheet numbers come from book.md']),
+        dict(book_id='b5', blockers=[]),
+    ])
+    row = _verdict(service._c1_checklist({'books': []}, {}), 'C1-05')
+    assert row['verdict'] == 'PASS'
+    assert 'All 5 TOC books mapped with headings' in row['evidence']
+    assert '4 books carry only disclosed structure or ledger limits' in row['evidence']
+    assert 'ledger-absent 1' in row['evidence']
+    assert 'bound-no-structure 2' in row['evidence']
+    assert 'page-heading-fallback 1' in row['evidence']
+
+
+def test_c105_genuine_unread_blocker_fails(service):
+    """C1-05 | a blocker naming an unread region still fails
+    Given: books carrying tolerated disclosures and one book whose blocker is an
+           extraction error
+    When: the C1 checklist is built
+    Then: C1-05 is FAIL with the failing book named
+    Source: step1/service.py, C1-05 branch
+    """
+    _write_toc(service, [
+        dict(book_id='b1', blockers=[BOUND]),
+        dict(book_id='b2', blockers=['book.md unreadable: extraction error']),
+    ])
+    row = _verdict(service._c1_checklist({'books': []}, {}), 'C1-05')
+    assert row['verdict'] == 'FAIL'
+    assert 'Region coverage carries real blockers on 1/2 TOC books' in row['evidence']
+    assert 'book.md unreadable' in row['evidence']
+
+
+def test_c105_no_books_not_run(service):
+    """C1-05 | no TOC books to inspect
+    Given: no TOC books in the artifact or in scope
+    When: the C1 checklist is built
+    Then: C1-05 is NOT_RUN
+    Source: step1/service.py, C1-05 branch
+    """
+    row = _verdict(service._c1_checklist({'books': []}, {}), 'C1-05')
+    assert row['verdict'] == 'NOT_RUN'
+    assert 'region coverage was not inspected' in row['evidence']
+

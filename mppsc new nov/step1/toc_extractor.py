@@ -8,11 +8,11 @@ import re
 from datetime import datetime, timezone
 
 try:
+    from . import contents_parser
     from . import front_matter
-    from . import heading_recovery
 except ImportError:
+    import contents_parser
     import front_matter
-    import heading_recovery
 
 SCHEMA_VERSION = 'step1.toc.v1'
 # Three page-marker dialects exist in the extracted markdown. The Step 0
@@ -58,6 +58,35 @@ TRAILING_INCOMPLETE_RE = re.compile(
     r'\b(and|or|the|of|in|to|for|with|by|from|on|at)\s*$',
     re.I,
 )
+
+# Rows that name the page rather than a chapter. A publisher's own contents
+# list can carry a chapter genuinely called 'Contents' or 'Index', so the two
+# printed sources are never subjected to the label rules.
+STRUCTURAL_TITLES = frozenset({
+    'contents',
+    'table of content',
+    'table of contents',
+    'front matter',
+    'index',
+    'cover',
+})
+STRUCTURAL_LABELS = frozenset({
+    'fm', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x',
+})
+PRINTED_SOURCES = frozenset({'printed_contents', 'contents_block'})
+LABEL_SOURCES = frozenset({'page_heading', 'pdf_outline', 'front_matter'})
+CREDIT_SOURCES = frozenset({'front_matter', 'pdf_outline'})
+SENTENCE_SOURCES = frozenset({'heading', 'setext', 'page_heading', 'pdf_outline'})
+# A book credit line such as 'Spectrum by Rajiv Ahir'. It names an author, not
+# a section, and it only ever arrives through the front matter or bookmark
+# readers, so a printed chapter that merely contains 'by' is untouched.
+CREDIT_LINE_RE = re.compile(r'^.{1,60}\bby\b\s+[A-Z][A-Za-z.]+(?: [A-Z][A-Za-z.]+)+$')
+MONTH_YEAR_RE = re.compile(
+    r'^(?:January|February|March|April|May|June|July|August|September|October|November|December)'
+    r'\s+[0-9]{4}\.?$')
+SENTENCE_LABEL_MAX_WORDS = 8
+PROSE_MAX_WORDS = 12
+NOISE_TITLE_LIMIT = 100
 
 
 def utc_now():
@@ -153,6 +182,51 @@ def _ignored_title(title):
     return False
 
 
+def _normalised_label(value):
+    return ' '.join(str(value or '').lower().split())
+
+
+def _row_is_noise(item):
+    """True when an assembled row is page furniture, a credit line or prose.
+
+    Every test is a generic text rule; no book id or known title is listed. The
+    printed sources (a publisher's own contents list and a chapter contents
+    block) keep their rows: a genuine chapter can be named 'Contents', 'Index'
+    or contain the word 'by', and dropping such a row would erase real
+    structure.
+    """
+    title = ' '.join(str(item.get('title') or '').split())
+    source = str(item.get('source') or '')
+    label = _normalised_label(title)
+    if source not in PRINTED_SOURCES and label in STRUCTURAL_TITLES:
+        return True
+    if source in LABEL_SOURCES and label in STRUCTURAL_LABELS:
+        return True
+    if source in CREDIT_SOURCES:
+        credit = title.strip(' \t.,;:()[]{}"\'')
+        if CREDIT_LINE_RE.match(credit):
+            return True
+    if len(title) > NOISE_TITLE_LIMIT:
+        return True
+    if source in SENTENCE_SOURCES:
+        if MONTH_YEAR_RE.match(title):
+            return True
+        words = title.split()
+        if title.endswith('.') and len(words) > SENTENCE_LABEL_MAX_WORDS:
+            return True
+        # A page first line or markdown heading this long is running prose that
+        # was caught as a heading, never a section name.
+        if len(words) > PROSE_MAX_WORDS:
+            return True
+    return False
+
+
+def _sanitise_items(items):
+    """Drop non-chapter rows from one assembled list and report how many."""
+    kept = [item for item in items if not _row_is_noise(item)]
+    return kept, len(items) - len(kept)
+
+
 
 
 GENERIC_CHAPTER_RE = re.compile(r'^Modern India Chapter\s+(\d+)$', re.I)
@@ -232,6 +306,93 @@ def _parse_markdown(text, pages):
     return items, markers
 
 
+def _plate_key(value):
+    return re.sub(r'[^a-z0-9]+', ' ', str(value or '').casefold()).strip()
+
+
+# A numbered row of a chapter contents plate: '1. Social Legislation' or
+# '2.1 Peasant Uprisings'. The closing punctuation and page label are optional
+# because some plates repeat headings that carry no printed page.
+_SECTION_LINE_RE = re.compile(r'^[0-9]{1,3}(?:\.[0-9]{1,3})?[.)]?[ \t]+\S')
+
+
+def _named_by_front_list(plate_title, front_titles):
+    """True when the front contents list already names this printed title."""
+    key = _plate_key(plate_title)
+    if len(key) < 4:
+        return False
+    for title in front_titles:
+        other = _plate_key(title)
+        if not other:
+            continue
+        if key == other:
+            return True
+        if len(other) >= 6 and other in key:
+            return True
+        if len(key) >= 6 and key in other:
+            return True
+    return False
+
+
+def _chapter_plate_sheets(page_map, front_pages, front_titles):
+    """Sheets that open a chapter with a contents plate of its own.
+
+    A chapter opening prints the chapter title, then a 'Contents' label on a
+    later line, then the numbered section rows. The lines above the label are
+    page furniture (a running banner), so the plate title is the line directly
+    above the label. A repeated running header prints 'Contents' as the first
+    text line of a page, which is page furniture and never a plate. Pages of
+    the front contents region are the list itself, not plates. A plate that
+    only repeats a chapter the front list already names adds no structure, so
+    it is not counted: a genuine front list is never dropped because a chapter
+    repeats one of its titles.
+    """
+    listed = set(front_pages or ())
+    after = max(listed) if listed else 0
+    plates = []
+    for page in sorted(page_map):
+        if page <= after or page in listed:
+            continue
+        rows = [' '.join(str(raw or '').split()) for raw in str(page_map[page] or '').splitlines()]
+        rows = [row for row in rows if row]
+        label = None
+        for index, row in enumerate(rows):
+            if index == 0:
+                continue
+            if contents_parser.RUNNING_HEADER_RE.match(row):
+                label = index
+                break
+        if label is None:
+            continue
+        numbered = 0
+        for row in rows[label + 1:]:
+            split = contents_parser.split_entry_line(row)
+            if (split and split['printed_page'] is not None) or _SECTION_LINE_RE.match(row):
+                numbered += 1
+        if numbered < 2:
+            continue
+        if _named_by_front_list(rows[label - 1], front_titles):
+            continue
+        plates.append(page)
+    return plates
+
+
+def _printed_label(item, sheet, pages):
+    """The printed page label a reader can actually observe for one row.
+
+    The printed contents reader parsed the label from the list itself and it is
+    copied unchanged. A row from a contents block has no parsed label, so the
+    only other observed value is the page ledger's own printed_label for the
+    anchored sheet. When neither exists the row stays null; a number is never
+    derived from the sheet index or from the title.
+    """
+    value = item.get('printed_label')
+    if value is not None:
+        return value
+    record = pages.get(sheet) if sheet is not None else None
+    return (record or {}).get('printed_label')
+
+
 def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_path=None, router=None):
     md_path = Path(md_path)
     pages_path = Path(pages_path)
@@ -295,35 +456,81 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
                                  and _norm(items[0].get('title')) == _norm(title))
     front = None
     origin = 'headings'
-    if degenerate:
-        front = front_matter.extract(text, page_map, pdf_path=pdf_path, router=router)
-        origin = front['method']
-        if front['items']:
+    # The publisher's own printed contents list is the best structure evidence
+    # any book here has, and it carries the printed page label of every entry.
+    # It is read before the heading and front matter paths, because a book whose
+    # only markdown headings are OCR debris is not degenerate by count while its
+    # printed list is complete. A volume that prints a Contents-labelled plate
+    # at a chapter opening further on keeps the block reader instead: those
+    # plates name chapters the front list does not, and the blocks then cover
+    # the whole book.
+    contents = contents_parser.extract_contents(text, page_map)
+    contents_skip = None
+    if contents['items']:
+        chapter_plates = _chapter_plate_sheets(
+            page_map, contents.get('front_pages'),
+            [row.get('title') for row in contents['items']])
+        if len(chapter_plates) >= 2:
+            # A volume whose chapters open with their own contents plates is
+            # read through the block reader instead. A repeated 'Contents'
+            # running header and a plate that repeats a chapter the front list
+            # already names are not counted, so a real front list stays used.
+            contents_skip = ('printed contents list skipped: chapter contents plates at sheets '
+                             + ', '.join(str(page) for page in chapter_plates)
+                             + ' open chapters the front list does not name')
+            contents = None
+    if contents and contents['items']:
+        items = [dict(title=row['title'], level=int(row.get('level') or 1),
+                      sheet_start=row.get('sheet_start'), source='printed_contents',
+                      source_comment=None, line=row.get('source_line') or 0,
+                      printed_label=row.get('printed_label'),
+                      location_method=row.get('location_method'),
+                      location_score=row.get('location_score')) for row in contents['items']]
+        origin = 'printed_contents'
+        front = contents
+    elif degenerate:
+        front_matter_result = front_matter.extract(text, page_map, pdf_path=pdf_path, router=router)
+        if front_matter_result['items']:
+            front = front_matter_result
+            origin = front['method']
             items = [dict(title=row['title'], level=int(row.get('level') or 1),
                           sheet_start=row.get('sheet_start'), source=row.get('source') or origin,
                           source_comment=None, line=0,
                           sheet_end_hint=row.get('sheet_end_hint'),
+                          printed_label=row.get('printed_label'),
                           location_method=row.get('location_method'),
                           location_score=row.get('location_score')) for row in front['items']]
         else:
-            # Front matter found nothing; try recovering headings from page text
-            recovered = heading_recovery.extract_headings(text)
-            if recovered:
-                items = [dict(title=row['title'], level=int(row.get('level') or 1),
-                              sheet_start=row.get('sheet'), source='heading_recovery',
-                              source_comment=None, line=row.get('line', 0)) for row in recovered]
-                origin = 'heading_recovery'
-            elif text.strip() and (pages_total or markers):
-                # No contents page could be read and the body carries no readable
-                # headings. Represent the book as one honest full-volume region
-                # instead of a page-less GAP node. The range is the whole extracted
-                # volume; no page number is invented and printed labels stay
-                # unobserved.
+            # No printed contents list and no front matter structure could be
+            # read. The first line of a page is page furniture, not a chapter
+            # list: collecting those lines turned a slide deck or a two page
+            # infographic into a fabricated chapter tree, which the Owner
+            # rejected. The volume is bound as one honest full-volume region
+            # instead, and the blocker states that no structure is claimed.
+            front = front_matter_result
+            if text.strip() and (pages_total or markers):
                 items = [dict(title=_title(title), level=1,
                               sheet_start=min(markers) if markers else 1,
                               source='book_binding', source_comment=None, line=0,
                               whole_book=True, location_method='full_volume_binding')]
                 origin = 'book_binding'
+                blockers.append('No printed contents list or readable chapter headings were found'
+                                ' in this volume; it is bound as one region and no chapter'
+                                ' structure is claimed.')
+            else:
+                origin = front['method']
+    items, dropped_rows = _sanitise_items(items)
+    if not items and text.strip() and (pages_total or markers):
+        # Every assembled row was page furniture, a credit line or prose. The
+        # book keeps one honest region and the blocker says why no chapter is
+        # claimed, instead of an empty table of contents.
+        items = [dict(title=_title(title), level=1,
+                      sheet_start=min(markers) if markers else 1,
+                      source='book_binding', source_comment=None, line=0,
+                      whole_book=True, location_method='full_volume_binding')]
+        origin = 'book_binding'
+        blockers.append('No readable chapter heading survived in this volume; it is bound as'
+                        ' one region and no chapter structure is claimed.')
     if origin == 'page_headings':
         blockers.append('No printed contents page was found in the front matter; chapter nodes come'
                         ' from the first heading line of each page, so a section listed away from a'
@@ -373,9 +580,7 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
                 start = None
                 end = None
         status = 'COVERED' if start is not None and end is not None else 'GAP'
-        printed = None
-        if start is not None:
-            printed = pages.get(start, {}).get('printed_label')
+        printed = _printed_label(item, start, pages)
         toc.append(dict(id=identifier, book_id=book_id, title=item['title'], level=int(item['level']),
                         sheet_start=start, sheet_end=end, printed_label=printed,
                         source=item['source'], source_comment=item.get('source_comment'), status=status,
@@ -405,13 +610,25 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
         gaps.append(dict(id='gap-' + hashlib.sha256(blocker.encode('utf-8')).hexdigest()[:12], kind='BLOCKER',
                          book_id=book_id, sheet=None, detail=blocker))
     located = [item for item in toc if item['status'] == 'COVERED']
+    # Which printed page labels were actually observed is disclosed on the book
+    # record: a row whose label stays null never had one to read, and no number
+    # is inferred from the sheet index.
+    labelled = sum(1 for item in toc if item.get('printed_label') is not None)
+    notes = list((front or {}).get('notes') or [])
+    if contents_skip:
+        notes.append(contents_skip)
+    if dropped_rows:
+        notes.append('non chapter rows dropped before the TOC: ' + str(dropped_rows)
+                     + ' (structural labels, book credits, prose fragments or over long text)')
+    notes.append('printed page labels observed: ' + str(labelled) + ' of ' + str(len(toc))
+                 + ' rows; the rest are left null because no printed label was observable')
     book = dict(book_id=book_id, title=_title(title), md_sha256=sha256_bytes(md_bytes),
                 pages_sha256=sha256_file(pages_path) if pages_path.is_file() else '',
                 pages_total=pages_total, sheets_mapped=len(covered_sheets),
                 headings_found=len(toc), nodes_located=len(located),
                 unparsed_page_count=max(0, pages_total - len(covered_sheets)),
                 toc_origin=origin, front_matter_pages=list((front or {}).get('front_pages') or []),
-                toc_notes=list((front or {}).get('notes') or []),
+                toc_notes=notes,
                 edition=edition.get('edition'), edition_year=edition.get('year'),
                 edition_status=edition.get('status'), edition_evidence=edition.get('evidence'),
                 edition_sheet=edition.get('sheet'), blockers=blockers)
