@@ -21,24 +21,19 @@
   },
   "revision": {
     "branch": "arena/deepai-master-factory",
-    "commit": "91fc91a9"
+    "commit": "4b1133df"
   },
   "schema_version": "factory.pipeline-state.v1",
   "steps": {
     "step0": {
       "acceptance": "PENDING_M4_REVIEW",
-      "checked_at": "2026-12-07T08:55:20Z",
+      "checked_at": "2026-12-08T06:20:01Z",
       "evidence": [
         {
           "path": "work/subjects/modern-history/reports/step0/validation.json",
-          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
-        },
-        {
-          "path": "work/subjects/modern-history/reports/step0/testing.json",
-          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+          "sha256": "27ef2235f76943e432423e29376294cd07c7760fb607a023a50e0cce6f221a7d"
         }
       ],
-      "note": "validation passes with 1 disclosed blocker; step0 suite 124 passed 1 failed 3 skipped, the failure is the step3 generate route timeout",
       "verdict": "FAIL"
     },
     "step1": {
@@ -55,5 +50,5 @@
     }
   },
   "subject": "modern-history",
-  "updated_at": "2026-12-07T22:29:58Z"
+  "updated_at": "2026-12-08T06:20:01Z"
 }

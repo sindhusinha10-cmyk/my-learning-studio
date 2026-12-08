@@ -57,13 +57,13 @@
       "verdict": "FAIL"
     },
     {
-      "detail": "Explicit non empty kind present on 859/859 nodes.",
-      "evidence": "Explicit non empty kind present on 859/859 nodes.",
+      "detail": "Explicit non empty kind present on 866/866 nodes.",
+      "evidence": "Explicit non empty kind present on 866/866 nodes.",
       "evidence_required": "Explicit kind on every topic",
       "id": "C1-06",
       "label": "Are source-derived topics separated from gap candidates?",
       "question": "Are source-derived topics separated from gap candidates?",
-      "reason": "Explicit non empty kind present on 859/859 nodes.",
+      "reason": "Explicit non empty kind present on 866/866 nodes.",
       "status": "PASS",
       "verdict": "PASS"
     },
@@ -134,16 +134,16 @@
       "verdict": "PASS"
     }
   ],
-  "checked_at": "2026-12-07T22:12:34Z",
+  "checked_at": "2026-12-07T23:00:25Z",
   "checks": [
     {
       "check": "toc_nodes_complete",
-      "detail": "All 1092 TOC nodes have id and title",
+      "detail": "All 1099 TOC nodes have id and title",
       "ok": true
     },
     {
       "check": "skeleton_nodes_complete",
-      "detail": "All 859 skeleton nodes have id, title, and level",
+      "detail": "All 866 skeleton nodes have id, title, and level",
       "ok": true
     },
     {
@@ -158,12 +158,12 @@
     },
     {
       "check": "gap_coverage",
-      "detail": "19 skeleton gaps documented (2.2% of 859)",
+      "detail": "14 skeleton gaps documented (1.6% of 866)",
       "ok": true
     },
     {
       "check": "coverage_map",
-      "detail": "Coverage: 840/859 nodes (97.8%)",
+      "detail": "Coverage: 852/866 nodes (98.4%)",
       "ok": true
     },
     {
@@ -176,10 +176,10 @@
     "built_with_pages_json": 25,
     "built_without_pages_json": 1,
     "catalog_books_total": 206,
-    "coverage_nodes": 840,
-    "coverage_nodes_total": 859,
-    "gaps_in_skeleton": 19,
-    "gaps_in_toc": 24,
+    "coverage_nodes": 852,
+    "coverage_nodes_total": 866,
+    "gaps_in_skeleton": 14,
+    "gaps_in_toc": 19,
     "inventory_books_discovered_total": 184,
     "inventory_by_discovery": {
       "job": 24,
@@ -191,19 +191,19 @@
     "modern_history_without_md_on_host": 10,
     "skeleton_kind_split": {
       "CANONICAL_TOPIC": 18,
-      "GAP_CANDIDATE": 17,
+      "GAP_CANDIDATE": 12,
       "LEGACY_REFERENCE": 2,
-      "SOURCE_DERIVED": 822
+      "SOURCE_DERIVED": 834
     },
-    "skeleton_nodes": 859,
+    "skeleton_nodes": 866,
     "skeleton_status_split": {
-      "COVERED": 840,
-      "GAP": 17,
+      "COVERED": 852,
+      "GAP": 12,
       "LEGACY_REFERENCE": 2
     },
     "toc_books": 26,
-    "toc_rows": 1092,
-    "unit_test_files_run": 5
+    "toc_rows": 1099,
+    "unit_test_files_run": null
   },
   "is_accepted_toc": false,
   "limitations": [
@@ -215,7 +215,7 @@
     "10 of 36 Modern History catalog books have no extracted book.md in any visible run directory on this host; they cannot be built here."
   ],
   "ok": true,
-  "rebuilt_at": "2026-12-07T22:16:58Z",
+  "rebuilt_at": "2026-12-07T23:00:25Z",
   "schema_version": "step1.validation.v1",
   "subject": "Modern History"
 }

@@ -1,6 +1,6 @@
 {
   "acceptance_status": "PENDING_M4_REVIEW",
-  "built_at": "2026-12-07T22:18:16Z",
+  "built_at": "2026-12-07T23:00:30Z",
   "c1_verdicts": {
     "BLOCKED": 1,
     "FAIL": 3,
@@ -11,10 +11,10 @@
     "built_with_pages_json": 25,
     "built_without_pages_json": 1,
     "catalog_books_total": 206,
-    "coverage_nodes": 840,
-    "coverage_nodes_total": 859,
-    "gaps_in_skeleton": 19,
-    "gaps_in_toc": 24,
+    "coverage_nodes": 852,
+    "coverage_nodes_total": 866,
+    "gaps_in_skeleton": 14,
+    "gaps_in_toc": 19,
     "inventory_books_discovered_total": 184,
     "inventory_by_discovery": {
       "job": 24,
@@ -26,19 +26,19 @@
     "modern_history_without_md_on_host": 10,
     "skeleton_kind_split": {
       "CANONICAL_TOPIC": 18,
-      "GAP_CANDIDATE": 17,
+      "GAP_CANDIDATE": 12,
       "LEGACY_REFERENCE": 2,
-      "SOURCE_DERIVED": 822
+      "SOURCE_DERIVED": 834
     },
-    "skeleton_nodes": 859,
+    "skeleton_nodes": 866,
     "skeleton_status_split": {
-      "COVERED": 840,
-      "GAP": 17,
+      "COVERED": 852,
+      "GAP": 12,
       "LEGACY_REFERENCE": 2
     },
     "toc_books": 26,
-    "toc_rows": 1092,
-    "unit_test_files_run": 5
+    "toc_rows": 1099,
+    "unit_test_files_run": null
   },
   "deterministic_checks_ok": true,
   "export_files": [
@@ -68,9 +68,9 @@
     "skeleton.json": true,
     "toc.json": true
   },
-  "skeleton_sha256": "e4c95a556bc1ed3801176af45a76775071e517335ddd76f8ed8288a7b994894b",
-  "testing_status": "FAILED",
-  "toc_sha256": "530a93ef7e665c536deaf489760a69edac38d4688d918085a58cbabfd162128d",
+  "skeleton_sha256": "b00d6133ed3785e2477f5bb14937c1b8a62182bf9258bdcbf3405ed1304663ef",
+  "testing_status": "RUN_SEPARATELY",
+  "toc_sha256": "20904d861ec21f802ac10d4734856a82f640bf6c44fac44a19f0c39140944645",
   "validation_checks": 7,
   "validation_checks_passed": 7,
   "validation_status": "PASSED"

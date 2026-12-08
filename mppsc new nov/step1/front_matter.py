@@ -83,7 +83,11 @@ def _number_depth(number):
 
 
 def _tokens(title):
-    words = re.split(r'[^A-Za-z0-9]+', str(title or '').lower())
+    # Some extracted contents lines attach the printed page label to the final
+    # word (for example, "The Cold War353"). Separate that suffix before
+    # matching the heading against body text; the suffix is not part of its title.
+    text = re.sub(r'(?<=[A-Za-z])([0-9]{2,4})$', '', str(title or ''))
+    words = re.split(r'[^A-Za-z0-9]+', text.lower())
     return [word for word in words if len(word) >= 4 and word not in STOPWORDS]
 
 
@@ -294,17 +298,29 @@ def locate_title(title, page_map, after_page=0):
     if after_page < total // 8:
         after_page = total // 8
     best = (None, 0.0)
+    # An exact title can occur in a printed contents page. Search the body
+    # window first so a table-of-contents mention is not mistaken for the
+    # chapter itself. If a body timeline is printed on the same sheet as the
+    # contents, accept only a repeated exact title occurrence on that sheet.
+    exact = ' '.join(phrase.split())
     for page in sorted(page_map):
         if page <= after_page:
             continue
         lowered, page_tokens = _page_forms(page_map[page])
         overlap = len(tokens & page_tokens) / float(len(tokens))
-        if phrase and len(phrase) >= 12 and phrase in lowered:
+        if exact and len(exact) >= 12 and exact in lowered:
             overlap = 1.0
         if overlap >= 0.6 and overlap > best[1]:
             best = (page, round(overlap, 3))
             if overlap == 1.0:
                 break
+    if exact and len(exact) >= 12:
+        for page in sorted(page_map):
+            if page > after_page:
+                break
+            lowered, _page_tokens = _page_forms(page_map[page])
+            if lowered.count(exact) >= 2:
+                return page, 1.0
     return best
 
 

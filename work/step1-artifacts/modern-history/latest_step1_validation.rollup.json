@@ -2,13 +2,13 @@
   "checks": [
     {
       "check": "toc_nodes_complete",
-      "detail": "All 1092 TOC nodes have id and title",
+      "detail": "All 1099 TOC nodes have id and title",
       "ok": true,
       "subject": "modern-history"
     },
     {
       "check": "skeleton_nodes_complete",
-      "detail": "All 859 skeleton nodes have id, title, and level",
+      "detail": "All 866 skeleton nodes have id, title, and level",
       "ok": true,
       "subject": "modern-history"
     },
@@ -26,13 +26,13 @@
     },
     {
       "check": "gap_coverage",
-      "detail": "19 skeleton gaps documented (2.2% of 859)",
+      "detail": "14 skeleton gaps documented (1.6% of 866)",
       "ok": true,
       "subject": "modern-history"
     },
     {
       "check": "coverage_map",
-      "detail": "Coverage: 840/859 nodes (97.8%)",
+      "detail": "Coverage: 852/866 nodes (98.4%)",
       "ok": true,
       "subject": "modern-history"
     },
@@ -43,22 +43,92 @@
       "subject": "modern-history"
     },
     {
-      "detail": "skeleton built: 12061 nodes",
+      "detail": "re-verified against mppsc new nov/testing/polity_step1_check.json: node_count=12061, gap_count=11976, blocker_count=38, books_in_inventory=159; preserved from the prior validation",
+      "name": "skeleton built: 12061 nodes",
       "ok": true,
       "subject": "polity"
     },
     {
-      "detail": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
+      "detail": "carried forward unchanged; C1-12 is the Owner accept_toc gate and remains PENDING, confirmed by pipeline-state step1 acceptance=PENDING_M4_REVIEW",
+      "name": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)",
       "ok": true,
       "subject": "polity"
     },
     {
-      "detail": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
+      "detail": "runtime/step1/skeleton.json: acceptance_status=PENDING_M4_REVIEW, is_accepted_toc=False, step2_status=HELD, step3_status=HELD_STEP3, holds=['HELD_STEP2', 'HELD_STEP3']",
+      "name": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)",
       "ok": true,
       "subject": "polity"
     },
     {
-      "detail": "zero U+2013/U+2014 in emitted skeleton",
+      "detail": "dash scan over the runtime/step1/skeleton.json serialization: 0 hits for U+2013 and 0 for U+2014",
+      "name": "zero U+2013/U+2014 in emitted skeleton",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "work/subjects/polity/toc-owner-review.md: 21546 chars, sha256 fa79503019a91877b533b9bb0917fb798497aed74a48fd09bc259aae68a2ee6e",
+      "name": "toc owner review packet exists and is non-empty",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "packet states 19 of 40 (2 occurrences) and enumerates the 21 unconverted PDFs",
+      "name": "packet names the converted book count honestly",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "section 3.1 table lists 19 titles keyed to step0_meta.json titles and book ids; section 3.2 lists 21 unconverted source PDFs",
+      "name": "packet lists the 19 converted titles and the unconverted sources",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "packet discloses runtime/step1/toc.json holds 26 books with 0 polity paths, that the 12,061 node polity artifact was overwritten, and that a read-only in-memory rebuild gives 2,677 nodes",
+      "name": "packet states the shared runtime TOC is currently not polity",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "7 recommendations (sections 4.1 to 4.7)",
+      "name": "packet offers open decisions each with a recommended default",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "section 5 states Steps 2 to 5 unlock, Step 0/Step 1 evidence is unchanged, and acceptance is not content acceptance",
+      "name": "packet separates what changes from what does not change after acceptance",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "scanned 21546 characters: U+2013=0, U+2014=0",
+      "name": "zero U+2013/U+2014 in packet",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "regex scan for the five banned classes and headings: 0 hits; packet uses plain prose and tables",
+      "name": "no banned presentation template keys in packet",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "pipeline-state step1 acceptance=PENDING_M4_REVIEW (unchanged); skeleton is_accepted_toc=False; no status flipped",
+      "name": "acceptance still PENDING_M4_REVIEW and is_accepted_toc false",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "packet opens with a NOT YET GIVEN banner and states the answer to accept_toc is still owed by the Owner",
+      "name": "packet asserts no acceptance happened",
+      "ok": true,
+      "subject": "polity"
+    },
+    {
+      "detail": "work/subjects/polity/reports/step2..step5 validation.json are still 2-byte placeholders; nothing downstream was written",
+      "name": "no step2..step5 polity report carries content",
       "ok": true,
       "subject": "polity"
     }
@@ -70,7 +140,7 @@
     "passed": 2,
     "total": 2
   },
-  "generated_at": "2026-12-07T22:18:15Z",
+  "generated_at": "2026-12-07T23:00:30Z",
   "kind": "validation",
   "ok": true,
   "schema_version": "step1.validation.rollup.v1",
@@ -83,10 +153,10 @@
         "built_with_pages_json": 25,
         "built_without_pages_json": 1,
         "catalog_books_total": 206,
-        "coverage_nodes": 840,
-        "coverage_nodes_total": 859,
-        "gaps_in_skeleton": 19,
-        "gaps_in_toc": 24,
+        "coverage_nodes": 852,
+        "coverage_nodes_total": 866,
+        "gaps_in_skeleton": 14,
+        "gaps_in_toc": 19,
         "inventory_books_discovered_total": 184,
         "inventory_by_discovery": {
           "job": 24,
@@ -98,22 +168,22 @@
         "modern_history_without_md_on_host": 10,
         "skeleton_kind_split": {
           "CANONICAL_TOPIC": 18,
-          "GAP_CANDIDATE": 17,
+          "GAP_CANDIDATE": 12,
           "LEGACY_REFERENCE": 2,
-          "SOURCE_DERIVED": 822
+          "SOURCE_DERIVED": 834
         },
-        "skeleton_nodes": 859,
+        "skeleton_nodes": 866,
         "skeleton_status_split": {
-          "COVERED": 840,
-          "GAP": 17,
+          "COVERED": 852,
+          "GAP": 12,
           "LEGACY_REFERENCE": 2
         },
         "toc_books": 26,
-        "toc_rows": 1092,
-        "unit_test_files_run": 5
+        "toc_rows": 1099,
+        "unit_test_files_run": null
       },
       "duration_ms": null,
-      "generated_at": "2026-12-07T22:18:13Z",
+      "generated_at": "2026-12-07T23:00:29Z",
       "ok": true,
       "report_path": null,
       "status": "PASSED",
@@ -122,11 +192,11 @@
     "polity": {
       "counts": {
         "failed": 0,
-        "passed": 4,
-        "total": 4
+        "passed": 15,
+        "total": 15
       },
       "duration_ms": null,
-      "generated_at": "2026-12-07T05:11:26Z",
+      "generated_at": "2026-12-07T22:26:00Z",
       "ok": true,
       "report_path": null,
       "status": "PASSED",

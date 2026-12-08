@@ -4,43 +4,43 @@
     "is_accepted_toc": false,
     "nodes_ai_draft": 0,
     "nodes_coverage": {
-      "denominator": 859,
-      "numerator": 840
+      "denominator": 866,
+      "numerator": 852
     },
-    "nodes_covered": 840,
-    "nodes_gap": 17,
+    "nodes_covered": 852,
+    "nodes_gap": 12,
     "nodes_legacy": 2,
-    "nodes_total": 859,
+    "nodes_total": 866,
     "pages_total": 4037,
     "sheets_coverage": {
       "denominator": 4037,
       "numerator": 3905
     },
     "sheets_mapped": 3905,
-    "source_maps": 1734
+    "source_maps": 1754
   },
   "files": [
     {
-      "bytes": 784673,
+      "bytes": 791655,
       "name": "skeleton.json",
-      "sha256": "e4c95a556bc1ed3801176af45a76775071e517335ddd76f8ed8288a7b994894b"
+      "sha256": "b00d6133ed3785e2477f5bb14937c1b8a62182bf9258bdcbf3405ed1304663ef"
     },
     {
       "bytes": 442,
       "name": "coverage.md",
-      "sha256": "bb3c14369de27f54320fbee714f19c828f9c48990bc8471e988d7684c72f219c"
+      "sha256": "893ab2f13a25d47544c1b6ee9be5bd93fae4a6319f0d695987e4a97b71e270ac"
     },
     {
-      "bytes": 2273,
+      "bytes": 1973,
       "name": "GAPS.md",
-      "sha256": "aa2f6692b27668ac3bec62faec660f01e4e99c994986c8e093825d72f5b8cdeb"
+      "sha256": "1a4b24dc1073a8243fc7c16417e89361cb9b4cc132ac67deb868192949d2a239"
     }
   ],
-  "gap_count": 19,
-  "generated_at": "2026-12-07T22:11:01Z",
+  "gap_count": 14,
+  "generated_at": "2026-12-07T22:59:48Z",
   "is_accepted_toc": false,
-  "node_count": 859,
+  "node_count": 866,
   "schema_version": "step1.skeleton.v1",
-  "toc_evidence_sha256": "82a247c407b0459a2832afd3c9fdc7541cf5eb94154864d4ed2ca95fbd139220",
+  "toc_evidence_sha256": "d61a5c09b2285d59d43213fc71f36a83966a459b84e753fa57635ad53bf22774",
   "toc_schema_version": "step1.toc.v1"
 }
