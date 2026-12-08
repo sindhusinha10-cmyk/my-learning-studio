@@ -12,6 +12,7 @@ The Feature 006 planning package is ready in the current workspace:
 - `mppsc new nov/protocol for ai/option-b-execution-pack/specs/006-mapping-workbench-resume/plan.md`
 - `mppsc new nov/protocol for ai/option-b-execution-pack/specs/006-mapping-workbench-resume/tasks.md`
 - `mppsc new nov/protocol for ai/option-b-execution-pack/contracts/mapping-workbench-resume.md`
+- `mppsc new nov/protocol for ai/option-b-execution-pack/prompts/AI-E006-IMPLEMENTER-HANDOFF.md` and `templates/BASELINE-RECONCILIATION.md` for a copy-ready, read-only T006-01 start
 - `.planning/phases/006-mapping-workbench-resume/PLAN.md` and `VERIFICATION.md` within the Option B pack
 
 The pack also adds R19-R24, US25-US30, T006-01 through T006-12, and V38-V49. This means the **planning package** is done; implementation is not. No app code changed and no application tests ran. Verification remains `NOT_RUN`. The production app/route/store, authoritative pool TaskID and lease rules, and approved stage crosswalk still need confirmation.

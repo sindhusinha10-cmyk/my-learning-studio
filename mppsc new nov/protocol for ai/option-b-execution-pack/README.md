@@ -6,7 +6,7 @@ Status: SPECIFICATION PUBLISHED at pack baseline `6f152d3cbef53793ed08685016b7d5
 2. Read constitution.md and .planning/PROJECT.md, REQUIREMENTS.md and ROADMAP.md inside THIS pack. Chief confirms actual baseline, live host, actual session identities, changed files and one integrator in COORDINATION.md. No new branch, no automatic claim.
 3. Read `TASK-MAP.md`, `contracts/data-model.md`, `contracts/api.md` and `contracts/gate-policy.md` together. For Feature 006, also read `contracts/mapping-workbench-resume.md` (draft/not frozen), `specs/006-mapping-workbench-resume/{spec,plan,tasks,checklist}.md` and its GSD phase files. Freeze the route/schema and exact Owner policy before parallel integration. `/api/v1`, `gate_service` and any newly named route remain proposals until current source/host mapping is confirmed.
 4. Four real sessions: A authority; B intake/worker; C UI; D independent verification. Three sessions: A authority/integration, B intake/worker, C UI; use the non-author review rotation in COORDINATION.md.
-5. Each session uses prompts/AI-A.md through AI-D.md and its relevant feature spec/plan/tasks/checklist. No installation is needed to read or execute these files.
+5. Each session uses prompts/AI-A.md through AI-D.md and its relevant feature spec/plan/tasks/checklist. For Feature 006, `prompts/AI-E006-IMPLEMENTER-HANDOFF.md` is a copy-ready orientation for read-only T006-01; it is not an assignment or permission to edit production code. No installation is needed to read or execute these files.
 6. Run the smallest real conversion showcase first; do not wait for full downstream migration to make Step0 usable.
 
 ## File map and working method
@@ -17,7 +17,8 @@ Status: SPECIFICATION PUBLISHED at pack baseline `6f152d3cbef53793ed08685016b7d5
 - CURRENT-SYSTEM-MAP.md: source paths and read-only snapshot limits; it does not claim a host is running.
 - EXISTING-CRITERIA-CROSSWALK.md: preserves K0-K3, all 21 P stops, original stage distinctions and R/A/C/X evidence requirements.
 - TASK-MAP.md and TRACEABILITY.csv: every task/story maps dependencies, lane, acceptance, V-test IDs and required evidence.
-- templates/: exact completion, defect, Chief review and session handoff shapes.
+- templates/: exact completion, defect, Chief review and session handoff shapes, including the Feature 006 baseline-reconciliation report template.
+- `prompts/AI-E006-IMPLEMENTER-HANDOFF.md`: copy-ready, unassigned T006-01 orientation; it explicitly blocks premature production edits and points to the current-checkout evidence gaps.
 - MAIL-CHECKPOINT.md records mailbox observations and their chronology limits.
 - AI-D-GAP-REPORT.md records the read-only review and V01-V37 status. Feature 006 adds V38-V49 in VERIFICATION-MATRIX.md. AI-D-GAP-REGISTER.md, AI-D-REMEDIATION-PLAN.md, and AI-D-SOLUTION-APPROACHES.md organize follow-on work without making production changes. AI-D-CHIEF1-HANDOFF-DRAFT.md is a prepared, not-dispatched request to the registered Chief1 route and asks for Chief2 identity/route reconciliation.
 
