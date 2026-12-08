@@ -6,7 +6,7 @@
   },
   "revision": {
     "branch": "arena/deepai-master-factory",
-    "commit": "f606f024"
+    "commit": "825eb3cd"
   },
   "schema_version": "factory.pipeline-state.v1",
   "steps": {
@@ -41,8 +41,56 @@
       ],
       "note": "validation 4/4 recorded but C1-12 PENDING Owner gate; is_accepted_toc=false (never auto-accepted). Step 2+ BLOCKED pending Owner Accept TOC per workflow.",
       "verdict": "PASS"
+    },
+    "step2": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-08T08:51:19Z",
+      "evidence": [
+        {
+          "path": "mppsc new nov/runtime/reports/subjects/economy/step2/validation.json",
+          "sha256": "39e8a9a64a157df9ecbdede76dec56dc0f625c533cf0869341c9b2e5face3758"
+        }
+      ],
+      "note": "relinked 136/136 books; 5649/6810 claims placed (83.0%) against a 90% bar; remainder is front matter outside node sheet ranges",
+      "verdict": "FAIL"
+    },
+    "step3": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-08T08:51:23Z",
+      "evidence": [
+        {
+          "path": "mppsc new nov/runtime/reports/subjects/economy/step3/validation.json",
+          "sha256": "121d3bb5b29215f430574a0f23585b3ec7f00867d0ed37695cf7a67d43db181f"
+        }
+      ],
+      "note": "514 chapters and companions written; 6 of 12 checkers fail on a 16 chapter sample; full checker pass outstanding",
+      "verdict": "FAIL"
+    },
+    "step4": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-08T08:51:26Z",
+      "evidence": [
+        {
+          "path": "mppsc new nov/runtime/reports/subjects/economy/step4/validation.json",
+          "sha256": "3ce371f2dd62fc9de4d41cf860b0e32fcd798e161357f6a4d608ad7fa48d2ccc"
+        }
+      ],
+      "note": "book.html 10693384 bytes, book_proof.pdf 30368358 bytes, 2616 page objects, zero dashes",
+      "verdict": "PASS"
+    },
+    "step5": {
+      "acceptance": "PENDING_M4_REVIEW",
+      "checked_at": "2026-12-08T08:51:30Z",
+      "evidence": [
+        {
+          "path": "mppsc new nov/runtime/reports/subjects/economy/step5/final_verdict.json",
+          "sha256": "fa01e0d9ec66ac71fc227dcf62da34e1b0cefb38a5f79981f83a6ebc542421e5"
+        }
+      ],
+      "note": "release gate REJECTED: step3 failing and no signed Owner record binds the book",
+      "verdict": "BLOCKED"
     }
   },
   "subject": "economy",
-  "updated_at": "2026-12-07T22:14:36Z"
+  "updated_at": "2026-12-08T08:51:31Z"
 }

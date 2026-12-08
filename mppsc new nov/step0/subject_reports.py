@@ -719,9 +719,11 @@ def _check_step3(root: Path, subject_slug: str) -> List[dict]:
                 hash_failures.append(str(chapter_id) + ":missing")
             elif not isinstance(expected, str) or _sha256_file(path) != expected.strip().lower():
                 hash_failures.append(str(chapter_id) + ":mismatch")
-    checks.append(_check("chapter_hash_bindings", not hash_failures,
+    bound = len(hashes or {})
+    checks.append(_check("chapter_hash_bindings",
+                         not hash_failures and bound >= len(chapters) and bool(chapters),
                          "binding failures: " + ", ".join(hash_failures[:5]) if hash_failures
-                         else "%d chapter hash binding(s) verified" % len(hashes or {})))
+                         else "%d of %d chapter(s) bound to a checker record" % (bound, len(chapters))))
     dash_hits = 0
     for path in chapters:
         try:
@@ -730,6 +732,17 @@ def _check_step3(root: Path, subject_slug: str) -> List[dict]:
             dash_hits += 1
     checks.append(_check("forbidden_dashes", dash_hits == 0,
                          "%d U+2013/U+2014 hit(s) across %d chapter(s)" % (dash_hits, len(chapters))))
+    sample = read_json(paths["step3"] / "checker_sample.json", {})
+    if isinstance(sample, dict) and sample.get("sampled"):
+        failing = [str(name) for name in (sample.get("failing_checkers") or [])]
+        checks.append(_check("checker_sample", bool(sample.get("ok_all")),
+                             "sampled %d of %d chapter(s); failing checker(s): %s"
+                             % (int(sample.get("sampled") or 0), int(sample.get("corpus_chapters") or 0),
+                                ", ".join(failing) if failing else "none")))
+    else:
+        checks.append(_check("checker_sample", False,
+                             "no sampled checker run recorded for this subject"))
+
     critique = read_json(paths["step3"] / "critique.json", {})
     result = critique.get("critique_result") if isinstance(critique, dict) else None
     critique_status = (result or {}).get("status") if isinstance(result, dict) else (

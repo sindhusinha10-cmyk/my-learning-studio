@@ -711,6 +711,17 @@ def evaluate_subject(root_dir: str | Path, subject_slug: str) -> dict:
     book = paths["book"]
     book_sha = _sha256_file(book) if book.is_file() else None
     defects, facts = _scan_book_defects(book)
+    # Carry the independent Step 3 review findings into the release record so a
+    # teaching defect is visible at the gate instead of only in the step report.
+    critique_path = sr.artifact_paths(root, slug)["step3"] / "critique.json"
+    critique, critique_error = _load_json(critique_path) if critique_path.is_file() else ({}, "missing")
+    if isinstance(critique, dict):
+        for finding in critique.get("findings") or []:
+            if isinstance(finding, dict) and finding.get("id"):
+                defects.append({"code": str(finding.get("id")),
+                                "severity": str(finding.get("severity") or "medium"),
+                                "detail": str(finding.get("detail") or ""),
+                                "source": "step3 independent critique"})
     pdf = paths["pdf"]
     pdf_bytes = pdf.stat().st_size if pdf.is_file() else 0
     if not pdf_bytes:
@@ -779,6 +790,9 @@ def evaluate_subject(root_dir: str | Path, subject_slug: str) -> dict:
         "facts": facts,
         "defects": defects,
         "suggestions": suggestions,
+        "critique": {"path": _rel(root, critique_path), "status": (
+            (critique.get("critique_result") or {}).get("status") if isinstance(critique, dict) else None
+        ), "error": critique_error},
         "reviewer": "step5.acceptance_gate.evaluate_subject (deterministic, independent of the Step 3 writer and Step 4 assembler)",
         "independent": True,
         "generated_at": _now_iso(),
