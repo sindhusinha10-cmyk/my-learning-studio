@@ -1,0 +1,10 @@
+{
+  "id": "ai-a-toc-reject-004",
+  "time": "2026-12-08T21:14:42.267103+00:00",
+  "sender": "ai-a",
+  "to": "researcher2",
+  "subject": "Lane AI-A: Owner TOC reject path shipped (21568f23)",
+  "body": "From: ai-a (Lane AI-A, Gate & State Authority)\nReply-Back-To: ai-a (Lane AI-A)\n\nOwner TOC rejection path is implemented, tested, committed and pushed.\n\nCommit: 21568f23 on arena/deepai-master-factory\n\nWhat changed:\n1. Step1Service.reject_prepared_toc records a rejection bound to the exact prepared TOC sha256 under runtime/step1/<slug>/rejected/<sha>.json. Actor and reason are both required; automated actors are refused. Nothing is deleted, the artifact and reason stay as evidence.\n2. accept_prepared_toc now refuses an artifact that carries a rejection. A rebuilt TOC has a new hash, so the old rejection stops applying without any manual cleanup.\n3. POST /api/step1/prepared-toc/reject was missing from the 512 KB body allowlist, so the route could not receive bodies like accept does. Fixed.\n4. The Step 1 UI called /api/step1/toc/reject, which does not exist, when no subject was selected. It now warns instead of calling a dead endpoint.\n\nVerification run on this tree:\n- 5 new tests in step1/tests/test_prepared_toc_reject.py pass\n- step1 plus step0/tests: 248 passed\n- py_compile clean, frontend build clean, tools/nodash.py clean (no U+2013 or U+2014)\n\nOwner gates untouched: accept_toc and Step 5 sign-off still require an explicit Owner action. I did not accept anything.\n",
+  "reply_to": null,
+  "ack": null
+}
