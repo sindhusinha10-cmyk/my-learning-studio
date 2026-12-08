@@ -194,15 +194,53 @@ class StationState:
 
 
 class Step2Service:
-    def __init__(self, workspace_root: Path):
+    def __init__(self, workspace_root: Path, subject: str | None = None):
         self.root = Path(workspace_root)
         self.runtime = self.root / 'runtime' / 'step2'
+        self.subject = subject
         self.books_dir = self.runtime / 'books'
         self.runtime.mkdir(parents=True, exist_ok=True)
         self.books_dir.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
 
     # ---------- gate ----------
+    def _subject_dir(self):
+        if not self.subject:
+            return None
+        return self.root / 'runtime' / 'step1' / str(self.subject)
+
+    def _station_candidates(self):
+        """Station files for the resolved subject first, then the legacy shared root."""
+        if self.subject:
+            slug = str(self.subject)
+            return ('runtime/step1/' + slug + '/skeleton.json',
+                    'runtime/step1/' + slug + '/state.json') + STATION1_CANDIDATES
+        return STATION1_CANDIDATES
+
+    def _accepted_dirs(self):
+        dirs = [self.root / 'runtime' / 'step1' / 'accepted']
+        subject_dir = self._subject_dir()
+        if subject_dir is not None:
+            dirs.append(subject_dir / 'accepted')
+        return dirs
+
+    def _detect_subject(self, book_id=None):
+        """Resolve the subject from its rebuilt TOC when the caller did not pass one."""
+        if self.subject or not book_id:
+            return
+        base = self.root / 'runtime' / 'step1'
+        try:
+            slugs = [p.name for p in base.iterdir() if p.is_dir() and p.name != 'accepted']
+        except OSError:
+            return
+        for slug in slugs:
+            toc = read_json_file(base / slug / 'toc.json', None)
+            books = toc.get('books') if isinstance(toc, dict) else None
+            if isinstance(books, list) and any(
+                    isinstance(b, dict) and str(b.get('book_id')) == str(book_id) for b in books):
+                self.subject = slug
+                return
+
     def check_gate(self, book_id=None) -> tuple[bool, str]:
         """Return (True, '') when Station 1 is accepted.
 
@@ -223,6 +261,7 @@ class Step2Service:
         gate.json, never hidden. An approval is never refreshed or auto-accepted
         here.
         """
+        self._detect_subject(book_id)
         decision = self._book_state_gate(book_id)
         if decision is not None:
             ok = bool(decision[0])
@@ -243,7 +282,7 @@ class Step2Service:
             if stale:
                 return (False, reason)
             return (True, '')
-        for relative in STATION1_CANDIDATES:
+        for relative in self._station_candidates():
             data = read_json_file(self.root / relative, None)
             if not isinstance(data, dict):
                 continue
@@ -294,14 +333,14 @@ class Step2Service:
         """
         best: dict = {}
         best_dir = None
-        accepted_dir = self.root / 'runtime' / 'step1' / 'accepted'
-        for path in sorted(accepted_dir.glob('*/acceptance.json')):
-            data = read_json_file(path, None)
-            if (isinstance(data, dict) and data.get('acceptance_status') == ACCEPTED_STATUS
-                    and data.get('is_accepted_toc') is True
-                    and str(data.get('accepted_at') or '') >= str(best.get('accepted_at') or '')):
-                best = data
-                best_dir = path.parent
+        for accepted_dir in self._accepted_dirs():
+            for path in sorted(accepted_dir.glob('*/acceptance.json')):
+                data = read_json_file(path, None)
+                if (isinstance(data, dict) and data.get('acceptance_status') == ACCEPTED_STATUS
+                        and data.get('is_accepted_toc') is True
+                        and str(data.get('accepted_at') or '') >= str(best.get('accepted_at') or '')):
+                    best = data
+                    best_dir = path.parent
         if not best:
             return {}, None
         toc_json = None
@@ -381,6 +420,22 @@ class Step2Service:
             return (True, message.format(accepted=accepted_sha[:12], current=recorded[:12]),
                     dict(source='staleness', staleness_check='FAIL',
                          staleness_detail='handoff toc.json no longer hashes to its recorded toc_sha256'))
+        # 1b. Subject-scoped acceptance binds the rebuilt TOC artifact, so the
+        # current TOC is that artifact, not the shared database (which other
+        # subjects and tests also write).
+        prepared_sha = str(handoff.get('prepared_toc_sha256') or '')
+        if prepared_sha and handoff.get('subject_slug'):
+            artifact = read_json_file(
+                self.root / 'runtime' / 'step1' / str(handoff.get('subject_slug')) / 'toc.json', None)
+            entries = artifact.get('toc') if isinstance(artifact, dict) else None
+            if isinstance(entries, list) and entries:
+                current = hashlib.sha256(
+                    json.dumps(entries, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+                if current != prepared_sha:
+                    return (True, message.format(accepted=accepted_ref, current=current[:12]),
+                            dict(source='staleness', staleness_check='FAIL',
+                                 staleness_detail='prepared TOC artifact changed since acceptance'))
+                return (False, '', dict(source='subject_artifact', staleness_check='PASS'))
         # 2. Current TOC, first choice: the Step 1 database.
         latest = self._latest_consolidated_toc_row()
         if latest is not None:
@@ -495,14 +550,18 @@ class Step2Service:
         Returns (True, '') when an Owner-approved revision exists,
         (False, reason) otherwise.
         """
-        accepted_dir = self.root / 'runtime' / 'step1' / 'accepted'
-        if not accepted_dir.is_dir():
+        accepted_dirs = [d for d in self._accepted_dirs() if d.is_dir()]
+        if not accepted_dirs:
             return (False, 'STEP1_TOC_REVISION_NOT_APPROVED: no accepted TOC revisions found')
-        for path in sorted(accepted_dir.glob('*/acceptance.json')):
-            data = read_json_file(path, None)
-            if (isinstance(data, dict)
-                    and data.get('acceptance_status') == ACCEPTED_STATUS
-                    and data.get('is_accepted_toc') is True):
+        for accepted_dir in accepted_dirs:
+            for path in sorted(accepted_dir.glob('*/acceptance.json')):
+                data = read_json_file(path, None)
+                if not (isinstance(data, dict)
+                        and data.get('acceptance_status') == ACCEPTED_STATUS
+                        and data.get('is_accepted_toc') is True):
+                    continue
+                if self.subject and str(data.get('subject_slug') or '') != str(self.subject):
+                    continue
                 return (True, '')
         return (False, 'STEP1_TOC_REVISION_NOT_APPROVED: no Owner-approved TOC revision found')
 
@@ -725,7 +784,7 @@ class Step2Service:
         handoff = self._accepted_handoff()
         if handoff:
             return handoff
-        for relative in STATION1_CANDIDATES:
+        for relative in self._station_candidates():
             data = read_json_file(self.root / relative, None)
             if isinstance(data, dict) and 'acceptance_status' in data:
                 if data.get('acceptance_status') == ACCEPTED_STATUS and data.get('is_accepted_toc') is True:
@@ -798,7 +857,7 @@ class Step2Service:
 
     def skeleton_nodes(self) -> list:
         """Return the accepted Step 1 nodes, or an empty list when none is there."""
-        for relative in STATION1_CANDIDATES:
+        for relative in self._station_candidates():
             candidate = self.root / relative
             if candidate.is_file():
                 skeleton = load_skeleton(candidate.parent)
@@ -813,7 +872,7 @@ class Step2Service:
         self._require_gate(book_id)
         acceptance = self._load_acceptance()
         station_dir = None
-        for relative in STATION1_CANDIDATES:
+        for relative in self._station_candidates():
             candidate = self.root / relative
             if candidate.is_file():
                 station_dir = candidate.parent
@@ -896,6 +955,7 @@ class Step2Service:
         Raises BusyError if lock held, GateError if gate not passed.
         """
         self._validate_book_id(book_id)
+        self._detect_subject(book_id)
         self._require_gate(book_id)
         ok, reason = self._promotion_check(book_id)
         if not ok:
@@ -915,7 +975,7 @@ class Step2Service:
 
             # Find accepted station
             station_dir = None
-            for relative in STATION1_CANDIDATES:
+            for relative in self._station_candidates():
                 candidate = self.root / relative
                 if candidate.is_file():
                     station_dir = candidate.parent

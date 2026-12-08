@@ -400,7 +400,50 @@ def _subject_chapters(our_data, chapters, book_id='subject'):
     return list(chapters) + gap_chapters
 
 
-def _chapters_from_our_data(our_data, book_id=''):
+def _gap_register_chapter(our_data, book_id='subject', limit=120):
+    """One compact chapter listing untouched TOC nodes.
+
+    A consolidated node with no passage must stay visible, but a thousand empty
+    chapters is not a book. This chapter names the uncovered topics that carry a
+    title and points at the full gap register for the rest, so nothing is
+    silently dropped and nothing is taught from an empty page.
+    """
+    covered = set()
+    for placement in our_data.get('placements') or []:
+        if isinstance(placement, dict) and placement.get('node_id'):
+            covered.add(str(placement['node_id']))
+    gaps = []
+    for node in our_data.get('nodes') or []:
+        if not isinstance(node, dict):
+            continue
+        node_id = str(node.get('id') or '')
+        if not node_id or node_id in covered:
+            continue
+        title = _scrub_dashes(str(node.get('title') or '').strip())
+        if not title:
+            continue
+        gaps.append((int(node.get('level') or 9), title))
+    if not gaps:
+        return None
+    gaps.sort(key=lambda item: (item[0], item[1]))
+    lines = [
+        'These topics come from the accepted Step 1 outline for this subject but no linked passage covers them yet.',
+        'They are listed rather than taught, because a chapter would otherwise have nothing to say.',
+        '',
+    ]
+    for level, title in gaps[:limit]:
+        lines.append('- ' + title)
+    if len(gaps) > limit:
+        lines.append('- and %d further node(s), all recorded in the Step 2 gap register for this subject.' % (len(gaps) - limit))
+    chapter_id = re.sub(r'[^a-zA-Z0-9_-]', '_', str(book_id) + '_coverage_gaps')
+    return {
+        'chapter_id': chapter_id,
+        'title': 'Coverage Gaps and Unlinked Topics',
+        'sections': [{'type': 'text', 'content': '\n'.join(lines)}],
+    }
+
+
+def _chapters_from_our_data(our_data, book_id='', skeleton_path=None):
     if isinstance(our_data, dict) and isinstance(our_data.get('chapters'), list) and our_data['chapters']:
         return our_data['chapters']
     if not isinstance(our_data, dict):
@@ -408,7 +451,7 @@ def _chapters_from_our_data(our_data, book_id=''):
     placements = [p for p in (our_data.get('placements') or []) if isinstance(p, dict)]
     claims = [c for c in (our_data.get('claims') or []) if isinstance(c, dict)]
     skeleton_nodes = []
-    skel_path = PROJECT / 'runtime' / 'step1' / 'skeleton.json'
+    skel_path = Path(skeleton_path) if skeleton_path else PROJECT / 'runtime' / 'step1' / 'skeleton.json'
     if skel_path.is_file():
         try:
             skel = json.loads(skel_path.read_text(encoding='utf-8'))
@@ -2367,6 +2410,52 @@ def build_handler(store):
                     return self.output(200, status)
                 except Exception as e:
                     return self.output(500, {'error': str(e)})
+            if url.path == '/api/step1/prepared-toc':
+                # GET /api/step1/prepared-toc?subject=... - Review the rebuilt subject TOC before acceptance
+                subject = _subject_from_body_or_query({}, url.query)
+                if not subject:
+                    return self.output(400, {'error': 'subject is required'})
+                Step1Service, _ = _get_step1_service()
+                if Step1Service is None:
+                    return self.output(503, {'error': 'Step 1 service unavailable'})
+                svc = Step1Service(store, root=_step1_root(subject))
+                try:
+                    toc = json.loads((svc.root / 'toc.json').read_text(encoding='utf-8'))
+                    skeleton = json.loads((svc.root / 'skeleton.json').read_text(encoding='utf-8'))
+                except (OSError, json.JSONDecodeError):
+                    return self.output(404, {'error': 'No prepared TOC artifact for ' + subject})
+                entries = toc.get('toc') if isinstance(toc, dict) else None
+                entries = entries if isinstance(entries, list) else []
+                prepared_sha = hashlib.sha256(
+                    json.dumps(entries, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()
+                books = toc.get('books') if isinstance(toc, dict) else []
+                book_ids = sorted({str(b.get('book_id')) for b in books
+                                   if isinstance(b, dict) and b.get('book_id')})
+                try:
+                    c1 = svc._c1_checklist(toc, skeleton)
+                except Exception as e:  # noqa: BLE001
+                    c1 = [{'id': 'C1', 'verdict': 'NOT_RUN', 'detail': str(e)}]
+                accepted = None
+                for path in sorted((svc.root / 'accepted').glob('*/acceptance.json')):
+                    try:
+                        candidate = json.loads(path.read_text(encoding='utf-8'))
+                    except (OSError, json.JSONDecodeError):
+                        continue
+                    if isinstance(candidate, dict) and candidate.get('is_accepted_toc') is True:
+                        accepted = candidate
+                return self.output(200, {
+                    'subject': subject,
+                    'prepared_toc_path': 'runtime/step1/' + subject + '/toc.json',
+                    'prepared_toc_sha256': prepared_sha,
+                    'book_count': len(book_ids),
+                    'book_ids': book_ids,
+                    'toc_node_count': len(entries),
+                    'skeleton_node_count': len(skeleton.get('nodes') or []),
+                    'generated_at': toc.get('generated_at'),
+                    'c1_checklist': c1,
+                    'is_accepted': bool(accepted),
+                    'acceptance': accepted,
+                })
             if url.path == '/api/step2/state':
                 args = parse_qs(url.query)
                 try:
@@ -2910,7 +2999,7 @@ def build_handler(store):
                     return self.output(200, {'ok': True, 'recovered': recovered})
                 if self.path in ('/api/intake/suggest-subject', '/api/intake/assign'):
                     json_limit = 16777216
-                elif self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports'):
+                elif self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports', '/api/step1/prepared-toc/accept'):
                     json_limit = 524288
                 else:
                     json_limit = 12000
@@ -3490,8 +3579,30 @@ def build_handler(store):
                     consolidated_id = data.get('consolidated_id')
                     try:
                         handoff = svc.accept_toc(accepted_by=data.get('accepted_by', 'Owner'),
-                                                 consolidated_id=int(consolidated_id) if consolidated_id is not None else None)
+                                                 consolidated_id=int(consolidated_id) if consolidated_id is not None else None,
+                                                 acknowledge_blockers=data.get('acknowledge_blockers') or data.get('acknowledgment'))
                         return self.output(200, {'status': 'accepted', 'acceptance': handoff})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/prepared-toc/accept':
+                    # POST /api/step1/prepared-toc/accept - Owner acceptance of the rebuilt subject TOC artifact
+                    Step1Service, _ = _get_step1_service()
+                    if Step1Service is None:
+                        return self.output(503, {'error': 'Step 1 service unavailable'})
+                    subject = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if not subject:
+                        return self.output(400, {'error': 'subject is required'})
+                    svc = Step1Service(store, root=_step1_root(subject))
+                    try:
+                        handoff = svc.accept_prepared_toc(
+                            accepted_by=data.get('accepted_by', 'Owner'),
+                            acknowledge_blockers=data.get('acknowledge_blockers') or data.get('acknowledgment'),
+                        )
+                        log_event(RUNTIME, 'step1_build', 'step1_prepared_toc_accepted', 'PASS', {
+                            'step': 'step1', 'subject': subject,
+                            'consolidated_id': handoff.get('consolidated_id'),
+                        })
+                        return self.output(200, {'status': 'accepted', 'subject': subject, 'acceptance': handoff})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/step1/accept':
@@ -3773,6 +3884,171 @@ def build_handler(store):
                 if self.path == '/api/vault/lock':
                     res = store.lock_vault(PROJECT / 'secrets.enc')
                     return self.output(200, dict(res, acceptance=False, step3_status='HELD'))
+                if self.path == '/api/step2/assemble':
+                    try:
+                        from subject_reports import sanitize_slug as _subject_slug, run_both as _run_subject_both
+                        from step2 import subject_runner as _subject_runner
+                    except ImportError as exc:
+                        return self.output(503, {'error': 'Step 2 subject runner unavailable: ' + str(exc)[:160]})
+                    try:
+                        slug = _subject_slug(str(data.get('subject') or ''))
+                    except Exception:
+                        return self.output(400, {'error': 'subject must be a lowercase slug such as economy'})
+                    ledger = PROJECT.parent / 'work' / 'subjects' / slug / 'step2-rebuild.json'
+                    try:
+                        outcome = _subject_runner.build_subject(
+                            PROJECT, slug, relink=bool(data.get('relink', True)), ledger_path=ledger)
+                    except _subject_runner.SubjectRunnerError as exc:
+                        return self.output(409, {'error': str(exc)[:300], 'subject': slug})
+                    reports = _run_subject_both(PROJECT, 'step2', slug)
+                    return self.output(200, {
+                        'ok': True,
+                        'subject': slug,
+                        'relink': outcome.get('relink'),
+                        'register': outcome.get('register'),
+                        'acceptance': False,
+                        'step3_status': 'HELD_STEP3',
+                        'reports': {
+                            'validation': reports['validation'].get('status'),
+                            'testing': reports['testing'].get('status'),
+                        },
+                    })
+                if self.path == '/api/step3/teach':
+                    writer_mod, _ = _get_step3_modules()
+                    if writer_mod is None:
+                        return self.output(503, {'error': 'Step 3 writer unavailable'})
+                    try:
+                        from subject_reports import sanitize_slug as _subject_slug, run_both as _run_subject_both
+                    except ImportError as exc:
+                        return self.output(503, {'error': 'subject reports unavailable: ' + str(exc)[:160]})
+                    try:
+                        slug = _subject_slug(str(data.get('subject') or ''))
+                    except Exception:
+                        return self.output(400, {'error': 'subject must be a lowercase slug such as economy'})
+                    register = PROJECT / 'runtime' / 'step2' / 'subject' / slug / 'our_data.json'
+                    if not register.is_file():
+                        return self.output(400, {'error': 'Run /api/step2/assemble for this subject first; the merged register is missing.'})
+                    our_data = json.loads(register.read_text(encoding='utf-8'))
+                    skeleton_path = PROJECT / 'runtime' / 'step1' / slug / 'skeleton.json'
+                    chapter_data = _chapters_from_our_data(our_data, book_id='subject', skeleton_path=skeleton_path)
+                    gap_chapter = _gap_register_chapter(our_data, slug)
+                    if gap_chapter:
+                        chapter_data = list(chapter_data) + [gap_chapter]
+                    out_dir = PROJECT / 'runtime' / 'step3' / 'subjects' / slug / 'chapters'
+                    out_dir.mkdir(parents=True, exist_ok=True)
+                    written = writer_mod.write_chapters(chapter_data, out_dir=str(out_dir), include_ai=False)
+                    critique = data.get('critique')
+                    critique_path = out_dir.parent / 'critique.json'
+                    if isinstance(critique, dict) and critique:
+                        record = dict(critique)
+                        record.setdefault('subject', slug)
+                        record.setdefault('generated_at', utc_now())
+                        atomic_json(critique_path, record)
+                    else:
+                        try:
+                            from step4 import step_critic as _step_critic
+                            critic = _step_critic.criticize(slug, 3, [
+                                {'result_summary': {'detail': str(chapter.get('title') or '')}}
+                                for chapter in chapter_data[:40] if isinstance(chapter, dict)])
+                        except Exception as exc:
+                            critic = {'error': str(exc)[:200]}
+                        atomic_json(critique_path, {
+                            'schema_version': 'step3.critique.v1',
+                            'subject': slug,
+                            'kind': 'deterministic-advisory',
+                            'independent': False,
+                            'critique_result': {
+                                'status': 'advisory',
+                                'detail': 'deterministic critic ran; a separate independent review is still required before acceptance',
+                            },
+                            'critic': critic,
+                            'generated_at': utc_now(),
+                        })
+                    reports = _run_subject_both(PROJECT, 'step3', slug)
+                    return self.output(200, {
+                        'ok': True,
+                        'subject': slug,
+                        'chapters_written': len(written),
+                        'chapters_dir': str(out_dir),
+                        'acceptance': False,
+                        'reports': {
+                            'validation': reports['validation'].get('status'),
+                            'testing': reports['testing'].get('status'),
+                        },
+                    })
+                if self.path == '/api/step4/book':
+                    assemble_mod, pdf_mod = _get_step4_modules()
+                    if assemble_mod is None:
+                        return self.output(503, {'error': 'Step 4 assembler unavailable'})
+                    try:
+                        from subject_reports import sanitize_slug as _subject_slug, run_both as _run_subject_both
+                    except ImportError as exc:
+                        return self.output(503, {'error': 'subject reports unavailable: ' + str(exc)[:160]})
+                    try:
+                        slug = _subject_slug(str(data.get('subject') or ''))
+                    except Exception:
+                        return self.output(400, {'error': 'subject must be a lowercase slug such as economy'})
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'subjects' / slug / 'chapters'
+                    if not chapters_dir.is_dir():
+                        return self.output(400, {'error': 'Run /api/step3/teach for this subject first; no chapters exist.'})
+                    out_path = PROJECT / 'runtime' / 'step4' / 'subjects' / slug / 'book.html'
+                    book_title = str(data.get('book_title') or ('MPPSC ' + slug.replace('-', ' ').title()))[:160]
+                    if '\u2014' in book_title or '\u2013' in book_title:
+                        return self.output(400, {'error': 'book_title must not contain em-dash or en-dash'})
+                    try:
+                        assemble_mod.build_book(input_dir=chapters_dir, output_path=out_path, book_title=book_title)
+                    except (FileNotFoundError, ValueError) as exc:
+                        return self.output(409, {'error': 'assembly failed: ' + str(exc)[:240], 'subject': slug})
+                    pdf_error = ''
+                    pdf_path = out_path.with_name('book_proof.pdf')
+                    if pdf_mod is not None:
+                        try:
+                            pdf_mod.build_proof_pdf(out_path, pdf_path, pdf_path.with_name('book_proof.html'))
+                        except Exception as exc:
+                            pdf_error = str(exc)[:240]
+                    reports = _run_subject_both(PROJECT, 'step4', slug)
+                    return self.output(200, {
+                        'ok': True,
+                        'subject': slug,
+                        'book': str(out_path),
+                        'book_bytes': out_path.stat().st_size if out_path.is_file() else 0,
+                        'pdf': str(pdf_path),
+                        'pdf_bytes': pdf_path.stat().st_size if pdf_path.is_file() else 0,
+                        'pdf_error': pdf_error,
+                        'acceptance': False,
+                        'reports': {
+                            'validation': reports['validation'].get('status'),
+                            'testing': reports['testing'].get('status'),
+                        },
+                    })
+                if self.path == '/api/step5/release':
+                    gate_mod = _get_step5_module()
+                    if gate_mod is None:
+                        return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})
+                    try:
+                        from subject_reports import sanitize_slug as _subject_slug, run_both as _run_subject_both
+                    except ImportError as exc:
+                        return self.output(503, {'error': 'subject reports unavailable: ' + str(exc)[:160]})
+                    try:
+                        slug = _subject_slug(str(data.get('subject') or ''))
+                    except Exception:
+                        return self.output(400, {'error': 'subject must be a lowercase slug such as economy'})
+                    verdict = gate_mod.evaluate_subject(PROJECT, slug)
+                    reports = _run_subject_both(PROJECT, 'step5', slug)
+                    return self.output(200, {
+                        'ok': True,
+                        'subject': slug,
+                        'verdict': verdict.get('verdict'),
+                        'reasons': verdict.get('reasons'),
+                        'defects': verdict.get('defects'),
+                        'suggestions': verdict.get('suggestions'),
+                        'acceptance': verdict.get('verdict') == 'ACCEPTED',
+                        'owner_gate_auto_accepted': False,
+                        'reports': {
+                            'validation': reports['validation'].get('status'),
+                            'testing': reports['testing'].get('status'),
+                        },
+                    })
                 if self.path == '/api/step3/generate':
                     writer_mod, _ = _get_step3_modules()
                     if writer_mod is None:

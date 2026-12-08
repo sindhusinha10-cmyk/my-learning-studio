@@ -108,6 +108,7 @@ export default function Step1View() {
 
   const [data, setData] = useState(null);
   const [acceptance, setAcceptance] = useState(null);
+  const [prepared, setPrepared] = useState(null);
   const [loading, setLoading] = useState(false);
   const [banner, setBanner] = useState(null);
 
@@ -115,6 +116,7 @@ export default function Step1View() {
   const [includeAi, setIncludeAi] = useState(false);
   const [model, setModel] = useState('');
   const [acceptedBy, setAcceptedBy] = useState('Owner');
+  const [ackBlockers, setAckBlockers] = useState('');
   const [validation, setValidation] = useState(null);
   const [testing, setTesting] = useState(null);
   const [research, setResearch] = useState(null);
@@ -129,12 +131,16 @@ export default function Step1View() {
     setLoading(true);
     try {
       const subjectParam = selectedSubject ? `?subject=${selectedSubject}` : '';
-      const [st, acc] = await Promise.all([
+      const [st, acc, prep] = await Promise.all([
         api.get(`/api/step1/state${subjectParam}`),
-        api.get('/api/step1/acceptance-status').catch(() => null),
+        api.get(`/api/step1/acceptance-status${subjectParam}`).catch(() => null),
+        selectedSubject
+          ? api.get(`/api/step1/prepared-toc${subjectParam}`).catch(() => null)
+          : Promise.resolve(null),
       ]);
       setData(st);
       setAcceptance(acc);
+      setPrepared(prep);
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
@@ -147,7 +153,12 @@ export default function Step1View() {
   const blockers = data?.blockers || [];
   const p0Blockers = blockers.filter((b) => b && b.code === 'P0_ENCRYPTED_NEEDS_AUTHORIZED_COPY');
   const supersededBooks = blockers.filter((b) => b && b.code === 'P0_ENCRYPTED_SUPERSEDED_BY_UNLOCKED');
-  const isAccepted = Boolean(acceptance?.is_accepted || acceptance?.acceptance_status === 'ACCEPTED_M4');
+  const isAccepted = Boolean(acceptance?.is_accepted || acceptance?.acceptance_status === 'ACCEPTED_M4' || prepared?.is_accepted);
+  const preparedReady = Boolean(selectedSubject && prepared && Number(prepared.book_count) > 0);
+  const preparedC1 = prepared?.c1_checklist || [];
+  const preparedC1Blocked = preparedC1.filter((row) => ['FAIL', 'NOT_RUN', 'BLOCKED'].includes(String(row.verdict || row.status || '').toUpperCase()));
+  const c1AckOk = preparedC1Blocked.length === 0 || ackBlockers.trim().length >= 12;
+  const canAccept = !isAccepted && p0Blockers.length === 0 && (preparedReady || Boolean(data?.toc?.consolidated_id && validation?.ok && testing?.ok)) && c1AckOk;
   const books = data?.books || [];
   const scopedBooks = selectedSubject
     ? books.filter((b) => subjectFromPath(b.relative_path || b.title || '') === selectedSubject)
@@ -213,7 +224,7 @@ export default function Step1View() {
     setLoading(true);
     setBanner(null);
     try {
-      const res = await api.post('/api/step1/toc/merge', {});
+      const res = await api.post('/api/step1/toc/merge', selectedSubject ? { subject: selectedSubject } : {});
       setBanner({ type: 'ok', text: `Merged TOC (#${res.consolidated_id}). Review nodes & gaps, then accept.` });
       await load();
     } catch (e) {
@@ -303,12 +314,30 @@ export default function Step1View() {
       setBanner({ type: 'warn', text: 'Enter Owner / reviewer name before accepting TOC.' });
       return;
     }
-    if (!window.confirm(`Record explicit acceptance by "${actor}"? This unlocks Step 2 Evidence & Placement.`)) return;
+    if (preparedC1Blocked.length && ackBlockers.trim().length < 12) {
+      setBanner({ type: 'warn', text: 'Acknowledge the disclosed C1 blockers (at least 12 characters) before accepting.' });
+      return;
+    }
+    const ackNote = preparedC1Blocked.length ? ` with ${preparedC1Blocked.length} disclosed C1 blocker(s)` : '';
+    if (!window.confirm(`Record explicit acceptance by "${actor}"${ackNote}? This unlocks Step 2 Evidence & Placement.`)) return;
     setLoading(true);
     setBanner(null);
     try {
-      await api.post('/api/step1/toc/accept', { accepted_by: actor });
-      setBanner({ type: 'ok', text: `Consolidated TOC accepted by ${actor}. Step 2 unlocked.` });
+      if (selectedSubject) {
+        const res = await api.post('/api/step1/prepared-toc/accept', {
+          accepted_by: actor,
+          subject: selectedSubject,
+          acknowledge_blockers: ackBlockers.trim(),
+        });
+        const acc = res?.acceptance || {};
+        setBanner({
+          type: 'ok',
+          text: `Prepared ${selectedSubject} TOC accepted by ${actor} (${prepared?.toc_node_count || 0} TOC nodes, ${prepared?.book_count || 0} books, sha ${String(acc.prepared_toc_sha256 || prepared?.prepared_toc_sha256 || '').slice(0, 12)}). Step 2 unlocked.`,
+        });
+      } else {
+        await api.post('/api/step1/toc/accept', { accepted_by: actor });
+        setBanner({ type: 'ok', text: `Consolidated TOC accepted by ${actor}. Step 2 unlocked.` });
+      }
       await load();
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
@@ -891,7 +920,43 @@ export default function Step1View() {
           <ReadinessItem label="P0 Blockers Clear" value={p0Blockers.length === 0 ? 'Yes' : `No (${p0Blockers.length} active)`} status={p0Blockers.length === 0 ? 'pass' : 'fail'} />
           <ReadinessItem label="Consolidated TOC Merged" value={data?.toc?.consolidated_id ? 'Yes' : 'No'} status={data?.toc?.consolidated_id ? 'pass' : 'warn'} />
           <ReadinessItem label="Validation & Tests Passed" value={(validation?.ok && testing?.ok) ? 'Yes' : 'No'} status={(validation?.ok && testing?.ok) ? 'pass' : 'warn'} />
+          {prepared && (
+            <>
+              <ReadinessItem label="Prepared Subject TOC" value={`${prepared.book_count || 0} books, ${prepared.toc_node_count || 0} nodes`} status={preparedReady ? 'pass' : 'fail'} />
+              <ReadinessItem label="Skeleton Nodes" value={String(prepared.skeleton_node_count || 0)} status={Number(prepared.skeleton_node_count) > 0 ? 'pass' : 'fail'} />
+              <ReadinessItem label="C1 Checklist" value={preparedC1Blocked.length === 0 ? `All ${preparedC1.length} pass` : `${preparedC1Blocked.length} blocked: ${preparedC1Blocked.map((r) => r.id).slice(0, 4).join(', ')}`} status={preparedC1Blocked.length === 0 ? 'pass' : 'fail'} />
+            </>
+          )}
         </div>
+        {prepared && (
+          <div className="card-2" style={{ padding: 10, marginBottom: 12, fontSize: 11, color: 'var(--muted)' }}>
+            <div><strong style={{ color: 'var(--text)' }}>Prepared artifact:</strong> {prepared.prepared_toc_path}</div>
+            <div><strong style={{ color: 'var(--text)' }}>SHA-256:</strong> {prepared.prepared_toc_sha256}</div>
+            <div><strong style={{ color: 'var(--text)' }}>Books:</strong> {(prepared.book_ids || []).join(', ')}</div>
+            <div><strong style={{ color: 'var(--text)' }}>Generated:</strong> {prepared.generated_at || 'not recorded'}</div>
+          </div>
+        )}
+        {preparedC1Blocked.length > 0 && (
+          <div className="card-2" style={{ padding: 10, marginBottom: 12, border: '1px solid var(--warning)', borderRadius: 8 }}>
+            <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Disclosed C1 blockers (Owner decision required)</div>
+            <ul style={{ margin: '0 0 8px 16px', padding: 0, fontSize: 11, color: 'var(--muted)' }}>
+              {preparedC1Blocked.map((row) => (
+                <li key={row.id}><strong style={{ color: 'var(--text)' }}>{row.id} {row.verdict || row.status}:</strong> {String(row.detail || row.evidence || '').slice(0, 220)}</li>
+              ))}
+            </ul>
+            <input
+              type="text"
+              className="field"
+              value={ackBlockers}
+              onChange={(e) => setAckBlockers(e.target.value)}
+              placeholder="Owner acknowledgment of the disclosed blockers (min 12 characters)"
+              style={{ width: '100%', fontSize: 12 }}
+            />
+            <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>
+              Your text is stored in the accepted handoff and stays visible to Steps 2 to 5. Nothing is auto-accepted.
+            </div>
+          </div>
+        )}
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <input
             type="text"
@@ -905,11 +970,11 @@ export default function Step1View() {
             type="button"
             className="btn btn-success"
             onClick={accept}
-            disabled={loading || p0Blockers.length > 0 || !data?.toc?.consolidated_id || !(validation?.ok && testing?.ok)}
+            disabled={loading || !canAccept}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}
-            title={!data?.toc?.consolidated_id ? 'Run Build or Merge TOC first' : p0Blockers.length ? p0Blockers[0].message : !(validation?.ok && testing?.ok) ? 'Validation & Tests must pass' : 'Freeze consolidated TOC'}
+            title={isAccepted ? 'TOC already accepted' : p0Blockers.length ? p0Blockers[0].message : preparedReady ? `Freeze prepared ${selectedSubject} TOC` : !(validation?.ok && testing?.ok) ? 'Run Validation and Tests first' : 'Freeze consolidated TOC'}
           >
-            <CheckCircle size={14} /> Accept TOC
+            <CheckCircle size={14} /> {preparedReady && !isAccepted ? 'Accept Prepared Subject TOC' : 'Accept TOC'}
           </button>
         </div>
         <div className="muted" style={{ fontSize: 11, marginTop: 8 }}>

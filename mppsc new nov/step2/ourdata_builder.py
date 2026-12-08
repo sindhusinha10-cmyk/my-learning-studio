@@ -1036,3 +1036,92 @@ def render_ourdata_html(our_data: dict) -> str:
     parts.append('</body>')
     parts.append('</html>')
     return '\n'.join(parts) + '\n'
+
+
+def _sha256_path(path: Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def rebuild_from_step0(book_dir: Path, skeleton: dict, acceptance: dict | None = None) -> dict:
+    """Re-link one Step 0 book against a Step 1 skeleton and rewrite its register.
+
+    This is the Step 2 placement pass: every passage is matched to the deepest
+    covered node whose source sheet range contains it, so the register records a
+    TOC node id, the printed locator, the PDF sheet range and the source block
+    locator rather than an unplaced block. The same deterministic functions the
+    Step 2 service uses are called here; nothing is inferred by a model.
+
+    The previous register, when present, supplies its recorded Step 1 hashes so
+    provenance is preserved instead of reset. Acceptance fields stay
+    PENDING_M4_REVIEW: a rebuild is evidence work, never an Owner acceptance.
+    """
+    import time
+
+    book_dir = Path(book_dir)
+    book_md = book_dir / 'book.md'
+    pages_json = book_dir / 'pages.json'
+    if not book_md.is_file():
+        raise FileNotFoundError('book.md not found: ' + str(book_md))
+    if not pages_json.is_file():
+        raise FileNotFoundError('pages.json not found: ' + str(pages_json))
+
+    try:
+        from .passage_collector import extract_passages, write_passages_jsonl
+    except ImportError:  # flat import when step2 is on sys.path directly
+        from passage_collector import extract_passages, write_passages_jsonl
+
+    pages_meta = json.loads(pages_json.read_text(encoding='utf-8')) or {}
+    prior = {}
+    register = book_dir / 'our_data.json'
+    if register.is_file():
+        try:
+            prior = json.loads(register.read_text(encoding='utf-8')) or {}
+        except ValueError:
+            prior = {}
+
+    if acceptance is None:
+        acceptance = {'step1': prior.get('step1') or {}}
+
+    book_title = str(pages_meta.get('title') or pages_meta.get('source_file') or book_dir.name)
+    started = time.perf_counter()
+    passages = extract_passages(
+        skeleton,
+        book_md,
+        pages_json,
+        source_id=book_dir.name,
+        step0_job_id=str(prior.get('step0_job_id') or book_dir.name[:12]),
+        book_title=book_title,
+        edition=prior.get('source_edition'),
+        edition_status=str(prior.get('source_edition_status') or 'UNVERIFIED'),
+        source_pdf_sha256=str(pages_meta.get('source_sha256') or ''),
+        book_md_sha256=_sha256_path(book_md),
+        pages_sha256=_sha256_path(pages_json),
+    )
+    write_passages_jsonl(passages, book_dir / 'passages.jsonl')
+    result = build_ourdata(passages, skeleton, acceptance, register)
+    elapsed = time.perf_counter() - started
+
+    written = json.loads(register.read_text(encoding='utf-8'))
+    claims = written.get('claims') or []
+    placed = sum(1 for claim in claims if isinstance(claim, dict) and str(claim.get('node_id') or '').strip())
+    distinct = {str(claim.get('node_id')) for claim in claims
+                if isinstance(claim, dict) and claim.get('node_id')}
+    return {
+        'book_id': book_dir.name,
+        'passages': len(passages),
+        'claims': len(claims),
+        'claims_with_node': placed,
+        'claims_without_node': len(claims) - placed,
+        'distinct_nodes': len(distinct),
+        'placements': result.get('total_placements', 0),
+        'conflicts': result.get('total_conflicts', 0),
+        'omissions': result.get('total_omissions', 0),
+        'evidence_sha256': written.get('evidence_sha256', ''),
+        'book_md_sha256': _sha256_path(book_md),
+        'prior_evidence_sha256': str(prior.get('evidence_sha256') or ''),
+        'seconds': round(elapsed, 2),
+    }

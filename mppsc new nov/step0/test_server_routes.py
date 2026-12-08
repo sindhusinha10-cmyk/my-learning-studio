@@ -234,3 +234,45 @@ def test_step2_ai_place_and_step3_to_step5_routes(tmp_path, monkeypatch):
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+def _post_status(port, path, body, token):
+    """Return (http_status, parsed_json) for a POST that may be rejected."""
+    try:
+        response = _post_json(port, path, body, token)
+        return response.status, json.load(response)
+    except urllib.error.HTTPError as exc:
+        return exc.code, json.loads(exc.read().decode("utf-8"))
+
+
+def test_subject_step_routes_guard_inputs_and_never_auto_accept(tmp_path, monkeypatch):
+    """The subject Step 2-5 routes reject bad input and keep the Owner gate closed."""
+    monkeypatch.setattr(server, "PROJECT", tmp_path)
+    monkeypatch.setattr(server, "RUNTIME", tmp_path / "runtime" / "step0")
+    store = server.Store([tmp_path / "sources" / "pdfs"], tmp_path / "runtime" / "step0", 1)
+    httpd = _serve(store)
+    port = httpd.server_address[1]
+    try:
+        token = _extract_csrf(port)
+
+        bad, body = _post_status(port, "/api/step2/assemble", {"subject": "Bad Subject!"}, token)
+        assert bad == 400 and "error" in body
+
+        bad, body = _post_status(port, "/api/step3/teach", {"subject": "modern-history"}, token)
+        assert bad == 400 and "step2/assemble" in body["error"]
+
+        bad, body = _post_status(port, "/api/step4/book", {"subject": "modern-history"}, token)
+        assert bad == 400 and "step3/teach" in body["error"]
+
+        ok, release = _post_status(port, "/api/step5/release", {"subject": "modern-history"}, token)
+        assert ok == 200
+        assert release["subject"] == "modern-history"
+        assert release["acceptance"] is False
+        assert release["owner_gate_auto_accepted"] is False
+        assert release["verdict"] in ("REJECTED", "HELD_STEP3")
+        assert (tmp_path / "runtime" / "reports" / "subjects" / "modern-history"
+                / "step5" / "final_verdict.json").is_file()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+

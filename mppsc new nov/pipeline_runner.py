@@ -321,7 +321,7 @@ class PipelineRunner:
             if str(PROJECT / "step0") not in sys.path:
                 sys.path.insert(0, str(PROJECT / "step0"))
             from step2.service import Step2Service
-            svc = Step2Service(PROJECT)
+            svc = Step2Service(PROJECT, subject=self.subject)
             # Step 2 is fail-closed behind the Step 1 Owner acceptance. Check the
             # gate first and record the exact reason instead of guessing. The
             # subject-level check_gate() result is the one we honor; the per-book
@@ -879,6 +879,10 @@ class PipelineRunner:
             "medium_defects": 0,
             "low_defects": 0,
             "issues": [],
+            # Per check rows are appended below for the validation report. The
+            # key must exist up front: appending to a missing key raised
+            # KeyError('checks') and failed the whole pipeline run.
+            "checks": [],
         }
         
         if pillar == "data_fact_checker":

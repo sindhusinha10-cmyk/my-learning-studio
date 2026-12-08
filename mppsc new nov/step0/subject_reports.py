@@ -51,6 +51,11 @@ STATUS_FAILED = "FAILED"
 STATUS_BLOCKED = "BLOCKED"
 STATUS_ORDER = {STATUS_FAILED: 3, STATUS_BLOCKED: 2, STATUS_NOT_RUN: 1, STATUS_PASSED: 0}
 
+# The minimum share of Step 2 claims that must carry a TOC node id before the
+# passages_linked check may pass. The pipeline bar is 90 percent; a check that
+# passes below it is a false green.
+STEP2_LINK_MIN_RATIO = 0.90
+
 SUBJECT_LABELS = {
     "modern-history": "Modern History",
     "ancient-history": "Ancient History",
@@ -192,6 +197,28 @@ def legacy_report_path(root: Path, step: str, kind: str, subject_slug: str) -> P
     return legacy_subject_dir(root, step, subject_slug) / ("latest_" + str(step) + "_" + str(kind) + ".json")
 
 
+def artifact_paths(root: Path, subject_slug: str) -> dict:
+    """Step 3/4 artifact locations for one subject.
+
+    A subject assembled in its own tree reads that tree. Otherwise the shared
+    runtime/step3/chapters and runtime/step4/book.html are used, so the
+    single-subject work that already exists keeps its exact attribution instead
+    of being claimed by a subject that never assembled anything.
+    """
+    home = runtime_home(root)
+    slug = sanitize_slug(subject_slug)
+    own3 = home / "step3" / "subjects" / slug
+    own4 = home / "step4" / "subjects" / slug
+    own = (own3 / "chapters").is_dir() or (own4 / "book.html").is_file()
+    if own:
+        return {"own": True, "step3": own3, "chapters": own3 / "chapters",
+                "checker_results": own3 / "checker_results.json",
+                "book": own4 / "book.html", "pdf": own4 / "book_proof.pdf"}
+    return {"own": False, "step3": home / "step3", "chapters": home / "step3" / "chapters",
+            "checker_results": home / "step3" / "checker_results.json",
+            "book": home / "step4" / "book.html", "pdf": home / "step4" / "book_proof.pdf"}
+
+
 def flat_paths(root: Path, step: str, kind: str) -> Path:
     """Flat rollup location that existing readers already consume."""
     home = runtime_home(root)
@@ -305,7 +332,23 @@ def is_authorized_resource(project_root: Path, candidate: Any, extra_roots: Iter
 
 
 def load_toc(root: Path, subject_slug: Optional[str] = None) -> dict:
-    data = read_json(Path(root) / "runtime" / "step1" / "toc.json", {})
+    """Accepted Step 1 TOC for one subject, else the shared consolidated TOC.
+
+    Each subject that built its own TOC keeps it at runtime/step1/<slug>/toc.json.
+    Reading the shared file for a subject scoped report attributed another
+    subject's books to it, so the per-subject file wins when it exists.
+    """
+    base = Path(root) / "runtime" / "step1"
+    if subject_slug:
+        try:
+            slug = sanitize_slug(subject_slug)
+        except SubjectError:
+            slug = ""
+        if slug:
+            own = read_json(base / slug / "toc.json", None)
+            if isinstance(own, dict) and own:
+                return own
+    data = read_json(base / "toc.json", {})
     return data if isinstance(data, dict) else {}
 
 
@@ -314,7 +357,7 @@ def subject_book_ids(root: Path, subject_slug: str, catalog: Optional[dict] = No
     """Books that belong to a subject, ordered by catalog key then TOC order."""
     slug = sanitize_slug(subject_slug)
     catalog = catalog if isinstance(catalog, dict) else load_catalog(root)
-    toc = toc if isinstance(toc, dict) else load_toc(root)
+    toc = toc if isinstance(toc, dict) else load_toc(root, slug)
     ids: List[str] = []
     toc_books = toc.get("books") if isinstance(toc, dict) else []
     if isinstance(toc_books, dict):
@@ -487,7 +530,7 @@ def _check_step0(root: Path, subject_slug: str) -> List[dict]:
 
 def _toc_books_for(root: Path, subject_slug: str) -> Tuple[dict, List[dict], List[dict]]:
     catalog = load_catalog(root)
-    toc = load_toc(root)
+    toc = load_toc(root, subject_slug)
     raw = toc.get("books") or []
     if isinstance(raw, dict):
         raw = list(raw.values())
@@ -598,17 +641,55 @@ def _check_step2(root: Path, subject_slug: str) -> List[dict]:
     checks.append(_check("no_unresolved_conflicts", not unresolved_conflicts,
                          "unresolved conflicts in: " + ", ".join(sorted(set(unresolved_conflicts))[:5])
                          if unresolved_conflicts else "no unresolved conflicts"))
+    # A claim with no node id is extracted text, not a placement: Step 2 is only
+    # done when passages are linked back to the accepted TOC topics. A block
+    # outside every node's sheet range (front matter, an appendix) may stay
+    # unplaced, but only with a recorded reason; a silent drop is a failure.
+    linked = 0
+    total_claims = 0
+    unlinked_books = []
+    silent_unplaced = 0
+    for path in files:
+        data = read_json(path, {}) or {}
+        claims = [c for c in (data.get("claims") or []) if isinstance(c, dict)]
+        placed = sum(1 for c in claims if str(c.get("node_id") or "").strip())
+        total_claims += len(claims)
+        linked += placed
+        if claims and not placed:
+            unlinked_books.append(path.parent.name)
+        for placement in data.get("placements") or []:
+            if not isinstance(placement, dict):
+                continue
+            if str(placement.get("node_id") or "").strip():
+                continue
+            if not str(placement.get("reason") or "").strip() \
+                    or not str(placement.get("disposition") or "").strip():
+                silent_unplaced += 1
+    ratio = (float(linked) / float(total_claims)) if total_claims else 0.0
+    # A claim that carries no TOC node id is not placed evidence. Requiring only
+    # "some claim is linked" let a 76.4 percent run report PASSED, which is the
+    # same false-green shape as the old Step 1 coverage check. The bar is the
+    # pipeline bar: at least 90 percent of claims must carry a node id.
+    linked_ok = (bool(total_claims) and ratio >= STEP2_LINK_MIN_RATIO
+                 and silent_unplaced == 0 and not unlinked_books)
+    checks.append(_check("passages_linked",
+                         linked_ok,
+                         "%d/%d claim(s) carry a TOC node id (%.1f%%), minimum %.1f%%; %d unplaced block(s) without a recorded reason%s"
+                         % (linked, total_claims, ratio * 100.0, STEP2_LINK_MIN_RATIO * 100.0, silent_unplaced,
+                            "" if not unlinked_books
+                            else "; no linked claim in: " + ", ".join(sorted(unlinked_books)[:5]))))
     return checks
 
 
 def _check_step3(root: Path, subject_slug: str) -> List[dict]:
-    owner = artifact_subject(root)
+    paths = artifact_paths(root, subject_slug)
+    owner = subject_slug if paths["own"] else artifact_subject(root)
     checks = [_check("subject_attribution", owner == subject_slug,
                      "assembled artifacts belong to %s" % display_name(owner) if owner
                      else "no subject manifest for Step 3 chapters; run Step 4 assembly first")]
     if owner != subject_slug:
         return checks
-    chapters_dir = Path(root) / "runtime" / "step3" / "chapters"
+    chapters_dir = paths["chapters"]
     chapter_pool = sorted(chapters_dir.glob("*.html")) if chapters_dir.is_dir() else []
     chapters = [p for p in chapter_pool
                 if ".exam_companion" not in p.name
@@ -619,7 +700,7 @@ def _check_step3(root: Path, subject_slug: str) -> List[dict]:
     checks.append(_check("exam_companions_present", not missing_companions,
                          "missing companion for: " + ", ".join(missing_companions[:5])
                          if missing_companions else "every chapter has an exam companion"))
-    results = read_json(Path(root) / "runtime" / "step3" / "checker_results.json", {})
+    results = read_json(paths["checker_results"], {})
     entries = results.get("chapters") if isinstance(results, dict) else None
     failed = []
     if isinstance(entries, list):
@@ -649,26 +730,32 @@ def _check_step3(root: Path, subject_slug: str) -> List[dict]:
             dash_hits += 1
     checks.append(_check("forbidden_dashes", dash_hits == 0,
                          "%d U+2013/U+2014 hit(s) across %d chapter(s)" % (dash_hits, len(chapters))))
-    critique = read_json(Path(root) / "runtime" / "step3" / "critique.json", {})
+    critique = read_json(paths["step3"] / "critique.json", {})
     result = critique.get("critique_result") if isinstance(critique, dict) else None
     critique_status = (result or {}).get("status") if isinstance(result, dict) else (
         critique.get("status") if isinstance(critique, dict) else None)
     critique_ok = str(critique_status or "").lower() == "ok"
+    reviewer = str((critique or {}).get("reviewer") or (critique or {}).get("reviewed_by") or "")
+    independent = (critique or {}).get("independent")
     checks.append(_check("non_author_critique", critique_ok,
-                         "critique status: %s" % (critique_status or "missing")))
+                         "critique status: %s; reviewer: %s; independent: %s"
+                         % (critique_status or "missing", reviewer or "not recorded",
+                            "yes" if independent is True else
+                            ("not recorded" if independent is None else "no"))))
     return checks
 
 
 def _check_step4(root: Path, subject_slug: str) -> List[dict]:
-    owner = artifact_subject(root)
+    paths = artifact_paths(root, subject_slug)
+    owner = subject_slug if paths["own"] else artifact_subject(root)
     checks = [_check("subject_attribution", owner == subject_slug,
                      "assembled book belongs to %s" % display_name(owner) if owner
                      else "no assembled book title to attribute")]
     if owner != subject_slug:
         return checks
-    book = Path(root) / "runtime" / "step4" / "book.html"
+    book = paths["book"]
     if not book.is_file():
-        checks.append(_check("output_exists", False, "runtime/step4/book.html missing"))
+        checks.append(_check("output_exists", False, "%s missing" % book.name))
         return checks
     text = book.read_text(encoding="utf-8", errors="replace")
     checks.append(_check("output_exists", True,
@@ -697,7 +784,7 @@ def _check_step4(root: Path, subject_slug: str) -> List[dict]:
     empty_links = len(re.findall(r'href\s*=\s*"(?:#|)"', text, re.I))
     checks.append(_check("broken_links", empty_links == 0,
                          "%d empty or placeholder anchor link(s)" % empty_links))
-    pdf = Path(root) / "runtime" / "step4" / "book_proof.pdf"
+    pdf = paths["pdf"]
     pdf_bytes = pdf.stat().st_size if pdf.is_file() else 0
     pages = 0
     if pdf_bytes:
@@ -714,6 +801,77 @@ def _check_step4(root: Path, subject_slug: str) -> List[dict]:
     return checks
 
 
+def _verdict_path(root: Path, subject_slug: str) -> Path:
+    """Release verdict for one subject: canonical report, then per-subject, then shared."""
+    slug = sanitize_slug(subject_slug)
+    canonical = subject_dir(root, "step5", slug) / "final_verdict.json"
+    if canonical.is_file():
+        return canonical
+    own = runtime_home(root) / "step5" / "subjects" / slug / "verdict.json"
+    if own.is_file():
+        return own
+    return runtime_home(root) / "step5" / "verdict.json"
+
+
+def _check_step5(root: Path, subject_slug: str) -> Tuple[List[dict], bool]:
+    """Release gate evidence for one subject.
+
+    Returns (checks, blocked). A gate that correctly waits for the Owner is not a
+    failure: when every deterministic check passes and the only outstanding item
+    is the Owner sign-off, the status is BLOCKED, so a pending signature can
+    never be read as acceptance. Nothing here signs or approves anything.
+    """
+    checks: List[dict] = []
+    prior_bad = []
+    for step in ("step0", "step1", "step2", "step3", "step4"):
+        state = gate_state(root, step, subject_slug)
+        if not state.get("ok"):
+            prior_bad.append(step + ":" + str(state.get("status") or STATUS_NOT_RUN))
+    checks.append(_check("prior_steps_passed", not prior_bad,
+                         "not passing: " + ", ".join(prior_bad) if prior_bad
+                         else "steps 0 to 4 have a passing validation and testing record"))
+
+    verdict_path = _verdict_path(root, subject_slug)
+    verdict = read_json(verdict_path, {}) if verdict_path.is_file() else {}
+    if not isinstance(verdict, dict):
+        verdict = {}
+    value = str(verdict.get("verdict") or "")
+    reasons = [str(item) for item in (verdict.get("reasons") or [])]
+    checks.append(_check("verdict_recorded", bool(value),
+                         "verdict %s at %s" % (value, verdict_path.name) if value
+                         else "no verdict record found at %s" % verdict_path.name))
+    consistent = bool(value) and ((value == "ACCEPTED" and not reasons)
+                                 or (value != "ACCEPTED" and bool(reasons)))
+    checks.append(_check("verdict_consistent", consistent,
+                         "verdict %s with %d recorded reason(s)" % (value or "missing", len(reasons))))
+
+    book = artifact_paths(root, subject_slug)["book"]
+    recorded_sha = str((verdict.get("book") or {}).get("sha256") or "")
+    current_sha = _sha256_file(book) if book.is_file() else ""
+    bound = bool(recorded_sha) and recorded_sha == current_sha
+    checks.append(_check("artifact_hash_bound", bound,
+                         "verdict binds the current book.html" if bound
+                         else "verdict hash %s does not bind current book.html %s"
+                              % (recorded_sha or "missing", current_sha or "missing")))
+
+    defects = verdict.get("defects")
+    suggestions = verdict.get("suggestions")
+    checks.append(_check("defect_register", isinstance(defects, list) and isinstance(suggestions, list),
+                         "%d defect(s) and %d suggestion(s) recorded"
+                         % (len(defects) if isinstance(defects, list) else 0,
+                            len(suggestions) if isinstance(suggestions, list) else 0)))
+
+    checks.append(_check("owner_signoff", value == "ACCEPTED",
+                         "Owner sign-off recorded" if value == "ACCEPTED"
+                         else "no Owner sign-off: verdict is %s and acceptance needs an explicit Owner click"
+                              % (value or "missing")))
+
+    outstanding = [c.get("check") for c in checks
+                   if not c.get("ok") and c.get("check") != "owner_signoff"]
+    blocked = not outstanding and value != "ACCEPTED"
+    return checks, blocked
+
+
 _CHECKERS = {
     "step0": _check_step0,
     "step1": _check_step1,
@@ -724,22 +882,29 @@ _CHECKERS = {
 
 
 def run_validation(root: Path, step: str, subject_slug: str) -> dict:
-    if step not in _CHECKERS:
+    if step not in _CHECKERS and step != "step5":
         raise SubjectError("unknown step %r" % step)
     slug = sanitize_slug(subject_slug)
     started = time.perf_counter()
-    checks = _CHECKERS[step](Path(root), slug)
-    status = _status(checks)
+    blocked = False
+    if step == "step5":
+        checks, blocked = _check_step5(Path(root), slug)
+    else:
+        checks = _CHECKERS[step](Path(root), slug)
+    status = _status(checks, blocked=blocked)
     report = envelope(step, "validation", slug, status, status == STATUS_PASSED, checks,
                       duration_ms=(time.perf_counter() - started) * 1000.0)
+    if step == "step5":
+        report["blocked"] = blocked
     if step in ("step3", "step4"):
-        report["attribution"] = artifact_subject(Path(root))
+        paths = artifact_paths(Path(root), slug)
+        report["attribution"] = slug if paths["own"] else artifact_subject(Path(root))
     return report
 
 
 def run_testing(root: Path, step: str, subject_slug: str) -> dict:
     """Deterministic integrity tests over the same artifacts the validator reads."""
-    if step not in _CHECKERS:
+    if step not in _CHECKERS and step != "step5":
         raise SubjectError("unknown step %r" % step)
     slug = sanitize_slug(subject_slug)
     started = time.perf_counter()
@@ -809,6 +974,29 @@ def run_testing(root: Path, step: str, subject_slug: str) -> dict:
                 match = re.search(r"<title>(.*?)</title>", book.read_text(encoding="utf-8", errors="replace")[:6000], re.S | re.I)
                 title = (match.group(1) if match else "").strip()
             tests.append(_check("book_title", bool(title), "title: %s" % (title or "missing")))
+    elif step == "step5":
+        verdict_path = _verdict_path(Path(root), slug)
+        verdict = read_json(verdict_path, {}) if verdict_path.is_file() else {}
+        if not isinstance(verdict, dict):
+            verdict = {}
+        tests.append(_check("verdict_present", bool(verdict.get("verdict")),
+                            "verdict %s at %s" % (verdict.get("verdict"), verdict_path.name)
+                            if verdict.get("verdict") else "no verdict record at " + verdict_path.name))
+        defects = verdict.get("defects")
+        tests.append(_check("defect_list", isinstance(defects, list),
+                            "%d defect(s) recorded" % (len(defects) if isinstance(defects, list) else 0)))
+        suggestions = verdict.get("suggestions")
+        tests.append(_check("suggestions_list", isinstance(suggestions, list),
+                            "%d suggestion(s) recorded"
+                            % (len(suggestions) if isinstance(suggestions, list) else 0)))
+        owner = verdict.get("owner") if isinstance(verdict.get("owner"), dict) else {}
+        claimed = str(verdict.get("verdict") or "") == "ACCEPTED"
+        signed = owner.get("status") == "signed" and bool(owner.get("artifact_sha256")) \
+            and bool(owner.get("signed_by"))
+        tests.append(_check("owner_gate_not_auto_accepted", (not claimed) or signed,
+                            "ACCEPTED carries a signed Owner record" if claimed and signed
+                            else ("verdict %s waits for an Owner sign-off" % verdict.get("verdict")
+                                  if not claimed else "ACCEPTED without a signed Owner record")))
     status = _status(tests)
     return envelope(step, "testing", slug, status, status == STATUS_PASSED, tests,
                     duration_ms=(time.perf_counter() - started) * 1000.0,

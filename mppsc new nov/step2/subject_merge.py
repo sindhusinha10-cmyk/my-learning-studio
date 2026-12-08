@@ -182,11 +182,15 @@ def _merge_books(rows):
     return merged
 
 
-def merge_books(book_ids, books_dir, acceptance=None, nodes=None):
+def merge_books(book_ids, books_dir, acceptance=None, nodes=None, subject=None):
     """Merge the our_data.json registers of book_ids into one subject register.
 
     Returns the merged payload. Raises SubjectMergeError when no book has a
     register, because an empty merge is not evidence of complete coverage.
+
+    subject names the subject the merged register belongs to. It defaults to
+    modern-history for the original single-subject caller; a caller that passes
+    a slug gets that slug stamped on the register instead of a misattribution.
     """
     books_dir = Path(books_dir)
     if not isinstance(book_ids, (list, tuple)) or not book_ids:
@@ -213,7 +217,7 @@ def merge_books(book_ids, books_dir, acceptance=None, nodes=None):
     payload = {
         'schema_version': SCHEMA_VERSION,
         'generated_at': utc_now(),
-        'subject': 'modern-history',
+        'subject': str(subject) if subject else 'modern-history',
         'book_ids': [book_id for book_id, _data in loaded],
         'missing_book_ids': missing,
         'merged_from': sources,

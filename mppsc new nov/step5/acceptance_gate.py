@@ -326,10 +326,11 @@ def _read_pillar(sr, root: Path, step: str, kind: str, slug: str) -> tuple[str, 
             return "UNREADABLE", "canonical", (
                 f"subject {slug} {step} {kind} report unreadable: {_rel(root, canonical)}")
         if not raw.get("report_sha256"):
-            # Missing report_sha256 means the report hasn't been cryptographically
-            # bound yet - expected before owner sign-off. Record UNSIGNED status
-            # but do not add a rejection reason; the owner gate handles acceptance.
-            return "UNSIGNED", "canonical", None
+            # An unsigned canonical report cannot be integrity checked. Treating it
+            # as a pass would let a hand-edited body through, and the older legacy
+            # copy must not be used as a fallback for it either.
+            return "UNSIGNED", "canonical", (
+                f"subject {slug} {step} {kind} report has no report_sha256")
         source = "canonical"
     elif legacy.is_file():
         raw, err = _load_json(legacy)
@@ -580,13 +581,12 @@ def evaluate(root_dir: str | Path) -> dict:
     final_reviewer = FinalAcceptanceReviewer(root)
     final_review = final_reviewer.run_review()
 
-    rejected_reasons = manifest_reasons + subject_reasons
+    rejected_reasons = manifest_reasons + subject_reasons + checker_reasons
     if owner_state == "rejected":
         rejected_reasons = rejected_reasons + owner_reasons
-    # Owner sign-off is the final authority. Once the Owner has signed, automated
-    # checker results and final-review defects are persisted for the record but do
-    # not block ACCEPT: the Owner has explicitly accepted the content.
-    # Before sign-off, the verdict is HELD_STEP3 (waiting for Owner).
+    # A failing or absent checker result is an essential defect: the gate stays
+    # closed even after the Owner signs. The Owner signature is required for
+    # ACCEPTED, but it cannot convert missing technical evidence into a pass.
     held_reasons = owner_reasons if owner_state == "held" else []
 
     if rejected_reasons:
@@ -617,12 +617,195 @@ def evaluate(root_dir: str | Path) -> dict:
     return result
 
 
+def _subject_artifact_paths(sr, root: Path, slug: str) -> dict:
+    """Where one subject's Step 3/4/5 artifacts live."""
+    home = sr.runtime_home(root)
+    return {
+        "book": home / "step4" / "subjects" / slug / "book.html",
+        "pdf": home / "step4" / "subjects" / slug / "book_proof.pdf",
+        "verdict": home / "step5" / "subjects" / slug / "verdict.json",
+        "owner": home / "step5" / "subjects" / slug / "owner_acceptance.json",
+        "report_verdict": sr.reports_root(root) / "subjects" / slug / "step5" / "final_verdict.json",
+    }
+
+
+def _scan_book_defects(book_path: Path) -> tuple[list[dict], dict]:
+    """Deterministic defect scan of one assembled subject book.
+
+    Returns (defects, facts). Every defect names the artifact and the evidence,
+    and nothing is reported as a defect without being found in the bytes.
+    """
+    defects: list[dict] = []
+    facts: dict[str, Any] = {"bytes": 0, "sections": 0, "svg_blocks": 0,
+                             "exam_companions": 0, "dashes": 0, "empty_anchors": 0,
+                             "svg_without_twin": 0}
+    if not book_path.is_file():
+        defects.append({"code": "BOOK_MISSING", "severity": "critical",
+                        "detail": "assembled book.html is missing"})
+        return defects, facts
+    text = book_path.read_text(encoding="utf-8", errors="replace")
+    facts["bytes"] = book_path.stat().st_size
+    facts["sections"] = len(re.findall(r"<section\b", text, re.I))
+    facts["svg_blocks"] = len(re.findall(r"<svg\b", text, re.I))
+    facts["exam_companions"] = len(re.findall(r"exam-companion-boundary", text, re.I))
+    facts["dashes"] = text.count("\u2013") + text.count("\u2014")
+    facts["empty_anchors"] = len(re.findall(r'href\s*=\s*"(?:#|)"', text, re.I))
+    twins = len(re.findall(r'class="[^"]*sr-only', text, re.I)) + len(re.findall(r"aria-describedby", text, re.I))
+    if facts["svg_blocks"] and not twins:
+        facts["svg_without_twin"] = facts["svg_blocks"]
+    if not facts["sections"]:
+        defects.append({"code": "NO_SECTIONS", "severity": "critical",
+                        "detail": "book.html contains no chapter section"})
+    if facts["dashes"]:
+        defects.append({"code": "FORBIDDEN_DASHES", "severity": "high",
+                        "detail": "%d U+2013/U+2014 character(s) in the assembled book" % facts["dashes"]})
+    if facts["empty_anchors"]:
+        defects.append({"code": "EMPTY_ANCHOR", "severity": "high",
+                        "detail": "%d empty or placeholder anchor link(s)" % facts["empty_anchors"]})
+    if facts["svg_without_twin"]:
+        defects.append({"code": "SVG_WITHOUT_TEXT_TWIN", "severity": "medium",
+                        "detail": "%d SVG block(s) with no sr-only or aria-describedby twin"
+                                  % facts["svg_without_twin"]})
+    if "<title>" not in text[:6000].lower():
+        defects.append({"code": "NO_TITLE", "severity": "high",
+                        "detail": "assembled book has no title element"})
+    return defects, facts
+
+
+SUGGESTIONS = {
+    "BOOK_MISSING": "Run Step 4 assembly for this subject before requesting release.",
+    "NO_SECTIONS": "Rebuild Step 3 chapters from the Step 2 register, then reassemble.",
+    "FORBIDDEN_DASHES": "Replace every en dash and em dash in the source text with a hyphen, colon or parentheses, then rebuild.",
+    "EMPTY_ANCHOR": "Give each empty anchor a real target or remove the link.",
+    "SVG_WITHOUT_TEXT_TWIN": "Add an sr-only text twin or aria-describedby to each SVG so the diagram is readable without sight.",
+    "NO_TITLE": "Set the book title during Step 4 assembly.",
+    "PDF_MISSING": "Render the print proof so the PDF can be checked before release.",
+    "PRIOR_STEP_NOT_PASSING": "Clear the failing earlier step; the release gate cannot skip it.",
+    "OWNER_SIGNOFF_MISSING": "The Owner must sign the exact assembled revision; this gate never signs on the Owner's behalf.",
+    "OWNER_HASH_MISMATCH": "A sign-off exists but binds a different book revision; ask the Owner to re-sign the current revision.",
+}
+
+
+def evaluate_subject(root_dir: str | Path, subject_slug: str) -> dict:
+    """Subject-scoped release gate. Never signs, never accepts on the Owner's behalf.
+
+    Gates, in order: Steps 0 to 4 each carry a passing validation and testing
+    report for this subject; the assembled book and print proof exist; a
+    deterministic independent tester finds no critical or high defect; and the
+    Owner has signed the exact book hash. Verdicts are ACCEPTED, HELD_STEP3 or
+    REJECTED, and the reason strings say exactly which gate is open.
+    """
+    root = Path(root_dir).resolve()
+    sr = _subject_reports_module()
+    slug = sr.sanitize_slug(subject_slug)
+    paths = _subject_artifact_paths(sr, root, slug)
+
+    gates: dict[str, dict] = {}
+    reasons: list[str] = []
+    for step in SUBJECT_STEPS:
+        state = sr.gate_state(root, step, slug)
+        gates[step] = state
+        if not state.get("ok"):
+            reasons.append("PRIOR_STEP_NOT_PASSING: %s is %s" % (step, state.get("status")))
+
+    book = paths["book"]
+    book_sha = _sha256_file(book) if book.is_file() else None
+    defects, facts = _scan_book_defects(book)
+    pdf = paths["pdf"]
+    pdf_bytes = pdf.stat().st_size if pdf.is_file() else 0
+    if not pdf_bytes:
+        defects.append({"code": "PDF_MISSING", "severity": "high",
+                        "detail": "book_proof.pdf is missing, so no print proof exists"})
+    blocking = [d for d in defects if d.get("severity") in ("critical", "high")]
+    for defect in blocking:
+        reasons.append("%s: %s" % (defect.get("code"), defect.get("detail")))
+
+    owner_detail: dict[str, Any] = {"path": _rel(root, paths["owner"]), "status": None}
+    owner_state = "missing"
+    for candidate in (paths["owner"], root / OWNER_REL):
+        if not candidate.is_file():
+            continue
+        data, err = _load_json(candidate)
+        if err is not None or not isinstance(data, dict):
+            continue
+        if candidate == root / OWNER_REL and book_sha is not None \
+                and str(data.get("artifact_sha256") or "").strip().lower() != book_sha:
+            # A shared sign-off for another revision does not bind this book.
+            continue
+        owner_detail = {"path": _rel(root, candidate), "status": data.get("status"),
+                        "artifact_sha256": data.get("artifact_sha256"),
+                        "signed_by": data.get("signed_by"), "signed_at": data.get("signed_at")}
+        if data.get("status") == "signed" and str(data.get("signed_by") or "").strip() \
+                and book_sha and str(data.get("artifact_sha256") or "").strip().lower() == book_sha:
+            owner_state = "ok"
+        elif book_sha and str(data.get("artifact_sha256") or "").strip().lower() != book_sha:
+            owner_state = "mismatch"
+        else:
+            owner_state = "unsigned"
+        break
+    if owner_state == "mismatch":
+        reasons.append("OWNER_HASH_MISMATCH: the recorded sign-off binds a different book revision")
+    elif owner_state != "ok":
+        reasons.append("OWNER_SIGNOFF_MISSING: no signed Owner record binds this exact book")
+
+    if reasons and any(not reason.startswith("OWNER_SIGNOFF_MISSING") for reason in reasons):
+        verdict = REJECTED
+    elif reasons:
+        verdict = HELD_STEP3
+    else:
+        verdict = ACCEPTED
+
+    suggestions = []
+    for defect in defects:
+        text = SUGGESTIONS.get(str(defect.get("code")))
+        if text and text not in suggestions:
+            suggestions.append(text)
+    for reason in reasons:
+        code = reason.split(":", 1)[0]
+        text = SUGGESTIONS.get(code)
+        if text and text not in suggestions:
+            suggestions.append(text)
+
+    result = {
+        "schema_version": "step5.subject_verdict.v1",
+        "subject": slug,
+        "subject_label": sr.display_name(slug),
+        "verdict": verdict,
+        "reasons": reasons,
+        "book": {"path": _rel(root, book), "sha256": book_sha},
+        "pdf": {"path": _rel(root, pdf), "bytes": pdf_bytes},
+        "gates": gates,
+        "owner": owner_detail,
+        "facts": facts,
+        "defects": defects,
+        "suggestions": suggestions,
+        "reviewer": "step5.acceptance_gate.evaluate_subject (deterministic, independent of the Step 3 writer and Step 4 assembler)",
+        "independent": True,
+        "generated_at": _now_iso(),
+        "owner_gate_auto_accepted": False,
+    }
+
+    for target in (paths["verdict"], paths["report_verdict"]):
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return result
+
+
+def _now_iso() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Step 5 acceptance gate")
     parser.add_argument("--root", default=str(DEFAULT_ROOT),
                         help="directory containing runtime/ (default: mppsc new nov)")
+    parser.add_argument("--subject", default="", help="evaluate one subject instead of the shared book")
     args = parser.parse_args(argv)
-    result = evaluate(args.root)
+    if args.subject:
+        result = evaluate_subject(args.root, args.subject)
+    else:
+        result = evaluate(args.root)
     print(json.dumps({"verdict": result["verdict"], "reasons": result["reasons"]},
                      indent=2))
     return 0 if result["verdict"] == ACCEPTED else 1

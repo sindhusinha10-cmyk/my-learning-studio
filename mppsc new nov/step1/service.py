@@ -2022,11 +2022,17 @@ class Step1Service:
                                   'merged into consolidated toc ' + str(consolidated_id))
         return consolidated_id
 
-    def accept_toc(self, accepted_by: str = 'Owner', consolidated_id: Optional[int] = None) -> Dict[str, Any]:
+    def accept_toc(self, accepted_by: str = 'Owner', consolidated_id: Optional[int] = None,
+                   acknowledge_blockers: Optional[str] = None) -> Dict[str, Any]:
         """Record explicit Owner acceptance of a consolidated TOC and write the Step 2 handoff.
 
         Writes runtime/step1/accepted/{toc_sha256}/acceptance.json (plus toc.json). Step 2's gate
         reads that handoff. Acceptance is never automatic: accepted_by must be supplied.
+
+        When the C1 checklist carries disclosed blockers (for example a corpus whose printed
+        page labels were never observable), the Owner may still accept by supplying an explicit
+        acknowledgment text. The blockers, their verdicts and the acknowledgment are copied into
+        the handoff so the limitation stays visible to every later step.
         """
         accepted_by = (accepted_by or '').strip()
         if not accepted_by:
@@ -2045,9 +2051,14 @@ class Step1Service:
             return str(row.get('verdict') or row.get('status') or '').upper()
 
         bad_c1 = [row for row in (c1_checklist or []) if _verdict(row) in ('FAIL', 'NOT_RUN', 'BLOCKED')]
-        if bad_c1:
+        acknowledgment = (acknowledge_blockers or '').strip()
+        if bad_c1 and len(acknowledgment) < 12:
             summary = ', '.join(str(r.get('id')) + ':' + _verdict(r) for r in bad_c1[:6])
-            raise ValueError('Step 1 C1 checklist must pass before acceptance (' + summary + ').')
+            raise ValueError('Step 1 C1 checklist must pass before acceptance (' + summary + '). '
+                             'To accept anyway, the Owner must supply an explicit acknowledgment '
+                             'of at least 12 characters; it is recorded with the accepted handoff.')
+        if bad_c1 and any(tok in acknowledgment.lower() for tok in ('livedriver', 'automatic', 'bot ')):
+            raise ValueError('The blocker acknowledgment must be the Owner\'s own statement.')
         toc_bytes = json.dumps(consolidated['toc_json'], sort_keys=True, ensure_ascii=False).encode('utf-8')
         toc_sha = hashlib.sha256(toc_bytes).hexdigest()
 
@@ -2077,8 +2088,81 @@ class Step1Service:
             'toc_evidence_sha256': evidence_sha,
             'c1_checklist': c1_checklist,
         }
+        if bad_c1:
+            handoff.update(
+                accepted_with_disclosed_blockers=True,
+                blocker_acknowledgment=acknowledgment,
+                disclosed_c1_blockers=[{
+                    'id': row.get('id'), 'verdict': _verdict(row),
+                    'evidence': row.get('evidence') or row.get('detail') or '',
+                } for row in bad_c1],
+            )
         handoff_dir = self.root / 'accepted' / toc_sha
         atomic_json(handoff_dir / 'toc.json', consolidated['toc_json'])
+        atomic_json(handoff_dir / 'acceptance.json', handoff)
+        return handoff
+
+    def register_prepared_toc(self) -> int:
+        """Register the rebuilt subject TOC artifact as a consolidated TOC awaiting review."""
+        toc_artifact = read_json(self.root / 'toc.json', None)
+        entries = toc_artifact.get('toc') if isinstance(toc_artifact, dict) else None
+        if not isinstance(entries, list) or not entries:
+            raise ValueError('No prepared TOC artifact at ' + str(self.root / 'toc.json'))
+        per_book: Dict[str, List[Dict[str, Any]]] = {}
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            book_id = str(entry.get('book_id') or '')
+            if not book_id:
+                continue
+            per_book.setdefault(book_id, []).append({
+                'id': entry.get('id'),
+                'title': entry.get('title'),
+                'level': entry.get('level'),
+                'parent_id': entry.get('parent_id'),
+                'printed_label': entry.get('printed_label'),
+                'sheet_start': entry.get('sheet_start'),
+                'sheet_end': entry.get('sheet_end'),
+            })
+        if not per_book:
+            raise ValueError('Prepared TOC has no book-scoped nodes')
+        source_sha = hashlib.sha256(
+            json.dumps(per_book, sort_keys=True, ensure_ascii=False).encode('utf-8')
+        ).hexdigest()
+        toc = {'books': per_book,
+               'node_count': sum(len(v) for v in per_book.values()),
+               'source': 'runtime/step1/' + str(self.subject_slug or '') + '/toc.json',
+               'source_toc_sha256': source_sha}
+        consolidated_id = self.save_consolidated_toc(toc, sorted(per_book), source_sha)
+        for book_id in sorted(per_book):
+            self._mark_book_state(book_id, 'RESULT_READY', 'step1.register_prepared_toc',
+                                  'registered prepared toc ' + str(consolidated_id))
+        return consolidated_id
+
+    def accept_prepared_toc(self, accepted_by: str = 'Owner',
+                            acknowledge_blockers: Optional[str] = None) -> Dict[str, Any]:
+        """Owner acceptance of the rebuilt subject TOC artifact (register then accept it)."""
+        accepted_by = (accepted_by or '').strip()
+        if not accepted_by:
+            raise ValueError('accepted_by is required')
+        if any(tok in accepted_by.lower() for tok in ('livedriver', 'auto', 'bot', 'agent')):
+            raise ValueError('Automated actor "' + accepted_by + '" cannot accept Step 1 TOC; Owner sign-off required.')
+        toc_artifact = read_json(self.root / 'toc.json', None)
+        entries = toc_artifact.get('toc') if isinstance(toc_artifact, dict) else None
+        if not isinstance(entries, list) or not entries:
+            raise ValueError('No prepared TOC artifact at ' + str(self.root / 'toc.json'))
+        prepared_sha = hashlib.sha256(
+            json.dumps(entries, sort_keys=True, ensure_ascii=False).encode('utf-8')
+        ).hexdigest()
+        consolidated_id = self.register_prepared_toc()
+        handoff = self.accept_toc(accepted_by=accepted_by, consolidated_id=consolidated_id,
+                                  acknowledge_blockers=acknowledge_blockers)
+        handoff.update(
+            subject_slug=self.subject_slug,
+            prepared_toc_sha256=prepared_sha,
+            prepared_toc_path='runtime/step1/' + str(self.subject_slug or '') + '/toc.json',
+        )
+        handoff_dir = self.root / 'accepted' / str(handoff.get('toc_sha256'))
         atomic_json(handoff_dir / 'acceptance.json', handoff)
         return handoff
 
