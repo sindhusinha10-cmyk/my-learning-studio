@@ -2420,6 +2420,14 @@ class Step1Service:
         prepared_sha = hashlib.sha256(
             json.dumps(entries, sort_keys=True, ensure_ascii=False).encode('utf-8')
         ).hexdigest()
+        rejection = self.prepared_toc_rejection(prepared_sha)
+        if rejection:
+            raise ValueError(
+                'TOC artifact ' + prepared_sha[:12] + ' was rejected by '
+                + str(rejection.get('rejected_by')) + ' at ' + str(rejection.get('rejected_at'))
+                + ': ' + str(rejection.get('reject_reason'))
+                + '. Rebuild the TOC before acceptance.'
+            )
         consolidated_id = self.register_prepared_toc()
         handoff = self.accept_toc(accepted_by=accepted_by, consolidated_id=consolidated_id,
                                   acknowledge_blockers=acknowledge_blockers)
@@ -2431,6 +2439,62 @@ class Step1Service:
         handoff_dir = self.root / 'accepted' / str(handoff.get('toc_sha256'))
         atomic_json(handoff_dir / 'acceptance.json', handoff)
         return handoff
+
+    def _prepared_toc_entries(self) -> List[Dict[str, Any]]:
+        """Read and validate the rebuilt subject TOC artifact awaiting review."""
+        toc_artifact = read_json(self.root / 'toc.json', None)
+        entries = toc_artifact.get('toc') if isinstance(toc_artifact, dict) else None
+        if not isinstance(entries, list) or not entries:
+            raise ValueError('No prepared TOC artifact at ' + str(self.root / 'toc.json'))
+        return entries
+
+    def _prepared_toc_sha(self, entries: List[Dict[str, Any]]) -> str:
+        return hashlib.sha256(
+            json.dumps(entries, sort_keys=True, ensure_ascii=False).encode('utf-8')
+        ).hexdigest()
+
+    def _toc_rejection_path(self, prepared_sha: str) -> Path:
+        return self.root / 'rejected' / (str(prepared_sha) + '.json')
+
+    def prepared_toc_rejection(self, prepared_sha: Optional[str] = None) -> Optional[Dict[str, Any]]:
+        """Read the recorded rejection for a prepared TOC hash, if any."""
+        if not prepared_sha:
+            try:
+                prepared_sha = self._prepared_toc_sha(self._prepared_toc_entries())
+            except ValueError:
+                return None
+        record = read_json(self._toc_rejection_path(prepared_sha), None)
+        return record if isinstance(record, dict) else None
+
+    def reject_prepared_toc(self, rejected_by: str = 'Owner', reject_reason: str = '') -> Dict[str, Any]:
+        """Owner rejection of the rebuilt subject TOC artifact.
+
+        The rejection binds to the exact prepared TOC hash, so the same artifact
+        cannot be accepted afterwards. Nothing is deleted: the artifact and the
+        stated reason stay on disk as evidence.
+        """
+        rejected_by = (rejected_by or '').strip()
+        if not rejected_by:
+            raise ValueError('rejected_by is required')
+        if any(tok in rejected_by.lower() for tok in ('livedriver', 'auto', 'bot', 'agent')):
+            raise ValueError('Automated actor "' + rejected_by + '" cannot reject Step 1 TOC; Owner review required.')
+        reason = (reject_reason or '').strip()
+        if not reason:
+            raise ValueError('reject_reason is required')
+        entries = self._prepared_toc_entries()
+        prepared_sha = self._prepared_toc_sha(entries)
+        record = {
+            'subject_slug': self.subject_slug,
+            'rejected_by': rejected_by,
+            'reject_reason': reason,
+            'rejected_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'prepared_toc_sha256': prepared_sha,
+            'prepared_toc_path': 'runtime/step1/' + str(self.subject_slug or '') + '/toc.json',
+            'node_count': len(entries),
+            'accepted': False,
+        }
+        atomic_json(self._toc_rejection_path(prepared_sha), record)
+        return record
 
     # ========== Stage Reviews: Book Reconciliation (T004-02) ==========
 

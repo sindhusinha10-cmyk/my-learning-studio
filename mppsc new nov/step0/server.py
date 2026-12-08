@@ -3014,7 +3014,7 @@ def build_handler(store):
                     return self.output(200, {'ok': True, 'recovered': recovered})
                 if self.path in ('/api/intake/suggest-subject', '/api/intake/assign'):
                     json_limit = 16777216
-                elif self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports', '/api/step1/prepared-toc/accept'):
+                elif self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports', '/api/step1/prepared-toc/accept', '/api/step1/prepared-toc/reject'):
                     json_limit = 524288
                 else:
                     json_limit = 12000

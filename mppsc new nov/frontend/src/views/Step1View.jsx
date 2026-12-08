@@ -385,8 +385,8 @@ export default function Step1View() {
           text: `TOC rejected by ${actor} (${selectedSubject}): ${rejectReason.trim()}. Revision required before acceptance.`,
         });
       } else {
-        await api.post('/api/step1/toc/reject', { rejected_by: actor, reject_reason: rejectReason.trim() });
-        setBanner({ type: 'ok', text: `TOC rejected by ${actor}: ${rejectReason.trim()}` });
+        setBanner({ type: 'warn', text: 'Select a subject before rejecting the TOC.' });
+        return;
       }
       await load();
     } catch (e) {
