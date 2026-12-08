@@ -81,6 +81,12 @@
 - User-facing publication/deployment, source redistribution and nonfree services require their reserved authorizations. Rejected/working artifacts can be committed as clearly unaccepted drafts without pretending they are releasable.
 - Maintain source-independent approved reader access, a reproducible build/print record, errata/update impact analysis and safe restoration of prior accepted content. Do not mass-rewrite or remove content merely to pass a structural scanner.
 
+### 5.4 One subject in one active execution step
+
+- Only one subject may be in an active execution step at any time. A subject starts step N+1 only after step N has PASS reports for that subject and, where a gate exists, explicit Owner acceptance.
+- Continuous or batched runs across steps require an explicit Owner instruction recorded in the run record.
+- Nothing in this rule authorizes two sessions to run Steps 0-5 on different subjects simultaneously while another subject's Step 1 acceptance is pending.
+
 
 ## Current Owner waiting policy: OWNER-WAIT-5X2-V1
 

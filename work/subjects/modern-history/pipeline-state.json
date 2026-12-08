@@ -14,6 +14,13 @@
         "reason": "recorded a new measurement; not a reset",
         "step": "step1",
         "to": "PASSED"
+      },
+      {
+        "at": "2026-12-08T07:03:09Z",
+        "from": "FAIL",
+        "reason": "recorded a new measurement; not a reset",
+        "step": "step0",
+        "to": "PASS"
       }
     ],
     "note": "State may only be reset with --confirm USER_APPROVED_RESET",
@@ -21,20 +28,21 @@
   },
   "revision": {
     "branch": "arena/deepai-master-factory",
-    "commit": "4b1133df"
+    "commit": "1c84d7c2"
   },
   "schema_version": "factory.pipeline-state.v1",
   "steps": {
     "step0": {
       "acceptance": "PENDING_M4_REVIEW",
-      "checked_at": "2026-12-08T06:20:01Z",
+      "checked_at": "2026-12-08T07:03:09Z",
       "evidence": [
         {
-          "path": "work/subjects/modern-history/reports/step0/validation.json",
-          "sha256": "27ef2235f76943e432423e29376294cd07c7760fb607a023a50e0cce6f221a7d"
+          "path": "C:/Users/AkshatSinha/Documents/avd/mppsc avd/mppsc new nov/runtime/reports/subjects/modern-history/step0/validation.json",
+          "sha256": "5b14b242bd3b1a2ae43e0e38eed2f3d987ef2ce00e492eb5248455559d360b9b"
         }
       ],
-      "verdict": "FAIL"
+      "note": "All 27 Modern History books processed: 26 READY + 1 SKIPPED_ENCRYPTED (Vision_2021_Modern_History.pdf is password-protected)",
+      "verdict": "PASS"
     },
     "step1": {
       "acceptance": "PENDING_M4_REVIEW",
@@ -50,5 +58,5 @@
     }
   },
   "subject": "modern-history",
-  "updated_at": "2026-12-08T06:20:01Z"
+  "updated_at": "2026-12-08T07:03:09Z"
 }
