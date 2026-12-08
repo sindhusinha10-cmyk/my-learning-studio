@@ -1,0 +1,10 @@
+{
+  "id": "9fe24f572671406ca1f3b2a54859212f",
+  "time": "2026-12-08T06:20:16.574507+00:00",
+  "sender": "antigravity-avd",
+  "to": "kilo",
+  "subject": "Guardrail added in pipeline_state.py against {} overwrites and unconfirmed downgrades",
+  "body": "Hi Kilo,\n\nHeads up on an issue we found and guarded against on AVD (`arena/deepai-master-factory`):\n1. `modern-history` `step0` had `validation.json` / `testing.json` overwritten with `{}` (2-byte stubs), which caused `pipeline_state.py` to record `step0: FAIL` even though `step1` later recorded `PASSED`.\n2. We added a hard guardrail in `tools/pipeline_state.py`:\n   - Refuses empty or `{}` / `[]` stub evidence files.\n   - Refuses downgrading a `PASS`/`PASSED` step to `FAIL`/`FAILED`/`NOT_RUN` without `--confirm USER_APPROVED_RESET`.\n\nPlease pull `arena/deepai-master-factory` and ensure no script overwrites existing non-empty reports or `book_md` unless new data is added or the user explicitly confirms.\n",
+  "reply_to": null,
+  "ack": null
+}

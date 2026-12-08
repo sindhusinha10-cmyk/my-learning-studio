@@ -61,7 +61,20 @@ def save(subject, payload):
     return path
 
 
-def record(subject, step, verdict, evidence, note=None):
+def _is_empty_stub(resolved):
+    raw = resolved.read_text(encoding='utf-8', errors='replace').strip()
+    if not raw or raw in ('{}', '[]'):
+        return True
+    try:
+        parsed = json.loads(raw)
+        if parsed == {} or parsed == []:
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def record(subject, step, verdict, evidence, note=None, confirm=None):
     verdict = str(verdict or '').upper()
     if verdict not in VERDICTS:
         raise SystemExit('verdict must be one of: ' + ', '.join(VERDICTS))
@@ -72,6 +85,8 @@ def record(subject, step, verdict, evidence, note=None):
         resolved = path if path.is_absolute() else (ROOT / path)
         if not resolved.is_file():
             raise SystemExit('evidence file does not exist: ' + str(item))
+        if _is_empty_stub(resolved):
+            raise SystemExit('refusing empty/stub evidence file (use --confirm ' + RESET_PHRASE + ' only if resetting): ' + str(item))
         entries.append({'path': str(item).replace('\\', '/'), 'sha256': _sha256_file(resolved)})
     record = {'verdict': verdict, 'checked_at': utc_now(), 'evidence': entries,
               'acceptance': 'PENDING_M4_REVIEW'}
@@ -79,6 +94,8 @@ def record(subject, step, verdict, evidence, note=None):
         record['note'] = str(note)
     previous = (payload.get('steps') or {}).get(step)
     if previous and previous.get('verdict') != verdict:
+        if previous.get('verdict') in ('PASS', 'PASSED') and verdict in ('FAIL', 'FAILED', 'NOT_RUN') and confirm != RESET_PHRASE:
+            raise SystemExit('refusing to downgrade ' + step + ' from ' + str(previous.get('verdict')) + ' to ' + verdict + ' without --confirm ' + RESET_PHRASE)
         payload.setdefault('policy', {}).setdefault('history', []).append(
             {'step': step, 'from': previous.get('verdict'), 'to': verdict, 'at': utc_now(),
              'reason': 'recorded a new measurement; not a reset'})
