@@ -30,7 +30,23 @@ def test_runner_defaults():
     runner = pr.PipelineRunner(subject="modern-history")
     assert runner.subject == "modern-history"
     assert runner.min_score == pr.PIPELINE_MIN_SCORE == 90
+    assert runner.continuous_mode is False
     assert runner.run_id.startswith("run-")
+
+
+def test_run_default_is_single_step_and_recorded(monkeypatch):
+    runner = pr.PipelineRunner(subject="modern-history")
+    for no in range(6):
+        monkeypatch.setattr(
+            runner,
+            "run_step%d" % no,
+            lambda no=no: runner._close_step(no, [{"status": "PASS", "score": 100.0}]),
+        )
+    record = runner.run()
+    assert record["continuous_mode"] is False
+    assert record["status"] == "OWNER_GATE_REQUIRED"
+    assert record["pending_gate"] == "OWNER_GATE_ACCEPT_TOC"
+    assert len(record["steps"]) == 2  # Steps 0 and 1 only, never chained
 
 
 def test_close_step_fails_below_min_score():

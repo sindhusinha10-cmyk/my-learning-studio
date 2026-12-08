@@ -96,7 +96,11 @@ class PipelineRunner:
         self.redo_attempts: Dict[int, int] = {}
         # Global retry counter for continuous mode safety
         self.global_retries = 0
-        self.continuous_mode = True
+        # One subject advances one step per run by default. Batched 0-to-5
+        # chaining is opt-in only: a caller must pass continuous=True (or set
+        # this attribute) under an explicit Owner instruction recorded in the
+        # run record. See AGENTS.md section 5.
+        self.continuous_mode = False
         self.max_redo_attempts = MAX_REDO_ATTEMPTS
         self.max_global_retries = MAX_GLOBAL_RETRIES
         # Pillar validation hooks per step (step_no -> list of pillar names to validate)
@@ -585,7 +589,8 @@ class PipelineRunner:
         Args:
             stop_after_first_fail: Legacy mode - stop at first failure (default True for backward compat)
             continuous: If True, loop Steps 0-5 until all pillars >= 90% with 0 critical/high defects.
-                       If None, uses self.continuous_mode (default True).
+                       If None, uses self.continuous_mode (default False: one step per run).
+                       Only pass True under an explicit Owner instruction recorded in the run record.
         
         Returns:
             Final pipeline record with all steps, pillar scores, and status.
@@ -593,7 +598,7 @@ class PipelineRunner:
         # Determine mode
         if continuous is None:
             continuous = self.continuous_mode
-        
+        self._continuous = bool(continuous)
         # Initialize run tracking
         self._started = _now()
         self.steps = []
@@ -757,6 +762,7 @@ class PipelineRunner:
             "run_id": self.run_id,
             "subject": self.subject,
             "min_score": self.min_score,
+            "continuous_mode": bool(getattr(self, "_continuous", False)),
             "status": getattr(self, "status", "UNKNOWN"),
             "pending_gate": getattr(self, "pending_gate", None),
             "started_at": getattr(self, "_started", _now()),
