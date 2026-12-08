@@ -1,0 +1,8 @@
+{
+  "id": "3e7e1fe28ca149deba09a3cda7a3aab6",
+  "time": "2026-11-27T17:32:17.767966+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "c8af2f6dd09041859e3f79ea148f1634",
+  "input_ref": "Read squad/gate sync at a4d7219b; Owner needs actual app URL and stage1..3 results/review views, requested in R2-071"
+}

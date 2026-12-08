@@ -1,0 +1,2019 @@
+{
+  "version": "1.0",
+  "scope": "Complete Modern History book, final topic count pending inspected scope reconciliation",
+  "status": "PROPOSED_WORK_BREAKDOWN_NOT_CANONICAL_TASK_POOL",
+  "activity_count": 128,
+  "not_claimed": [
+    "actual agent starts",
+    "accepted architecture",
+    "whole-book source inspection",
+    "completed research",
+    "independent acceptance",
+    "deployment"
+  ],
+  "activities": [
+    {
+      "id": "MH-01-01",
+      "stage": "01",
+      "activity": "Recover Owner decisions",
+      "subactivities": [
+        "Read old plans, discussions and corrections",
+        "preserve originals",
+        "distinguish accepted decisions, proposals, rejected constraints and unknowns."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "START",
+      "completion_evidence": "Decision ledger with source revisions and conflict dispositions",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-01-02",
+      "stage": "01",
+      "activity": "Define the Modern History boundary",
+      "subactivities": [
+        "Reconcile historical periods, geographical scope and relationship to ancient/medieval/post-independence volumes",
+        "do not call every history file Modern History."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "START",
+      "completion_evidence": "Approved boundary and exclusions with reasons",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-01-03",
+      "stage": "01",
+      "activity": "Reconcile syllabus coverage",
+      "subactivities": [
+        "Inspect official dated MPPSC/UPSC syllabus versions",
+        "map requirements rather than infer coverage from filenames."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "START",
+      "completion_evidence": "Syllabus-to-topic map",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-01-04",
+      "stage": "01",
+      "activity": "Inspect authentic questions",
+      "subactivities": [
+        "Register actual paper/year/question/marks",
+        "distinguish authentic PYQs, adaptations and newly authored practice."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "START",
+      "completion_evidence": "Question register and source locators",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-01-05",
+      "stage": "01",
+      "activity": "Recover full teaching requirements",
+      "subactivities": [
+        "Retain prerequisites, causal explanations, factual depth, regional voices, visual teaching, revision and examination companion needs."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "START",
+      "completion_evidence": "Requirements-to-deliverable matrix",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-01-06",
+      "stage": "01",
+      "activity": "Set language and publication needs",
+      "subactivities": [
+        "Record reader languages, glossary/transliteration policy, offline/print expectations and dated current-affairs cutoff."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "START",
+      "completion_evidence": "Scope decisions or explicit pending fields",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-01-07",
+      "stage": "01",
+      "activity": "Reconcile prior architecture plans",
+      "subactivities": [
+        "Compare R2-049, R2-053, R2-054 and Chief/Claude/Kimi records",
+        "preserve useful requirements and flag conflicts."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "START",
+      "completion_evidence": "One linked governing index, not another competing architecture",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-01-08",
+      "stage": "01",
+      "activity": "Approve scope without concealing gaps",
+      "subactivities": [
+        "Obtain designated decision",
+        "create a change route for later discovered omissions."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "START",
+      "completion_evidence": "Versioned scope baseline and change log",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-02-01",
+      "stage": "02",
+      "activity": "Confirm unique sessions",
+      "subactivities": [
+        "Obtain actual session identity, route, assigned branch and HEAD",
+        "distinguish aliases and children from independent agents."
+      ],
+      "proposed_owner": "Chief",
+      "entry_dependency": "01 scope draft",
+      "completion_evidence": "Attributable roster with UNKNOWN fields preserved",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-02-02",
+      "stage": "02",
+      "activity": "Confirm existing commitments",
+      "subactivities": [
+        "Read canonical claims and inboxes",
+        "preserve current owners",
+        "reconcile duplicate or conflicting assignments."
+      ],
+      "proposed_owner": "Chief",
+      "entry_dependency": "01 scope draft",
+      "completion_evidence": "Conflict-free assignment proposal",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-02-03",
+      "stage": "02",
+      "activity": "Resolve missing routes",
+      "subactivities": [
+        "Confirm actual Researcher1 and Implementor1 routes through Chief",
+        "do not invent unsupported actors."
+      ],
+      "proposed_owner": "Chief",
+      "entry_dependency": "01 scope draft",
+      "completion_evidence": "Receiver-confirmed route records",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-02-04",
+      "stage": "02",
+      "activity": "Probe genuine capabilities",
+      "subactivities": [
+        "Verify file/source/browser/AT/print/tool access with bounded checks",
+        "retain unsupported features as unavailable."
+      ],
+      "proposed_owner": "Chief",
+      "entry_dependency": "01 scope draft",
+      "completion_evidence": "Capability returns and limits",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-02-05",
+      "stage": "02",
+      "activity": "Verify free model operation",
+      "subactivities": [
+        "Check actual model ID, permitted route and cost boundary",
+        "no paid fallback, secret discovery or invented concurrency."
+      ],
+      "proposed_owner": "Chief",
+      "entry_dependency": "01 scope draft",
+      "completion_evidence": "Admitted-free capability record",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-02-06",
+      "stage": "02",
+      "activity": "Create branch-scoped agent packets",
+      "subactivities": [
+        "Give each worker inputs, permitted writes, dependencies, next action, reviewer and reporting instructions",
+        "publish on respective assigned branches through actual receivers."
+      ],
+      "proposed_owner": "Chief",
+      "entry_dependency": "01 scope draft",
+      "completion_evidence": "Packet index and adoption revisions",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-02-07",
+      "stage": "02",
+      "activity": "Assign independent reviewers",
+      "subactivities": [
+        "Both researchers validate meaningful checkpoints",
+        "cover researcher-authored work with actual non-author review."
+      ],
+      "proposed_owner": "Chief",
+      "entry_dependency": "01 scope draft",
+      "completion_evidence": "Reviewer matrix with conflicts and pending coverage",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-02-08",
+      "stage": "02",
+      "activity": "Exercise resume and escalation",
+      "subactivities": [
+        "Use existing mail/supervisor and authorized manual resume paths",
+        "test checkpoint recovery without claiming always-on sessions."
+      ],
+      "proposed_owner": "Chief",
+      "entry_dependency": "01 scope draft",
+      "completion_evidence": "Actual recovery test or NOT_RUN",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-03-01",
+      "stage": "03",
+      "activity": "Inventory manuscripts",
+      "subactivities": [
+        "List chapters, partial drafts, appendices, revision companions and existing acceptance states."
+      ],
+      "proposed_owner": "R1, R2, Implementor1 on separate inventories",
+      "entry_dependency": "01 draft; 02 ownership",
+      "completion_evidence": "Path/revision inventory with inspected versus uninspected status",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-03-02",
+      "stage": "03",
+      "activity": "Inventory source books",
+      "subactivities": [
+        "Register titles, authors, editions, formats, hashes and available page ranges without uploading restricted books."
+      ],
+      "proposed_owner": "R1, R2, Implementor1 on separate inventories",
+      "entry_dependency": "01 draft; 02 ownership",
+      "completion_evidence": "Source register",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-03-03",
+      "stage": "03",
+      "activity": "Inventory research",
+      "subactivities": [
+        "Locate legal/history/regional/current-affairs dossiers and claim/source registers",
+        "identify duplicated or incompatible evidence."
+      ],
+      "proposed_owner": "R1, R2, Implementor1 on separate inventories",
+      "entry_dependency": "01 draft; 02 ownership",
+      "completion_evidence": "Research reuse map",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-03-04",
+      "stage": "03",
+      "activity": "Inventory assets",
+      "subactivities": [
+        "Locate SVGs, rasters, maps, captions, text twins, prompts and licences",
+        "keep originals."
+      ],
+      "proposed_owner": "R1, R2, Implementor1 on separate inventories",
+      "entry_dependency": "01 draft; 02 ownership",
+      "completion_evidence": "Asset provenance register",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-03-05",
+      "stage": "03",
+      "activity": "Inventory code and tests",
+      "subactivities": [
+        "Locate reader, Studio, orchestration, schemas, mail, claims, backup and build implementations."
+      ],
+      "proposed_owner": "R1, R2, Implementor1 on separate inventories",
+      "entry_dependency": "01 draft; 02 ownership",
+      "completion_evidence": "Implementation map",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-03-06",
+      "stage": "03",
+      "activity": "Inspect representative material then full required scope",
+      "subactivities": [
+        "Use samples only to prioritize",
+        "actually inspect every required region before claiming coverage."
+      ],
+      "proposed_owner": "R1, R2, Implementor1 on separate inventories",
+      "entry_dependency": "01 draft; 02 ownership",
+      "completion_evidence": "Inspection ledger and unread/unreadable queue",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-03-07",
+      "stage": "03",
+      "activity": "Classify reuse",
+      "subactivities": [
+        "Mark KEEP, REPAIR, RESEARCH, REDESIGN or ARCHIVED for inspected items with evidence-based reasons."
+      ],
+      "proposed_owner": "R1, R2, Implementor1 on separate inventories",
+      "entry_dependency": "01 draft; 02 ownership",
+      "completion_evidence": "Reuse dispositions, not automatic mass rewriting",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-03-08",
+      "stage": "03",
+      "activity": "Plan migration and preservation",
+      "subactivities": [
+        "Preserve historical versions, evidence and accepted outputs",
+        "no destructive cleanup to make a build pass."
+      ],
+      "proposed_owner": "R1, R2, Implementor1 on separate inventories",
+      "entry_dependency": "01 draft; 02 ownership",
+      "completion_evidence": "Reviewed migration and rollback plan",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-04-01",
+      "stage": "04",
+      "activity": "Map book contents",
+      "subactivities": [
+        "Create chapter/topic/subtopic relationships and learning scope from inspected corpus, not arbitrary chapter counts."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "01 boundary; 03 inventory",
+      "completion_evidence": "Versioned book manifest",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-04-02",
+      "stage": "04",
+      "activity": "Map sources across topics",
+      "subactivities": [
+        "Record which source sections support each topic and which relevant material has no destination."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "01 boundary; 03 inventory",
+      "completion_evidence": "Forward and reverse source-topic map",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-04-03",
+      "stage": "04",
+      "activity": "Map conceptual prerequisites",
+      "subactivities": [
+        "Identify chronology, concepts, institutions and geography needed before each explanation."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "01 boundary; 03 inventory",
+      "completion_evidence": "Dependency graph without artificial serial barriers",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-04-04",
+      "stage": "04",
+      "activity": "Map regional coverage",
+      "subactivities": [
+        "Allocate supported MP/Central India connections and record historical versus present boundaries."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "01 boundary; 03 inventory",
+      "completion_evidence": "Regional research map",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-04-05",
+      "stage": "04",
+      "activity": "Estimate work from evidence",
+      "subactivities": [
+        "Identify unread pages, disputed claims, missing explanations and asset defects",
+        "do not impose word/page quotas."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "01 boundary; 03 inventory",
+      "completion_evidence": "Evidence-based workload estimates",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-04-06",
+      "stage": "04",
+      "activity": "Reconcile canonical tasks",
+      "subactivities": [
+        "Map these work-breakdown IDs into existing legitimate stories and claims",
+        "close duplicates by recorded disposition."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "01 boundary; 03 inventory",
+      "completion_evidence": "Single authoritative backlog mapping",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-04-07",
+      "stage": "04",
+      "activity": "Schedule parallel lanes",
+      "subactivities": [
+        "Separate source regions, chapters and asset files",
+        "one writer per shared artifact",
+        "respect actual capacity."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "01 boundary; 03 inventory",
+      "completion_evidence": "Eligible work matrix",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-04-08",
+      "stage": "04",
+      "activity": "Validate whole-book readiness",
+      "subactivities": [
+        "Both researchers challenge omissions and scope drift",
+        "Chief records designated decisions."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "01 boundary; 03 inventory",
+      "completion_evidence": "Scope review returns and unresolved dependency list",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-05-01",
+      "stage": "05",
+      "activity": "Specify existing-to-required delta",
+      "subactivities": [
+        "Compare working components with required evidence, handoff and review contracts",
+        "reuse existing transport and services."
+      ],
+      "proposed_owner": "Implementor1 with Chief",
+      "entry_dependency": "02 route; 03 implementation map",
+      "completion_evidence": "Architecture gap map",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-05-02",
+      "stage": "05",
+      "activity": "Map checkpoint and phase contracts",
+      "subactivities": [
+        "Keep the six book checkpoints distinct from internal work stages and existing 21-phase records",
+        "reconcile exact mappings."
+      ],
+      "proposed_owner": "Implementor1 with Chief",
+      "entry_dependency": "02 route; 03 implementation map",
+      "completion_evidence": "Approved mapping without replacement claims",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-05-03",
+      "stage": "05",
+      "activity": "Define artifact identities",
+      "subactivities": [
+        "Separate source bytes, extracted claims, research, consolidated data, design, assets, assembly and release identities."
+      ],
+      "proposed_owner": "Implementor1 with Chief",
+      "entry_dependency": "02 route; 03 implementation map",
+      "completion_evidence": "Version/hash and provenance contracts",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-05-04",
+      "stage": "05",
+      "activity": "Define state and review gates",
+      "subactivities": [
+        "Represent pending, running, blocked, submitted, changes-required and accepted honestly",
+        "invalidate affected approvals on change."
+      ],
+      "proposed_owner": "Implementor1 with Chief",
+      "entry_dependency": "02 route; 03 implementation map",
+      "completion_evidence": "Testable transitions",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-05-05",
+      "stage": "05",
+      "activity": "Connect the pipeline",
+      "subactivities": [
+        "Implement missing source-to-data-to-design-to-static-output handoffs in existing architecture."
+      ],
+      "proposed_owner": "Implementor1 with Chief",
+      "entry_dependency": "02 route; 03 implementation map",
+      "completion_evidence": "Working code and reproducible commands",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-05-06",
+      "stage": "05",
+      "activity": "Expose truthful progress",
+      "subactivities": [
+        "Show actual chapters/topics, evidence, findings, claims and logs",
+        "no static green dashboard standing in for work."
+      ],
+      "proposed_owner": "Implementor1 with Chief",
+      "entry_dependency": "02 route; 03 implementation map",
+      "completion_evidence": "Source-linked progress view",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-05-07",
+      "stage": "05",
+      "activity": "Implement fail-closed integrity tests",
+      "subactivities": [
+        "Test missing/stale inputs, wrong-topic matches, self-review, duplicate claims, corrupt backups and prohibited templates."
+      ],
+      "proposed_owner": "Implementor1 with Chief",
+      "entry_dependency": "02 route; 03 implementation map",
+      "completion_evidence": "Positive/negative tests with limits",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-05-08",
+      "stage": "05",
+      "activity": "Run independent integration review",
+      "subactivities": [
+        "Auditor3 tests code and recovery",
+        "researchers check that automation preserves substantive requirements."
+      ],
+      "proposed_owner": "Implementor1 with Chief",
+      "entry_dependency": "02 route; 03 implementation map",
+      "completion_evidence": "Independent technical and scope findings",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-06-01",
+      "stage": "06",
+      "activity": "Verify source access and rights",
+      "subactivities": [
+        "Inspect source identity and lawful access",
+        "record disclosure restrictions and OCR limits."
+      ],
+      "proposed_owner": "DeepAI evidence worker with R1 source support",
+      "entry_dependency": "04 manifest; 02 actual worker",
+      "completion_evidence": "Registered permitted source slices",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-06-02",
+      "stage": "06",
+      "activity": "Inspect contents and true pages",
+      "subactivities": [
+        "Record printed labels and PDF indices separately",
+        "never calculate assumed page offsets."
+      ],
+      "proposed_owner": "DeepAI evidence worker with R1 source support",
+      "entry_dependency": "04 manifest; 02 actual worker",
+      "completion_evidence": "Verified page map",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-06-03",
+      "stage": "06",
+      "activity": "Extract bounded relevant regions",
+      "subactivities": [
+        "Read relevant text/tables/footnotes/captions across all selected sources using versioned bounded slices."
+      ],
+      "proposed_owner": "DeepAI evidence worker with R1 source support",
+      "entry_dependency": "04 manifest; 02 actual worker",
+      "completion_evidence": "Claim-level extraction with source locators",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-06-04",
+      "stage": "06",
+      "activity": "Validate difficult extraction",
+      "subactivities": [
+        "Compare scans for dates, names, negation, tables, maps and OCR errors",
+        "seek second method when needed."
+      ],
+      "proposed_owner": "DeepAI evidence worker with R1 source support",
+      "entry_dependency": "04 manifest; 02 actual worker",
+      "completion_evidence": "Corrections and unreadable-source flags",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-06-05",
+      "stage": "06",
+      "activity": "Preserve factual qualifications",
+      "subactivities": [
+        "Keep exceptions, disputed interpretations, uncertainty and institutional distinctions with the claims."
+      ],
+      "proposed_owner": "DeepAI evidence worker with R1 source support",
+      "entry_dependency": "04 manifest; 02 actual worker",
+      "completion_evidence": "Qualified claim records",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-06-06",
+      "stage": "06",
+      "activity": "Reconcile duplicate claims",
+      "subactivities": [
+        "Link corroborating sources without erasing differing chronology, interpretation or scope."
+      ],
+      "proposed_owner": "DeepAI evidence worker with R1 source support",
+      "entry_dependency": "04 manifest; 02 actual worker",
+      "completion_evidence": "Deduplicated records with original provenance",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-06-07",
+      "stage": "06",
+      "activity": "Freeze Our Data backup",
+      "subactivities": [
+        "Create a versioned immutable baseline and independently exercise restoration",
+        "record digest and restored equality."
+      ],
+      "proposed_owner": "DeepAI evidence worker with R1 source support",
+      "entry_dependency": "04 manifest; 02 actual worker",
+      "completion_evidence": "Backup and actual restore evidence",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-06-08",
+      "stage": "06",
+      "activity": "Independent extraction check",
+      "subactivities": [
+        "Non-author verifies declared scope and actual source fidelity",
+        "missing required regions remain blocked."
+      ],
+      "proposed_owner": "DeepAI evidence worker with R1 source support",
+      "entry_dependency": "04 manifest; 02 actual worker",
+      "completion_evidence": "Source review and repaired extraction",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-07-01",
+      "stage": "07",
+      "activity": "Generate research questions",
+      "subactivities": [
+        "Identify missing facts, context, prerequisites, explanation needs and uncertainty rather than merely seeking more URLs."
+      ],
+      "proposed_owner": "R1 or actual distinct DeepAI research workers",
+      "entry_dependency": "06 scoped extraction",
+      "completion_evidence": "Prioritized gap register",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-07-02",
+      "stage": "07",
+      "activity": "Research institutions and law",
+      "subactivities": [
+        "Use original legal texts and judgments where claims require them",
+        "preserve temporal scope and exact operative qualifications."
+      ],
+      "proposed_owner": "R1 or actual distinct DeepAI research workers",
+      "entry_dependency": "06 scoped extraction",
+      "completion_evidence": "Verified institutional/legal findings",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-07-03",
+      "stage": "07",
+      "activity": "Research chronology and causation",
+      "subactivities": [
+        "Distinguish sequence, contributing causes, interpretation and contested explanations."
+      ],
+      "proposed_owner": "R1 or actual distinct DeepAI research workers",
+      "entry_dependency": "06 scoped extraction",
+      "completion_evidence": "Supported causal/chronological records",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-07-04",
+      "stage": "07",
+      "activity": "Research local and subaltern experience",
+      "subactivities": [
+        "Inspect relevant MP/Central India, women, Adivasi, Dalit, peasant, labour and everyday-life evidence without invented balancing anecdotes."
+      ],
+      "proposed_owner": "R1 or actual distinct DeepAI research workers",
+      "entry_dependency": "06 scoped extraction",
+      "completion_evidence": "Scoped regional/social findings and limitations",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-07-05",
+      "stage": "07",
+      "activity": "Research economy and society",
+      "subactivities": [
+        "Investigate revenue, land, forests, production, trade, education, reform and cultural change where the topic requires."
+      ],
+      "proposed_owner": "R1 or actual distinct DeepAI research workers",
+      "entry_dependency": "06 scoped extraction",
+      "completion_evidence": "Source-backed context additions",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-07-06",
+      "stage": "07",
+      "activity": "Research dated contemporary connections",
+      "subactivities": [
+        "Include relevant commemorations, discoveries or current debates with dates",
+        "do not pad history with unrelated current affairs."
+      ],
+      "proposed_owner": "R1 or actual distinct DeepAI research workers",
+      "entry_dependency": "06 scoped extraction",
+      "completion_evidence": "Dated additions and update triggers",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-07-07",
+      "stage": "07",
+      "activity": "Reconcile bias and conflict",
+      "subactivities": [
+        "Compare primary and academic accounts, author context and contested readings",
+        "do not replace evidence with model consensus."
+      ],
+      "proposed_owner": "R1 or actual distinct DeepAI research workers",
+      "entry_dependency": "06 scoped extraction",
+      "completion_evidence": "Conflict register and justified dispositions",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-07-08",
+      "stage": "07",
+      "activity": "Independently verify research",
+      "subactivities": [
+        "Check consequential additions, citation accuracy and rights",
+        "researcher-authored claims get non-author review."
+      ],
+      "proposed_owner": "R1 or actual distinct DeepAI research workers",
+      "entry_dependency": "06 scoped extraction",
+      "completion_evidence": "Verified additions or explicit unresolved gaps",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-08-01",
+      "stage": "08",
+      "activity": "Merge extracted and researched facts",
+      "subactivities": [
+        "Retain claim IDs and evidence",
+        "no shortening that silently deletes names, dates or qualifications."
+      ],
+      "proposed_owner": "Designated single data writer with independent researchers",
+      "entry_dependency": "06 accepted scope; 07 required findings",
+      "completion_evidence": "Consolidated topic records",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-08-02",
+      "stage": "08",
+      "activity": "Forward-check required claims",
+      "subactivities": [
+        "Map every required upstream fact to a consolidated record or explicit approved disposition."
+      ],
+      "proposed_owner": "Designated single data writer with independent researchers",
+      "entry_dependency": "06 accepted scope; 07 required findings",
+      "completion_evidence": "Coverage ledger",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-08-03",
+      "stage": "08",
+      "activity": "Reverse-check additions",
+      "subactivities": [
+        "Require evidence for every new claim, date, institutional rule and causal assertion."
+      ],
+      "proposed_owner": "Designated single data writer with independent researchers",
+      "entry_dependency": "06 accepted scope; 07 required findings",
+      "completion_evidence": "Unsupported-claim findings",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-08-04",
+      "stage": "08",
+      "activity": "Resolve material gaps",
+      "subactivities": [
+        "Repair missing essentials or obtain explicit scope/uncertainty disposition",
+        "do not hide blocked claims under confidence labels."
+      ],
+      "proposed_owner": "Designated single data writer with independent researchers",
+      "entry_dependency": "06 accepted scope; 07 required findings",
+      "completion_evidence": "Gap closure and decisions",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-08-05",
+      "stage": "08",
+      "activity": "Check cross-topic consistency",
+      "subactivities": [
+        "Reconcile dates, names, terminology and references with other chapters while preserving legitimate disagreements."
+      ],
+      "proposed_owner": "Designated single data writer with independent researchers",
+      "entry_dependency": "06 accepted scope; 07 required findings",
+      "completion_evidence": "Consistency findings",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-08-06",
+      "stage": "08",
+      "activity": "Freeze Complete Data backup",
+      "subactivities": [
+        "Version and hash exact consolidated scope",
+        "verify independent restore and integrity."
+      ],
+      "proposed_owner": "Designated single data writer with independent researchers",
+      "entry_dependency": "06 accepted scope; 07 required findings",
+      "completion_evidence": "Restorable complete baseline",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-08-07",
+      "stage": "08",
+      "activity": "Dual researcher validation",
+      "subactivities": [
+        "Both researchers inspect actual scope and consequential claims",
+        "record independent coverage and conflicts."
+      ],
+      "proposed_owner": "Designated single data writer with independent researchers",
+      "entry_dependency": "06 accepted scope; 07 required findings",
+      "completion_evidence": "Hash-bound verdicts, not authored ACKs",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-08-08",
+      "stage": "08",
+      "activity": "Authorize teaching input",
+      "subactivities": [
+        "Chief/designated authority permits the exact eligible data into design",
+        "book-level intake requirements cannot be bypassed by a pilot."
+      ],
+      "proposed_owner": "Designated single data writer with independent researchers",
+      "entry_dependency": "06 accepted scope; 07 required findings",
+      "completion_evidence": "Input approval and limitations",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-09-01",
+      "stage": "09",
+      "activity": "Define learner outcomes",
+      "subactivities": [
+        "State what readers should explain, compare, locate and reason about",
+        "identify misconceptions without forced trap categories."
+      ],
+      "proposed_owner": "DeepAI AVD or confirmed designer",
+      "entry_dependency": "08 approved input scope",
+      "completion_evidence": "Observable learning goals",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-09-02",
+      "stage": "09",
+      "activity": "Design prerequisites and entry",
+      "subactivities": [
+        "Explain necessary geography, chronology, concepts and vocabulary before using them."
+      ],
+      "proposed_owner": "DeepAI AVD or confirmed designer",
+      "entry_dependency": "08 approved input scope",
+      "completion_evidence": "Question-led explanation sequence",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-09-03",
+      "stage": "09",
+      "activity": "Design complete teaching",
+      "subactivities": [
+        "Write enough explanation under actual headings/subheadings to establish mechanisms, causes, consequences and qualifications."
+      ],
+      "proposed_owner": "DeepAI AVD or confirmed designer",
+      "entry_dependency": "08 approved input scope",
+      "completion_evidence": "Explained blueprint, not just contents",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-09-04",
+      "stage": "09",
+      "activity": "Choose natural representations",
+      "subactivities": [
+        "Select prose, map, timeline, comparison, diagram or sourced historical image by explanatory value",
+        "no universal format."
+      ],
+      "proposed_owner": "DeepAI AVD or confirmed designer",
+      "entry_dependency": "08 approved input scope",
+      "completion_evidence": "Representation rationale and alternatives",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-09-05",
+      "stage": "09",
+      "activity": "Specify meaningful visual content",
+      "subactivities": [
+        "Define labels, arrows, chronology, scale, geography, factual constraints, caption and equivalent text."
+      ],
+      "proposed_owner": "DeepAI AVD or confirmed designer",
+      "entry_dependency": "08 approved input scope",
+      "completion_evidence": "Claim-linked visual briefs",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-09-06",
+      "stage": "09",
+      "activity": "Specify image prompts where authorized",
+      "subactivities": [
+        "Use self-contained prompts, source/rights constraints and intended SVG composition",
+        "at most 20 individual prompts per batch, not a scene quota."
+      ],
+      "proposed_owner": "DeepAI AVD or confirmed designer",
+      "entry_dependency": "08 approved input scope",
+      "completion_evidence": "Reviewable image briefs, no generation claim",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-09-07",
+      "stage": "09",
+      "activity": "Design revision and exam companion",
+      "subactivities": [
+        "Create useful recap and verified practice separately",
+        "no generic mark bands or forced page counts",
+        "preserve essential qualifications in main teaching."
+      ],
+      "proposed_owner": "DeepAI AVD or confirmed designer",
+      "entry_dependency": "08 approved input scope",
+      "completion_evidence": "Companion design and traceable practice",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-09-08",
+      "stage": "09",
+      "activity": "Independent blueprint challenge",
+      "subactivities": [
+        "Compare with Complete Data backup and goals",
+        "obtain actual source, teaching and required architect/Owner decisions."
+      ],
+      "proposed_owner": "DeepAI AVD or confirmed designer",
+      "entry_dependency": "08 approved input scope",
+      "completion_evidence": "Reviewed blueprint and closed material defects",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-10-01",
+      "stage": "10",
+      "activity": "Inspect existing asset suitability",
+      "subactivities": [
+        "Check authenticity, meaning, legibility, rights and compatibility",
+        "reuse good assets rather than regenerate by default."
+      ],
+      "proposed_owner": "Confirmed visual producer; Implementor1 for integration",
+      "entry_dependency": "09 approved briefs; actual generation permission",
+      "completion_evidence": "Reuse/repair/replace decisions",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-10-02",
+      "stage": "10",
+      "activity": "Acquire permitted historical images",
+      "subactivities": [
+        "Register original source, creator/date where known, licence and caption accuracy",
+        "generated imagery is not historical evidence."
+      ],
+      "proposed_owner": "Confirmed visual producer; Implementor1 for integration",
+      "entry_dependency": "09 approved briefs; actual generation permission",
+      "completion_evidence": "Rights-cleared asset record",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-10-03",
+      "stage": "10",
+      "activity": "Produce explanatory SVGs",
+      "subactivities": [
+        "Use accurate geography/relationships, responsive viewBox and self-contained assets",
+        "avoid decorative misleading arrows."
+      ],
+      "proposed_owner": "Confirmed visual producer; Implementor1 for integration",
+      "entry_dependency": "09 approved briefs; actual generation permission",
+      "completion_evidence": "Actual SVG output",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-10-04",
+      "stage": "10",
+      "activity": "Produce authorized imagery",
+      "subactivities": [
+        "Execute only approved real image jobs",
+        "no assumed free provider or fictional generation return."
+      ],
+      "proposed_owner": "Confirmed visual producer; Implementor1 for integration",
+      "entry_dependency": "09 approved briefs; actual generation permission",
+      "completion_evidence": "Actual output and generation/provenance record",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-10-05",
+      "stage": "10",
+      "activity": "Compose raster and SVG where needed",
+      "subactivities": [
+        "Preserve explanatory context and captions",
+        "pure diagrams need no raster",
+        "SVG wrappers alone are not teaching."
+      ],
+      "proposed_owner": "Confirmed visual producer; Implementor1 for integration",
+      "entry_dependency": "09 approved briefs; actual generation permission",
+      "completion_evidence": "Reviewed compositions",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-10-06",
+      "stage": "10",
+      "activity": "Create equivalent text",
+      "subactivities": [
+        "Convey substantive relationships and qualifications in accessible prose or tables suited to the visual."
+      ],
+      "proposed_owner": "Confirmed visual producer; Implementor1 for integration",
+      "entry_dependency": "09 approved briefs; actual generation permission",
+      "completion_evidence": "Meaning-equivalent text twin",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-10-07",
+      "stage": "10",
+      "activity": "Review factual meaning and rendering",
+      "subactivities": [
+        "Non-author checks labels, dates, geography, stereotypes, visual hierarchy and narrow/large/monochrome views."
+      ],
+      "proposed_owner": "Confirmed visual producer; Implementor1 for integration",
+      "entry_dependency": "09 approved briefs; actual generation permission",
+      "completion_evidence": "Source and visual findings with actual tests",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-10-08",
+      "stage": "10",
+      "activity": "Approve assets by exact version",
+      "subactivities": [
+        "Repair, retest and register approved bytes",
+        "changed assets invalidate affected approval."
+      ],
+      "proposed_owner": "Confirmed visual producer; Implementor1 for integration",
+      "entry_dependency": "09 approved briefs; actual generation permission",
+      "completion_evidence": "Asset manifest and independent decision",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-11-01",
+      "stage": "11",
+      "activity": "Write natural teaching prose",
+      "subactivities": [
+        "Use clear transitions, supported history and adequate depth",
+        "no invented dialogue/motives or formulaic phase/Exam Trap blocks."
+      ],
+      "proposed_owner": "Designated author and Implementor1 on separate files",
+      "entry_dependency": "09 approved design; 10 needed assets",
+      "completion_evidence": "Complete chapter draft",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-11-02",
+      "stage": "11",
+      "activity": "Integrate main qualifications",
+      "subactivities": [
+        "Keep conditions, exceptions and uncertainty where readers need them, not only in footnotes or recap."
+      ],
+      "proposed_owner": "Designated author and Implementor1 on separate files",
+      "entry_dependency": "09 approved design; 10 needed assets",
+      "completion_evidence": "Claim-to-passage mapping",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-11-03",
+      "stage": "11",
+      "activity": "Integrate reviewed figures",
+      "subactivities": [
+        "Place each asset where it explains the text, with caption, equivalent content and source access."
+      ],
+      "proposed_owner": "Designated author and Implementor1 on separate files",
+      "entry_dependency": "09 approved design; 10 needed assets",
+      "completion_evidence": "Assembled meaning-preserving figures",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-11-04",
+      "stage": "11",
+      "activity": "Integrate navigation and references",
+      "subactivities": [
+        "Use semantic headings, working chapter links, glossary and cross-references with stable identifiers."
+      ],
+      "proposed_owner": "Designated author and Implementor1 on separate files",
+      "entry_dependency": "09 approved design; 10 needed assets",
+      "completion_evidence": "Navigable static chapter",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-11-05",
+      "stage": "11",
+      "activity": "Integrate revision and practice",
+      "subactivities": [
+        "Keep companions distinct from full explanation and label authentic/adapted/new questions honestly."
+      ],
+      "proposed_owner": "Designated author and Implementor1 on separate files",
+      "entry_dependency": "09 approved design; 10 needed assets",
+      "completion_evidence": "Reviewed companion material",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-11-06",
+      "stage": "11",
+      "activity": "Remove production chatter from learner copy",
+      "subactivities": [
+        "Keep provenance accessible but separate repair narration, repeated PDF caveats and agent logs from teaching."
+      ],
+      "proposed_owner": "Designated author and Implementor1 on separate files",
+      "entry_dependency": "09 approved design; 10 needed assets",
+      "completion_evidence": "Clean reader surface with audit traceability",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-11-07",
+      "stage": "11",
+      "activity": "Build offline and print surfaces",
+      "subactivities": [
+        "Keep teaching complete without JavaScript",
+        "bundle permitted assets and print-safe layout."
+      ],
+      "proposed_owner": "Designated author and Implementor1 on separate files",
+      "entry_dependency": "09 approved design; 10 needed assets",
+      "completion_evidence": "Reproducible static package and proof candidate",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-11-08",
+      "stage": "11",
+      "activity": "Submit exact assembly",
+      "subactivities": [
+        "Freeze input/design/asset/output revisions and report executed tests, open issues and review requests."
+      ],
+      "proposed_owner": "Designated author and Implementor1 on separate files",
+      "entry_dependency": "09 approved design; 10 needed assets",
+      "completion_evidence": "Review packet with hashes",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-12-01",
+      "stage": "12",
+      "activity": "Run omission audit",
+      "subactivities": [
+        "Compare required claims and qualifications with actual passages/figures against upstream extraction and complete backup."
+      ],
+      "proposed_owner": "R1/R2 plus actual non-author teaching reviewer and Auditor3",
+      "entry_dependency": "11 exact assembly and baselines",
+      "completion_evidence": "Forward coverage findings",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-12-02",
+      "stage": "12",
+      "activity": "Run unsupported-meaning audit",
+      "subactivities": [
+        "Reverse-check prose, visual arrows, examples and summaries",
+        "detect causal invention and distorted compression."
+      ],
+      "proposed_owner": "R1/R2 plus actual non-author teaching reviewer and Auditor3",
+      "entry_dependency": "11 exact assembly and baselines",
+      "completion_evidence": "Reverse evidence findings",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-12-03",
+      "stage": "12",
+      "activity": "Run teaching challenge",
+      "subactivities": [
+        "Test explanations, prerequisites, chronology, comparisons and transfer questions",
+        "distinguish AI simulation from real learner feedback."
+      ],
+      "proposed_owner": "R1/R2 plus actual non-author teaching reviewer and Auditor3",
+      "entry_dependency": "11 exact assembly and baselines",
+      "completion_evidence": "Teaching findings and honest learner-test limits",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-12-04",
+      "stage": "12",
+      "activity": "Run regional and bias review",
+      "subactivities": [
+        "Check supported MP scope, non-elite agency, geography and differing interpretations without token additions."
+      ],
+      "proposed_owner": "R1/R2 plus actual non-author teaching reviewer and Auditor3",
+      "entry_dependency": "11 exact assembly and baselines",
+      "completion_evidence": "Regional/bias findings",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-12-05",
+      "stage": "12",
+      "activity": "Run technical and accessibility review",
+      "subactivities": [
+        "Test links, semantic structure, keyboard behavior where applicable, SVG/text equivalence, overflow and no-JavaScript access."
+      ],
+      "proposed_owner": "R1/R2 plus actual non-author teaching reviewer and Auditor3",
+      "entry_dependency": "11 exact assembly and baselines",
+      "completion_evidence": "Actual tool/browser/AT evidence or NOT_RUN",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-12-06",
+      "stage": "12",
+      "activity": "Run print and offline review",
+      "subactivities": [
+        "Inspect actual PDF/print pages, monochrome readability, clipping, page breaks, images, captions and offline paths."
+      ],
+      "proposed_owner": "R1/R2 plus actual non-author teaching reviewer and Auditor3",
+      "entry_dependency": "11 exact assembly and baselines",
+      "completion_evidence": "Exact print proof findings",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-12-07",
+      "stage": "12",
+      "activity": "Repair and independently retest",
+      "subactivities": [
+        "Return each defect to its responsible writer",
+        "version output and invalidate stale tests",
+        "author cannot accept repair."
+      ],
+      "proposed_owner": "R1/R2 plus actual non-author teaching reviewer and Auditor3",
+      "entry_dependency": "11 exact assembly and baselines",
+      "completion_evidence": "Closed findings or explicit blocking status",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-12-08",
+      "stage": "12",
+      "activity": "Record designated acceptance",
+      "subactivities": [
+        "Obtain both researcher validation returns and required independent decisions for exact revision",
+        "no PASS by averaged score or lint alone."
+      ],
+      "proposed_owner": "R1/R2 plus actual non-author teaching reviewer and Auditor3",
+      "entry_dependency": "11 exact assembly and baselines",
+      "completion_evidence": "Accepted chapter or clearly blocked return",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-13-01",
+      "stage": "13",
+      "activity": "Inspect for better explanations",
+      "subactivities": [
+        "Compare actual learner difficulty and evidence against current presentation",
+        "avoid cosmetic churn."
+      ],
+      "proposed_owner": "Separate available peer, Chief, R1/R2",
+      "entry_dependency": "Any inspected design/output, not bypassing gates",
+      "completion_evidence": "Specific improvement hypotheses",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-13-02",
+      "stage": "13",
+      "activity": "Propose alternatives",
+      "subactivities": [
+        "Offer current-versus-proposed text/visual at the affected heading with rationale and evidence implications."
+      ],
+      "proposed_owner": "Separate available peer, Chief, R1/R2",
+      "entry_dependency": "Any inspected design/output, not bypassing gates",
+      "completion_evidence": "Bounded comparison packet",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-13-03",
+      "stage": "13",
+      "activity": "Preserve original discussion",
+      "subactivities": [
+        "Append analysis and decisions rather than overwriting Owner feedback or rejected work."
+      ],
+      "proposed_owner": "Separate available peer, Chief, R1/R2",
+      "entry_dependency": "Any inspected design/output, not bypassing gates",
+      "completion_evidence": "Traceable feedback history",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-13-04",
+      "stage": "13",
+      "activity": "Request per-heading feedback where needed",
+      "subactivities": [
+        "Ask focused meaningful questions",
+        "do not offload routine agent coordination onto Owner."
+      ],
+      "proposed_owner": "Separate available peer, Chief, R1/R2",
+      "entry_dependency": "Any inspected design/output, not bypassing gates",
+      "completion_evidence": "Actual feedback or PENDING",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-13-05",
+      "stage": "13",
+      "activity": "Evaluate improvement impact",
+      "subactivities": [
+        "Assess factual depth, comprehension, accessibility, source rights and print tradeoffs."
+      ],
+      "proposed_owner": "Separate available peer, Chief, R1/R2",
+      "entry_dependency": "Any inspected design/output, not bypassing gates",
+      "completion_evidence": "Independent recommendation",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-13-06",
+      "stage": "13",
+      "activity": "Adopt through controlled change",
+      "subactivities": [
+        "Apply only authorized changes",
+        "preserve rollback and re-review affected claims/assets."
+      ],
+      "proposed_owner": "Separate available peer, Chief, R1/R2",
+      "entry_dependency": "Any inspected design/output, not bypassing gates",
+      "completion_evidence": "Versioned improvement and retests",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-13-07",
+      "stage": "13",
+      "activity": "Prevent scope drift",
+      "subactivities": [
+        "Researchers check pilot fixation, decorative/image-only work, templating and dashboard substitution",
+        "alert Owner with correction plan."
+      ],
+      "proposed_owner": "Separate available peer, Chief, R1/R2",
+      "entry_dependency": "Any inspected design/output, not bypassing gates",
+      "completion_evidence": "Deviation records and actual alerts",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-13-08",
+      "stage": "13",
+      "activity": "Continue ready successor work",
+      "subactivities": [
+        "Blocked feedback or source issue pauses only dependent work",
+        "take next authorized eligible task."
+      ],
+      "proposed_owner": "Separate available peer, Chief, R1/R2",
+      "entry_dependency": "Any inspected design/output, not bypassing gates",
+      "completion_evidence": "Real successor claim/output, not simulated activity",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-14-01",
+      "stage": "14",
+      "activity": "Verify manifest completeness",
+      "subactivities": [
+        "Account for every required chapter/topic/subtopic, appendix, companion and material gap."
+      ],
+      "proposed_owner": "Chief, R1/R2, Implementor1, Auditor3",
+      "entry_dependency": "Accepted chapter candidates; full approved manifest",
+      "completion_evidence": "Book scope reconciliation",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-14-02",
+      "stage": "14",
+      "activity": "Audit chronology and terminology",
+      "subactivities": [
+        "Compare dates, spellings, transliterations, institutions and territorial labels across chapters."
+      ],
+      "proposed_owner": "Chief, R1/R2, Implementor1, Auditor3",
+      "entry_dependency": "Accepted chapter candidates; full approved manifest",
+      "completion_evidence": "Cross-book consistency repairs",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-14-03",
+      "stage": "14",
+      "activity": "Audit learning progression",
+      "subactivities": [
+        "Check prerequisites, transitions, duplication and missing bridges across the whole book."
+      ],
+      "proposed_owner": "Chief, R1/R2, Implementor1, Auditor3",
+      "entry_dependency": "Accepted chapter candidates; full approved manifest",
+      "completion_evidence": "Book teaching review",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-14-04",
+      "stage": "14",
+      "activity": "Audit source and asset package",
+      "subactivities": [
+        "Verify citations, rights, required attribution, source accessibility and release-safe files."
+      ],
+      "proposed_owner": "Chief, R1/R2, Implementor1, Auditor3",
+      "entry_dependency": "Accepted chapter candidates; full approved manifest",
+      "completion_evidence": "Rights/provenance clearance or blockers",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-14-05",
+      "stage": "14",
+      "activity": "Assemble reader and print book",
+      "subactivities": [
+        "Build contents, navigation, glossary, references, assets and print outputs without introducing teaching dependence on Studio."
+      ],
+      "proposed_owner": "Chief, R1/R2, Implementor1, Auditor3",
+      "entry_dependency": "Accepted chapter candidates; full approved manifest",
+      "completion_evidence": "Full static package and print proof",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-14-06",
+      "stage": "14",
+      "activity": "Run end-to-end regression",
+      "subactivities": [
+        "Use clean build/restore, representative and required complete checks",
+        "record actual environments and NOT_RUN limits."
+      ],
+      "proposed_owner": "Chief, R1/R2, Implementor1, Auditor3",
+      "entry_dependency": "Accepted chapter candidates; full approved manifest",
+      "completion_evidence": "Reproducibility and regression evidence",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-14-07",
+      "stage": "14",
+      "activity": "Perform final independent review",
+      "subactivities": [
+        "Researchers and technical/teaching peers inspect actual full-book revision",
+        "close material defects."
+      ],
+      "proposed_owner": "Chief, R1/R2, Implementor1, Auditor3",
+      "entry_dependency": "Accepted chapter candidates; full approved manifest",
+      "completion_evidence": "Revision-bound final review bundle",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-14-08",
+      "stage": "14",
+      "activity": "Prepare honest release candidate",
+      "subactivities": [
+        "List completed scope, unresolved nonblocking limits, hashes and required approval",
+        "do not equate deployment with acceptance."
+      ],
+      "proposed_owner": "Chief, R1/R2, Implementor1, Auditor3",
+      "entry_dependency": "Accepted chapter candidates; full approved manifest",
+      "completion_evidence": "Release candidate manifest",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-15-01",
+      "stage": "15",
+      "activity": "Obtain release authorization",
+      "subactivities": [
+        "Present exact candidate and limits to designated human authority",
+        "do not infer public deployment permission."
+      ],
+      "proposed_owner": "Chief and authorized release owner",
+      "entry_dependency": "14 accepted candidate; actual release permission",
+      "completion_evidence": "Actual decision",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-15-02",
+      "stage": "15",
+      "activity": "Publish permitted package",
+      "subactivities": [
+        "Deploy or distribute only approved material using authorized environment and costs."
+      ],
+      "proposed_owner": "Chief and authorized release owner",
+      "entry_dependency": "14 accepted candidate; actual release permission",
+      "completion_evidence": "Actual publication record and URL if deployed",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-15-03",
+      "stage": "15",
+      "activity": "Verify deployed reading",
+      "subactivities": [
+        "Test real links, assets, access, download/print behavior and version identity."
+      ],
+      "proposed_owner": "Chief and authorized release owner",
+      "entry_dependency": "14 accepted candidate; actual release permission",
+      "completion_evidence": "Post-publication checks",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-15-04",
+      "stage": "15",
+      "activity": "Freeze release baseline",
+      "subactivities": [
+        "Archive accepted sources metadata, data/design/output hashes, reviews and build environment."
+      ],
+      "proposed_owner": "Chief and authorized release owner",
+      "entry_dependency": "14 accepted candidate; actual release permission",
+      "completion_evidence": "Restorable release baseline",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-15-05",
+      "stage": "15",
+      "activity": "Exercise rollback",
+      "subactivities": [
+        "Restore previous accepted package without deleting history",
+        "document actual recovery or NOT_RUN."
+      ],
+      "proposed_owner": "Chief and authorized release owner",
+      "entry_dependency": "14 accepted candidate; actual release permission",
+      "completion_evidence": "Recovery evidence",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-15-06",
+      "stage": "15",
+      "activity": "Create errata and update ownership",
+      "subactivities": [
+        "Route reader reports and changing scholarship/current facts to named actual maintainers."
+      ],
+      "proposed_owner": "Chief and authorized release owner",
+      "entry_dependency": "14 accepted candidate; actual release permission",
+      "completion_evidence": "Errata/update register",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-15-07",
+      "stage": "15",
+      "activity": "Revalidate updates",
+      "subactivities": [
+        "Trace changed claims through data, design, figures and print",
+        "review exact changed revision."
+      ],
+      "proposed_owner": "Chief and authorized release owner",
+      "entry_dependency": "14 accepted candidate; actual release permission",
+      "completion_evidence": "Impact analysis and independent decision",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-15-08",
+      "stage": "15",
+      "activity": "Close book work honestly",
+      "subactivities": [
+        "Reconcile all canonical tasks, defects, decisions and maintenance handoffs",
+        "never declare full book done from pilot success."
+      ],
+      "proposed_owner": "Chief and authorized release owner",
+      "entry_dependency": "14 accepted candidate; actual release permission",
+      "completion_evidence": "Final scope closure and handover",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-16-01",
+      "stage": "16",
+      "activity": "Check and acknowledge actual mail",
+      "subactivities": [
+        "Read existing inbox",
+        "acknowledge only inspected messages",
+        "preserve sender/recipient/purpose/output."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "All stages",
+      "completion_evidence": "Actual ACK or recorded unread state",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-16-02",
+      "stage": "16",
+      "activity": "Claim only eligible work",
+      "subactivities": [
+        "Validate dependencies, ownership, scope, source access and branch before writes."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "All stages",
+      "completion_evidence": "Canonical claim, not a name in a comment",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-16-03",
+      "stage": "16",
+      "activity": "Publish meaningful progress",
+      "subactivities": [
+        "Report real outputs, hashes, tests, open issues, next step and handoff",
+        "distinguish prepared/published/received/running/accepted."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "All stages",
+      "completion_evidence": "Durable checkpoint records",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-16-04",
+      "stage": "16",
+      "activity": "Validate each AI checkpoint",
+      "subactivities": [
+        "Both researchers check scope, evidence, architecture alignment and completion claims",
+        "cover conflicts of interest."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "All stages",
+      "completion_evidence": "Independent validation matrix",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-16-05",
+      "stage": "16",
+      "activity": "Alert on actual deviation",
+      "subactivities": [
+        "Notify Owner and affected worker with expected versus observed evidence, impact and immediate containment",
+        "do not merely create an alert file."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "All stages",
+      "completion_evidence": "Actual user alert or explicit pending relay",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-16-06",
+      "stage": "16",
+      "activity": "Plan and verify correction",
+      "subactivities": [
+        "Name responsible worker, exact repair, dependencies, independent retest and progression decision."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "All stages",
+      "completion_evidence": "Corrective plan and closure evidence",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-16-07",
+      "stage": "16",
+      "activity": "Respect waits and real availability",
+      "subactivities": [
+        "Use existing reminder/escalation policy",
+        "report stopped sessions, transport failures and unavailable children truthfully."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "All stages",
+      "completion_evidence": "Actual wait/recovery records, not fixture logs",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    },
+    {
+      "id": "MH-16-08",
+      "stage": "16",
+      "activity": "Maintain one queue and branch discipline",
+      "subactivities": [
+        "Publish each agent packet on its own assigned branch through actual adoption",
+        "Chief integrates reviewed work without duplicate pools or foreign-branch writes."
+      ],
+      "proposed_owner": "Chief with R1/R2",
+      "entry_dependency": "All stages",
+      "completion_evidence": "Branch/commit/packet index and reconciled queue",
+      "state": "PLANNED_NOT_EXECUTED",
+      "canonical_task_id": null,
+      "actual_assignee": null,
+      "review": "R1 and R2 checkpoint validation, with actual non-author specialist review and researcher self-review exclusions"
+    }
+  ]
+}

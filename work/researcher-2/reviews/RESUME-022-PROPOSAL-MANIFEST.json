@@ -1,0 +1,20 @@
+{
+  "base_revision": "c5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c",
+  "authoritative_existing": 21,
+  "new_proposals_only": [
+    "R2-022-H16-BASELINE",
+    "R2-022-H16-S1",
+    "R2-022-H16-S2",
+    "R2-022-H16-S3",
+    "R2-022-H16-S4",
+    "R2-022-H16-S5",
+    "R2-022-H16-S6",
+    "R2-022-H16-EXACT-RETEST"
+  ],
+  "projected_total_after_integration": 29,
+  "readiness": "PROPOSED_ONLY",
+  "new_feature": "F-H16-CONTINUATION",
+  "canonical_count_not_changed_here": true,
+  "chief_mail_id": "f3ebdcc639244a01ad9e2fcee6cb2071",
+  "legion_parent_relay_mail_id": "7a706e4f804046039490082c253514d9"
+}

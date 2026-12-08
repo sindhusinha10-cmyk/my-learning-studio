@@ -1,0 +1,21 @@
+{
+  "source_revision": "b965c9e87bacc2058aa2fe230deca0de4d4ae889",
+  "claude": {
+    "path": "architecture/rag claude for webapp.md",
+    "lines": [
+      6396,
+      6618
+    ],
+    "sha256": "f17cac3f0f88c8ac502f9a004ee51dd8a6c60c57caeff21c9ead5de9cdd8799e"
+  },
+  "kimi": {
+    "path": "architecture/kimi for webapp.md",
+    "lines": [
+      3227,
+      3297
+    ],
+    "sha256": "3c4f05825afbbe2f7fc162da61104caf3c3605d2d1e22511bf2eb49aac907712"
+  },
+  "status": "ORIGINAL_DRAFT_REFERENCE_NOT_VERIFIED_ACCEPTANCE",
+  "raw_punctuation_preserved": true
+}

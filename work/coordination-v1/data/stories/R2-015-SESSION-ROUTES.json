@@ -1,0 +1,12 @@
+{
+  "id": "R2-015-SESSION-ROUTES",
+  "title": "Distinct actual specialist mail routes and runtime integration",
+  "requester": "researcher2",
+  "description": "# Distinct actual specialist mail routes and runtime integration\n\nStatus: PROPOSED_ONLY. Feature: F-OPERATIONS. Intended eligible owner: New Kilo Aniket through confirmed Chief identity; actual claimant NOT_CONFIRMED.\n\nExtend existing service only after actual session/actor/capability confirmation. Separate transport/read/claim/result/review, parent relay vs child-authenticated message. Preserve history, dynamic authorized routing/CLI/scanner compatibility, no guessed active children, duplicate quorum or extra databases. Test actor collision, stale receipt, author conflict, claim race and auth boundary.\n\nDependencies: Chief scoped identity/ownership confirmation; exact frozen input; required independent peer and two distinct eligible same-package approvals before blueprint-derived execution/readiness. No author self-acceptance or invented children.\nOutput: unique owned report/artifact path with input/output hashes, source/access scope, test evidence/NOT_RUN, dispositions, next safe step and mail Chief/R2. Acceptance requires actual qualified non-author review; technical checks alone do not clear content. Existing approved tasks can continue independently.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

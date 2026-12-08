@@ -1,0 +1,25 @@
+{
+  "package_commit": "ceaad37d8ebee2e3148257c4d65bb066db3eb4db",
+  "manifest_sha256": "db42d12d8bb32dfe5122257b7f0b3b2a784202c32a3e9280d738cc98591c2f01",
+  "entry": "mppsc important/00-CHIEF-HANDOVER-START-HERE-044.md",
+  "first_feature_request_commit": "71e0e08e",
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "a2e288810de24ee7b441d5fd5015a97a"
+    },
+    {
+      "to": "coordinator",
+      "id": "64597062f76d44f99f9ed1e4a3b856a6"
+    }
+  ],
+  "tests": {
+    "coordination": 148,
+    "new_handover": 10,
+    "result": "PASS"
+  },
+  "old_Chief_coauthor_contribution": "REQUESTED_PENDING",
+  "actual_new_Chief_sessions_and_admission": "NOT_CREATED_OR_REGISTERED_BY_R2",
+  "actual_feature_lead_ACK_claim_reviewers": "PENDING",
+  "remaining": "Actualidentity/capacity/oldknowledge/rolecutover/peerreview/runtime/source/AT/print/humanproof;noassignedbranchorR2identitychange."
+}

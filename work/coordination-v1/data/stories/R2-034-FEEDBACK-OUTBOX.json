@@ -1,0 +1,16 @@
+{
+  "id": "R2-034-FEEDBACK-OUTBOX",
+  "title": "Durable feedback outbox into existing mail and actual worker lifecycle",
+  "requester": "researcher2",
+  "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Durable feedback outbox into existing mail and actual worker lifecycle.\nScope: Define transaction/writer authority, persist before publish, correlate feedback/delivery/story IDs and record actual receiver/assignment/result states. Single canonical pool.\nAcceptance: Crash before/after publish/send and duplicatedelivery tests; actual onefeedback->Chief->workeroutput; uncertainUI delivery reconciled notresentblindly; no parallel writablepool.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [
+    "R2-034-BLOCK-FEEDBACK",
+    "US-13",
+    "R2-015-SESSION-ROUTES"
+  ],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

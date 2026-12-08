@@ -1,0 +1,14 @@
+{
+  "path": "history/architecture by akshat/discussion with researcher2.txt",
+  "original_revision": "ea426eb5897befa7919aa288c3e08ee91078f504",
+  "original_bytes": 4075,
+  "original_sha256": "308bd959d9ddd012004482279676217c466330a479f4dc2775ba776d41cca2cb",
+  "appendix_bytes": 9831,
+  "original_prefix_preserved": true,
+  "amended_sha256": "6ffd9f51c92e5ff9b137804d29bf3a5ff679cd5c24c6ebad6a6e05cec6605c22",
+  "status": "APPENDED_ON_R2_BRANCH_CHIEF_INTEGRATION_PENDING",
+  "team_target": 10,
+  "minimum_queued_pilot_roles": 8,
+  "optional_specialist_roles_total": "11-12",
+  "no_actual_session_spawn_claim": true
+}

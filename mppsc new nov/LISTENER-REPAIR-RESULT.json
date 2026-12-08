@@ -1,0 +1,39 @@
+{
+  "real_remote_mail_test": {
+    "actor": "chief",
+    "target_message": "a98404e3596548f18e2685278e00a169",
+    "state": "MAIL_DETECTED_REQUIRES_AGENT",
+    "checks": [
+      {
+        "number": 1,
+        "events": [
+          {
+            "type": "MAIL_DETECTED_REQUIRES_AGENT",
+            "actor": "chief",
+            "message_id": "a98404e3596548f18e2685278e00a169",
+            "sender": "researcher2",
+            "revision": "1f33046da6e50a6e7086f1a98b7aa25af09d9bdf",
+            "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
+            "path": "work/coordination-v1/data/mail/chief/a98404e3596548f18e2685278e00a169.json",
+            "body_sha256": "d9d34b1c3c67caa436f18b05b0ebbd261f3c2d723ae00928b5775ec16c966109",
+            "receiver_ack": false,
+            "ai_invoked": false
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "semantics": "Delivery observation only, not an AI invocation, receiver ACK or completed work."
+  },
+  "passive_local_capability_test": {
+    "worker": "kilo",
+    "state": "CLI_NOT_FOUND_ON_THIS_HOST",
+    "ai_invoked": false,
+    "credentials_inspected": false,
+    "deepai": "REQUIRES_SUPPORTED_HOST_INTERFACE_VERIFICATION",
+    "supported_commands_in_help": []
+  },
+  "unit_tests": "6 passed",
+  "independent_acceptance": "PENDING",
+  "host_agent_activation": "NOT_PERFORMED_FROM_SANDBOX"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "key": "COI",
+    "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+    "sha256": "819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+    "path": ".cache/coi-en-jul2024.pdf",
+    "author": "Ministry of Law and Justice, Legislative Department, as internally identified",
+    "title": "The Constitution of India",
+    "edition_statement": "Reproduction internally dated as on 1 May 2024; third-party mirror, official-host authentication NOT DONE",
+    "pages": 402,
+    "selected_pdf_pages": [
+      94
+    ],
+    "printed_labels": {
+      "94": "63"
+    },
+    "quality": "Text and PDF94 visual inspection; primary-text reproduction, not authenticated official bytes.",
+    "authority_status": "PRIMARY_TEXT_REPRODUCTION_NOT_OFFICIAL_HOST_AUTHENTICATED",
+    "rights_status": "NO_RAW_SOURCE_EXPORT_PERMISSION_NOT_ESTABLISHED",
+    "review_status": "PRODUCER_CHECK_ONLY"
+  },
+  {
+    "key": "LAX",
+    "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+    "sha256": "b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+    "path": "polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "author": "M. Laxmikanth",
+    "title": "Indian Polity",
+    "edition_statement": "Internal imprint PDF2: 8e, copyright 2026; local reproduction authenticity unverified",
+    "pages": 1198,
+    "selected_pdf_pages": [
+      421,
+      422
+    ],
+    "printed_labels": {
+      "421": "421",
+      "422": "422"
+    },
+    "quality": "Text and visual inspection of PDF421-422; rendered page labels coincide here but do not assume universal PDF/print identity.",
+    "authority_status": "SECONDARY_COMMENTARY_NOT_CURRENT_LAW_ACCEPTANCE",
+    "rights_status": "NO_RAW_SOURCE_EXPORT_PERMISSION_NOT_ESTABLISHED",
+    "review_status": "PRODUCER_CHECK_ONLY"
+  },
+  {
+    "key": "BASU",
+    "source_id": "SRC-625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+    "sha256": "625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+    "path": "polity/resource/Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "author": "D. D. Basu",
+    "title": "Introduction to the Constitution of India",
+    "edition_statement": "Cover PDF1: 20th edition, reprint 2011; not current-law certification",
+    "pages": 513,
+    "selected_pdf_pages": [
+      316,
+      317
+    ],
+    "printed_labels": {
+      "316": "309",
+      "317": "310"
+    },
+    "quality": "Image-only body; selected pages visually read. PDF12 contents corroborates the special-leave heading at printed309. No OCR accepted.",
+    "authority_status": "SECONDARY_COMMENTARY_NOT_CURRENT_LAW_ACCEPTANCE",
+    "rights_status": "NO_RAW_SOURCE_EXPORT_PERMISSION_NOT_ESTABLISHED",
+    "review_status": "PRODUCER_CHECK_ONLY"
+  }
+]

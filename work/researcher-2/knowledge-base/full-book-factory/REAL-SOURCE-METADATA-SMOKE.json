@@ -1,0 +1,26 @@
+{
+  "source_path": ".cache/coi-en-jul2024.pdf",
+  "source_sha256": "819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+  "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+  "pdf_page_count": 1,
+  "selected_pdf_pages": [
+    94
+  ],
+  "character_count_with_headers": 2738,
+  "pages": [
+    {
+      "pdf_page": 94,
+      "printed_label": null,
+      "printed_label_status": "REQUIRES_PAGE_INSPECTION",
+      "characters": 2700,
+      "flags": [],
+      "extracted_text_sha256": "19417aa51e0e5b331edc1fd8b6f24e61b1208b9eb65c3d5045851925f3b9124c"
+    }
+  ],
+  "method": "LOCAL_PYMUPDF_TEXT_NOT_OCR",
+  "source_fidelity": "UNREVIEWED",
+  "rights_clearance": "NOT_INFERRED",
+  "token_count": null,
+  "token_budget_state": "UNMEASURED_DO_NOT_ASSERT_15K_TO_35K",
+  "quality_state": "TEXT_PRESENT_STILL_UNREVIEWED"
+}

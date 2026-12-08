@@ -1,0 +1,406 @@
+[
+  {
+    "evidence_id": "H1858-E01",
+    "title": "Company government and Crown sovereignty",
+    "statement": "The 1858 settlement transferred government from the East India Company to the Crown. This changed the governing authority; it did not itself end colonial rule.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 233,
+        "printed_page": "203",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 229,
+        "printed_page": "200",
+        "method": "TEXT_READ"
+      },
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 612,
+        "printed_page": "589",
+        "method": "TEXT_READ"
+      }
+    ],
+    "qualification": "Secondary descriptions agree; not an independently collated Act transcript.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E02",
+    "title": "The rebellion and the decision to transfer",
+    "statement": "These accounts connect the administrative settlement to the crisis exposed by the revolt of 1857, rather than treating 1858 as an isolated institutional redesign.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 233,
+        "printed_page": "203",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 229,
+        "printed_page": "200",
+        "method": "TEXT_READ"
+      }
+    ],
+    "qualification": "Causal framing from secondary accounts, not proof that every change happened at once.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E03",
+    "title": "The metropolitan office",
+    "statement": "The Secretary of State for India was a British cabinet minister through whom Crown government of India was conducted, with responsibility to Parliament described by Spectrum.",
+    "locators": [
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 612,
+        "printed_page": "589",
+        "method": "TEXT_READ"
+      },
+      {
+        "source_key": "DUBE",
+        "source_id": "SRC-e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+        "pdf_page": 152,
+        "printed_page": "136",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Responsibility to British institutions did not mean representative control by Indians.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E04",
+    "title": "The London advisory body",
+    "statement": "The Secretary of State was assisted by a Council of India of fifteen. This London body must not be confused with the Governor-General's council operating in India.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 233,
+        "printed_page": "203",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 612,
+        "printed_page": "589",
+        "method": "TEXT_READ"
+      },
+      {
+        "source_key": "DUBE",
+        "source_id": "SRC-e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+        "pdf_page": 152,
+        "printed_page": "136",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Do not turn a general advisory description into a legal conclusion about every financial power.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E05",
+    "title": "Initial Council selection",
+    "statement": "Grover describes eight initial Council members nominated by the Crown and seven initially selected by the Court of Directors, with later replacement by council co-option.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 230,
+        "printed_page": "200",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Single secondary-source statement. Initial arrangements and later vacancies are different questions; verify against the Act before statutory publication.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E06",
+    "title": "Ending dual control",
+    "statement": "The change ended the earlier Company/Board of Control arrangement for Indian affairs and concentrated metropolitan direction in Crown government through the Secretary of State.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 230,
+        "printed_page": "200",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 592,
+        "printed_page": "569",
+        "method": "TEXT_READ"
+      },
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 612,
+        "printed_page": "589",
+        "method": "TEXT_READ"
+      }
+    ],
+    "qualification": "Do not interpret this as the abolition of every council or tier of administration.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E07",
+    "title": "Government in India continued",
+    "statement": "The Governor-General continued to head government in India; the new Viceroy designation expressed Crown representation rather than replacement by a separately staffed second office.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 234,
+        "printed_page": "204",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "DUBE",
+        "source_id": "SRC-e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+        "pdf_page": 152,
+        "printed_page": "136",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 612,
+        "printed_page": "589",
+        "method": "TEXT_READ"
+      }
+    ],
+    "qualification": "Grover explicitly distinguishes customary designation from statutory title. Exact legal title history requires primary confirmation.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E08",
+    "title": "Canning",
+    "statement": "Grover identifies Lord Canning as first Viceroy; Spectrum associates the announcement at Allahabad with Canning.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 233,
+        "printed_page": "203",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 229,
+        "printed_page": "200",
+        "method": "TEXT_READ"
+      }
+    ],
+    "qualification": "No inference that Canning first became Governor-General in November 1858.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E09",
+    "title": "Act versus announcement",
+    "statement": "Spectrum places parliamentary passage of the Act on 2 August 1858 and the Queen's Proclamation announcement at Allahabad on 1 November 1858. These are distinct events and instruments.",
+    "locators": [
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 229,
+        "printed_page": "200",
+        "method": "TEXT_READ"
+      }
+    ],
+    "qualification": "Date attribution is to this secondary source; primary Act/proclamation not inspected.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E10",
+    "title": "Territorial assurance",
+    "statement": "The proclamation account rejects further territorial expansion and promises respect for princes' rights and dignity, while also describing their subordination to Crown paramountcy.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 230,
+        "printed_page": "200",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 230,
+        "printed_page": "201",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "An assurance to princes is not independence, equal sovereignty or evidence of universal compliance.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E11",
+    "title": "Religious assurance",
+    "statement": "Spectrum reports a promise of religious freedom without interference from British officials.",
+    "locators": [
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 230,
+        "printed_page": "201",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Promise must be distinguished from subsequent practice and from an absolute modern legal guarantee.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E12",
+    "title": "Law and public employment",
+    "statement": "The proclamation account promises impartial protection under law and opportunities in service without racial or religious exclusion; Grover notes that later recruitment arrangements restricted access in practice.",
+    "locators": [
+      {
+        "source_key": "SPECTRUM",
+        "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "pdf_page": 230,
+        "printed_page": "201",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 230,
+        "printed_page": "200",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "A promise is not evidence of immediate equal access. The cited discussion of 1861 must not be redated to 1858.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E13",
+    "title": "Conditional amnesty",
+    "statement": "Grover describes an amnesty excluding persons convicted of directly participating in the murder of British subjects.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 230,
+        "printed_page": "200",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Do not simplify this to unconditional pardon for every rebel or a primary-text legal test; inspect the actual proclamation for exact scope.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E14",
+    "title": "India Office expenditure",
+    "statement": "Grover states that salaries, pensions and establishment charges of the India Office were paid from Indian government revenues.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 234,
+        "printed_page": "204",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Does not establish a particular statutory clause or the wording of the Secretary's own salary provision.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E15",
+    "title": "Continuity alongside institutional change",
+    "statement": "Grover emphasizes continuity of the Governor-General and civil/military services, while Banerjee-Dube locates the new authority in Crown/India Office institutions. A change of sovereign governance can coexist with administrative continuity.",
+    "locators": [
+      {
+        "source_key": "GROVER",
+        "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "pdf_page": 230,
+        "printed_page": "200",
+        "method": "VISUAL"
+      },
+      {
+        "source_key": "DUBE",
+        "source_id": "SRC-e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+        "pdf_page": 152,
+        "printed_page": "136",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Interpretive synthesis; not an assertion that the change was meaningless.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E16",
+    "title": "Repression is part of the context",
+    "statement": "NCERT describes slow British reconquest in the Gangetic plain, military coercion and attempts to split resistance through differentiated treatment of landholders.",
+    "locators": [
+      {
+        "source_key": "NCERT",
+        "source_id": "SRC-f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+        "pdf_page": 52,
+        "printed_page": "306",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Context only. Do not use this page as evidence for the Act's sections or Council membership.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E17",
+    "title": "Representations need criticism",
+    "statement": "NCERT explains that surviving accounts and pictures are uneven: official British records are abundant, rebel perspectives scarcer, and pictures can express the producers' political viewpoint.",
+    "locators": [
+      {
+        "source_key": "NCERT",
+        "source_id": "SRC-f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+        "pdf_page": 53,
+        "printed_page": "307",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "A visual of a proclamation ceremony is not automatically documentary evidence of the exact event.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "H1858-E18",
+    "title": "Avoid retrospective reform bundles",
+    "statement": "The settlement of 1858 must be distinguished from subsequent council/legislative reforms: Banerjee-Dube's discussion moves from the new London structure into the separate Councils Act of 1861.",
+    "locators": [
+      {
+        "source_key": "DUBE",
+        "source_id": "SRC-e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+        "pdf_page": 152,
+        "printed_page": "136",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Selected page gives transition, not exhaustive coverage of 1861 or later legislation.",
+    "status": "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  }
+]

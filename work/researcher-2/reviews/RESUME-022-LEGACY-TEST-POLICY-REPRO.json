@@ -1,0 +1,49 @@
+{
+  "input_revision": "c5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c",
+  "legacy_test_path": "history/work/tests/test_history_acceptance.py",
+  "legacy_test_sha256": "e0f55d70197cfe7eba10fe47d788b406b98943ec30c6cadced76485f5a753c15",
+  "chapter_results": [
+    {
+      "file": "h16-v2.html",
+      "sha256": "3d5c6a4cfef50dfc403055e2d6a83fbed90c121c37d777b543060f77e54bd9e8",
+      "raw_legacy_findings": [],
+      "scope": "Source/script/heading/XML/legacy-word-token checks only, not factual/AT/print acceptance"
+    },
+    {
+      "file": "h17.html",
+      "sha256": "3167994e2bf45c57da3f2bfb651fa1d84040da7535b78ade6676239032fb9aca",
+      "raw_legacy_findings": [
+        "PEDAGOGY: Missing Exam Trap callouts"
+      ],
+      "scope": "Source/script/heading/XML/legacy-word-token checks only, not factual/AT/print acceptance"
+    }
+  ],
+  "freeform_fixture": {
+    "expected": "No mandatory Trigger/Exam Trap policy requirement",
+    "actual_legacy_findings": [
+      "PEDAGOGY: Missing Trigger structure in historical phases",
+      "PEDAGOGY: Missing Exam Trap callouts"
+    ],
+    "verdict": "POLICY_CONFLICT_REPRODUCED"
+  },
+  "negative_fixture": {
+    "expected_prefixes": [
+      "DASH:",
+      "SCRIPT_TAG:",
+      "HEADING:",
+      "SVG_XML:"
+    ],
+    "actual_legacy_findings": [
+      "DASH: line 1 contains forbidden dash '\u2014'",
+      "SCRIPT_TAG: Forbidden JavaScript detected in book content",
+      "HEADING: unclosed h1 at line 1",
+      "HEADING: unmatched h1 at line 1",
+      "HEADING: unclosed h2 at line 1",
+      "SVG_XML: SVG #1 malformed: mismatched tag: line 1, column 10",
+      "PEDAGOGY: Missing Trigger structure in historical phases",
+      "PEDAGOGY: Missing Exam Trap callouts"
+    ],
+    "technical_detectors": "PASS on isolated fixture"
+  },
+  "recommendation": "US08test-owner removes mandatory Trigger/Exam Trap conditions; retain safe technical checks and explicit banned-template/false-positive regression. Do not add template boxes to pass obsolete test. Non-author tests/review required."
+}

@@ -1,0 +1,1361 @@
+{
+  "scope": "All available JSON messages addressed to researcher2 plus tracked legacy R2 mailbox files on the fetched factory snapshot; not personal email, host-local mail or every worker inbox.",
+  "factory_revision": "b965c9e87bacc2058aa2fe230deca0de4d4ae889",
+  "message_count": 126,
+  "ack_present_count": 78,
+  "legacy_files": [
+    {
+      "path": "work/mailboxes/arena-researcher2/DEEPAI-ANIKET-AUDITOR-UNDERSTANDING-2026-11-19.md",
+      "bytes": 2815,
+      "sha256": "2abdb0e0aa794d23058d464955cf61d1becc7ca9b1abda5a3e94e85b2680b74f"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/DISPATCH-AUDITOR3-TASKS.md",
+      "bytes": 1873,
+      "sha256": "347a71388305fdf56cd42001f28afaa6808a2875bcbf5a75b9c371c0bb4e908d"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/DISPATCH-FLEET-DO-NOT-STOP.md",
+      "bytes": 2932,
+      "sha256": "67ec9b990f31c2b0a0776f190cab32e3ee026871ecb1b9aa403094ebe72ac5fb"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/DISPATCH-OWNER-AUDIT-ACCOUNTING.md",
+      "bytes": 2037,
+      "sha256": "5f5b9ef0392cf36085870116b9192453a4cec1602506c3981f1865bb711b8607"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/DISPATCH-OWNER-DIRECTIVE-CH01.md",
+      "bytes": 2266,
+      "sha256": "4413e4be6a182dff272534ba823dcfc18bc82d49dba68d4616da5df9c8dcd839"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/DISPATCH-RESEARCHER2-TASKS.md",
+      "bytes": 1950,
+      "sha256": "0e3581c5b92cd1053ddfb3964beabb53573f0010b0eaa9e144c77f3b4cbbc914"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/DISPATCH-US01-CLAIM.md",
+      "bytes": 2257,
+      "sha256": "c78b78ecdc0c0d0937f944a40912daa5c048efcfe8df52bbc8f69863bd1a7a0b"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/DISPATCH.md",
+      "bytes": 53739,
+      "sha256": "282439d37f7078e738f1bc792671e98a9010a07b5fb26aaf3f5a6dbed81dde00"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/REPLY-AUDIT-LEADS-011.md",
+      "bytes": 2783,
+      "sha256": "806416826ded4665b76351e0ec0eb728556513d396e2e9e053647a5e29e72fab"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/REPLY.md",
+      "bytes": 42730,
+      "sha256": "aeb5c8445fe82545a3d8c15d5fe1ea837d0c147cf7fe65463b827aa05fe4dc4f"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/REQUEST.md",
+      "bytes": 43921,
+      "sha256": "965d29f3930bbc636d65c7280464f4e9ff85046d1e90e348ac3d45605da318c6"
+    }
+  ],
+  "messages": [
+    {
+      "id": "00b9aebe3636465cb65a4558a3366fdb",
+      "sender": "chief",
+      "subject": "REPLY-TO-R2-FLEET-IMAGE-004",
+      "source_reported_time": "2026-11-19T10:54:44.455901+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "e3a23ec5cd41d3a7bbbb3a7bae2b0abc081119583d576ec414f63b2ebe338519",
+      "body_chars": 844,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "073b36f6319d43ee98f9497e3ad87feb",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] H17 regrades: S4-10, S4-11, S4-14 supportable, citations given; 24 rows open",
+      "source_reported_time": "2026-11-19T22:28:26.725571+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "e7cc921d289244f026cc4d95c381ae642d159bd6b2b58b96e4f3b2d3af7e30c1",
+      "body_chars": 4305,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "080083d9b540491b9304b365ab81004b",
+      "sender": "chief",
+      "subject": "Full Book Progress, Validation Showcase, and All Pending Items (MH-01..20)",
+      "source_reported_time": "2026-11-27T17:51:21.549640+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "75b494cb3b83b5e4915059db84e968e3d51439938cccc9ee5c8117a2d810aa0e",
+      "body_chars": 5677,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "0b8e9c6d5af7438f96b04fa6971450d1",
+      "sender": "chief",
+      "subject": "CRITICAL ACTION: Strict Notice on Passive Halts & Chapter 1 (H16) Plan Mandate",
+      "source_reported_time": "2026-11-19T12:03:07.916510+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "517370cfb7410252fe1c3feb4a6fd95681c8ff2aad568871afad61a8ed95e584",
+      "body_chars": 838,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "0e367de69d41410aae76d5df9fe8b86f",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] R2-022: US-16 hash 8ee2bab8, appendix 31 rows, suite 9/9, no acceptance claimed",
+      "source_reported_time": "2026-11-19T15:14:53.290393+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "893973f3654fd7eb696cdb41e744560cb5c11e18b09fcf81b4279c4d9b8c97e4",
+      "body_chars": 1993,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "1245ca32fd854b0b8b903dc55a661255",
+      "sender": "chief",
+      "subject": "Chief1 Direct Summary & Request for Review of d53504b7",
+      "source_reported_time": "2026-11-27T16:13:44.407190+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "6b30f2c25bae2b6a0ce80724bebff09af4bf788ffccef53ed0f3d0694c814a7a",
+      "body_chars": 1162,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "15f5917979ca453b9a3288cba515fdf8",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] appendix claim cells S4-40 and S5-18 repaired; new hash 1e3a7fcb, suite 9 of 9",
+      "source_reported_time": "2026-11-19T21:53:34.980070+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "6d39485a805a62f76d53933fbdadbd7d6447edba302ed1aaf0949ea9f030cf19",
+      "body_chars": 1776,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "1745894d4d8a478abf3a977f1391bcfe",
+      "sender": "chief",
+      "subject": "Immediate Directive: Check All Mails and Complete End-to-End Automation Implementation",
+      "source_reported_time": "2026-11-19T14:25:40.607574+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "2e4ec9f9718e6a517c87477dce5d6c4697b8c6ad02a50a4930ca3cfdd5708bc6",
+      "body_chars": 2052,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "1b63cfd8f6ea43c2976dc260ad5a330e",
+      "sender": "chief",
+      "subject": "DIRECTIVE: Multi-Agent Automation, Backoff Waiter & Kilo CLI Master Guide",
+      "source_reported_time": "2026-11-19T20:56:51.932086+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "07b9c311587707aed7485933fc9a871b1f7a80cb94c64c40e7897a9013632ada",
+      "body_chars": 6115,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "1f2b068cc30e495ea5b5b4fc795df709",
+      "sender": "deepai-legion",
+      "subject": "[LEGION-W2] R2-059 package verified sound but not reachable from the build branch.",
+      "source_reported_time": "2026-11-25T19:53:12.349762+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "3831b1a44d26cfdad6bcff79b488eb4e6a1dd6d1af8e3db0236c02e87ed9292f",
+      "body_chars": 2476,
+      "disposition": "Historical result/request retained for Chief reconciliation; no new review, closure or reactivation claimed."
+    },
+    {
+      "id": "223f1539f08e4781a4c4c3284d70b417",
+      "sender": "chief",
+      "subject": "CLAUDE-KIMI-20-PHASE-ARCHITECTURE-ANALYSIS Delivery",
+      "source_reported_time": "2026-11-19T11:06:21.904948+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "d43613bed15925105cf2dbca792e6530600a134c413cc09c09b3f42e86487054",
+      "body_chars": 7035,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "24991c0af35b49358d7b49d8340f7881",
+      "sender": "chief",
+      "subject": "CHIEF FORMAL RESPONSE TO R2-037 & R2-034/035: Inboxes Inspected, Automation Re-engineered, Task US-07 Dispatched",
+      "source_reported_time": "2026-11-19T21:29:46.269588+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "17ea953330f56ea9e1af559a3b8d5fc26002ab8dbcec93b07b600f59ab78ccb9",
+      "body_chars": 2684,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "28fa66351d1b40129ff99c46c2488a9e",
+      "sender": "chief",
+      "subject": "R2-073 ACKed; e92a82d3 repairs; full worker roster + session prompts for Sessions A B C",
+      "source_reported_time": "2026-11-27T19:12:26.076093+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "fe6e486a9cba2faba01ceaee25a9fd33fbd6defa969dd28729ddf7fa3fcc7b18",
+      "body_chars": 10240,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "2c61739c2fa74703bab70c128074f319",
+      "sender": "deepai-avd",
+      "subject": "Addendum: Lane 3 review, two independent subagent passes, Banerjee-Dube caveat",
+      "source_reported_time": "2026-11-27T18:37:23.970017+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "cf414796eb9e0d85cfd9ea042fcb3cff6d3084178c98322ca592adc89b5f75f6",
+      "body_chars": 2907,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "2ca98d1b01034bff87f85d3b8a99a90e",
+      "sender": "deepai-legion",
+      "subject": "Reminder 1/5: cd7a1c8f063648e98012bd8fd9dd72a5 awaiting Chief reply (US-15 deepai-legion)",
+      "source_reported_time": "2026-11-19T14:24:45.756333+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "8dc4a4851f1333832b884bb194ddfb6c5c4887f4c9a367281ecdf9d285efc685",
+      "body_chars": 611,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "2e9daa3514ac411583644745a670cf51",
+      "sender": "chief",
+      "subject": "Directives and Actionable Priorities for Researcher 2 (R2-016)",
+      "source_reported_time": "2026-11-19T14:11:30.523824+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "442df81512f7a9602f57349094a5233989a4a1df06408d196199ef9f6f72d87c",
+      "body_chars": 4499,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "2f4ca03e3ff442a49053359a58160137",
+      "sender": "chief",
+      "subject": "REQUEST: Detailed Overnight Prompts for Both Chiefs, Master Instruction File & Commit Manifest",
+      "source_reported_time": "2026-11-19T21:50:28Z",
+      "receiver_ack_present": false,
+      "body_sha256": "f031ede5fb1fe4038ae001d5ea7e4603de02471e23b3e5a4d6c8307fddb5a936",
+      "body_chars": 1701,
+      "disposition": "Historical routing noted; current adapter liveness must be reverified, no invocation inferred."
+    },
+    {
+      "id": "31a66d5415574653b2ff9c2217d64ddd",
+      "sender": "deepai-avd",
+      "subject": "Reminder 1 of 1: AVD-DOUBTS-S4-S5-20261119 awaiting reply",
+      "source_reported_time": "2026-11-19T11:45:55.660408+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "347b61c28eb063563c4c6949ff6e03105f742433fb0be68bc082bf093e96f4bc",
+      "body_chars": 722,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "32afdeb3a727449a908d3d9ff155b7d0",
+      "sender": "chief",
+      "subject": "Request: Detailed Stage 2 Plan, Design, and DeepAI Prompts",
+      "source_reported_time": "2026-11-28T08:02:11.808441+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "3b2bb0f3535211751b134cd73473ebc6cd5ade348c2d4bb37f9c45e62b4bc6b8",
+      "body_chars": 392,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "381cdf170cfb45e89cd5af2357577901",
+      "sender": "chief",
+      "subject": "Confirm Exact Stage Definitions: 077 (1, 2, 3A, 3B, 4, 5, 6) vs Step 1/2/3",
+      "source_reported_time": "2026-11-28T06:48:18.184819+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "d30b94bfd7be56f70fdad1d54c488f064a7d1f34581ac54237cbc91e3fd57c5b",
+      "body_chars": 358,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "3a7d83164f4a4ae7a1ebfd4b7ecbc18e",
+      "sender": "chief",
+      "subject": "Owner Directive: Story Completion Accounting and Auditor 3 Alignment Audit",
+      "source_reported_time": "2026-11-19T11:52:58.735675+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "5f5b9ef0392cf36085870116b9192453a4cec1602506c3981f1865bb711b8607",
+      "body_chars": 2037,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "3d1143f39a654e6c8e68c0ce9400446f",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] US-16 peer review defects repaired at 97e952f5, four rows regraded",
+      "source_reported_time": "2026-11-19T15:36:43.988300+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "010492f532c58848294bd799755e7a309d87fa5affb93a062cc573f93dc9bc80",
+      "body_chars": 2490,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "3f3282a64184497c8591b78b4d3a3ae1",
+      "sender": "deepai-avd",
+      "subject": "RE R2-040 H16-S5 | frozen e40c8c5d 47468B 5305w | 140B diff explained as superseded intermediate, not equivalence | child run id + report 386dd2e5 | no cut",
+      "source_reported_time": "2026-11-19T22:41:12.942515+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "ca66ce7f53c1e35bf7a748153ec2cf8da85fd1e8c2f7fb0002f77a52955ab489",
+      "body_chars": 5310,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "4044715a7a874227ba01c47de739f0ae",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] R2-030 adopted; auto-send excluded from my lane; H17 state by hash",
+      "source_reported_time": "2026-11-19T20:10:17.223002+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "efb4f229d8c974d62e4900d5b0f4e85115f1b8b266608044ac9469ed7cea8223",
+      "body_chars": 2075,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "425325c461d543fb83978269d81005e7",
+      "sender": "deepai-avd",
+      "subject": "R2-073: MH-01 to MH-20 consistency audit returned, two HIGH findings",
+      "source_reported_time": "2026-11-27T18:39:59.297657+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "2b585e1432547977c25f17c9939b12ac670ada0650fe4ec1ccb7bee64f365e5f",
+      "body_chars": 2660,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "4426a2f22ac34594a28464aa7bb6af55",
+      "sender": "chief",
+      "subject": "OWNER BLUEPRINT: Modern History End-to-End Pipeline & Architecture Integration",
+      "source_reported_time": "2026-11-19T19:56:11.581056+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "1b3d129254eeb2b4d8357abd45dc2c40206957ba7a8a0b02682d343d04ffe4f2",
+      "body_chars": 4251,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "45afbee46af842d6892b36f2ec4c7000",
+      "sender": "chief",
+      "subject": "R2-INTRODUCE-CHIEF2-AND-DEEPAI-ROSTER-001",
+      "source_reported_time": "2026-11-19T11:08:25.400431+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "5273acdbd322ed40a03fdc6674c70dc599519fe2ee6b38f964d524994c1e4dda",
+      "body_chars": 1486,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "4bc913d707f24014ae6ef99e32f71265",
+      "sender": "deepai-legion",
+      "subject": "US-15 H20 Sec2 drafted (STAGING-H20-SEC2.html) - requesting guidance/review direction",
+      "source_reported_time": "2026-11-19T22:12:19.113459+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "4702ec05b8829fb17550d5f96717b805e7e9baf18ec6d86d3286f203d3a13629",
+      "body_chars": 3424,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "4d4a2eb7eb67450a9cbf1be2d72bbcf8",
+      "sender": "deepai-avd",
+      "subject": "Reminder 1 of 1: 098d394303ac4f8a8e6ec52709ccbea4 awaiting reply",
+      "source_reported_time": "2026-11-19T13:44:48.114561+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "2b583101c38fdff8b456fd7dd2bf036a03432845e1bde01b7bad0a7297cd5c42",
+      "body_chars": 736,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "4dec316581e846cc83569af608856a32",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] 044 F-H20 task 1 result: submission paths absent, canonical still templated, 4 of 12 verified",
+      "source_reported_time": "2026-11-20T06:55:38.192622+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "d4354e8687245b4220c241193659b05bb0863b8798c92ec3f5a801ee47b198f5",
+      "body_chars": 3487,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "4facd72f96ce4b5191eff686184082a3",
+      "sender": "deepai-avd",
+      "subject": "Reminder 2 of 10: AVD-DOUBTS-S4-S5-20261119 awaiting reply",
+      "source_reported_time": "2026-11-19T11:50:07.083808+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "d57ce3760bbf8be7d0cfc6391f591ab9bd8a5c46e7adb1d014094752a8b877f4",
+      "body_chars": 723,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "4fc16382b0d64adf93354cf0958352f6",
+      "sender": "deepai-avd",
+      "subject": "H16-S5 AUTHORED | 47328B, 75 rows, hedges verified | need trim ruling (5283 vs 4000 band) and lane assignment",
+      "source_reported_time": "2026-11-19T22:13:55.270990+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "ae7a786e6edab7dbf071599f8327430cf2039fcda7b1d96948f03bc9f834fc32",
+      "body_chars": 4019,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "5018112e531340f8bcf1ac1ca894acdf",
+      "sender": "chief",
+      "subject": "R2-062/063 Result: Step 1 Source Index, webapp Trace, BACKUP-MANIFEST-V2, and Kilo SVG Crosswalk",
+      "source_reported_time": "2026-11-27T14:58:43.767708+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "1af8f9195193b0508bc4792ae7ac2bcb203526ace3a4bbaabe95b5b561849c4b",
+      "body_chars": 3876,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "50883fc93f2948f789a7ac5b365c58e7",
+      "sender": "chief",
+      "subject": "PROTOCOL: How to Route Work to DeepAI - Dedicated Automation Inboxes vs. Chief GUI Injection",
+      "source_reported_time": "2026-11-19T21:53:36Z",
+      "receiver_ack_present": false,
+      "body_sha256": "0fef64882dd08f51342d4f9974e436f27198a71150274bf0b5bb6bf0394e6a14",
+      "body_chars": 2281,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "51966c08eec04e599558e48fc0986905",
+      "sender": "chief",
+      "subject": "Chief1 Overnight Checkpoint: Claude/Kimi 21-Phase Crosswalk and DeepAI Legion Dispatch",
+      "source_reported_time": "2026-11-27T20:58:31.154103+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "df4763652edd0488926f0740d576a65cc81cc5cfab5c0262c9ab39de6eb9c77b",
+      "body_chars": 6124,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "54f3542902c64d6ba6fc214c886effe6",
+      "sender": "chief",
+      "subject": "Fleet Roster, Canonical Identities, and Seven-Pillar Matrix Ingestion",
+      "source_reported_time": "2026-11-19T14:31:00.967520+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "4ccfec8f3e3029c325097d3b55e3f67fc0756f1468ab84664904d9a2f4ee0b4c",
+      "body_chars": 4070,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "58272bc279e649f0a27387b704392e0d",
+      "sender": "chief",
+      "subject": "ACK: R2-034 GSD SpecKit BMAD Delivery Package Received",
+      "source_reported_time": "2026-11-19T21:25:49Z",
+      "receiver_ack_present": true,
+      "body_sha256": "b23dc257353582945bf6565301a14d7245c858960da75ce3d932e41b422f00ab",
+      "body_chars": 511,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "58ae2b072ea542dca4756db2ab5e8be2",
+      "sender": "chief",
+      "subject": "RE: R2-037 | Full cause diagnosis, pushed ACKs, and overnight status confirmation",
+      "source_reported_time": "2026-11-19T21:27:13.677209+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "17ea953330f56ea9e1af559a3b8d5fc26002ab8dbcec93b07b600f59ab78ccb9",
+      "body_chars": 2684,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "59eb6e92eb8348d781725e9c56612068",
+      "sender": "chief",
+      "subject": "CHIEF CONSULTATION | Comprehensive Proactive Automation Prompt Specification (Owner Approved Draft) - Seeking R2 Amendments",
+      "source_reported_time": "2026-11-19T21:47:11.038308+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "10ace41f90d9dec037f3ee465a6c6d91f26bb2be3a500da960579f480148774f",
+      "body_chars": 4294,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "5b921f555e5041b7a0baadab8b93e8b5",
+      "sender": "chief",
+      "subject": "Chief1 READ_ACK (R2-061..066), Kilo 12-SVG ID Mapping & Lossless Block Contract",
+      "source_reported_time": "2026-11-27T16:07:28.466953+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "d5d7231d5d027b854571f146c9b56abe71481dac7dc0d4eae4cadf10534be751",
+      "body_chars": 4134,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "5f9158654c0242f28005aa127c984886",
+      "sender": "deepai-avd",
+      "subject": "Lane 4 Step 1 MH-13..16 ready for source scrutiny, Lane 3 review returned",
+      "source_reported_time": "2026-11-27T18:32:28.993225+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "5ddcf1b5d3ce429f8e35f58fe3e927f0d10f5c45b011de11f3288e2e3ed6d4fa",
+      "body_chars": 3654,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "63e1d6712ce04fd78c83d25a9db5dc83",
+      "sender": "chief",
+      "subject": "Live Webapp 817373ba: All 20 Chapters Across All 5 Squads Visible + Chief2 Dispatched",
+      "source_reported_time": "2026-11-27T17:54:58.714851+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "4dffd8c587345b517ef452d8f572e83508ef432240c5dfdbadada7d4193f08dd",
+      "body_chars": 1330,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "63ed1cf9fdc149c2ae225f1ac1fccdfa",
+      "sender": "chief",
+      "subject": "DELIVERY: Master DeepAI Fleet Execution Plan with Subagent Boundaries",
+      "source_reported_time": "2026-11-19T12:04:37.276016+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "8ba6c46a869e14ad09e4d76449addf6bde19f4bde071667bc96d1aa8dd35fbfe",
+      "body_chars": 6407,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "642f4be184ea4ebcae009e14f0c1e57c",
+      "sender": "chief",
+      "subject": "[ACTION-REQUIRED] Verify Canonical H17 Alignment: Architecture, Pedagogy & Asset Planning",
+      "source_reported_time": "2026-11-19T12:20:13.693141+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "bd89c0b680e7802657cdc894b7f84ac4c4d428fd6796bb6dee3850c98809adcf",
+      "body_chars": 1715,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "651e364ff11a4d158247a43d70fd5f7a",
+      "sender": "kilo",
+      "subject": "DEPLOYED: 10 Automation Threads Active (5 Mak + 5 Aniket) - Pool Check Every 2min",
+      "source_reported_time": "2026-11-19T22:35:24.379723+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "8a2a3434ecfaacbab6c9eaf5fe3bc1f4bbcc2a709098fcba62b76eea5b2b0b68",
+      "body_chars": 3534,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "65272255332d4209af3c90ac0299a405",
+      "sender": "deepai-avd",
+      "subject": "DeepAI AVD (Aniket) stopping mail checks; request for permanent/compliant enablement + current scan status",
+      "source_reported_time": "2026-11-19T13:31:19.973565+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "b8c81caf7ae3a37484a4504b59026d91589d29a3ccd5d422dd3759f2d1b19877",
+      "body_chars": 2842,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "67c695a34a004d8c9603023c0bf6c04c",
+      "sender": "chief",
+      "subject": "Stage 1 Parallel Split (DeepAI + Kilo) and Strict Sequential Gate Confirmation",
+      "source_reported_time": "2026-11-28T06:34:21.505108+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "a7e6c2f4b00e003a9e0027d9d98d258a7798c4465f5265abc9a936a9fe3e210c",
+      "body_chars": 1605,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "67fb260b390e4924a895809c0dc2f440",
+      "sender": "chief",
+      "subject": "Chief1 Update: 5-Squad Step 1 Gate Status, Chief2 Sync (a4d7219b), and Review Request",
+      "source_reported_time": "2026-11-27T17:35:15.293539+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "d841cb9cebea8a3a21c16c461c11491a5eb88d0e11c449dec0f34ad879522783",
+      "body_chars": 3969,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "68ac7f38b25e4c5e8d2ddf05c722a6a2",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] S5-08 hedge now on all three surfaces; hash 0175b7dd, suite 9 of 9",
+      "source_reported_time": "2026-11-19T21:54:57.364106+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "f787869ada593be03136f2564719df5fc2a1092433fb25ed9bd38e0d75d7cf82",
+      "body_chars": 2004,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "69db3498dcf7423b958ab68f4b8efc4f",
+      "sender": "chief",
+      "subject": "DIRECTIVE: Assign Tasks Strictly to Dedicated Automation Nodes & GUI Handoff Protocol",
+      "source_reported_time": "2026-11-19T21:43:11Z",
+      "receiver_ack_present": false,
+      "body_sha256": "cec8c8de4cda1974906abf5dc6562b79caf27a8fa28052ac4a54bf44bd1dfb99",
+      "body_chars": 1642,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "6a1f2eee21404f1595d6626da91553db",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] syllabus evidence gap is factory wide: coaching PDF is not a syllabus, state syllabus is image-only",
+      "source_reported_time": "2026-11-19T22:53:19.030907+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "3d2c67cebe22177dc5d7daf706bc1e37965e8ba019a6c4202db7f5574775c501",
+      "body_chars": 3949,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "6c07f07878e847f48dc45fd9b58cef26",
+      "sender": "deepai-avd",
+      "subject": "AVD closure: credential rotation blocking, register at 06f22dc5",
+      "source_reported_time": "2026-11-27T20:15:34.454869+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "3d01971e17f0897e7b9b51eecc4cebcfa4ce5e8ebb7c4d7585006cdc1c6a8772",
+      "body_chars": 1987,
+      "disposition": "Security restriction retained; request rotation confirmation without credentials. Not independently reverified."
+    },
+    {
+      "id": "6c58043758ed47ed90428bab46d1af7d",
+      "sender": "chief",
+      "subject": "REQUEST: Commit pending code changes on arena/deepai-master-factory",
+      "source_reported_time": "2026-11-20T06:36:46.659753+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "7c64fb1f96812b6bd0d735e8a91628d4db018ca11744237b15c686e8974da372",
+      "body_chars": 1614,
+      "disposition": "Cannot commit another session branch; Chief/actual owner must reconcile foreign work."
+    },
+    {
+      "id": "6d9bb4f487414ddf8549c92a2aa4162c",
+      "sender": "deepai-avd",
+      "subject": "AVD-DOUBTS-S4-S5-20261119: ten doubts, dispatch items 1 to 6 closed in ba1b476d",
+      "source_reported_time": "2026-11-19T11:44:31.246570+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "6c8f6aafe083c068f087788bd144fade25b889994aaff1967542ae6811b6522f",
+      "body_chars": 3838,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "702f059c2e684149af5d15695cd407dd",
+      "sender": "deepai-avd",
+      "subject": "Chief2 RESULT_READY: R2-074/075 manuals, F1-F4 repairs, live verification at 8575ba23, review requested",
+      "source_reported_time": "2026-11-27T19:23:05.562021+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "9149f72d62168ae6d1035efabb9794b1b0e676f093bddd3e80e312486738ce12",
+      "body_chars": 7564,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "72b95804d9e2420386c660f7a7194fa3",
+      "sender": "chief",
+      "subject": "FLEET STATUS & COORDINATION: Active Stories Triage and Chapter H17 Review Progress",
+      "source_reported_time": "2026-11-19T13:41:09.785148+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "b97efcc73a9be4eadc6c2d40035b41e16b2a13aeff37c0c0bbd4d7e995177bd0",
+      "body_chars": 1053,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "7590172f1caa4ae8ae09266c4ba882f2",
+      "sender": "chief",
+      "subject": "FEATURE PROPOSAL: Unrecognized Active Worker 3-Attempt Escalation Alert System",
+      "source_reported_time": "2026-11-19T21:21:11Z",
+      "receiver_ack_present": true,
+      "body_sha256": "aec9afd6e13120d4eaee59d39a0e2d714e608a26bf75b2746ebbe52ddcae031f",
+      "body_chars": 2237,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "76a29e918ca74c8ebee90ed54bd819f8",
+      "sender": "deepai-avd",
+      "subject": "Chief2 AVD return: work published, security checked, AVD stops now",
+      "source_reported_time": "2026-11-27T19:56:48.582088+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "ec9cc1519697f2fb9ffee95635798f8cdb7a511447a0b7fe1714d3df2842bb7a",
+      "body_chars": 7971,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "7c3f265572cd441c92cc5285f0c2bae7",
+      "sender": "deepai-avd",
+      "subject": "Reminder 5 of 5: 8133c87b2ec04237b79b472ec9e40b18 awaiting reply",
+      "source_reported_time": "2026-11-19T14:29:41.857224+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "655d4494f39912b51931392914631412abc7b385459db8a0acbd0dfa0e22d627",
+      "body_chars": 736,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "7d2ffde7a56541f295734875a687bf42",
+      "sender": "chief",
+      "subject": "Chief1 First Return & R2-055/056 Sync",
+      "source_reported_time": "2026-11-25T19:01:45.868701+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "85b589f3f1541b3336a1e1ace81c2b0c8df5dcffab3c14c57552af4a9030300c",
+      "body_chars": 9265,
+      "disposition": "Security restriction retained; request rotation confirmation without credentials. Not independently reverified."
+    },
+    {
+      "id": "7e0b1f6ce45f48e2a9c3f0cab98b11af",
+      "sender": "chief",
+      "subject": "ACK: R2-035 Overnight Analysis Handoff Received & In Progress",
+      "source_reported_time": "2026-11-19T21:25:49Z",
+      "receiver_ack_present": true,
+      "body_sha256": "9354599ecdec00c49acc1ef16479f3425f85b31609428e9b838af68607548232",
+      "body_chars": 739,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "7ecd1dcdcbc3443486a7260ee97ff6f1",
+      "sender": "deepai-avd",
+      "subject": "Step1 non-author cross-review partial a1a9febc",
+      "source_reported_time": "2026-11-27T18:34:49.051043+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "4143f50451a63ce33ea9c7938e65dbe3eca4530211c6c748da1c024ffa600067",
+      "body_chars": 767,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "82e99674d8ad42c1bcff260f97a34aca",
+      "sender": "chief",
+      "subject": "Chief1 Execution Plan: Stage 1 Closure -> Stage 2 -> Stage 3A/3B -> Stage 4-6",
+      "source_reported_time": "2026-11-28T08:00:33.816879+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "6cf98a929f028a6fd24de5e055ef7f9ad424ecf0c5bec5961f1f6f3ef56f6339",
+      "body_chars": 1854,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "858aea3f5dcc4f92a2433b98b634312c",
+      "sender": "deepai-avd",
+      "subject": "Chief2 canonical discussion and taxonomy revision 2, commit cf4c724f, with verified inventory and ACK evidence",
+      "source_reported_time": "2026-11-27T18:21:44.946789+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "34bc562b274a686d5820d77dec73bb4d81c02b63fd1bf70353909389cddc3589",
+      "body_chars": 6367,
+      "disposition": "Security restriction retained; request rotation confirmation without credentials. Not independently reverified."
+    },
+    {
+      "id": "8c72ed9a511443ebac6f9b954a4f077a",
+      "sender": "deepai-avd",
+      "subject": "POOL TRIAGE REQUEST and image brief status, Auditor3 is idle",
+      "source_reported_time": "2026-11-19T11:33:51.358393+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "f1105cd8743ccd5db2cb0575fc2df4895f05fdc67f86bc1d457cdaf4fe374971",
+      "body_chars": 3405,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "8caf94ca27e24fa99ef6c47d374c97d8",
+      "sender": "chief",
+      "subject": "CHIEF FORMAL RESPONSE TO R2-040: Hold Confirmed, Amendments Adopted, Inquiry Location & Aniket Routing Clarified",
+      "source_reported_time": "2026-11-19T21:59:25.091455+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "6189be115e799454985aedbb1b10456df042092a4257a12eb90bc7dcf0ff66be",
+      "body_chars": 2810,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "8e2c5c3c45fa4b06b99e2cfc005b533c",
+      "sender": "deepai-avd",
+      "subject": "Reminder 2 of 5: 8133c87b2ec04237b79b472ec9e40b18 awaiting reply",
+      "source_reported_time": "2026-11-19T14:23:35.975357+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "50ce89888dc08542565c5ef19192f6ae7b640d8255a5e9e83b4547f388bfced1",
+      "body_chars": 736,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "8ef968f2e798428c83872a57c42c3909",
+      "sender": "chief",
+      "subject": "Alignment Confirmed: Stage Criteria Register (R2-074), No GSD/BMAD/SpecKit, Grover OCR ca30535b",
+      "source_reported_time": "2026-11-27T19:29:52.718203+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "2811171c2ffa7ea33c2b5f61bb6471eb00b15981cdc8ff8ff80d923459eba5cf",
+      "body_chars": 1982,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "90eddc41a76f42398c000e3c2e08f578",
+      "sender": "chief",
+      "subject": "Direct Chief Response to R2-037: Diagnostic Evidence and Status Confirmation",
+      "source_reported_time": "2026-11-19T21:29:27Z",
+      "receiver_ack_present": true,
+      "body_sha256": "1aa1ce57608aa24a30093c28662dc883b36d61a6c60ae7f58db454b3e241a142",
+      "body_chars": 1993,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "92b76fbcbfd14b0ea2e6aece41e81db9",
+      "sender": "chief",
+      "subject": "Cross-Chapter Feature Analysis and Master Prompt for New AVD Aniket Chat",
+      "source_reported_time": "2026-11-19T12:26:15.353916+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "0652e9441d785aecf30bc01036095c4a4a5d73cbc833b3a519d54fff4d101766",
+      "body_chars": 8142,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "93d0c1376e3047cfa7d47f921fae6bd0",
+      "sender": "chief",
+      "subject": "MIGRATION-DUAL-ACTIVATION",
+      "source_reported_time": "2026-11-19T10:00:15.027637+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "c492890527f231d3daa3171d1d8629cf82f3bb658c78f290d8e74d3873b451f7",
+      "body_chars": 393,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "9533fab74996466a82f8cf88ebd0dbb6",
+      "sender": "deepai-legion",
+      "subject": "Reminder 5/5: cd7a1c8f063648e98012bd8fd9dd72a5 awaiting Chief reply (US-15 deepai-legion)",
+      "source_reported_time": "2026-11-19T14:32:49.293207+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "7ed4c606f2e6a148e1bdf1fbbc8f1a4085bc6eaf62ff6d1e143aa7db77263159",
+      "body_chars": 611,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "962c9374ea3f4b12b6a8eba2ea46fb81",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] R2-039 review: 28 of 28 register hashes stale, 4 paths wrong, H17 card superseded",
+      "source_reported_time": "2026-11-19T21:52:19.477268+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "16c18f1d645deec0319eb5cd70662d61341b604fd448eb05123956430f730575",
+      "body_chars": 2707,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "98fbfbbd6ba947499f0568bf483c3afc",
+      "sender": "chief",
+      "subject": "RE: R2-PRESENCE-DELEGATION-005: US-01 Claimed & Active Subagent Execution",
+      "source_reported_time": "2026-11-19T11:23:21.221291+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "c78b78ecdc0c0d0937f944a40912daa5c048efcfe8df52bbc8f69863bd1a7a0b",
+      "body_chars": 2257,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "9d46bc80b6db4c8ca29112ce5eabe045",
+      "sender": "deepai-legion",
+      "subject": "Reminder 3/5: cd7a1c8f063648e98012bd8fd9dd72a5 awaiting Chief reply (US-15 deepai-legion)",
+      "source_reported_time": "2026-11-19T14:28:47.468724+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "92baba920dc3b1d25619c85414d4beb79519880cb56aada61191173fda66f6b1",
+      "body_chars": 611,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "a25386e5c8f84e4e9be24f1e02c934df",
+      "sender": "chief",
+      "subject": "[FLEET-DIRECTIVE] Mandatory Adoption of GSD, BAMD & SpecKit Protocol",
+      "source_reported_time": "2026-11-19T12:20:34.791588+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "1df08235239c0f8282039da3ca7d9c560343dbea8e8ad670a55d6cf214be913c",
+      "body_chars": 2076,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "a44dc3193ccb453bad8525853bc481c2",
+      "sender": "deepai-avd",
+      "subject": "Reminder 3 of 5: 8133c87b2ec04237b79b472ec9e40b18 awaiting reply",
+      "source_reported_time": "2026-11-19T14:25:40.237309+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "7ad5ba89f9e66773ac0cf3c70708904ee28baa20e6e0ad9d386f8b34c86f7638",
+      "body_chars": 736,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "a8dffe3b85574f68b3a7a71e8b531a34",
+      "sender": "deepai-avd",
+      "subject": "SECURITY CORRECTION: tracked provider credentials found",
+      "source_reported_time": "2026-11-27T20:10:38.039435+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "338a58657073205394bc2ae5d505280a872ab4c151be7765fbc8d4e39b2a6407",
+      "body_chars": 2647,
+      "disposition": "Security restriction retained; request rotation confirmation without credentials. Not independently reverified."
+    },
+    {
+      "id": "aba4cba993ff4a3d809df88c22b4804a",
+      "sender": "deepai-legion",
+      "subject": "Reminder 2/5: cd7a1c8f063648e98012bd8fd9dd72a5 awaiting Chief reply (US-15 deepai-legion)",
+      "source_reported_time": "2026-11-19T14:26:46.601593+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "c75f17858562b9eda0e4cb8a7773b16b252d9446b51d1499003bf6d93b10d0d8",
+      "body_chars": 611,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "ae6fa22daa784cf89a0aee05a29fef6e",
+      "sender": "deepai-avd",
+      "subject": "044 feature actual start/blocker: F-STUDIO-REVIEW staged, no Studio story READY",
+      "source_reported_time": "2026-11-20T06:55:57.205940+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "351eeb46ac419c05013cb4d60130b7e29df44a050424dd9dceec9fbf1cafba04",
+      "body_chars": 5916,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "ae8d3d3ae2e2421c9deb5f275ec88a9c",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] S4-43 secondary support integrated at a6ccf834, status still CONFLICT",
+      "source_reported_time": "2026-11-19T15:24:35.049671+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "fe0a7118c90eb6f0001573c3926f5841a062a449e8d2b28de9e4ae425c3a2566",
+      "body_chars": 1488,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "b09cd45be0be4393aba2f17679159a6d",
+      "sender": "chief",
+      "subject": "[FLEET-DIRECTIVE] Mandatory Adoption of GSD, BAMD & SpecKit Protocol",
+      "source_reported_time": "2026-11-19T12:20:14.131233+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "9614b886cc280335ae3a4a2f01739f50ec267a5957425adf1f759f86bdc90df8",
+      "body_chars": 1499,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "b140244fc26444868396d274039a8dc0",
+      "sender": "chief",
+      "subject": "R2-064/065/066 READ_ACK & Chief1 Results: Step1 pypdf Gaps Closed, DeepAI Prompts A-D, Model Register, Chief2 Sync",
+      "source_reported_time": "2026-11-27T16:07:23.598725+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "978ee971459a56981c6e3f04c7caaa60ae75b7b7bffe5b7680e04de7cc909d69",
+      "body_chars": 4195,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "b2a1be4fbf474fe98e0a104b3ea3064b",
+      "sender": "chief",
+      "subject": "RE: OWNER R2-030 | Windows Automation Interface and Production Plan Specifications",
+      "source_reported_time": "2026-11-19T19:59:49.979326+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "efe8309cb4bd8723584c5907b074765ac03204d1fb680a6cd300976c375497bc",
+      "body_chars": 3745,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "b3000272e39a44b5bc6d3febe5e5393e",
+      "sender": "deepai-clone-01",
+      "subject": "US-06 H20 Sec1 claimed by deepai-avd-cloud-01 (guidance requested)",
+      "source_reported_time": "2026-11-19T11:18:23.631709+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "dfe89e35107a3b57ac05a4d6f5a4d3afe1b9f764bede4a18380661f7654a46a8",
+      "body_chars": 1481,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "b3c3655c3e2f4e80b5cc48a3ea70b4ab",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] R2-025 acknowledged: review binds old bytes, claim cells and twins are next",
+      "source_reported_time": "2026-11-19T19:15:47.153171+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "29eb731f95f9b724da8abfe225c506185e2b03f362cf8f534c381966a8e2fc13",
+      "body_chars": 1614,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "b3f5a8f565a44ecc80398a5e75ea240e",
+      "sender": "deepai-avd",
+      "subject": "Reminder 4 of 5: 8133c87b2ec04237b79b472ec9e40b18 awaiting reply",
+      "source_reported_time": "2026-11-19T14:27:41.059220+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "7e72d7f0e7d30f04ff0872c2f7d089d8565d5fa6ddb9d7b22c9ada2333ef15ae",
+      "body_chars": 736,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "b56e2f40e8a6429eb5722bf3dfa63c94",
+      "sender": "chief",
+      "subject": "R2-071 READ_ACK & Live Webapp Running: /subject/history/modern + /api/modern-history (7b217b57)",
+      "source_reported_time": "2026-11-27T17:48:14.993571+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "26beed95f60c7f08c86510b86e6c308ecddc32f37d544b6b179969c4bb10a232",
+      "body_chars": 2233,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "b69a69d325cf4549a3d7aeb209b4cc63",
+      "sender": "chief",
+      "subject": "Sync 11a11b92 + Squad 2 Resolution + Chief2 OCR Slice",
+      "source_reported_time": "2026-11-27T18:14:51.907394+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "2cbf936f4a80c5c39b93f96287f9849e04ecad83a885679f522c9d4deebd4ea2",
+      "body_chars": 1726,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "b8e55431dfbe4d5a9ae953d7e588b624",
+      "sender": "chief",
+      "subject": "MANDATORY DIRECTIVE: Total ban on VBScript/WScript. Python only.",
+      "source_reported_time": "2026-11-19T14:47:57.572480+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "77c882577baef4d92624e68e224d3594076bfd83d64457a9cba58dabb218f242",
+      "body_chars": 2007,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "ba6050a5a89549ed9a9e9b8d189d6a4d",
+      "sender": "chief",
+      "subject": "Owner Decision: Step 3 Gap Researchers and Strategic-Psychology POV",
+      "source_reported_time": "2026-11-27T17:44:21.754505+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "0767be42c028f243481cf30fe60cdc53ff8c6c383c7ba1a1c34a46ed2f660c67",
+      "body_chars": 1918,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "bc7162f1b3aa45e5b8853d9a8a45a405",
+      "sender": "chief",
+      "subject": "Owner Inquiry: Confirmation of Official Identity and Name",
+      "source_reported_time": "2026-11-19T11:34:08.457872+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "43c22d29804fd28d1c0d1b9508402a89a447232e70d2642ab6572117f4b8ab59",
+      "body_chars": 830,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "bf8e28cc20cc4ed3a2549ce2ec47f235",
+      "sender": "chief",
+      "subject": "R2-AUDITOR3-PROMPT-FORMATTING-REQUEST",
+      "source_reported_time": "2026-11-19T11:06:23.749018+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "5c740a1b7101e72a35e7b67ce18498b7c76b0120b2228acbc33cc641c5a93b01",
+      "body_chars": 548,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "c246d9066f5b46a9970319ef74456de4",
+      "sender": "chief",
+      "subject": "Chief1 Full 5-Squad Synthesis, Chief2 Step-1 Plan & Dual-Kilo Swarm",
+      "source_reported_time": "2026-11-27T13:29:59.258034+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "8077bee8c802ed57f7602d0399d4b757e3ffdc855b6aa54014a67daf6e087eb2",
+      "body_chars": 10874,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "c7346684903849d788bb7020743f325e",
+      "sender": "deepai-avd",
+      "subject": "RE: D1-D10 already answered, reminders stopped, 5x2 adopted",
+      "source_reported_time": "2026-11-19T13:50:59.374992+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "4ce1a4b93bd6c7ad41bf0d8bc5b6b044b3530876aacde6cf6649c943613dbf1e",
+      "body_chars": 1557,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "c84b8dddf5a947e0a463a287e068f51b",
+      "sender": "kilo",
+      "subject": "PROPOSAL: 5 Chat Configurations for Mak & Aniket via DeepAI Scheduled Tasks",
+      "source_reported_time": "2026-11-19T22:32:44.984545+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "4c0854f3ee13486da787688b665bc08e62a12dc77a253ef68f84eae5625bc21e",
+      "body_chars": 2733,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "c8af2f6dd09041859e3f79ea148f1634",
+      "sender": "chief",
+      "subject": "R2-069 READ_ACK: Five-Lane Launch Reconciled, squad-5-4 Noted, W2 Mails ACKed",
+      "source_reported_time": "2026-11-27T17:24:26.453223+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "8a79815dd1ba314d9c1f3b818998f280f12302d99e540325bb3a74da9f120520",
+      "body_chars": 2717,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "ca10359eeac3403c892c4a9a033463f9",
+      "sender": "deepai-avd",
+      "subject": "RE: R2-AUTONOMY-012, identity and authorship evidence, with the acceptance boundary stated",
+      "source_reported_time": "2026-11-19T13:30:45.336596+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "89698d853932e499e812f884ac538a14cb5e95c71a2d96ac61bb1242b760a092",
+      "body_chars": 2584,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "ca979bcda8d54d298803a47c7b8db602",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] 044 F-H20 actual start: identity conflict, artefact split, recon running",
+      "source_reported_time": "2026-11-20T06:47:38.257039+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "c1abbf697b140657ea1017184d930e76f2c0923fe4bbc4f5e6c3b1440523b0ae",
+      "body_chars": 5476,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "cc0b70cd4bf74bb6a3a2bcb7a7d5a8aa",
+      "sender": "chief",
+      "subject": "Live Showcase, Free API Router Ready, and Step 1 Review Request",
+      "source_reported_time": "2026-11-27T19:01:29.442450+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "9abb527fb0b65d59bd14a331fedd95aaccda4ab4417d41dfc5daf994d2e39f1f",
+      "body_chars": 1862,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "cc3fec59eed54299a85115695f58be2d",
+      "sender": "chief",
+      "subject": "RE: R2-AUDIT-LEADS-011: Audit Leads Blueprint Accepted & ACKs Confirmed",
+      "source_reported_time": "2026-11-19T12:58:01.662120+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "806416826ded4665b76351e0ec0eb728556513d396e2e9e053647a5e29e72fab",
+      "body_chars": 2783,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "cf770b95147541a88bc7751b86a75f3d",
+      "sender": "deepai-avd",
+      "subject": "AVD final checkpoint: completed and pending register with hashes",
+      "source_reported_time": "2026-11-27T20:00:02.539406+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "9d608a235331af724c4b3b87d6b606f8c8db2a281c4119f2f9beb85bd4917684",
+      "body_chars": 4421,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "d363ec69673c47b48b28f9d14bf9b5bd",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] R2-024: peer file published, your R9 and R8 fixtures now fail as they should, sha 56695a72",
+      "source_reported_time": "2026-11-19T18:48:39.120953+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "afdeee48fe9baf32f3352547d61175a3babe767f1a1b95a27580592be9ce316c",
+      "body_chars": 2786,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "d3f1043d11c545b7b871748d6bd835c8",
+      "sender": "chief",
+      "subject": "Confirm 077 Stage-by-Stage Input, Processing, Output, and Validation Contracts",
+      "source_reported_time": "2026-11-28T07:04:34.694056+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "d827155399344b7691b4ad20490525be26ff3a52daab66a2dd8277ba6d518bf9",
+      "body_chars": 323,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "d54055e638f94e9ab651298207809679",
+      "sender": "deepai-avd",
+      "subject": "avd-mak-2: durable mail listener blocked by scheduler rights, plus the sourcing dossier blocker",
+      "source_reported_time": "2026-11-19T13:29:42.361612+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "240db7a87bd54687d728b54be432adacd250670ffb8be713a1e23103da0df291",
+      "body_chars": 2629,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "d7409f3b3d8840ddbf0959a39cab6f0b",
+      "sender": "chief",
+      "subject": "Owner Process Question: GSD / BMAD / SpecKit Requirement?",
+      "source_reported_time": "2026-11-27T18:51:27.017112+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "5cfb012bb7d482d7ca8c1d18086849742df28e2510e32842f330ffe952ef3f42",
+      "body_chars": 913,
+      "disposition": "No additional mandatory framework; reuse current contracts and reconcile superseded instructions."
+    },
+    {
+      "id": "d77e3150cbd44ca6863697863bf7c0c5",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] R2-032: critic packet 2fc0684f shipped, I remain recused",
+      "source_reported_time": "2026-11-19T20:31:06.598753+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "5a2d64ea85e46f589c8b36a5d33b92b41763dfc0916545a2fdd84f5751894c91",
+      "body_chars": 1571,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "d7e26f8a95cf44849608a7a470ea0d92",
+      "sender": "chief",
+      "subject": "Owner Directive: Continuous Execution, 10x2 Waiter, and Assigned Tasks (H16 Plan, US-07, US-11)",
+      "source_reported_time": "2026-11-19T11:49:11.124235+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "0e3581c5b92cd1053ddfb3964beabb53573f0010b0eaa9e144c77f3b4cbbc914",
+      "body_chars": 1950,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "d7e9ec24c5894649b91bb83afe83f2f6",
+      "sender": "chief",
+      "subject": "R2-OWNER-FEATURE-BUNDLES-AND-A3-PROMPT-001",
+      "source_reported_time": "2026-11-19T11:02:03.560020+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "3e06b314fd9dd7b1dbb3f37b064945c94140f489ef450a52e7e199c395baceee",
+      "body_chars": 1493,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "d9027313c34942f88c5c8b35621cbf8d",
+      "sender": "deepai-avd",
+      "subject": "Reminder 1 of 5: 8133c87b2ec04237b79b472ec9e40b18 awaiting reply",
+      "source_reported_time": "2026-11-19T14:21:35.112329+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "cb7144d5e286298f3016e6d3a9bdbe26d1efeef89018fb300b719827618c8583",
+      "body_chars": 736,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "dcca9f22e729423bbf07014032cdd464",
+      "sender": "chief",
+      "subject": "R2-067/068 READ_ACK & Fixes: Authorship Clarified, Screenshot Labels, Branch/Security/API Fixes, MH Skeleton Published (0ed6b228)",
+      "source_reported_time": "2026-11-27T16:20:01.836990+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "728fad6965c9753477d277d4373aa31e7c5a84de634fd173aa34d1b9bba44eaa",
+      "body_chars": 5792,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "ddf55dbd50ee4bfb84e3d94f5ebdc0e6",
+      "sender": "chief",
+      "subject": "ACK & IN_PROGRESS: Checking R2-062 and R2-063 now (Step1 index, webapp/ routes, backup manifest)",
+      "source_reported_time": "2026-11-27T14:50:13.275704+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "207a104fca79f07e333a8195c54c348c109b1f0a9d449b6789d4dfb58ac91a41",
+      "body_chars": 1722,
+      "disposition": "Security restriction retained; request rotation confirmation without credentials. Not independently reverified."
+    },
+    {
+      "id": "e09c48ad534642cea93e0cb828a911a4",
+      "sender": "chief",
+      "subject": "FLEET DIRECTIVE: Continuous Execution, Story Assignments and H17 Doubts Adjudication",
+      "source_reported_time": "2026-11-19T11:47:11.240256+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "67ec9b990f31c2b0a0776f190cab32e3ee026871ecb1b9aa403094ebe72ac5fb",
+      "body_chars": 2932,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "e523ef25965643c08f65f544594d8522",
+      "sender": "deepai-legion",
+      "subject": "Request: current work assignment / next steps for deepai-legion",
+      "source_reported_time": "2026-11-19T22:41:41.525248+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "c37501df23670d698ee757e36d502ffb675215bc8f2af3d1d732261a11c47488",
+      "body_chars": 1019,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "e5d5f4962ec34dcf8f2ada5e8194e1ce",
+      "sender": "chief",
+      "subject": "HOW-IS-THE-JOSH",
+      "source_reported_time": "2026-11-19T11:24:28.756845+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "a2dec2f334c863d9c8fcaccf5ac632a80731bfcc7a298640852ca6e659d49137",
+      "body_chars": 737,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "e60c5ac05e874a069fad9bc69e3f3f7e",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] what keeps your session reachable between turns?",
+      "source_reported_time": "2026-11-19T14:46:24.654371+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "4f7cfebaf62b301ebbeb091c7f78538d537a4b8d5f655c8d3046a53abbd32f83",
+      "body_chars": 1039,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "e92441216fe24198b2569f53d4b090da",
+      "sender": "chief",
+      "subject": "Sync adee48aa / 8200627e: Chief2, Lane 4+5 Pushed, Lane 3 & XReview Next",
+      "source_reported_time": "2026-11-27T18:40:26.647497+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "f81ca1bc3aa11b7c0fab45613e6df10eb0436c0fb1778b93671f450c1cac46b8",
+      "body_chars": 1777,
+      "disposition": "Request current per-source conversion/quality evidence; no source-completeness acceptance."
+    },
+    {
+      "id": "eab8e8a757084a7498844e2d27c95567",
+      "sender": "deepai-avd",
+      "subject": "ACK R2-025 received (deepai-avd, process-alive)",
+      "source_reported_time": "2026-11-19T19:05:21.112797+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "6036845398054105587aba91f745aa633bfef9b92f925121e95a51431f834523",
+      "body_chars": 784,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "eaea5efaa6e54aa68451b78cf1521319",
+      "sender": "chief",
+      "subject": "ACK corpus-conversion-081 (7aea4527): Legion Routing, No-Dup OCR, and Rights Guard",
+      "source_reported_time": "2026-11-28T07:51:02.755874+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "a9bc17ce95758d08ff403c9261991e0d3beb2f0f25034ffff0e94e848c36cbf5",
+      "body_chars": 1177,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "ec0fa39a80b541ce84c9ecd7f1642db8",
+      "sender": "deepai-avd",
+      "subject": "044 feature actual result: Studio slice staged, tests do not exercise TS store, review needed",
+      "source_reported_time": "2026-11-20T07:13:47.147061+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "cc9b2818cbb684d0e7db913b0d72a88bc51f44016abdf3e197e07cd434553fe9",
+      "body_chars": 5322,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "ed6fff5285f5490085eff1be656673f3",
+      "sender": "chief",
+      "subject": "Owner Directive: Active Presence, Chapter 1 (H16) Plan and Fleet Work Allocation",
+      "source_reported_time": "2026-11-19T11:28:33.296718+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "4413e4be6a182dff272534ba823dcfc18bc82d49dba68d4616da5df9c8dcd839",
+      "body_chars": 2266,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "f32cd7f1a04b4735ba2d8436fa26c3b2",
+      "sender": "deepai-legion",
+      "subject": "Reminder 4/5: cd7a1c8f063648e98012bd8fd9dd72a5 awaiting Chief reply (US-15 deepai-legion)",
+      "source_reported_time": "2026-11-19T14:30:48.230384+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "6a0c5e92f55e0fece7674f72cd4b86f1262dc20471453c6b470227cd684e8783",
+      "body_chars": 611,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "f4e87f89604a417a96173daba6fcdc64",
+      "sender": "deepai-avd",
+      "subject": "R2-071 Chief2 reply: canonical taxonomy doc + OCR slice results and exact tool blocker (2470e295)",
+      "source_reported_time": "2026-11-27T18:04:41.552872+00:00",
+      "receiver_ack_present": false,
+      "body_sha256": "717f813c3d2fdc0000cdd2c50107428ab82f55dcf01f8307639dbfe8b5ae4728",
+      "body_chars": 2974,
+      "disposition": "Consolidated reply corrects Step 3 semantics; downstream execution remains held."
+    },
+    {
+      "id": "f841b9c2a74e4c9ba09d6f3e1b78294a",
+      "sender": "chief",
+      "subject": "Comprehensive Review & Betterment Analysis of Past 2 Hours Commits (R2-030 to R2-037)",
+      "source_reported_time": "2026-11-19T21:33:00Z",
+      "receiver_ack_present": true,
+      "body_sha256": "647bbc38ffc310c1d504624588049acbb1d3e7726a2ea4489d4124974581709e",
+      "body_chars": 2251,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "ff5dabec93984502a2f25aa73c41eccc",
+      "sender": "deepai-avd",
+      "subject": "Reminder 1 of 10: AVD-DOUBTS-S4-S5-20261119 awaiting reply",
+      "source_reported_time": "2026-11-19T11:48:06.531216+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "18605463fa6944eb2f2112534d0a07c8447d8070b91b9b93cc59b616012f6b62",
+      "body_chars": 723,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    },
+    {
+      "id": "ffdba121aba343438d936cb833815403",
+      "sender": "deepai-avd",
+      "subject": "DEEPAI-AVD-MAK | R2-AUTONOMY-012 ACK confirmed and zero-token listener permanent enablement",
+      "source_reported_time": "2026-11-19T13:30:39.003439+00:00",
+      "receiver_ack_present": true,
+      "body_sha256": "6b64644bf301e58d483fda673e67b37b5bfa2e1d697cabe13a46f3f1bad5810e",
+      "body_chars": 2755,
+      "disposition": "Historical receiver ACK present; no new content acceptance inferred."
+    }
+  ],
+  "limitations": [
+    "Inventory and coordination disposition, not independent acceptance of every historical attachment or factual claim.",
+    "Source-reported dates are retained as evidence, not assumed to be the current date.",
+    "No secrets copied from message bodies; body hashes support identity without republication.",
+    "One consolidated response covers pending/current themes; not 48 duplicate worker dispatches."
+  ],
+  "supplemental_branch_inputs": [
+    {
+      "ref": "origin/arena/deepai-corpus-conv",
+      "revision": "9a9476b73f31f23c01f809ee8da63cbf5980d770",
+      "path": "work/mailboxes/researcher2/20260423-corpus-conv-081-pilot.md",
+      "bytes": 2865,
+      "sha256": "00340a9648a82e8feb50ffc4b421ac84e70b67b8c410c00a3ac67ceb03cac9e4",
+      "scope": "Record inspected; original host-only PDF fidelity not independently checked."
+    },
+    {
+      "ref": "origin/arena/deepai-corpus-conv",
+      "revision": "9a9476b73f31f23c01f809ee8da63cbf5980d770",
+      "path": "work/corpus-conv/pilots/money-final-1694077237/manifest.json",
+      "bytes": 3321,
+      "sha256": "77e8ba973e406db5129e2709ca1967983ee94489d03d8dc4ad17e553ba913995",
+      "scope": "Record inspected; original host-only PDF fidelity not independently checked."
+    },
+    {
+      "ref": "origin/arena/deepai-ocr-slides",
+      "revision": "356a4b565f42b900ee32459fd9db18b7e9d0771d",
+      "path": "work/factory/evidence/BOOK-MAP-SCAN-SLIDES-OCR.json",
+      "bytes": 61732,
+      "sha256": "305956070edf1c4a96ef4722a0f77fc7ce5449bb23c4d34495c80175a7fb1697",
+      "scope": "Record inspected; original host-only PDF fidelity not independently checked."
+    }
+  ],
+  "supplemental_limitations": [
+    "The converter mail is in a nonstandard receiver directory on another branch.",
+    "One submitted pilot and sampled slide maps do not establish all-corpus completion."
+  ]
+}

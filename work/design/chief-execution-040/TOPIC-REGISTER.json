@@ -1,0 +1,2360 @@
+{
+  "version": 1,
+  "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+  "chapters": [
+    {
+      "chapter_id": "H01",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/01-ancient-sources-stone-age.html",
+      "git_blob": "1e99b03c761c0f08acbe504b63133dab1b4c14bd",
+      "manuscript_sha256": "02c61a2d9dfb4ac6259a7594062257c916f5f50c04ad619b2d4b591b8e29a796",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Epigraphy, Numismatics, and Archaeological Stratigraphy",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H01-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Indian Stone Age Cultures and Madhya Pradesh Sites",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H01-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H01-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Heliodorus Pillar (Garuda Dhwaja)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H01-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Differentiate between Paleolithic and Mesolithic tool technologies",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H01-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Discuss the importance of archaeological and epigraphic sources in reconstructing ancient Indian history",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H01-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H02",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/02-indus-valley-civilization.html",
+      "git_blob": "839fdd2f0867bd3b6e7ab351fdd3e2a665cfd03c",
+      "manuscript_sha256": "2104099f7e49d2870c916d44dc4de01a0171ce5b9751031d63944c3752204531",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Urban Planning and City Layout",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H02-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Trade Networks and Material Culture",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H02-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Decline and Post-Urban Transformations",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H02-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H02-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Town planning features of Harappan cities",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H02-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Discuss the trade contacts of the Indus Valley people",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H02-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Evaluate the causes and nature of the Indus Valley Civilization decline",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H02-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H03",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/03-vedic-age-philosophy.html",
+      "git_blob": "02c5cdcc9ff29a2239dd3d2833370ccbcbc452ac",
+      "manuscript_sha256": "3e125aba3677c504707aa80126e37bb1410c64b7e832ce0342f022a49f6bcfa9",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Rigvedic Pastoralism and Early Society",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H03-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Later Vedic Stratification and Mahajanapada Foundations",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H03-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Upanishadic Philosophy and Spiritual Revolution",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H03-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H03-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Rigvedic varna vs later caste system",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H03-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Transition from tribal to state society",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H03-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Evaluate the spiritual revolution of the Upanishads",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H03-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H04",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/04-mahajanapadas-buddhism-jainism.html",
+      "git_blob": "8c700472dddf65d12dda030ff9b698d68439fad2",
+      "manuscript_sha256": "e6a580c67c23fb2f2bb2da5aa982e873884675a93a2d5fc5a784b46514803923",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Sixteen Mahajanapadas and the Rise of Magadha",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H04-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Four Noble Truths and the Tri-Ratna of Buddhism",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H04-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Jainism: Non-Violence and Eternal Truth",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H04-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H04-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Features of Mahajanapadas",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H04-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Comparison of Buddhist and Jain teachings",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H04-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Role of mahajanapadas in shaping early Indian statehood",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H04-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H05",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+      "git_blob": "1cf6ad624acef0ab7a191277e645f8c79f216428",
+      "manuscript_sha256": "df61e54eca369910cbfb3ab702ba1f4d8a399b1d8c33f9eea3b1308cbbaf3293",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Decisive Military Campaigns and Expansion",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Administrative Machinery and Statecraft",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Cross-Empire Currency and Administrative Rosetta Stone",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "A. Institutional Post Nomenclature Across Major Empires",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "B. Monetary and Currency Systems Across Eras",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Historiography, Literary and Epigraphic Corpus",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Saptanga Theory of State",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Ashokan Inscriptions in Madhya Pradesh",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-009",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Contrast the Mauryan Administrative Machinery with the Gupta Imperial System",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H05-040-HEAD-010",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H06",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/06-post-mauryan-dynasties-art.html",
+      "git_blob": "38fb91e31c76f74034447eb8f7083a2c0e08da18",
+      "manuscript_sha256": "d338066e96861f997b63bfd0816c47158fbbf6bd1c78c30475f01810f63d7c82",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Shunga Empire and Cultural Resurgence",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H06-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Satavahana Dynasty and Deccan Satavahana State",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H06-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Kushan Art: Gandhara vs Mathura Traditions",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H06-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H06-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Shunga patronage of art",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H06-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Satavahana contribution to Deccan art",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H06-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Kushan art synthesis and its significance",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H06-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H07",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/07-gupta-empire-classical-age.html",
+      "git_blob": "30d1433ba72ed1de177f1a18594ccae778104fd3",
+      "manuscript_sha256": "53f5685a6e2eee5dd8b55786e4c288032efdbc349f63a5c2c13a92cd86a01586",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Gupta Imperial Expansion, Decentralized Administration and Land Grants",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H07-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Science, Astronomy, Metallurgy and Structural Temple Prototypes",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H07-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Society, Faxian's Account and the 'Golden Age' Historiography",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H07-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H07-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Navratnas of Chandragupta II (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H07-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Eran Pillar Inscription of 510 CE (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H07-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Highlight the architectural and epigraphic footprint of the Gupta Empire in Madhya Pradesh (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H07-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Critically examine whether the Gupta period truly merits the designation of a 'Golden Age' of ancient Indian history (200 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H07-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H08",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/08-post-gupta-harsha-kannauj.html",
+      "git_blob": "5fc95815dd807ea8aae2d07ea311f069d34f61ea",
+      "manuscript_sha256": "9b89aef83b0bdbcc318d1f345ec549a6d9c0d848ce67ac69524fef298e46c24f",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Harshavardhana and the Kannauj Empire",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H08-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Xuanzang Account and Tripartite Struggle Prelude",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H08-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Transition to Regional Kingdoms",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H08-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H08-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Harsha's religious policy",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H08-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Xuanzang's account of 7th century India",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H08-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Transition from Gupta-period unity to early medieval regionalization",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H08-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H09",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/09-delhi-sultanate.html",
+      "git_blob": "b36344b595e03a551009c0730285c8bfea17918c",
+      "manuscript_sha256": "8d44c7b8a5fe912606a564717ae4c003376222bed95afc746ad7cb3968524c90",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Early Turkish Invasions and the Slave Dynasty",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H09-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Consolidation under the Khalji and Tughlaq Dynasties",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H09-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Cultural and Architectural Synthesis",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H09-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H09-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Delhi Sultanate's early rulers",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H09-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Alauddin Khalji's administrative reforms",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H09-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Evaluate the Delhi Sultanate's legacy and historical assessment",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H09-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H10",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/10-vijayanagara-bahmani.html",
+      "git_blob": "ac848206b4aca019c01092d113457d95fe449e74",
+      "manuscript_sha256": "eed7fc75211dc089698c93d87db169f4a9ba0fe42ded946966396dc14d05ea3a",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Bahmani Sultanate: Formation and Early Rule",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H10-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Vijayanagara Empire: Origin and Expansion",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H10-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Cultural Rivalry and Architectural Innovation",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H10-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H10-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Bahmani Sultanate's provincial system",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H10-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Vijayanagara's military adaptation against Sultanate forces",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H10-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Compare Bahmani and Vijayanagara state structures and their regional impact",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H10-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H11",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/11-mughal-empire.html",
+      "git_blob": "5e8eb35f9bef5343c7a01dd230d7ea6c3bb7438c",
+      "manuscript_sha256": "d686fd1419e9251a57768184b9c15fd36c52f51f376f9becf7f5325b6698f848",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Babur: Panipat, Khanwa, Chanderi and Imperial Foundation (1526-1530)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H11-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Humayun's Exile and Sher Shah Suri's Fiscal-Administrative Blueprint (1530-1556)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H11-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Akbar to Aurangzeb: Mansabdari, Ain-i-Dahsala and Madhya Pradesh Subahs",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H11-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H11-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Zat and Sawar in Mansabdari (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H11-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Capture of Asirgarh Fort, 1601 (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H11-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Explain the mechanism of Raja Todar Mal's Ain-i-Dahsala system (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H11-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Analyze Akbar's policy of Sulh-i-Kul and Rajput integration as instruments of imperial state-building (200 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H11-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H12",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/12-bhakti-sufi.html",
+      "git_blob": "ce4b89bb86dd2677ec4189060ffd21cf6f92885b",
+      "manuscript_sha256": "da02e07e78f27538a7038054507fd67c8be4a26a7b595fe7119aa264d5bab892",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Bhakti Movement: Origins and Early Forms",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H12-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Sufi Tradition: Principles and Practices",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H12-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H12-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Bhakti vs Vedic ritualism",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H12-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Sufi silsilahs and their regional spread",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H12-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Evaluate the social and religious impact of Bhakti and Sufi movements",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H12-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H13",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/13-maratha-empire.html",
+      "git_blob": "86b456e68d6f8e89f044e317063d90cd311f103f",
+      "manuscript_sha256": "a7b0906c1ed8d0acc690d030a1e5b763d754bf93c285021cf3a21f07aacb6e55",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Chhatrapati Shivaji: Swarajya, Ashtapradhan and Fort-Based Statecraft",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H13-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Peshwa Era, Fiscal Levies and the Madhya Pradesh Confederacy",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H13-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Third Battle of Panipat (1761) and the Three Anglo-Maratha Wars",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H13-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H13-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Chauth and Sardeshmukhi (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H13-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Treaty of Mandsaur, 1818 (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H13-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Examine the structure and governance principles of Shivaji's Ashtapradhan Mandal (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H13-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Account for the transformation of the centralized Maratha Swarajya under Shivaji into a decentralized Confederacy under the Peshwas, and assess its impact on Madhya Pradesh (200 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H13-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H14",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/14-late-mughal.html",
+      "git_blob": "e6f5adf57fb0cf8aca25bdd94e2057362fd8342f",
+      "manuscript_sha256": "59109ca129a770e2bc0b8f4e99bce10f630f96aba790cca52c44b4a8e174ecab",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Muhammad Shah and Empire's Decline",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H14-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Nadir Shah's Invasion and Its Aftermath",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H14-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Cultural Synthesis and Urdu Language",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H14-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H14-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Muhammad Shah's reign",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H14-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Impact of Nadir Shah's invasion",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H14-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Evaluate the legacy of the later Mughal period",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H14-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H15",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/15-sikh-empire.html",
+      "git_blob": "346858bc409e9b6cbf84587c3a983406a4ea73e7",
+      "manuscript_sha256": "4c4819faef295176a3f5e13916971f4a44d9368abcb68e90299c707ac6a283e0",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Ranjit Singh and the Sikh Empire",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H15-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Anglo-Sikh Wars and Empire's Fall",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H15-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Legacy and Historical Assessment",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H15-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H15-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Ranjit Singh's administration",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H15-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Causes and consequences of Anglo-Sikh Wars",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H15-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Evaluate the Sikh Empire's significance in Indian history",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H15-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H16",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/16-advent-europeans-expansion.html",
+      "git_blob": "6b54775314e8f86822c9b48442db7a2121870ea0",
+      "manuscript_sha256": "1b0233e0a36221188ccdcca225336b88ee994d52a376f2a2001e6faf56c813f1",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Oceanic Catalyst and the Five European Mercantile Entrants (1498-1740)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Anglo-French Duel and the Three Carnatic Wars (1746-1763)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Conquest of Bengal: From Plassey Conspiracy to the Dual Government of 1765",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Subjugation of Southern and Central Powers: Mysore (1767-1799) and Marathas (1775-1818)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Frontier Consolidation: Sindh (1843) and the Two Anglo-Sikh Wars (1845-1849)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. Madhya Pradesh Flashpoints (1817-1819), Master Treaty Matrix & Mains Engineering",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Treaty of Allahabad, 1765 (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Battle of Mahidpur, 1817 (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-009",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Differentiate between the Battle of Plassey (1757) and the Battle of Buxar (1764) (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-010",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Evaluate the circumstances leading to the Dual Government of Bengal (1765-1772) and explain its catastrophic administrative and economic outcomes (200 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H16-040-HEAD-011",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H17",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/17-great-revolt-1857.html",
+      "git_blob": "c6545737ecca9232a0a7ebaac9a429dac81c4ee6",
+      "manuscript_sha256": "3167994e2bf45c57da3f2bfb651fa1d84040da7535b78ade6676239032fb9aca",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. The Imperial Ratchet: How Company Expansion Built the Structural Crisis",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "The Frontier Policy and the Dual Leash",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "The 6-Column Causal Spine: The Administrative-Expansionist Ratchet (1765 to 1857)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. The Social and Agrarian Powder Keg: Taluqdars, Peasants, and Insecurity",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Dispossession of the Landed Magnates: Awadh and Inam Confiscations",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Peasant Ruin and the Moneylender's Ledger",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Socio-Religious Anxieties and Statutory Interventions",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Military Mechanics and the Spark: From Barrackpore to the Fall of Delhi",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "The Social Composition and Service Grievances of the Bengal Army",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-009",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "The Cartridge Trigger and the Chain of Outbreak",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-010",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "The Major Northern Epicenters",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-011",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Madhya Pradesh Epicenters of Resistance: Mahakoshal, Ramgarh, Malwa, Nimar, and Bundelkhand",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-012",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Before the fighting: what \"Madhya Pradesh\" meant in 1857",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-013",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Mahakoshal: Garha-Mandla, the verses, and the guns at Jabalpur",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-014",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Ramgarh: Rani Avantibai and the Court of Wards",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-015",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Malwa: the Indore Residency and the Holkar army",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-016",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Nimar and the Satpura forests: Khajya Nayak, Bhima Nayak, and the limits of colonial reach",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-017",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Sagar, Rahatgarh, and the Bundelkhand frontier",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-018",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "What the Central Indian pattern shows",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-019",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. The Climax: Kalpi, Gwalior, Kotah-ki-Serai, and the End of Armed Resistance",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-020",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "After Jhansi: the problem the rebel leaders now faced",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-021",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Why Gwalior: a fortress, a treasury, and an army that could change sides",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-022",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "1 June 1858: the seizure, the treasury, and the payment of the troops",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-023",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "The counter-offensive: Morar, Kotah-ki-Serai, and the death of the Rani",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-024",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Tatya Tope's ten months",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-025",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Why the revolt failed",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-026",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "How historians have read 1857, and how to use the debate",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-027",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "From revolt to imperial reset",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-028",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. The Imperial Reset: Government of India Act 1858, Queen's Proclamation, and Peel Commission",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-029",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "The Government of India Act 1858 (2 August 1858)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-030",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "Queen Victoria's Proclamation (1 November 1858)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-031",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "The Peel Commission and Army Reorganization (1859)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-032",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC By Hand: Segregated Exam Practice Companion",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H17-040-HEAD-033",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H18",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/18-socio-religious-reform-movements.html",
+      "git_blob": "17579d55798ca881eb09b7035825c3aa6cced86e",
+      "manuscript_sha256": "e42d514260cf99d7c65bcb7e94953eb676f3ef42d855521b72934f57878873c9",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Bengal Renaissance and Raja Ram Mohan Roy (Brahmo Samaj)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H18-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Dayananda Saraswati and the Arya Samaj Movement",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H18-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Ramakrishna Paramahamsa and Swami Vivekananda",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H18-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Western India and Subaltern Reforms: Jyotirao Phule",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H18-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Islamic Reform Movements: Aligarh Movement",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H18-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. Social Reform Legislation and Women's Emancipation Matrix",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H18-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Engineering: Socio-Religious Reform Movements",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H18-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H19",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/19-early-nationalism-inc.html",
+      "git_blob": "b1d2093f8a62afe45bddfc3898e01fee23d80647",
+      "manuscript_sha256": "50e1c546e44c596b77194d2540ee454d3892a969e57b2cd9750a8f9ce530eb16",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Pre-Congress Political Associations and Safety Valve Controversy",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H19-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. The Moderate Phase (1885-1905): Constitutionalism and 3Ps",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H19-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Economic Critique of Colonialism: Drain of Wealth",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H19-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Rise of Militant Nationalism: Lal-Bal-Pal and Aurobindo",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H19-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Partition of Bengal (1905) and the Swadeshi Movement",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H19-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. Surat Split (1907) and Colonial Repression",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H19-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Engineering: Early Nationalism and INC (1885-1907)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H19-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H20",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/20-gandhian-era-mass-movements.html",
+      "git_blob": "7c00135acff752126dcfbda80fb0432fbb19f116",
+      "manuscript_sha256": "fd868c0e9fc89bc83cbabe8d470387476f3eec742401486d861337f9d560a437",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Gandhi's Arrival and Early Local Satyagrahas",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H20-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Rowlatt Satyagraha, Jallianwala Bagh, and Hunter Committee",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H20-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Non-Cooperation Movement and Khilafat Agitation (1920-1922)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H20-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Chauri Chaura Incident and the Swarajist Interlude",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H20-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Civil Disobedience Movement, Dandi March, and RTCs",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H20-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. Quit India Movement (1942) and 'Do or Die' Mandate",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H20-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Engineering: Gandhian Era and Mass Movements",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H20-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H21",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/21-revolutionary-movements.html",
+      "git_blob": "3c3e7950095d0467298e94cae51f03231c951468",
+      "manuscript_sha256": "dcced0768d19b604fac1a04cc192618a3acb5d44891ad5ca465d524a287339ca",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. First Phase in Bengal and Maharashtra (1902-1917)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H21-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Revolutionary Activities Abroad: Ghadar and Komagata Maru",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H21-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Inter-War Transformation: HRA and Kakori Action (1925)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H21-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. HSRA and Bhagat Singh: Ideological Evolution to Socialism",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H21-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Surya Sen and the Chittagong Armoury Raid (1930)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H21-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. Central India and Chandrashekhar Azad (Bhavra, MP)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H21-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Engineering: Revolutionary Movements for Independence",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H21-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H22",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/22-peasant-tribal-trade-union.html",
+      "git_blob": "d27f65c089d4265f52fb080f9e4ba21b800c0188",
+      "manuscript_sha256": "ae8d04548fb30c322fd16610a2f7006fcb73558dab803442e1525d5cb5b3aad0",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Early Agrarian Revolts: Indigo, Pabna, and Deccan Riots",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H22-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Twentieth-Century Peasant Agitations: Kisan Sabhas to Tebhaga",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H22-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Tribal Resistance in Eastern India: Santhal Hul and Munda Ulgulan",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H22-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Tribal Resistance in Central India & MP: Bhil and Gond Revolts",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H22-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Forest Satyagrahas of Madhya Pradesh: Turia and Ghoda-Dongri (1930)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H22-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. Rise of the Working Class and Trade Unionism (AITUC)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H22-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Engineering: Peasant, Tribal & Labor Movements",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H22-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H23",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/23-subhas-bose-ina-final-surge.html",
+      "git_blob": "24bdd50515681319c3462fb911c763215899916c",
+      "manuscript_sha256": "ba9e93204ca5ff95a43da7dead55ee952225cfe3865a72cd16d4b28127b76a43",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Ideological Rift: Tripuri Crisis (1939, MP) and Forward Bloc",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H23-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. The Great Escape and Bose in Europe (1941-1943)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H23-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Indian National Army and Arzi Hukumat-e-Azad Hind",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H23-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Imphal-Kohima Campaigns and the Retreat",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H23-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. INA Trials at Red Fort and Popular Mass Explosion (1945-1946)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H23-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. The Royal Indian Navy (RIN) Mutiny of February 1946",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H23-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Engineering: Bose, INA & The Final Surge",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H23-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H24",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/24-partition-independence-integration.html",
+      "git_blob": "ebddef286e110800476d7d87211a436dfaf94fa0",
+      "manuscript_sha256": "25529aa8f39ffc1e2f089554da184bc25a9dfeb6dfd6201e5acd074592e04349",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Post-War Constitutional Missions (1945-1946)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H24-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Communal Holocaust: Direct Action Day (1946)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H24-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Mountbatten Plan and the Indian Independence Act 1947",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H24-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Partition Trauma and the Radcliffe Boundary Commission",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H24-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Integration of Princely States: Patel and V.P. Menon",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H24-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. Integration and Evolution of Madhya Pradesh Princely States (1947-1956)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H24-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "MPPSC Mains Answer Engineering: Partition, Independence & State Integration",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H24-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H25",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/25-major-dynasties-of-madhya-pradesh.html",
+      "git_blob": "1186ff1d580fe0a5a0ce76bb0ff51abe60f9e9a6",
+      "manuscript_sha256": "f0c0b6a4888d059208c148199bd9752f22cec828d8e0a1683fc059023537cf3f",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Classical Medieval Foundations: Dhar, Jejakabhukti, Tripuri and Gopachal",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Gondwana Kingdom of Garha-Mandla: Sangram Shah and Rani Durgavati",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Bundelas of Orchha and Panna, and the Baghelas of Bandhavgarh-Rewa",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Holkar Dynasty: Malhar Rao, Punyashlok Ahilyabai and Yashwant Rao Holkar",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Scindia Dynasty: Ranoji, Mahadji, Daulat Rao and Modern Gwalior",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. Bhopal Princely State: Dost Mohammad Khan and the Four Begums (1819-1926)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Battle of Narrai Nala, 1564 (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Khasgi Fund under Holkar Rule (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-009",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Dost Mohammad Khan (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-010",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Evaluate the political and cultural achievements of Maharaja Chhatrasal Bundela (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-011",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Outline the administrative reforms and heritage contributions of the Begums of Bhopal (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-012",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Critically examine the administrative architecture of Devi Ahilyabai Holkar at Maheshwar and compare her statecraft priorities with Mahadji Scindia of Gwalior (200 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H25-040-HEAD-013",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H26",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/26-tribal-and-regional-freedom-fighters-of-mp.html",
+      "git_blob": "76a2ba742f0ff25e0751bcdb4c8ee77b26b9960a",
+      "manuscript_sha256": "99ab18fa947020428163ef0a269dbbad516a7806032c8883a2d3fd206d3ce97d",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Gondwana and Bundelkhand Martyrdoms: Shankar Shah, Avantibai, Jhalkari Bai and Girdhari Bai",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Bhima Nayak and Khajya Nayak: Masters of the Sendhwa Ghat Corridor",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Tantia Bhil (Tantia Mama): Subaltern Resistance in Nimar and Satpura",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Badal Bhoi (Chhindwara) and the Satpura Jungle Satyagrahas (1923-1940)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Jhanda Satyagraha (1923), Charan Paduka Massacre (1931) and Praja Mandals",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Charan Paduka Massacre, 1931 (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Jananayak Badal Bhoi (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Tantia Bhil (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-009",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Examine the genesis and significance of the Jhanda Satyagraha of 1923 in Madhya Pradesh (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-010",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Assess the role of Rani Avantibai, Jhalkari Bai, and Girdhari Bai during the Revolt of 1857-1858 (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-011",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: 'Tribal resistance in Madhya Pradesh evolved from armed defense of customary sovereignty in 1857-1889 to mass non-violent Forest Satyagrahas in the 1920s-1930s.' Elucidate with examples (200 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H26-040-HEAD-012",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H27",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/27-world-heritage-and-historic-monuments-of-mp.html",
+      "git_blob": "483c602d34cc31730fcfc6c625f0ef4ef088f17c",
+      "manuscript_sha256": "b0cd33d8b2571f90ac7d06045b14d3298d066aec45c6e2cdc76afbb1431c9a12",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Khajuraho Group of Monuments: Zenith of Chandela Nagara Architecture",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Buddhist Monuments at Sanchi: Mauryan-Satavahana-Gupta Continuum",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Rock Shelters of Bhimbetka & Prehistoric Vindhyan Heritage",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Orchha: Fortified Bundela Capital on the Betwa (UNESCO Tentative List)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Gwalior Fort (Gopachal) and Strategic Fortresses of Madhya Pradesh",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "6. Mandu (Shadiabad) and Classical Monuments (Udayagiri, Bagh & Bhojpur)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Teli ka Mandir, Gwalior (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Hoshang Shah's Tomb (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-009",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Dr. Vishnu Shridhar Wakankar (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-010",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Describe the architectural components and dynastic evolution of the Great Stupa (Stupa No. 1) at Sanchi (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-011",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Highlight the distinctive features of Indo-Islamic architecture at Mandu ('City of Joy') (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-012",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Analyze the architectural layout, sculptural philosophy, and zonal classification of the Khajuraho Group of Monuments (200 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H27-040-HEAD-013",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    },
+    {
+      "chapter_id": "H28",
+      "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+      "path": "history/book/src/28-art-architecture-festivals-literature-mp.html",
+      "git_blob": "ee438e8400173abedb0c872ce9e20b36c3b35514",
+      "manuscript_sha256": "8148f09446a647f59dfe84ac00fa1d608d9ad9262cfc272823da0f1853d5936b",
+      "topics": [
+        {
+          "level": "h2",
+          "raw_heading": "1. Tribal and Folk Paintings: Pithora, Gond Jangarh Kalam, Baiga and Regional Murals",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-001",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "2. Traditional Crafts: Dhokra Bell Metal, Chanderi, Maheshwari and Bagh Prints",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-002",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "3. Performing Arts & Festivals: Maach, Rai, Matki, Karma, Saila & Bhagoria",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-003",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "4. Literary Heritage I: Kalidasa, Bhavabhuti, Banabhatta, Keshavdas and Padmakar",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-004",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "5. Literary Heritage II: Makhanlal Chaturvedi, Subhadra Kumari Chauhan and Harishankar Parsai",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-005",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h2",
+          "raw_heading": "MPPSC Mains Answer Writing Practice",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-006",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Pithora Painting (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-007",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Maach Folk Theatre (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-008",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "3-Marker: Bhagoria Haat (15-20 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-009",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Differentiate between Chanderi and Maheshwari handloom weaves of Madhya Pradesh (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-010",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "5-Marker: Evaluate the literary contribution of Harishankar Parsai to modern Hindi prose (50 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-011",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        },
+        {
+          "level": "h3",
+          "raw_heading": "11-Marker: Trace the evolution of Madhya Pradesh's literary tradition from Classical Sanskrit (Kalidasa, Banabhatta, Bhavabhuti) through Ritikal (Keshavdas, Padmakar) to Nationalist Hindi poetry (200 Words)",
+          "dom_id": null,
+          "occurrence": 1,
+          "instruction_id": "H28-040-HEAD-012",
+          "evidence_status": "MECHANICALLY_EXTRACTED_NOT_SOURCE_OR_SYLLABUS_ACCEPTED"
+        }
+      ],
+      "served_identity": "NOT_VERIFIED",
+      "source_syllabus_acceptance": "NOT_ESTABLISHED",
+      "on_mismatch": "STOP_AFFECTED_DISPATCH_AND_REFREEZE_REVIEW"
+    }
+  ],
+  "scope": "PinnedGitprimarychapterinputsonly;H16v2/staging/servedidentitymustbeseparatelyreconciled",
+  "dispatch_authority": "NONE: actual gates, current file validation and canonical claim still required"
+}

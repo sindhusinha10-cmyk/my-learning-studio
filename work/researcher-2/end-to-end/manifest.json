@@ -1,0 +1,27 @@
+{
+  "polity": {
+    "title": "Preamble: wording, commitment and constitutional choice",
+    "route": "/researcher-2/polity",
+    "subject_slug_in_existing_app": "polity"
+  },
+  "history": {
+    "title": "1857 in Central India: actors, territory and aftermath",
+    "route": "/researcher-2/history",
+    "subject_slug_in_existing_app": "history"
+  },
+  "economy": {
+    "title": "Inflation: distinguish price level, rate and transmission",
+    "route": "/researcher-2/economy",
+    "subject_slug_in_existing_app": "economy"
+  },
+  "geography": {
+    "title": "MP relief and drainage: Malwa, Narmada, Son and Satpura",
+    "route": "/researcher-2/geography",
+    "subject_slug_in_existing_app": "geography"
+  },
+  "language": {
+    "title": "Administrative voice: preserve agency, modality and conditions",
+    "route": "/researcher-2/language",
+    "subject_slug_in_existing_app": "english"
+  }
+}

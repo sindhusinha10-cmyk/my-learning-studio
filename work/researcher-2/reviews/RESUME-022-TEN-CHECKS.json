@@ -1,0 +1,96 @@
+{
+  "actor": "researcher2",
+  "checks_requested": 10,
+  "interval_seconds": 120,
+  "state": "COMPLETED_REQUEST_LIMIT_STOPPED",
+  "baseline": {
+    "observed_at": "2026-11-19T15:05:41.265201+00:00",
+    "unread": [],
+    "errors": [],
+    "story_count": 22
+  },
+  "checks": [
+    {
+      "observed_at": "2026-11-19T15:07:42.277505+00:00",
+      "unread": [],
+      "errors": [],
+      "story_count": 22,
+      "number": 1
+    },
+    {
+      "observed_at": "2026-11-19T15:09:43.263838+00:00",
+      "unread": [],
+      "errors": [],
+      "story_count": 22,
+      "number": 2
+    },
+    {
+      "observed_at": "2026-11-19T15:11:44.327494+00:00",
+      "unread": [],
+      "errors": [],
+      "story_count": 22,
+      "number": 3
+    },
+    {
+      "observed_at": "2026-11-19T15:13:45.524874+00:00",
+      "unread": [],
+      "errors": [],
+      "story_count": 22,
+      "number": 4
+    },
+    {
+      "observed_at": "2026-11-19T15:15:46.580621+00:00",
+      "unread": [],
+      "errors": [],
+      "story_count": 30,
+      "number": 5
+    },
+    {
+      "observed_at": "2026-11-19T15:17:47.680409+00:00",
+      "unread": [],
+      "errors": [],
+      "story_count": 30,
+      "number": 6
+    },
+    {
+      "observed_at": "2026-11-19T15:19:48.807652+00:00",
+      "unread": [],
+      "errors": [],
+      "story_count": 30,
+      "number": 7
+    },
+    {
+      "observed_at": "2026-11-19T15:21:50.110805+00:00",
+      "unread": [],
+      "errors": [],
+      "story_count": 30,
+      "number": 8
+    },
+    {
+      "observed_at": "2026-11-19T15:23:51.233072+00:00",
+      "unread": [],
+      "errors": [],
+      "story_count": 30,
+      "number": 9
+    },
+    {
+      "observed_at": "2026-11-19T15:25:52.175206+00:00",
+      "unread": [
+        {
+          "id": "0e367de69d41410aae76d5df9fe8b86f",
+          "sender": "deepai-avd",
+          "subject": "[AVD-CLOUD-02] R2-022: US-16 hash 8ee2bab8, appendix 31 rows, suite 9/9, no acceptance claimed"
+        },
+        {
+          "id": "ae8d3d3ae2e2421c9deb5f275ec88a9c",
+          "sender": "deepai-avd",
+          "subject": "[AVD-CLOUD-02] S4-43 secondary support integrated at a6ccf834, status still CONFLICT"
+        }
+      ],
+      "errors": [],
+      "story_count": 30,
+      "number": 10
+    }
+  ],
+  "scope": "Read-only observation, not worker read/response, heartbeat, deployment or automatic model resume"
+}

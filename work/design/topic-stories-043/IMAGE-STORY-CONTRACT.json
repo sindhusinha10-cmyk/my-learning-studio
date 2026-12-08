@@ -1,0 +1,47 @@
+{
+  "status": "PLANNING_CONTRACT_NOT_VALID_READY_IMAGE_BRIEF",
+  "brief_fields": [
+    "learning_goal",
+    "placement",
+    "source_refs",
+    "supported_facts",
+    "uncertainties",
+    "prompt",
+    "negative_prompt",
+    "illustration_label",
+    "rights",
+    "caption",
+    "accessible_equivalent",
+    "output_spec",
+    "review_plan"
+  ],
+  "source_template": "work/backlog/image-pool/BRIEF-TEMPLATE.json",
+  "existing_pool": "work/coordination-v1/data/stories",
+  "branch_routes": {
+    "generated": [
+      "VISUAL-SELECT",
+      "IMAGE-PROMPT",
+      "PROMPT-REVIEW",
+      "IMAGE-PRODUCE",
+      "TEST-VISUAL",
+      "VISUAL-INTEGRATE"
+    ],
+    "SVG_or_map_or_existing": [
+      "VISUAL-SELECT",
+      "actual scoped design/repair or matching accepted reuse",
+      "TEST-VISUAL",
+      "VISUAL-INTEGRATE"
+    ],
+    "omit": "Record justified decision; no image quota"
+  },
+  "authorization": "Current image kind/brief/Chiefgenerationauthorization/actual Auditor3 claim policy unless separately reviewed migration",
+  "independence": "Prompt author/generator/own child cannot selfaccept actual final output",
+  "blocked_until": [
+    "real inspected source/rights and learning purpose",
+    "actual current placement/input",
+    "complete reviewed self-contained brief",
+    "required actual authorization and available permitted free generator",
+    "different actual final-output reviewer"
+  ],
+  "output_approval_is_separate_from_prompt_approval": true
+}

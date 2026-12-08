@@ -1,0 +1,231 @@
+{
+  "created_utc": "2026-11-16T19:44:08.764918+00:00",
+  "branch": "arena/0bc8aeb1-mp",
+  "source_baseline": "a6aadc670a2b8561f99fdb5bae14962ebc130f08",
+  "files": [
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/README.md",
+      "blob": "4ce2d976a8fc2166504d46be9b7081b94a3679e1",
+      "sha256": "fc220da7e2e9ee13acdb53e56d795ff41b8ce9fcc9d95681ad5be584df37ac8a",
+      "bytes": 6032,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/ANALYSIS-AND-NEXT-STEPS.md",
+      "blob": "9c93cc7413584a4e2ac8ab6f6deb37eed2d7a3f5",
+      "sha256": "13cb9955822b1dd600455fa5a935020a05f8e21e31f3b13ef2eab36e79a08893",
+      "bytes": 3666,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/build_data.py",
+      "blob": "33a7c30021f03656f51001b1c93f8b36a8f78aa1",
+      "sha256": "68a5b826c3e9a161d24c149e5f556746e409aa784d19bb1065bb06e00b4b3794",
+      "bytes": 19880,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/data.json",
+      "blob": "ec99de4c838a831b47721c2b1fb2b7bf83b4803a",
+      "sha256": "d53e1ff2b46f6bb017d280b41385937f594f1322af7ecb16d18acb77e1a8325c",
+      "bytes": 27960,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/app.js",
+      "blob": "a8fd632fe778f8ec8e74ce314d720bd29aab1fa2",
+      "sha256": "86f7368d25f09ae36198d108cf0c835a90c5acd90cd6b232cf46010fd86c972c",
+      "bytes": 13824,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/index.html",
+      "blob": "0c0bcb6f0e81972b0314994a0f80bcbf363cea2e",
+      "sha256": "af04ff0ab5604facd9a99b1e8a163d42aaeaf7836f2164d487285497b805f58a",
+      "bytes": 1457,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/style.css",
+      "blob": "01637ee2bdebe1a28ee0920f2cb96cb174317dd3",
+      "sha256": "78e5b55bb23248296aa84f684ebd968700baa492de9425552be816fd0d761524",
+      "bytes": 4782,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/test_poc.py",
+      "blob": "a176e165e2e0ca9838bcabd42a1d771ac72a9704",
+      "sha256": "d5907356bc99cfdf134a0c84b5beffafbb21eb4cafbd45c5b817d049e6a2a6e5",
+      "bytes": 2428,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/test_dom.cjs",
+      "blob": "26eaff36d330ed1bfec6315980fe97fe280d29ac",
+      "sha256": "d744c701a339cc7206e92cb59fc6ba8aacadd0e9f37b41ea9cedc4805840eb02",
+      "bytes": 2153,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/test-results.json",
+      "blob": "63fd05ab751474a9ee6ebbdd750ff6477981b878",
+      "sha256": "2d9fd9119b5ed414d2e6c4dbe1bf7000ee4f90d58a20ace0ebf83b2e4bfba85c",
+      "bytes": 334,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+      "path": "poc/learning-studio/dom-results.json",
+      "blob": "5d3f854ab5017023cf14fac269957cd83a5385f8",
+      "sha256": "2f4a7e25a624684e0ee66f253fd070370ee1cc57303bb75176cab6b264f85fb7",
+      "bytes": 350,
+      "inspection_scope": "Rejected POC implementation and evidence; inspected text, no browser run."
+    },
+    {
+      "commit": "cc877bd6c466150ca5ba95801655f5e911057ee6",
+      "path": "prompts/next-phase/COORDINATION.md",
+      "blob": "252e4fd2b5d38d5bb9ecba49669fe8301b01883c",
+      "sha256": "bf943028194998a1d731b99ef4f2d523a1b6918f1f531cce2f3aec4c40faa39c",
+      "bytes": 8504,
+      "inspection_scope": "Earlier handoff guidance."
+    },
+    {
+      "commit": "cc877bd6c466150ca5ba95801655f5e911057ee6",
+      "path": "prompts/next-phase/KILO.md",
+      "blob": "0f352ac99d570b034b05a827c17d51d956f0aafc",
+      "sha256": "903a67ec9680561d927abc4b6ac2507314dc3da11dd2da480b5f4ff3b4431b1d",
+      "bytes": 5676,
+      "inspection_scope": "Earlier handoff guidance."
+    },
+    {
+      "commit": "cc877bd6c466150ca5ba95801655f5e911057ee6",
+      "path": "prompts/next-phase/ARENA.md",
+      "blob": "45778780fca1521b5794307a815bcb282c2bb8ea",
+      "sha256": "c864435097adaded840440d7861af47b4755a3bf80fd95c46aaa7cb7872caedb",
+      "bytes": 6394,
+      "inspection_scope": "Earlier handoff guidance."
+    },
+    {
+      "commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "path": "blueprint example.txt",
+      "blob": "3ad1e77ad81fb4a18e9764cb062a00adb47779bd",
+      "sha256": "74e3b49b33596374dcae566c0d5a6e04dadfc86a5f357aeaa842bdd15fef43ab",
+      "bytes": 77579,
+      "inspection_scope": "Relevant sections/claims/visual and pipeline requirements inspected; no claim all source facts verified."
+    },
+    {
+      "commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "path": "14 nov webapp pipelines.txt",
+      "blob": "82ca9c5059cdc33e7629d12e218f418c1da7d0cd",
+      "sha256": "bacd415f59a56ab817655271754730343b4043be904ae4a91b81698557a0333e",
+      "bytes": 313944,
+      "inspection_scope": "Relevant sections/claims/visual and pipeline requirements inspected; no claim all source facts verified."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "work/next-phase/kilo/design.md",
+      "blob": "e455ef20510eeb112c10b74db0a5e90bdfdc48d8",
+      "sha256": "884adb2c2ab3facdc9576075f26003f28d5485174d8aa0deff64e9db548c7ef1",
+      "bytes": 10869,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "work/next-phase/kilo/feature-spec.md",
+      "blob": "1febcf287ceaceded77aed78c25e634ad0f2e971",
+      "sha256": "0a879d77d05b178cb43974224f21922bd3c7e6c204de0a691347b0f6160a8879",
+      "bytes": 10122,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "work/next-phase/kilo/tasks.md",
+      "blob": "94471c58fa315736e9012354a73b36ddfaffec0b",
+      "sha256": "82f06edbd203c79f7dee957d542ef8b64640ceb931af9a2710df3a93849d2fa1",
+      "bytes": 6717,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "work/next-phase/arena/findings.md",
+      "blob": "2b5abc49438e4f9504ff073cb86cb0a0a80d23b9",
+      "sha256": "3fc6c765e7675cef40589537b1cf0a5b4766994edaafb0dbcd6c5319b52168d8",
+      "bytes": 17485,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "work/next-phase/arena/VALIDATION-REPORT.md",
+      "blob": "e882b774868935dd2f7fa68e8c3eb9a40fd31a88",
+      "sha256": "3ec70816de2349c32047c242b14b5310324c63e05acded4c213bf158b8556bd0",
+      "bytes": 13684,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "subjects/webapp-planning/COORDINATION.md",
+      "blob": "252e4fd2b5d38d5bb9ecba49669fe8301b01883c",
+      "sha256": "bf943028194998a1d731b99ef4f2d523a1b6918f1f531cce2f3aec4c40faa39c",
+      "bytes": 8504,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "subjects/webapp-planning/ARENA.md",
+      "blob": "45778780fca1521b5794307a815bcb282c2bb8ea",
+      "sha256": "c864435097adaded840440d7861af47b4755a3bf80fd95c46aaa7cb7872caedb",
+      "bytes": 6394,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "subjects/polity/app.py",
+      "blob": "41ce67fd58a37e79ce16d7c59d61cdf74c859461",
+      "sha256": "908a0139c78cf702272202e1b7dfa21ae2e3b5dd1b65b53a6411577890c0d068",
+      "bytes": 222642,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "webapp/src/lib/polityApi.ts",
+      "blob": "5df9eaa72d0ca46a4e73c2bb72c572e6632cce2e",
+      "sha256": "0535b91aafa3e7d544900d8d0b99317f643c7af385383bbf159ecf8f7fae03fc",
+      "bytes": 2403,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "webapp/src/lib/polityData.ts",
+      "blob": "bb9e67508a0ec15a2c549a1fe7a61b1d1cb70b23",
+      "sha256": "f1ebe1d3f58a32d7c888fa40c8ba66a73a0ef7c128795d58452f1a31b4e9c396",
+      "bytes": 176422,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "webapp/next.config.js",
+      "blob": "aa835b8550737602ff58243cb0c1cb8bc71ca6aa",
+      "sha256": "cd8584b314170394a09854db91b8076a09df6dedbeaa2ac9eb62cf1596b43062",
+      "bytes": 674,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    },
+    {
+      "commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+      "path": "webapp/src/app/subject/[subject]/blueprints/[blueprintId]/[subtopicId]/page.tsx",
+      "blob": "76f53cddfddb1b19da0d395dd07e8cc0e7dd9c90",
+      "sha256": "01bf18a78e94bd02038bbb556b4ac8450dea57029777b76337d6fe178d6148e5",
+      "bytes": 31976,
+      "inspection_scope": "Selected relevant contents inspected; audit functions isolated where stated, no full build/runtime repetition."
+    }
+  ]
+}

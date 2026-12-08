@@ -1,0 +1,29 @@
+{
+  "request": "work/coordination-v1/prompts/AGENT-INVENTORY-AND-STAFFING-REQUEST-050.md",
+  "inbox_at_start": {
+    "unread": 0,
+    "errors": [],
+    "factory_revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539"
+  },
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "0e8f947f6a3045e68054c0b91ff6a80e"
+    },
+    {
+      "to": "coordinator",
+      "id": "cb7497ef37a64b09b10d7e6df5094963"
+    }
+  ],
+  "requested": [
+    "Evidence-backed inventory of all actual known sessions/aliases/children/services",
+    "Unique available workers and independent reviewer capacity",
+    "Reuse now/after handover/unavailable distinctions",
+    "Minimum/recommended/optional expansion configurations using actual inventory",
+    "Per-worker role cards, actual acknowledged handoffs and continue loop",
+    "Actual two Chief model/API capability replies cross-referenced to049"
+  ],
+  "actual_replies": "PENDING_NOT_ASSUMED",
+  "agent_count": "UNDETERMINED_UNTIL_VERIFIED_INVENTORY",
+  "reassignments_deployments_or_claims": "NONE"
+}

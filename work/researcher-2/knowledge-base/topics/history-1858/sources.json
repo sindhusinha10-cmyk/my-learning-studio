@@ -1,0 +1,90 @@
+[
+  {
+    "key": "GROVER",
+    "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+    "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+    "path": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+    "author": "B. L. Grover and Alka Mehta",
+    "title": "A New Look at Modern Indian History",
+    "edition_statement": "32nd edition 2018, reprint 2018; visually checked PDF4",
+    "selected_pdf_pages": [
+      230,
+      233,
+      234
+    ],
+    "printed_labels": {
+      "230": "200",
+      "233": "203",
+      "234": "204"
+    },
+    "quality": "Image-backed body; extraction returns only promotional overlay. Relevant pages read visually. No OCR acceptance.",
+    "authority": "SECONDARY_OR_TEXTBOOK_NOT_PRIMARY_ACT",
+    "rights": "UNRESOLVED_NO_RAW_EXPORT",
+    "review_status": "PRODUCER_CHECK_ONLY"
+  },
+  {
+    "key": "SPECTRUM",
+    "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+    "sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+    "path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+    "author": "Rajiv Ahir; editor Kalpana Rajaram",
+    "title": "A Brief History of Modern India",
+    "edition_statement": "Revised and Enlarged Edition 2017; extracted PDF1-2, different bytes from older pilot 2019 copy",
+    "selected_pdf_pages": [
+      229,
+      230,
+      592,
+      612
+    ],
+    "printed_labels": {
+      "229": "200",
+      "230": "201",
+      "592": "569",
+      "612": "589"
+    },
+    "quality": "Readable text; PDF230 visually checked. Broad advisory-only council description must not settle statutory financial exceptions.",
+    "authority": "SECONDARY_OR_TEXTBOOK_NOT_PRIMARY_ACT",
+    "rights": "UNRESOLVED_NO_RAW_EXPORT",
+    "review_status": "PRODUCER_CHECK_ONLY"
+  },
+  {
+    "key": "DUBE",
+    "source_id": "SRC-e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+    "sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+    "path": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+    "author": "Ishita Banerjee-Dube",
+    "title": "A History of Modern India",
+    "edition_statement": "First published 2014; extracted PDF2",
+    "selected_pdf_pages": [
+      152
+    ],
+    "printed_labels": {
+      "152": "136"
+    },
+    "quality": "PDF152 visually checked and text read. Distinguish London Council from council in India. Later reforms outside slice.",
+    "authority": "SECONDARY_OR_TEXTBOOK_NOT_PRIMARY_ACT",
+    "rights": "UNRESOLVED_NO_RAW_EXPORT",
+    "review_status": "PRODUCER_CHECK_ONLY"
+  },
+  {
+    "key": "NCERT",
+    "source_id": "SRC-f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+    "sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+    "path": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+    "author": "NCERT",
+    "title": "Themes in Indian History, Part III",
+    "edition_statement": "Edition/year not established in inspected pages",
+    "selected_pdf_pages": [
+      52,
+      53
+    ],
+    "printed_labels": {
+      "52": "306",
+      "53": "307"
+    },
+    "quality": "Corrupt character mapping. PDF52-53 read visually for repression context and source criticism, not statutory clauses.",
+    "authority": "SECONDARY_OR_TEXTBOOK_NOT_PRIMARY_ACT",
+    "rights": "UNRESOLVED_NO_RAW_EXPORT",
+    "review_status": "PRODUCER_CHECK_ONLY"
+  }
+]

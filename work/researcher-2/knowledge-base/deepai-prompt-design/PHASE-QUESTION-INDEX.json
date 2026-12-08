@@ -1,0 +1,175 @@
+{
+  "input_ref": "833a29ed5865ea754e879e3d50e1860a87ca13c2",
+  "source_sha256": "86aa64dbf5acafdd3602d86933eaea9cefe0237ae005d943eb6f7db69925755b",
+  "phases": [
+    {
+      "phase_id": "P0",
+      "title": "SETUP AND IDENTITY",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 254,
+      "end_line": 285,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P1",
+      "title": "SOURCE INGESTION (KB-first)",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 286,
+      "end_line": 315,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P1.5",
+      "title": "SOURCE VALIDATION",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 316,
+      "end_line": 343,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P2",
+      "title": "SYLLABUS AND TOPIC CONSTRUCTION",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 344,
+      "end_line": 371,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P2.5",
+      "title": "IDENTITY AND SYLLABUS RECONCILIATION",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 372,
+      "end_line": 398,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P3",
+      "title": "COVERAGE AND COGNITIVE GAP ANALYSIS",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 399,
+      "end_line": 426,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P4",
+      "title": "REPRESENTATION AND MODALITY PLANNING",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 427,
+      "end_line": 460,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P5",
+      "title": "TEACHING BLUEPRINT CREATION",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 461,
+      "end_line": 489,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P6",
+      "title": "CONTENT AUTHORING",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 490,
+      "end_line": 520,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P7",
+      "title": "VISUAL PRODUCTION",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 521,
+      "end_line": 551,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P7.5",
+      "title": "CONSOLIDATION",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 552,
+      "end_line": 589,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P8",
+      "title": "DEPTH ENHANCEMENT",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 590,
+      "end_line": 623,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P9",
+      "title": "ARTISTIC AND EDITORIAL REFINEMENT",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 624,
+      "end_line": 657,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P10",
+      "title": "VALIDATION (four independent audits in parallel)",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 658,
+      "end_line": 706,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P10.5",
+      "title": "REGRESSION TESTING",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 707,
+      "end_line": 733,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P11",
+      "title": "CROSS-CHAPTER AND CROSS-SUBJECT CONSISTENCY",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 734,
+      "end_line": 761,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P12",
+      "title": "ACCESSIBILITY AND PRINT",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 762,
+      "end_line": 792,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P13",
+      "title": "FINAL ASSEMBLY",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 793,
+      "end_line": 820,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P14",
+      "title": "PUBLICATION / PREVIEW / DEPLOYMENT",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 821,
+      "end_line": 849,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P15",
+      "title": "USER AND LEARNER FEEDBACK",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 850,
+      "end_line": 876,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    },
+    {
+      "phase_id": "P16",
+      "title": "QUALITY BENCHMARKING AND SYSTEM LEARNING",
+      "question_source_path": "architecture/kimi for webapp.md",
+      "start_line": 877,
+      "end_line": 903,
+      "status": "REFERENCE_INDEX_NOT_NEW_PHASE_DEFINITION"
+    }
+  ],
+  "reconciliation_note": "Retain original question sets; rag claude separates P10-A validation and P10-B betterment. Chief/R1 must confirm final crosswalk and authority order. This index does not replace source content or current owner instruction."
+}

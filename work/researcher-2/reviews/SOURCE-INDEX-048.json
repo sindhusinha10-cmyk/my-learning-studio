@@ -1,0 +1,264 @@
+{
+  "status": "TARGETED_HISTORICAL_REQUIREMENTS_REVIEW",
+  "sources": [
+    {
+      "id": "S01",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539",
+      "path": "architecture/rag claude for webapp.md",
+      "raw_sha256": "ffdb1315e1fa3cbec9e9902806bb43341ad0acd5fc8f7a2c48633bb6c2d91d57",
+      "total_lines": 6760,
+      "selected_ranges_reopened": [
+        [
+          79,
+          278
+        ],
+        [
+          279,
+          369
+        ],
+        [
+          589,
+          716
+        ],
+        [
+          1296,
+          1335
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S02",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539",
+      "path": "architecture/kimi for webapp.md",
+      "raw_sha256": "86aa64dbf5acafdd3602d86933eaea9cefe0237ae005d943eb6f7db69925755b",
+      "total_lines": 3308,
+      "selected_ranges_reopened": [
+        [
+          90,
+          190
+        ],
+        [
+          208,
+          253
+        ],
+        [
+          1722,
+          1767
+        ],
+        [
+          2701,
+          2856
+        ],
+        [
+          2900,
+          3059
+        ],
+        [
+          3158,
+          3187
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S03",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539",
+      "path": "architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md",
+      "raw_sha256": "09c01cf28e2c77236d852725e1826b19f67a749a7bc110d1c2fb4a0d180cd8e5",
+      "total_lines": 1411,
+      "selected_ranges_reopened": [
+        [
+          143,
+          153
+        ],
+        [
+          432,
+          465
+        ],
+        [
+          590,
+          630
+        ],
+        [
+          1121,
+          1259
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S04",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "history/architecture by akshat/discussion with researcher2.txt",
+      "raw_sha256": "6ffd9f51c92e5ff9b137804d29bf3a5ff679cd5c24c6ebad6a6e05cec6605c22",
+      "total_lines": 102,
+      "selected_ranges_reopened": [
+        [
+          1,
+          102
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S05",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "MASTER-ALL-AI-PIPELINE-DIRECTIVE-01.md",
+      "raw_sha256": "68684ac332ae0cc2b13736a0c1522e6bd68a5c918167dbe1b361acd7b2d6f71a",
+      "total_lines": 102,
+      "selected_ranges_reopened": [
+        [
+          1,
+          102
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S06",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "book/MASTER-ALL-VOLUMES-SYNCHRONIZED-EXECUTION-PLAN-02.md",
+      "raw_sha256": "f365823851044141fd02fed11ba209592b95f7ed295f4178758327b180899488",
+      "total_lines": 121,
+      "selected_ranges_reopened": [
+        [
+          1,
+          60
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S07",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "economy/blueprints/chapters/05-budget-tax-expenditure-COVERAGE-PLAN.md",
+      "raw_sha256": "b7fc15823768dee9ee646515f62272809d83bd365acc21d20f28f0c57719a5f5",
+      "total_lines": 211,
+      "selected_ranges_reopened": [
+        [
+          1,
+          70
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S08",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "polity/audit/HANDWRITTEN-RESOURCE-CURRENT-AFFAIRS-AUDIT-01/04-CURRENT-AFFAIRS-2020-TO-2026-AUDIT.md",
+      "raw_sha256": "27cd40a814ac2a8989d1923f5ddefb8b189e8003acf32d7c86be99563a995131",
+      "total_lines": 373,
+      "selected_ranges_reopened": [
+        [
+          1,
+          85
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S09",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "work/researcher-2-proposal/05-ADAPTIVE-REASONING-ADDENDUM.md",
+      "raw_sha256": "563f53382018153224c5b0f5c2cd8188014db4c95686b30f7fd0d019924006e2",
+      "total_lines": 79,
+      "selected_ranges_reopened": [
+        [
+          1,
+          79
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S10",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539",
+      "path": "architecture/svg representation/svg image representations part 1.txt",
+      "raw_sha256": "b4ce2687d0aee67a04a21422155b16ff0a76dc4a77ba23488e4ebb428395bebe",
+      "total_lines": 216,
+      "selected_ranges_reopened": [
+        [
+          1,
+          90
+        ],
+        [
+          140,
+          216
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S11",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "prompts/agent-directives/RESEARCHER-EXPANDED-CURRENT-AFFAIRS-2024-2026.md",
+      "raw_sha256": "c65a8897d7b7aa37e9e74cb7f713da57a03e990b8fff9a0fb72c53681483cabd",
+      "total_lines": 1005,
+      "selected_ranges_reopened": [
+        [
+          1,
+          95
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S12",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "polity/audit/HANDWRITTEN-RESOURCE-CURRENT-AFFAIRS-AUDIT-01/06-OLDER-CONTEXT-RULING-CHAINS-AND-CROSS-SUBJECT-LINKS.md",
+      "raw_sha256": "bd7c66ffa9a8db22a3fd90cd325bf051ccde842491521c976fd5c0aef4b9d500",
+      "total_lines": 233,
+      "selected_ranges_reopened": [
+        [
+          1,
+          90
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S13",
+      "revision": "555aefecd71fb20b2f7151af13ba07e87cf91468",
+      "path": "book/audit/MASTER-BLUEPRINT-AND-SWARM-OPERATING-SPEC-01.md",
+      "raw_sha256": "3e0ea80f3bbc3e9d78c12a555b85d806eecfbf8d3f2b10a1e0984a2593c5f734",
+      "total_lines": 170,
+      "selected_ranges_reopened": [
+        [
+          116,
+          170
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S14",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "work/researcher-2/audits/CLAUDE-KIMI-EXECUTION-ALIGNMENT-CHECK.md",
+      "raw_sha256": "4914991359a4c238fc665024675ed699a5076602e6ec9667d49a387c05e58b59",
+      "total_lines": 77,
+      "selected_ranges_reopened": [
+        [
+          1,
+          77
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    },
+    {
+      "id": "S15",
+      "revision": "beec4845ea1d3f344af038b7f672f9577a65006f",
+      "path": "work/researcher-2-proposal/01-BASELINE-AND-REQUIREMENTS.md",
+      "raw_sha256": "29e95c8270f16dcea293f1812a4b8ae4c84d93e605962969542a395d7759ace5",
+      "total_lines": 61,
+      "selected_ranges_reopened": [
+        [
+          1,
+          61
+        ]
+      ],
+      "scope": "Targeted requirements passages, not full-document factual certification; historical examples/provider/role assertions are not execution evidence"
+    }
+  ],
+  "limitations": "Not all month commits or entire long architecture documents reviewed. No independent verification of legal/economic factual claims in research examples."
+}

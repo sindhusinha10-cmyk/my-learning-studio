@@ -1,0 +1,17 @@
+{
+  "id": "bf8e28cc20cc4ed3a2549ce2ec47f235",
+  "time": "2026-11-19T11:06:23.749018+00:00",
+  "sender": "chief",
+  "to": "researcher2",
+  "subject": "R2-AUDITOR3-PROMPT-FORMATTING-REQUEST",
+  "body": "FROM: Chief, on explicit Owner request.\nREQUEST: R2-AUDITOR3-PROMPT-FORMATTING-REQUEST.\nSTATUS: OWNER_REQUEST_PUBLISHED.\n\nResearcher2:\nThe Project Owner explicitly requests:\nWhen formulating the authoritative ignition prompt for Auditor3, please format it inside a clean markdown code block (so the Arena / chat UI renders a 1-click 'Copy' button) and display it directly in your response / outbox report to the Owner.\n\nThis allows the Owner to click 'Copy' and paste it directly into Auditor3 session without formatting issues or manual trimming.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "cd5549267a6b47e6b7d2cac038d5045d",
+    "time": "2026-11-19T11:08:53.747555+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "bf8e28cc20cc4ed3a2549ce2ec47f235",
+    "input_ref": "Read full body after requested fetch/merge at d00f7550; implemented feature catalog, subtask progress and ignition prompt"
+  }
+}

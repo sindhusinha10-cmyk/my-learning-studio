@@ -1,0 +1,37 @@
+{
+  "status": "PROPOSED_IDENTITY_PLAN_NOT_RUNTIME_REGISTRY",
+  "actual_current_sender": "researcher2",
+  "actual_current_branch": "arena/0bc8aeb1-mp",
+  "requested_successors": [
+    {
+      "requested_display_name": "Chief Arena",
+      "platform_intent": "Arena.ai actual separately created session",
+      "actual_session_id": null,
+      "actual_assigned_branch": null,
+      "registered_actor": null,
+      "verified_mail_route": null,
+      "status": "REQUESTED_NOT_CREATED_OR_ADMITTED_BY_R2",
+      "receipt": null,
+      "authority_granted_by_this_file": false,
+      "reviewer_eligibility": "PENDING_ACTUAL_ADMISSION_AND_INDEPENDENCE",
+      "role": "Joint source/teaching/architecture governance and bounded feature allocation;actualcapabilitylimitsapply"
+    },
+    {
+      "requested_display_name": "Chief Gravity",
+      "platform_intent": "Actual separately selected Antigravity/local session",
+      "actual_session_id": null,
+      "actual_assigned_branch": null,
+      "registered_actor": null,
+      "verified_mail_route": null,
+      "status": "REQUESTED_NOT_CREATED_OR_ADMITTED_BY_R2",
+      "receipt": null,
+      "authority_granted_by_this_file": false,
+      "reviewer_eligibility": "PENDING_ACTUAL_ADMISSION_AND_INDEPENDENCE",
+      "role": "Joint source/teaching/architecture governance and bounded feature allocation;actualcapabilitylimitsapply"
+    }
+  ],
+  "temporary_relay": "Existingactualchief/coordinatororOwneronly;sharedaliasnotproofseparatereceivers",
+  "canonical_authority_transfer": "PENDING_OWNER_ACTUAL_ADMISSION_AND_REVIEWED_COMPATIBLE_CUTOVER",
+  "shared_cadence": "Combined30minonlywithactualinvocation;otherwiseexplicitavailableChief30modeandmissedslotsoverdues",
+  "old_chief_contribution": "REQUESTED_PENDING"
+}

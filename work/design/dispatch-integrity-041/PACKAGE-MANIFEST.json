@@ -1,0 +1,34 @@
+{
+  "status": "SUBMITTED_FOR_ACTUAL_CHIEF_RECONCILIATION_AND_INDEPENDENT_REVIEW",
+  "baseline": "b48a7efbbe25412e557314036d5891f94018ee33",
+  "files": [
+    {
+      "path": "tools/coordination/audit_chapter_dispatch_041.py",
+      "sha256": "596dea45b46792ed67da17002606aceab14c274eed2796d80061a8c5e9bee6e5"
+    },
+    {
+      "path": "tests/coordination/test_dispatch_scope_041.py",
+      "sha256": "2561c73e062a2531052ea19a84fa98f4f2ef156e7f03cc4afb863713412c6da7"
+    },
+    {
+      "path": "work/design/dispatch-integrity-041/README.md",
+      "sha256": "374b9aa2a8b7e76d5649b0aea72284fe8a94de2cac41618a1839c8953dcf278e"
+    },
+    {
+      "path": "work/design/dispatch-integrity-041/ACTUAL-H19-INCIDENT.json",
+      "sha256": "bce90caa055a8d92d3bb58de373edbb1541db6a95f24358229dfe15fe4a1c38e"
+    }
+  ],
+  "validation": {
+    "coordination_tests": 117,
+    "new_dispatch_tests": 12,
+    "result": "PASS",
+    "actual_incident_expected_stop_codes": [
+      "READY_ALREADY_HAS_ASSIGNEE",
+      "DISPATCH_CHAPTER_PATH_MISMATCH"
+    ]
+  },
+  "runtime_authority": "NONE: read-only guard;noassignment/mutation/modelwake/sourceacceptance",
+  "actual_Chief_correction": "REQUESTED_NOT_VERIFIED",
+  "wait": "Separateactualevidence,notpreclaimedbythispackage"
+}

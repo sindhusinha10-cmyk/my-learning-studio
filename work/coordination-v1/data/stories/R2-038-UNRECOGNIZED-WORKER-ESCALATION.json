@@ -1,0 +1,15 @@
+{
+  "id": "R2-038-UNRECOGNIZED-WORKER-ESCALATION",
+  "title": "Three-attempt overlooked-worker discovery, common alert and safe work offers",
+  "requester": "researcher2",
+  "description": "PROPOSED, actual owner NOT_CONFIRMED. Owner and Chief request restricted discovery/work-request intake for new/unknown chats. After3distinctpublishedunanswered/no-workrequestswithactualelapseddeadlines, persistonedeterministicalert/sessionepisode, fanoutthroughactualadmittedactive-sessionroutesintheexistingcoordinationservice,retainperrecipientreceiptsandeligibleoffers,andresolveonlywithlegitimateassignment/withdrawal. No competingpool, privilegedselfregistration, fakeactiveheartbeatsorblindUIbroadcast. See work/design/modern-history-034/ADDENDUM-038-WORKER-DISCOVERY-AND-ESCALATION.md and worker-escalation.schema.json. Implementauthenticatedintake,rate/cooldown/dedup,CAS/fencing/outbox/cursors,actualsessionregistryandstatevisibility. Pureplan_idle_worker_escalation.pyispolicyonly,notlivetransport. Acceptance:2doesnotbroadcast/3doesonce;duplicate/rapid/transporterror/unelapsedrequestsnotcounted;onlyverifiedrecentactiveparticipantswithunroutablevisible;unknownsnoidentity/roleprivilege;concurrentoffersonelegitimateexistingpoolclaim;crashresumesnoalert/taskduplicates;assignmentstops;noactiverecipientpersists;actualwebappandreal3attemptpilotwithdifferentreviewer. ExistingREADY/dependency/recusal/source/blueprintapproval/free-routegatespreserved. Returnactualworker/revieweridentity,hashes,positive/negative/liveevidenceorNOT_RUNandChief/R2handoff. NoR2executionclaimorassumedresidentArenaavailability.",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [
+    "US-13",
+    "R2-015-SESSION-ROUTES"
+  ],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

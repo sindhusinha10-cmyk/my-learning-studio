@@ -1,0 +1,36 @@
+{
+  "baseline": "b48a7efbbe25412e557314036d5891f94018ee33",
+  "inbox": {
+    "unread": 0,
+    "errors": []
+  },
+  "owner_screenshot": "image-3.png",
+  "actual_dispatch_mail": "6ddec4e68f84413bbc69405066f056a5",
+  "defects": [
+    "H19INCstoryversustribaldispatchandnonexistenttarget",
+    "READYwithassigneeH19andH22incompatiblewithcurrentclaim"
+  ],
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "b45528bbac5f4d93bdf4905b3b5b29fd"
+    },
+    {
+      "to": "coordinator",
+      "id": "ce8eb3d8c2e54817a1ae26d169f5cb91"
+    },
+    {
+      "to": "deepai-aniket",
+      "id": "e2e67d333e234e86b7683cfe238e2508"
+    },
+    {
+      "to": "deepai-legion",
+      "id": "7b83d1d197b349ad8338ddf9e7d993d3"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "aff19210b4774b89ad992a527c5eeea9"
+    }
+  ],
+  "actual_correction": "REQUESTED_NOT_VERIFIED"
+}

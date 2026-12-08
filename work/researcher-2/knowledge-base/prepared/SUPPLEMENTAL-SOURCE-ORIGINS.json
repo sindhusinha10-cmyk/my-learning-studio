@@ -1,0 +1,18 @@
+[
+  {
+    "local_path": ".cache/coi-en-jul2024.pdf",
+    "repository": "Agni98/constitution-for-exams",
+    "repository_path": "source/coi-en-jul2024.pdf",
+    "commit": "ae57a1d16e1f6c3496e433210264cf690de6e6b9",
+    "sha256": "819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+    "provenance_limit": "Third-party GitHub mirror; inspect internal publication identity; not independently authenticated against official-host bytes. Not current-through-2026 certification."
+  },
+  {
+    "local_path": ".cache/showcase/ncert-india-environment.pdf",
+    "repository": "utsingh/upsc",
+    "repository_path": "ncert/geography/11th-part2-environment.pdf",
+    "commit": "279b329dc6addaf11053dfa81b0cdaf23132ba97",
+    "sha256": "533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+    "provenance_limit": "Third-party NCERT mirror; local hash identity only, not official-host authentication or permission to redistribute full PDF."
+  }
+]

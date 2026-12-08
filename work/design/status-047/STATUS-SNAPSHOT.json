@@ -1,0 +1,94 @@
+{
+  "canonical_revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539",
+  "canonical_features": 34,
+  "canonical_stories": 64,
+  "canonical_state_counts": {
+    "READY": 8,
+    "PROPOSED": 44,
+    "RESULT_SUBMITTED": 10,
+    "IN_PROGRESS": 2
+  },
+  "accepted_or_closed_records": 0,
+  "ready_with_assignee_conflicts": [
+    {
+      "id": "R2-034-H19-BASELINE",
+      "state": "READY",
+      "assignee": "deepai-aniket",
+      "title": "H19 existing-work, scope and gate-evidence baseline",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539"
+    },
+    {
+      "id": "R2-034-H21-BASELINE",
+      "state": "READY",
+      "assignee": "kilo",
+      "title": "H21 existing-work, scope and gate-evidence baseline",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539"
+    },
+    {
+      "id": "R2-034-H22-BASELINE",
+      "state": "READY",
+      "assignee": "deepai-avd",
+      "title": "H22 existing-work, scope and gate-evidence baseline",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539"
+    },
+    {
+      "id": "R2-034-H23-BASELINE",
+      "state": "READY",
+      "assignee": "deepai-aniket",
+      "title": "H23 existing-work, scope and gate-evidence baseline",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539"
+    },
+    {
+      "id": "R2-034-H24-BASELINE",
+      "state": "READY",
+      "assignee": "kilo",
+      "title": "H24 existing-work, scope and gate-evidence baseline",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539"
+    }
+  ],
+  "ready_unassigned_candidates_not_eligibility": [
+    {
+      "id": "IMG-H17-01",
+      "state": "READY",
+      "assignee": null,
+      "title": "Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur Parade Ground",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539"
+    },
+    {
+      "id": "US-03",
+      "state": "READY",
+      "assignee": null,
+      "title": "Complete learner-facing transfer stimuli\r",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539"
+    },
+    {
+      "id": "US-14",
+      "state": "READY",
+      "assignee": null,
+      "title": "Auditor3 cross-fleet deviation audit and bounded worker instruction",
+      "revision": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539"
+    }
+  ],
+  "new_unread_mail_ids": [
+    "ec0fa39a80b541ce84c9ecd7f1642db8"
+  ],
+  "plan_046_factory_integration": "NOT_OBSERVED:filesandcommitsabsentattheinspectedfactoryrevision",
+  "claimed_studio_artifacts": [
+    {
+      "path": "work/reports/F-STUDIO-REVIEW-RECON.md",
+      "published_in_inspected_factory": false,
+      "review": "BLOCKED_BYTES_NOT_AVAILABLE"
+    },
+    {
+      "path": "work/reports/F-STUDIO-REVIEW-CHECKPOINT.md",
+      "published_in_inspected_factory": false,
+      "review": "BLOCKED_BYTES_NOT_AVAILABLE"
+    },
+    {
+      "path": "work/reports/F-STUDIO-REVIEW-SLICE.patch",
+      "published_in_inspected_factory": false,
+      "review": "BLOCKED_BYTES_NOT_AVAILABLE"
+    }
+  ],
+  "limits": "Published Git only. No remote dirty-worktree/Windows/runtime inspection. No recorded ACCEPTED state is not proof no historical work exists."
+}

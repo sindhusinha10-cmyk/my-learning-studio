@@ -1,0 +1,87 @@
+{
+  "factory_commit": "7a00809fa26a31c96ed48b5226cabb91b2ab50df",
+  "pack_original_commit": "ef0c20826039009ec496b7c8dc43320467c9b00b",
+  "files": [
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/01-evidence-register.md",
+      "original_sha256": "819570822d003617d33498b3c22868b215c1c9a2dd675eb94620befaf75976f9",
+      "factory_sha256": "819570822d003617d33498b3c22868b215c1c9a2dd675eb94620befaf75976f9",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/02-fact-sheet.md",
+      "original_sha256": "38f7cd576dd81e00f1f405d43b897bbce4ace96c3f455ed67fd9221501a9aba5",
+      "factory_sha256": "38f7cd576dd81e00f1f405d43b897bbce4ace96c3f455ed67fd9221501a9aba5",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/03-visual-spec.md",
+      "original_sha256": "c3cf8e0149825b6c3b64c64d9f3324501c955d4c0a250dd0dd8a8ce1a6776afd",
+      "factory_sha256": "c3cf8e0149825b6c3b64c64d9f3324501c955d4c0a250dd0dd8a8ce1a6776afd",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/04-audit-probes.md",
+      "original_sha256": "6983fa9b61e0077e49300ea93d13683a4ddcdc2a1e094f856b8167009eb7ca87",
+      "factory_sha256": "6983fa9b61e0077e49300ea93d13683a4ddcdc2a1e094f856b8167009eb7ca87",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/05-dispatch-manifest.json",
+      "original_sha256": "521c7b62f5fa99171c390dca379796f6bdc65a5329667b42923ee84947f30096",
+      "factory_sha256": "521c7b62f5fa99171c390dca379796f6bdc65a5329667b42923ee84947f30096",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/PRODUCER-TESTS.txt",
+      "original_sha256": "b4e6b34a13d2429039c50beedcf88a99f86a280daaef1e303733da718133f469",
+      "factory_sha256": "b4e6b34a13d2429039c50beedcf88a99f86a280daaef1e303733da718133f469",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/README.md",
+      "original_sha256": "2517b0d28a5cbdd1d55cff7408627c26fc214a5bbb92ed7c0e9d5bf9563af867",
+      "factory_sha256": "2517b0d28a5cbdd1d55cff7408627c26fc214a5bbb92ed7c0e9d5bf9563af867",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/coverage.json",
+      "original_sha256": "a8a8ee5fe562ac10a6b775c2ed9511415f9acc1a3b9ac558f7ea4d5ed30d15b6",
+      "factory_sha256": "a8a8ee5fe562ac10a6b775c2ed9511415f9acc1a3b9ac558f7ea4d5ed30d15b6",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/evidence.json",
+      "original_sha256": "2fba866622855aec9aa97db8bdcaafd43686c1a2f87015321174ab136c5cb24c",
+      "factory_sha256": "2fba866622855aec9aa97db8bdcaafd43686c1a2f87015321174ab136c5cb24c",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/institutional-map.svg",
+      "original_sha256": "d802fa25b465a6d9a94b9ecff5a562f1548c3e1e570559365dbd81faa5181f55",
+      "factory_sha256": "d802fa25b465a6d9a94b9ecff5a562f1548c3e1e570559365dbd81faa5181f55",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/sources.json",
+      "original_sha256": "25e6263b5de86f2c5157ba8ab74e957e9d49a057e2c91f28baf7cbfb51875139",
+      "factory_sha256": "25e6263b5de86f2c5157ba8ab74e957e9d49a057e2c91f28baf7cbfb51875139",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/test_pack.py",
+      "original_sha256": "df63b526c1f924e6238723881ec7c4db1980b9642020b64277525343ec13fed4",
+      "factory_sha256": "df63b526c1f924e6238723881ec7c4db1980b9642020b64277525343ec13fed4",
+      "matches": true
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/topics/history-1858/use_pack.py",
+      "original_sha256": "4506f2fef9da0689e0344adba22fbbf3e5d90ec2893f49c484e6b7fd074c592d",
+      "factory_sha256": "4506f2fef9da0689e0344adba22fbbf3e5d90ec2893f49c484e6b7fd074c592d",
+      "matches": true
+    }
+  ],
+  "all_13_match": true,
+  "bdd_section41_expected_answer_removed": true,
+  "verification_limit": "Identity comparison and directive text inspection, not independent source acceptance or live swarm execution."
+}

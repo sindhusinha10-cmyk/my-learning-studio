@@ -1,0 +1,12 @@
+{
+  "scope": "Plan integrity only; not actual source completeness, free models, restored backups, generated assets or acceptance",
+  "files": {
+    "tests/coordination/test_book_production_plan_049.py": "786c2c72c568162b25db0b47ae5b1a9ddaf9477e6de0c0da1d0ff60bf20c608f",
+    "work/coordination-v1/prompts/MODEL-CAPABILITY-REQUEST-049.md": "ba336acbc75092d749748a571c656d5fa3351ef93a935a238e2dd4daaa83dfe6",
+    "work/design/book-production-049/BOOK-PRODUCTION-PLAN-R2-049.md": "8659088eca71dee6d73259207c237ce1642e63a7fb635cf5f1fac9972055867d",
+    "work/design/book-production-049/CHECKPOINTS.json": "ce218bc5947e240082c5b7c0e5089e9ca193e75696b4d01879222c5ef6dbc23e",
+    "work/design/book-production-049/MODEL-CAPABILITY-MATRIX.json": "6dbb3d5c543432e2baddc75f0378980cd30e3e0bcf983dd218617032ac9f74ca",
+    "work/design/book-production-049/README.md": "3b8a1685d7631070b8ebb0913ca3c8504ab37b4b185e0161e8152233dcbeed6d",
+    "work/design/book-production-049/RECORD-TEMPLATES.json": "bab102bd9e28583dfd8bfae46a53ce36e029af3c287810ffe0ffa7015187ee44"
+  }
+}

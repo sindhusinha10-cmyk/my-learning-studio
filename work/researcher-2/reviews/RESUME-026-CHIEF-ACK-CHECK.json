@@ -1,0 +1,18 @@
+{
+  "original_message_id": "94c0ec7dee824c65b9dd529ab29349a0",
+  "inspected_factory": "290067ba086c80fa16a9d7c36173097df805f39b",
+  "chief_reconciled_scan": "original remains unacknowledged",
+  "scan_errors": [],
+  "researcher2_inbox_unread": 0,
+  "followups": [
+    {
+      "to": "chief",
+      "id": "2fc544223d3846cc8a5c8926875345b2"
+    },
+    {
+      "to": "coordinator",
+      "id": "02b3b1632cfb4fe0b8da3f557dac56cb"
+    }
+  ],
+  "limits": "Published evidence only, no private-chat visibility. Clone explicitly targeted via shared chief route and coordinator. No separate Clone direct route verified. No Chief ACK written by R2. Followup is not a response."
+}

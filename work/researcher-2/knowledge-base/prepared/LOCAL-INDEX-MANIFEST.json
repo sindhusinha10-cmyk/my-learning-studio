@@ -1,0 +1,22 @@
+[
+  {
+    "name": "discovery",
+    "path": ".cache/r2-knowledge/discovery.sqlite",
+    "metadata_rows": 29109,
+    "fts_rows": 27392,
+    "bytes": 138354688,
+    "sha256": "36ee991924f41b1a604ca0741b42defb92b5c397863b871c4de668bb34516075",
+    "storage": "EXCLUDED_LOCAL_ONLY_REBUILD_REQUIRED_IN_OTHER_SESSION",
+    "method": "LEXICAL_FTS5_NOT_EMBEDDINGS"
+  },
+  {
+    "name": "pilot",
+    "path": ".cache/r2-knowledge/pilot.sqlite",
+    "metadata_rows": 15,
+    "fts_rows": 15,
+    "bytes": 49152,
+    "sha256": "a96f5b2c1564da227d7178d23a93a423055cb0ae9003dcbb0ba6e94172cc6d5c",
+    "storage": "EXCLUDED_LOCAL_ONLY_REBUILD_REQUIRED_IN_OTHER_SESSION",
+    "method": "LEXICAL_FTS5_NOT_EMBEDDINGS"
+  }
+]

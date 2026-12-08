@@ -1,0 +1,17 @@
+{
+  "message_id": "a98404e3596548f18e2685278e00a169",
+  "scope": "Available Git-published reply only; not direct observation of the Owner host process",
+  "checks": [
+    {
+      "elapsed_seconds": 35.0,
+      "state": "NO_MATCHING_GIT_REPLY_OBSERVED",
+      "errors": []
+    },
+    {
+      "elapsed_seconds": 70.9,
+      "state": "NO_MATCHING_GIT_REPLY_OBSERVED",
+      "errors": []
+    }
+  ],
+  "conclusion": "No matching published Git reply or receiver ACK observed; host process status and unpublished responses unknown."
+}

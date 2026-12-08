@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "author": "researcher2",
+  "prepared_on": "2026-11-16",
+  "factory_reference": "5507f5cf",
+  "status": "RESEARCH_DRAFT_NOT_ACCEPTED",
+  "independent_review": {
+    "status": "PENDING",
+    "reviewer": null,
+    "note": "The author cannot independently accept these findings."
+  },
+  "provenance_limits": [
+    "Official URLs opened through fetch_page; PDF bytes were not downloaded or hashed.",
+    "Parser chunk numbers are retrieval locators, not PDF page numbers.",
+    "No claim that the full source or all later legal developments were examined."
+  ],
+  "source_redistribution": "No full source PDF copied into repository; permission for wider redistribution not assessed.",
+  "topic_id": "H1858",
+  "act_title": "Government of India Act 1858",
+  "regnal_year": "21 & 22 Vict. c. 106",
+  "assent_date": "1858-08-02",
+  "temporal_scope": "Original enactment only, not a statement of later amended tenure rules.",
+  "sources": [
+    {
+      "id": "UK1858",
+      "url": "https://www.legislation.gov.uk/ukpga/Vict/21-22/106/pdfs/ukpga_18580106_en.pdf",
+      "authority": "Official legislation.gov.uk original Act PDF",
+      "opened_chunks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "sha256": null,
+      "pdf_page_count": null,
+      "printed_pages": null,
+      "inspection": "Relevant section text read in parser output, not a visual facsimile comparison."
+    }
+  ],
+  "operative_clauses": [
+    {
+      "claim_id": "H1858-41",
+      "section": "XLI (41)",
+      "source_id": "UK1858",
+      "retrieval_chunk": 3,
+      "text": "The Expenditure of the Revenues of India, both in India and elsewhere, shall be subject to the Control of the Secretary of State in Council, and no Grant or Appropriation of any Part of such Revenues, or of any other Property coming into the Possession of the Secretary of State in Council by virtue of this Act, shall be made without the Concurrence of a Majority of Votes at a Meeting of the Council.",
+      "rule": "Control of revenue expenditure lay with the Secretary of State in Council. Grants or appropriations of those revenues or other property received under the Act required concurrence of a majority of votes at a Council meeting.",
+      "qualification": "Do not replace majority of votes at a meeting with unanimity, a majority of all fifteen members, or a blanket claim that the Council was merely advisory."
+    },
+    {
+      "claim_id": "H1858-11",
+      "section": "XI (11)",
+      "source_id": "UK1858",
+      "retrieval_chunk": 1,
+      "text": "Every Member of the Council appointed or elected under this Act shall hold his Office during good Behaviour; provided that it shall be lawful for Her Majesty to remove any such Member from his Office upon an Address of both Houses of Parliament.",
+      "rule": "Original tenure was during good behaviour, with removal by the Crown upon an address of both Houses of Parliament.",
+      "qualification": "Neither an unconditional life appointment nor a fixed ten-year term. This is the original 1858 rule only."
+    },
+    {
+      "claim_id": "H1858-14",
+      "section": "XIV (14)",
+      "source_id": "UK1858",
+      "retrieval_chunk": 1,
+      "rule": "A member could resign in writing, recorded in Council minutes. A member resigning after ten years or more because of disabling infirmity could be granted a life pension of 500 pounds by the specified royal warrant.",
+      "qualification": "The ten-year pension qualification is not a ten-year office term. The section also qualifies compensation on a later parliamentary reduction or change in Council constitution."
+    },
+    {
+      "claim_id": "H1858-7-9",
+      "section": "VII, VIII, IX",
+      "source_id": "UK1858",
+      "retrieval_chunk": 0,
+      "rule": "The Council of India had fifteen members. Initially seven were elected by the Court of Directors and eight appointed by the Crown. Vacancy mechanisms differed for elected and appointed seats.",
+      "qualification": "Do not confuse this London Council with the Council of the Governor General in India or describe every seat as initially Crown-appointed."
+    },
+    {
+      "claim_id": "H1858-22-27",
+      "section": "XXII, XXIII, XXVI, XXVII",
+      "source_id": "UK1858",
+      "retrieval_chunks": [
+        1,
+        2
+      ],
+      "rule": "Council meetings required at least five members. The Secretary of State normally had final determination on disagreement when present, but section XXIII expressly excepted elections and questions for which the Act required a majority of votes at a meeting. Urgency and secret-order provisions in XXVI and XXVII likewise excluded orders requiring that majority.",
+      "qualification": "The ordinary override and secret or urgent procedures cannot be taught as erasing section XLI concurrence."
+    }
+  ],
+  "judicial_authorities": [],
+  "open_gaps": [
+    "PDF byte hash, exact printed and PDF page locators and facsimile comparison remain pending.",
+    "Later Council-tenure amendments have not been researched; do not apply original rule to the whole colonial period.",
+    "Independent statutory specialist review required before acceptance."
+  ]
+}

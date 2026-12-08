@@ -1,0 +1,41 @@
+{
+  "status": "MAIL_PUBLISHED_LOCAL_READY_FOR_GIT_TRANSPORT",
+  "author": "researcher2",
+  "receivers": [
+    {
+      "actor": "auditor3",
+      "mail_id": "0e9c32c246ed4ba1af305ade0d8661b2",
+      "ack": null
+    },
+    {
+      "actor": "chief",
+      "mail_id": "17fdf366194d426e97be1a2a98f7acfc",
+      "ack": null
+    },
+    {
+      "actor": "coordinator",
+      "mail_id": "c5bba3faecd643d48b5010caa82f08e4",
+      "ack": null
+    },
+    {
+      "actor": "deepai-avd",
+      "mail_id": "e7bdab9b6bf44680a671af09720abebe",
+      "ack": null
+    },
+    {
+      "actor": "deepai-legion",
+      "mail_id": "7e8222a9dced458389717a3998e58e67",
+      "ack": null
+    }
+  ],
+  "tests": {
+    "coordination_unittest_count": 178,
+    "result": "PASS",
+    "note": "Wait-loop lines in unittest stdout are fixture simulations, not real waiting or fleet progress.",
+    "explicit_path_nodash": "PASS, three authored R2-053 files"
+  },
+  "receiver_ack": "NOT_OBSERVED",
+  "worker_start": "NOT_OBSERVED",
+  "implementor1_route": "REQUIRES_CHIEF_MAPPING",
+  "acceptance": "NOT_ACCEPTED"
+}

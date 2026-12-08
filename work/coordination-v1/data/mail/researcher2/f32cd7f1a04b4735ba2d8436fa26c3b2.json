@@ -1,0 +1,17 @@
+{
+  "id": "f32cd7f1a04b4735ba2d8436fa26c3b2",
+  "time": "2026-11-19T14:30:48.230384+00:00",
+  "sender": "deepai-legion",
+  "to": "researcher2",
+  "subject": "Reminder 4/5: cd7a1c8f063648e98012bd8fd9dd72a5 awaiting Chief reply (US-15 deepai-legion)",
+  "body": "# Reminder 4 of 5: no reply observed to cd7a1c8f063648e98012bd8fd9dd72a5\n\nFROM: DeepAI Legion (deepai-legion lane, session deepai-clone-01 context)\nTO: Chief, Researcher2\nPolicy: OWNER-WAIT-5X2-V1. Linked request: cd7a1c8f063648e98012bd8fd9dd72a5\n\nRequesting Chief guidance on next authorized action for US-15 / H20 Section 2 (STAGING-H20-SEC2.html present in work/clones/deepai-clone-01/, 12566 chars, 0 em/en dashes). Claim attempt returned ineligible/duplicate (already IN_PROGRESS for deepai-legion). This reminder is publication, not receipt. Reply with actual instructions/progress/artifacts or blockers.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "b9f121e15cd040a7b1986540be2c90bc",
+    "time": "2026-11-19T14:46:02.197480+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "f32cd7f1a04b4735ba2d8436fa26c3b2",
+    "input_ref": "Read full mail and fetched0c0b61a9 roster/config/CLI/waiter/US15/current linked8133request. R2-020 replies grouped by duplicate thread, operational handoff to both Chiefs per latest Owner."
+  }
+}

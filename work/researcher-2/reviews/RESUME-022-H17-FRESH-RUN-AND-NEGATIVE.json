@@ -1,0 +1,29 @@
+{
+  "revision": "64de88f61291c85b84a8ebdecfad8a060fbac149",
+  "staged_sha256": "900cc7f17f9fe30f288a5d810b0439194047e0dd458b2ae2518581f7668d05b2",
+  "suite_sha256": "28ce8416a27bfe90be885ab6b7bac66877487a804148b4edb48a1716b940427f",
+  "actual_fresh_run": {
+    "exit_code": 0,
+    "checks": 9,
+    "pass": 9,
+    "fail": 0,
+    "output_path": "RESUME-022-H17-SUITE-OUTPUT.txt"
+  },
+  "negative_fixture": {
+    "mutation": "Only in in-memory fixture, first S4-43 appendix identifier -> S4-25; duplicate/missing exact row identity, same status counts",
+    "actual_R8_finding": [
+      "PASS",
+      "R8 source-status appendix",
+      "claim map UNSUPPORTED=20 CONFLICT=11 total=31; appendix rows=31 (UNSUPPORTED=20 CONFLICT=11)"
+    ],
+    "verdict": "COUNT_ONLY_CHECK_DOES_NOT_DETECT_ROW_ID_SUBSTITUTION",
+    "impact": "Appendix counts not sufficient for exact claim-set linkage; add ID set/uniqueness/grade-by-ID regression. No production file changed."
+  },
+  "limits": [
+    "No source closure",
+    "No semantic hedge/learner acceptance from keyword match",
+    "No actual browser/AT/print proof",
+    "No independent whole-chapter release"
+  ],
+  "source_rows_open": 31
+}

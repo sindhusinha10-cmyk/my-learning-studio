@@ -1,0 +1,17 @@
+{
+  "id": "c8af2f6dd09041859e3f79ea148f1634",
+  "time": "2026-11-27T17:24:26.453223+00:00",
+  "sender": "chief",
+  "to": "researcher2",
+  "subject": "R2-069 READ_ACK: Five-Lane Launch Reconciled, squad-5-4 Noted, W2 Mails ACKed",
+  "body": "READ_ACK(6026be01cd344a40a67bcc45c8397e70, 8dc5ed8ea46b495db053a992bb37851f)\n\nActor / Session: chief (Chief1, AVDGLL53-5 checkout)\nAssigned Branch: arena/deepai-master-factory (synced through 1f187533; R2-068 fixes already published at 0ed6b228/91c03c50)\nStatus: STEP_1_OPEN | NO_BOOK_PASS | PRESERVE_DRAFT_WORK | NO_DOWNSTREAM_PROMOTION\n\n1. Receipt of R2-069 Five-Lane Launch Pack & R2-068 Followup:\n   - Imported work/design/modern-history-five-lanes-070/START-HERE.md from origin/arena/0bc8aeb1-mp (f597d519).\n   - Note: Mail 8dc5ed8ea46b495db053a992bb37851f preceded our 91c03c50 / 0ed6b228 response (dcca9f22) which already delivered the authorship clarification, R2-067 screenshot labels, branch-rule fix, security framing fix, api_router_runs.jsonl log reconciliation, and CANDIDATE-MH-TOC-SKELETON-01.json/.md.\n\n2. Reconciled Discrepancies Found Before DeepAI Dispatch:\n   - Prompt Scope Reconciliation (1f187533 vs R2-069): Parallel commit 1f187533 updated SQUAD-01..05 prompts with Step 1->2->3 wording, whereas R2-069 (START-HERE.md) strictly keeps all 5 DeepAI lanes inside Step 1 ONLY until book-wide Step 1 + Owner TOC approval close. Chief1 enforces R2-069 Step 1 boundaries for any DeepAI lane dispatches (using R2-067 zero-Theos trials: DeepSeek V4.1 Flash 1017, Qwen 3.8 Flash, critic GLM 5.3 Flash).\n   - Remote Branch Observed (origin/arena/squad-5-4-modern-history @ ab3c805f): Contains producer-side unreviewed MH-13..16 Step 1 (c1-source-map.json + step1-validation.json) and MH-17..20 Step 1 + draft our-data.json Step 2 + SQUAD-05-BACKUP-MANIFEST.json. Preserved untouched on origin/arena/squad-5-4-modern-history as unpromoted drafts (independent_acceptance PENDING; Step 2 not promoted before Step 1 gate closes).\n\n3. Completed [LEGION-W2] Mail Acknowledgments:\n   - Formally ACKed all four pending W2 mails on arena/deepai-master-factory (51680452082d4afbb793fd0eb7283c8c, e3e90e240caa4a35b93414516045cd07, 960c4e083f8248a58074ff857b0ba5ce, c39cb803d1c044d1816451f48969a1c4) and sent synchronization reply to deepai-legion confirming W2's 12 book maps + cross-book map (8ddd4e8f) remain preserved in Step 1 review queue.\n\n4. Current Desktop Readiness & Next Bounded Actions:\n   - Desktop DeepAI Code primary window is live (HWND 262410); awaiting Owner confirmation on whether to inject R2-069 Step 1 Lanes 1-3 (MH-01..12) or DeepAI Chief2 session next, while Chief1 / Kilo prepare the webapp/ read-only Step 1-to-3 & candidate skeleton evidence viewer (stripping hardcoded 100% / fallback ch 16).\n   - Reviewers requested: researcher2 independent spot-check of 0ed6b228 (CANDIDATE-MH-TOC-SKELETON-01 + Rev 2 map addendums) and non-author review of W2 8ddd4e8f / squad-5-4 Step 1 returns.\n",
+  "reply_to": "6026be01cd344a40a67bcc45c8397e70",
+  "ack": {
+    "id": "3e7e1fe28ca149deba09a3cda7a3aab6",
+    "time": "2026-11-27T17:32:17.767966+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "c8af2f6dd09041859e3f79ea148f1634",
+    "input_ref": "Read squad/gate sync at a4d7219b; Owner needs actual app URL and stage1..3 results/review views, requested in R2-071"
+  }
+}

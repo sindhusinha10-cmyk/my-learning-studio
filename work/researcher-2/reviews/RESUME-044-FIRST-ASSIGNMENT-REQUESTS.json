@@ -1,0 +1,42 @@
+{
+  "baseline_factory": "5e8800b805514b3f10d3bebde85630a76ac90cb6",
+  "inbox": {
+    "unread": 0,
+    "errors": []
+  },
+  "dispatch": [
+    {
+      "to": "deepai-avd",
+      "id": "6ddd68d7d45c432c9820c39e34d3f5b0",
+      "packet": "01-MAK-EVIDENCE.md"
+    },
+    {
+      "to": "deepai-aniket",
+      "id": "94e079eb9b674d78959fdcf525c99af1",
+      "packet": "02-ANIKET-H20.md"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "8cc610cc9ea14f6aab920cd91e0a1cf6",
+      "packet": "03-KILO-OPERATIONS.md"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "717d051176de4d3091089e043cc7eabd",
+      "packet": "04-KILO-STUDIO.md"
+    },
+    {
+      "to": "chief",
+      "id": "4ec8f61f6ccd4d63a568d9a1dd3ad7bb",
+      "packet": "00-CHIEF-HANDOVER-REQUEST.md"
+    },
+    {
+      "to": "coordinator",
+      "id": "b59f1799b62c4ee8b4e58c5f667f19d5",
+      "packet": "00-CHIEF-HANDOVER-REQUEST.md"
+    }
+  ],
+  "actual_feature_lead_acceptance_and_claims": "PENDING_NOT_ASSUMED",
+  "new_Chief_Arena_and_Gravity": "REQUESTED_BY_OWNER_NOT_CREATED_OR_REGISTERED_BY_R2",
+  "old_Chief_contribution": "REQUESTED_PENDING"
+}

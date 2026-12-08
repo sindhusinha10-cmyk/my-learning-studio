@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Restricted unassigned-worker escalation event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "alert_id", "session_id", "episode_id", "kind", "state", "created_at", "coordinator_identity", "request_refs", "recipient_snapshot", "offers"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "alert_id": {"type": "string", "pattern": "^idle-[a-f0-9]{32}$"},
+    "session_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+    "episode_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+    "kind": {"const": "UNASSIGNED_WORKER_AFTER_THREE_ATTEMPTS"},
+    "state": {"enum": ["PENDING", "FANOUT_PENDING", "AWAITING_OFFERS", "UNDELIVERED_NO_ACTIVE_RECIPIENT", "RESOLVED", "WITHDRAWN", "QUARANTINED"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "coordinator_identity": {"type": "string", "minLength": 1, "maxLength": 128},
+    "request_refs": {"type": "array", "minItems": 3, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 256}},
+    "identity_admission_ref": {"type": ["string", "null"], "maxLength": 256},
+    "recipient_snapshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["session_id", "activity_evidence_ref", "delivery_key", "state"],
+        "properties": {
+          "session_id": {"type": "string", "minLength": 1, "maxLength": 128},
+          "activity_evidence_ref": {"type": "string", "minLength": 1, "maxLength": 256},
+          "route_ref": {"type": ["string", "null"], "maxLength": 256},
+          "delivery_key": {"type": "string", "minLength": 1, "maxLength": 256},
+          "state": {"enum": ["PENDING", "PUBLISHED", "RECEIVER_ACK", "RESPONDED", "UNROUTABLE", "FAILED"]},
+          "receipt_ref": {"type": ["string", "null"], "maxLength": 256}
+        }
+      }
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["offer_id", "responder_session", "task_ref", "state"],
+        "properties": {
+          "offer_id": {"type": "string", "minLength": 1, "maxLength": 128},
+          "responder_session": {"type": "string", "minLength": 1, "maxLength": 128},
+          "task_ref": {"type": "string", "minLength": 1, "maxLength": 256},
+          "state": {"enum": ["PROPOSED", "ACCEPTED_PENDING_CLAIM", "CLAIMED", "SUPERSEDED", "REJECTED", "STALE"]},
+          "claim_receipt_ref": {"type": ["string", "null"], "maxLength": 256}
+        }
+      }
+    },
+    "resolution_ref": {"type": ["string", "null"], "maxLength": 256}
+  },
+  "description": "Schema validation does not authenticate activity, identity, delivery, source truth or assignment. Trusted coordinator, unique storage constraints, CAS/fencing and actual receipts are separate requirements."
+}

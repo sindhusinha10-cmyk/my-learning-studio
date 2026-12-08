@@ -1,0 +1,247 @@
+{
+  "status": "PLANNING_EXAMPLE_NOT_ADDED_TO_CANONICAL_POOL",
+  "scope": "H16-S5 station/topic-group; split into actual subtopics only when required by findings",
+  "input_revision": "5e8800b805514b3f10d3bebde85630a76ac90cb6",
+  "path": "work/topics/history-modern/h16/manuscripts/S5-two-reformed-armies.md",
+  "sha256": "e40c8c5d586e77a904f63ef336295a2094636dd88a0b364cc7de73ddc646b761",
+  "bytes": 47468,
+  "feature": "F-H16-CONTINUATION",
+  "chapter_exit": "R2-022-H16-EXACT-RETEST",
+  "recipe_decisions": {
+    "TOPIC-BASELINE": {
+      "planning_disposition": "REUSE_EXISTING_WORK_PENDING_REVIEW",
+      "reason": "Reconcile existing R2-022-H16-S5 and candidate/source/child evidence; presence is not accepted baseline/blueprint/source or author release.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "SOURCE-COMPARE": {
+      "planning_disposition": "REUSE_EXISTING_WORK_PENDING_REVIEW",
+      "reason": "Reconcile existing R2-022-H16-S5 and candidate/source/child evidence; presence is not accepted baseline/blueprint/source or author release.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "SOURCE-RESOLVE": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "BLUEPRINT": {
+      "planning_disposition": "REUSE_EXISTING_WORK_PENDING_REVIEW",
+      "reason": "Reconcile existing R2-022-H16-S5 and candidate/source/child evidence; presence is not accepted baseline/blueprint/source or author release.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEACH": {
+      "planning_disposition": "REUSE_EXISTING_WORK_PENDING_REVIEW",
+      "reason": "Reconcile existing R2-022-H16-S5 and candidate/source/child evidence; presence is not accepted baseline/blueprint/source or author release.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "PRACTICE": {
+      "planning_disposition": "REUSE_EXISTING_WORK_PENDING_REVIEW",
+      "reason": "Reconcile existing R2-022-H16-S5 and candidate/source/child evidence; presence is not accepted baseline/blueprint/source or author release.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "ASSEMBLE": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TOPIC-EXIT": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual independent source/teaching/visual/technical/accessibility/print/human evidence still open; aggregate into existing H16 exact retest.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "ENH-PREREQ": {
+      "planning_disposition": "ASSESS_FROM_ACTUAL_FINDINGS",
+      "reason": "Do not create enhancement merely because recipe exists. Causal argument was flagged for real teaching/source review; changes require actual disposition and a new hash.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "ENH-CAUSAL": {
+      "planning_disposition": "ASSESS_FROM_ACTUAL_FINDINGS",
+      "reason": "Do not create enhancement merely because recipe exists. Causal argument was flagged for real teaching/source review; changes require actual disposition and a new hash.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "ENH-COMPARE": {
+      "planning_disposition": "ASSESS_FROM_ACTUAL_FINDINGS",
+      "reason": "Do not create enhancement merely because recipe exists. Causal argument was flagged for real teaching/source review; changes require actual disposition and a new hash.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "ENH-REVISION": {
+      "planning_disposition": "ASSESS_FROM_ACTUAL_FINDINGS",
+      "reason": "Do not create enhancement merely because recipe exists. Causal argument was flagged for real teaching/source review; changes require actual disposition and a new hash.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "ENH-OWNER": {
+      "planning_disposition": "ASSESS_FROM_ACTUAL_FINDINGS",
+      "reason": "Do not create enhancement merely because recipe exists. Causal argument was flagged for real teaching/source review; changes require actual disposition and a new hash.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "ENH-LANGUAGE": {
+      "planning_disposition": "ASSESS_FROM_ACTUAL_FINDINGS",
+      "reason": "Do not create enhancement merely because recipe exists. Causal argument was flagged for real teaching/source review; changes require actual disposition and a new hash.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "VISUAL-SELECT": {
+      "planning_disposition": "DRAFT_REVIEW_PACKET_NOT_CANONICAL_TASK",
+      "reason": "Concrete preview below; Chief may reuse or split existing actual review scope before any new story proposal.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "IMAGE-PROMPT": {
+      "planning_disposition": "BLOCKED_VISUAL_CHOICE_NOT_YET_MADE",
+      "reason": "No reviewed decision that a generated image is useful/supportable; a precise comparison SVG could be more appropriate. No invented historical image prompt or generator assignment.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "PROMPT-REVIEW": {
+      "planning_disposition": "BLOCKED_VISUAL_CHOICE_NOT_YET_MADE",
+      "reason": "No reviewed decision that a generated image is useful/supportable; a precise comparison SVG could be more appropriate. No invented historical image prompt or generator assignment.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "IMAGE-PRODUCE": {
+      "planning_disposition": "BLOCKED_VISUAL_CHOICE_NOT_YET_MADE",
+      "reason": "No reviewed decision that a generated image is useful/supportable; a precise comparison SVG could be more appropriate. No invented historical image prompt or generator assignment.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "VISUAL-INTEGRATE": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-SOURCE": {
+      "planning_disposition": "DRAFT_REVIEW_PACKET_NOT_CANONICAL_TASK",
+      "reason": "Concrete preview below; Chief may reuse or split existing actual review scope before any new story proposal.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-COVERAGE": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-TEACH": {
+      "planning_disposition": "DRAFT_REVIEW_PACKET_NOT_CANONICAL_TASK",
+      "reason": "Concrete preview below; Chief may reuse or split existing actual review scope before any new story proposal.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-VISUAL": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-UNIT": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-INTEGRATION": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-E2E": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-SECURITY": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-ACCESSIBILITY": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-PRINT": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-REGRESSION": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-RESILIENCE": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    },
+    "TEST-HUMAN": {
+      "planning_disposition": "BLOCKED_REQUIRED_EVIDENCE",
+      "reason": "Actual current reviewer/Chief must decide applicability from frozen candidate; no receipt or acceptance inferred.",
+      "actual_approval": "NOT_GRANTED"
+    }
+  },
+  "preview_stories": [
+    {
+      "id": "R2-043-H16-S5-SOURCE-REVIEW",
+      "title": "H16-S5 Verify facts, locators and source interpretations independently",
+      "requester": "researcher2",
+      "description": "As a learner or responsible reviewer, I want verify facts, locators and source interpretations independently so that the topic is understandable, evidence-backed and safely reviewable.\nScope: Different qualified reviewer opens actual source pages and high-impact claims plus independent sample; inspect edition/provenance/interpretation/conflicts.\nFrozen manuscript e40c8c5d586e77a904f63ef336295a2094636dd88a0b364cc7de73ddc646b761,47468bytesat5e8800b805514b3f10d3bebde85630a76ac90cb6;revalidateactualtarget/worktreebeforework. Existingauthorchildlocatorreport386dd2e5c570ce64be11f5b6868c49022d3fe2342d02c6b06b9265da07a82396isnotindependentreview. No manuscript writes from review task.\nAcceptance: Current claim/source/byte refs, sampling rationale and actual findings; Unsupported essential facts remain blocked\nReject: Authored child/derived manuscript is not independent source verification; Arithmetic page offsets alone do not verify substance\nChieffirstreconcilesexistingR2-022-H16-S5/exactretestscopeandactualreviewers. Thisisaplanningpreview,notexistingcanonicalclaim/readiness/acceptance.",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null,
+      "recipe_ref": "TEST-SOURCE",
+      "feature_ref": "F-H16-CONTINUATION",
+      "reuse_candidates": [
+        "R2-022-H16-S5",
+        "R2-022-H16-EXACT-RETEST"
+      ],
+      "non_executable_prerequisites": [
+        "actual existing submission and intended reviewed candidate confirmed",
+        "actual non-author capability/eligibility and reservation",
+        "current input/ownership/source/rights constraints reconciled"
+      ],
+      "preview_only": true
+    },
+    {
+      "id": "R2-043-H16-S5-TEACHING-REVIEW",
+      "title": "H16-S5 Test explanation and question-answer usefulness",
+      "requester": "researcher2",
+      "description": "As a learner or responsible reviewer, I want test explanation and question-answer usefulness so that the topic is understandable, evidence-backed and safely reviewable.\nScope: Review actual learner progression, terms, causality, ambiguity, worked reasoning and revision support; appropriate human learner/teacher inspection where required.\nFrozen manuscript e40c8c5d586e77a904f63ef336295a2094636dd88a0b364cc7de73ddc646b761,47468bytesat5e8800b805514b3f10d3bebde85630a76ac90cb6;revalidateactualtarget/worktreebeforework. Existingauthorchildlocatorreport386dd2e5c570ce64be11f5b6868c49022d3fe2342d02c6b06b9265da07a82396isnotindependentreview. No manuscript writes from review task.\nAcceptance: Declared learner questions can be answered from content; Reasoned feedback and current-byte repairs/retest\nReject: Readability score/word count alone not acceptance; No role-play learner persona as actual user test\nChieffirstreconcilesexistingR2-022-H16-S5/exactretestscopeandactualreviewers. Thisisaplanningpreview,notexistingcanonicalclaim/readiness/acceptance.",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null,
+      "recipe_ref": "TEST-TEACH",
+      "feature_ref": "F-H16-CONTINUATION",
+      "reuse_candidates": [
+        "R2-022-H16-S5",
+        "R2-022-H16-EXACT-RETEST"
+      ],
+      "non_executable_prerequisites": [
+        "actual existing submission and intended reviewed candidate confirmed",
+        "actual non-author capability/eligibility and reservation",
+        "current input/ownership/source/rights constraints reconciled"
+      ],
+      "preview_only": true
+    },
+    {
+      "id": "R2-043-H16-S5-VISUAL-DECISION",
+      "title": "H16-S5 Choose whether a topic needs a visual and which medium",
+      "requester": "researcher2",
+      "description": "As a learner or responsible reviewer, I want choose whether a topic needs a visual and which medium so that the topic is understandable, evidence-backed and safely reviewable.\nScope: Inspect existing accepted assets first; decide REUSE/REPAIR/SVG_OR_MAP/GENERATED_IMAGE/OMIT with evidence and teaching rationale. A precise explanatory SVG may be better than generated art.\nFrozen manuscript e40c8c5d586e77a904f63ef336295a2094636dd88a0b364cc7de73ddc646b761,47468bytesat5e8800b805514b3f10d3bebde85630a76ac90cb6;revalidateactualtarget/worktreebeforework. Existingauthorchildlocatorreport386dd2e5c570ce64be11f5b6868c49022d3fe2342d02c6b06b9265da07a82396isnotindependentreview. No manuscript writes from review task.\nAcceptance: Decision tied to learning goal and actual placement/block hash; Existing assets, rights and source uncertainty assessed\nReject: No image quota or decoration-only generation; Do not regenerate useful existing assets blindly\nChieffirstreconcilesexistingR2-022-H16-S5/exactretestscopeandactualreviewers. Thisisaplanningpreview,notexistingcanonicalclaim/readiness/acceptance.",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null,
+      "recipe_ref": "VISUAL-SELECT",
+      "feature_ref": "F-H16-CONTINUATION",
+      "reuse_candidates": [
+        "R2-022-H16-S5",
+        "R2-022-H16-EXACT-RETEST"
+      ],
+      "non_executable_prerequisites": [
+        "actual existing submission and intended reviewed candidate confirmed",
+        "actual non-author capability/eligibility and reservation",
+        "current input/ownership/source/rights constraints reconciled"
+      ],
+      "preview_only": true
+    }
+  ],
+  "rules": "Noautoimport/READY/claim;Chiefdeduplicatesexistingworkandactualreviewers. Author/child/Aniket-Legionaliasnotassumedindependent. Nosource/teaching/visualacceptanceasserted."
+}

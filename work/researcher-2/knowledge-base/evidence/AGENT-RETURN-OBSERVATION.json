@@ -1,0 +1,797 @@
+{
+  "method": "Local published origin refs after explicit fetch; excludes unpushed checkouts and private sessions",
+  "observed_refs": 16,
+  "observations": [
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
+      "ref_commit": "ff58ddf60fed5ae637497bc201d4872b313f080f",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
+      "ref_commit": "ff58ddf60fed5ae637497bc201d4872b313f080f",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
+      "ref_commit": "ff58ddf60fed5ae637497bc201d4872b313f080f",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
+      "ref_commit": "ff58ddf60fed5ae637497bc201d4872b313f080f",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/457a4487-mp",
+      "ref_commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/457a4487-mp",
+      "ref_commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/457a4487-mp",
+      "ref_commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/457a4487-mp",
+      "ref_commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/74dbb66f-mp",
+      "ref_commit": "b84b28c6ef8daf8efb01dcac1fe42f42627eae64",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/74dbb66f-mp",
+      "ref_commit": "b84b28c6ef8daf8efb01dcac1fe42f42627eae64",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/74dbb66f-mp",
+      "ref_commit": "b84b28c6ef8daf8efb01dcac1fe42f42627eae64",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/74dbb66f-mp",
+      "ref_commit": "b84b28c6ef8daf8efb01dcac1fe42f42627eae64",
+      "role": "auditor-3",
+      "files": 20,
+      "observation": "FILES_PRESENT_NOT_REVIEWED",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED",
+      "return_record": {
+        "role": "auditor-3",
+        "status": "COMPLETED_WITH_LIMITS",
+        "input_commit": "dfa026611fc952ed8eb6daa2b09fd6559ce8e681",
+        "scope": "Round-2 independent retest of producer repairs against prepared/pilot-v2, structural validator, safe lexical retrieval, and optional-discovery behavior. Historical round-1 report and evidence preserved.",
+        "artifacts": [
+          "work/knowledge-base/auditor-3/review/INTEGRITY-REPORT.md",
+          "work/knowledge-base/auditor-3/review-round-2/INTEGRITY-REPORT.md",
+          "work/knowledge-base/auditor-3/review-round-2/FINDING-DISPOSITIONS.json",
+          "work/knowledge-base/auditor-3/review-round-2/RETRIEVAL-QUERY-SET.jsonl",
+          "work/knowledge-base/auditor-3/review-round-2/evidence/INDEPENDENT-RETESTS.json",
+          "work/knowledge-base/auditor-3/review-round-2/evidence/ORIGINAL-SET-RETEST.json",
+          "work/knowledge-base/auditor-3/review-round-2/run_retests.py"
+        ],
+        "checks": [
+          "Safe intake materialized 114 file hashes for exact input dfa026611fc952ed8eb6daa2b09fd6559ce8e681; immutable snapshot and separate run preserved.",
+          "Revised pilot-v2 structural validator passed; five sources, 15 evidence units, 15 PARTIAL page rows; VECTOR_NOT_BUILT.",
+          "Six independent structural mutation tests passed: missing hash, out-of-scope page, remapped page identity, arbitrary dangling included destination, declared non-claim destination, and source hash/content-ID mismatch.",
+          "Producer-authored nine repair regression methods passed; separately, original 12 structural tests passed.",
+          "Original visible Auditor 3 query set was retested against revised search: 10/10 exact ID sets; it is not an unseen benchmark.",
+          "Fresh 16-query set: 14 exact passes, 2 misses, 0 noisy extras, 0 FTS errors.",
+          "Pilot-only retrieval harness: no discovery.sqlite; 15 pilot probes completed; all three discovery probes explicitly NOT_RUN_INDEX_ABSENT.",
+          "Continuation suite: first session-branch run had 4 errors due producer tree absent at local HEAD; exact-input detached worktree run passed 9/9 after pinned sources were reacquired and PyMuPDF was available."
+        ],
+        "findings": [
+          "The four original validator gaps and source hash/content-ID disagreement are independently retested as repaired for this input.",
+          "FTS sanitization worked on the finite punctuation, quote, hyphen, malformed, empty, operator and entity sample. General inputs/Unicode are not exhaustively tested.",
+          "Fresh lexical misses remain for the component-price qualification paraphrase (E007) and current RBI/SDF applicability question (E009). The fallback is not semantic retrieval.",
+          "Aliases now exist in pilot source records, but two restored cache records list only their local cache path; global duplicate/edition identity is not resolved.",
+          "Source fidelity, source-forward omission, source authority/authenticity, rights, currentness, whole-book completeness and owner release remain open."
+        ],
+        "next_actions": [
+          "Preserve the exact-input worktree continuation retest result; no follow-up needed unless producer continuation code changes.",
+          "Have an independent source reviewer inspect selected pages forward, including non-prose elements, and decide source identity, rights and currentness questions.",
+          "Address the two fresh retrieval misses in an authorized producer revision and add further unseen holdout queries before claiming improved broad relevance.",
+          "Retain all 15 pages as PARTIAL; no technical test here establishes full extraction or facts omitted with all their links."
+        ]
+      },
+      "record_errors": []
+    },
+    {
+      "ref": "refs/remotes/origin/arena/861081c9-mp",
+      "ref_commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/861081c9-mp",
+      "ref_commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/861081c9-mp",
+      "ref_commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/861081c9-mp",
+      "ref_commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/edcf8c4f-mp",
+      "ref_commit": "6ce4eac7ecd23d0795956dce669cac5a23f01478",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/edcf8c4f-mp",
+      "ref_commit": "6ce4eac7ecd23d0795956dce669cac5a23f01478",
+      "role": "auditor-1",
+      "files": 12,
+      "observation": "FILES_PRESENT_NOT_REVIEWED",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED",
+      "return_record": {
+        "role": "auditor-1",
+        "status": "COMPLETED_WITH_LIMITS",
+        "input_commit": "dfa026611fc952ed8eb6daa2b09fd6559ce8e681",
+        "branch": "arena/edcf8c4f-mp",
+        "scope": "Independent source identity, authority, edition, rights/currentness, claim fidelity and source-forward omission review of Researcher 2 pilot-v2: five topics, five pinned source byte objects, fifteen selected PDF pages, fifteen producer evidence statements and 42 reviewer-identified grouped source units. No whole-page completeness, whole-book or whole-library acceptance.",
+        "reviewed_batch": {
+          "path": "work/knowledge-base/auditor-1/runs/baseline-dfa026611fc9/prepared/pilot-v2",
+          "manifest_sha256": "e8cd6c05ef7977bdfe6330ed160dcbf39187075d25b865c9e6748e5a88e11c2b",
+          "sources_sha256": "5ba4ebe9ed3cdb47d4833ec926848508c73b726d351c8bc19d9c563ab4847e89",
+          "pages_sha256": "a02eed9d88218c3cdd7fca16c76c72eefd72a3994d8533e0e1409765f91c17e6",
+          "evidence_sha256": "9179d2f0cf9259d37a11f4431df11b2d6213c5d4eb865769df755a5a85be3b97",
+          "claims_sha256": "062803a2de3404ed7a73878439ed3658b6e2e6e50c24dbbdaeafee7d3086ff18",
+          "coverage_sha256": "6c704e1caf89e8d60b825ebf7ac9351e895b13fb159e8e77d528485465c17020",
+          "slice_sha256": "8fac95b3acb3759c05825591f4b6ecd12c8ed95f3f5e138ad2e0459ab98c31a0",
+          "producer_input_ref": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3"
+        },
+        "artifacts": [
+          {
+            "path": "work/knowledge-base/auditor-1/SOURCE-IDENTITY-REVIEW.md",
+            "sha256": "4ef46512f1cd9b456d649fe7e2c3f1eb0672f9c9ceb0220a6f424c4473923cf7",
+            "provenance": "Auditor 1 reviewer-authored v1 review with correction note",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/findings.jsonl",
+            "sha256": "7c97ffa952a3d84bac894869c03fcdebf1732a702bcd55bca368b1ce55abff25",
+            "provenance": "Auditor 1 v1 findings",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/PAGE-REVIEW.jsonl",
+            "sha256": "12f12fbfa61aa613cca7f367cb5b836b50f8eb42e739bf97c994bdc4c17df7ae",
+            "provenance": "Auditor 1 v1 page reviews, corrected for same-page Son columns",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/SOURCE-FORWARD-SAMPLE.jsonl",
+            "sha256": "c75edd82e8dd5a63e590ccbc2d02c9c9499291dac350ad0f857ea683300d06cb",
+            "provenance": "Auditor 1 v1 source-forward sample",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/SOURCE-STATUS-DECISION.json",
+            "sha256": "e62869c14b791bd5a458a6b8bdbf32f883f79b59b7cf5752cdac0013229d142e",
+            "provenance": "Auditor 1 v1 exact-batch decision",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/NOT-OPENED-SOURCES.md",
+            "sha256": "8ed1b114636cd43b276a195b0d87182bec7d1c30c0fad69d9cb4bdc010de5127",
+            "provenance": "Auditor 1 inventory of unreviewed content",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/review-round-1/PILOT-V2-SOURCE-REVIEW.md",
+            "sha256": "7d07f06bad9412a17a485af2f7db2ea9cede2fdd27710a206a32be836c9b4b58",
+            "provenance": "Auditor 1 independent v2 source-forward review",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/review-round-1/PILOT-V2-PAGE-REVIEW.jsonl",
+            "sha256": "51218298fb15f9df7baa82856a323b46684143752b70932eda97c915f8a097ef",
+            "provenance": "Auditor 1 v2 reviews of all fifteen selected pages",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/review-round-1/PILOT-V2-SOURCE-FORWARD-SAMPLE.jsonl",
+            "sha256": "5487bb4cff5cb6d360dd6abdeda1f34e90a7fa7a94455e584aa9050ce35f738c",
+            "provenance": "Auditor 1 v2 sample, 42 independently identified items",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/review-round-1/PILOT-V2-FINDINGS.jsonl",
+            "sha256": "f70f059a9b9d7a925382a082595320bdf015577e9c69bf5d7b21bd5461e04354",
+            "provenance": "Auditor 1 v2 exact-revision findings and dispositions",
+            "state": "reviewed_with_limits"
+          },
+          {
+            "path": "work/knowledge-base/auditor-1/review-round-1/PILOT-V2-SOURCE-STATUS-DECISION.json",
+            "sha256": "949fcca7ecc113a4cf64f3579a419f5fb8d198587854aed020a31f5e01365654",
+            "provenance": "Auditor 1 v2 review decision",
+            "state": "reviewed_with_limits"
+          }
+        ],
+        "checks": [
+          {
+            "method": "Safe read-only intake and separate writable run copy",
+            "result": "Fetched origin/arena/0bc8aeb1-mp without switching branch; materialized 114-file snapshot and run copy. Snapshot was not modified. Exact input commit is dfa026611fc952ed8eb6daa2b09fd6559ce8e681. It descends from repair baseline ad9c9f7659a4a8da6b06cee4bf601619516e4168 through closure refs 9210925aff7d16247a061fbe55ffde6bc735c7ee and dfa026611fc952ed8eb6daa2b09fd6559ce8e681.",
+            "limitations": "Incoming closure text and commit timestamps are November 2026, future-dated relative to session date 2026-10-25; used Git identities/content, not timestamps, as verified chronology."
+          },
+          {
+            "method": "pilot-v1/pilot-v2 manifest and file hash comparison",
+            "result": "v2 aliases added and manifest/slice version changed; source, page, evidence, claim and coverage files match their v1 hashes. All source byte hashes match the selected source IDs. No source identity, claim, page disposition, evidence or coverage repair was present in v2.",
+            "tested_version": "pilot-v2 BATCH-MANIFEST SHA256 e8cd6c05ef7977bdfe6330ed160dcbf39187075d25b865c9e6748e5a88e11c2b",
+            "limitations": "This comparison identifies unchanged producer records; it does not substitute for page review."
+          },
+          {
+            "method": "PyMuPDF metadata/extraction/render and direct visual review",
+            "result": "Rendered and visually inspected all fifteen selected pages. Also inspected cover/publication front matter sufficient to check visible edition and rights assertions. Claims C001-C015 supported as bounded source descriptions; E012 qualifier about a north-south section is unsupported by the cited pages. Corrected prior note: Son continuation is within PDF 28 across columns; Narmada continuation is PDF 29 to 30.",
+            "tested_version": "five source byte objects matching pinned SHA256 and pilot-v2 manifest",
+            "limitations": "Geography extraction is garbled. Visual review is not a complete transcription or whole-page census."
+          },
+          {
+            "method": "Pinned mirror restoration and source hash verification",
+            "result": "restore_pilot_sources.py --fetch returned HASH_MATCH for the Constitution and Geography mirrors; the other three PDFs were copied from FETCH_HEAD and matched their source hashes.",
+            "tested_version": "pilot-v2 sources.jsonl SHA256 5ba4ebe9ed3cdb47d4833ec926848508c73b726d351c8bc19d9c563ab4847e89",
+            "limitations": "Hash identity only. Neither mirror was authenticated against official-host bytes."
+          },
+          {
+            "method": "Direct source-forward scan and claim comparison",
+            "result": "42 grouped units identified from the fifteen page images. All fifteen claims remain supported as bounded source descriptions, with one E012 qualifier defect. Key omitted visuals, historical interpretations, Economy formulas/tables, Geography river material and Language constructions have exact dispositions in the sample.",
+            "tested_version": "pilot-v2 source pages and unchanged claims/evidence/coverage files",
+            "limitations": "The 42-unit sample is not every element on each page or full-book completeness."
+          },
+          {
+            "method": "Rights and currentness review of available source front matter and all five producer context packets",
+            "result": "Economy and Language pages show express restrictions. No permission record was supplied. Context packets withhold raw source text and disclose inability of recipients to independently verify it. No external AI call or upload occurred. Dated currentness boundaries recorded for Constitution, Economy, History, Geography and Language.",
+            "tested_version": "pilot-v2 source bytes, source records and five EXTERNAL-AI-CONTEXT.md files",
+            "limitations": "No legal rights determination, official-host authentication or current 2026 law/RBI check."
+          }
+        ],
+        "findings": [
+          {
+            "id": "A1-F001",
+            "state": "still_open",
+            "summary": "Spectrum title page says revised and enlarged edition 2019; v2 source title still says 2020 from filename.",
+            "owner": "Researcher 2/source manifest owner"
+          },
+          {
+            "id": "A1-F002",
+            "state": "still_open",
+            "summary": "Geography extraction remains garbled; claims visually supported only. Son same-page column continuation; Narmada crosses PDF 29-30.",
+            "owner": "Researcher 2/extraction producer"
+          },
+          {
+            "id": "A1-F003",
+            "state": "still_open",
+            "summary": "Language overlay contamination and edition/year uncertainty persist; cover identity is confirmed.",
+            "owner": "Researcher 2/extraction producer"
+          },
+          {
+            "id": "A1-F004",
+            "state": "still_open",
+            "summary": "Source-forward gaps have no new producer coverage dispositions; v2 coverage hash equals v1.",
+            "owner": "Researcher 2/consolidation owner"
+          },
+          {
+            "id": "A1-F005",
+            "state": "open",
+            "summary": "E012 qualifier references a north-south section absent from cited Geography PDF 29-30.",
+            "owner": "Researcher 2/evidence producer"
+          },
+          {
+            "id": "A1-F006",
+            "state": "open",
+            "summary": "Rights/storage permission is unresolved; publisher pages restrict reproduction/storage, and no permission evidence was observed.",
+            "owner": "Project owner/rights holder liaison"
+          },
+          {
+            "id": "A1-F007",
+            "state": "open",
+            "summary": "Language PDF 29 contains additional passive constructions not represented by E015; keep source omission distinct from teaching selection.",
+            "owner": "Researcher 2/consolidation owner"
+          }
+        ],
+        "next_actions": [
+          "Researcher 2 to publish a new version correcting the History edition assertion, Geography qualifier, extraction limitations and coverage dispositions.",
+          "Project owner to obtain a rights decision for intended local storage and external use; do not claim rights clearance from metadata-only packets.",
+          "No current official Constitution or RBI source check is represented; obtain dated primary authority before making current claims.",
+          "Auditor 1 to retest any revised source/evidence/coverage batch by exact hashes. No producer repair or independent repair retest was observed.",
+          "Preserve the original pilot-v1 review and this pilot-v2 addendum as versioned history; technical review and owner release remain separate."
+        ]
+      },
+      "record_errors": []
+    },
+    {
+      "ref": "refs/remotes/origin/arena/edcf8c4f-mp",
+      "ref_commit": "6ce4eac7ecd23d0795956dce669cac5a23f01478",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/edcf8c4f-mp",
+      "ref_commit": "6ce4eac7ecd23d0795956dce669cac5a23f01478",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/f3417d95-mp",
+      "ref_commit": "194e2f51acffd4bb020dcfaeef750d7500908cac",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/f3417d95-mp",
+      "ref_commit": "194e2f51acffd4bb020dcfaeef750d7500908cac",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/f3417d95-mp",
+      "ref_commit": "194e2f51acffd4bb020dcfaeef750d7500908cac",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/f3417d95-mp",
+      "ref_commit": "194e2f51acffd4bb020dcfaeef750d7500908cac",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee-master",
+      "ref_commit": "93522482985705be3e6e671d0149f57164454be1",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee-master",
+      "ref_commit": "93522482985705be3e6e671d0149f57164454be1",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee-master",
+      "ref_commit": "93522482985705be3e6e671d0149f57164454be1",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee-master",
+      "ref_commit": "93522482985705be3e6e671d0149f57164454be1",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee670f7-mp",
+      "ref_commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee670f7-mp",
+      "ref_commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee670f7-mp",
+      "ref_commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee670f7-mp",
+      "ref_commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/01-historical-background-research",
+      "ref_commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/01-historical-background-research",
+      "ref_commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/01-historical-background-research",
+      "ref_commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/01-historical-background-research",
+      "ref_commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch02-making-audit",
+      "ref_commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch02-making-audit",
+      "ref_commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch02-making-audit",
+      "ref_commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch02-making-audit",
+      "ref_commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch03-preamble",
+      "ref_commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch03-preamble",
+      "ref_commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch03-preamble",
+      "ref_commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch03-preamble",
+      "ref_commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-modern",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-modern",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-modern",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-modern",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-mp",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-mp",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-mp",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-mp",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/implementor1",
+      "ref_commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/implementor1",
+      "ref_commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/implementor1",
+      "ref_commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/implementor1",
+      "ref_commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    }
+  ],
+  "execution": "No agent process was started or live-dispatched by this observer"
+}

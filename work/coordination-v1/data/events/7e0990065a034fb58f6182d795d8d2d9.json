@@ -1,0 +1,8 @@
+{
+  "id": "7e0990065a034fb58f6182d795d8d2d9",
+  "time": "2026-11-19T10:13:34.185835+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "d69a5989825041039fd42c5093fda0b1",
+  "input_ref": "chief-merge-commit-0b9580a1"
+}

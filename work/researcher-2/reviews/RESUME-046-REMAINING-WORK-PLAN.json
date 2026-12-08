@@ -1,0 +1,54 @@
+{
+  "package_commit": "e860d796",
+  "manifest_sha256": "f22c2d8389cf8734080c69ea45c31c00d7f201987bbb25afae3af316d21c442b",
+  "counts": {
+    "features": 37,
+    "chapters": 28,
+    "new_PROPOSED_unassigned_stories": 70,
+    "conditional_noncanonical_heading_cards": 252
+  },
+  "validation": {
+    "coordination_tests": 167,
+    "new_046_tests": 12,
+    "coordination_tools_tests": 28,
+    "link_audit": "PLAN_INTEGRITY_PASS_NOT_EXECUTION_ACCEPTANCE",
+    "diff_check": "PASS"
+  },
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "fc318178fa0f4e5c9e4e4c3996c0b809",
+      "reply_to": null
+    },
+    {
+      "to": "coordinator",
+      "id": "cc81df8bb0c64565998d4fcfbc37f834",
+      "reply_to": null
+    },
+    {
+      "to": "deepai-avd",
+      "id": "752b4d3a79f2456499d20135f6ba22d4",
+      "reply_to": "4dec316581e846cc83569af608856a32"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "b454cb9220954f5dbec7c602479de9d3",
+      "reply_to": "ae6fa22daa784cf89a0aee05a29fef6e"
+    }
+  ],
+  "handled_mail_ids": [
+    "4dec316581e846cc83569af608856a32",
+    "ae6fa22daa784cf89a0aee05a29fef6e",
+    "ca979bcda8d54d298803a47c7b8db602"
+  ],
+  "canonical_integration": "REQUEST_PUBLISHED_PENDING_ACTUAL_CHIEF_PROOF",
+  "execution_status": "PLANNING_DELIVERED_NOT_BOOK_COMPLETE",
+  "runtime_source_AT_print_human_release": "NOT_RUN_IN_THIS_DELIVERY",
+  "remaining_external_gates": [
+    "ActualChiefcanonicaldedup/integration/readiness/identity/reviewerdecisions",
+    "H20actualauthor/Chiefsubmissionpointerandgoverningscopedecision",
+    "Actualsource-ledtopicdiscovery/approvedproduction/independentreview",
+    "ActualWindowsruntimeifauthorizedandneeded",
+    "Actualbrowser/AT/print/rights/humanreleaseproof"
+  ]
+}

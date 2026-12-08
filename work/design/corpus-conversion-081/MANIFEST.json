@@ -1,0 +1,9 @@
+{
+  "status": "PREPARED_NOT_DEPLOYED",
+  "files": {
+    "DEEPAI-CORPUS-CONVERSION-PROMPT.md": {
+      "sha256": "9bba041f7a3d68ffe8c176a0eb1dab42dbc9e1e2bef36e9bda37cf75a035e52d",
+      "bytes": 17197
+    }
+  }
+}

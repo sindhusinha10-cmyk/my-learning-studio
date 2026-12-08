@@ -1,0 +1,552 @@
+{
+  "baseline_factory": "5e8800b805514b3f10d3bebde85630a76ac90cb6",
+  "preserved_feature_ids": [
+    "F-H17",
+    "F-H20",
+    "F-EVIDENCE",
+    "F-COMPLIANCE",
+    "F-OPERATIONS",
+    "F-VISUAL-EXPLAINABILITY",
+    "F-H16-CONTINUATION",
+    "F-CHIEF-PEER-LOOP",
+    "F-STUDIO-REVIEW",
+    "F-H01-CHAPTER",
+    "F-H02-CHAPTER",
+    "F-H03-CHAPTER",
+    "F-H04-CHAPTER",
+    "F-H05-CHAPTER",
+    "F-H06-CHAPTER",
+    "F-H07-CHAPTER",
+    "F-H08-CHAPTER",
+    "F-H09-CHAPTER",
+    "F-H10-CHAPTER",
+    "F-H11-CHAPTER",
+    "F-H12-CHAPTER",
+    "F-H13-CHAPTER",
+    "F-H14-CHAPTER",
+    "F-H15-CHAPTER",
+    "F-H18-CHAPTER",
+    "F-H19-CHAPTER",
+    "F-H21-CHAPTER",
+    "F-H22-CHAPTER",
+    "F-H23-CHAPTER",
+    "F-H24-CHAPTER",
+    "F-H25-CHAPTER",
+    "F-H26-CHAPTER",
+    "F-H27-CHAPTER",
+    "F-H28-CHAPTER"
+  ],
+  "new_feature_ids": [
+    "F-SAFE-WORKER-RUNTIME",
+    "F-BOOK-ASSEMBLY",
+    "F-ACCESSIBLE-RELEASE"
+  ],
+  "new_story_ids": [
+    "R2-042-OFFICIAL-SYLLABUS",
+    "R2-042-SOURCE-REGISTER",
+    "R2-042-CLAIM-COVERAGE",
+    "R2-042-EXAM-CLAIMS",
+    "R2-042-ISOLATED-TESTS",
+    "R2-042-CLAIM-CONTRACT",
+    "R2-042-DISPATCH-GATE",
+    "R2-042-MAIL-DIAGNOSTICS",
+    "R2-042-SCHEDULER-SAFETY",
+    "R2-042-FREE-CAPABILITY",
+    "R2-042-SAFE-INVOCATION",
+    "R2-042-CROSS-CHAPTER",
+    "R2-042-BOOK-ASSEMBLY",
+    "R2-042-BROWSER-AT",
+    "R2-042-PRINT-EXPORT",
+    "R2-042-RIGHTS-REVIEW",
+    "R2-042-H01-COMPLETE",
+    "R2-042-H02-COMPLETE",
+    "R2-042-H03-COMPLETE",
+    "R2-042-H04-COMPLETE",
+    "R2-042-H05-COMPLETE",
+    "R2-042-H06-COMPLETE",
+    "R2-042-H07-COMPLETE",
+    "R2-042-H08-COMPLETE",
+    "R2-042-H09-COMPLETE",
+    "R2-042-H10-COMPLETE",
+    "R2-042-H11-COMPLETE",
+    "R2-042-H12-COMPLETE",
+    "R2-042-H13-COMPLETE",
+    "R2-042-H14-COMPLETE",
+    "R2-042-H15-COMPLETE",
+    "R2-042-H17-COMPLETE",
+    "R2-042-H18-COMPLETE",
+    "R2-042-H19-COMPLETE",
+    "R2-042-H20-COMPLETE",
+    "R2-042-H21-COMPLETE",
+    "R2-042-H22-COMPLETE",
+    "R2-042-H23-COMPLETE",
+    "R2-042-H24-COMPLETE",
+    "R2-042-H25-COMPLETE",
+    "R2-042-H26-COMPLETE",
+    "R2-042-H27-COMPLETE",
+    "R2-042-H28-COMPLETE",
+    "R2-042-HUMAN-RELEASE"
+  ],
+  "stories": {
+    "R2-042-OFFICIAL-SYLLABUS": {
+      "feature_id": "F-EVIDENCE",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Actual issuer/date/version/source hash, PDF physical and printed page locators, read/OCR/visual evidence, verified exact claims and explicit unavailable/unread; different source reviewer checks. Coaching or uninspected image-only PDF cannot establish marks/word limits.",
+      "scope": "Complement US-07: locate actual official commission document/version/provenance; distinguish coaching outline from official authority; inspect relevant image-only pages via permitted OCR or real visual review, verify extracted text against page image; map actual units/topics and distinguish unknown exam pattern from practice design. Do not assert factory has never read any official document from one report.",
+      "dependencies": []
+    },
+    "R2-042-SOURCE-REGISTER": {
+      "feature_id": "F-EVIDENCE",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Existing-store adapter and migration preserves rows; actual source identity/edition/hash/rights/path; known unrelated/duplicate spans reasoned; restart cursor and positive/negative unread versus read tests; independent sample. No claim every inventoried PDF read.",
+      "scope": "Extend existing source inventories, not new database: deduplicate hashes while preserving editions/rights/provenance; inventory unread/image-only/encrypted files and define per-source/topic applicability/read cursors.",
+      "dependencies": []
+    },
+    "R2-042-CLAIM-COVERAGE": {
+      "feature_id": "F-EVIDENCE",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "One real book/topic pilot with actual locators/current block/figure/answer hashes, KEEP versus missing delta, parent-child limits, independent source sampling, no double counting copied sources, interrupted resume and honest source sufficiency decision.",
+      "scope": "Extend canonical claim/source ledger with SUPPORTED_PRESENT/missing/unsupported/conflict/unread and staged source-backed deltas. SUPPORTED_REPO is derived assertion, not independent factual verification. Trace manuscript-to-source lineage and preserve contradictions; integrate actual bounded Mak child returns under proper authorization.",
+      "dependencies": [
+        "R2-042-SOURCE-REGISTER"
+      ]
+    },
+    "R2-042-EXAM-CLAIMS": {
+      "feature_id": "F-COMPLIANCE",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Versioned chapter/block finding list; current official authority where verified, otherwise scoped transparent practice labels; author-owned accepted patches and different factual/teaching retest. Preserve relevant explanations, do not impose replacement quotas.",
+      "scope": "Audit actual chapters/questions for purported current marks/word bands/PYQ authority. Link official evidence or clearly label practice design; no mandatory generic bands and no automatic mass rewrite.",
+      "dependencies": [
+        "R2-042-OFFICIAL-SYLLABUS"
+      ]
+    },
+    "R2-042-ISOLATED-TESTS": {
+      "feature_id": "F-COMPLIANCE",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Two concurrent actual fixture runs cannot overwrite one another; injected bad claims still detected; original failure evidence retained; different reviewer reruns. Static success is not content acceptance.",
+      "scope": "Fix shared cache/negative-fixture collisions reported in H17; per-run unique temporary roots, deterministic input snapshots, cleanup scoped to owned paths and honest retention of failures.",
+      "dependencies": []
+    },
+    "R2-042-CLAIM-CONTRACT": {
+      "feature_id": "F-OPERATIONS",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Actual H19/H22/US15 incident dispositions and history, receiver-compatible migration, duplicate contenders one winning claim before writes, stale reservation/lease/restart negatives, no invented claim events or blind owner clearing.",
+      "scope": "Reconcile actual READY+assignee, stale status and submitted reset hazards in existing service. Represent reservation separately from actual claim if needed; preserve true owner/state/events, dependency checks and cross-clone canonical serialization/fencing.",
+      "dependencies": []
+    },
+    "R2-042-DISPATCH-GATE": {
+      "feature_id": "F-OPERATIONS",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Actual selected bad H19 packet blocked; current corrected packet independently revalidated; wrong academic scope despite matching filename caught by actual curriculum review; stale/renamed/dirty bytes stop; original mail/history preserved.",
+      "scope": "Integrate reviewed040/041guards into actual authorized dispatcher; selected current mail/story/feature/manuscript/target/blueprint identity and explicit semantic scope review. Correct H19 INC versus tribal H22/H26 routing through superseding packet.",
+      "dependencies": [
+        "R2-042-CLAIM-CONTRACT"
+      ]
+    },
+    "R2-042-MAIL-DIAGNOSTICS": {
+      "feature_id": "F-OPERATIONS",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Malformed/missing-to/UTF16/network/duplicate cases visible, affected assignments fail closed, raw evidence preserved, actual origin push visibility and receiver ACK correlated, existing history retained; no daemon ACK counts as substantive model review.",
+      "scope": "Keep existing mail service; explicit UTF8/schema validation and structured diagnostics instead of silently dropping malformed active stories/mail. Separate published/received/read/start/result/verdict; fix receiver-compatible aliases without fabricating identity.",
+      "dependencies": []
+    },
+    "R2-042-SCHEDULER-SAFETY": {
+      "feature_id": "F-SAFE-WORKER-RUNTIME",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Actual before/after task IDs and thread bindings, only approved rows changed, unrelated tasks untouched, import no mutations, duplicate/busy/approval/context/stop/rollback tests, real receiver output and independently reviewed bounded pilot; task count not worker count.",
+      "scope": "Investigate reported ten tasks/two conversation IDs; reconcile authorized actual session map. Replace broad top-level all-task DB rebind/enable with scoped guarded dry-run/approval/backup/rollback and one appropriate dedicated automation intake; no mandatory children or no-parent-thinking deadlock.",
+      "dependencies": []
+    },
+    "R2-042-FREE-CAPABILITY": {
+      "feature_id": "F-SAFE-WORKER-RUNTIME",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Redacted authorized capability receipt and actual local help/tool probe, explicit quota/error handling, no-charge guard/stop, child actual run evidence or unavailable and safe alternative, independent security review. No funded Cline fallback.",
+      "scope": "Record permitted route/tool/child/image capability and bounded actual cost/availability proof, failures and CHILD_UNAVAILABLE fallback. Provider/model labels or HTTP200 alone do not prove future free execution; no key discovery or paid spillover.",
+      "dependencies": []
+    },
+    "R2-042-SAFE-INVOCATION": {
+      "feature_id": "F-SAFE-WORKER-RUNTIME",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "One actual task complete with input/output hashes, real worker and independent reviewer; wrong target/duplicate/restart/offline/locked/quota failure safe; actual stop control; no localhost browser API misuse or simulated workers.",
+      "scope": "Extend existing US-13/session routes and R2-038 alert, not parallel queue. Bind actual conversation identity, protect drafts/busy/approval/focus, durable dedup and actual receiver output; route real authorized task through claim then different review.",
+      "dependencies": [
+        "R2-042-SCHEDULER-SAFETY",
+        "R2-042-FREE-CAPABILITY",
+        "R2-042-CLAIM-CONTRACT"
+      ]
+    },
+    "R2-042-CROSS-CHAPTER": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Actual cross-chapter conflict/dependency report, attributed sources and owner-scoped accepted corrections with current-byte non-author retest; no circular corroboration, no missing topic hidden by headings.",
+      "scope": "Use current chapter candidates to detect duplicate/contradictory dates/names/maps/definitions and prerequisite handoffs across Ancient/Medieval/Modern/MP; shared stable IDs, links, glossary/index entries and evidence lineage.",
+      "dependencies": [
+        "R2-042-CLAIM-COVERAGE"
+      ]
+    },
+    "R2-042-BOOK-ASSEMBLY": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Repeat same manifest builds same content; missing/renamed/stale asset/chapter fails visibly; serving maps to declared bytes; no regression of approved chapters, no silent inclusion of unaccepted staging; actual Owner-readable artifact.",
+      "scope": "Assemble exact selected chapter/assets revisions with provenance manifest and accepted cross-links, search/index/navigation and staged/served identity; retain H16 legacy/v2 selection as actual explicit decision. Reuse CONTENT-EXPORT.",
+      "dependencies": [
+        "R2-042-CROSS-CHAPTER",
+        "R2-034-CONTENT-EXPORT"
+      ]
+    },
+    "R2-042-BROWSER-AT": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Named environment/tool/versions/actual page hashes, reproducible checks and user-visible evidence, different reviewer and defect dispositions; jsdom/build/HTML presence never substitute; unavailable actual AT remains NOT_RUN.",
+      "scope": "Test real assembled pages/Studio interactions with keyboard, meaningful reading order, headings/landmarks, alt/text twins, contrast, mobile layout, persistence and appropriate actual assistive technology.",
+      "dependencies": [
+        "R2-042-BOOK-ASSEMBLY"
+      ]
+    },
+    "R2-042-PRINT-EXPORT": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Actual generated print artifact/version and inspected-page log with representative plus risk-focused coverage, defects repaired and independently retested; CSS presence not print acceptance.",
+      "scope": "Print/export declared current assembled artifact; inspect page breaks, table/figure clipping, text size/contrast, reading order/navigation as applicable; scope print assets with rights.",
+      "dependencies": [
+        "R2-042-BOOK-ASSEMBLY"
+      ]
+    },
+    "R2-042-RIGHTS-REVIEW": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "kind": "IMPLEMENTATION_OR_EVIDENCE",
+      "acceptance": "Every released externally sourced asset/extract has declared provenance/license/permission or approved replacement/removal; factual visual and accessibility review separate; current manifest and independent review.",
+      "scope": "Consolidate existing per-source/image rights, generated-illustration labels and permitted quotation limits; verify licenses before external code/asset copying; no blanket assumption repository file equals reusable.",
+      "dependencies": []
+    },
+    "R2-042-H01-COMPLETE": {
+      "feature_id": "F-H01-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H01 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H01-BASELINE"
+      ]
+    },
+    "R2-042-H02-COMPLETE": {
+      "feature_id": "F-H02-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H02 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H02-BASELINE"
+      ]
+    },
+    "R2-042-H03-COMPLETE": {
+      "feature_id": "F-H03-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H03 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H03-BASELINE"
+      ]
+    },
+    "R2-042-H04-COMPLETE": {
+      "feature_id": "F-H04-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H04 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H04-BASELINE"
+      ]
+    },
+    "R2-042-H05-COMPLETE": {
+      "feature_id": "F-H05-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H05 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H05-BASELINE"
+      ]
+    },
+    "R2-042-H06-COMPLETE": {
+      "feature_id": "F-H06-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H06 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H06-BASELINE"
+      ]
+    },
+    "R2-042-H07-COMPLETE": {
+      "feature_id": "F-H07-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H07 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H07-BASELINE"
+      ]
+    },
+    "R2-042-H08-COMPLETE": {
+      "feature_id": "F-H08-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H08 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H08-BASELINE"
+      ]
+    },
+    "R2-042-H09-COMPLETE": {
+      "feature_id": "F-H09-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H09 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H09-BASELINE"
+      ]
+    },
+    "R2-042-H10-COMPLETE": {
+      "feature_id": "F-H10-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H10 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H10-BASELINE"
+      ]
+    },
+    "R2-042-H11-COMPLETE": {
+      "feature_id": "F-H11-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H11 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H11-BASELINE"
+      ]
+    },
+    "R2-042-H12-COMPLETE": {
+      "feature_id": "F-H12-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H12 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H12-BASELINE"
+      ]
+    },
+    "R2-042-H13-COMPLETE": {
+      "feature_id": "F-H13-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H13 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H13-BASELINE"
+      ]
+    },
+    "R2-042-H14-COMPLETE": {
+      "feature_id": "F-H14-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H14 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H14-BASELINE"
+      ]
+    },
+    "R2-042-H15-COMPLETE": {
+      "feature_id": "F-H15-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H15 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H15-BASELINE"
+      ]
+    },
+    "R2-042-H17-COMPLETE": {
+      "feature_id": "F-H17",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H17 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "US-01"
+      ]
+    },
+    "R2-042-H18-COMPLETE": {
+      "feature_id": "F-H18-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H18 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H18-BASELINE"
+      ]
+    },
+    "R2-042-H19-COMPLETE": {
+      "feature_id": "F-H19-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H19 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H19-BASELINE"
+      ]
+    },
+    "R2-042-H20-COMPLETE": {
+      "feature_id": "F-H20",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H20 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "US-04",
+        "US-06",
+        "US-09",
+        "US-15"
+      ]
+    },
+    "R2-042-H21-COMPLETE": {
+      "feature_id": "F-H21-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H21 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H21-BASELINE"
+      ]
+    },
+    "R2-042-H22-COMPLETE": {
+      "feature_id": "F-H22-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H22 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H22-BASELINE"
+      ]
+    },
+    "R2-042-H23-COMPLETE": {
+      "feature_id": "F-H23-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H23 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H23-BASELINE"
+      ]
+    },
+    "R2-042-H24-COMPLETE": {
+      "feature_id": "F-H24-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H24 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H24-BASELINE"
+      ]
+    },
+    "R2-042-H25-COMPLETE": {
+      "feature_id": "F-H25-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H25 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H25-BASELINE"
+      ]
+    },
+    "R2-042-H26-COMPLETE": {
+      "feature_id": "F-H26-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H26 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H26-BASELINE"
+      ]
+    },
+    "R2-042-H27-COMPLETE": {
+      "feature_id": "F-H27-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H27 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H27-BASELINE"
+      ]
+    },
+    "R2-042-H28-COMPLETE": {
+      "feature_id": "F-H28-CHAPTER",
+      "kind": "CHAPTER_AGGREGATE_EXIT_NOT_DUPLICATE_AUTHORING",
+      "acceptance": "All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.",
+      "scope": "Aggregate existing H28 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.",
+      "dependencies": [
+        "R2-034-H28-BASELINE"
+      ]
+    },
+    "R2-042-HUMAN-RELEASE": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "kind": "FINAL_RELEASE_GATE",
+      "acceptance": "Actual named authorized human, exact chapter/asset/export manifest, independent gate receipts, remaining issues disposition and rollback/revocation; any required unavailable essential gate blocks. Distinguish publication/demo/review candidate from accepted finished book.",
+      "scope": "Consolidate all chapter exit packets and book integration/source/teaching/rights/browser/AT/print gates into actual authorized human release decision. No story counter alone can release the book.",
+      "dependencies": [
+        "R2-042-H01-COMPLETE",
+        "R2-042-H02-COMPLETE",
+        "R2-042-H03-COMPLETE",
+        "R2-042-H04-COMPLETE",
+        "R2-042-H05-COMPLETE",
+        "R2-042-H06-COMPLETE",
+        "R2-042-H07-COMPLETE",
+        "R2-042-H08-COMPLETE",
+        "R2-042-H09-COMPLETE",
+        "R2-042-H10-COMPLETE",
+        "R2-042-H11-COMPLETE",
+        "R2-042-H12-COMPLETE",
+        "R2-042-H13-COMPLETE",
+        "R2-042-H14-COMPLETE",
+        "R2-042-H15-COMPLETE",
+        "R2-022-H16-EXACT-RETEST",
+        "R2-042-H17-COMPLETE",
+        "R2-042-H18-COMPLETE",
+        "R2-042-H19-COMPLETE",
+        "R2-042-H20-COMPLETE",
+        "R2-042-H21-COMPLETE",
+        "R2-042-H22-COMPLETE",
+        "R2-042-H23-COMPLETE",
+        "R2-042-H24-COMPLETE",
+        "R2-042-H25-COMPLETE",
+        "R2-042-H26-COMPLETE",
+        "R2-042-H27-COMPLETE",
+        "R2-042-H28-COMPLETE",
+        "R2-042-BOOK-ASSEMBLY",
+        "R2-042-BROWSER-AT",
+        "R2-042-PRINT-EXPORT",
+        "R2-042-RIGHTS-REVIEW",
+        "R2-042-EXAM-CLAIMS"
+      ]
+    }
+  },
+  "chapter_completion_stories": [
+    "R2-042-H01-COMPLETE",
+    "R2-042-H02-COMPLETE",
+    "R2-042-H03-COMPLETE",
+    "R2-042-H04-COMPLETE",
+    "R2-042-H05-COMPLETE",
+    "R2-042-H06-COMPLETE",
+    "R2-042-H07-COMPLETE",
+    "R2-042-H08-COMPLETE",
+    "R2-042-H09-COMPLETE",
+    "R2-042-H10-COMPLETE",
+    "R2-042-H11-COMPLETE",
+    "R2-042-H12-COMPLETE",
+    "R2-042-H13-COMPLETE",
+    "R2-042-H14-COMPLETE",
+    "R2-042-H15-COMPLETE",
+    "R2-022-H16-EXACT-RETEST",
+    "R2-042-H17-COMPLETE",
+    "R2-042-H18-COMPLETE",
+    "R2-042-H19-COMPLETE",
+    "R2-042-H20-COMPLETE",
+    "R2-042-H21-COMPLETE",
+    "R2-042-H22-COMPLETE",
+    "R2-042-H23-COMPLETE",
+    "R2-042-H24-COMPLETE",
+    "R2-042-H25-COMPLETE",
+    "R2-042-H26-COMPLETE",
+    "R2-042-H27-COMPLETE",
+    "R2-042-H28-COMPLETE"
+  ],
+  "counts": {
+    "existing_features": 34,
+    "total_proposed_catalog_features": 37,
+    "existing_factory_stories": 64,
+    "new_proposed_stories": 44,
+    "new_chapter_exit_stories": 27,
+    "new_crosscut_stories": 17,
+    "projected_pool_after_integration": 108
+  },
+  "no_claim_or_ready_promotion": true,
+  "source_topic_decomposition": "OPEN_UNTIL_ACTUAL_FINDINGS",
+  "human_release_story": "R2-042-HUMAN-RELEASE"
+}

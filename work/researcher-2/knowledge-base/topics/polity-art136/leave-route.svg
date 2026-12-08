@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 820" width="1080" height="820" role="img" aria-labelledby="title desc">
+<title id="title">Article 136: scope, permission and outcome</title>
+<desc id="desc">First check clause 2: specified decisions of bodies constituted under Armed Forces law are excluded from clause 1. Otherwise potential scope does not guarantee leave. The Supreme Court may grant or refuse leave. Grant is permission, not victory. Refusal stops this schematic and does not resolve merger or later remedies.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="black"/></marker></defs>
+<rect width="1080" height="820" fill="white"/>
+<g font-family="sans-serif" fill="black">
+<text x="30" y="40" font-size="27" font-weight="bold">Article 136: three questions, not one automatic appeal</text>
+<text x="30" y="75" font-size="18">Conceptual route only. Not filing advice or a complete procedural chart.</text>
+<g fill="white" stroke="black" stroke-width="2">
+<rect x="30" y="110" width="650" height="115" rx="8"/>
+<rect x="760" y="110" width="290" height="115" rx="8"/>
+<rect x="30" y="290" width="650" height="120" rx="8"/>
+<rect x="30" y="475" width="650" height="105" rx="8"/>
+<rect x="760" y="475" width="290" height="105" rx="8"/>
+<rect x="30" y="650" width="650" height="100" rx="8"/>
+<path d="M680 167 H755 M355 225 V285 M355 410 V470 M680 527 H755 M355 580 V645" fill="none" marker-end="url(#arrow)"/>
+</g>
+<text x="50" y="145" font-size="20" font-weight="bold">1. Does clause (2) exclude this decision?</text>
+<text x="50" y="180" font-size="18">Court/tribunal constituted by or under Armed Forces law?</text>
+<text x="50" y="210" font-size="17">Check the institution and law, not just a party's occupation.</text>
+<text x="703" y="153" font-size="17">Yes</text>
+<text x="780" y="148" font-size="20" font-weight="bold">Clause (1) excluded</text>
+<text x="780" y="180" font-size="17">Other routes not decided</text>
+<text x="780" y="208" font-size="17">by this diagram.</text>
+<text x="370" y="262" font-size="17">No: still check scope and applicable procedure</text>
+<text x="50" y="326" font-size="20" font-weight="bold">Potential clause (1) scope</text>
+<text x="50" y="360" font-size="18">Court/tribunal in India; covered decision in a cause or matter.</text>
+<text x="50" y="392" font-size="17">Potential scope is not permission to bypass ordinary remedies.</text>
+<text x="370" y="448" font-size="17">Request for special leave</text>
+<text x="50" y="512" font-size="20" font-weight="bold">2. Supreme Court exercises discretion on leave</text>
+<text x="50" y="549" font-size="18">Filing a request does not guarantee a grant.</text>
+<text x="696" y="513" font-size="17">Refuse</text>
+<text x="780" y="511" font-size="20" font-weight="bold">Leave not granted</text>
+<text x="780" y="542" font-size="17">Stop schematic; later effects</text>
+<text x="780" y="569" font-size="17">require exact authorities.</text>
+<text x="370" y="615" font-size="17">Grant: permission to appeal, not success on merits</text>
+<text x="50" y="687" font-size="20" font-weight="bold">3. Appeal outcome is a separate question</text>
+<text x="50" y="722" font-size="18">Do not label permission as the litigant's victory.</text>
+<text x="30" y="792" font-size="16">Evidence A136-E01-E10, E15. Producer schematic; case-level procedure and independent review pending.</text>
+</g></svg>

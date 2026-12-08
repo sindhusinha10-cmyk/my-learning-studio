@@ -1,0 +1,994 @@
+{
+  "baseline_factory": "182ae7d5938b76304e368a44dda6b1423de8e9af",
+  "requirements": [
+    {
+      "id": "REQ01",
+      "stories": [
+        "R2-022-H16-BASELINE",
+        "R2-034-CONTENT-EXPORT",
+        "R2-034-H01-BASELINE",
+        "R2-034-H02-BASELINE",
+        "R2-034-H03-BASELINE",
+        "R2-034-H04-BASELINE",
+        "R2-034-H05-BASELINE",
+        "R2-034-H06-BASELINE",
+        "R2-034-H07-BASELINE",
+        "R2-034-H08-BASELINE",
+        "R2-034-H09-BASELINE",
+        "R2-034-H10-BASELINE",
+        "R2-034-H11-BASELINE",
+        "R2-034-H12-BASELINE",
+        "R2-034-H13-BASELINE",
+        "R2-034-H14-BASELINE",
+        "R2-034-H15-BASELINE",
+        "R2-034-H18-BASELINE",
+        "R2-034-H19-BASELINE",
+        "R2-034-H21-BASELINE",
+        "R2-034-H22-BASELINE",
+        "R2-034-H23-BASELINE",
+        "R2-034-H24-BASELINE",
+        "R2-034-H25-BASELINE",
+        "R2-034-H26-BASELINE",
+        "R2-034-H27-BASELINE",
+        "R2-034-H28-BASELINE"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ02",
+      "stories": [
+        "US-07",
+        "R2-015-SOURCE-DOCKET"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ03",
+      "stories": [
+        "US-07",
+        "R2-015-OMISSION-REVIEW",
+        "R2-015-SESSION-ROUTES"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ04",
+      "stories": [
+        "R2-015-VISUAL-PLAN",
+        "R2-022-H16-BASELINE"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ05",
+      "stories": [
+        "R2-034-CONTENT-EXPORT",
+        "US-16"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ06",
+      "stories": [
+        "IMG-H17-01",
+        "US-10",
+        "R2-015-VISUAL-PLAN"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ07",
+      "stories": [
+        "R2-034-BLOCK-FEEDBACK",
+        "R2-034-ENHANCE-NOTE"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ08",
+      "stories": [
+        "R2-034-FEEDBACK-OUTBOX",
+        "US-13"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ09",
+      "stories": [
+        "US-13",
+        "R2-015-SESSION-ROUTES",
+        "R2-034-LIVE-PILOT"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ10",
+      "stories": [
+        "R2-034-CHIEF-CADENCE",
+        "R2-034-LIVE-PILOT"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ11",
+      "stories": [
+        "R2-034-PEER-RECEIPTS",
+        "R2-034-LIVE-PILOT"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ12",
+      "stories": [
+        "R2-034-PHASE-VIEW"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ13",
+      "stories": [
+        "US-01",
+        "US-11",
+        "US-12",
+        "US-17",
+        "R2-022-H16-EXACT-RETEST"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    },
+    {
+      "id": "REQ14",
+      "stories": [
+        "US-13",
+        "R2-034-FEEDBACK-OUTBOX",
+        "R2-034-LIVE-PILOT"
+      ],
+      "acceptance": "SPECKIT-SYSTEM-SPEC.md scenarios+story-specificcriteria",
+      "status": "MAPPED_NOT_ACCEPTED"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "H01",
+      "title_candidate": "ancient sources stone age",
+      "manuscript_path": "history/book/src/01-ancient-sources-stone-age.html",
+      "feature_id": "F-H01-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Source methods, chronology and archaeological uncertainty",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H01-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H01-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H02",
+      "title_candidate": "indus valley civilization",
+      "manuscript_path": "history/book/src/02-indus-valley-civilization.html",
+      "feature_id": "F-H02-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Site/map accuracy, material evidence and disputed interpretation",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H02-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H02-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H03",
+      "title_candidate": "vedic age philosophy",
+      "manuscript_path": "history/book/src/03-vedic-age-philosophy.html",
+      "feature_id": "F-H03-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Vedic chronology, concepts and prerequisite explanation",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H03-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H03-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H04",
+      "title_candidate": "mahajanapadas buddhism jainism",
+      "manuscript_path": "history/book/src/04-mahajanapadas-buddhism-jainism.html",
+      "feature_id": "F-H04-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Political geography and distinctions among doctrines",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H04-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H04-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H05",
+      "title_candidate": "mauryan empire ashoka dhamma",
+      "manuscript_path": "history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+      "feature_id": "F-H05-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Imperial administration, inscriptions and Dhamma",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H05-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H05-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H06",
+      "title_candidate": "post mauryan dynasties art",
+      "manuscript_path": "history/book/src/06-post-mauryan-dynasties-art.html",
+      "feature_id": "F-H06-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Dynastic chronology, exchange and art evidence",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H06-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H06-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H07",
+      "title_candidate": "gupta empire classical age",
+      "manuscript_path": "history/book/src/07-gupta-empire-classical-age.html",
+      "feature_id": "F-H07-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Administration, cultural developments and qualified period labels",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H07-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H07-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H08",
+      "title_candidate": "post gupta harsha kannauj",
+      "manuscript_path": "history/book/src/08-post-gupta-harsha-kannauj.html",
+      "feature_id": "F-H08-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Regional succession, Harsha and Kannauj chronology",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H08-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H08-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H09",
+      "title_candidate": "delhi sultanate",
+      "manuscript_path": "history/book/src/09-delhi-sultanate.html",
+      "feature_id": "F-H09-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Sultanate chronology, institutions and regional relationships",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H09-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H09-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H10",
+      "title_candidate": "vijayanagara bahmani",
+      "manuscript_path": "history/book/src/10-vijayanagara-bahmani.html",
+      "feature_id": "F-H10-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Deccan states, geography, administration and architecture",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H10-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H10-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H11",
+      "title_candidate": "mughal empire",
+      "manuscript_path": "history/book/src/11-mughal-empire.html",
+      "feature_id": "F-H11-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Mughal chronology, revenue, institutions and regional context",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H11-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H11-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H12",
+      "title_candidate": "bhakti sufi",
+      "manuscript_path": "history/book/src/12-bhakti-sufi.html",
+      "feature_id": "F-H12-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Traditions, texts, figures and nonuniform regional developments",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H12-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H12-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H13",
+      "title_candidate": "maratha empire",
+      "manuscript_path": "history/book/src/13-maratha-empire.html",
+      "feature_id": "F-H13-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Maratha polity, campaigns, logistics and institutions",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H13-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H13-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H14",
+      "title_candidate": "late mughal",
+      "manuscript_path": "history/book/src/14-late-mughal.html",
+      "feature_id": "F-H14-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Successor states, causal explanation and cross-chapter boundaries",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H14-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H14-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H15",
+      "title_candidate": "sikh empire",
+      "manuscript_path": "history/book/src/15-sikh-empire.html",
+      "feature_id": "F-H15-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Sikh political development, institutions and chronology",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H15-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H15-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H16",
+      "title_candidate": "advent europeans expansion",
+      "manuscript_path": "history/book/src/16-advent-europeans-expansion.html",
+      "feature_id": "F-H16-CONTINUATION",
+      "feature_status": "REUSE_EXISTING_SCOPE",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Canonical legacy/v2 served identity; six stations and treaty/source gaps",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H16-CONTINUATION",
+      "current_story_ids": [
+        "R2-022-H16-BASELINE",
+        "R2-022-H16-S1",
+        "R2-022-H16-S2",
+        "R2-022-H16-S3",
+        "R2-022-H16-S4",
+        "R2-022-H16-S5",
+        "R2-022-H16-S6",
+        "R2-022-H16-EXACT-RETEST"
+      ],
+      "atomic_topic_decomposition": "RECONCILE_EXISTING_OR_BASELINE_REQUIRED_NOT_FABRICATED_COMPLETE"
+    },
+    {
+      "chapter_id": "H17",
+      "title_candidate": "great revolt 1857",
+      "manuscript_path": "history/book/src/17-great-revolt-1857.html",
+      "feature_id": "F-H17",
+      "feature_status": "REUSE_EXISTING_SCOPE",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Current-byte independent critic,27source rows, coherent prose/figure/timeline/twins",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H17",
+      "current_story_ids": [
+        "US-01",
+        "US-05",
+        "US-10",
+        "US-11",
+        "US-12",
+        "IMG-H17-01",
+        "US-16",
+        "US-17"
+      ],
+      "atomic_topic_decomposition": "RECONCILE_EXISTING_OR_BASELINE_REQUIRED_NOT_FABRICATED_COMPLETE"
+    },
+    {
+      "chapter_id": "H18",
+      "title_candidate": "socio religious reform movements",
+      "manuscript_path": "history/book/src/18-socio-religious-reform-movements.html",
+      "feature_id": "F-H18-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Reform ideas, organizations, social context and qualified impacts",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H18-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H18-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H19",
+      "title_candidate": "early nationalism inc",
+      "manuscript_path": "history/book/src/19-early-nationalism-inc.html",
+      "feature_id": "F-H19-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Associations, INC development, demands and outcomes",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H19-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H19-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H20",
+      "title_candidate": "gandhian era mass movements",
+      "manuscript_path": "history/book/src/20-gandhian-era-mass-movements.html",
+      "feature_id": "F-H20",
+      "feature_status": "REUSE_EXISTING_SCOPE",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Preserve author scope; reconcile source-coverage failures and section reviews",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H20",
+      "current_story_ids": [
+        "US-04",
+        "US-06",
+        "US-09",
+        "US-15"
+      ],
+      "atomic_topic_decomposition": "RECONCILE_EXISTING_OR_BASELINE_REQUIRED_NOT_FABRICATED_COMPLETE"
+    },
+    {
+      "chapter_id": "H21",
+      "title_candidate": "revolutionary movements",
+      "manuscript_path": "history/book/src/21-revolutionary-movements.html",
+      "feature_id": "F-H21-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Evidence-bound revolutionary narratives, chronology and consequences",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H21-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H21-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H22",
+      "title_candidate": "peasant tribal trade union",
+      "manuscript_path": "history/book/src/22-peasant-tribal-trade-union.html",
+      "feature_id": "F-H22-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Regional peasant/tribal/labour movements and source distinctions",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H22-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H22-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H23",
+      "title_candidate": "subhas bose ina final surge",
+      "manuscript_path": "history/book/src/23-subhas-bose-ina-final-surge.html",
+      "feature_id": "F-H23-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Bose/INA chronology, strategy, evidence and consequences",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H23-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H23-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H24",
+      "title_candidate": "partition independence integration",
+      "manuscript_path": "history/book/src/24-partition-independence-integration.html",
+      "feature_id": "F-H24-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Partition/integration sequence, boundaries and human consequences",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H24-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H24-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H25",
+      "title_candidate": "major dynasties of madhya pradesh",
+      "manuscript_path": "history/book/src/25-major-dynasties-of-madhya-pradesh.html",
+      "feature_id": "F-H25-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "MP dynasties, chronology, sites and regional sources",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H25-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H25-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H26",
+      "title_candidate": "tribal and regional freedom fighters of mp",
+      "manuscript_path": "history/book/src/26-tribal-and-regional-freedom-fighters-of-mp.html",
+      "feature_id": "F-H26-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "MP regional biographies, oral-tradition distinctions and evidence",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H26-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H26-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H27",
+      "title_candidate": "world heritage and historic monuments of mp",
+      "manuscript_path": "history/book/src/27-world-heritage-and-historic-monuments-of-mp.html",
+      "feature_id": "F-H27-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "Monument geography, provenance/rights and dated heritage status",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H27-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H27-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    },
+    {
+      "chapter_id": "H28",
+      "title_candidate": "art architecture festivals literature mp",
+      "manuscript_path": "history/book/src/28-art-architecture-festivals-literature-mp.html",
+      "feature_id": "F-H28-CHAPTER",
+      "feature_status": "PROPOSED_NOT_REGISTERED",
+      "candidate_story_families": [
+        "SCOPE",
+        "SOURCE",
+        "BLUEPRINT",
+        "TEACH",
+        "VISUAL",
+        "TECH",
+        "CRITIC",
+        "RELEASE"
+      ],
+      "review_focus": "MP arts, traditions, regional diversity and dated present-day claims",
+      "parent_lead": "ACTUAL_OWNER_TO_CONFIRM_EXISTING_SINGLE_WRITER",
+      "team": "3-4boundedchildroleswhenactive/sharedcapacity,nodedicatedalways-onteamperchapter",
+      "coverage_status": "NOT_ESTABLISHED_BY_THIS_PLANNING_MAP",
+      "catalog_feature_id": "F-H28-CHAPTER",
+      "current_story_ids": [
+        "R2-034-H28-BASELINE"
+      ],
+      "atomic_topic_decomposition": "PROPOSED_CHAPTER_BASELINE_STORY_THEN_EVIDENCE_SCOPED_TOPIC_STORIES"
+    }
+  ],
+  "new_proposed_stories": [
+    "R2-034-CHIEF-CADENCE",
+    "R2-034-PEER-RECEIPTS",
+    "R2-034-BLOCK-FEEDBACK",
+    "R2-034-ENHANCE-NOTE",
+    "R2-034-FEEDBACK-OUTBOX",
+    "R2-034-PHASE-VIEW",
+    "R2-034-CONTENT-EXPORT",
+    "R2-034-LIVE-PILOT",
+    "R2-034-H01-BASELINE",
+    "R2-034-H02-BASELINE",
+    "R2-034-H03-BASELINE",
+    "R2-034-H04-BASELINE",
+    "R2-034-H05-BASELINE",
+    "R2-034-H06-BASELINE",
+    "R2-034-H07-BASELINE",
+    "R2-034-H08-BASELINE",
+    "R2-034-H09-BASELINE",
+    "R2-034-H10-BASELINE",
+    "R2-034-H11-BASELINE",
+    "R2-034-H12-BASELINE",
+    "R2-034-H13-BASELINE",
+    "R2-034-H14-BASELINE",
+    "R2-034-H15-BASELINE",
+    "R2-034-H18-BASELINE",
+    "R2-034-H19-BASELINE",
+    "R2-034-H21-BASELINE",
+    "R2-034-H22-BASELINE",
+    "R2-034-H23-BASELINE",
+    "R2-034-H24-BASELINE",
+    "R2-034-H25-BASELINE",
+    "R2-034-H26-BASELINE",
+    "R2-034-H27-BASELINE",
+    "R2-034-H28-BASELINE"
+  ],
+  "new_catalog_features": 27,
+  "new_features_meaning": "25proposedchapterbaselinefeatures+2crosscutfeatures;existingH16/H17/H20anchorspreserved",
+  "all_existing_story_states_preserved": true,
+  "test_artifacts": [
+    "tests/coordination/test_chief_review_slot.py",
+    "tests/coordination/test_design_traceability.py"
+  ],
+  "external_gates": [
+    "Actual independent peerchallenge/eligibleapprovals",
+    "Actual providerandWindowscapability",
+    "Source/rights/teaching/AT/actualprint/human/release"
+  ],
+  "no_fabricated_execution": true,
+  "new_crosscut_stories": [
+    "R2-034-CHIEF-CADENCE",
+    "R2-034-PEER-RECEIPTS",
+    "R2-034-BLOCK-FEEDBACK",
+    "R2-034-ENHANCE-NOTE",
+    "R2-034-FEEDBACK-OUTBOX",
+    "R2-034-PHASE-VIEW",
+    "R2-034-CONTENT-EXPORT",
+    "R2-034-LIVE-PILOT"
+  ],
+  "new_chapter_baseline_stories": [
+    "R2-034-H01-BASELINE",
+    "R2-034-H02-BASELINE",
+    "R2-034-H03-BASELINE",
+    "R2-034-H04-BASELINE",
+    "R2-034-H05-BASELINE",
+    "R2-034-H06-BASELINE",
+    "R2-034-H07-BASELINE",
+    "R2-034-H08-BASELINE",
+    "R2-034-H09-BASELINE",
+    "R2-034-H10-BASELINE",
+    "R2-034-H11-BASELINE",
+    "R2-034-H12-BASELINE",
+    "R2-034-H13-BASELINE",
+    "R2-034-H14-BASELINE",
+    "R2-034-H15-BASELINE",
+    "R2-034-H18-BASELINE",
+    "R2-034-H19-BASELINE",
+    "R2-034-H21-BASELINE",
+    "R2-034-H22-BASELINE",
+    "R2-034-H23-BASELINE",
+    "R2-034-H24-BASELINE",
+    "R2-034-H25-BASELINE",
+    "R2-034-H26-BASELINE",
+    "R2-034-H27-BASELINE",
+    "R2-034-H28-BASELINE"
+  ]
+}

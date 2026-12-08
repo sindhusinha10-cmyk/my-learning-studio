@@ -1,0 +1,44 @@
+{
+  "package_commit": "e9baf452",
+  "package_manifest_sha256": "af54301447a19962d8a7c4a18f9a078aa012463388cae6d54a31ef4f44d92115",
+  "handbook_lines": 2925,
+  "chapters": 28,
+  "actual_local_heading_occurrences": 190,
+  "tests": {
+    "coordination": 81,
+    "new_handbook_mechanical": 10,
+    "status": "PASS"
+  },
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "682ea172c3a2418e9bda5d54c7f2c9cb"
+    },
+    {
+      "to": "coordinator",
+      "id": "76f51d16cf2f4c45bcf5dbc0163d4a42"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "700112d3eb3f41d798a7098c0f09a4aa"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "a6f1294a722f4ad69ae63c77786fbac2"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "e63fbccca79f490abccc16a84bfdd07b"
+    },
+    {
+      "to": "deepai-legion",
+      "id": "ceacbe1427d64c1794f0982ddae57c78"
+    }
+  ],
+  "Mak_original_start_request": "3f09e3966cfe4345afb0313e6257ca93",
+  "chief_analysis": "REQUESTED_NOT_VERIFIED_EXECUTED",
+  "independent_reviews": "REQUESTED_PENDING",
+  "actual_Mak_child_and_source_pass": "REQUESTED_NOT_VERIFIED",
+  "all_planning_closed": "NO:authoredexecutionbaselinecompletebutactualpeer/source/runtime/humanopen-decisionsremain",
+  "deviation_handling": "Instructioncontractdelivered;noactualcontinuousreasoning/invocationclaim."
+}

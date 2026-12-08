@@ -1,0 +1,143 @@
+{
+  "status": "PROPOSED_DETAIL_AND_REUSE_NOT_ACTUAL_ASSIGNMENT",
+  "bundles": [
+    {
+      "feature_id": "F-EVIDENCE",
+      "title": "Cross-chapter source and syllabus evidence",
+      "requested_lead_route": "deepai-avd",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "US-07",
+        "R2-015-SOURCE-DOCKET",
+        "R2-042-OFFICIAL-SYLLABUS",
+        "R2-042-SOURCE-REGISTER",
+        "R2-042-CLAIM-COVERAGE"
+      ],
+      "new_child_story_ids": [
+        "R2-045-SOURCE-IDENTITIES",
+        "R2-045-EXTRACT-LOCATORS",
+        "R2-045-OFFICIAL-UNIT-MAP",
+        "R2-045-CLAIM-LINEAGE",
+        "R2-045-SOURCE-RESUME"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-H20",
+      "title": "H20 evidence and design",
+      "requested_lead_route": "deepai-aniket",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "US-04",
+        "US-06",
+        "US-09",
+        "US-15",
+        "R2-042-H20-COMPLETE"
+      ],
+      "new_child_story_ids": [
+        "R2-045-H20-SEC1-EVIDENCE",
+        "R2-045-H20-SEC2-EVIDENCE",
+        "R2-045-H20-TOPIC-GAPS",
+        "R2-045-H20-PRACTICE-TWINS",
+        "R2-045-H20-ASSEMBLED-CANDIDATE"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-OPERATIONS",
+      "title": "Existing instruction and pool reconciliation",
+      "requested_lead_route": "kilo-aniket",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "US-08",
+        "US-13",
+        "R2-015-SESSION-ROUTES",
+        "R2-038-UNRECOGNIZED-WORKER-ESCALATION",
+        "R2-042-CLAIM-CONTRACT",
+        "R2-042-DISPATCH-GATE",
+        "R2-042-MAIL-DIAGNOSTICS"
+      ],
+      "new_child_story_ids": [
+        "R2-045-RESERVATION-CUTOVER",
+        "R2-045-DISPATCH-PREFLIGHT",
+        "R2-045-MAIL-ERROR-RECOVERY"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-STUDIO-REVIEW",
+      "title": "Persistent block review and source-to-worker Studio slice",
+      "requested_lead_route": "kilo-antigravity",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "R2-034-BLOCK-FEEDBACK",
+        "R2-034-ENHANCE-NOTE",
+        "R2-034-FEEDBACK-OUTBOX",
+        "R2-034-PHASE-VIEW",
+        "R2-034-CONTENT-EXPORT"
+      ],
+      "new_child_story_ids": [
+        "R2-045-STABLE-BLOCK-IMPORT",
+        "R2-045-FEEDBACK-HISTORY",
+        "R2-045-WORKER-REVIEW-ROUNDTRIP",
+        "R2-045-PHASE-EVIDENCE-VIEW",
+        "R2-045-STUDIO-BROWSER-RECOVERY"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "title": "Cross-chapter integration and reproducible book assembly",
+      "requested_lead_route": "UNASSIGNED_PENDING_ACTUAL_CHIEF_CAPACITY",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "R2-042-CROSS-CHAPTER",
+        "R2-042-BOOK-ASSEMBLY"
+      ],
+      "new_child_story_ids": [
+        "R2-045-ACCEPTED-INPUT-MANIFEST",
+        "R2-045-CHRONOLOGY-LINKS",
+        "R2-045-TERMS-PREREQ-INDEX",
+        "R2-045-TOC-SEARCH-LINKS",
+        "R2-045-REPRODUCIBLE-BUILD",
+        "R2-045-BOOK-RENDER-REVIEW",
+        "R2-045-VERSION-ROLLBACK",
+        "R2-045-ASSEMBLY-HANDOVER"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "title": "Accessible, rights-cleared and human-authorized book release",
+      "requested_lead_route": "UNASSIGNED_PENDING_ACTUAL_CHIEF_CAPACITY",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "R2-042-BROWSER-AT",
+        "R2-042-PRINT-EXPORT",
+        "R2-042-RIGHTS-REVIEW",
+        "R2-042-HUMAN-RELEASE"
+      ],
+      "new_child_story_ids": [
+        "R2-045-A11Y-SCOPE-MATRIX",
+        "R2-045-KEYBOARD-AT-RUN",
+        "R2-045-PRINT-PAGE-INSPECTION",
+        "R2-045-RIGHTS-ASSET-AUDIT",
+        "R2-045-RELEASE-DEFECT-RETEST",
+        "R2-045-HUMAN-RELEASE-PACKET"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    }
+  ]
+}

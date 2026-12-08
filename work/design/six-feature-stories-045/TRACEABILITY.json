@@ -1,0 +1,855 @@
+{
+  "status": "PROPOSED_DETAIL_AND_REUSE_NOT_ACTUAL_ASSIGNMENT",
+  "canonical_snapshot": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+  "catalog_extension_parent": "R2-042d27a2b61retained37featurecatalog;actualfactoryatd15still34features64stories",
+  "new_story_ids": [
+    "R2-045-SOURCE-IDENTITIES",
+    "R2-045-EXTRACT-LOCATORS",
+    "R2-045-OFFICIAL-UNIT-MAP",
+    "R2-045-CLAIM-LINEAGE",
+    "R2-045-SOURCE-RESUME",
+    "R2-045-H20-SEC1-EVIDENCE",
+    "R2-045-H20-SEC2-EVIDENCE",
+    "R2-045-H20-TOPIC-GAPS",
+    "R2-045-H20-PRACTICE-TWINS",
+    "R2-045-H20-ASSEMBLED-CANDIDATE",
+    "R2-045-RESERVATION-CUTOVER",
+    "R2-045-DISPATCH-PREFLIGHT",
+    "R2-045-MAIL-ERROR-RECOVERY",
+    "R2-045-STABLE-BLOCK-IMPORT",
+    "R2-045-FEEDBACK-HISTORY",
+    "R2-045-WORKER-REVIEW-ROUNDTRIP",
+    "R2-045-PHASE-EVIDENCE-VIEW",
+    "R2-045-STUDIO-BROWSER-RECOVERY",
+    "R2-045-ACCEPTED-INPUT-MANIFEST",
+    "R2-045-CHRONOLOGY-LINKS",
+    "R2-045-TERMS-PREREQ-INDEX",
+    "R2-045-TOC-SEARCH-LINKS",
+    "R2-045-REPRODUCIBLE-BUILD",
+    "R2-045-BOOK-RENDER-REVIEW",
+    "R2-045-VERSION-ROLLBACK",
+    "R2-045-ASSEMBLY-HANDOVER",
+    "R2-045-A11Y-SCOPE-MATRIX",
+    "R2-045-KEYBOARD-AT-RUN",
+    "R2-045-PRINT-PAGE-INSPECTION",
+    "R2-045-RIGHTS-ASSET-AUDIT",
+    "R2-045-RELEASE-DEFECT-RETEST",
+    "R2-045-HUMAN-RELEASE-PACKET"
+  ],
+  "details": {
+    "R2-045-SOURCE-IDENTITIES": {
+      "feature_id": "F-EVIDENCE",
+      "parent_story": "R2-042-SOURCE-REGISTER",
+      "scope": "Import actual files into existing inventory, deduplicate identical bytes while retaining distinct editions and permitted provenance/rights. No book-read claim from fingerprint.",
+      "outputs": [
+        "versioned source identity delta",
+        "duplicate/edition/rights report"
+      ],
+      "positive_acceptance": [
+        "Actual source hash/edition/language/location and rights status preserved",
+        "Existing IDs/history migrate without loss"
+      ],
+      "negative_acceptance": [
+        "Same title/different edition not silently merged",
+        "Unread/encrypted/image-only remains explicit, not accepted/read"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-EXTRACT-LOCATORS": {
+      "feature_id": "F-EVIDENCE",
+      "parent_story": "R2-042-SOURCE-REGISTER",
+      "scope": "Build bounded relevant extract records with PDFphysical/printed labels, OCR confidence and actual page-image checks where needed. Whole PDFs stay outside model context.",
+      "outputs": [
+        "extract manifest and hashes",
+        "locator/OCR evidence"
+      ],
+      "positive_acceptance": [
+        "Relevant actual span reproducible from exact edition/hash",
+        "Material OCR names/digits checked visually and read cursor explicit"
+      ],
+      "negative_acceptance": [
+        "Never infer printed locator by unchecked constant offset",
+        "Unreadable image/encrypted file is NOT_READ, not invented text"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-SOURCE-IDENTITIES"
+      ]
+    },
+    "R2-045-OFFICIAL-UNIT-MAP": {
+      "feature_id": "F-EVIDENCE",
+      "parent_story": "R2-042-OFFICIAL-SYLLABUS",
+      "scope": "Inspect actual issuer/version/relevant pages and map verified objectives to existing chapters/topics, separating practice design/coaching outline.",
+      "outputs": [
+        "official authority and page ledger",
+        "unit/topic and unknown-pattern map"
+      ],
+      "positive_acceptance": [
+        "Actual issuer/version and inspected pages, not filename authority",
+        "Missing official evidence explicitly blocks exam claims"
+      ],
+      "negative_acceptance": [
+        "Coaching PDF cannot certify official marks/word bands",
+        "Sampled unread state PDF cannot prove nobody ever read any official syllabus"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-CLAIM-LINEAGE": {
+      "feature_id": "F-EVIDENCE",
+      "parent_story": "R2-042-CLAIM-COVERAGE",
+      "scope": "For one authorized real topic compare required claims across relevant books and current prose/figure/answer twins. KEEP supported existing content, stage missing/conflicting/prerequisite deltas.",
+      "outputs": [
+        "source-topic comparison cells",
+        "claim-lineage graph and staged deltas"
+      ],
+      "positive_acceptance": [
+        "Actual source locators/current block hashes and uncertainty recorded",
+        "Derived chapter repetitions traced to original evidence, independently sampled"
+      ],
+      "negative_acceptance": [
+        "SUPPORTED_REPO is not independent historical verification",
+        "No mass copying or fabricated missing facts"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-EXTRACT-LOCATORS"
+      ]
+    },
+    "R2-045-SOURCE-RESUME": {
+      "feature_id": "F-EVIDENCE",
+      "parent_story": "R2-042-CLAIM-COVERAGE",
+      "scope": "Persist last verified page/claim/topic and next cursor in existing ledger, merge concurrent permitted research without double count or lost source evidence.",
+      "outputs": [
+        "checkpoint/resume evidence",
+        "actual source handoff report"
+      ],
+      "positive_acceptance": [
+        "Interrupted real slice resumes without duplicated accepted cells",
+        "Next actual book/topic and independent critic limits returned"
+      ],
+      "negative_acceptance": [
+        "Search-only cannot become all-pages-read",
+        "Stale extract/source edition reopens affected cells"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-CLAIM-LINEAGE"
+      ]
+    },
+    "R2-045-H20-SEC1-EVIDENCE": {
+      "feature_id": "F-H20",
+      "parent_story": "US-06",
+      "scope": "Preserve actual submitted Section1 candidate and existing author, record source/blueprint/question/visual/child evidence and uncertainty; no rewrite/reclaim.",
+      "outputs": [
+        "Section1 exact candidate packet",
+        "claim/source and pending-gate map"
+      ],
+      "positive_acceptance": [
+        "Candidate/input hashes and actual regional claims/page evidence explicit",
+        "Qualified non-author reviewer can reproduce findings"
+      ],
+      "negative_acceptance": [
+        "RESULT_SUBMITTED never reset to manufacture a claim",
+        "Own author-child or Aniket/Legion alias cannot accept own work"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-H20-SEC2-EVIDENCE": {
+      "feature_id": "F-H20",
+      "parent_story": "US-15",
+      "scope": "Preserve submitted CP/Berar1920-Feb1922 draft; verify current bytes and map leaders/institutions/events to actual source locators, claim-history uncertainty and real reviewer request.",
+      "outputs": [
+        "Section2 exact review handoff",
+        "source/claim/history evidence"
+      ],
+      "positive_acceptance": [
+        "Actual source and temporal-scope evidence versus unsupported rows visible",
+        "Real child report, raw checks and NOT_RUN limits returned"
+      ],
+      "negative_acceptance": [
+        "Old DISPATCH.md cannot reset current submission",
+        "Static dash/template tests do not certify historical facts"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-H20-TOPIC-GAPS": {
+      "feature_id": "F-H20",
+      "parent_story": "US-04",
+      "scope": "Compare approved H20 boundary, actual official syllabus/questions/source findings and current sections; propose atomic missing deltas, do not invent full topic coverage from headings.",
+      "outputs": [
+        "topic/prerequisite gap matrix",
+        "reuse/repair/propose decisions"
+      ],
+      "positive_acceptance": [
+        "Actual missing topics and source constraints identified with evidence",
+        "Existing authors and scope approvals preserved"
+      ],
+      "negative_acceptance": [
+        "H19tribal/INC mismatch is not a valid scope source",
+        "No new broad authoring without actual blueprint/claim gates"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-H20-PRACTICE-TWINS": {
+      "feature_id": "F-H20",
+      "parent_story": "US-04",
+      "scope": "Review actual practice/answers, map/time labels, captions and equivalent text against accepted source/section findings, label unverified exam pattern as practice design.",
+      "outputs": [
+        "question/answer/visual impact matrix",
+        "scoped staged repairs"
+      ],
+      "positive_acceptance": [
+        "Current answers explain reasoning and prerequisites",
+        "All changed prose/figure/timeline/answer twins agree"
+      ],
+      "negative_acceptance": [
+        "No invented PYQ/marks/word bands",
+        "No mandatory answer/visual quota or repair narration"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-H20-SEC1-EVIDENCE",
+        "R2-045-H20-SEC2-EVIDENCE"
+      ]
+    },
+    "R2-045-H20-ASSEMBLED-CANDIDATE": {
+      "feature_id": "F-H20",
+      "parent_story": "R2-042-H20-COMPLETE",
+      "scope": "Integrate only actual approved revisions through legitimate current owner; stable topic/block IDs, navigation and source/visual/teaching lineage, preserve separate scope of final chapter acceptance.",
+      "outputs": [
+        "H20 assembly manifest",
+        "actual impacted regression and handoff"
+      ],
+      "positive_acceptance": [
+        "Canonical/staged/served selections explicit and current",
+        "Different factual/teaching/technical reviewers return real evidence or blockers"
+      ],
+      "negative_acceptance": [
+        "Technical normalization alone cannot clear source failure",
+        "Unaccepted candidate cannot be called released chapter"
+      ],
+      "review_lane": "Different source, teaching and integration reviewers; human gates separate",
+      "dependencies": [
+        "R2-045-H20-TOPIC-GAPS",
+        "R2-045-H20-PRACTICE-TWINS"
+      ]
+    },
+    "R2-045-RESERVATION-CUTOVER": {
+      "feature_id": "F-OPERATIONS",
+      "parent_story": "R2-042-CLAIM-CONTRACT",
+      "scope": "Implement reviewed reservation/claim semantics and current READY+assignee/status/history repairs under one actual authority, preserving legitimate existing writers and submissions.",
+      "outputs": [
+        "migration plan/dry-run/history",
+        "actual claim transition tests"
+      ],
+      "positive_acceptance": [
+        "Real existing incident dispositions, compatibility and one winning claim before writes",
+        "Actual receiver start and lease/stop behavior correlated"
+      ],
+      "negative_acceptance": [
+        "No blind clearing owner/reset of submitted work",
+        "Local lock in separate Git clones is not distributed fencing"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-DISPATCH-PREFLIGHT": {
+      "feature_id": "F-OPERATIONS",
+      "parent_story": "R2-042-DISPATCH-GATE",
+      "scope": "Wire reviewed040/041checks plus actual academic scope review into authorized dispatch. Correct superseding packet must match current story/feature/topic/path/hash.",
+      "outputs": [
+        "preflight integration",
+        "wrong-target/stale/mismatch evidence"
+      ],
+      "positive_acceptance": [
+        "Actual bad H19 packet fails and corrected current packet independently validated",
+        "Same path but wrong academic scope receives real semantic challenge"
+      ],
+      "negative_acceptance": [
+        "Guard clear is not blueprint/source/actor authority",
+        "Old historical mail not automatically treated as current packet"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-RESERVATION-CUTOVER"
+      ]
+    },
+    "R2-045-MAIL-ERROR-RECOVERY": {
+      "feature_id": "F-OPERATIONS",
+      "parent_story": "R2-042-MAIL-DIAGNOSTICS",
+      "scope": "Preserve malformed bytes, UTF8/schema failures and structured error state; receiver-compatible targeted repair, durable origin publication, per-recipient read/start/result distinctions and retry dedup.",
+      "outputs": [
+        "transport diagnostic/repair evidence",
+        "origin and actual receipt correlation"
+      ],
+      "positive_acceptance": [
+        "Actual malformed/missing-field/duplicate/network test results",
+        "Affected unsafe assignment blocked while history preserved"
+      ],
+      "negative_acceptance": [
+        "No except-and-skip into false empty pool",
+        "Daemon ACK cannot impersonate a model read/approval"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-STABLE-BLOCK-IMPORT": {
+      "feature_id": "F-STUDIO-REVIEW",
+      "parent_story": "R2-034-CONTENT-EXPORT",
+      "scope": "Adapt existing content/Studio stores for one real current section plus visual/text twins; stable chapter/topic/block IDs and exact version, sanitized content.",
+      "outputs": [
+        "versioned import mapping",
+        "actual sanitized topic render"
+      ],
+      "positive_acceptance": [
+        "Existing accepted content and history preserved",
+        "Actual code/browser path renders the declared artifact"
+      ],
+      "negative_acceptance": [
+        "No parallel content database",
+        "Untrusted imported HTML/script/path cannot execute or escape"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-FEEDBACK-HISTORY": {
+      "feature_id": "F-STUDIO-REVIEW",
+      "parent_story": "R2-034-BLOCK-FEEDBACK",
+      "scope": "Implement scoped note/preferences/approval persistence with optimistic version checks and original Owner text retained. AI-enhanced suggestion requires explicit Owner confirmation.",
+      "outputs": [
+        "persistent feedback/history diff",
+        "reload/concurrent stale tests"
+      ],
+      "positive_acceptance": [
+        "Actual reload and restart preserve original note and decisions",
+        "Concurrent stale updates rejected or explicitly reconciled"
+      ],
+      "negative_acceptance": [
+        "No silent overwrite of Owner original",
+        "Preference is not factual/source release approval"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-STABLE-BLOCK-IMPORT"
+      ]
+    },
+    "R2-045-WORKER-REVIEW-ROUNDTRIP": {
+      "feature_id": "F-STUDIO-REVIEW",
+      "parent_story": "R2-034-FEEDBACK-OUTBOX",
+      "scope": "Use existing mail/pool/outbox and operations contract for scoped feedback dispatch, actual claim/worker artifact, different review and user-visible revision diff.",
+      "outputs": [
+        "correlated actual roundtrip",
+        "restart/dedup/claim evidence"
+      ],
+      "positive_acceptance": [
+        "Real worker/reviewer identities and current hashes, not timers",
+        "No lost/duplicate task after restart/retry"
+      ],
+      "negative_acceptance": [
+        "Mock/notification stub not actual AI repair",
+        "Shared alias/own child not independent approval"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-FEEDBACK-HISTORY",
+        "R2-045-DISPATCH-PREFLIGHT"
+      ]
+    },
+    "R2-045-PHASE-EVIDENCE-VIEW": {
+      "feature_id": "F-STUDIO-REVIEW",
+      "parent_story": "R2-034-PHASE-VIEW",
+      "scope": "Expose21existingphase receipts plus source gaps/current owner/review due/overdue/alerts/actual logs in existing Studio; unknown versus failed versus accepted distinct.",
+      "outputs": [
+        "phase/topic/claim UI",
+        "evidence links and permissions checks"
+      ],
+      "positive_acceptance": [
+        "Actual21phase order preserved with TrackA/GateF/P10A-B reconciliation",
+        "Current user can reach real artifact/review links"
+      ],
+      "negative_acceptance": [
+        "Story count cannot imply phase completion",
+        "Logs do not leak credentials/private transcripts"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-STABLE-BLOCK-IMPORT"
+      ]
+    },
+    "R2-045-STUDIO-BROWSER-RECOVERY": {
+      "feature_id": "F-STUDIO-REVIEW",
+      "parent_story": "R2-034-LIVE-PILOT",
+      "scope": "Test actual reachable section/feedback journey, keyboard/semantics, persistence, stale/race/offline input and unsafe HTML; appropriate real AT or explicit blocked test.",
+      "outputs": [
+        "actual browser/keyboard evidence",
+        "security/restart defects and retest"
+      ],
+      "positive_acceptance": [
+        "Actual preview reachable from Owner environment verified where possible",
+        "Real methods/results/NOT_RUN and different QA disposition"
+      ],
+      "negative_acceptance": [
+        "jsdom/internal200 is not Owner/AT proof",
+        "No raw localhost browser API or fabricated manual test"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-WORKER-REVIEW-ROUNDTRIP",
+        "R2-045-PHASE-EVIDENCE-VIEW"
+      ]
+    },
+    "R2-045-ACCEPTED-INPUT-MANIFEST": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "parent_story": "R2-042-BOOK-ASSEMBLY",
+      "scope": "Build accepted-candidate input manifest from existing chapter contracts with actual selected version/path/hash/assets/source/rights refs; H16 legacy/v2 and staged/served distinct.",
+      "outputs": [
+        "chapter/asset identity manifest",
+        "missing/ambiguous input report"
+      ],
+      "positive_acceptance": [
+        "All28chapter slots accounted accepted/pending/blocked honestly",
+        "Missing/renamed/stale/ambiguous candidate fails affected assembly"
+      ],
+      "negative_acceptance": [
+        "No accepting pending chapter because file exists",
+        "No silent H16v2 or old039 hash selection"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-CHRONOLOGY-LINKS": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "parent_story": "R2-042-CROSS-CHAPTER",
+      "scope": "Compare actual current evidence-backed dates/places/timelines and scope boundaries across chapters, with source-qualified contradictions and owner-scoped fixes.",
+      "outputs": [
+        "chronology/geography conflict ledger",
+        "actual correction/review refs"
+      ],
+      "positive_acceptance": [
+        "Conflicts traced to source and exact chapter/block bytes",
+        "Real different reviewer checks resolved and remaining cases"
+      ],
+      "negative_acceptance": [
+        "Two chapters copying one claim not independent corroboration",
+        "No unsupported blanket date normalization"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-ACCEPTED-INPUT-MANIFEST"
+      ]
+    },
+    "R2-045-TERMS-PREREQ-INDEX": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "parent_story": "R2-042-CROSS-CHAPTER",
+      "scope": "Reconcile actual terminology/name variants and concept prerequisites into glossary/index/links, retaining historically meaningful distinctions and regional context.",
+      "outputs": [
+        "term/prerequisite index",
+        "owner-scoped conflict proposals"
+      ],
+      "positive_acceptance": [
+        "Actual index entries lead to current relevant blocks",
+        "Important spelling/interpretation variants preserved with explanation"
+      ],
+      "negative_acceptance": [
+        "No erasing distinctions to force one label",
+        "No glossary-only substitute for required teaching"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-ACCEPTED-INPUT-MANIFEST"
+      ]
+    },
+    "R2-045-TOC-SEARCH-LINKS": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "parent_story": "R2-042-BOOK-ASSEMBLY",
+      "scope": "Use selected manifest and existing site/routes for useful book/chapter/topic navigation/search and cross-links, no separate curriculum truth store.",
+      "outputs": [
+        "TOC/search/route mapping",
+        "actual broken-link tests"
+      ],
+      "positive_acceptance": [
+        "Real chapter/topic/subtopic targets resolve",
+        "Renamed/duplicate/missing anchors exposed rather than guessed"
+      ],
+      "negative_acceptance": [
+        "Filename existence alone not working route",
+        "No hidden unaccepted staging in public index"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-ACCEPTED-INPUT-MANIFEST"
+      ]
+    },
+    "R2-045-REPRODUCIBLE-BUILD": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "parent_story": "R2-042-BOOK-ASSEMBLY",
+      "scope": "Implement deterministic content/asset assembly and provenance output, distinguishing controlled content bytes from documented nondeterministic export metadata.",
+      "outputs": [
+        "reproducible build and dependency evidence",
+        "manifest/output hashes"
+      ],
+      "positive_acceptance": [
+        "Two actual builds of same input produce declared deterministic outputs",
+        "Unversioned/missing input makes build fail visibly"
+      ],
+      "negative_acceptance": [
+        "No blind latest-file globbing",
+        "Green build is not historical or release acceptance"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-TOC-SEARCH-LINKS"
+      ]
+    },
+    "R2-045-BOOK-RENDER-REVIEW": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "parent_story": "R2-042-BOOK-ASSEMBLY",
+      "scope": "Inspect actual rendered accepted-candidate assembly for useful transitions, prerequisite continuity, duplicated/missing explanation and visual/answer/text-twin coherence; route factual fixes to owners.",
+      "outputs": [
+        "assembled render review",
+        "scoped defects and different reviewer retest"
+      ],
+      "positive_acceptance": [
+        "Actual current output and risk-focused sample/limits recorded",
+        "Owner-scoped fixes invalidate/retest relevant receipts"
+      ],
+      "negative_acceptance": [
+        "No selfacceptance by assembler",
+        "No styling change silently rewrites factual content"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-CHRONOLOGY-LINKS",
+        "R2-045-TERMS-PREREQ-INDEX",
+        "R2-045-REPRODUCIBLE-BUILD"
+      ]
+    },
+    "R2-045-VERSION-ROLLBACK": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "parent_story": "R2-042-BOOK-ASSEMBLY",
+      "scope": "Retain immutable candidate manifests and approved promotion/rollback pointer changes; restore last actually accepted version without deleting source/history.",
+      "outputs": [
+        "candidate/version/rollback evidence",
+        "safe stop/recovery procedure"
+      ],
+      "positive_acceptance": [
+        "Actual bounded rollback restores declared bytes and links",
+        "Concurrent/failed promotion leaves visible consistent state"
+      ],
+      "negative_acceptance": [
+        "No force push or destructive cleanup",
+        "Rollback not permission to erase review history"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-REPRODUCIBLE-BUILD"
+      ]
+    },
+    "R2-045-ASSEMBLY-HANDOVER": {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "parent_story": "R2-042-BOOK-ASSEMBLY",
+      "scope": "Consolidate actual input/output manifest, unresolved defects/rights/AT/print/human gates and reviewer reports for a separate release authority.",
+      "outputs": [
+        "book candidate handover",
+        "gate/defect and release dependency map"
+      ],
+      "positive_acceptance": [
+        "Actual recipient and exact candidate identity returned",
+        "No essential unknown marked passed"
+      ],
+      "negative_acceptance": [
+        "Assembly completion does not publish accepted book",
+        "No simulated recipient/human ACK"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-BOOK-RENDER-REVIEW",
+        "R2-045-VERSION-ROLLBACK"
+      ]
+    },
+    "R2-045-A11Y-SCOPE-MATRIX": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "parent_story": "R2-042-BROWSER-AT",
+      "scope": "Derive risk-based representative plus high-risk chapter/topic/visual/interaction test matrix from actual candidate, appropriate browser/AT/human availability and required scope.",
+      "outputs": [
+        "actual candidate coverage matrix",
+        "methods/environment and blockers"
+      ],
+      "positive_acceptance": [
+        "Exact candidate and actual test environments identified",
+        "Unchanged receipt inheritance justified by scope/hash"
+      ],
+      "negative_acceptance": [
+        "No planned test reported executed",
+        "Unavailable essential AT is NOT_RUN/BLOCKED not NA"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-KEYBOARD-AT-RUN": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "parent_story": "R2-042-BROWSER-AT",
+      "scope": "Test reading/heading order, focus/controls, landmarks, contrast and equivalent text on actual assembled candidate with appropriate actual AT and methods; preserve raw evidence.",
+      "outputs": [
+        "actual keyboard/AT findings",
+        "independent defect retest"
+      ],
+      "positive_acceptance": [
+        "Actual tools/platform/method/checked routes documented",
+        "Different eligible reviewer returns current-byte disposition"
+      ],
+      "negative_acceptance": [
+        "Automated audit score cannot replace real AT",
+        "No model persona as actual user"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-A11Y-SCOPE-MATRIX",
+        "R2-045-ASSEMBLY-HANDOVER"
+      ]
+    },
+    "R2-045-PRINT-PAGE-INSPECTION": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "parent_story": "R2-042-PRINT-EXPORT",
+      "scope": "Produce exact candidate print output, inspect risk-focused pages for clipped text/figures, page breaks, legibility/captions, preserving limits and actual repaired-page retest.",
+      "outputs": [
+        "actual export/hash",
+        "page inspection and retest log"
+      ],
+      "positive_acceptance": [
+        "Generated artifact and actually inspected pages documented",
+        "Major layout/print readability defects block release"
+      ],
+      "negative_acceptance": [
+        "CSS/file existence not print proof",
+        "No uninspected pages claimed passed"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-ASSEMBLY-HANDOVER"
+      ]
+    },
+    "R2-045-RIGHTS-ASSET-AUDIT": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "parent_story": "R2-042-RIGHTS-REVIEW",
+      "scope": "Trace source/asset/extract provenance, rights/permissions and generated-reconstruction labels; verify permitted use, replace/remove unknown-rights content through legitimate owner.",
+      "outputs": [
+        "asset/quote rights ledger",
+        "permission or replacement/review refs"
+      ],
+      "positive_acceptance": [
+        "Each released external item has traceable rights disposition",
+        "Caption/equivalent and illustration authenticity limitations correct"
+      ],
+      "negative_acceptance": [
+        "Public/repository presence not license proof",
+        "No copying secret/copyrighted bulk material into shared KB"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": []
+    },
+    "R2-045-RELEASE-DEFECT-RETEST": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "parent_story": "R2-042-HUMAN-RELEASE",
+      "scope": "Unify actual accessibility/print/source/teaching/rights defects by severity/owner/version; fix through existing owner scope and revalidate exact dependent artifacts.",
+      "outputs": [
+        "release blocker ledger",
+        "actual independent retest and inherited receipt decisions"
+      ],
+      "positive_acceptance": [
+        "Essential blockers unresolved means BLOCKED_NOT_RELEASED",
+        "Different qualified reviewers confirm actual corrected bytes"
+      ],
+      "negative_acceptance": [
+        "No waiving tests solely due quota/time",
+        "Green syntax or task counters cannot close source/human gate"
+      ],
+      "review_lane": "Different qualified domain reviewer",
+      "dependencies": [
+        "R2-045-KEYBOARD-AT-RUN",
+        "R2-045-PRINT-PAGE-INSPECTION",
+        "R2-045-RIGHTS-ASSET-AUDIT"
+      ]
+    },
+    "R2-045-HUMAN-RELEASE-PACKET": {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "parent_story": "R2-042-HUMAN-RELEASE",
+      "scope": "Prepare named authorized human decision packet with all28chapter exits, candidate manifest, independent source/teaching/runtime/browser/AT/print/rights/exam-claim gates and remaining limitations; preserve release versus review/demo distinction.",
+      "outputs": [
+        "actual decision packet/receipt or PENDING",
+        "promotion/rollback references"
+      ],
+      "positive_acceptance": [
+        "Exact candidate and real authorized human approval/rejection/conditions recorded",
+        "Required chapter/book gate receipts and honest remaining issues present"
+      ],
+      "negative_acceptance": [
+        "No fabricated human signature or implicit approval by silence",
+        "Topic preference/KB/unit tests do not release book"
+      ],
+      "review_lane": "Actual authorized human; independent release QA not implementer",
+      "dependencies": [
+        "R2-045-RELEASE-DEFECT-RETEST"
+      ]
+    }
+  },
+  "bundles": [
+    {
+      "feature_id": "F-EVIDENCE",
+      "title": "Cross-chapter source and syllabus evidence",
+      "requested_lead_route": "deepai-avd",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "US-07",
+        "R2-015-SOURCE-DOCKET",
+        "R2-042-OFFICIAL-SYLLABUS",
+        "R2-042-SOURCE-REGISTER",
+        "R2-042-CLAIM-COVERAGE"
+      ],
+      "new_child_story_ids": [
+        "R2-045-SOURCE-IDENTITIES",
+        "R2-045-EXTRACT-LOCATORS",
+        "R2-045-OFFICIAL-UNIT-MAP",
+        "R2-045-CLAIM-LINEAGE",
+        "R2-045-SOURCE-RESUME"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-H20",
+      "title": "H20 evidence and design",
+      "requested_lead_route": "deepai-aniket",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "US-04",
+        "US-06",
+        "US-09",
+        "US-15",
+        "R2-042-H20-COMPLETE"
+      ],
+      "new_child_story_ids": [
+        "R2-045-H20-SEC1-EVIDENCE",
+        "R2-045-H20-SEC2-EVIDENCE",
+        "R2-045-H20-TOPIC-GAPS",
+        "R2-045-H20-PRACTICE-TWINS",
+        "R2-045-H20-ASSEMBLED-CANDIDATE"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-OPERATIONS",
+      "title": "Existing instruction and pool reconciliation",
+      "requested_lead_route": "kilo-aniket",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "US-08",
+        "US-13",
+        "R2-015-SESSION-ROUTES",
+        "R2-038-UNRECOGNIZED-WORKER-ESCALATION",
+        "R2-042-CLAIM-CONTRACT",
+        "R2-042-DISPATCH-GATE",
+        "R2-042-MAIL-DIAGNOSTICS"
+      ],
+      "new_child_story_ids": [
+        "R2-045-RESERVATION-CUTOVER",
+        "R2-045-DISPATCH-PREFLIGHT",
+        "R2-045-MAIL-ERROR-RECOVERY"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-STUDIO-REVIEW",
+      "title": "Persistent block review and source-to-worker Studio slice",
+      "requested_lead_route": "kilo-antigravity",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "R2-034-BLOCK-FEEDBACK",
+        "R2-034-ENHANCE-NOTE",
+        "R2-034-FEEDBACK-OUTBOX",
+        "R2-034-PHASE-VIEW",
+        "R2-034-CONTENT-EXPORT"
+      ],
+      "new_child_story_ids": [
+        "R2-045-STABLE-BLOCK-IMPORT",
+        "R2-045-FEEDBACK-HISTORY",
+        "R2-045-WORKER-REVIEW-ROUNDTRIP",
+        "R2-045-PHASE-EVIDENCE-VIEW",
+        "R2-045-STUDIO-BROWSER-RECOVERY"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "title": "Cross-chapter integration and reproducible book assembly",
+      "requested_lead_route": "UNASSIGNED_PENDING_ACTUAL_CHIEF_CAPACITY",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "R2-042-CROSS-CHAPTER",
+        "R2-042-BOOK-ASSEMBLY"
+      ],
+      "new_child_story_ids": [
+        "R2-045-ACCEPTED-INPUT-MANIFEST",
+        "R2-045-CHRONOLOGY-LINKS",
+        "R2-045-TERMS-PREREQ-INDEX",
+        "R2-045-TOC-SEARCH-LINKS",
+        "R2-045-REPRODUCIBLE-BUILD",
+        "R2-045-BOOK-RENDER-REVIEW",
+        "R2-045-VERSION-ROLLBACK",
+        "R2-045-ASSEMBLY-HANDOVER"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    },
+    {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "title": "Accessible, rights-cleared and human-authorized book release",
+      "requested_lead_route": "UNASSIGNED_PENDING_ACTUAL_CHIEF_CAPACITY",
+      "actual_lead_ack_claim": "PENDING",
+      "reused_story_ids": [
+        "R2-042-BROWSER-AT",
+        "R2-042-PRINT-EXPORT",
+        "R2-042-RIGHTS-REVIEW",
+        "R2-042-HUMAN-RELEASE"
+      ],
+      "new_child_story_ids": [
+        "R2-045-A11Y-SCOPE-MATRIX",
+        "R2-045-KEYBOARD-AT-RUN",
+        "R2-045-PRINT-PAGE-INSPECTION",
+        "R2-045-RIGHTS-ASSET-AUDIT",
+        "R2-045-RELEASE-DEFECT-RETEST",
+        "R2-045-HUMAN-RELEASE-PACKET"
+      ],
+      "total_story_cards": 10,
+      "ownership": "One actual feature lead only after identity/capacity/claim reconciliation; aliases/shared contexts are not independent workers",
+      "review": "Different qualified actual reviewer reserved, not own child/alias"
+    }
+  ],
+  "counts": {
+    "feature_bundles": 6,
+    "story_cards_per_bundle": 10,
+    "total_feature_story_cards": 60,
+    "existing_proposed_or_current_story_cards_reused": 28,
+    "new_proposed_child_stories": 32,
+    "local_feature_catalog_count": 37,
+    "factory_story_count_at_snapshot": 64,
+    "prior042new_stories_pending_integration": 44,
+    "projected_pool_if_042_and_045_integrate_without_duplicates": 140
+  },
+  "no_new_feature_ids": "Bookassemblyandreleasearetwoadditionalassignablebundles,reusing042IDs,notduplicatecontainers",
+  "parent_gate_enforcement": "NOT_AUTOMATIC_FROM_PARENT_STORY_FIELD;Chiefmustexplicitlyreconcileanddisposerequiredchildgates",
+  "new_actor_claims": "NONE:requestedfourleadreceiptsandtwonewleadchoicespending"
+}

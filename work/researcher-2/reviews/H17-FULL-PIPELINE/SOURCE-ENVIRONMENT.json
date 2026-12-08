@@ -1,0 +1,10 @@
+{
+  "python_packages": {
+    "pypdf": "7.1.1",
+    "beautifulsoup4": "4.15.0",
+    "weasyprint": "70.0"
+  },
+  "print_attempt": "FAILED_missing_libpango-1.0-0",
+  "browser_screenreader": "NOT_RUN",
+  "sources": "Local PDFs only; no source access inferred from mail"
+}

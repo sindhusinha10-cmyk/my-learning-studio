@@ -1,0 +1,96 @@
+{
+  "ref": "d53504b7",
+  "checks": [
+    {
+      "file": "h16.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    },
+    {
+      "file": "h17.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    },
+    {
+      "file": "h18.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    },
+    {
+      "file": "h19.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    },
+    {
+      "file": "h20.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    },
+    {
+      "file": "h21.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    },
+    {
+      "file": "h22.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    },
+    {
+      "file": "h23.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    },
+    {
+      "file": "h24.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    },
+    {
+      "file": "h26.json",
+      "lf_digest_ok": true,
+      "reconstructed_crlf_digest_ok": true,
+      "legacy_digest_matches_crlf": true,
+      "restore_byte_equal": true,
+      "our_data_equal": true,
+      "claim_count_matches": true
+    }
+  ],
+  "scope": "Independent temp-dir restore and byte/hash/JSON checks only; no source fidelity or book acceptance."
+}

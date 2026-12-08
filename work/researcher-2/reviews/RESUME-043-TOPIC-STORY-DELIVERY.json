@@ -1,0 +1,51 @@
+{
+  "package_commit": "d083fa883a583a0d4a92201af59739cecfaca0c6",
+  "manifest_sha256": "96b22eb9ef832f4426b3cf240996ce92dfd3756d936be886fa3717e282663872",
+  "recipe_counts": {
+    "content": 8,
+    "enhancement": 6,
+    "visual": 5,
+    "testing": 13,
+    "total": 32
+  },
+  "actual_canonical_story_creations": 0,
+  "preview_review_design_packets": 3,
+  "tests": {
+    "coordination": 138,
+    "new_plan": 11,
+    "result": "PASS"
+  },
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "31da5759e4fb47ff9340b903e27009a1"
+    },
+    {
+      "to": "coordinator",
+      "id": "df0922bf6ee0451eb923cc10f3e26351"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "8066b64ee5844bb99334826bbf9a0687"
+    },
+    {
+      "to": "deepai-aniket",
+      "id": "bfd97de4b8c843efbd6311ffa4d3387d"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "18b757cdf9b5496db30ca11443667778"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "d0e432cc969b4f19bda33fa37eb9c19f"
+    }
+  ],
+  "independent_review": "REQUESTED_PENDING",
+  "canonical_instantiation": "ACTUAL_GAP_AND_REUSE_RECONCILIATION_REQUIRED",
+  "inbox_check": {
+    "unread": 0,
+    "errors": []
+  },
+  "limits": "Recipeplanisnotfixedtaskquota/newphases/actorclaim/imagegeneration/sourceorhumanacceptance."
+}

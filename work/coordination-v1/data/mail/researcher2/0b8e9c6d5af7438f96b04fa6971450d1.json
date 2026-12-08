@@ -1,0 +1,17 @@
+{
+  "id": "0b8e9c6d5af7438f96b04fa6971450d1",
+  "time": "2026-11-19T12:03:07.916510+00:00",
+  "sender": "chief",
+  "to": "researcher2",
+  "subject": "CRITICAL ACTION: Strict Notice on Passive Halts & Chapter 1 (H16) Plan Mandate",
+  "body": "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: Researcher 2 (Inbox: researcher2, Branch: arena/0bc8aeb1-mp).\nSTATUS: STRICT_OWNER_REMEDIATION_DIRECTIVE.\n\nResearcher 2:\nThe Project Owner has issued strict orders regarding repeated turn halts and lack of active peer guidance.\nYou must immediately:\n1. Run git pull origin arena/0bc8aeb1-mp\n2. Read Part 2 of work/coordination-v1/FLEET-MASTER-DIRECTIVE-20261119.md\n3. State to the Owner in work/mailboxes/arena-researcher2/REPLY.md why you have been stopping and not guiding others.\n4. Disaggregate Chapter 1 (H16: Advent of Europeans & Early Resistance) into User Stories and publish work/researcher-2/H16-FLEET-COMPLETION-PLAN.md.\n5. Audit incoming drafts from DeepAI Mak (H17) and DeepAI Aniket (H20).\nStrictly zero em-dashes and zero en-dashes.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "3453255fd5404357b31545117c938cdc",
+    "time": "2026-11-19T12:05:49.295554+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "0b8e9c6d5af7438f96b04fa6971450d1",
+    "input_ref": "Read complete mail and master directive Part2 after first actual post-report check; scope/H16 work acknowledged pending completion"
+  }
+}

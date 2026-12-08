@@ -1,0 +1,158 @@
+[
+  {
+    "id": "TRC-TEXT",
+    "need": "Read the discretionary power accurately",
+    "questions": [
+      "Q03",
+      "Q04"
+    ],
+    "claims": [
+      "C1"
+    ],
+    "passages": [
+      "H2",
+      "H2.1"
+    ],
+    "media": [
+      "V2"
+    ],
+    "criterion": "AC-TEXT",
+    "test": "T1",
+    "support": "S1 Article 136(1), PDF 94 / printed 63; S2 PDF 421",
+    "state": "Author source comparison performed; independent review not run"
+  },
+  {
+    "id": "TRC-PERMISSION",
+    "need": "Do not turn leave into success",
+    "questions": [
+      "Q05",
+      "Q14"
+    ],
+    "claims": [
+      "C2"
+    ],
+    "passages": [
+      "H3"
+    ],
+    "media": [
+      "V3",
+      "I2"
+    ],
+    "criterion": "AC-PERMISSION",
+    "test": "T2",
+    "support": "S1 136(1) plus bounded conceptual inference, no formal merger doctrine",
+    "state": "Explanation and media plan drafted; actual media and learner review not run"
+  },
+  {
+    "id": "TRC-EXCEPTION",
+    "need": "Preserve exact exception boundary",
+    "questions": [
+      "Q10",
+      "Q11"
+    ],
+    "claims": [
+      "C5"
+    ],
+    "passages": [
+      "H4"
+    ],
+    "media": [
+      "V4"
+    ],
+    "criterion": "AC-EXCEPTION",
+    "test": "T3",
+    "support": "S1 Article 136(2), PDF 94 / printed 63",
+    "state": "Author text comparison performed; actual legal review pending"
+  },
+  {
+    "id": "TRC-SCOPE",
+    "need": "Do not restrict to final High Court judgments",
+    "questions": [
+      "Q06",
+      "Q07"
+    ],
+    "claims": [
+      "C3",
+      "C4"
+    ],
+    "passages": [
+      "H2.2"
+    ],
+    "media": [
+      "V2"
+    ],
+    "criterion": "AC-SCOPE",
+    "test": "T4",
+    "support": "S1 Article 136(1), S2 PDF 421",
+    "state": "Source-supported draft, independent review not run"
+  },
+  {
+    "id": "TRC-COMPARE",
+    "need": "Separate special leave and review",
+    "questions": [
+      "Q12",
+      "Q13"
+    ],
+    "claims": [
+      "C6",
+      "C7",
+      "C8"
+    ],
+    "passages": [
+      "H5"
+    ],
+    "media": [
+      "V5"
+    ],
+    "criterion": "AC-COMPARE",
+    "test": "T5",
+    "support": "S1 Articles 132, 133, 134A, 136, 137, PDFs 92 to 94",
+    "state": "Author comparison performed; procedural extension pending"
+  },
+  {
+    "id": "TRC-LIMIT",
+    "need": "Do not invent dismissal consequences",
+    "questions": [
+      "Q14"
+    ],
+    "claims": [
+      "C2",
+      "C9"
+    ],
+    "passages": [
+      "H3",
+      "H6"
+    ],
+    "media": [
+      "V3",
+      "V6"
+    ],
+    "criterion": "AC-LIMIT",
+    "test": "T6",
+    "support": "S3 missing primary judgments/rules; no unsupported result taught",
+    "state": "Blocked extension, not verified doctrine"
+  },
+  {
+    "id": "TRC-TRANSFER",
+    "need": "Connect knowledge upward",
+    "questions": [
+      "Q18",
+      "Q19"
+    ],
+    "claims": [
+      "C1",
+      "C5",
+      "C8"
+    ],
+    "passages": [
+      "H6"
+    ],
+    "media": [
+      "V6"
+    ],
+    "criterion": "AC-TRANSFER",
+    "test": "T7",
+    "support": "Synthesis of specified claims and authored learner task",
+    "state": "Authored synthesis, no observed learner outcome"
+  }
+]

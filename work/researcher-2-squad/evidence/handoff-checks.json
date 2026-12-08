@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-11-17T05:50:25.949204+00:00",
+  "command": "python work/researcher-2-squad/validate_handoff.py",
+  "source_commit": "291101cd21797584f084c8a9e225f1e3002dbfc3",
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "result": "PASS",
+  "scope": "44 pinned hashes, 34 chapter route IDs, observed POC defect signals, actual-source formula counterexample, synthetic rounding boundaries, fixed branch/path preservation and zero-dash hygiene only. NOT content acceptance, repaired app validation, browser, independent review or learner evidence.",
+  "known_defects_remain_in_input": true,
+  "not_run": [
+    "corrected squad revision checks",
+    "browser/keyboard/print",
+    "real election inputs",
+    "official source authentication/current law",
+    "learner transfer",
+    "full app regression"
+  ]
+}

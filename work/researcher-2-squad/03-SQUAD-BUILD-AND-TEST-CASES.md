@@ -1,0 +1,47 @@
+# Bounded squad guidance and concrete return tests
+
+Source baseline: `291101cd21797584f084c8a9e225f1e3002dbfc3`. Proposed tests below have not run on a repaired app/content revision. They are designed to fail specific observed mistakes, not to enforce a fixed questionnaire. Add questions when the actual task reveals new dependencies.
+
+## Kilo: frontend integration
+
+Build within confirmed `webapp/**` ownership. First ask: what exact artifact identity/version does this route promise? IF supplied canonical dossier and master disagree, surface conflict and request a version decision; ELSE render the resolved content. Never choose the first subtopic on failure. Do not remove working canonical 01A API support while fixing the UI.
+
+- K1: request all five canonical 01A IDs and an unknown ID. Assert URL, visible title, packet/source revision and parent match the actual resolved dossier. Unknown must be not found or a declared conflict, not an unrelated lesson. Test punctuation variants without assuming they are aliases.
+- K2: load a source-pending paragraph, planned diagram, failed image and accepted artifact. Show four honest states, with failure reason/actual file, not done/100 everywhere. Source fidelity and academic acceptance must remain distinct.
+- K3: render the repaired Preamble comparison and actual President calculation from the returned packet. Check Democratic remains, amended additions appear in the correct version, and displayed arithmetic uses the same inputs as the explanatory twin. Do not derive a UI from the current defective master expression.
+- K4: arrange the actual lesson sequence authored for its learning problem. Do not require six station cards or append MPPSC traps when the selected task does not need them. A table or prose-only block may be correct; a narrative may need multiple actual images.
+- K5: copy a full consolidated image prompt; deny clipboard permission and observe a usable fallback. Import a mixed batch with produced/failed/unattempted outcomes; retry only the failed item and preserve attempt history. Counts alone cannot certify media usefulness.
+- K6: after meaningful integration, perform actual responsive, keyboard, evidence-panel focus and print checks with Cline or a browser-equipped reviewer. Include source warnings, accessible media equivalents and read-only/offline states. Build/HTTP success is not browser acceptance.
+
+Kilo's existing History TR-01 audit remains a separate required artifact, not replaced by these UI cases. Follow the available register's writer/reviewer allocations; Researcher 2 does not consume that task ID for another activity.
+
+## Cline: repair and test the active subject samples
+
+| Sample | Ask before repairing | Conditional build/test case and required evidence |
+|---|---|---|
+| Polity Preamble keywords | Which exact original/amended text is being explained, and which statements are interpretation? | IF comparing text, retain the exact versioned phrases and amendment source. Test a fixture deleting Democratic and a fixture dropping current additions: both fail. ELSE keep doctrinal interpretation separate, supported by actual judgments before accepted teaching. Repetition and mid-definition ending must disappear through meaningful repair. |
+| Polity justice/liberty/equality | What relationships and legal limits does the learner need, not just a list of values? | Compare an authored concrete scenario with the source text. Separate constitutional objectives from individually enforceable remedies. Reject attribution of Article 21A to the Forty-second Amendment: the opened Article 21A footnote identifies the Eighty-sixth Amendment, 2002, with a separate commencement date. Preserve a complete explanation, not a truncated `FRs` ending. Competent source reviewer evaluates remaining legal claims. |
+| Economy RBI tools | Is the explanation about instrument definitions, a dated operating corridor or current rates? | IF definitions, distinguish where cash/securities are held and what changes. IF current corridor/rates, retrieve dated RBI authority including relevant SDF status. Test CRR/SLR swapped labels and an undated 'current' value; reject unsupported assertions. Do not claim RBI pages were opened if unavailable. |
+| Economy WPI/CPI | Which index series, base year, weights and period are compared? | Give a small labelled synthetic index-change example and recompute inflation from its actual inputs; separate that from real published data. Test reversed denominators and fabricated targeting chronology. Complete the unfinished divergence example and source all real weights/dates. |
+| Geography Malwa/Bundelkhand | What territorial definition, basin and source map are used? | IF boundaries differ by source, label scope rather than blend them. Trace rivers/dams through official atlas/project locators before drawing. The current Son/Yamuna assertion conflicts with the companion draft; no verified map until reconciled. Record coordinate/label and legend review. |
+| Geography Narmada/Son/Satpura | Does the diagram distinguish river source, flow direction, tributary, basin and divide? | Make the source-to-confluence route explicit and source each dam association. A Son-to-Yamuna arrow inherited from the companion draft should fail cross-draft consistency review. Check actual map reading order and alt/twin; finish the truncated drainage explanation. |
+| History 1857 leaders | Are event locations, historic political boundaries and today's MP geography being distinguished? | Use dated sourced locations and actor evidence; label illustrative scenes. Don't move a historic event into modern MP merely because a leader later operated nearby. Test swapped actor/location/date against real locators. No forced hero-villain motive without evidence. |
+| History 1858 proclamation | What changed by statute versus proclamation, and how did policy differ from practice? | Compare source wording and chronology. A proclamation statement rendered as a provision enacted by the Act fails. Distinguish promise from measured historical outcome; reviewer needs actual primary/secondary locators, not just section labels. |
+| Language active/passive | Can this sentence be transformed while preserving meaning, tense, modality and responsibility? | `The Commissioner issued the order` -> `The order was issued by the Commissioner` is an authored case. Change to `may issue`: a `was issued` output fails modality/time preservation. An intransitive sentence such as `The officer arrived` should not receive a forced direct-object passive. No image required unless it teaches a real distinction. |
+| Language precis | Which propositions/qualifiers does the supplied passage require preserving? | Authored fixture: `Only eligible applicants may appeal within thirty days.` A summary `Applicants must appeal` fails eligibility, permission and time preservation. Use source-passage meaning, not one-third length alone, as the primary quality criterion; follow actual task instructions if a limit exists. Finish the cut qualifier discussion. |
+
+These sample cases are bounded validation guidance, not verified teaching content ready for publication. Multi-subject scope does not authorize duplicating Polity's legal schema or exam assumptions into every subject. Cline repairs within its actual source paths; subject owners resolve substantive uncertainty and reviewers certify only their competence/scope.
+
+## Implementor 1: inquiry-to-explanation closure
+
+For the chapter actually assigned, inspect `01-CHAPTER-COGNITIVE-ROUTES.md` alongside the authoritative source packet. Generate the missing prerequisite/source/representation questions from that task; do not copy the whole table into the lesson. Return an answer that changes a real passage, media decision or assessment. If no authorized master write path is assigned, provide a role-owned proposed patch/record rather than editing another owner's master.
+
+For chapter 12 if assigned: correct the actual master/packet expression; show full denominator and rounding. Supply synthetic boundary cases and separately source any real election inputs. For chapter 22/18 if assigned: reconcile the scope promised by the title with actual covered outcomes before calling the chapter complete. For exam-lab chapters: require the particular official paper instructions before imposing word limits or declaring historical patterns.
+
+## Independent validation and return record
+
+Each squad returns exact base/fix SHA, paths, source identity/edition/locators, actual questions/answers, changed artifacts, command/manual observations, failed cases, limitations and reviewer requested. Store real attempts and conversations if any; do not invent a conversation by writing expected replies.
+
+Researcher 2 reviews whether explanations are supported and understandable and whether derived tests catch the original defect. A separate competent reviewer must assess claims outside Researcher 2's checked evidence. The same author adopting a second role is not independent review. No universal percentage or word count is a release gate.
+
+Actual execution in this handoff: structural/hash/coverage checks and synthetic calculation regression only, with results in `evidence/handoff-checks.json`. K1-K6, corrected-sample content tests, browser/print checks, real provider/image generation, actual learner transfer and full app regression remain NOT RUN here. No live squad dispatch has occurred through a tool; this is a durable Git handoff for the orchestrator and role owners.

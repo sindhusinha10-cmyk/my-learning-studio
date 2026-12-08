@@ -1,0 +1,64 @@
+{
+  "producer": "Researcher2",
+  "blueprint_input": "ec2fd7118b0feb5152a5db6dbd7390b5ed2c0a9c",
+  "producer_parent_commit": "dcfa8e8bcfcf107e96e36ac16b82056a4d01d94f",
+  "status": "SUPERSEDED_FOR_PEDAGOGY_AND_PHASE_CONTROL_BY_OWNER_QUESTION_ENGINE_CORRECTION",
+  "recommended_flagship": "Modern History proposed28",
+  "roadmap_rows": 28,
+  "phase_contracts_per_row": 16,
+  "automated_tests": {
+    "methods": 6,
+    "result": "PASS",
+    "independent_acceptance": false
+  },
+  "not_run": [
+    "External model/subagent scheduling",
+    "Measured tokenizer integration",
+    "New full-book chapter production",
+    "Webapp build/browser/offline/print proof",
+    "Editorial approval"
+  ],
+  "files": [
+    {
+      "path": "JOB-RECORD-TEMPLATE.json",
+      "sha256": "f3db9ff2b5b95653c0b7df7329ad4ec4a4806c280d21e1f2bdb70e710cd6d02f"
+    },
+    {
+      "path": "MODERN-HISTORY-28-ROADMAP.json",
+      "sha256": "d43013a98cac22e0ede3365d891762c9ece658163e19ea1d9d3ed4ef66f56aba"
+    },
+    {
+      "path": "MODERN-HISTORY-28-ROADMAP.md",
+      "sha256": "268549397aaa91965aaa5568134e9609dfd0fd2ec7ba3342e46e150ec42cf9cf"
+    },
+    {
+      "path": "OPERATING-DESIGN.md",
+      "sha256": "d696b7f92552f12876250895ef9d78c72a3b1d59b655c1374f8f83ff2dcb7535"
+    },
+    {
+      "path": "PEDAGOGY-ASSET-TEMPLATE.json",
+      "sha256": "734ae12872f6dee031b2a5b4bae0beb33bec65de07d1c6c45e2765fcaddc93a7"
+    },
+    {
+      "path": "PRODUCER-TESTS.txt",
+      "sha256": "a81fb77c3e8d3f9abb6be4150fc136740a111deedd03bb053923cc880052daca"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4229a6f2d0368d746dd95208e4892a73f795e5b709c880b42c57cddee24f8a7f"
+    },
+    {
+      "path": "REAL-SOURCE-METADATA-SMOKE.json",
+      "sha256": "665499de1c392c0d2e378aa9a152711f3d73cdb8ca1768ad881adcae02285fb0"
+    },
+    {
+      "path": "slice_source.py",
+      "sha256": "8e4f8de43f76a20ed7f0ef0926876868d494cceaac00ee95d75b64a23dc4ff9e"
+    },
+    {
+      "path": "test_factory.py",
+      "sha256": "346cd420d1fe3ce7e272ca726af3d3e7890ecf688be2f2e8e594e0c229b9120d"
+    }
+  ],
+  "governing_correction": "../QUESTION-ENGINE-CORRECTION.md"
+}

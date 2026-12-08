@@ -1,0 +1,26 @@
+{
+  "story_id": "R2-034-H19-BASELINE",
+  "chapter_id": "H19",
+  "expected_path": "history/book/src/19-early-nationalism-inc.html",
+  "observed_state": "READY",
+  "observed_assignee": "deepai-aniket",
+  "findings": [
+    {
+      "code": "READY_ALREADY_HAS_ASSIGNEE",
+      "detail": "Current claim requires READY and no assignee; Chief must reconcile reservation versus real claim, not blindly clear ownership."
+    },
+    {
+      "code": "DISPATCH_CHAPTER_PATH_MISMATCH",
+      "detail": {
+        "expected": "history/book/src/19-early-nationalism-inc.html",
+        "observed": [
+          "history/book/src/19-tribal-peasant-movements.html"
+        ]
+      }
+    }
+  ],
+  "disposition": "STOP_AFFECTED_DISPATCH_AND_RECONCILE",
+  "limits": "Does not understand historical scope, prove curriculum coverage, source facts, exact working bytes, real identity, required approvals or canonical claim. Human/AI actual scope review and040bytevalidatorstillrequired.",
+  "input_revision": "b48a7efbbe25412e557314036d5891f94018ee33",
+  "mail_path": "work/coordination-v1/data/mail/deepai-legion/6ddec4e68f84413bbc69405066f056a5.json"
+}

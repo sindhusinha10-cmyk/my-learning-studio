@@ -1,0 +1,68 @@
+{
+  "reference": "afc84e1e0a2ff3105570fdc28266058bf683aebf",
+  "status": "PRELIMINARY_TEXT_INSPECTION_CHANGES_REQUIRED",
+  "reviewer": "researcher2",
+  "independence": "R2 did not author the inspected factory assets; R2 did author statutory drafts used as proposed new inputs. Separate legal reviewer still required.",
+  "inputs": [
+    {
+      "cached_name": "h1858-institutional-shift.svg",
+      "sha256": "389ce29b930d65a84d7b3827c5298c22e3d22576d72c3cb6a3a31ac477fb0c74"
+    },
+    {
+      "cached_name": "h1858-institutional-shift.twin.html",
+      "sha256": "80639de84a074cce1298e5884d145c079fa753975e8622e35163a851aec35dae"
+    },
+    {
+      "cached_name": "h1858-quick-revision.html",
+      "sha256": "52b811c607a8c6ed5d34ea6dc781a3120db11627f9c645db2f57087a99772ac1"
+    },
+    {
+      "cached_name": "SPEC.md",
+      "sha256": "480f3b97c6e9defcedc9cc51b0465d1816b9223a9650226f900647b0d9d49926"
+    }
+  ],
+  "findings": [
+    {
+      "id": "053-F01",
+      "severity": "BLOCKING_DESIGN",
+      "path": "speckit/polity/article-136-slp/SPEC.md",
+      "lines": [
+        40,
+        50,
+        56,
+        66,
+        72,
+        81,
+        97
+      ],
+      "finding": "Mandates labelled Trigger/Mechanism/Outcome/Exam Trap beats, fixed word allocations and trap matrix contrary to Owner direction.",
+      "repair": "Replace mandatory structure with learner-question-driven design; preserve useful substance and qualifications."
+    },
+    {
+      "id": "053-F02",
+      "severity": "BLOCKING_RECONCILIATION",
+      "path": "subjects/history/book/h1858-quick-revision.html",
+      "lines": [
+        331,
+        353
+      ],
+      "finding": "Financial concurrence remains not established / OPEN GAP, BLOCKING; new statutory evidence has not been reconciled.",
+      "repair": "After independent statutory review, update source map and both main explanation and revision, retaining exact scope of section XLI."
+    },
+    {
+      "id": "053-F03",
+      "severity": "RECONCILIATION_REQUIRED",
+      "path": "subjects/history/assets/svg/h1858-institutional-shift.twin.html",
+      "finding": "Evidence limits and multiple rows say Act text absent and statutory composition unverified. These are honest historical draft limits but stale if presented as consolidated design.",
+      "repair": "Version together with SVG and accepted source map; do not remove uncertainty until actual source/review gaps close."
+    }
+  ],
+  "not_run": [
+    "Browser rendering",
+    "Assistive technology interaction",
+    "Actual print/PDF proof",
+    "Full source fidelity comparison",
+    "Full topic or whole book omission audit"
+  ],
+  "acceptance": "NOT_ACCEPTED"
+}

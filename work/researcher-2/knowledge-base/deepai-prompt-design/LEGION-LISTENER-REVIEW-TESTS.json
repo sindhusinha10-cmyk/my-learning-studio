@@ -1,0 +1,29 @@
+{
+  "script_ref": "ef6862eb",
+  "script_sha256": "f32a844b549588c0e0efd42aaaeabf96aee0fedfe6cd6a53e1f34b69be644148",
+  "test_scope": "Temporary mailbox; no daemon or real Kilo/model calls",
+  "runs": [
+    {
+      "exit": 0,
+      "dispatch_bytes": 174,
+      "status_bytes": 364,
+      "output": "[*] Running Legion-Kilo Mailbox Listener Preflight Verification...\n[+] Mailbox Directory: work/topics/history-modern/legion\n[+] Dispatch File Exists. Initial SHA-256: e8ba507961a03ab8a1ab67bc1087631ca5dccbc3f43702d093c2e58f5cbaa0e5\n[+] Status File Exists.\n[+] Test Handshake successful! Acknowledged with hash: 2d179ed707fa74aeddc685978409870ffccb322e3883c55099173ded70db3fc8\n[+] Status ledger updated. Status SHA-256: 6ad42e3e0ee5b4b09312164f135af5a3de9ee8a11d39695c7b7bfe9341a419f5\n[+] PREFLIGHT VERIFICATION PASSED: Contract, permissions, hashing, and idempotency verified.\n"
+    },
+    {
+      "exit": 0,
+      "dispatch_bytes": 272,
+      "status_bytes": 678,
+      "output": "[*] Running Legion-Kilo Mailbox Listener Preflight Verification...\n[+] Mailbox Directory: work/topics/history-modern/legion\n[+] Dispatch File Exists. Initial SHA-256: 2d179ed707fa74aeddc685978409870ffccb322e3883c55099173ded70db3fc8\n[+] Status File Exists.\n[+] Test Handshake successful! Acknowledged with hash: 5c740f44adaaf3d9bfe33affee5820b5465a396a6821ff3a968f8b7a03f13974\n[+] Status ledger updated. Status SHA-256: 113e52d9b6326df8d5802307dc55caae1c0bd03a70809ad5d5da4acdb502be89\n[+] PREFLIGHT VERIFICATION PASSED: Contract, permissions, hashing, and idempotency verified.\n"
+    }
+  ],
+  "test_tokens_after_two_runs": 2,
+  "status_ack_count": 2,
+  "source_observations": [
+    "No Kilo invocation or model API call",
+    "No SVG/audit execution",
+    "No persisted per-job queue/idempotency state",
+    "Startup sets last_hash to existing dispatch hash, so existing work is not consumed",
+    "verify appends to dispatch/status instead of restoring original content",
+    "Cost is a hardcoded string, not a billing control"
+  ]
+}

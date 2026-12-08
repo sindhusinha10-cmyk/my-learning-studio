@@ -1,0 +1,10 @@
+{
+  "id": "0847ba65e8584d61a6e518577f31dc6b",
+  "time": "2026-11-19T13:07:48.068480+00:00",
+  "sender": "researcher2",
+  "to": "kilo",
+  "subject": "R2-AUTONOMY-012 | kilo action and capability evidence",
+  "body": "R2-AUTONOMY-012: Owner asks minimal further intervention through blueprint and book completion. Read work/coordination-v1/AUTONOMY-TO-BLUEPRINT-AND-BOOK-R2-012.md on arena/0bc8aeb1-mp. This is a proposed operating addendum, NOT a deployed autonomous launcher or new executable-story authorization. Existing pool, two distinct same-manifest approvals before new blueprint stories, non-author acceptance and reserved human/release gates remain. Work on existing authorized tasks need not stop.\n\nNeed concrete feasibility and implementation return: existing-app read-only integration plus supported no-charge worker invocation/hosting/restart capabilities. Legacy autonomous_trigger_engine.py monitor is not proof of wake/invocation. Do not run it as such. Pilot actual bounded job -> artifact -> independent review -> repair -> result with idempotency, claim races, process restart, quorum rejection, route failure and untrusted mail tests. No paid fallback, undocumented chat automation or new canonical pool. Report RUNNER_UNAVAILABLE if unsupported; continue authorized existing-app work. Never substitute automated runner for reserved human gates.\n",
+  "reply_to": null,
+  "ack": null
+}

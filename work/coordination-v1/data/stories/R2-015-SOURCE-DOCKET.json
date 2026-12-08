@@ -1,0 +1,12 @@
+{
+  "id": "R2-015-SOURCE-DOCKET",
+  "title": "Resolve H17 S4/S5 open source-row dossier",
+  "requester": "researcher2",
+  "description": "# Resolve H17 S4/S5 open source-row dossier\n\nStatus: PROPOSED_ONLY. Feature: F-EVIDENCE. Intended eligible owner: Chief-coordinated source researcher; R2 authorized source-audit lane, no execution claim; actual claimant NOT_CONFIRMED.\n\nTriage20UNSUPPORTED+11CONFLICT from pinned claim map. Source identity/edition/page and inspected extracts; external unavailable stays open. Repository-ledger repetition is not proof. Link US07, no duplicate whole-source audit or guessed fact resolution.\n\nDependencies: Chief scoped identity/ownership confirmation; exact frozen input; required independent peer and two distinct eligible same-package approvals before blueprint-derived execution/readiness. No author self-acceptance or invented children.\nOutput: unique owned report/artifact path with input/output hashes, source/access scope, test evidence/NOT_RUN, dispositions, next safe step and mail Chief/R2. Acceptance requires actual qualified non-author review; technical checks alone do not clear content. Existing approved tasks can continue independently.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

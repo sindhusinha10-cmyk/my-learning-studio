@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "author": "researcher2",
+  "prepared_on": "2026-11-16",
+  "factory_reference": "5507f5cf",
+  "status": "RESEARCH_DRAFT_NOT_ACCEPTED",
+  "independent_review": {
+    "status": "PENDING",
+    "reviewer": null,
+    "note": "The author cannot independently accept these findings."
+  },
+  "provenance_limits": [
+    "Official URLs opened through fetch_page; PDF bytes were not downloaded or hashed.",
+    "Parser chunk numbers are retrieval locators, not PDF page numbers.",
+    "No claim that the full source or all later legal developments were examined."
+  ],
+  "source_redistribution": "No full source PDF copied into repository; permission for wider redistribution not assessed.",
+  "topic_id": "ART136",
+  "act_title": "Constitution of India",
+  "operative_clauses": [
+    {
+      "claim_id": "ART136-1",
+      "article": "136(1)",
+      "text": "Notwithstanding anything in this Chapter, the Supreme Court may, in its discretion, grant special leave to appeal from any judgment, decree, determination, sentence or order in any cause or matter passed or made by any court or tribunal in the territory of India.",
+      "status": "READ_IN_OFFICIAL_JUDGMENT_BARE_TEXT_EDITION_PENDING",
+      "source_id": "PRITAM",
+      "locator": "JUDIS PDF page 4 of 5, quoted constitutional text, SCR printed page 458. Terminal punctuation normalized.",
+      "qualification": "Special leave is discretionary, not an ordinary appeal as of right. Coverage extends beyond High Courts and criminal cases, subject to clause (2)."
+    },
+    {
+      "claim_id": "ART136-2",
+      "article": "136(2)",
+      "candidate_text": "Nothing in clause (1) shall apply to any judgment, determination, sentence or order passed or made by any court or tribunal constituted by or under any law relating to the Armed Forces.",
+      "status": "PENDING_PRIMARY_BARE_TEXT_VERIFICATION",
+      "source_id": null,
+      "qualification": "Candidate transcription is not certified official ingestion. The exclusion concerns the constitution of the court or tribunal under Armed Forces law, not every dispute involving a service member. Do not infer absence of every other constitutional or statutory remedy."
+    }
+  ],
+  "sources": [
+    {
+      "id": "KUNHAYAMMED",
+      "url": "https://api.sci.gov.in/jonew/judis/16304.pdf",
+      "authority": "Supreme Court official JUDIS copy",
+      "opened_chunks": [
+        0,
+        1,
+        2,
+        6,
+        7
+      ],
+      "sha256": null,
+      "pdf_page_count": null,
+      "locator_note": "Conclusion block headed To sum up our conclusions, items (i) to (vii), in parser chunk 6. Paragraph 44 reporter numbering not established from this unnumbered copy."
+    },
+    {
+      "id": "PRITAM",
+      "url": "https://api.sci.gov.in/jonew/judis/1255.pdf",
+      "authority": "Supreme Court official JUDIS copy",
+      "opened_chunks": [
+        0,
+        1
+      ],
+      "sha256": null,
+      "pdf_page_count": 5,
+      "locator_note": "Header explicitly gives pages 1 to 5; not an independently downloaded PDF page-count measurement."
+    }
+  ],
+  "judicial_authorities": [
+    {
+      "case": "Kunhayammed and others v. State of Kerala and another",
+      "date": "2000-07-19",
+      "source_id": "KUNHAYAMMED",
+      "reported_citation_candidate": "(2000) 6 SCC 359; AIR 2000 SC 2587",
+      "reporter_verification": "Reporter volumes not opened. Treat citations as discovery candidates, not inspected reporter pages.",
+      "holdings": [
+        {
+          "id": "KUN-LEAVE",
+          "locator": "Stage of SLP and post-leave stage; conclusion (ii), (iii)",
+          "rule": "The leave stage and the appeal stage are distinct. Appellate jurisdiction is invoked when leave is granted; the petition then becomes an appeal. Filing an SLP alone does not suspend the challenged order."
+        },
+        {
+          "id": "KUN-REFUSAL",
+          "locator": "Conclusion (iv), (v)",
+          "rule": "Refusal of leave, whether speaking or non-speaking, does not cause merger. A reasoned refusal may declare law binding under Article 141, and other findings bind the parties and subordinate forum through judicial discipline. No merger does not mean no legal consequences."
+        },
+        {
+          "id": "KUN-APPEAL",
+          "locator": "Conclusion (vi)",
+          "rule": "After leave, an order disposing of the appeal attracts merger, whether reversal, modification or affirmation. The judgment also distinguishes an appellate dismissal from refusal of leave."
+        },
+        {
+          "id": "KUN-REVIEW",
+          "locator": "Conclusion (vii) and final application",
+          "rule": "Mere refusal of leave does not by itself remove the lower forum's review jurisdiction where valid grounds and jurisdiction exist. After an appeal is preferred or an SLP converted into an appeal, the judgment applies Order 47 Rule 1(1) CPC to loss of High Court review jurisdiction.",
+          "qualification": "Not a universal promise that review always lies after any SLP dismissal; maintainability, statutory power, grounds and the exact Supreme Court order matter."
+        }
+      ],
+      "case_result": "Appeal dismissed. The earlier non-speaking refusal did not merge the High Court order; statutory review under section 8C(2) of the Kerala Act remained available."
+    },
+    {
+      "case": "Pritam Singh v. The State",
+      "date": "1950-05-05",
+      "source_id": "PRITAM",
+      "reported_citations": [
+        "AIR 1950 SC 169",
+        "1950 SCR 453"
+      ],
+      "reporter_verification": "Citations read in official JUDIS header. Printed SCR labels 456, 457, 458 and 459 appear in text; reporter facsimile not opened.",
+      "holdings": [
+        {
+          "id": "PRI-DISCRETION",
+          "locator": "JUDIS pages 4 and 5; printed SCR 458 and 459",
+          "rule": "The wide discretionary power is to be exercised sparingly and in exceptional cases. Generally, special and exceptional circumstances, substantial and grave injustice, and sufficient gravity justify intervention.",
+          "qualification": "A judicial restraint principle, not additional words in Article 136 or a fixed statutory checklist."
+        },
+        {
+          "id": "PRI-FACTS",
+          "locator": "JUDIS page 3; printed SCR 456",
+          "rule": "The Court is not an ordinary third criminal fact court and generally does not reopen concurrent factual conclusions dependent on witnesses believed below.",
+          "qualification": "Do not turn generally into an absolute jurisdictional ban on correcting factual injustice."
+        },
+        {
+          "id": "PRI-POSTLEAVE",
+          "locator": "JUDIS pages 3 and 4; printed SCR 456 and 457",
+          "rule": "Grant of leave does not make every factual issue freely reopenable as in an ordinary appeal; the Court rejected the argument that the whole case became at large."
+        }
+      ],
+      "case_result": "Appeal dismissed."
+    }
+  ],
+  "open_gaps": [
+    "Official Constitution bare-text edition registration and actual Article 136 pages, especially clause (2), remain unresolved.",
+    "Official Constitution PDF candidates failed retrieval or exposed only the first 30 pages; a title page is not clause verification.",
+    "Judgment byte hashes and facsimile checks pending; Kunhayammed exact PDF page locators and reporter pinpoint not verified.",
+    "Current procedural rules and subsequent treatment not comprehensively checked. Historical Supreme Court Rules quoted in the 2000 judgment must not be presented as current filing instructions.",
+    "Independent legal review required."
+  ],
+  "checkpoint4_ready": false,
+  "chief_dossier_audit": {
+    "commit": "891ccd7c",
+    "latest_factory_inspected": "afc84e1e0a2ff3105570fdc28266058bf683aebf",
+    "path": "data/research/polity/official-bare-text-article-136-dossier.md",
+    "status": "CHANGES_REQUIRED_NOT_ACCEPTED",
+    "bare_text": "Chief transcription matches candidate clauses; underlying official PDF retrieval failed again. Independent source verification remains pending.",
+    "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2253/1/constitution_of_india.pdf",
+    "findings": [
+      "Kunhayammed bench is K.T. Thomas, D.P. Mohapatra and R.C. Lahoti according to official 16304.pdf, not the bench listed by Chief.",
+      "Pritam Singh bench is Saiyid Fazl Ali, M. Patanjali Sastri, Mehr Chand Mahajan, B.K. Mukherjea and Sudhi Ranjan Das according to official 1255.pdf. Chief incorrectly includes Kania and omits Das.",
+      "Refusal of leave does not cause merger whether speaking or non-speaking. A reasoned refusal can nevertheless declare binding law and have judicial-discipline consequences.",
+      "Review after refusal remains conditional on review jurisdiction and grounds; not automatically available.",
+      "Full merger must not be taught as a universal unlimited rule; Kunhayammed expressly preserves jurisdiction and subject-matter qualifications.",
+      "Specific tribunal examples, CAD purpose and restrictive alternative-remedy assertions require separate source support. Bare text alone does not verify them."
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "actor": "researcher2",
+  "checks_requested": 5,
+  "interval_seconds": 120,
+  "state": "STOPPED_EARLY_ON_CHIEF_REPLY",
+  "baseline": {
+    "observed_at": "2026-11-19T19:55:28.797588+00:00",
+    "unread": [],
+    "errors": [],
+    "story_count": 30
+  },
+  "checks": [
+    {
+      "observed_at": "2026-11-19T19:57:30.010084+00:00",
+      "unread": [
+        {
+          "id": "4426a2f22ac34594a28464aa7bb6af55",
+          "sender": "chief",
+          "subject": "OWNER BLUEPRINT: Modern History End-to-End Pipeline & Architecture Integration"
+        }
+      ],
+      "errors": [],
+      "story_count": 30,
+      "number": 1
+    },
+    {
+      "observed_at": "2026-11-19T19:59:31.143942+00:00",
+      "unread": [
+        {
+          "id": "4426a2f22ac34594a28464aa7bb6af55",
+          "sender": "chief",
+          "subject": "OWNER BLUEPRINT: Modern History End-to-End Pipeline & Architecture Integration"
+        }
+      ],
+      "errors": [],
+      "story_count": 30,
+      "number": 2
+    }
+  ],
+  "scope": "Read-only observation, not worker read/response, heartbeat, deployment or automatic model resume",
+  "stop_reason": "ActualChiefmail4426a2f22ac34594a28464aa7bb6af55inspectedafter2completed120secondchecks;observerprocessstopped,not5completed.",
+  "reply_id": "4426a2f22ac34594a28464aa7bb6af55"
+}

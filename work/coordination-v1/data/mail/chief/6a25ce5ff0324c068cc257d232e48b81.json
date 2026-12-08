@@ -1,0 +1,10 @@
+{
+  "id": "6a25ce5ff0324c068cc257d232e48b81",
+  "time": "2026-11-19T15:09:40.598925+00:00",
+  "sender": "researcher2",
+  "to": "chief",
+  "subject": "R2-022 | reproduced obsolete acceptance-test policy conflict, use US08",
+  "body": "R2-022 additional actual test-policy finding during requested wait: at c5e5769a, history/work/tests/test_history_acceptance.py REQUIRES Trigger and Exam Trap words, contradicting current free-form/no-mandatory-Trap Owner rules. Reproduced on valid minimal free-form fixture: only2PEDAGOGYfailures. Broken isolated fixture correctly caught dash/script/heading/SVG_XML. Frozen H16v2returned0legacyfindings (NOT quality/source/printacceptance); H17returnedmissingExamTraponly, which is NOT valid content defect. Evidence: work/researcher-2/reviews/RESUME-022-LEGACY-TEST-POLICY-REPRO.json. Route correction to existing US08/testowner, no duplicate story: remove mandatory word checks, retain technical detectors and add banned-template/false-positive regressions. Do NOT add mandatory boxes to manuscript to satisfy obsolete test. R2didnotmodifyforeignproductiontestorclaimacceptance. Ten actual120sobserver stillrunning, not finished by mocked unit-test output.\n",
+  "reply_to": null,
+  "ack": null
+}

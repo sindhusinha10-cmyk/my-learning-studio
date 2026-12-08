@@ -1,0 +1,1010 @@
+{
+  "version": 1,
+  "status": "PROPOSED_STORY_RECIPES_NOT_CANONICAL_EXECUTION_TASKS",
+  "canonical_pool": "work/coordination-v1/data/stories",
+  "recipe_count": 32,
+  "recipes": [
+    {
+      "id": "TOPIC-BASELINE",
+      "group": "CONTENT",
+      "title": "Freeze topic scope, ownership and actual gaps",
+      "user_story": "As a learner or responsible reviewer, I want freeze topic scope, ownership and actual gaps so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "New topic or changed syllabus/input/ownership lacks a valid baseline",
+      "scope": "Resolve chapter/topic/subtopic/stable block IDs, actual approved learning question, prerequisites and existing sources/blueprints/writers/reviews. H19 INC is not H22 tribal. Map21existingphase receipts separately.",
+      "prerequisite_recipes": [],
+      "positive_acceptance": [
+        "Actual input commit/path/hash and scoped KEEP/REPAIR/OPEN/NOT_APPLICABLE gap decisions",
+        "Existing matching stories and owner/reviewer conflicts reconciled"
+      ],
+      "negative_acceptance": [
+        "Wrong chapter/path/hash or unknown authority stops affected writes",
+        "Heading/file presence cannot certify syllabus completeness"
+      ],
+      "required_outputs": [
+        "topic input packet",
+        "gap and reuse matrix",
+        "next eligible scope"
+      ],
+      "reviewer_lane": "Non-author curriculum and scope reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "SOURCE-COMPARE",
+      "group": "CONTENT",
+      "title": "Compare relevant books with current topic claims",
+      "user_story": "As a learner or responsible reviewer, I want compare relevant books with current topic claims so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Required claim or source/topic cell unread/unverified",
+      "scope": "Read relevant versioned bounded source spans; compare prose, answers, figures/twins. Track source hash/edition/PDF and printed locators, scope, rights, uncertainty and cursor. Keep wholePDFoutsidecontext.",
+      "prerequisite_recipes": [
+        "TOPIC-BASELINE"
+      ],
+      "positive_acceptance": [
+        "SUPPORTED_PRESENT links actual current block and source",
+        "Missing relevant facts produce staged deltas with teaching purpose and insertion point"
+      ],
+      "negative_acceptance": [
+        "Search/inventory alone cannot count full read",
+        "SUPPORTED_REPO never equals independent underlying source verification"
+      ],
+      "required_outputs": [
+        "source-topic cells in existing ledger",
+        "proposed deltas",
+        "read checkpoint"
+      ],
+      "reviewer_lane": "Actual different source specialist",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "SOURCE-RESOLVE",
+      "group": "CONTENT",
+      "title": "Resolve conflicting, partial and unsupported claims",
+      "user_story": "As a learner or responsible reviewer, I want resolve conflicting, partial and unsupported claims so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Actual unresolved source conflicts or unsupported essential claims",
+      "scope": "Trace original provenance, distinguish factual disagreement from framing, separate compound claims and use legitimate additional sources with bias/rights checks.",
+      "prerequisite_recipes": [
+        "SOURCE-COMPARE"
+      ],
+      "positive_acceptance": [
+        "Both sides locators and reasoned qualified disposition preserved",
+        "Essential unresolved facts visibly block affected acceptance"
+      ],
+      "negative_acceptance": [
+        "Not-found is not proven false or absent everywhere",
+        "Copied manuscripts or majority vote cannot establish independent truth"
+      ],
+      "required_outputs": [
+        "claim-resolution report",
+        "source extracts refs",
+        "affected downstream blocks"
+      ],
+      "reviewer_lane": "Non-author qualified source critic",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "BLUEPRINT",
+      "group": "CONTENT",
+      "title": "Approve the topic explanation and evidence blueprint",
+      "user_story": "As a learner or responsible reviewer, I want approve the topic explanation and evidence blueprint so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "New or materially changed content structure requires approved direction",
+      "scope": "Plan learner questions, prerequisites, sequence, claim/source coverage, useful visuals and practice; reuse accepted design. Keep author recusal and two eligible same-package blueprint approvals plus independent audit where required.",
+      "prerequisite_recipes": [
+        "TOPIC-BASELINE",
+        "SOURCE-COMPARE"
+      ],
+      "positive_acceptance": [
+        "Exact package hash with real challenge/dispositions and required approval receipts",
+        "Unknowns and non-goals explicit"
+      ],
+      "negative_acceptance": [
+        "Shared aliases/author-child personas do not count as independent approvals",
+        "Receipt or proposed plan cannot grant execution readiness"
+      ],
+      "required_outputs": [
+        "topic blueprint",
+        "traceability",
+        "approval and audit refs"
+      ],
+      "reviewer_lane": "Actual independent curriculum/source peers and eligible approval authorities",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEACH",
+      "group": "CONTENT",
+      "title": "Write or repair the source-backed topic explanation",
+      "user_story": "As a learner or responsible reviewer, I want write or repair the source-backed topic explanation so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Approved gap needs actual learner-facing change",
+      "scope": "One legitimate writer implements only approved current scope. Explain terms, causes, sequence and consequences, preserve relevant context and qualify uncertainty; no repair narration.",
+      "prerequisite_recipes": [
+        "BLUEPRINT"
+      ],
+      "positive_acceptance": [
+        "Current prose answers learner question using approved evidence and explicit prerequisites",
+        "Changed claims update matching tables/timelines/answers/twins"
+      ],
+      "negative_acceptance": [
+        "No fabricated history/quotes or bulk copied book prose",
+        "No arbitrary word bands or forced ExamTrap/Trigger boxes"
+      ],
+      "required_outputs": [
+        "owned staged manuscript patch",
+        "claim-to-block delta map"
+      ],
+      "reviewer_lane": "Different teaching and factual reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "PRACTICE",
+      "group": "CONTENT",
+      "title": "Create or repair explanatory questions and solutions",
+      "user_story": "As a learner or responsible reviewer, I want create or repair explanatory questions and solutions so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Learning goal lacks appropriate practice or existing answers changed",
+      "scope": "Write useful retrieval/application/comparison and reasoned answers from approved content. Verify official exam/PYQ assertions separately or label practice design.",
+      "prerequisite_recipes": [
+        "BLUEPRINT"
+      ],
+      "positive_acceptance": [
+        "Answers explain reasoning and prerequisites, map to supported claims",
+        "Actual questions align to declared learner goal"
+      ],
+      "negative_acceptance": [
+        "No invented official PYQ/marks/word limit claims",
+        "No fixed answer quota or unsupported information added by solutions"
+      ],
+      "required_outputs": [
+        "question and answer delta",
+        "source/objective map"
+      ],
+      "reviewer_lane": "Non-author subject and teaching reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "ASSEMBLE",
+      "group": "CONTENT",
+      "title": "Integrate accepted topic prose, visuals and practice",
+      "user_story": "As a learner or responsible reviewer, I want integrate accepted topic prose, visuals and practice so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Accepted outputs need real integration into current chapter/Studio",
+      "scope": "Integrate only permitted revisions through actual owner, stable IDs, citations outside learner repair narration, persistent notes/history and links. Revalidate exact current inputs.",
+      "prerequisite_recipes": [
+        "TEACH"
+      ],
+      "positive_acceptance": [
+        "Served/staged/canonical selection and asset manifest explicit",
+        "Reload and navigation reach actual current bytes"
+      ],
+      "negative_acceptance": [
+        "Stale revisions cannot overwrite accepted blocks",
+        "Unreviewed generated image cannot enter accepted assembly"
+      ],
+      "required_outputs": [
+        "topic integration manifest",
+        "actual diff",
+        "affected-route list"
+      ],
+      "reviewer_lane": "Different integration/technical reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TOPIC-EXIT",
+      "group": "CONTENT",
+      "title": "Close the topic using current independent evidence",
+      "user_story": "As a learner or responsible reviewer, I want close the topic using current independent evidence so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Topic has a candidate for acceptance, not just a baseline",
+      "scope": "Aggregate actual required source/coverage/teaching/visual/technical/accessibility/print/human evidence at correct scope; inherit valid matching receipts only. Reopen changed dependent artifacts.",
+      "prerequisite_recipes": [
+        "ASSEMBLE"
+      ],
+      "positive_acceptance": [
+        "Each applicable gate has real current-byte receipt or explicit blocker",
+        "Next topic/source cursor and chapter exit linkage recorded"
+      ],
+      "negative_acceptance": [
+        "File presence/tests/ACKs cannot mark complete",
+        "Essential NOT_RUN cannot be silently waived as PASS"
+      ],
+      "required_outputs": [
+        "topic exit ledger",
+        "review dispositions",
+        "chapter handover"
+      ],
+      "reviewer_lane": "Eligible non-author reviewer; human authority where release requires",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "ENH-PREREQ",
+      "group": "ENHANCEMENT",
+      "title": "Explain missing prerequisite concepts",
+      "user_story": "As a learner or responsible reviewer, I want explain missing prerequisite concepts so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Actual learner/reviewer/source finding reveals assumed background",
+      "scope": "Add definitions and prior links at first need, with enough teacher-like explanation; keep relevant depth.",
+      "prerequisite_recipes": [
+        "BLUEPRINT"
+      ],
+      "positive_acceptance": [
+        "Reader can explain required terms before advanced inference",
+        "Accepted adjacent-topic links resolve"
+      ],
+      "negative_acceptance": [
+        "No glossary-only substitution for necessary explanation",
+        "Do not remove advanced content simply to meet length"
+      ],
+      "required_outputs": [
+        "prerequisite patch",
+        "learner-question check"
+      ],
+      "reviewer_lane": "Different teaching reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "ENH-CAUSAL",
+      "group": "ENHANCEMENT",
+      "title": "Improve causal and narrative reasoning",
+      "user_story": "As a learner or responsible reviewer, I want improve causal and narrative reasoning so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Prose asserts conclusions or overstates one cause",
+      "scope": "Explain mechanism, actors, chronology and consequences; distinguish author synthesis from source claim and necessary versus sufficient factors.",
+      "prerequisite_recipes": [
+        "BLUEPRINT"
+      ],
+      "positive_acceptance": [
+        "Reasoned argument reflects source limits and alternatives",
+        "Revised inference updates affected answers/visual twins"
+      ],
+      "negative_acceptance": [
+        "Word match to page is not causal justification",
+        "Revenue/notdrill argument cannot be accepted solely from locator tests"
+      ],
+      "required_outputs": [
+        "reasoning patch",
+        "inference/source map"
+      ],
+      "reviewer_lane": "Different subject and teaching reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "ENH-COMPARE",
+      "group": "ENHANCEMENT",
+      "title": "Add a useful comparison or connection",
+      "user_story": "As a learner or responsible reviewer, I want add a useful comparison or connection so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Actual learning question benefits from comparing cases",
+      "scope": "Choose evidence-backed common axes and explain differences, context and limits; avoid false equivalence.",
+      "prerequisite_recipes": [
+        "BLUEPRINT"
+      ],
+      "positive_acceptance": [
+        "Each compared cell has appropriate source support",
+        "Learner can use comparison to answer declared question"
+      ],
+      "negative_acceptance": [
+        "No forced table or decorative cross-era analogy",
+        "Fictional examples clearly labeled, not historical evidence"
+      ],
+      "required_outputs": [
+        "comparison patch or visual brief",
+        "evidence matrix"
+      ],
+      "reviewer_lane": "Different subject reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "ENH-REVISION",
+      "group": "ENHANCEMENT",
+      "title": "Improve revision and retrieval support",
+      "user_story": "As a learner or responsible reviewer, I want improve revision and retrieval support so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Actual revision/learner feedback identifies navigation or recall gaps",
+      "scope": "Build meaningful summaries, chronology, term links or retrieval prompts without deleting full explanations or imposing standard boxes.",
+      "prerequisite_recipes": [
+        "BLUEPRINT"
+      ],
+      "positive_acceptance": [
+        "Revision aid agrees with current prose/figures/answers",
+        "Full explanation remains accessible"
+      ],
+      "negative_acceptance": [
+        "No oversimplified false certainty",
+        "No invented trigger quota or compulsory formula"
+      ],
+      "required_outputs": [
+        "revision aid",
+        "consistency check"
+      ],
+      "reviewer_lane": "Different teaching reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "ENH-OWNER",
+      "group": "ENHANCEMENT",
+      "title": "Implement scoped Owner or peer feedback safely",
+      "user_story": "As a learner or responsible reviewer, I want implement scoped owner or peer feedback safely so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Actual block/revision feedback is accepted for action",
+      "scope": "Distinguish preference from factual claim; confirm intended change, compare alternatives, preserve comments/history and route real task through existing outbox/pool.",
+      "prerequisite_recipes": [
+        "TOPIC-BASELINE"
+      ],
+      "positive_acceptance": [
+        "FeedbackID/current block revision/actual owner and accepted diff linked",
+        "Stale/concurrent note reconciled without lost history"
+      ],
+      "negative_acceptance": [
+        "Suggestion is not authority to bypass blueprint/source gates",
+        "AI-enhanced note cannot silently replace Owner original"
+      ],
+      "required_outputs": [
+        "feedback disposition",
+        "scoped task/diff",
+        "history refs"
+      ],
+      "reviewer_lane": "Different affected subject/technical reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "ENH-LANGUAGE",
+      "group": "ENHANCEMENT",
+      "title": "Improve clarity, terminology and inclusive readability",
+      "user_story": "As a learner or responsible reviewer, I want improve clarity, terminology and inclusive readability so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Actual comprehension/terminology problem is found",
+      "scope": "Repair ambiguous sentences, terminology, transitions and unnecessary repetition; preserve historical nuance and evidence. Translation only within specifically authorized scope.",
+      "prerequisite_recipes": [
+        "BLUEPRINT"
+      ],
+      "positive_acceptance": [
+        "Meaning/source qualification unchanged or explicitly re-reviewed",
+        "Terms consistent across chapter and accessible text"
+      ],
+      "negative_acceptance": [
+        "Style polishing cannot silently change dates/claims",
+        "No blanket shortening or homogenized teaching voice"
+      ],
+      "required_outputs": [
+        "editorial patch",
+        "semantic change log"
+      ],
+      "reviewer_lane": "Different language/teaching reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "VISUAL-SELECT",
+      "group": "VISUAL",
+      "title": "Choose whether a topic needs a visual and which medium",
+      "user_story": "As a learner or responsible reviewer, I want choose whether a topic needs a visual and which medium so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Actual learner task or coverage finding may benefit from a visual",
+      "scope": "Inspect existing accepted assets first; decide REUSE/REPAIR/SVG_OR_MAP/GENERATED_IMAGE/OMIT with evidence and teaching rationale. A precise explanatory SVG may be better than generated art.",
+      "prerequisite_recipes": [
+        "BLUEPRINT"
+      ],
+      "positive_acceptance": [
+        "Decision tied to learning goal and actual placement/block hash",
+        "Existing assets, rights and source uncertainty assessed"
+      ],
+      "negative_acceptance": [
+        "No image quota or decoration-only generation",
+        "Do not regenerate useful existing assets blindly"
+      ],
+      "required_outputs": [
+        "visual decision card",
+        "placement and source map"
+      ],
+      "reviewer_lane": "Different teaching/visual reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "IMAGE-PROMPT",
+      "group": "VISUAL",
+      "title": "Write a complete source-grounded image prompt brief",
+      "user_story": "As a learner or responsible reviewer, I want write a complete source-grounded image prompt brief so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "VISUAL-SELECT chooses a supported generated illustration",
+      "scope": "Complete all13existingimage_brief fields; self-contained positive/negative prompt, facts/uncertainties, truthful generated label, references/rights, caption, equivalent text, output and independent review. Draft only until gates clear.",
+      "prerequisite_recipes": [
+        "VISUAL-SELECT"
+      ],
+      "positive_acceptance": [
+        "Actual inspected sources and exact placement/hash constrain every historical detail",
+        "Comprehensive prompt/exclusions/caption/accessibility plan can be reviewed without hidden chat context"
+      ],
+      "negative_acceptance": [
+        "Missing references/rights/uncertainty remains BLOCKED not invented",
+        "Prompt cannot fabricate portraits, flags, clothing or archaeological certainty"
+      ],
+      "required_outputs": [
+        "versioned complete brief",
+        "self-contained prompt",
+        "source-detail matrix"
+      ],
+      "reviewer_lane": "Different subject and visual-design reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "PROMPT-REVIEW",
+      "group": "VISUAL",
+      "title": "Independently review the image prompt before generation",
+      "user_story": "As a learner or responsible reviewer, I want independently review the image prompt before generation so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "A complete image brief is proposed for actual production",
+      "scope": "Challenge factual constraints, pedagogical value, rights, reference disclosure, uncertainty, output and generated-versus-archival framing; Chief authorizes actual free capable generation lane.",
+      "prerequisite_recipes": [
+        "IMAGE-PROMPT"
+      ],
+      "positive_acceptance": [
+        "Different eligible reviewer returns exact brief hash and finding dispositions",
+        "Required image generation authorization and actual generator capability recorded"
+      ],
+      "negative_acceptance": [
+        "Prompt author cannot selfaccept brief",
+        "Complete JSON is not factual/design approval"
+      ],
+      "required_outputs": [
+        "brief verdict",
+        "authorization/capability refs"
+      ],
+      "reviewer_lane": "Non-author factual/design critic plus actual image authority",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "IMAGE-PRODUCE",
+      "group": "VISUAL",
+      "title": "Produce the authorized image with traceable prompt revision",
+      "user_story": "As a learner or responsible reviewer, I want produce the authorized image with traceable prompt revision so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Reviewed brief and actual authorized generator available",
+      "scope": "Use existing kind=image lane with current image_brief and generation_authorization; existing policy reserves image claim to Auditor3 unless separately reviewed migration. Respect native tool options/selection and verified free limits.",
+      "prerequisite_recipes": [
+        "PROMPT-REVIEW"
+      ],
+      "positive_acceptance": [
+        "Actual output/hash/tool receipt and exact prompt version recorded",
+        "Caption/accessibility/rights packet accompanies candidate"
+      ],
+      "negative_acceptance": [
+        "No fake generated file/tool run or paid fallback",
+        "Author/generator cannot award independent acceptance"
+      ],
+      "required_outputs": [
+        "candidate image",
+        "prompt and tool record",
+        "caption/equivalent text"
+      ],
+      "reviewer_lane": "Different factual/visual reviewer; generator not reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "VISUAL-INTEGRATE",
+      "group": "VISUAL",
+      "title": "Place accepted visual with accessible text and consistent claims",
+      "user_story": "As a learner or responsible reviewer, I want place accepted visual with accessible text and consistent claims so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "A generated/SVG/map asset is independently accepted",
+      "scope": "Use real placement, responsive/print behavior, caption/provenance, meaningful alt and full equivalent; reconcile prose/diagram/timeline/answer twins together. SVG/map bypass generation-specific nodes but not source/visual review.",
+      "prerequisite_recipes": [
+        "VISUAL-SELECT"
+      ],
+      "positive_acceptance": [
+        "Current rendered asset teaches intended relationship and matches all twins",
+        "Actual rights and independent visual acceptance linked"
+      ],
+      "negative_acceptance": [
+        "Do not treat candidate or prompt approval as output acceptance",
+        "Broken asset/label/alt/print behavior blocks affected integration"
+      ],
+      "required_outputs": [
+        "asset integration diff",
+        "asset/source manifest",
+        "render evidence"
+      ],
+      "reviewer_lane": "Different visual/technical/accessibility reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-SOURCE",
+      "group": "TESTING",
+      "title": "Verify facts, locators and source interpretations independently",
+      "user_story": "As a learner or responsible reviewer, I want verify facts, locators and source interpretations independently so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Content/answer/visual claim is new, changed or unverified",
+      "scope": "Different qualified reviewer opens actual source pages and high-impact claims plus independent sample; inspect edition/provenance/interpretation/conflicts.",
+      "prerequisite_recipes": [
+        "SOURCE-COMPARE"
+      ],
+      "positive_acceptance": [
+        "Current claim/source/byte refs, sampling rationale and actual findings",
+        "Unsupported essential facts remain blocked"
+      ],
+      "negative_acceptance": [
+        "Authored child/derived manuscript is not independent source verification",
+        "Arithmetic page offsets alone do not verify substance"
+      ],
+      "required_outputs": [
+        "source QA report",
+        "claim dispositions"
+      ],
+      "reviewer_lane": "Actual non-author source specialist",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-COVERAGE",
+      "group": "TESTING",
+      "title": "Test syllabus, topic and prerequisite coverage",
+      "user_story": "As a learner or responsible reviewer, I want test syllabus, topic and prerequisite coverage so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Topic exit or material curriculum/source change",
+      "scope": "Compare actual declared syllabus/version/questions/prerequisites/books to explanation and relevant topic boundaries; find omissions beyond existing headings.",
+      "prerequisite_recipes": [
+        "TOPIC-BASELINE",
+        "SOURCE-COMPARE"
+      ],
+      "positive_acceptance": [
+        "Coverage matrix and justified scope sufficiency decision",
+        "Each missing essential concept has blocked/repair disposition"
+      ],
+      "negative_acceptance": [
+        "Heading count or finite reading list cannot imply universal completeness",
+        "Coaching outline cannot establish official exam pattern"
+      ],
+      "required_outputs": [
+        "coverage QA matrix",
+        "scope decision"
+      ],
+      "reviewer_lane": "Different curriculum/source reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-TEACH",
+      "group": "TESTING",
+      "title": "Test explanation and question-answer usefulness",
+      "user_story": "As a learner or responsible reviewer, I want test explanation and question-answer usefulness so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "New or changed teaching/practice candidate",
+      "scope": "Review actual learner progression, terms, causality, ambiguity, worked reasoning and revision support; appropriate human learner/teacher inspection where required.",
+      "prerequisite_recipes": [
+        "TEACH"
+      ],
+      "positive_acceptance": [
+        "Declared learner questions can be answered from content",
+        "Reasoned feedback and current-byte repairs/retest"
+      ],
+      "negative_acceptance": [
+        "Readability score/word count alone not acceptance",
+        "No role-play learner persona as actual user test"
+      ],
+      "required_outputs": [
+        "teaching review",
+        "learner/teacher evidence or NOT_RUN"
+      ],
+      "reviewer_lane": "Different teaching reviewer; actual human where required",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-VISUAL",
+      "group": "TESTING",
+      "title": "Test rendered visual facts, teaching value and text twins",
+      "user_story": "As a learner or responsible reviewer, I want test rendered visual facts, teaching value and text twins so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Any new/repaired/reused visual enters changed topic",
+      "scope": "Inspect actual rendered artifact versus sources, prompt/brief, labels/scale/geography/chronology/caption/equivalent and misleading authenticity.",
+      "prerequisite_recipes": [
+        "VISUAL-SELECT"
+      ],
+      "positive_acceptance": [
+        "Different reviewer inspects final asset bytes and surrounding topic",
+        "All prose/figure/timeline/answer/equivalent surfaces agree"
+      ],
+      "negative_acceptance": [
+        "Prompt/SVG existence or contrast score alone not image acceptance",
+        "Generated detail cannot masquerade as archival evidence"
+      ],
+      "required_outputs": [
+        "visual QA verdict",
+        "actual render refs"
+      ],
+      "reviewer_lane": "Non-author subject/visual reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-UNIT",
+      "group": "TESTING",
+      "title": "Test changed code and deterministic transformations",
+      "user_story": "As a learner or responsible reviewer, I want test changed code and deterministic transformations so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Topic work changes code/parser/schema/normalizer",
+      "scope": "Test bounded helpers with positive/negative fixtures, exact identities and no vacuous always-PASS checks; preserve raw failures.",
+      "prerequisite_recipes": [
+        "TOPIC-BASELINE"
+      ],
+      "positive_acceptance": [
+        "Actual command/environment/input hashes and expected results",
+        "Mutated invalid input triggers intended failure"
+      ],
+      "negative_acceptance": [
+        "Unit tests cannot certify historical truth or browser rendering",
+        "Do not change expectations only to manufacture PASS"
+      ],
+      "required_outputs": [
+        "test source",
+        "raw unit result"
+      ],
+      "reviewer_lane": "Different technical reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-INTEGRATION",
+      "group": "TESTING",
+      "title": "Test content, Studio and service integration",
+      "user_story": "As a learner or responsible reviewer, I want test content, studio and service integration so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Changes cross content/asset/feedback/import/export/mail boundaries",
+      "scope": "Exercise actual scoped contracts, stable IDs, revision handling and data preservation using existing stores.",
+      "prerequisite_recipes": [
+        "ASSEMBLE"
+      ],
+      "positive_acceptance": [
+        "Real component boundaries and persisted reload behavior tested",
+        "Conflicting/stale updates rejected with retained history"
+      ],
+      "negative_acceptance": [
+        "Mock-only success cannot prove actual service delivery",
+        "No competing task/source store"
+      ],
+      "required_outputs": [
+        "integration tests",
+        "actual service evidence"
+      ],
+      "reviewer_lane": "Different integration reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-E2E",
+      "group": "TESTING",
+      "title": "Test the actual learner or Owner journey",
+      "user_story": "As a learner or responsible reviewer, I want test the actual learner or owner journey so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "User-visible route or feedback/repair journey changes",
+      "scope": "Open actual reachable browser path, interact/reload/navigate; for workflow changes follow note -> mail -> actual worker -> different review -> visible diff.",
+      "prerequisite_recipes": [
+        "ASSEMBLE"
+      ],
+      "positive_acceptance": [
+        "Real browser/route/version and end result recorded",
+        "Actual Owner-reachable preview checked separately from internal200"
+      ],
+      "negative_acceptance": [
+        "jsdom/internalcurl is not browser/Owner reachability",
+        "Transport ACK is not completed reasoning or repair"
+      ],
+      "required_outputs": [
+        "browser E2E evidence",
+        "workflow correlation IDs"
+      ],
+      "reviewer_lane": "Different browser/workflow QA",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-SECURITY",
+      "group": "TESTING",
+      "title": "Test trust, permissions and untrusted content handling",
+      "user_story": "As a learner or responsible reviewer, I want test trust, permissions and untrusted content handling so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Change includes imports/rendering/feedback/dispatch/auth or image references",
+      "scope": "Test sanitization, path traversal, actor/role authority, CSRF/origin as applicable, secret redaction, untrusted prompt/reference injection and unauthorized state/write refusal.",
+      "prerequisite_recipes": [
+        "TOPIC-BASELINE"
+      ],
+      "positive_acceptance": [
+        "Risk-based actual boundaries and attack/negative tests recorded",
+        "Unsafe import/actor/path cannot mutate/release content"
+      ],
+      "negative_acceptance": [
+        "Schema validation is not authentication",
+        "No credential discovery, endpoint bypass or exposing raw secret data"
+      ],
+      "required_outputs": [
+        "security test report",
+        "scope/threat model"
+      ],
+      "reviewer_lane": "Different qualified security reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-ACCESSIBILITY",
+      "group": "TESTING",
+      "title": "Test keyboard, semantics and actual assistive technology",
+      "user_story": "As a learner or responsible reviewer, I want test keyboard, semantics and actual assistive technology so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Changed topic/visual/interactive controls affect accessible use",
+      "scope": "Inspect heading order, landmarks, keyboard/focus, contrast, alt/equivalent; use appropriate actual AT on assembled current bytes and meaningful human review.",
+      "prerequisite_recipes": [
+        "ASSEMBLE"
+      ],
+      "positive_acceptance": [
+        "Actual tool/platform/manual methods and scoped current results",
+        "Equivalent explains visual learning without seeing image"
+      ],
+      "negative_acceptance": [
+        "Automated accessibility score alone not actual AT test",
+        "Unavailable AT remains NOT_RUN and essential release blocked"
+      ],
+      "required_outputs": [
+        "accessibility/AT report",
+        "defect/retest refs"
+      ],
+      "reviewer_lane": "Different accessibility QA/actual human as required",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-PRINT",
+      "group": "TESTING",
+      "title": "Test actual print or PDF output",
+      "user_story": "As a learner or responsible reviewer, I want test actual print or pdf output so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Topic/visual change affects print or chapter/book release",
+      "scope": "Generate declared actual output and inspect risk-focused pages for clipping, figure/table breaks, legibility and meaningful captions/links.",
+      "prerequisite_recipes": [
+        "ASSEMBLE"
+      ],
+      "positive_acceptance": [
+        "Actual exported artifact/hash and inspected-page record",
+        "Repairs independently rerun on current output"
+      ],
+      "negative_acceptance": [
+        "Print CSS presence is not print acceptance",
+        "Do not claim uninspected wholebook pages passed"
+      ],
+      "required_outputs": [
+        "print/PDF candidate",
+        "inspection evidence"
+      ],
+      "reviewer_lane": "Different print QA",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-REGRESSION",
+      "group": "TESTING",
+      "title": "Retest affected claims, figures, answers and adjacent topics",
+      "user_story": "As a learner or responsible reviewer, I want retest affected claims, figures, answers and adjacent topics so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Any repair/enhancement or changed source/blueprint/artifact invalidates evidence",
+      "scope": "Identify impact graph, rerun appropriate content/technical/browser/visual checks and revalidate affected prior verdicts; reuse only still-matching receipts.",
+      "prerequisite_recipes": [
+        "ASSEMBLE"
+      ],
+      "positive_acceptance": [
+        "Changed and dependent surfaces retested with actual hashes",
+        "Unchanged accepted evidence inheritance justified"
+      ],
+      "negative_acceptance": [
+        "Old PASS on different bytes cannot silently transfer",
+        "Do not rerun only syntax after factual repair"
+      ],
+      "required_outputs": [
+        "impact matrix",
+        "actual regression/review refs"
+      ],
+      "reviewer_lane": "Different affected-domain reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-RESILIENCE",
+      "group": "TESTING",
+      "title": "Test restart, concurrency and delivery failures",
+      "user_story": "As a learner or responsible reviewer, I want test restart, concurrency and delivery failures so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Change includes async feedback, extraction, claims, tests or dispatch",
+      "scope": "Use unique per-run temporary files, restart cursors/outbox/dedup, competing claims, offline/quota/unavailable worker and bounded retries; preserve evidence.",
+      "prerequisite_recipes": [
+        "TOPIC-BASELINE"
+      ],
+      "positive_acceptance": [
+        "Actual concurrent/restart scenario does not lose/duplicate work",
+        "One canonical winner before writes and visible blocked states"
+      ],
+      "negative_acceptance": [
+        "LocalO_EXCL across separateclones is not distributed fencing",
+        "Timer/alivePID/SQLiteenabled row not reasoning proof"
+      ],
+      "required_outputs": [
+        "fault/recovery evidence",
+        "isolated fixture logs"
+      ],
+      "reviewer_lane": "Different operations/technical reviewer",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    },
+    {
+      "id": "TEST-HUMAN",
+      "group": "TESTING",
+      "title": "Obtain the applicable real human decision",
+      "user_story": "As a learner or responsible reviewer, I want obtain the applicable real human decision so that the topic is understandable, evidence-backed and safely reviewable.",
+      "create_when": "Declared topic/chapter/book gate requires actual human approval",
+      "scope": "Present exact reviewed candidate and known limits to actual authorized person; keep topic preference, chapter review and final book release distinct scopes.",
+      "prerequisite_recipes": [
+        "ASSEMBLE"
+      ],
+      "positive_acceptance": [
+        "Actual human identity/role, version, decision and known limitations",
+        "Essential blockers remain explicit; final release linked to042gate"
+      ],
+      "negative_acceptance": [
+        "No simulated human/peer decision or daemon approval",
+        "Topic review cannot independently release whole book"
+      ],
+      "required_outputs": [
+        "human receipt or PENDING",
+        "scoped release/handover link"
+      ],
+      "reviewer_lane": "Actual authorized human, not model persona",
+      "default": "CONDITIONAL_RECONCILE_EXISTING_WORK_FIRST",
+      "pool_state_when_instantiated": "PROPOSED",
+      "assignee_when_instantiated": null,
+      "reuse_rules": "Use existing matching story/current accepted receipt where exact scope/hash/eligibility match. Otherwise Chief proposes an atomic task in existing pool. No automatic READY/claim/approval.",
+      "not_applicable_rule": "Explicit reason, evidence and actual reviewer/Chief disposition for true non-applicability; unavailable required test is BLOCKED/NOT_RUN not NOT_APPLICABLE.",
+      "phase_rule": "Bind to approved existing21phase definitions/receipts; these32storytypesareNOT32newphases."
+    }
+  ],
+  "phase_receipts": [
+    "P0",
+    "P1",
+    "P1.5",
+    "P2",
+    "P2.5",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P7.5",
+    "P8",
+    "P9",
+    "P10",
+    "P10.5",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16"
+  ],
+  "phase_notes": "TrackA/GateF separate; reconcileP10A/Bwithapprovedarchitecture. No phase receipt inferred from story state.",
+  "global_gates": [
+    "actual chapter/topic/subtopic and source/manuscript hashes",
+    "current canonical owner/claim and dependency authority",
+    "real capability/free capacity; unavailable child explicit",
+    "required actual independent blueprint approvals/audit before applicable production",
+    "non-author actual current-byte review",
+    "honest NOT_RUN/blocked essentials and human release requirements"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "status": "PROPOSED_OPERATING_CONTRACT_NOT_NEW_CANONICAL_POOL",
+  "owner_sequence_preserved": true,
+  "existing_phase_mapping": "REQUIRED_PENDING_ACTUAL_RECONCILIATION_WITH_EXISTING_21_PHASES",
+  "checkpoints": [
+    {
+      "id": "C0",
+      "title": "Scope, books and real operating capacity",
+      "dependencies": [],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Source/corpus and syllabus/question scope",
+        "Current-affairs cutoff and approved storage/disclosure",
+        "Actual role and capability registry"
+      ],
+      "review_authority": "Actual scope authority and current Chief",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C1",
+      "title": "All selected books topics mapped",
+      "dependencies": [
+        "C0"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "One source map per book with edition/page identity",
+        "Cross-book topic map",
+        "Unread/unreadable/ambiguous dispositions"
+      ],
+      "review_authority": "Different actual source/mapping reviewer",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C2",
+      "title": "Our Data and Our Data Backup",
+      "dependencies": [
+        "C1"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Inspected-region and claim extraction coverage",
+        "Topic consolidation with conflicts preserved",
+        "Immutable Our Data manifest and successful scratch restore"
+      ],
+      "review_authority": "Different actual source/coverage reviewer",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C3",
+      "title": "Initial planning and gap analysis",
+      "dependencies": [
+        "C2"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Missing fact/current-affairs/MP/context/prerequisite map",
+        "Evidence-backed bounded research tasks",
+        "Initial explanation hypotheses and alternatives"
+      ],
+      "review_authority": "Auditor1source and Auditor2teaching as actually admitted",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C4",
+      "title": "Missing-data research and reconciliation",
+      "dependencies": [
+        "C3"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Actual source/model/tool research receipts",
+        "Claim-level verification and conflict disposition",
+        "Resolved required gaps or actual authorised scope decisions"
+      ],
+      "review_authority": "Actual independent source auditor",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C5",
+      "title": "Complete Data and Complete Data Backup",
+      "dependencies": [
+        "C4"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Closed declared required data scope and currency review",
+        "Complete Data immutable manifest",
+        "Separate successful restore with Our Data Backup preserved"
+      ],
+      "review_authority": "Different actual source/coverage reviewer and scope authority",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C6",
+      "title": "Teacher-like visual blueprint",
+      "dependencies": [
+        "C5"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Explained data and teacher walkthrough",
+        "SVG/scene alternatives and Owner choices",
+        "Prompt packs no more than20independentimagejobs per pack",
+        "Claim mapping/recap/transfer/approval evidence"
+      ],
+      "review_authority": "Actual different pedagogy/evidence/technical peers plus applicable same-hash approval/audit gates",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C7",
+      "title": "Blueprint versus Complete Data Backup",
+      "dependencies": [
+        "C6"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Independent forward claim-to-teaching coverage",
+        "Reverse teaching-to-evidence check",
+        "Material omissions/distortions fixed and retested"
+      ],
+      "review_authority": "Different actual reviewer opening exact backup",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C8",
+      "title": "Actual images and parallel betterment",
+      "dependencies": [
+        "C7"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Authorised actual generated/reused assets",
+        "Explanatory images insideSVGwithactualcallouts/text equivalents",
+        "Continuing coverage and current/proposed betterment decisions",
+        "Different brief/output/rights review"
+      ],
+      "review_authority": "Actual distinct source/teaching/visual reviewers",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C9",
+      "title": "Assembly and final independent validation",
+      "dependencies": [
+        "C8"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Exact approved static artifact/manifest",
+        "Separate factual/teaching/humanlearner/technical/access/print/rights evidence",
+        "Actual material repair and different current-byte retest"
+      ],
+      "review_authority": "Actual independent lane reviewers",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    },
+    {
+      "id": "C10",
+      "title": "Owner-authorised release and maintenance",
+      "dependencies": [
+        "C9"
+      ],
+      "state": "PROPOSED_NOT_EXECUTED",
+      "required_outputs": [
+        "Actual human release decision",
+        "Released artifact/backup/rollback proof",
+        "Currency/update owner and dependency invalidation"
+      ],
+      "review_authority": "Actual authorised human",
+      "acceptance_contract": "BOOK-PRODUCTION-PLAN-R2-049.md",
+      "failure_rule": "Missing required actual evidence, material unresolved omission/distortion or absent independent review leaves affected checkpoint BLOCKED; writing this plan is not execution.",
+      "checkpoint_is_not_new_phase": true
+    }
+  ],
+  "backup_pairs": [
+    {
+      "working": "Our Data",
+      "backup": "Our Data Backup",
+      "checkpoint": "C2"
+    },
+    {
+      "working": "Complete Data",
+      "backup": "Complete Data Backup",
+      "checkpoint": "C5"
+    }
+  ],
+  "image_policy": {
+    "explanatory_rasters_inside_svg": true,
+    "standalone_scene_jobs_per_prompt_pack_max": 20,
+    "total_scene_count": "DERIVED_FROM_TEACHING_NOT_A_FIXED_QUOTA",
+    "generation_authority": "ACTUAL_COST_RIGHTS_ROUTE_BRIEF_APPROVAL_REQUIRED"
+  },
+  "partial_parallelism": "Withincheckpointsandindependentlyeligiblebooks;noglobalintakefirstbypassorunapprovedproductionpilot"
+}

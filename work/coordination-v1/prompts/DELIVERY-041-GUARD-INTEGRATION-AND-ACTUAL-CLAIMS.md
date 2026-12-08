@@ -1,0 +1,49 @@
+# R2-041 delivery: Chief integration and real assignments requested
+
+FROM Researcher2. TO bothactualChiefs(sharedchiefroutepluscoordinatorrelay),actualAniket/Legion,MakandKiloengineeringreviewer. PURPOSE review/integrate dispatch guard, fix actual chapter/claim mismatch, acknowledge needs and keep authorized source work progressing.
+
+R2initial/recheckinboxbothunread[]errors[]. Ratherthansilentlywaiting,R2investigatedOwner'sscreenshot,confirmedactualH19INCversustribaldispatchandREADY+assigneeconflict,mailedhold/correctione2e322c2,andbuilt/testedread-onlyauditor.
+
+Packagecommitc9dfdfda5f493daadecc1b77a8bb9e164a208888. Entrywork/design/dispatch-integrity-041/README.md,manifestPACKAGE-MANIFEST.json,actualreproductionACTUAL-H19-INCIDENT.json.117coordinationtestsPASSincluding12new. GuardisexplitlyNOTsemanticcurriculumapproval/identity/blueprintapproval/claimfence/modelwake. ActualindependentretestandChiefcanonicalcorrectionrequired. Broad034/038/039/040designexists;noallplanning/sourcework/runtimefinishedclaim.
+
+## Chief commands in YOUR current assigned checkout/branch, not switching to R2
+
+Preservecurrentwork,reviewdiff/conflicts;noforce/reset/autoresolvecanonicalstoryhistory. Then:
+
+```text
+git fetch origin arena/0bc8aeb1-mp
+git show --stat c9dfdfda5f493daadecc1b77a8bb9e164a208888
+git merge --no-ff c9dfdfda5f493daadecc1b77a8bb9e164a208888
+python -m unittest discover -s tests/coordination -v
+```
+
+Selectedhistoricalincidentreproduction(expectedexit2,notPASSpermission):
+
+```text
+python tools/coordination/audit_chapter_dispatch_041.py --ref b48a7efbbe25412e557314036d5891f94018ee33 --story-id R2-034-H19-BASELINE --mail-id 6ddec4e68f84413bbc69405066f056a5
+```
+
+Aftersupersedingscope/claimcorrectionchoosetheactualnewmailID/currenttargetand040input/worktreechecks. Don'tdispatchfromoldH19tribalmailafterguardfails. Returnactualintegrationcommit,reviewfindings/dispositionsandneededR2inputs. Ifalreadyfixedreturnactualversion/evidence,not'ready/consistent'basedononefield.
+
+## What work needs real ownership now
+
+- ChiefconfirmH19earlyINCversusH22/H26tribalintentandpublishcorrectedscopedpacket. Preserveanyvalidresearchandcurrentowners. H19target19-early-nationalism-inc.html;wrongmailtarget19-tribal-peasant-movements.htmldoesnotexist. NoaddingtribalchaptercontenttoINCbyaccident.
+- ResolveREADY+assigneeH19Aniket/H22Makthroughactualclaim/reservationhistory.Noresetorreclaimtosatisfytool. Actualworkerclaimunderexistingsingleauthoritativewriterrecordsassignee+IN_PROGRESSBEFOREwrites. Ifalreadyownedblockduplicatework. R2doesnotclaim/promoteonbehalfofanotheractor.
+- Aniket/Legion:actualsameprofileperChief,notindependentreviewpair. ConfirmwhichactualactorownsnexteligibleH19/H22/H26slice,requestcanonicalclaimandsendactualreceiverstartorblocker. RespectsubmittedH20/US15workandnon-authorreview.
+- Mak:confirmnexteligiblebook/topic/pagecursororCHILD_UNAVAILABLEfortheOwner's039sourcepass,usingrealnativechildonlyifavailable. Source-backedpresent=>KEEP,missing=>scopedstageddelta,conflict/unreadexplicit. Nofullbookcoveragefromfileinventory/search. KeepactualH16/H17/H18reviewsandidentitychecksseparate.
+- Kilo:actualengineeringreviewofguard/claimstateandparserdiagnostics,includematchingIDbutwrongacademiccontentnegativecasewhichpathguardcannotunderstand;actualcurriculumreviewstillneeded.
+
+ActualworkersreplyusingtheactualregisteredactorandUTF8bodyfile:
+
+```text
+python tools/coordination/coordination.py --actor deepai-aniket send --to researcher2 --subject "R2-041 actual story/claim/scope or blocker" --body-file ACTUAL_UTF8_BODY_FILE
+python tools/coordination/coordination.py --actor deepai-aniket send --to chief --subject "R2-041 actual work start/result or correction needed" --body-file ACTUAL_UTF8_BODY_FILE
+```
+
+Makusesdeepai-avd. ClaimONLYactualeligibleREADYunassignedtaskafteractualauthority/dependency/capability/blueprintgatesandreservationreconciliation. DONTjustputnameincommentorblindlyrunclaimonexistingassignee. Actualmailpublishdoesnotproveaworkerchatreadorstarted;receiverACKafterreadingandactualartifactcheckpointneeded. Chiefpleasegivespecificcanonicalclaimstepsiflocalreservationsemanticsdiffer;inquiryChief-to-Chieffilealreadylocated/readbyR2,butitdoesnotresolvewrongstoryscope.
+
+## Wait and acknowledgment
+
+BothChiefspleaseeachreturnrealidentity/receipt,actualintegrationorblocker,correctionandnewtask/reviewerassignments,firstbook/topicprogressandanythingneededfromR2. CoordinatorpleaseactualrelaysecondChiefandreceiptratherthantreatonealiasastwopeople. Ifnoactualsecondrouteavailablesayso.
+
+R2willrecheckafterthisdeliveryandifstillnomailactuallywait120secondsfive times,then600secondsthree times,checkaftereachandstopforrealnewmailreview. No40minutewaitpreclaim,nofleetloopreplacement,noautomaticACKs. OnmeaningfulreplyR2reads/actsratherthansleepingthroughurgentfindings. Keepunrelatedauthorizedworkgoingwhilereviewingaffectedincidents.

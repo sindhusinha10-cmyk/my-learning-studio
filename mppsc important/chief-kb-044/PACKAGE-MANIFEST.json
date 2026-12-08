@@ -1,0 +1,89 @@
+{
+  "status": "PREPARED_PENDING_ACTUAL_NEW_SESSION_ADMISSION_OLD_CHIEF_CONTRIBUTION_AND_INDEPENDENT_REVIEW",
+  "pinned_legacy_factory": "5e8800b805514b3f10d3bebde85630a76ac90cb6",
+  "initial_feature_lead_request_commit": "71e0e08e",
+  "files": [
+    {
+      "path": "mppsc important/chief-kb-044/CHIEF-ARENA-IGNITION.md",
+      "sha256": "796d76a0a9e7a5cf607856d73635aa7111e90bc64f24d2563ec5e264949bd909"
+    },
+    {
+      "path": "mppsc important/chief-kb-044/CHIEF-GRAVITY-IGNITION.md",
+      "sha256": "a1079546ef881fca4eb95ad852b1df1c7b5973d3151f84589b57b03b7ce7532e"
+    },
+    {
+      "path": "mppsc important/chief-kb-044/CHIEF-ROLE-REGISTRY.json",
+      "sha256": "cf1e67d0394a5c8b09fa0a6402fd2fe645eb989dcb079c16f9558d77824e5eac"
+    },
+    {
+      "path": "mppsc important/chief-kb-044/CURRENT-STATE.md",
+      "sha256": "e25721d6b1f41bdf6636f6e25a334ac225d1dce00dadfde5d98a9e8057225d5e"
+    },
+    {
+      "path": "mppsc important/chief-kb-044/DECISIONS-AND-RISKS.md",
+      "sha256": "0942c8a182163b26ad727932fe2923b92bc8c126a4438937123bf961ae978364"
+    },
+    {
+      "path": "mppsc important/chief-kb-044/FEATURE-LEAD-REQUESTS.json",
+      "sha256": "d490b331f520be8af9fb7f1638de5b3caf508df0821072a68187a22df5ffa150"
+    },
+    {
+      "path": "mppsc important/chief-kb-044/HANDOVER-CHECKLIST.md",
+      "sha256": "f26040f7b7c2aee60d619487a403e822fa8c26ede2bf8b7480f0d796ee778107"
+    },
+    {
+      "path": "mppsc important/chief-kb-044/LEGACY-SOURCE-INDEX.json",
+      "sha256": "61f8c80d2fe6a34e9b01030d9e9c53a156036010863e077461f1e98abd9ad2b7"
+    },
+    {
+      "path": "mppsc important/chief-kb-044/OLD-CHIEF-RECONCILIATION.md",
+      "sha256": "d453b4298111c1293a59d8bd9289ff06797643d74cc47b89ebac6d39cbe5465e"
+    },
+    {
+      "path": "mppsc important/chief-kb-044/OPERATIONS-AND-QUALITY.md",
+      "sha256": "ca193808aff78692bacfd0305b0e5c82c045dfeeea138331abb027094923fc9d"
+    },
+    {
+      "path": "mppsc important/00-CHIEF-HANDOVER-START-HERE-044.md",
+      "sha256": "1629d00fe3f6b28b10757a0b093352f8445207bfacf032938447c28f7d013e9b"
+    },
+    {
+      "path": "tests/coordination/test_chief_handover_044.py",
+      "sha256": "89718bd492eff0e868d1a7507299154e648e2e67b168b856ab4af9c9de68ec85"
+    },
+    {
+      "path": "work/coordination-v1/prompts/feature-leads-044/00-CHIEF-HANDOVER-REQUEST.md",
+      "sha256": "1c920cfa3211454627041b7a80accfccfd322c1304411aa5cd314cead3f0b6ea"
+    },
+    {
+      "path": "work/coordination-v1/prompts/feature-leads-044/01-MAK-EVIDENCE.md",
+      "sha256": "11875b136ac6f6e762a6b0f60ffc6d559c2d6377b818b9ed9879e0a0d3eb3926"
+    },
+    {
+      "path": "work/coordination-v1/prompts/feature-leads-044/02-ANIKET-H20.md",
+      "sha256": "7ef7fe94c27bb9fea9034a2ff5dc84d2614c1cf25dd7b60446aba0188e0700df"
+    },
+    {
+      "path": "work/coordination-v1/prompts/feature-leads-044/03-KILO-OPERATIONS.md",
+      "sha256": "792608b5be0a8d786343889aef347e66e67b1a200f3d08ddd03d8387abcafe49"
+    },
+    {
+      "path": "work/coordination-v1/prompts/feature-leads-044/04-KILO-STUDIO.md",
+      "sha256": "bba31b00c5d932721edfb9eaaebe91976999ac488f3692d5d65e4f51a2f04265"
+    }
+  ],
+  "validation": {
+    "coordination_tests": 148,
+    "new_handover_checks": 10,
+    "result": "PASS",
+    "requested_feature_leads": 4,
+    "bounded_tasks_per_lead": 4,
+    "legacy_docs_indexed": 10,
+    "legacy_inspection": "Structureandselectedoperationalpassages,notfullfactualacceptance",
+    "actual_feature_claims": "PENDING",
+    "new_Chief_sessions": "NOT_CREATED_OR_ADMITTED_BY_R2",
+    "old_Chief_contribution": "REQUESTED_PENDING",
+    "actual_peerreview_source_runtime_release": "NOT_ESTABLISHED_BY_KB_OR_UNIT_TESTS"
+  },
+  "preservation": "LegacyrawguidesandOwnerdiscussionuntouched. Existingcanonicalpool/claims/authoritynotmigratedbyKB. CurrentR2identity/assignedbranchunchanged."
+}

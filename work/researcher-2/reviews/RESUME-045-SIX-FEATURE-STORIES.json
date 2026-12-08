@@ -1,0 +1,21 @@
+{
+  "package_commit": "4ce8cc7d",
+  "tests": {
+    "coordination": 155,
+    "new": 7,
+    "result": "PASS"
+  },
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "afeea13d753e4453b5a0f0c58584c71c"
+    },
+    {
+      "to": "coordinator",
+      "id": "f930a366708d48dc9da84ff4016e05da"
+    }
+  ],
+  "chief_synchronization": "REQUEST_PUBLISHED_NOT_RECEIVED_OR_INTEGRATED_PROOF",
+  "foreign_dirty_commit": "BLOCKED_OTHER_CHECKOUT_BYTES_UNAVAILABLE",
+  "ack_cli_note": "Defaultrootmissingconfig;retriedsuccessfullyusingexistingCLIconfiguredscratchtransportandpublishedexactgeneratedmail/events.Nocanonicalinitialization."
+}

@@ -8,3 +8,6 @@ polity/work/preview/
 scratch/
 .kilo/
 Oct 26 - 01_03/
+
+# Private Owner workshop answers, never public source artifacts
+.book-workshop-private/

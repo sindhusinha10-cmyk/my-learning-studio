@@ -1,0 +1,31 @@
+{
+  "baseline": "bb41751bc62f459836097d4993b0552d3b627cee",
+  "read_acknowledged": [
+    "24991c0af35b49358d7b49d8340f7881",
+    "90eddc41a76f42398c000e3c2e08f578",
+    "f841b9c2a74e4c9ba09d6f3e1b78294a"
+  ],
+  "dispatch": [
+    {
+      "to": "deepai-avd",
+      "id": "3f09e3966cfe4345afb0313e6257ca93"
+    },
+    {
+      "to": "chief",
+      "id": "6c6b1987b92a4bc1bae40761d0184403"
+    },
+    {
+      "to": "coordinator",
+      "id": "d135796406df4df29228cb52d202dfd2"
+    }
+  ],
+  "actual_child": "REQUESTED_NOT_VERIFIED",
+  "actual_source_pass": "REQUESTED_NOT_VERIFIED",
+  "observed_H18": {
+    "state": "RESULT_SUBMITTED",
+    "assignee": "deepai-avd",
+    "status": "READY",
+    "review": null
+  },
+  "schema_recommendation": "Do notmirrorREADYoroverwrite;canonicalCLIreadsstate;Chiefserializedreconciliationrequired."
+}

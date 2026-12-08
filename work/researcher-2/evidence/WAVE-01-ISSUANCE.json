@@ -1,0 +1,106 @@
+{
+  "issued_utc": "2026-11-17T06:33:46.387231+00:00",
+  "issuing_role": "Researcher 2",
+  "working_branch": "arena/0bc8aeb1-mp",
+  "starting_head": "75035a18fbd61a10eca2db9362eeb600f9e934ec",
+  "canonical_handoff_commit": "65d28cfd3bbd35e3e67a4f8bed21a701762f1e36",
+  "canonical_framework_sha256": "38d194151ddd04cddaeeae2ba7faf33db8521a14ace1cf865ce4384ec3ae5c2d",
+  "framework_matches_local": true,
+  "directives": [
+    {
+      "path": "work/researcher-2/WAVE-01-IMPLEMENTOR-1-DIRECTIVE.md",
+      "sha256": "273f34eb96f82955b3f04442f709a494840209f949a0f049522a685d29695a59",
+      "zero_dash": "PASS"
+    },
+    {
+      "path": "work/researcher-2/WAVE-01-AUDITORS-VERIFICATION-PROTOCOL.md",
+      "sha256": "3233b777499120b91ca7ec1b1ff80559bcefc82e31fb241a2d5767362323b2ca",
+      "zero_dash": "PASS"
+    }
+  ],
+  "proposed_exclusive_staging_scopes": [
+    {
+      "path": "work/implementor-1/r2-wave-01/",
+      "present_at_handoff": false,
+      "recipient_must_check_newer_claims": true
+    },
+    {
+      "path": "work/auditor-1/r2-wave-01/",
+      "present_at_handoff": false,
+      "recipient_must_check_newer_claims": true
+    },
+    {
+      "path": "work/auditor-2/r2-wave-01/",
+      "present_at_handoff": false,
+      "recipient_must_check_newer_claims": true
+    },
+    {
+      "path": "work/auditor-3/r2-wave-01/",
+      "present_at_handoff": false,
+      "recipient_must_check_newer_claims": true
+    }
+  ],
+  "targets": [
+    {
+      "id": "P-01A1",
+      "directive_status": "ISSUED_VIA_GIT",
+      "recipient_acknowledged": false,
+      "draft_revision": null,
+      "independent_audit_status": "NOT_RUN"
+    },
+    {
+      "id": "P-01A2",
+      "directive_status": "ISSUED_VIA_GIT",
+      "recipient_acknowledged": false,
+      "draft_revision": null,
+      "independent_audit_status": "NOT_RUN"
+    },
+    {
+      "id": "P-01A3",
+      "directive_status": "ISSUED_VIA_GIT",
+      "recipient_acknowledged": false,
+      "draft_revision": null,
+      "independent_audit_status": "NOT_RUN"
+    },
+    {
+      "id": "P-01A4",
+      "directive_status": "ISSUED_VIA_GIT",
+      "recipient_acknowledged": false,
+      "draft_revision": null,
+      "independent_audit_status": "NOT_RUN"
+    },
+    {
+      "id": "P-01A5",
+      "directive_status": "ISSUED_VIA_GIT",
+      "recipient_acknowledged": false,
+      "draft_revision": null,
+      "independent_audit_status": "NOT_RUN"
+    },
+    {
+      "id": "H-BENGAL",
+      "directive_status": "ISSUED_VIA_GIT",
+      "recipient_acknowledged": false,
+      "draft_revision": null,
+      "independent_audit_status": "NOT_RUN"
+    },
+    {
+      "id": "H-ALLIANCE",
+      "directive_status": "ISSUED_VIA_GIT",
+      "recipient_acknowledged": false,
+      "draft_revision": null,
+      "independent_audit_status": "NOT_RUN"
+    }
+  ],
+  "checks_actually_run": [
+    "canonical framework byte equality",
+    "new directive zero-dash scan",
+    "seven unique task IDs",
+    "staging path absence at exact source pin",
+    "fixed working branch"
+  ],
+  "limits": [
+    "No agent-spawning or message-delivery tool was available; Git publication is the handoff.",
+    "No recipient acknowledgment, running agent, drafted notes, opened-source audit, browser check or independent acceptance is claimed.",
+    "Absence at source pin is not proof no newer writer claim exists."
+  ]
+}

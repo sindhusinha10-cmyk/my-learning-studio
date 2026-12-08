@@ -1,0 +1,24 @@
+{
+  "input_ref": "ae2149198b95fb62150cee400b7465cc40ff8e70",
+  "environment": {
+    "python": "3.11.2",
+    "sqlite": "3.40.1",
+    "pymupdf_distribution": "2.1"
+  },
+  "library_rows_reconciled": "PASS: 29109",
+  "candidate_objects_reconciled": "PASS: 106",
+  "local_index_counts": "PASS",
+  "pilot_batch_hashes": "PASS",
+  "all_pilot_pages_partial": "PASS",
+  "synthetic_structural_tests": "12 PASS; actual log retained",
+  "pilot_structural": "PASS; not semantics",
+  "retrieval": "14/15 producer probes passed; one paraphrase miss retained",
+  "omission_blindspot": "DEMONSTRATED: removing fact and all links evades structural validation",
+  "zero_dash": "PASS",
+  "independent_agent_execution": "NOT OBSERVED",
+  "independent_source_review": "PENDING",
+  "vectors": "NOT_BUILT",
+  "external_ai_invocation": "NOT RUN",
+  "browser": "NOT RUN; corpus-only work",
+  "whole_book_completeness": "NOT CLAIMED"
+}

@@ -1,0 +1,42 @@
+{
+  "status": "PROMPT_DESIGN_AND_PEER_REQUEST_READY_NOT_EXTERNAL_RUNTIME_APPROVED",
+  "models": "6 third-party catalog candidates; none live-admitted",
+  "original_phase_entries": 21,
+  "history_pack_identity": "13/13 byte matches",
+  "live_model_calls": "NOT_RUN",
+  "model_specialty_calibration": "NOT_RUN",
+  "automatic_failover": "DESIGNED_NOT_IMPLEMENTED_OR_TESTED",
+  "peer_consultation": "REQUEST_PREPARED_NOT_DISPATCHED",
+  "checks": [
+    "Candidate zero text prices parsed; all admitted flags false",
+    "21 phase ranges valid",
+    "13 factory source pack files match original",
+    "Authored zero-dash check passed"
+  ],
+  "files": [
+    {
+      "path": "FAILOVER-AND-CONSULTATION.md",
+      "sha256": "f2faaf850be3a359cc20e9501156cfd431fd698681243c9116dd8f269a045eb5"
+    },
+    {
+      "path": "INPUT-VERIFICATION.json",
+      "sha256": "751a9c30401b06bc3ee8c2562d2e15504ea069ccc8ac1f9b523b957e70343526"
+    },
+    {
+      "path": "MODEL-CANDIDATES.json",
+      "sha256": "c15826b43a88ce7f3d15b22104e4e2a0eb8b96ecd9c860abbff306e0599d8e98"
+    },
+    {
+      "path": "PHASE-QUESTION-INDEX.json",
+      "sha256": "e2e0e93ad51d954cd70a75a2b99e84ea5726061a1d165ebc9db6754776376621"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8bcf331c63ed598bf3836e5eb2e9cda4629708129d01bb9f412e305ede6c299c"
+    },
+    {
+      "path": "SEND-TO-CHIEF-AND-RESEARCHER1.md",
+      "sha256": "f5f745ff25bd12412df08a0d00a1ece662c82cbb260c71edaf32da1c68914655"
+    }
+  ]
+}

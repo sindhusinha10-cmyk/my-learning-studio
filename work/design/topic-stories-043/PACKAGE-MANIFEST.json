@@ -1,0 +1,59 @@
+{
+  "status": "AUTHORED_PENDING_ACTUAL_INDEPENDENT_REVIEW_AND_CHIEF_DISPOSITION",
+  "architecture_parent": "R2-034/038/040/041and042existingpool,notnewruntime",
+  "baseline_factory": "5e8800b805514b3f10d3bebde85630a76ac90cb6",
+  "recipe_counts": {
+    "content": 8,
+    "enhancement": 6,
+    "visual": 5,
+    "testing": 13,
+    "total": 32
+  },
+  "canonical_story_creations": 0,
+  "preview_story_packets": 3,
+  "files": [
+    {
+      "path": "work/design/topic-stories-043/H16-S5-PLANNING-EXAMPLE.json",
+      "sha256": "1d172e04b220a823cba65edcdafcee6929f3545329300d8e25cd5c252ee45fb9"
+    },
+    {
+      "path": "work/design/topic-stories-043/IMAGE-PROMPT-STORY.md",
+      "sha256": "f80e1e0b792c3c13a2404b2df06d0e603979dc8699717e8cf2020b5960e64818"
+    },
+    {
+      "path": "work/design/topic-stories-043/IMAGE-STORY-CONTRACT.json",
+      "sha256": "05e37e78d1fa74b8cd36d980f91aef670a1af251a4cf68a77a3a7ddb121c55cf"
+    },
+    {
+      "path": "work/design/topic-stories-043/README.md",
+      "sha256": "e8cccff4176c841ab6b3a0a1a4ead0ca9b47c9d080852bc06eb38cec88dafce9"
+    },
+    {
+      "path": "work/design/topic-stories-043/TOPIC-PACKET-AND-DEPENDENCIES.md",
+      "sha256": "d97cca67109fb7358ccc06cd057992d3a64e420b0453fdaf483a14e53eab20e2"
+    },
+    {
+      "path": "work/design/topic-stories-043/TOPIC-STORY-RECIPES.json",
+      "sha256": "582d694f86e185e6a3610362aed73210ee46125061fc0952d3e9ae84a255182b"
+    },
+    {
+      "path": "work/design/topic-stories-043/USER-STORY-PLAN.md",
+      "sha256": "883780f0aa1df94d7e7c0f21f7a8e1cc0f1d2fb55adafcc0cc62c0515403ab23"
+    },
+    {
+      "path": "tests/coordination/test_topic_story_plan_043.py",
+      "sha256": "361d0954cbd1107a9edc27fcc1753bc8aa69144c0850a77ee5c190c3f9fc5f52"
+    }
+  ],
+  "validation": {
+    "coordination_tests": 138,
+    "new_plan_tests": 11,
+    "result": "PASS",
+    "recipe_prerequisites_valid_DAG": "PASS",
+    "image_contract_matches_existing_13_fields": "PASS",
+    "example_named_Git_input_hash_and_bytes": "PASS",
+    "preview_not_claimed_or_in_pool": "PASS",
+    "actual_source_teaching_image_runtime_AT_print_human_acceptance": "NOT_ESTABLISHED_BY_TESTS"
+  },
+  "limits": "Conditionalrecipesnotfixedtaskquota;actualgap/receipt/owner/dependency/approvalsneededbeforeproposingrealnewtasks. Existinggenerationpolicyand21phasearchitectureunchanged."
+}

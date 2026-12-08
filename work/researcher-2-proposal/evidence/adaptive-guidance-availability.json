@@ -1,0 +1,93 @@
+{
+  "timestamp_utc": "2026-11-16T20:24:50.761525+00:00",
+  "reported_commit": "a78160f9",
+  "commit_resolves": false,
+  "searched_basenames": [
+    "RESEARCHER-2-FINAL-ADAPTIVE-GUIDANCE-PROMPT.md",
+    "CROSS-SUBJECT-REPLY-ASSESSMENT-AND-EXECUTION-PLAN.md",
+    "CROSS-SUBJECT-AGENT-PROMPTS.md"
+  ],
+  "refs": [
+    {
+      "ref": "origin/HEAD",
+      "sha": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/arena/0bc8aeb1-mp",
+      "sha": "991a16970d19dd721144e2e30a8c3ec8d3c4c7b5",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/arena/457a4487-mp",
+      "sha": "728d9608b95b4e350495434f45f03533c216d857",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/arena/74dbb66f-mp",
+      "sha": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/arena/861081c9-mp",
+      "sha": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/arena/edcf8c4f-mp",
+      "sha": "56bfaaeaf78901a2f4c29aedbfd1bfe01fca99cf",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/arena/f3417d95-mp",
+      "sha": "d66607a960f74d2eb93c7b30de69bde33eae00f4",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/arena/fee-master",
+      "sha": "93522482985705be3e6e671d0149f57164454be1",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/arena/fee670f7-mp",
+      "sha": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/feature/01-historical-background-research",
+      "sha": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/feature/ch02-making-audit",
+      "sha": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/feature/ch03-preamble",
+      "sha": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/feature/history-modern",
+      "sha": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/feature/history-mp",
+      "sha": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/implementor1",
+      "sha": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "matching_paths": []
+    },
+    {
+      "ref": "origin/main",
+      "sha": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "matching_paths": []
+    }
+  ],
+  "scope": "Fetched origin tips only; no conclusion about unpushed files. Guidance applied from owner message, not unavailable document."
+}

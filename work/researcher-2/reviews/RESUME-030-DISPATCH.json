@@ -1,0 +1,50 @@
+{
+  "source_commit": "08cb7ed0",
+  "chief_reply_acknowledged": "4426a2f22ac34594a28464aa7bb6af55",
+  "sent": [
+    {
+      "recipient": "chief",
+      "mail_id": "25e1a24923004ca081d156427618e8cc",
+      "status": "PUBLISHED_ACK_PENDING"
+    },
+    {
+      "recipient": "coordinator",
+      "mail_id": "0c9cca37bcbf4673a174227e46b23933",
+      "status": "PUBLISHED_ACK_PENDING"
+    },
+    {
+      "recipient": "auditor3",
+      "mail_id": "d8d4a46d0290491a9affa59acc328e53",
+      "status": "PUBLISHED_ACK_PENDING"
+    },
+    {
+      "recipient": "kilo-aniket",
+      "mail_id": "4496beb32b3d4df3aafa9f37c921a4c1",
+      "status": "PUBLISHED_ACK_PENDING"
+    },
+    {
+      "recipient": "kilo-antigravity",
+      "mail_id": "0535f8cf7fa04f1f88b2c6525138e199",
+      "status": "PUBLISHED_ACK_PENDING"
+    },
+    {
+      "recipient": "deepai-avd",
+      "mail_id": "c06a854357524fdfae48f21f617aff78",
+      "status": "PUBLISHED_ACK_PENDING"
+    },
+    {
+      "recipient": "deepai-legion",
+      "mail_id": "351200403a6c4df1a1921e86d655cfed",
+      "status": "PUBLISHED_ACK_PENDING"
+    },
+    {
+      "recipient": "kilo",
+      "mail_id": "8dc161520ad3455faf64f37ecb17c61d",
+      "status": "PUBLISHED_ACK_PENDING"
+    }
+  ],
+  "branch_adoption": "REQUESTED_NOT_CONFIRMED",
+  "direct_route_limits": "Newdeepai-aniket/Claude/Kimi/ChiefCloneexplicitChiefparentrelay,notdirectreceiverreceipt",
+  "observation": "Stoppedafter2actualcheckswhenChiefreplyread,not5completed",
+  "automation": "SourceinspectedCHANGES_REQUIRED;PowerShellpreparationonly,executionblocked"
+}

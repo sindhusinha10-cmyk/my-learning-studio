@@ -1,0 +1,36 @@
+{
+  "package": "R2-IMPLEMENT-014",
+  "mails": [
+    {
+      "to": "chief",
+      "id": "f84d5f07dba8415eaf4eeb74c63e29ca",
+      "status": "PUBLISHED_NOT_RECEIVER_CONFIRMED"
+    },
+    {
+      "to": "coordinator",
+      "id": "987244146d1640cfbd1d84adc8a1da97",
+      "status": "PUBLISHED_NOT_RECEIVER_CONFIRMED"
+    },
+    {
+      "to": "kilo",
+      "id": "3c46f28ad9e54326920dbf7a35dc5a37",
+      "status": "PUBLISHED_NOT_RECEIVER_CONFIRMED"
+    },
+    {
+      "to": "auditor3",
+      "id": "3046bc4e1d7a42489584e5c73db055b7",
+      "status": "PUBLISHED_NOT_RECEIVER_CONFIRMED"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "7d269d8414c94d8f9ee13a7b1c8c4047",
+      "status": "PUBLISHED_NOT_RECEIVER_CONFIRMED"
+    },
+    {
+      "to": "deepai-legion",
+      "id": "d045b538ab2c406684820e1faf0ec904",
+      "status": "PUBLISHED_NOT_RECEIVER_CONFIRMED"
+    }
+  ],
+  "new_unregistered_sessions": "Chief relay/registration requested, not directly delivered"
+}

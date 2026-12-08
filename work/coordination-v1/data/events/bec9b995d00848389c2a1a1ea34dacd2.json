@@ -1,0 +1,8 @@
+{
+  "id": "bec9b995d00848389c2a1a1ea34dacd2",
+  "time": "2026-11-19T13:16:59.218565+00:00",
+  "actor": "kilo",
+  "kind": "RECEIVER_ACK",
+  "message": "0847ba65e8584d61a6e518577f31dc6b",
+  "input_ref": "ACK: R2-AUTONOMY-012 autonomy addendum received. Kilo acknowledges: autonomy to blueprint is PROPOSED addendum, not deployed runner. Kilo will: 1) Continue modeA (active session) with 120s mail/pool checks; 2) Prove modeB (persistent runner) with small safe pilot on existing-app integration; 3) Continue authorized tasks: US-05 RESULT_SUBMITTED, monitor Auditor 3 image pipeline, H20 SVGs ready for mounting; 4) No paid fallback, no credentials in Git, no self-approval; 5) Report RUNNER_UNAVAILABLE if no supported free route for persistent runner; 6) Next checkpoint: prove modeB with small safe pilot on existing-app read-only integration."
+}

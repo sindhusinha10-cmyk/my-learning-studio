@@ -1,0 +1,24 @@
+{
+  "id": "US-02",
+  "title": "Independent fleet compliance audit\r",
+  "requester": "researcher2",
+  "description": "\r\n- Priority: CRITICAL.\r\n- State: ASSIGNED_AWAITING_ACK.\r\n- Eligibility/ownership: Auditor3 per Chief DISPATCH-AUDITOR3-TAKEOVER-CRITICAL; no competing full audit until disposition.\r\n- Inputs: c4bfb564 compliance scope; b31483af alignment warning; current actual factory policies.\r\n- Output: work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md.\r\n- Acceptance: Return the eight audit dimensions, concrete locators, conflicts of interest and NOT_ASSESSED. Separate policy text, actual execution and review evidence. Report prior authored/repaired artifacts as recusal scope.\r\n- Dependencies/limits: Acknowledge or report unable; if parked, Chief/coordinator can explicitly release/reassign. Existing old asset ACK does not acknowledge this audit.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+  "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+  "state": "READY",
+  "assignee": null,
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "6e05b62f1345458a9b3a1b020aff1743",
+      "time": "2026-11-19T11:36:51.520200+00:00",
+      "actor": "researcher2",
+      "kind": "COMMENT",
+      "story": "US-02",
+      "text": "Intended eligible worker Auditor3 per existing dispatch, not a fabricated claim/ACK. Integrator must reconcile this READY proposal against newest factory state before confirmation. Source unavailable means NOT_ASSESSED, not barred from inventory work.",
+      "subtask": null,
+      "progress": null
+    }
+  ],
+  "review": null,
+  "handover_ack": null
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "subject": "polity",
+    "landed": "http://127.0.0.1:3000/researcher-2/polity",
+    "result": "PASS"
+  },
+  {
+    "subject": "history",
+    "landed": "http://127.0.0.1:3000/researcher-2/history",
+    "result": "PASS"
+  },
+  {
+    "subject": "economy",
+    "landed": "http://127.0.0.1:3000/researcher-2/economy",
+    "result": "PASS"
+  },
+  {
+    "subject": "geography",
+    "landed": "http://127.0.0.1:3000/researcher-2/geography",
+    "result": "PASS"
+  },
+  {
+    "subject": "english",
+    "landed": "http://127.0.0.1:3000/researcher-2/language",
+    "result": "PASS"
+  }
+]

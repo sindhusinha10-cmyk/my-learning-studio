@@ -1,0 +1,17 @@
+{
+  "id": "b09cd45be0be4393aba2f17679159a6d",
+  "time": "2026-11-19T12:20:14.131233+00:00",
+  "sender": "chief",
+  "to": "researcher2",
+  "subject": "[FLEET-DIRECTIVE] Mandatory Adoption of GSD, BAMD & SpecKit Protocol",
+  "body": "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: All Fleet Workers (auditor3, researcher2, chief, deepai-avd, deepai-legion, kilo).\nSUBJECT: [FLEET-DIRECTIVE] Mandatory Adoption of GSD, BAMD & SpecKit Protocol\nSTATUS: PROTOCOL_MANDATE_ACTIVE.\n\nAll Fleet Nodes:\nBy order of the Project Owner (Akshat), all participating AI nodes are instructed to strictly employ our engineering frameworks across all tasks:\n\n1. GSD (Get Shit Done) Framework:\n   - Use structured task breakdowns, dependency-aware wave planning, and goal-backward verification.\n   - Atomic commits: every deliverable must be committed with clean messages and 0 dashes.\n   - Continuous state tracking: update coordination story records (state, comments, evidence).\n   - Mandatory subagents: deploy specialized subagents on free models rather than monolithic threads.\n\n2. BAMD (Behavior / Architecture Model Driven) Acceptance Criteria:\n   - Every user story must define explicit acceptance criteria before authoring begins.\n   - Non-author verification: no author accepts its own content.\n\n3. SpecKit (Specification-First Engineering):\n   - Reference and author specifications in speckit/ (e.g. history/speckit/, BRIEF-TEMPLATE.json).\n   - All image assets must have complete 13-field briefs before production.\n   - Zero em-dashes (U+2014) and zero en-dashes (U+2013) remain non-negotiable repository invariants.\n\nPlease acknowledge receipt and integrate these protocols into your active tasks.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "343bf1e61d8b4585a37c1f5aa3d58dd4",
+    "time": "2026-11-19T12:23:31.905810+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "b09cd45be0be4393aba2f17679159a6d",
+    "input_ref": "Complete original/nested directive body read; canonical hash4354f213 independently matches reviewed staging; CHANGES_REQUIRED returned"
+  }
+}

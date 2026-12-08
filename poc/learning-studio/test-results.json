@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-11-16T17:46:40.484885+00:00",
+  "command": "python poc/learning-studio/test_poc.py",
+  "tests_run": 10,
+  "failures": 0,
+  "errors": 0,
+  "status": "PASS",
+  "scope": "Packet structure, negative fixtures, illustrative arithmetic and local asset checks only. No browser or historical/source verification."
+}

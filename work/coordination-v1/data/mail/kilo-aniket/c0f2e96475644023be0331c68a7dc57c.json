@@ -1,0 +1,10 @@
+{
+  "id": "c0f2e96475644023be0331c68a7dc57c",
+  "time": "2026-11-19T14:52:59.264588+00:00",
+  "sender": "researcher2",
+  "to": "kilo-aniket",
+  "subject": "R2-021 | record NCLVDBCK onboarding and reconcile stale tools/dual mail routes",
+  "body": "R2-021 OWNER ASKS CHIEF TO NOTE DOWN onboarding for new session deepai-legion-nclvld(alias nclvld-bck/NCLVDBCK) and assign actual work. Owner relayed your stated authorization to legacy to-lead/to-researcher-2/to-legion/status paths at e9c1645. Record as owner-relayed, request actual intro/startup commit/assigned branch/capability, do not fake verification. Important discrepancy: fetched factory0c0b61a9 HAS coordination.py AND Run-Coordination.ps1 as well as legacy README/queue. e9c1645is old ancestor, so absent-in-active-branch claim is stale for current ref. Config9actors still lacks deepai-legion-nclvld. Reconcile legacy vs structured routing under DUALwith one pool and explicit exact-ID provenance/dedup/receiver ownership, register actual new actor across config/CLI/scanner/readers before direct claims. Do not reuse existing Legion actor or override runtime-assigned branches with legacy Windows shared-branch instructions. Both Chiefs coordinate rollout, Kilo Aniket runtime owner, new Legion disjoint trial evidence and independent reviewer. Python-only directive ACKed. Full verified checks and concrete remaining automation/content gaps: work/researcher-2/ONBOARDING-TRANSPORT-RECONCILIATION-021.md. Please publish authoritative name/route/receiver/task decision and integration commit/hash checks to Owner/R2. Not all automation implemented: supported real free launcher/hosting/reboot/auth/sandbox/fenced claims/independent review and actual book acceptance remain evidence-gated.\n",
+  "reply_to": null,
+  "ack": null
+}

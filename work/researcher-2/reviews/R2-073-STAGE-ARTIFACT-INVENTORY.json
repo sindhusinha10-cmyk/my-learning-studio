@@ -1,0 +1,1818 @@
+[
+  {
+    "ref": "origin/arena/deepai-squad1-mh01-04-v2",
+    "revision": "2d260ddc6420c6c678518fbdb4a33a4d63562665",
+    "artifacts": [
+      {
+        "path": "data/modern-history/v2/mh-01/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "legacy_file",
+          "legacy_note",
+          "book_mappings",
+          "step1_skeleton",
+          "reusable_assets",
+          "ocr_dependencies",
+          "c1_status"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-01/complete-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 30,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3",
+          "resolved_gaps",
+          "step3_teaching_blueprint"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-01/our-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 30,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-01/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "books_mapped_detail",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-01/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "quote_note",
+          "scratch_restore_pass",
+          "scratch_restore_note",
+          "backup_sha256",
+          "zero_dash",
+          "disputes_open",
+          "notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-01/step3-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "c3_gaps_resolved",
+          "c3_gaps_resolved_note",
+          "c3_gaps_remaining",
+          "omissions_vs_step2_backup",
+          "omissions_method",
+          "phase_trap_boxes_count",
+          "phase_module_scan",
+          "mp_anchors_verified",
+          "mp_anchors_verified_count",
+          "visual_slots_planned",
+          "zero_dash",
+          "current_affairs_as_of",
+          "typography_note",
+          "honesty_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-02/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "legacy_file",
+          "legacy_note",
+          "book_mappings",
+          "step1_skeleton",
+          "reusable_assets",
+          "ocr_dependencies",
+          "c1_status"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-02/complete-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 32,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3",
+          "resolved_gaps",
+          "step3_teaching_blueprint"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-02/our-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 32,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-02/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-02/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "zero_dash",
+          "disputes_open",
+          "omissions_vs_step2_backup_note",
+          "disputes_open_count"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-02/step3-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "c3_gaps_resolved",
+          "c3_gaps_remaining",
+          "omissions_vs_step2_backup",
+          "phase_trap_boxes_count",
+          "mp_anchors_verified",
+          "visual_slots_planned",
+          "current_affairs_as_of",
+          "zero_dash"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-03/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "legacy_file",
+          "legacy_note",
+          "book_mappings",
+          "step1_skeleton",
+          "reusable_assets",
+          "ocr_dependencies",
+          "c1_status"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-03/complete-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 30,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "sources_inspected",
+          "claims",
+          "reusable_legacy_facts",
+          "gaps_for_c3",
+          "resolved_gaps",
+          "step3_teaching_blueprint"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-03/our-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 30,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "sources_inspected",
+          "claims",
+          "reusable_legacy_facts",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-03/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-03/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "zero_dash",
+          "disputes_open"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-03/step3-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "c3_gaps_resolved",
+          "c3_gaps_remaining",
+          "omissions_vs_step2_backup",
+          "phase_trap_boxes_count",
+          "mp_anchors_verified",
+          "visual_slots_planned",
+          "zero_dash",
+          "current_affairs_count",
+          "current_affairs_note"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-04/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "legacy_file",
+          "legacy_note",
+          "book_mappings",
+          "step1_skeleton",
+          "reusable_assets",
+          "ocr_dependencies",
+          "c1_status"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-04/complete-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 30,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3",
+          "resolved_gaps",
+          "step3_teaching_blueprint",
+          "statutory_succession"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-04/our-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 30,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-04/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-04/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "quote_substring_method",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "zero_dash",
+          "disputes_open"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-04/step3-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "c3_gaps_resolved",
+          "c3_gaps_remaining",
+          "omissions_vs_step2_backup",
+          "omissions_detail",
+          "phase_trap_boxes_count",
+          "exam_trap_boxes_count",
+          "mp_anchors_verified",
+          "visual_slots_planned",
+          "zero_dash",
+          "scratch_restore_pass_complete_backup",
+          "complete_backup_sha256",
+          "current_affairs_as_of",
+          "current_affairs_count",
+          "lead_integration_notes",
+          "statutory_succession_status"
+        ]
+      }
+    ]
+  },
+  {
+    "ref": "origin/arena/deepai-squad2-mh05-08",
+    "revision": "43445d8275a9518f40158c73396ca475f36ffa57",
+    "artifacts": [
+      {
+        "path": "data/modern-history/v2/mh-05/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "legacy_note",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "out_of_scope_for_mh05",
+          "c1_status",
+          "step1_locator_extension"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-05/our-data.json",
+        "status": "C2_EXTRACTION_RESULT",
+        "independent_acceptance": null,
+        "claims": 30,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "status",
+          "sources_inspected",
+          "claims",
+          "disputes",
+          "gaps_for_c3",
+          "legacy_facts",
+          "schema_version"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-05/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "books_mapped_names",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "c1_sha256",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-05/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "quote_substring_method",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "our_data_sha256",
+          "zero_dash",
+          "disputes_open",
+          "gaps_for_c3_count"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-06/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "sources",
+          "notes",
+          "step1_locator_extension"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-06/our-data.json",
+        "status": "C1_C2_EXTRACTED",
+        "independent_acceptance": null,
+        "claims": 24,
+        "keys": [
+          "chapter_id",
+          "title",
+          "status",
+          "sources_inspected",
+          "claims",
+          "disputes",
+          "legacy_facts",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-06/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "books_mapped_names",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "c1_sha256",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-06/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "quote_substring_method",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "our_data_sha256",
+          "zero_dash",
+          "disputes_open",
+          "gaps_for_c3_count"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-07/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "legacy_note",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "out_of_scope_for_mh07",
+          "c1_status",
+          "step1_locator_extension"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-07/our-data.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": null,
+        "claims": 16,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "status",
+          "sources_inspected",
+          "claims",
+          "disputes",
+          "gaps_for_c3",
+          "legacy_facts"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-07/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "books_mapped_names",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "c1_sha256",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-07/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "quote_substring_method",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "our_data_sha256",
+          "zero_dash",
+          "disputes_open",
+          "gaps_for_c3_count"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-08/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "legacy_note",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "ocr_dependencies_note",
+          "out_of_scope_for_mh08",
+          "c1_status",
+          "step1_locator_extension"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-08/our-data.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": null,
+        "claims": 18,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "status",
+          "sources_inspected",
+          "claims",
+          "disputes",
+          "gaps_for_c3",
+          "legacy_facts"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-08/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "books_mapped_names",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "c1_sha256",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-08/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "quote_substring_method",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "our_data_sha256",
+          "zero_dash",
+          "disputes_open",
+          "gaps_for_c3_count"
+        ]
+      }
+    ]
+  },
+  {
+    "ref": "origin/arena/deepai-squad3-mh09-12",
+    "revision": "fcec2602bd528188757cd3c0f1ab523b1bdc42c9",
+    "artifacts": [
+      {
+        "path": "data/modern-history/v2/mh-09/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "step1_skeleton",
+          "c1_status",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-09/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-10/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "step1_skeleton",
+          "c1_status",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-10/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-11/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "step1_skeleton",
+          "c1_status",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-11/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-12/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "step1_skeleton",
+          "c1_status",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-12/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "books_mapped",
+          "ocr_pending",
+          "pages_inspected_ranges",
+          "validator_checks",
+          "open_notes"
+        ]
+      }
+    ]
+  },
+  {
+    "ref": "origin/arena/squad-5-4-modern-history",
+    "revision": "d6709395316c765006836077776944006bb57af4",
+    "artifacts": [
+      {
+        "path": "data/modern-history/v2/mh-13/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "step1_skeleton",
+          "subtopics",
+          "source_inventory",
+          "ocr_dependencies",
+          "gaps_for_step2",
+          "c1_status",
+          "independent_acceptance",
+          "step1_full_sources",
+          "step1_gap_closure"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-13/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "checks_run",
+          "terms_searched",
+          "terms_with_hits",
+          "not_searched",
+          "step2_started",
+          "limits",
+          "step1_full_sources",
+          "sources_searched",
+          "terms_searched_per_source",
+          "ocr_flags",
+          "zero_dash",
+          "searched_books",
+          "gap_closure",
+          "ocr_pending",
+          "blocked_missing_corpus",
+          "legacy_term_pass"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-14/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "step1_skeleton",
+          "subtopics",
+          "source_inventory",
+          "ocr_dependencies",
+          "gaps_for_step2",
+          "c1_status",
+          "independent_acceptance",
+          "step1_full_sources",
+          "step1_gap_closure"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-14/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "checks_run",
+          "terms_searched",
+          "terms_with_hits",
+          "not_searched",
+          "step2_started",
+          "limits",
+          "step1_full_sources",
+          "sources_searched",
+          "terms_searched_per_source",
+          "ocr_flags",
+          "zero_dash",
+          "searched_books",
+          "gap_closure",
+          "ocr_pending",
+          "blocked_missing_corpus",
+          "legacy_term_pass"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-15/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "step1_skeleton",
+          "subtopics",
+          "source_inventory",
+          "ocr_dependencies",
+          "gaps_for_step2",
+          "c1_status",
+          "independent_acceptance",
+          "step1_full_sources",
+          "step1_gap_closure"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-15/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "checks_run",
+          "terms_searched",
+          "terms_with_hits",
+          "not_searched",
+          "step2_started",
+          "limits",
+          "step1_full_sources",
+          "sources_searched",
+          "terms_searched_per_source",
+          "ocr_flags",
+          "zero_dash",
+          "searched_books",
+          "gap_closure",
+          "ocr_pending",
+          "blocked_missing_corpus",
+          "legacy_term_pass"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-16/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "step1_skeleton",
+          "subtopics",
+          "source_inventory",
+          "ocr_dependencies",
+          "gaps_for_step2",
+          "c1_status",
+          "independent_acceptance",
+          "step1_full_sources",
+          "step1_gap_closure"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-16/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "checks_run",
+          "terms_searched",
+          "terms_with_hits",
+          "not_searched",
+          "step2_started",
+          "limits",
+          "step1_full_sources",
+          "sources_searched",
+          "terms_searched_per_source",
+          "ocr_flags",
+          "zero_dash",
+          "searched_books",
+          "gap_closure",
+          "ocr_pending",
+          "blocked_missing_corpus",
+          "legacy_term_pass"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-17/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "c1_status",
+          "step1_full_sources",
+          "step1_source_ranges",
+          "step1_coverage",
+          "step1_blockers",
+          "step1_gap_candidates",
+          "step1_boundary_notes",
+          "step1_gate"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-17/our-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 14,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "corpus_root_note",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-17/step1-validation.json",
+        "status": "RESULT_READY_PRODUCER_SIDE",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "schema",
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "producer",
+          "scope",
+          "checks_run",
+          "locator_counts",
+          "printed_page_offsets_observed",
+          "source_hashes",
+          "blocker_counts",
+          "blockers",
+          "gap_candidates",
+          "held_step2_drafts",
+          "free_model_second_pass",
+          "term_hits",
+          "limits",
+          "independent_review",
+          "cross_review_of_lane4",
+          "zero_dash"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-17/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": 14,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "checks_run",
+          "limits",
+          "our_data",
+          "our_data_sha256",
+          "claims",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-18/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "c1_status",
+          "step1_full_sources",
+          "step1_source_ranges",
+          "step1_coverage",
+          "step1_blockers",
+          "step1_gap_candidates",
+          "step1_boundary_notes",
+          "step1_gate"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-18/our-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 12,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "corpus_root_note",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-18/step1-validation.json",
+        "status": "RESULT_READY_WITH_OPEN_GAP",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "schema",
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "producer",
+          "scope",
+          "checks_run",
+          "locator_counts",
+          "printed_page_offsets_observed",
+          "source_hashes",
+          "blocker_counts",
+          "blockers",
+          "gap_candidates",
+          "held_step2_drafts",
+          "free_model_second_pass",
+          "term_hits",
+          "limits",
+          "independent_review",
+          "cross_review_of_lane4",
+          "zero_dash"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-18/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": 12,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "checks_run",
+          "limits",
+          "our_data",
+          "our_data_sha256",
+          "claims",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-19/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "c1_status",
+          "step1_full_sources",
+          "step1_source_ranges",
+          "step1_coverage",
+          "step1_blockers",
+          "step1_gap_candidates",
+          "step1_boundary_notes",
+          "step1_gate"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-19/our-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 15,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "corpus_root_note",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-19/step1-validation.json",
+        "status": "RESULT_READY_WITH_GAP_CANDIDATE",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "schema",
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "producer",
+          "scope",
+          "checks_run",
+          "locator_counts",
+          "printed_page_offsets_observed",
+          "source_hashes",
+          "blocker_counts",
+          "blockers",
+          "gap_candidates",
+          "held_step2_drafts",
+          "free_model_second_pass",
+          "term_hits",
+          "limits",
+          "independent_review",
+          "cross_review_of_lane4",
+          "zero_dash"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-19/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": 15,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "checks_run",
+          "limits",
+          "our_data",
+          "our_data_sha256",
+          "claims",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-20/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "legacy_file",
+          "book_mappings",
+          "subtopics",
+          "reusable_assets",
+          "ocr_dependencies",
+          "c1_status",
+          "step1_full_sources",
+          "step1_source_ranges",
+          "step1_coverage",
+          "step1_blockers",
+          "step1_gap_candidates",
+          "step1_boundary_notes",
+          "step1_gate",
+          "step1_context_mentions"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-20/our-data.json",
+        "status": null,
+        "independent_acceptance": null,
+        "claims": 6,
+        "keys": [
+          "chapter_id",
+          "title",
+          "squad",
+          "checkpoint",
+          "revision",
+          "corpus_root_note",
+          "sources_inspected",
+          "claims",
+          "entities",
+          "reusable_legacy_facts",
+          "gaps_for_c3"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-20/step1-validation.json",
+        "status": "BLOCKED_MISSING_CORPUS",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "schema",
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "producer",
+          "scope",
+          "checks_run",
+          "locator_counts",
+          "printed_page_offsets_observed",
+          "source_hashes",
+          "blocker_counts",
+          "blockers",
+          "gap_candidates",
+          "held_step2_drafts",
+          "free_model_second_pass",
+          "term_hits",
+          "limits",
+          "independent_review",
+          "cross_review_of_lane4",
+          "zero_dash"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-20/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": 6,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "checks_run",
+          "limits",
+          "our_data",
+          "our_data_sha256",
+          "claims",
+          "gaps_for_c3"
+        ]
+      }
+    ]
+  },
+  {
+    "ref": "origin/arena/deepai-lane5-mh17-20",
+    "revision": "90cb7d5044897e59aabcf73956a8a925d725bfb4",
+    "artifacts": [
+      {
+        "path": "data/modern-history/v2/mh-17/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "artifact_status",
+          "independent_acceptance",
+          "scope_basis",
+          "legacy_crosswalk",
+          "coverage_method",
+          "source_refs",
+          "step1_skeleton",
+          "goal_questions",
+          "inspected_body_windows",
+          "gaps_for_c3",
+          "open_disputes",
+          "source_limits",
+          "book_wide_gate"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-17/our-data.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": 4,
+        "keys": [
+          "chapter_id",
+          "title",
+          "dataset_status",
+          "independent_acceptance",
+          "claims",
+          "disputes",
+          "gaps_for_c3",
+          "scope_note"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-17/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "map_scope",
+          "books_mapped",
+          "pages_inspected_ranges",
+          "ocr_pending",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-17/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "dataset_state",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "backup_bytes",
+          "disputes_open",
+          "zero_dash",
+          "gaps_for_c3_count",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-18/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "artifact_status",
+          "independent_acceptance",
+          "scope_basis",
+          "legacy_crosswalk",
+          "coverage_method",
+          "source_refs",
+          "step1_skeleton",
+          "goal_questions",
+          "inspected_body_windows",
+          "gaps_for_c3",
+          "open_disputes",
+          "source_limits",
+          "book_wide_gate"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-18/our-data.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": 8,
+        "keys": [
+          "chapter_id",
+          "title",
+          "dataset_status",
+          "independent_acceptance",
+          "claims",
+          "disputes",
+          "gaps_for_c3",
+          "scope_note"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-18/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "map_scope",
+          "books_mapped",
+          "pages_inspected_ranges",
+          "ocr_pending",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-18/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "dataset_state",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "backup_bytes",
+          "disputes_open",
+          "zero_dash",
+          "gaps_for_c3_count",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-19/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "artifact_status",
+          "independent_acceptance",
+          "scope_basis",
+          "legacy_crosswalk",
+          "coverage_method",
+          "source_refs",
+          "step1_skeleton",
+          "goal_questions",
+          "inspected_body_windows",
+          "gaps_for_c3",
+          "open_disputes",
+          "source_limits",
+          "book_wide_gate"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-19/our-data.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": 17,
+        "keys": [
+          "chapter_id",
+          "title",
+          "dataset_status",
+          "independent_acceptance",
+          "claims",
+          "disputes",
+          "gaps_for_c3",
+          "scope_note"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-19/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "map_scope",
+          "books_mapped",
+          "pages_inspected_ranges",
+          "ocr_pending",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-19/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "dataset_state",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "backup_bytes",
+          "disputes_open",
+          "zero_dash",
+          "gaps_for_c3_count",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-20/c1-source-map.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "title",
+          "artifact_status",
+          "independent_acceptance",
+          "scope_basis",
+          "legacy_crosswalk",
+          "coverage_method",
+          "source_refs",
+          "step1_skeleton",
+          "goal_questions",
+          "inspected_body_windows",
+          "gaps_for_c3",
+          "open_disputes",
+          "source_limits",
+          "book_wide_gate"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-20/our-data.json",
+        "status": null,
+        "independent_acceptance": "PENDING",
+        "claims": 3,
+        "keys": [
+          "chapter_id",
+          "title",
+          "dataset_status",
+          "independent_acceptance",
+          "claims",
+          "disputes",
+          "gaps_for_c3",
+          "scope_note"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-20/step1-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "independent_acceptance",
+          "map_scope",
+          "books_mapped",
+          "pages_inspected_ranges",
+          "ocr_pending",
+          "validator_checks",
+          "open_notes"
+        ]
+      },
+      {
+        "path": "data/modern-history/v2/mh-20/step2-validation.json",
+        "status": "RESULT_READY",
+        "independent_acceptance": "PENDING",
+        "claims": null,
+        "keys": [
+          "chapter_id",
+          "step",
+          "status",
+          "dataset_state",
+          "independent_acceptance",
+          "claim_count",
+          "quote_substring_pass_count",
+          "scratch_restore_pass",
+          "backup_sha256",
+          "backup_bytes",
+          "disputes_open",
+          "zero_dash",
+          "gaps_for_c3_count",
+          "open_notes"
+        ]
+      }
+    ]
+  }
+]

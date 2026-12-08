@@ -1,0 +1,23 @@
+{
+  "automated_checks": {
+    "svg_XML_parse": true,
+    "unique_HTML_SVG_ids": true,
+    "fragment_and_local_file_targets_exist": true,
+    "no_script_or_external_assets": true,
+    "prohibited_authored_dashes": 0
+  },
+  "not_run": [
+    "independent source-factual review",
+    "browser rendering/responsive assessment",
+    "fresh-reader visual test",
+    "screen-reader",
+    "print/grayscale",
+    "Owner pilot decision"
+  ],
+  "files": {
+    "work/design/visual-pilot-078/00-README.md": "6a16ad0768841c8f4cfee58d497b6b6948bebb3c3f399b4370467c9c3b749c17",
+    "work/design/visual-pilot-078/01-STAGE3-TEXT.md": "0c99ba7f243b364a67ad8ea5d886101b9161a856092bd6e654a9a67a61e0eb29",
+    "work/design/visual-pilot-078/02-BLUEPRINT-AND-VALIDATION.md": "6565f5043bbb1fe1e2b5ceb233dc8a91e85de04244d016382b7bce0f6aa76af8",
+    "work/design/visual-pilot-078/03-PRODUCTION-PROTOTYPE.html": "99a0b94cf49bc265ac45963a4baae7315946f439a456312e2415905405d47819"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "received_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+  "read_acknowledged": [
+    "15f5917979ca453b9a3288cba515fdf8",
+    "59eb6e92eb8348d781725e9c56612068",
+    "68ac7f38b25e4c5e8d2ddf05c722a6a2",
+    "962c9374ea3f4b12b6a8eba2ea46fb81"
+  ],
+  "039_current_dispatch": "HOLD_STALE_INPUTS",
+  "consultation": "CHANGES_REQUIRED_NOT_APPROVED",
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "b41a61c5aff14072bd3d3cc3a8809638"
+    },
+    {
+      "to": "coordinator",
+      "id": "cfa6d23a7376473dbde8756424811b37"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "97c24a0ec33346808e22ca93f1ab37fc"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "8fcb5acd29ba44f1975c4fdca5242ec4"
+    }
+  ],
+  "waits": "NOT_STARTED_REAL_MAIL_RECEIVED",
+  "actual_H17_independent_acceptance": "NOT_ESTABLISHED"
+}

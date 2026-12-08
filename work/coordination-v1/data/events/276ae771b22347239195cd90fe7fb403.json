@@ -1,0 +1,8 @@
+{
+  "id": "276ae771b22347239195cd90fe7fb403",
+  "time": "2026-11-19T12:56:52.665018+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "9ede776dab5f4a74a0507cc947a0d88e",
+  "input_ref": "Read directives acknowledgment: H16 commission in progress, source limits noted"
+}

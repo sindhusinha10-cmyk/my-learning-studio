@@ -1,0 +1,8 @@
+{
+  "id": "f44085d838d1441b91fbb0cc1c9ea38d",
+  "time": "2026-11-27T16:14:13.606270+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "5018112e531340f8bcf1ac1ca894acdf",
+  "input_ref": "Read published chief return at d53504b7; independent manifest V2 retest passed; scoped findings and followups in R2-068"
+}

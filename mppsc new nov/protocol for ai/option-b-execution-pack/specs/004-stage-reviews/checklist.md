@@ -1,0 +1,18 @@
+# Acceptance checklist 004
+- [ ] Current baseline and actual owner confirmed; no overlapping shared-file mutation.
+- [ ] All feature stories mapped to tests and actual evidence.
+- [ ] All contracts conform; missing/stale/error/unauthorized states covered.
+- [ ] Real data integration distinct from fixtures; no runtime fake-success fallback.
+- [ ] Version preservation, rights and privacy constraints checked.
+- [ ] Test commands/environment and PASS/FAIL/SKIPPED/NOT_RUN explicit.
+- [ ] Migration/backward compatibility and rollback reviewed where applicable.
+- [ ] Actual non-author review return references exact revision and manifest.
+- [ ] Essential defects closed by repair plus non-author retest, not score averaging.
+- [ ] Chief disposition recorded; no claim of Owner book acceptance from feature completion.
+- [ ] Required books/editions, OFFLINE/UNKNOWN/MISSING_CONFIRMED distinctions, exclusions and every denominator are explicit; no node percentage is called full-book fidelity.
+- [ ] Step1 has full empty TOC/chapter/topic/subtopic hierarchy, whole-book mapping, gaps and actual non-author closure; Owner approves the exact hashed TOC before any Step2 promotion.
+- [ ] Step2 preserves exact source blocks and true edition/page provenance, separates PDF sheet from observed printed page, preserves originals and distinguishes extracted, fidelity-reviewed and used.
+- [ ] Step3 carries current-affairs as-of/review dates and connected evidence-based teacher prose; no forced four-beat, caps, exam-trap boxes or extra reader-facing data stage.
+- [ ] Step4 has learning-purpose/rights/accessibility/print review and a complete Owner-defined pilot before scale; no forced visual/raster quota; JS-disabled static reader remains complete.
+- [ ] Step5 binds actual non-author reviews, defect repair/retest and separate Owner release to the exact assembled hash; P15 learner feedback and P16 learning are never simulated.
+- [ ] Existing R/A/C/X criteria, K0-K3, original questions/examples, 21 stops and final F1-F7 gate are crosswalked; missing inputs are reported, not replaced.

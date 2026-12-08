@@ -1,0 +1,40 @@
+{
+  "schema_state": "PROPOSED_RUNTIME_CONTRACT_NOT_RUNNING_SERVICE",
+  "job_id": null,
+  "volume_id": "modern-history-proposed-28",
+  "chapter_id": null,
+  "topic_id": null,
+  "phase_id": null,
+  "input_commit": null,
+  "artifact_hashes": [],
+  "source_page_scope": [],
+  "owner_role": null,
+  "output_namespace": null,
+  "dependencies": [],
+  "state": "PLANNED",
+  "token_admission": {
+    "runtime_model": null,
+    "tokenizer": null,
+    "system_and_history_input": null,
+    "tools_and_sources_input": null,
+    "reserved_output": null,
+    "working_cap": 35000,
+    "state": "UNVERIFIED_NO_AUTODISPATCH"
+  },
+  "permissions": {
+    "local_storage": null,
+    "external_provider_disclosure": null,
+    "paid_calls": false
+  },
+  "lease": {
+    "holder": null,
+    "expires_at": null,
+    "heartbeat": null
+  },
+  "attempt": 0,
+  "retry_limit": "OPERATOR_MUST_CONFIGURE_BOUNDED_VALUE",
+  "output_commit": null,
+  "reviewed_input_commit": null,
+  "finding_ids": [],
+  "error": null
+}

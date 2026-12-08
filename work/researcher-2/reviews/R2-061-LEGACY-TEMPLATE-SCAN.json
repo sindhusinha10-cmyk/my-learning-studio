@@ -1,0 +1,127 @@
+{
+  "ref": "1603d5ce",
+  "method": "literal text scan, includes CSS/comments, not rendered acceptance",
+  "files": [
+    {
+      "path": "history/book/src/16-advent-europeans-expansion-v2.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 2,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/16-advent-europeans-expansion.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/17-great-revolt-1857.html",
+      "prohibited_marker_counts_not_rendering_review": {}
+    },
+    {
+      "path": "history/book/src/18-socio-religious-reform-movements.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/19-early-nationalism-inc.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/20-gandhian-era-mass-movements.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/21-revolutionary-movements.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/22-peasant-tribal-trade-union.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/23-subhas-bose-ina-final-surge.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/24-partition-independence-integration.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/25-major-dynasties-of-madhya-pradesh.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/26-tribal-and-regional-freedom-fighters-of-mp.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 6,
+        "phase-mech": 6,
+        "phase-outcome": 6,
+        "phase-trap": 6
+      }
+    },
+    {
+      "path": "history/book/src/27-world-heritage-and-historic-monuments-of-mp.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 7,
+        "phase-mech": 7,
+        "phase-outcome": 7,
+        "phase-trap": 7
+      }
+    },
+    {
+      "path": "history/book/src/28-art-architecture-festivals-literature-mp.html",
+      "prohibited_marker_counts_not_rendering_review": {
+        "phase-trigger": 6,
+        "phase-mech": 6,
+        "phase-outcome": 6,
+        "phase-trap": 6
+      }
+    }
+  ]
+}

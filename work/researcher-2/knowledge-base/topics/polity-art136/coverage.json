@@ -1,0 +1,69 @@
+[
+  {
+    "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+    "pdf_page": 94,
+    "printed_page": "63",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "A136-E01",
+      "A136-E02",
+      "A136-E04",
+      "A136-E05",
+      "A136-E06",
+      "A136-E07",
+      "A136-E09",
+      "A136-E10",
+      "A136-E14",
+      "A136-E15"
+    ],
+    "omissions": "Adjacent subject matter, notes and examples not fully captured; not a full-page element census."
+  },
+  {
+    "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+    "pdf_page": 421,
+    "printed_page": "421",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "A136-E01",
+      "A136-E02",
+      "A136-E03",
+      "A136-E06",
+      "A136-E07",
+      "A136-E08"
+    ],
+    "omissions": "Adjacent subject matter, notes and examples not fully captured; not a full-page element census."
+  },
+  {
+    "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+    "pdf_page": 422,
+    "printed_page": "422",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "A136-E12"
+    ],
+    "omissions": "Adjacent subject matter, notes and examples not fully captured; not a full-page element census."
+  },
+  {
+    "source_id": "SRC-625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+    "pdf_page": 316,
+    "printed_page": "309",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "A136-E03",
+      "A136-E09",
+      "A136-E11",
+      "A136-E12"
+    ],
+    "omissions": "Adjacent subject matter, notes and examples not fully captured; not a full-page element census."
+  },
+  {
+    "source_id": "SRC-625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+    "pdf_page": 317,
+    "printed_page": "310",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "A136-E13"
+    ],
+    "omissions": "Adjacent subject matter, notes and examples not fully captured; not a full-page element census."
+  }
+]

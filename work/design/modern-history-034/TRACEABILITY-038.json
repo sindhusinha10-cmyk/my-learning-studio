@@ -1,0 +1,19 @@
+{
+  "requirement": "REQ15",
+  "parent_design_commit": "e435ec72",
+  "parent_package_manifest_sha256": "772e9b42fdeabefe372d7f08d85eb681ef764d060767be6af81fc5aec77be511",
+  "addendum": "ADDENDUM-038-WORKER-DISCOVERY-AND-ESCALATION.md",
+  "schema": "worker-escalation.schema.json",
+  "story": "R2-038-UNRECOGNIZED-WORKER-ESCALATION",
+  "feature": "F-OPERATIONS",
+  "milestones": [
+    "M0",
+    "M4",
+    "M5"
+  ],
+  "policy_helper": "tools/coordination/plan_idle_worker_escalation.py",
+  "unit_tests": "tests/coordination/test_idle_worker_escalation.py",
+  "status": "PROPOSED_FOR_PEER_REVIEW",
+  "live_pilot": "NOT_RUN",
+  "parent_manifest": "Unchanged;originalfilesverifiedattheparentcommit,newcatalogversionbelongs tothisaddendum,notretroactivelyapproved."
+}
