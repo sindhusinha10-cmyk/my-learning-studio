@@ -1,0 +1,39 @@
+# Tasks 006
+All initially unchecked. No actual agent assignment or implementation is claimed. `[P]` means safe parallel work only in confirmed, disjoint owned files after the shared contracts freeze. Chief maps these tasks to existing authoritative pool stories before execution; this feature does not create a second task queue.
+
+- [ ] T006-01: Refresh actual app, stage/route, store, auth, source, task-pool, and owner map; reconcile this feature with the active branch and 077/P0-P16 crosswalk.
+  - Depends: W0; current-authority and Chief confirmation.
+  - Evidence: exact branch/commit, safe current path map, actual consumers, assigned owners, source rights/host limitations, unresolved inputs; no live activity inferred.
+- [ ] T006-02: Freeze versioned evidence/topic/TOC/placement/work-packet schemas and action/approval statuses.
+  - Depends: T006-01; A contract freeze.
+  - Evidence: schema/version diff, canonical hash fixtures, relationship rules, approval states, rights rules, and negative tests for unknown/stale IDs.
+- [ ] T006-03: Define and implement the reusable EvidenceAssist backend action registry and proposal validator through an existing authorized adapter.
+  - Depends: T006-02; actual adapter confirmation. If no adapter exists, implement only typed `NOT_CONFIGURED` behavior and record provider integration `NOT_RUN`.
+  - Evidence: exact action/template/schema versions, input/output manifest binding, ID/citation checks, idempotency, redacted run record, prohibited client-call proof.
+- [ ] T006-04: Implement immutable intake and proposal/placement API with per-target review decisions.
+  - Depends: T006-02, T001 shared authority, T004 Step1/2 gates.
+  - Evidence: short-note and long-Markdown record, evidence-unit locators, candidate-only semantics, atomic row-level decisions, stale 409 and auth/rights tests.
+- [ ] T006-05: Build the reusable accessible mapping workspace for curriculum tree, actual book TOC, and source/evidence.
+  - Depends: T006-01, T006-04, T003 client/API contracts.
+  - Evidence: actual route/component map, reused component call sites, keyboard/focus/error tests, two-book comparison, exact target preview and batch row decisions.
+- [ ] T006-06: Add BookWorkPacket and checkpoint/resume integration linked to the existing authoritative TaskID/StageRun.
+  - Depends: T001 transactional authority, T002 durable jobs or equivalent frozen contract, T006-02, Chief pool/lease rules.
+  - Evidence: persistent checkpoint and artifact manifest, lease fencing, resume/retry/transfer behavior, process restart test, no second queue, no fake heartbeat.
+- [ ] T006-07: Add the agent/book progress and resume panel to the confirmed existing Studio.
+  - Depends: T006-06, T006-01, T003 UI conventions.
+  - Evidence: reopen-after-tab-close behavior, actual execution/review/Owner states, last-observed timestamp, blocker/next action, indeterminate progress, no agent-spawn claim.
+- [ ] T006-08: Implement dependency traversal and targeted stale/invalidation decisions for mapping, research, book text, assets, tests, and release.
+  - Depends: T006-02, T006-04, T006-06, T001 manifests.
+  - Evidence: mutation matrix with exact impacted/unaffected IDs and preserved prior decisions/artifacts; exact-hash release invalidation.
+- [ ] T006-09: Implement V38-V49 contract, service, UI, rights, resume, concurrency, mutation, and negative tests.
+  - Depends: T006-02 through T006-08 as applicable.
+  - Evidence: actual test commands/environment/exits and fixture manifests. Real source/browser/host/agent checks stay `NOT_RUN` unless observed.
+- [ ] T006-10: Author self-check and update completion evidence.
+  - Depends: T006-09.
+  - Evidence: owned paths, manifest, tests, blockers, review conflicts, rollback pointer, no self-acceptance.
+- [ ] T006-11: Actual conflict-free non-author review, defect disposition, repair, and non-author retest on changed hashes.
+  - Depends: T006-10; real reviewer identity and exact scope confirmed.
+  - Evidence: review return, conflict disclosure, exact artifact manifest, findings, repairs, retest evidence; keep `PENDING` if unavailable.
+- [ ] T006-12: Chief integration, pool/story cross-reference, migration/rollback, and remaining-risk decision.
+  - Depends: T006-11 or an explicit evidence-based hold.
+  - Evidence: exact integrated revision and existing pool IDs, compatibility/rollback result, active-app mapping and unresolved book/Owner gates. No production deployment or book release implied.
