@@ -13,6 +13,7 @@ The Feature 006 planning package is ready in the current workspace:
 - `mppsc new nov/protocol for ai/option-b-execution-pack/specs/006-mapping-workbench-resume/tasks.md`
 - `mppsc new nov/protocol for ai/option-b-execution-pack/contracts/mapping-workbench-resume.md`
 - `mppsc new nov/protocol for ai/option-b-execution-pack/prompts/AI-E006-IMPLEMENTER-HANDOFF.md` and `templates/BASELINE-RECONCILIATION.md` for a copy-ready, read-only T006-01 start
+- `mppsc new nov/protocol for ai/option-b-execution-pack/FILE-IMPACT-MAP.md` for task-by-task file surfaces and the incremental solution shape; production code paths are explicitly TBD until baseline confirmation
 - `.planning/phases/006-mapping-workbench-resume/PLAN.md` and `VERIFICATION.md` within the Option B pack
 
 The pack also adds R19-R24, US25-US30, T006-01 through T006-12, and V38-V49. This means the **planning package** is done; implementation is not. No app code changed and no application tests ran. Verification remains `NOT_RUN`. The production app/route/store, authoritative pool TaskID and lease rules, and approved stage crosswalk still need confirmation.
@@ -27,4 +28,4 @@ Please:
 
 ## Delivery blocker
 
-This draft was not sent. The local structured coordination store has no `config.json` (so the local `coordination.py send` route is not initialized), and this checkout has no legacy `work/mailboxes/kilo/DISPATCH.md`. The local branch also diverges from its remote-tracking branch; a prior push was rejected non-fast-forward. No merge, rebase, force-push, alternate-branch push, or recipient impersonation was attempted.
+This draft was not sent. The local structured coordination store has no `config.json` (so the local `coordination.py send` route is not initialized), this checkout has no legacy `work/mailboxes/kilo/DISPATCH.md`, and the exact authorized Kilo route still needs confirmation. The current branch was synced with its remote-tracking branch at the latest check; the earlier non-fast-forward push issue was resolved by the merge and normal push. No message delivery, receipt, assignment, or implementation start is claimed.
