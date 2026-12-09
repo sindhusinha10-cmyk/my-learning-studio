@@ -161,6 +161,36 @@ def load_syllabus_file(path):
     return validate_syllabus(tree)
 
 
+def exam_syllabus_path(subject, exam_id, root=None):
+    """Path of an exam-keyed official structure file for one subject."""
+    key = str(subject or '').strip().casefold()
+    exam = str(exam_id or '').strip().casefold()
+    if key not in SUBJECT_FILES or not exam:
+        raise FileNotFoundError('no exam syllabus file is registered for %r / %r'
+                                % (subject, exam_id))
+    base = SYLLABUS_DIR if root is None else Path(root)
+    return base / key / ('%s.json' % exam)
+
+
+def load_exam_syllabus(subject, exam_id, root=None):
+    """Read and validate one exam-keyed tree. Missing files are refused."""
+    path = exam_syllabus_path(subject, exam_id, root)
+    if not path.is_file():
+        raise FileNotFoundError('exam syllabus file not found: %s' % (path.as_posix(),))
+    with path.open('r', encoding='utf-8-sig') as handle:
+        try:
+            tree = json.load(handle)
+        except ValueError as error:
+            raise ValueError('exam syllabus file is not valid JSON: %s (%s)'
+                             % (path.as_posix(), error))
+    tree = validate_syllabus(tree)
+    expected = str(exam_id or '').strip().casefold()
+    actual = str(tree.get('exam_id') or '').strip().casefold()
+    if expected and actual != expected:
+        raise ValueError('exam syllabus file is for %r, not %r' % (actual, expected))
+    return tree
+
+
 def iter_units(tree):
     """Flatten the tree into coverage units, one per subtopic, in file order.
 

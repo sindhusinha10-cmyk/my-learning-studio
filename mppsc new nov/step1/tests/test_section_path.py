@@ -136,7 +136,25 @@ def test_an_override_cannot_credit_an_ambiguous_row():
     assert row['counts_as_coverage'] is False
 
 
+def test_a_draft_tree_may_not_refuse_a_unit_by_the_part_rule():
+    rows = [dict(id='r1', title='Fundamental Rights and Duties', level=1, sheet_start=8,
+                 sheet_end=12, status='COVERED', part_title='Union Executive')]
+    units = [dict(unit_id='u1', topic_id='t1', topic='Fundamental Rights', subtopic='',
+                  part='Foundations of the Constitution')]
+    coverage_map.last_syllabus_meta = dict(
+        status='DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION', title='draft tree')
+    result = coverage_map.map_units(units, coverage_map.normalise_toc_rows(rows),
+                                    part_rule=True)
+    row = result['rows'][0]
+    # A draft status informs layout only. It must not refuse a unit.
+    assert row['status'] == coverage_map.STATUS_COVERED
+    assert row['part_conflict'] is False
+    assert row['part_check'] == 'RULE_OFF'
+    assert row['counts_as_coverage'] is True
+
+
 def test_the_part_rule_does_not_borrow_the_chapter_title_as_a_part():
+    coverage_map.last_syllabus_meta = dict(status='CONFIRMED', title='confirmed tree')
     rows = [dict(id='r1', title='Fundamental Rights and Duties', level=1, sheet_start=8,
                  sheet_end=12, status='COVERED', part_title='',
                  chapter_title='Fundamental Rights and Duties')]
@@ -167,6 +185,7 @@ def test_an_ambiguous_row_is_never_credited_as_coverage():
 
 
 def test_a_contradicted_syllabus_part_does_not_count_as_covered():
+    coverage_map.last_syllabus_meta = dict(status='CONFIRMED', title='confirmed tree')
     rows = [dict(id='r1', title='Fundamental Rights and Duties', level=1, sheet_start=8,
                  sheet_end=12, status='COVERED', part_title='Union Executive')]
     units = [dict(unit_id='u1', topic_id='t1', topic='Fundamental Rights', subtopic='',

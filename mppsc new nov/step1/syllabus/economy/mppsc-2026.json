@@ -1,0 +1,273 @@
+{
+  "exam_id": "mppsc-2026",
+  "exam_title": "State Service Examination 2026",
+  "exam_date": "2026-01-05",
+  "exam_url": "https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf",
+  "content_sha256": "d71c53f302f3acee49020d5feca9bc92ae56307ed72ee30e8543f214351f6072",
+  "content_bytes": 1286387,
+  "content_pages": 46,
+  "source_note": "Wording copied from the PDF text layer of the official document above. Only spacing artifacts such as ofIndia were normalised with a space. No topic was added, removed or reworded. Obvious OCR letter errors in the text layer were corrected and are listed in normalization_notes.",
+  "status": "CONFIRMED",
+  "schema": "step1.syllabus.v1",
+  "subject": "economy",
+  "title": "State Service Examination 2026: economy printed structures (Prelims Paper I part 6 and Mains Third Paper Part (A))",
+  "source": "https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf (1286387 bytes, 46 pages, metadata date 05 January 2026).",
+  "normalization_notes": [
+    "Spacing normalised where the text layer drops a space.",
+    "OCR letter corrections include: Corrent -> Current (kept as printed spelling 'Corrent' is not used); Injfrastmcture -> Infrastructure; Intemational -> International; Unit-Ill read as Unit-III. No bullet added, removed or reworded."
+  ],
+  "paper_title": "PAPER-I GENERAL STUDIES and THIRD PAPER PART-(A) ECONOMICS",
+  "parts": [
+    {
+      "id": "part-p6",
+      "title": "Prelims Paper I part 6: Economy of India and Madhya Pradesh",
+      "topics": [
+        {
+          "id": "t-p6a",
+          "title": "Current Situation of Madhya Pradesh in Indian Economy",
+          "subtopics": []
+        },
+        {
+          "id": "t-p6b",
+          "title": "Population and Human Resources Development - Education, Health and Skills in Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p6c",
+          "title": "Progress in Sustainable Development Goals in Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p6d",
+          "title": "Development of Agriculture, Industry, MSME and Infrastructure Development in Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p6e",
+          "title": "Self-Reliant/Atma Nirbhar Madhya Pradesh, One District One Product (ODOP)",
+          "subtopics": []
+        },
+        {
+          "id": "t-p6f",
+          "title": "Progress of Intellectual Property Rights (IPR) in Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p6g",
+          "title": "Recent Trends in Indian Economy - Agriculture, Industry and Service sectors",
+          "subtopics": []
+        },
+        {
+          "id": "t-p6h",
+          "title": "Financial Institutions - Reserve Bank, Commercial Banks, SEBI, Non-Banking Financial Institutions",
+          "subtopics": []
+        },
+        {
+          "id": "t-p6i",
+          "title": "India's foreign Trade Policies G-20, SAARC and ASEAN",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "id": "part-m1",
+      "title": "Mains Third Paper Part (A): Economics",
+      "topics": [
+        {
+          "id": "t-m1",
+          "title": "Unit-I Fundamental Aspects of the Indian Economy",
+          "subtopics": [
+            {
+              "id": "t-m1-s1",
+              "title": "Salient features of Indian economy"
+            },
+            {
+              "id": "t-m1-s2",
+              "title": "Viksit Bharat @2047, Sectoral contribution of Agriculture, Industry and Service Sector"
+            },
+            {
+              "id": "t-m1-s3",
+              "title": "Different concepts of National Income"
+            },
+            {
+              "id": "t-m1-s4",
+              "title": "Major Crops and Cropping Patterns"
+            },
+            {
+              "id": "t-m1-s5",
+              "title": "Challenges - Declining Productivity, Farmer Distress, and Weather Dependency"
+            },
+            {
+              "id": "t-m1-s6",
+              "title": "Government Initiatives - PM-KISAN, NMSA and various schemes"
+            },
+            {
+              "id": "t-m1-s7",
+              "title": "Agriculture Price Policy, Marketing and Finance"
+            },
+            {
+              "id": "t-m1-s8",
+              "title": "Agri Start-ups and Agro-Processing for Value Addition"
+            },
+            {
+              "id": "t-m1-s9",
+              "title": "Industrial Policies and Industrial Development in India"
+            },
+            {
+              "id": "t-m1-s10",
+              "title": "Manufacturing and Infrastructure - Make in India and Infrastructure Projects"
+            },
+            {
+              "id": "t-m1-s11",
+              "title": "Hospitality and Tourism - Contribution to Foreign Exchange Earnings"
+            },
+            {
+              "id": "t-m1-s12",
+              "title": "Standardisation of Goods and Services in India"
+            }
+          ]
+        },
+        {
+          "id": "t-m2",
+          "title": "Unit-II Taxation and Policy Landscape",
+          "subtopics": [
+            {
+              "id": "t-m2-s1",
+              "title": "Fiscal Policy - Public Expenditure, Revenue Taxation and Deficit Management"
+            },
+            {
+              "id": "t-m2-s2",
+              "title": "Monetary Policy and Financial Inclusion in India"
+            },
+            {
+              "id": "t-m2-s3",
+              "title": "Impact of Cash Transactions on Informal Economy"
+            },
+            {
+              "id": "t-m2-s4",
+              "title": "Food Security and Public Distribution System"
+            },
+            {
+              "id": "t-m2-s5",
+              "title": "Poverty, Unemployment and Regional Imbalances"
+            },
+            {
+              "id": "t-m2-s6",
+              "title": "India's Foreign trade: Value, Composition and Direction"
+            },
+            {
+              "id": "t-m2-s7",
+              "title": "Export Promotion, Import Substitution and Foreign Capital"
+            },
+            {
+              "id": "t-m2-s8",
+              "title": "Role of International Financial Institutions: IMF, World Bank, ADB and WTO"
+            }
+          ]
+        },
+        {
+          "id": "t-m3",
+          "title": "Unit-III Overview of Madhya Pradesh Economy",
+          "subtopics": [
+            {
+              "id": "t-m3-s1",
+              "title": "Growth in State Domestic Product and Per Capita Income in Madhya Pradesh, Self Reliant/Aatm Nirbhar Madhya Pradesh (ANMP), One District One Product (ODOP)"
+            },
+            {
+              "id": "t-m3-s2",
+              "title": "Major Crops, Cropping Patterns and Holdings"
+            },
+            {
+              "id": "t-m3-s3",
+              "title": "Food Security, Distribution Systems and Storage"
+            },
+            {
+              "id": "t-m3-s4",
+              "title": "Horticulture, Livestock, Dairy and Fisheries"
+            },
+            {
+              "id": "t-m3-s5",
+              "title": "Industrial Sector's Status, Infrastructure Development"
+            },
+            {
+              "id": "t-m3-s6",
+              "title": "MSME and Growth of Traditional Industries and Support"
+            },
+            {
+              "id": "t-m3-s7",
+              "title": "Rural and Urban Development in Madhya Pradesh, Tribal Economy - Farming Methods, Major Forest Produce, Handicrafts and Haat Bazaar"
+            },
+            {
+              "id": "t-m3-s8",
+              "title": "Tourism, Trade and Investment Promotion"
+            }
+          ]
+        },
+        {
+          "id": "t-m4",
+          "title": "Unit-IV Social and Economic Development in Madhya Pradesh",
+          "subtopics": [
+            {
+              "id": "t-m4-s1",
+              "title": "Health Infrastructure, Education and Skill Development"
+            },
+            {
+              "id": "t-m4-s2",
+              "title": "Policies for Natural Resource Management - Forests, Water and Minerals"
+            },
+            {
+              "id": "t-m4-s3",
+              "title": "Financial and Social Inclusion and Welfare Schemes"
+            },
+            {
+              "id": "t-m4-s4",
+              "title": "Influence of Demography of Madhya Pradesh"
+            },
+            {
+              "id": "t-m4-s5",
+              "title": "Productivity of Human Resources and Employment"
+            },
+            {
+              "id": "t-m4-s6",
+              "title": "Progress of Intellectual Property Rights (IPR) in Madhya Pradesh"
+            },
+            {
+              "id": "t-m4-s7",
+              "title": "State Revenue, Expenditure, Debt and Financial Discipline"
+            }
+          ]
+        },
+        {
+          "id": "t-m5",
+          "title": "Unit-V Statistics, Data Analysis and Probability",
+          "subtopics": [
+            {
+              "id": "t-m5-s1",
+              "title": "Data collection techniques"
+            },
+            {
+              "id": "t-m5-s2",
+              "title": "Mean, Median and Mode - Calculations and Interpretations"
+            },
+            {
+              "id": "t-m5-s3",
+              "title": "Types of data analysis - Descriptive vs. Inferential"
+            },
+            {
+              "id": "t-m5-s4",
+              "title": "Sampling techniques"
+            },
+            {
+              "id": "t-m5-s5",
+              "title": "Data presentation techniques - Tables, charts, graphs"
+            },
+            {
+              "id": "t-m5-s6",
+              "title": "Basic concepts of probability"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

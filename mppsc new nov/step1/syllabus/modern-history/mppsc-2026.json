@@ -1,0 +1,193 @@
+{
+  "exam_id": "mppsc-2026",
+  "exam_title": "State Service Examination 2026",
+  "exam_date": "2026-01-05",
+  "exam_url": "https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf",
+  "content_sha256": "d71c53f302f3acee49020d5feca9bc92ae56307ed72ee30e8543f214351f6072",
+  "content_bytes": 1286387,
+  "content_pages": 46,
+  "source_note": "Wording copied from the PDF text layer of the official document above. Only spacing artifacts such as ofIndia were normalised with a space. No topic was added, removed or reworded. Obvious OCR letter errors in the text layer were corrected and are listed in normalization_notes.",
+  "status": "CONFIRMED",
+  "schema": "step1.syllabus.v1",
+  "subject": "modern-history",
+  "title": "State Service Examination 2026: history printed structures (Prelims Paper I parts 1-2 and Mains First Paper Part (A))",
+  "source": "https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf (1286387 bytes, 46 pages, metadata date 05 January 2026).",
+  "normalization_notes": [
+    "Spacing normalised where the text layer drops a space.",
+    "OCR letter corrections: Adminitration -> Administration; specia-l / modem line breaks joined; UNIT-n/Urs variants read as UNIT-II/III from page order. No bullet added, removed or reworded."
+  ],
+  "paper_title": "PAPER-I GENERAL STUDIES and FIRST PAPER PART-(A) HISTORY",
+  "parts": [
+    {
+      "id": "part-p1",
+      "title": "Prelims Paper I part 1: History of India",
+      "topics": [
+        {
+          "id": "t-p1a",
+          "title": "Concepts and Ideas - Ancient Indian Knowledge Tradition, Bharatvarsha, Vedas, Upanishad, Aranyaka, Brahman Granth, Shaddarshan, Smritiyan, Kit Sabha-Samiti, Gantantra (Republic), Varnashrama, Purushartha, Rin Sanskara, Panch Mahayagya/Yagya, Principle of Karma, Bodhisatva, Teerthankar",
+          "subtopics": []
+        },
+        {
+          "id": "t-p1b",
+          "title": "Salient features, Events and their administrative, Social and Economic Systems of Ancient and Medieval India",
+          "subtopics": []
+        },
+        {
+          "id": "t-p1c",
+          "title": "India's cultural heritage - Artforms, literature, festivals and events",
+          "subtopics": []
+        },
+        {
+          "id": "t-p1d",
+          "title": "Social and Religious Reform Movements in 19th and 20th century",
+          "subtopics": []
+        },
+        {
+          "id": "t-p1e",
+          "title": "Independence Struggle and Indian National Movement",
+          "subtopics": []
+        },
+        {
+          "id": "t-p1f",
+          "title": "Integration and Reorganization of India after Independence",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "id": "part-p2",
+      "title": "Prelims Paper I part 2: History, Culture and Literature of Madhya Pradesh",
+      "topics": [
+        {
+          "id": "t-p2a",
+          "title": "Major Events and Major Dynasties of Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p2b",
+          "title": "Contribution of Madhya Pradesh in Freedom Movement",
+          "subtopics": []
+        },
+        {
+          "id": "t-p2c",
+          "title": "Major Arts and Sculpture of Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p2d",
+          "title": "Major Tribes and Dialects of Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p2e",
+          "title": "Major Festivals, Folk Music, Folk Arts and Folk literature of Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p2f",
+          "title": "Important literary Creators of Madhya Pradesh and their Literary Creations",
+          "subtopics": []
+        },
+        {
+          "id": "t-p2g",
+          "title": "Major Tourist Places of Religious, Cultural and Archaeological Importance in Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p2h",
+          "title": "World Heritage sites in Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p2i",
+          "title": "Important Tribal Personalities of Madhya Pradesh",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "id": "part-m1",
+      "title": "Mains First Paper Part (A): History",
+      "topics": [
+        {
+          "id": "t-m1",
+          "title": "UNIT-I",
+          "subtopics": [
+            {
+              "id": "t-m1-s1",
+              "title": "Indian History - Political, Economic, Social and Cultural History of India from Harappan civilization to 10th Century A.D."
+            },
+            {
+              "id": "t-m1-s2",
+              "title": "Political, Economic, Social and Cultural History of India from 11th to 18th Century A.D."
+            },
+            {
+              "id": "t-m1-s3",
+              "title": "Sultanate and Mughal Rulers and their Administration and Evolution of Medieval Culture"
+            }
+          ]
+        },
+        {
+          "id": "t-m2",
+          "title": "UNIT-II",
+          "subtopics": [
+            {
+              "id": "t-m2-s1",
+              "title": "Pre-historic and Protohistoric Madhya Pradesh, Major Dynasties of Madhya Pradesh - Gardbhill, Nag, Olinkar and Parivrajak, Uccha Kalp, Gurjar-Pratihara, Kalchuri, Chandel, Parmar, Tomar, Gond and Kacchapghaat Dynasty"
+            }
+          ]
+        },
+        {
+          "id": "t-m3",
+          "title": "UNIT-III",
+          "subtopics": [
+            {
+              "id": "t-m3-s1",
+              "title": "Impact of British Rule on Indian Economy and Society"
+            },
+            {
+              "id": "t-m3-s2",
+              "title": "Reactions of Indians against British Colonial Rule - Peasant and Tribal Revolts, the First Freedom Movement of Independence, Indian Renaissance - National Freedom Movement and its leaders"
+            },
+            {
+              "id": "t-m3-s3",
+              "title": "Freedom Movement in Madhya Pradesh"
+            }
+          ]
+        },
+        {
+          "id": "t-m4",
+          "title": "UNIT-IV",
+          "subtopics": [
+            {
+              "id": "t-m4-s1",
+              "title": "Emergence of India as a Republic Nation, Reorganization of States, Formation of Madhya Pradesh, Major events of the post independence period"
+            },
+            {
+              "id": "t-m4-s2",
+              "title": "Indian Cultural Heritage (with special reference to Madhya Pradesh) - Salient aspects of Art Forms, Literature, Festivals and Architecture from ancient to modern time"
+            },
+            {
+              "id": "t-m4-s3",
+              "title": "World Heritage Sites and Tourism in Madhya Pradesh"
+            }
+          ]
+        },
+        {
+          "id": "t-m5",
+          "title": "UNIT-V",
+          "subtopics": [
+            {
+              "id": "t-m5-s1",
+              "title": "Major Princely States of Madhya Pradesh - Gondwana, Bundeli, Bagheli, Holkar, Scindia and Bhopal State (till independence)"
+            },
+            {
+              "id": "t-m5-s2",
+              "title": "Struggle of Tribal Heroes of Madhya Pradesh and contribution in History - Shankar Shah, Raghunath Shah, Bhimaji Nayak, Khajya Nayak, Tantya Bhil, Ganjan Singh Korku, Badal Bhoe, Pema Falya"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

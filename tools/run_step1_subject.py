@@ -73,11 +73,13 @@ def _usable_ledger(candidates):
 def _book_paths(book, subject=''):
     """The markdown and a ledger that actually holds pages, for one book.
 
-    `runtime/step2/books/<book_id>/` is where the Step 0 extraction keeps both
-    files. `work/subjects/<subject>/books/<book_id>/` keeps a copy, but for many
-    books that copy is an empty placeholder, so a candidate counts only when it
-    holds at least one page. A rebuilt ledger under
-    `runtime/step1/<subject>/rebuilt_ledgers/` comes last.
+    Order is the wiring fix for this pass. The real ledgers live at
+    `runtime/step2/books/<book_id>/pages.json` (171 files on this host).
+    `runtime/step0/runs/` holds 85 directories and zero ledgers, so it is kept
+    only as a last fallback and must never outrank step2. A candidate counts
+    only when it holds at least one page, so an empty placeholder in
+    `work/subjects/<subject>/books/<book_id>/` never wins over a real ledger.
+    `runtime/step2/books/<book_id>/pages.json` is checked first explicitly.
     """
     book_id = str(book.get('book_id') or '')
     md_rel = str(book.get('md_rel') or '')
@@ -88,7 +90,8 @@ def _book_paths(book, subject=''):
         PROJECT / md_rel,
         NOV / md_rel,
     ])
-    candidates = [compiled / 'pages.json']
+    step2_ledger = NOV / 'runtime' / 'step2' / 'books' / book_id / 'pages.json'
+    candidates = [step2_ledger, compiled / 'pages.json']
     if md is not None:
         candidates.append(md.with_name('pages.json'))
     if subject:

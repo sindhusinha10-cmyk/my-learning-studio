@@ -6,10 +6,10 @@ rows: 4231
 
 | Syllabus tree | Part rule | Units | Covered | Percent | PARTIAL | GAP | part_conflict | part check not run | FULL / PARTLY / NONE |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| authored tree (registered) | on | 112 | 55 | 49.1 | 57 | 0 | 53 | 40 | 18 / 94 / 0 |
-| authored tree (registered) | off | 112 | 108 | 96.4 | 4 | 0 | 0 | 0 | 28 / 84 / 0 |
-| official printed headings (draft) | on | 28 | 7 | 25.0 | 9 | 12 | 7 | 5 | 3 / 13 / 12 |
-| official printed headings (draft) | off | 28 | 14 | 50.0 | 2 | 12 | 0 | 0 | 3 / 13 / 12 |
+| authored teaching tree | on | 112 | 108 | 96.4 | 4 | 0 | 0 | 0 | 28 / 84 / 0 |
+| authored teaching tree | off | 112 | 108 | 96.4 | 4 | 0 | 0 | 0 | 28 / 84 / 0 |
+| official mppsc-2026 | on | 28 | 7 | 25.0 | 9 | 12 | 7 | 5 | 3 / 13 / 12 |
+| official mppsc-2026 | off | 28 | 14 | 50.0 | 2 | 12 | 0 | 0 | 3 / 13 / 12 |
 
 The percent is covered units divided by units in that tree. A tree with fewer units can produce a higher percent without covering more of the library, so read the covered count beside the percent.
 

@@ -1,0 +1,3047 @@
+{
+  "schema": "step1.story.v1",
+  "subject": "economy",
+  "segments": [
+    {
+      "id": "seg-1",
+      "order": 1,
+      "part": "Further topics",
+      "title": "Historical Background and Making of the Constitution",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "583041e8655bb01603a4e903",
+          "sheet_start": 2,
+          "sheet_end": 4
+        }
+      ],
+      "children": [
+        "node-f23c48609d3c462d"
+      ]
+    },
+    {
+      "id": "seg-2",
+      "order": 2,
+      "part": "Further topics",
+      "title": "Fundamental Rights",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 202,
+          "sheet_end": 202
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 389,
+          "sheet_end": 389
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 389,
+          "sheet_end": 400
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 402,
+          "sheet_end": 402
+        }
+      ],
+      "children": [
+        "node-e7ef1d2abe1356a5",
+        "node-d88ee29850495ac5",
+        "node-cd2e6cca3fdd8c96",
+        "node-d2fe079d9117e0a2"
+      ]
+    },
+    {
+      "id": "seg-3",
+      "order": 3,
+      "part": "Further topics",
+      "title": "Directive Principles of State Policy",
+      "beat": "Chapters from 15 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "0ce8928d85f9892111cd3712",
+          "sheet_start": 12,
+          "sheet_end": 12
+        },
+        {
+          "book_id": "1a4d76d84e5cb0297f92399a",
+          "sheet_start": 8,
+          "sheet_end": 12
+        },
+        {
+          "book_id": "355945ec093136c87fe75a08",
+          "sheet_start": 1,
+          "sheet_end": 8
+        },
+        {
+          "book_id": "6de2095460a62664aa8a6bdd",
+          "sheet_start": 159,
+          "sheet_end": 159
+        },
+        {
+          "book_id": "728a823c4580bea688ce0857",
+          "sheet_start": 10,
+          "sheet_end": 46
+        },
+        {
+          "book_id": "831a78b3b9ba229b67bf534a",
+          "sheet_start": 1,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "831a78b3b9ba229b67bf534a",
+          "sheet_start": 1,
+          "sheet_end": 20
+        },
+        {
+          "book_id": "96c0d2bb997afbaf8f391af1",
+          "sheet_start": 11,
+          "sheet_end": 11
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 2,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 4,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 7,
+          "sheet_end": 7
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 8,
+          "sheet_end": 8
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 15,
+          "sheet_end": 15
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 21,
+          "sheet_end": 21
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 22,
+          "sheet_end": 22
+        },
+        {
+          "book_id": "ae1cde6afe83865b3545dc4b",
+          "sheet_start": 1,
+          "sheet_end": 55
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 6,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 120,
+          "sheet_end": 121
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 122,
+          "sheet_end": 123
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 124,
+          "sheet_end": 124
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 126,
+          "sheet_end": 127
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 128,
+          "sheet_end": 129
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 130,
+          "sheet_end": 131
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 132,
+          "sheet_end": 132
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 134,
+          "sheet_end": 135
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 136,
+          "sheet_end": 137
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 138,
+          "sheet_end": 138
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 140,
+          "sheet_end": 141
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 142,
+          "sheet_end": 142
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 144,
+          "sheet_end": 144
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 146,
+          "sheet_end": 147
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 148,
+          "sheet_end": 149
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 150,
+          "sheet_end": 150
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 152,
+          "sheet_end": 153
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 154,
+          "sheet_end": 154
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 156,
+          "sheet_end": 157
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 158,
+          "sheet_end": 158
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 160,
+          "sheet_end": 160
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 160,
+          "sheet_end": 161
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 162,
+          "sheet_end": 162
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 163,
+          "sheet_end": 163
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 164,
+          "sheet_end": 165
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 166,
+          "sheet_end": 166
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 168,
+          "sheet_end": 168
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 170,
+          "sheet_end": 171
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 172,
+          "sheet_end": 172
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 174,
+          "sheet_end": 175
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 176,
+          "sheet_end": 177
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 178,
+          "sheet_end": 178
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 180,
+          "sheet_end": 180
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 182,
+          "sheet_end": 182
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 184,
+          "sheet_end": 184
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 186,
+          "sheet_end": 186
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 188,
+          "sheet_end": 189
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 190,
+          "sheet_end": 190
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 192,
+          "sheet_end": 192
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 194,
+          "sheet_end": 194
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 196,
+          "sheet_end": 197
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 198,
+          "sheet_end": 198
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 200,
+          "sheet_end": 200
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 201,
+          "sheet_end": 201
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 202,
+          "sheet_end": 203
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 204,
+          "sheet_end": 204
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 206,
+          "sheet_end": 206
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 255,
+          "sheet_end": 255
+        },
+        {
+          "book_id": "b81c1af79543db92ab008280",
+          "sheet_start": 20,
+          "sheet_end": 20
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 71,
+          "sheet_end": 71
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 81,
+          "sheet_end": 167
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 211,
+          "sheet_end": 211
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 250,
+          "sheet_end": 250
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 251,
+          "sheet_end": 252
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 337,
+          "sheet_end": 339
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 391,
+          "sheet_end": 391
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 455,
+          "sheet_end": 455
+        },
+        {
+          "book_id": "d0c48b8ee8158fe470f77303",
+          "sheet_start": 1,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "d0c48b8ee8158fe470f77303",
+          "sheet_start": 3,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "sheet_start": 1,
+          "sheet_end": 26
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "sheet_start": 27,
+          "sheet_end": 27
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "sheet_start": 27,
+          "sheet_end": 41
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "sheet_start": 30,
+          "sheet_end": 30
+        }
+      ],
+      "children": [
+        "node-bc7c270f90d3c280",
+        "node-6611c9c58c450330",
+        "node-a228b453e1cb3001",
+        "node-bea8a6230e90e026",
+        "node-697016bb9e56da90",
+        "node-65791cc19e88019d",
+        "node-009e603b518e04ed",
+        "node-fc48566410318d01",
+        "node-6280acd70d3b8a1b",
+        "node-6738b1917ece12b7",
+        "node-e0aba3434fd9414b",
+        "node-760fbd1cc3360694",
+        "node-41b87879d55f0b61",
+        "node-00adac8d8ff7db9c",
+        "node-84e0f9167b52a353",
+        "node-8ae2821bb7b583e4",
+        "node-b99ceee949d8f25c",
+        "node-200de7523edfc3c2",
+        "node-41714f2638248afd",
+        "node-0a7e0f5d423b78e7",
+        "node-213b0f6b55fbaa57",
+        "node-9bbc59b992dd5b42",
+        "node-73b37ae30bdb85d6",
+        "node-c9cfb0c33ffb8475",
+        "node-b301d94ddd59bfd8",
+        "node-b24896781e71b136",
+        "node-5d820a1737cb3c6f",
+        "node-4a4ecbd36b8c5ee0",
+        "node-935e8003c5e1733a",
+        "node-a905a1f2766480dd",
+        "node-e08772e53778b42a",
+        "node-8438c447641b65d3",
+        "node-408eda12c53ed77d",
+        "node-255c6f4384a08889",
+        "node-ca15c9932f8c14d6",
+        "node-b18d8e57ab643720",
+        "node-930127d76f3711f3",
+        "node-d301b5f2260e203e",
+        "node-ab98c495d1dbbf8a",
+        "node-9c970646000708be",
+        "node-a00dd7356742bccf",
+        "node-6fa1b98d5aa23570",
+        "node-ac48e4c7da34b7be",
+        "node-a9f317e02df5a55b"
+      ]
+    },
+    {
+      "id": "seg-4",
+      "order": 4,
+      "part": "Further topics",
+      "title": "Fundamental Duties",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 277,
+          "sheet_end": 277
+        }
+      ],
+      "children": [
+        "node-fad9c3f586c12dad"
+      ]
+    },
+    {
+      "id": "seg-5",
+      "order": 5,
+      "part": "Further topics",
+      "title": "Basic Structure Doctrine",
+      "beat": "Chapters from 14 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "0ce8928d85f9892111cd3712",
+          "sheet_start": 5,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "1b98353138d92644f243abf4",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "2855738033c454c9a7d95851",
+          "sheet_start": 1,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "48f9b9fdbec5125406cf62cd",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "583041e8655bb01603a4e903",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "68b0ea101b99992a6d85db7c",
+          "sheet_start": 1,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "6cab80d00d07ca0239333599",
+          "sheet_start": 1,
+          "sheet_end": 19
+        },
+        {
+          "book_id": "75ec86be905cbc65d4124fb5",
+          "sheet_start": 10,
+          "sheet_end": 13
+        },
+        {
+          "book_id": "93d4cb0c756212423eeec4d1",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 186,
+          "sheet_end": 186
+        },
+        {
+          "book_id": "bd05aaffdd5972a1d34daaab",
+          "sheet_start": 2,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "def3e57f5883d6b45c5bf680",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "f46f6974218df61975b2ffa7",
+          "sheet_start": 6,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "f46f6974218df61975b2ffa7",
+          "sheet_start": 7,
+          "sheet_end": 7
+        },
+        {
+          "book_id": "f46f6974218df61975b2ffa7",
+          "sheet_start": 10,
+          "sheet_end": 13
+        },
+        {
+          "book_id": "f71e1ab74e7eb13c7e5cf175",
+          "sheet_start": 1,
+          "sheet_end": 2
+        }
+      ],
+      "children": [
+        "node-865782fce76b74be",
+        "node-bf0091c17105b79b",
+        "node-81f0dc6986b160c6",
+        "node-78e4ec09932b587c",
+        "node-5a6e6f943188aabf",
+        "node-f1cd8217a3de3637",
+        "node-22e167565123a2f4",
+        "node-9efe3e87a8bc9934",
+        "node-ff8918b742133caf",
+        "node-dbc5c6d066fe6118",
+        "node-1a0d938add5b980f",
+        "node-872713d1073f044d",
+        "node-3e0aa0ac46c0bbc6",
+        "node-040510f030a05f06",
+        "node-2fe82913c88a06a3",
+        "node-be4c4c94d98e0897",
+        "node-83ed9f01146c73bc"
+      ]
+    },
+    {
+      "id": "seg-6",
+      "order": 6,
+      "part": "Further topics",
+      "title": "Union Executive",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "fed37443bbb1c948ff4292c6",
+          "sheet_start": 14,
+          "sheet_end": 14
+        }
+      ],
+      "children": [
+        "node-7cc6990692887c10"
+      ]
+    },
+    {
+      "id": "seg-7",
+      "order": 7,
+      "part": "Further topics",
+      "title": "Supreme Court and Judiciary",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "b81c1af79543db92ab008280",
+          "sheet_start": 21,
+          "sheet_end": 21
+        }
+      ],
+      "children": [
+        "node-aade73c78ca44ade"
+      ]
+    },
+    {
+      "id": "seg-8",
+      "order": 8,
+      "part": "Further topics",
+      "title": "Centre-State Relations",
+      "beat": "Chapters from 2 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 193,
+          "sheet_end": 193
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "sheet_start": 10,
+          "sheet_end": 10
+        }
+      ],
+      "children": [
+        "node-84bdf3caef0543ec",
+        "node-5624977b77070b7b"
+      ]
+    },
+    {
+      "id": "seg-9",
+      "order": 9,
+      "part": "Further topics",
+      "title": "Emergency Provisions",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 163,
+          "sheet_end": 163
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 180,
+          "sheet_end": 180
+        }
+      ],
+      "children": [
+        "node-afe4c59f24b9e34a",
+        "node-96615837e5e8c036"
+      ]
+    },
+    {
+      "id": "seg-10",
+      "order": 10,
+      "part": "Further topics",
+      "title": "Local Self-Government",
+      "beat": "Chapters from 10 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "03cdc4978774f52d123f0785",
+          "sheet_start": 7,
+          "sheet_end": 10
+        },
+        {
+          "book_id": "2855738033c454c9a7d95851",
+          "sheet_start": 3,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "3f8170973c78f958d1393371",
+          "sheet_start": 25,
+          "sheet_end": 27
+        },
+        {
+          "book_id": "6de2095460a62664aa8a6bdd",
+          "sheet_start": 158,
+          "sheet_end": 158
+        },
+        {
+          "book_id": "8750a309dfded2795cd3bc2a",
+          "sheet_start": 16,
+          "sheet_end": 17
+        },
+        {
+          "book_id": "93d5578fc973b84b010f294f",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 46,
+          "sheet_end": 46
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 178,
+          "sheet_end": 178
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 190,
+          "sheet_end": 190
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 201,
+          "sheet_end": 201
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 50,
+          "sheet_end": 59
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 58,
+          "sheet_end": 162
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 142,
+          "sheet_end": 142
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 158,
+          "sheet_end": 158
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 164,
+          "sheet_end": 164
+        },
+        {
+          "book_id": "dfd37a6671f58335b1a4328b",
+          "sheet_start": 15,
+          "sheet_end": 16
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "sheet_start": 4,
+          "sheet_end": 4
+        }
+      ],
+      "children": [
+        "node-aaa20f38715d76c7",
+        "node-2a8e5a867d7d1e49",
+        "node-5ae81598c3a0ca8d",
+        "node-9eaac38ccc4111c8",
+        "node-dd885cdfb359782d",
+        "node-0996c0fdb4fbfdb6",
+        "node-f6a201a54c148d8c",
+        "node-97f85a5eeb6879df",
+        "node-a5f5a830818e492b",
+        "node-680b9708570a2604",
+        "node-91ce8d6530d63d5a",
+        "node-881f120887c638f7",
+        "node-94447517bb212e42",
+        "node-55fb4a3219ddd5e5",
+        "node-3e1c7566620528f1",
+        "node-a91848579d69864f",
+        "node-ed66ccc014459d1d"
+      ]
+    },
+    {
+      "id": "seg-11",
+      "order": 11,
+      "part": "Further topics",
+      "title": "Constitutional Bodies",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "08a9dfab4f0148d5262ac7bd",
+          "sheet_start": 9,
+          "sheet_end": 37
+        }
+      ],
+      "children": [
+        "node-a61c071a4348b392"
+      ]
+    },
+    {
+      "id": "seg-12",
+      "order": 12,
+      "part": "Further topics",
+      "title": "Elections and Political Parties",
+      "beat": "Chapters from 2 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "6de2095460a62664aa8a6bdd",
+          "sheet_start": 160,
+          "sheet_end": 160
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 190,
+          "sheet_end": 190
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 192,
+          "sheet_end": 192
+        }
+      ],
+      "children": [
+        "node-5132f707851f417d",
+        "node-492a97b1938b2e65",
+        "node-071f079654c3fe95"
+      ]
+    },
+    {
+      "id": "seg-13",
+      "order": 13,
+      "part": "Further topics",
+      "title": "Special Provisions and Scheduled Areas",
+      "beat": "Chapters from 2 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [
+        {
+          "book_id": "0ce8928d85f9892111cd3712",
+          "sheet_start": 6,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "0ce8928d85f9892111cd3712",
+          "sheet_start": 11,
+          "sheet_end": 11
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 115,
+          "sheet_end": 430
+        }
+      ],
+      "children": [
+        "node-ab86054507a8b889",
+        "node-e6985a33282416a8",
+        "node-854e4cc1efa2a5ea"
+      ]
+    },
+    {
+      "segment_id": "seg-f14",
+      "order": 14,
+      "part": "Fiction frames",
+      "topic_id": "topic-preamble",
+      "title": "A frame without a source: Preamble",
+      "beat": "No book in this library covers Preamble; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [],
+      "children": [],
+      "ledger": {
+        "topic_rows": 0,
+        "rows_with_evidence": 0,
+        "checked": true
+      },
+      "id": "seg-f14"
+    },
+    {
+      "segment_id": "seg-f15",
+      "order": 15,
+      "part": "Fiction frames",
+      "topic_id": "topic-salient-features-of-the-constitution",
+      "title": "A frame without a source: Salient Features of the Constitution",
+      "beat": "No book in this library covers Salient Features of the Constitution; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [],
+      "children": [],
+      "ledger": {
+        "topic_rows": 0,
+        "rows_with_evidence": 0,
+        "checked": true
+      },
+      "id": "seg-f15"
+    },
+    {
+      "segment_id": "seg-f16",
+      "order": 16,
+      "part": "Fiction frames",
+      "topic_id": "topic-amendment-of-the-constitution",
+      "title": "A frame without a source: Amendment of the Constitution",
+      "beat": "No book in this library covers Amendment of the Constitution; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [],
+      "children": [],
+      "ledger": {
+        "topic_rows": 0,
+        "rows_with_evidence": 0,
+        "checked": true
+      },
+      "id": "seg-f16"
+    },
+    {
+      "segment_id": "seg-f17",
+      "order": 17,
+      "part": "Fiction frames",
+      "topic_id": "topic-state-executive",
+      "title": "A frame without a source: State Executive",
+      "beat": "No book in this library covers State Executive; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [],
+      "children": [],
+      "ledger": {
+        "topic_rows": 0,
+        "rows_with_evidence": 0,
+        "checked": true
+      },
+      "id": "seg-f17"
+    },
+    {
+      "segment_id": "seg-f18",
+      "order": 18,
+      "part": "Fiction frames",
+      "topic_id": "topic-parliament",
+      "title": "A frame without a source: Parliament",
+      "beat": "No book in this library covers Parliament; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [],
+      "children": [],
+      "ledger": {
+        "topic_rows": 0,
+        "rows_with_evidence": 0,
+        "checked": true
+      },
+      "id": "seg-f18"
+    },
+    {
+      "segment_id": "seg-f19",
+      "order": 19,
+      "part": "Fiction frames",
+      "topic_id": "topic-state-legislature",
+      "title": "A frame without a source: State Legislature",
+      "beat": "No book in this library covers State Legislature; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [],
+      "children": [],
+      "ledger": {
+        "topic_rows": 0,
+        "rows_with_evidence": 0,
+        "checked": true
+      },
+      "id": "seg-f19"
+    },
+    {
+      "segment_id": "seg-f20",
+      "order": 20,
+      "part": "Fiction frames",
+      "topic_id": "topic-official-language-and-constitutional-schedules",
+      "title": "A frame without a source: Official Language and Constitutional Schedules",
+      "beat": "No book in this library covers Official Language and Constitutional Schedules; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "subjects": [
+        "economy"
+      ],
+      "source_map": [],
+      "children": [],
+      "ledger": {
+        "topic_rows": 0,
+        "rows_with_evidence": 0,
+        "checked": true
+      },
+      "id": "seg-f20"
+    }
+  ],
+  "unframed_topics": [
+    {
+      "topic_id": "topic-preamble",
+      "title": "Preamble"
+    },
+    {
+      "topic_id": "topic-salient-features-of-the-constitution",
+      "title": "Salient Features of the Constitution"
+    },
+    {
+      "topic_id": "topic-amendment-of-the-constitution",
+      "title": "Amendment of the Constitution"
+    },
+    {
+      "topic_id": "topic-state-executive",
+      "title": "State Executive"
+    },
+    {
+      "topic_id": "topic-parliament",
+      "title": "Parliament"
+    },
+    {
+      "topic_id": "topic-state-legislature",
+      "title": "State Legislature"
+    },
+    {
+      "topic_id": "topic-official-language-and-constitutional-schedules",
+      "title": "Official Language and Constitutional Schedules"
+    }
+  ],
+  "fiction_refused": [],
+  "coverage_by_segment": [
+    {
+      "segment_id": "seg-1",
+      "order": 1,
+      "title": "Historical Background and Making of the Constitution",
+      "part": "Further topics",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "583041e8655bb01603a4e903",
+          "sheet_start": 2,
+          "sheet_end": 4
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-2",
+      "order": 2,
+      "title": "Fundamental Rights",
+      "part": "Further topics",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 202,
+          "sheet_end": 202
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 389,
+          "sheet_end": 389
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 389,
+          "sheet_end": 400
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 402,
+          "sheet_end": 402
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-3",
+      "order": 3,
+      "title": "Directive Principles of State Policy",
+      "part": "Further topics",
+      "beat": "Chapters from 15 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "0ce8928d85f9892111cd3712",
+          "sheet_start": 12,
+          "sheet_end": 12
+        },
+        {
+          "book_id": "1a4d76d84e5cb0297f92399a",
+          "sheet_start": 8,
+          "sheet_end": 12
+        },
+        {
+          "book_id": "355945ec093136c87fe75a08",
+          "sheet_start": 1,
+          "sheet_end": 8
+        },
+        {
+          "book_id": "6de2095460a62664aa8a6bdd",
+          "sheet_start": 159,
+          "sheet_end": 159
+        },
+        {
+          "book_id": "728a823c4580bea688ce0857",
+          "sheet_start": 10,
+          "sheet_end": 46
+        },
+        {
+          "book_id": "831a78b3b9ba229b67bf534a",
+          "sheet_start": 1,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "831a78b3b9ba229b67bf534a",
+          "sheet_start": 1,
+          "sheet_end": 20
+        },
+        {
+          "book_id": "96c0d2bb997afbaf8f391af1",
+          "sheet_start": 11,
+          "sheet_end": 11
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 2,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 4,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 7,
+          "sheet_end": 7
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 8,
+          "sheet_end": 8
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 15,
+          "sheet_end": 15
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 21,
+          "sheet_end": 21
+        },
+        {
+          "book_id": "a7c7a813dc94d142a9037e72",
+          "sheet_start": 22,
+          "sheet_end": 22
+        },
+        {
+          "book_id": "ae1cde6afe83865b3545dc4b",
+          "sheet_start": 1,
+          "sheet_end": 55
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 6,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 120,
+          "sheet_end": 121
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 122,
+          "sheet_end": 123
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 124,
+          "sheet_end": 124
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 126,
+          "sheet_end": 127
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 128,
+          "sheet_end": 129
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 130,
+          "sheet_end": 131
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 132,
+          "sheet_end": 132
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 134,
+          "sheet_end": 135
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 136,
+          "sheet_end": 137
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 138,
+          "sheet_end": 138
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 140,
+          "sheet_end": 141
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 142,
+          "sheet_end": 142
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 144,
+          "sheet_end": 144
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 146,
+          "sheet_end": 147
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 148,
+          "sheet_end": 149
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 150,
+          "sheet_end": 150
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 152,
+          "sheet_end": 153
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 154,
+          "sheet_end": 154
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 156,
+          "sheet_end": 157
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 158,
+          "sheet_end": 158
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 160,
+          "sheet_end": 160
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 160,
+          "sheet_end": 161
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 162,
+          "sheet_end": 162
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 163,
+          "sheet_end": 163
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 164,
+          "sheet_end": 165
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 166,
+          "sheet_end": 166
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 168,
+          "sheet_end": 168
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 170,
+          "sheet_end": 171
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 172,
+          "sheet_end": 172
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 174,
+          "sheet_end": 175
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 176,
+          "sheet_end": 177
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 178,
+          "sheet_end": 178
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 180,
+          "sheet_end": 180
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 182,
+          "sheet_end": 182
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 184,
+          "sheet_end": 184
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 186,
+          "sheet_end": 186
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 188,
+          "sheet_end": 189
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 190,
+          "sheet_end": 190
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 192,
+          "sheet_end": 192
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 194,
+          "sheet_end": 194
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 196,
+          "sheet_end": 197
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 198,
+          "sheet_end": 198
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 200,
+          "sheet_end": 200
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 201,
+          "sheet_end": 201
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 202,
+          "sheet_end": 203
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 204,
+          "sheet_end": 204
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 206,
+          "sheet_end": 206
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 255,
+          "sheet_end": 255
+        },
+        {
+          "book_id": "b81c1af79543db92ab008280",
+          "sheet_start": 20,
+          "sheet_end": 20
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 71,
+          "sheet_end": 71
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 81,
+          "sheet_end": 167
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 211,
+          "sheet_end": 211
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 250,
+          "sheet_end": 250
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 251,
+          "sheet_end": 252
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 337,
+          "sheet_end": 339
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 391,
+          "sheet_end": 391
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 455,
+          "sheet_end": 455
+        },
+        {
+          "book_id": "d0c48b8ee8158fe470f77303",
+          "sheet_start": 1,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "d0c48b8ee8158fe470f77303",
+          "sheet_start": 3,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "sheet_start": 1,
+          "sheet_end": 26
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "sheet_start": 27,
+          "sheet_end": 27
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "sheet_start": 27,
+          "sheet_end": 41
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "sheet_start": 30,
+          "sheet_end": 30
+        }
+      ],
+      "units": [
+        {
+          "unit_id": "t-15-s5",
+          "topic": "Money, Inflation and Monetary Policy",
+          "subtopic": "The Inflation Targeting Framework and the Monetary Policy Committee",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
+        },
+        {
+          "unit_id": "t-17-s5",
+          "topic": "Capital Markets, Insurance and Digital Payments",
+          "subtopic": "Digital Payments, the Unified Payments Interface and the Central Bank Digital Currency",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-18-s1",
+          "topic": "Government Budget, Deficits and Public Debt",
+          "subtopic": "Structure of the Budget and the Fiscal Year",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-18-s4",
+          "topic": "Government Budget, Deficits and Public Debt",
+          "subtopic": "Fiscal, Revenue and Primary Deficits",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-18-s5",
+          "topic": "Government Budget, Deficits and Public Debt",
+          "subtopic": "Fiscal Responsibility Law and How It Has Worked",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-18-s6",
+          "topic": "Government Budget, Deficits and Public Debt",
+          "subtopic": "Public Debt, Liabilities and Debt Management",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-19-s5",
+          "topic": "Taxation and Fiscal Federalism",
+          "subtopic": "Tax Reform, the Tax to GDP Ratio and Compliance",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-20-s2",
+          "topic": "Balance of Payments, Trade and the Exchange Rate",
+          "subtopic": "Composition and Direction of Foreign Trade",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-20-s3",
+          "topic": "Balance of Payments, Trade and the Exchange Rate",
+          "subtopic": "Foreign Trade Policy and Export Promotion",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-20-s4",
+          "topic": "Balance of Payments, Trade and the Exchange Rate",
+          "subtopic": "Exchange Rate Arrangements and the Managed Float",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-20-s5",
+          "topic": "Balance of Payments, Trade and the Exchange Rate",
+          "subtopic": "Foreign Exchange Reserves and External Borrowings",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-21-s1",
+          "topic": "Foreign Investment, Aid and International Institutions",
+          "subtopic": "Foreign Direct Investment: Policy, Sources and Performance",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
+        },
+        {
+          "unit_id": "t-21-s2",
+          "topic": "Foreign Investment, Aid and International Institutions",
+          "subtopic": "Foreign Portfolio Investment and Capital Account Convertibility",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
+        },
+        {
+          "unit_id": "t-21-s3",
+          "topic": "Foreign Investment, Aid and International Institutions",
+          "subtopic": "Foreign Aid and Grants and Their Conditions",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
+        },
+        {
+          "unit_id": "t-21-s4",
+          "topic": "Foreign Investment, Aid and International Institutions",
+          "subtopic": "The International Monetary Fund and the World Bank",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
+        },
+        {
+          "unit_id": "t-21-s5",
+          "topic": "Foreign Investment, Aid and International Institutions",
+          "subtopic": "The World Trade Organization, Trade Rounds and Groupings Such as G20 and BRICS",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
+        }
+      ],
+      "full": 1,
+      "partly": 15,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-4",
+      "order": 4,
+      "title": "Fundamental Duties",
+      "part": "Further topics",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 277,
+          "sheet_end": 277
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-5",
+      "order": 5,
+      "title": "Basic Structure Doctrine",
+      "part": "Further topics",
+      "beat": "Chapters from 14 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "0ce8928d85f9892111cd3712",
+          "sheet_start": 5,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "1b98353138d92644f243abf4",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "2855738033c454c9a7d95851",
+          "sheet_start": 1,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "48f9b9fdbec5125406cf62cd",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "583041e8655bb01603a4e903",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "68b0ea101b99992a6d85db7c",
+          "sheet_start": 1,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "6cab80d00d07ca0239333599",
+          "sheet_start": 1,
+          "sheet_end": 19
+        },
+        {
+          "book_id": "75ec86be905cbc65d4124fb5",
+          "sheet_start": 10,
+          "sheet_end": 13
+        },
+        {
+          "book_id": "93d4cb0c756212423eeec4d1",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 186,
+          "sheet_end": 186
+        },
+        {
+          "book_id": "bd05aaffdd5972a1d34daaab",
+          "sheet_start": 2,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "def3e57f5883d6b45c5bf680",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "f46f6974218df61975b2ffa7",
+          "sheet_start": 6,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "f46f6974218df61975b2ffa7",
+          "sheet_start": 7,
+          "sheet_end": 7
+        },
+        {
+          "book_id": "f46f6974218df61975b2ffa7",
+          "sheet_start": 10,
+          "sheet_end": 13
+        },
+        {
+          "book_id": "f71e1ab74e7eb13c7e5cf175",
+          "sheet_start": 1,
+          "sheet_end": 2
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-6",
+      "order": 6,
+      "title": "Union Executive",
+      "part": "Further topics",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "fed37443bbb1c948ff4292c6",
+          "sheet_start": 14,
+          "sheet_end": 14
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-7",
+      "order": 7,
+      "title": "Supreme Court and Judiciary",
+      "part": "Further topics",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "b81c1af79543db92ab008280",
+          "sheet_start": 21,
+          "sheet_end": 21
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-8",
+      "order": 8,
+      "title": "Centre-State Relations",
+      "part": "Further topics",
+      "beat": "Chapters from 2 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 193,
+          "sheet_end": 193
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "sheet_start": 10,
+          "sheet_end": 10
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-9",
+      "order": 9,
+      "title": "Emergency Provisions",
+      "part": "Further topics",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 163,
+          "sheet_end": 163
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 180,
+          "sheet_end": 180
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-10",
+      "order": 10,
+      "title": "Local Self-Government",
+      "part": "Further topics",
+      "beat": "Chapters from 10 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "03cdc4978774f52d123f0785",
+          "sheet_start": 7,
+          "sheet_end": 10
+        },
+        {
+          "book_id": "2855738033c454c9a7d95851",
+          "sheet_start": 3,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "3f8170973c78f958d1393371",
+          "sheet_start": 25,
+          "sheet_end": 27
+        },
+        {
+          "book_id": "6de2095460a62664aa8a6bdd",
+          "sheet_start": 158,
+          "sheet_end": 158
+        },
+        {
+          "book_id": "8750a309dfded2795cd3bc2a",
+          "sheet_start": 16,
+          "sheet_end": 17
+        },
+        {
+          "book_id": "93d5578fc973b84b010f294f",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 46,
+          "sheet_end": 46
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 178,
+          "sheet_end": 178
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 190,
+          "sheet_end": 190
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 201,
+          "sheet_end": 201
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 50,
+          "sheet_end": 59
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 58,
+          "sheet_end": 162
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 142,
+          "sheet_end": 142
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 158,
+          "sheet_end": 158
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 164,
+          "sheet_end": 164
+        },
+        {
+          "book_id": "dfd37a6671f58335b1a4328b",
+          "sheet_start": 15,
+          "sheet_end": 16
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "sheet_start": 4,
+          "sheet_end": 4
+        }
+      ],
+      "units": [
+        {
+          "unit_id": "t-18-s2",
+          "topic": "Government Budget, Deficits and Public Debt",
+          "subtopic": "Revenue and Capital Receipts",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
+        }
+      ],
+      "full": 0,
+      "partly": 1,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-11",
+      "order": 11,
+      "title": "Constitutional Bodies",
+      "part": "Further topics",
+      "beat": "Chapters from 1 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "08a9dfab4f0148d5262ac7bd",
+          "sheet_start": 9,
+          "sheet_end": 37
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-12",
+      "order": 12,
+      "title": "Elections and Political Parties",
+      "part": "Further topics",
+      "beat": "Chapters from 2 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "6de2095460a62664aa8a6bdd",
+          "sheet_start": 160,
+          "sheet_end": 160
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 190,
+          "sheet_end": 190
+        },
+        {
+          "book_id": "b783bc8a2405f86be85e7244",
+          "sheet_start": 192,
+          "sheet_end": 192
+        }
+      ],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-13",
+      "order": 13,
+      "title": "Special Provisions and Scheduled Areas",
+      "part": "Further topics",
+      "beat": "Chapters from 2 book(s) support this topic.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "0ce8928d85f9892111cd3712",
+          "sheet_start": 6,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "0ce8928d85f9892111cd3712",
+          "sheet_start": 11,
+          "sheet_end": 11
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 115,
+          "sheet_end": 430
+        }
+      ],
+      "units": [
+        {
+          "unit_id": "t-7-s3",
+          "topic": "Wages, Labour Legislation and Social Security",
+          "subtopic": "Factories Act and the Older Labour Law Framework",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-8-s1",
+          "topic": "Land Reforms and Agricultural Structure",
+          "subtopic": "Land Tenure Before Independence and the Case for Reform",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-8-s2",
+          "topic": "Land Reforms and Agricultural Structure",
+          "subtopic": "Abolition of Intermediaries and Tenancy Legislation",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-8-s4",
+          "topic": "Land Reforms and Agricultural Structure",
+          "subtopic": "Regional Variation in the Outcome of Land Reforms",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-8-s5",
+          "topic": "Land Reforms and Agricultural Structure",
+          "subtopic": "Size Distribution of Holdings, Fragmentation and Land Records",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-10-s2",
+          "topic": "Farm Credit, Prices and Marketing",
+          "subtopic": "Role of NABARD, Cooperatives and Commercial Banks",
+          "verdict": "PARTLY",
+          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+          "placed_by": "matched_row_children"
+        },
+        {
+          "unit_id": "t-10-s4",
+          "topic": "Farm Credit, Prices and Marketing",
+          "subtopic": "Minimum Support Price and Public Procurement",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        },
+        {
+          "unit_id": "t-11-s1",
+          "topic": "Food Security, Animal Husbandry and Fisheries",
+          "subtopic": "Public Distribution System and the National Food Security Act",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
+        }
+      ],
+      "full": 0,
+      "partly": 8,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-f14",
+      "order": 14,
+      "title": "A frame without a source: Preamble",
+      "part": "Fiction frames",
+      "beat": "No book in this library covers Preamble; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "source_map": [],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-f15",
+      "order": 15,
+      "title": "A frame without a source: Salient Features of the Constitution",
+      "part": "Fiction frames",
+      "beat": "No book in this library covers Salient Features of the Constitution; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "source_map": [],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-f16",
+      "order": 16,
+      "title": "A frame without a source: Amendment of the Constitution",
+      "part": "Fiction frames",
+      "beat": "No book in this library covers Amendment of the Constitution; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "source_map": [],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-f17",
+      "order": 17,
+      "title": "A frame without a source: State Executive",
+      "part": "Fiction frames",
+      "beat": "No book in this library covers State Executive; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "source_map": [],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-f18",
+      "order": 18,
+      "title": "A frame without a source: Parliament",
+      "part": "Fiction frames",
+      "beat": "No book in this library covers Parliament; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "source_map": [],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-f19",
+      "order": 19,
+      "title": "A frame without a source: State Legislature",
+      "part": "Fiction frames",
+      "beat": "No book in this library covers State Legislature; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "source_map": [],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-f20",
+      "order": 20,
+      "title": "A frame without a source: Official Language and Constitutional Schedules",
+      "part": "Fiction frames",
+      "beat": "No book in this library covers Official Language and Constitutional Schedules; this frame is an invented bridge and carries no coverage.",
+      "provenance": "FICTIONAL",
+      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+      "source_map": [],
+      "units": [],
+      "full": 0,
+      "partly": 0,
+      "none": 0
+    }
+  ],
+  "coverage_summary": {
+    "units": 127,
+    "full": 8,
+    "partly": 109,
+    "none": 10,
+    "segments": 20,
+    "unplaced_units": 102,
+    "unplaced": [
+      {
+        "unit_id": "t-1-s1",
+        "topic": "National Income Accounting",
+        "subtopic": "Concepts of GDP, GNP, NNP and NDP",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-1-s2",
+        "topic": "National Income Accounting",
+        "subtopic": "Methods of Measuring National Income",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-1-s3",
+        "topic": "National Income Accounting",
+        "subtopic": "Nominal and Real GDP and the GDP Deflator",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-1-s4",
+        "topic": "National Income Accounting",
+        "subtopic": "Per Capita Income and Its Limitations",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-1-s5",
+        "topic": "National Income Accounting",
+        "subtopic": "Circular Flow and the Three Sectors of the Economy",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-1-s6",
+        "topic": "National Income Accounting",
+        "subtopic": "Problems of National Income Estimation in India",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-2-s1",
+        "topic": "Poverty, Inequality and Human Development",
+        "subtopic": "Absolute and Relative Poverty",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-2-s2",
+        "topic": "Poverty, Inequality and Human Development",
+        "subtopic": "Poverty Lines and the Estimation Committees",
+        "verdict": "FULL",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-2-s3",
+        "topic": "Poverty, Inequality and Human Development",
+        "subtopic": "Multidimensional Poverty and Non-Monetary Deprivation",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-2-s4",
+        "topic": "Poverty, Inequality and Human Development",
+        "subtopic": "Measurement of Inequality: Lorenz Curve and Gini Coefficient",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-2-s5",
+        "topic": "Poverty, Inequality and Human Development",
+        "subtopic": "Human Development Index and Its Components",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-2-s6",
+        "topic": "Poverty, Inequality and Human Development",
+        "subtopic": "Limits of Income and Index Measures as Proxies for Welfare",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-3-s1",
+        "topic": "Planning, Development Strategy and Sustainability",
+        "subtopic": "Objectives and Background of Economic Planning in India",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-3-s2",
+        "topic": "Planning, Development Strategy and Sustainability",
+        "subtopic": "The Five Year Plans and Their Record",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-3-s3",
+        "topic": "Planning, Development Strategy and Sustainability",
+        "subtopic": "Shift to NITI Aayog and the Debate on Planning Today",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-3-s4",
+        "topic": "Planning, Development Strategy and Sustainability",
+        "subtopic": "Inclusive Growth and Shared Prosperity",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-3-s5",
+        "topic": "Planning, Development Strategy and Sustainability",
+        "subtopic": "Sustainable Development and the Sustainable Development Goals in India",
+        "verdict": "FULL",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-4-s1",
+        "topic": "Current Economic Affairs",
+        "subtopic": "Recent Growth Trends and the Debate on the Revised Series of Estimates",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-4-s2",
+        "topic": "Current Economic Affairs",
+        "subtopic": "Main Proposals of the Current Union Budget",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-4-s3",
+        "topic": "Current Economic Affairs",
+        "subtopic": "Recent Changes in Tax, Labour and Banking Rules",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-4-s4",
+        "topic": "Current Economic Affairs",
+        "subtopic": "India's Trade and External Position in the Current Period",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-4-s5",
+        "topic": "Current Economic Affairs",
+        "subtopic": "Global Economic Developments That Affect India",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-5-s1",
+        "topic": "Population and Demography",
+        "subtopic": "Size, Growth and Distribution of Population",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-5-s2",
+        "topic": "Population and Demography",
+        "subtopic": "Age Structure and the Demographic Dividend",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-5-s3",
+        "topic": "Population and Demography",
+        "subtopic": "Fertility, Mortality and Migration",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-5-s4",
+        "topic": "Population and Demography",
+        "subtopic": "National Population Policy and Related Programmes",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-5-s5",
+        "topic": "Population and Demography",
+        "subtopic": "Census and Its Limits as a Source of Economic Data",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-6-s1",
+        "topic": "Labour Force, Employment and Unemployment",
+        "subtopic": "Working Population, Labour Force and Participation Rate",
+        "verdict": "FULL",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-6-s2",
+        "topic": "Labour Force, Employment and Unemployment",
+        "subtopic": "Female Labour Force Participation and Its Decline",
+        "verdict": "FULL",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-6-s3",
+        "topic": "Labour Force, Employment and Unemployment",
+        "subtopic": "Main and Marginal Workers, Formal and Informal Employment",
+        "verdict": "FULL",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-6-s4",
+        "topic": "Labour Force, Employment and Unemployment",
+        "subtopic": "Types of Unemployment: Structural, Frictional, Seasonal and Disguised",
+        "verdict": "FULL",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-6-s5",
+        "topic": "Labour Force, Employment and Unemployment",
+        "subtopic": "Measurement of Unemployment: Periodic Surveys and Their Problems",
+        "verdict": "FULL",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-7-s1",
+        "topic": "Wages, Labour Legislation and Social Security",
+        "subtopic": "Wage Determination, Minimum Wages and Living Wage",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-7-s2",
+        "topic": "Wages, Labour Legislation and Social Security",
+        "subtopic": "Trade Unions and the Settlement of Industrial Disputes",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-7-s4",
+        "topic": "Wages, Labour Legislation and Social Security",
+        "subtopic": "The Labour Codes and Their Provisions",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-7-s5",
+        "topic": "Wages, Labour Legislation and Social Security",
+        "subtopic": "Social Security, Pension and Health Cover for Workers",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-8-s3",
+        "topic": "Land Reforms and Agricultural Structure",
+        "subtopic": "Ceiling on Holdings, Consolidation and Distribution",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-9-s1",
+        "topic": "Cropping Patterns, Irrigation and the Green Revolution",
+        "subtopic": "Kharif, Rabi and Zaid: Major Crops and Their Distribution",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-9-s2",
+        "topic": "Cropping Patterns, Irrigation and the Green Revolution",
+        "subtopic": "Changes in Cropping Pattern and the Food Grain and Cash Crop Balance",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-9-s3",
+        "topic": "Cropping Patterns, Irrigation and the Green Revolution",
+        "subtopic": "Sources of Irrigation: Surface, Groundwater and Water Use Efficiency",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-9-s4",
+        "topic": "Cropping Patterns, Irrigation and the Green Revolution",
+        "subtopic": "The Green Revolution: Technology, Spread and Regional Limits",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-9-s5",
+        "topic": "Cropping Patterns, Irrigation and the Green Revolution",
+        "subtopic": "High Yielding Varieties, Fertilisers and Soil Health",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-10-s1",
+        "topic": "Farm Credit, Prices and Marketing",
+        "subtopic": "Institutional and Non-Institutional Rural Credit",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-10-s3",
+        "topic": "Farm Credit, Prices and Marketing",
+        "subtopic": "Farm Credit Cards and Crop Insurance",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-10-s5",
+        "topic": "Farm Credit, Prices and Marketing",
+        "subtopic": "Farm Marketing: Market Committees, Electronic Trading and Contract Farming",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-11-s2",
+        "topic": "Food Security, Animal Husbandry and Fisheries",
+        "subtopic": "Buffer Stocks, Procurement and the Role of the Food Corporation",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-11-s3",
+        "topic": "Food Security, Animal Husbandry and Fisheries",
+        "subtopic": "Nutrition Security and Supplementary Feeding Programmes",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-11-s4",
+        "topic": "Food Security, Animal Husbandry and Fisheries",
+        "subtopic": "Livestock, Dairy and Poultry: Structure and the White Revolution",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-11-s5",
+        "topic": "Food Security, Animal Husbandry and Fisheries",
+        "subtopic": "Fisheries and Forestry: Marine and Inland Production, Forest Cover and Wasteland",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-12-s1",
+        "topic": "Industrial Policy, Public Sector and Liberalisation",
+        "subtopic": "Industrial Structure at the Time of Independence",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-12-s2",
+        "topic": "Industrial Policy, Public Sector and Liberalisation",
+        "subtopic": "Industrial Policy Resolutions of 1948 and 1956",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-12-s3",
+        "topic": "Industrial Policy, Public Sector and Liberalisation",
+        "subtopic": "Licensing, the Monopolies Act and Public Sector Expansion",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-12-s4",
+        "topic": "Industrial Policy, Public Sector and Liberalisation",
+        "subtopic": "Role, Contribution and Performance of the Public Sector",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-12-s5",
+        "topic": "Industrial Policy, Public Sector and Liberalisation",
+        "subtopic": "Disinvestment and the Privatisation Debate",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-12-s6",
+        "topic": "Industrial Policy, Public Sector and Liberalisation",
+        "subtopic": "Liberalisation from 1991 and Its Effect on Industrial Growth",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-13-s1",
+        "topic": "Small Industry, Minerals and Energy",
+        "subtopic": "Definition and Classification of Micro, Small and Medium Enterprises",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-13-s2",
+        "topic": "Small Industry, Minerals and Energy",
+        "subtopic": "Contribution and Problems of the Small and Medium Sector",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-13-s3",
+        "topic": "Small Industry, Minerals and Energy",
+        "subtopic": "Distribution of Major Minerals and Mining Activity",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-13-s4",
+        "topic": "Small Industry, Minerals and Energy",
+        "subtopic": "Mining Regulation, Royalty and Environmental Limits",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-13-s5",
+        "topic": "Small Industry, Minerals and Energy",
+        "subtopic": "Energy Mix: Coal, Oil, Gas, Hydro, Nuclear and Renewables",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-14-s1",
+        "topic": "Transport, Ports, Digital and Urban Infrastructure",
+        "subtopic": "Road Transport and National Highways",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-14-s2",
+        "topic": "Transport, Ports, Digital and Urban Infrastructure",
+        "subtopic": "Railways: Network, Reform and Freight Traffic",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-14-s3",
+        "topic": "Transport, Ports, Digital and Urban Infrastructure",
+        "subtopic": "Ports, Shipping and Inland Waterways",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-14-s4",
+        "topic": "Transport, Ports, Digital and Urban Infrastructure",
+        "subtopic": "Civil Aviation and Air Connectivity",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-14-s5",
+        "topic": "Transport, Ports, Digital and Urban Infrastructure",
+        "subtopic": "Logistics Costs and the National Logistics Framework",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-14-s6",
+        "topic": "Transport, Ports, Digital and Urban Infrastructure",
+        "subtopic": "Telecommunications, Digital Public Infrastructure and Urban Services",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-15-s1",
+        "topic": "Money, Inflation and Monetary Policy",
+        "subtopic": "Functions of Money and the Measures of Money Supply",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-15-s2",
+        "topic": "Money, Inflation and Monetary Policy",
+        "subtopic": "High Powered Money and the Credit Creation Process",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-15-s3",
+        "topic": "Money, Inflation and Monetary Policy",
+        "subtopic": "Demand Pull and Cost Push Inflation",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-15-s4",
+        "topic": "Money, Inflation and Monetary Policy",
+        "subtopic": "Measurement of Inflation: Consumer and Wholesale Price Indices",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-16-s1",
+        "topic": "Banking, Bad Loans and Financial Inclusion",
+        "subtopic": "Structure of the Banking System and the Role of the Reserve Bank",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-16-s2",
+        "topic": "Banking, Bad Loans and Financial Inclusion",
+        "subtopic": "Nationalisation, Branch Expansion and Their Results",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-16-s3",
+        "topic": "Banking, Bad Loans and Financial Inclusion",
+        "subtopic": "Priority Sector Lending and Its Targets",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-16-s4",
+        "topic": "Banking, Bad Loans and Financial Inclusion",
+        "subtopic": "Non-Performing Assets: Causes, Scale and Resolution",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-16-s5",
+        "topic": "Banking, Bad Loans and Financial Inclusion",
+        "subtopic": "Financial Inclusion, Payment Banks and Last Mile Banking",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-17-s1",
+        "topic": "Capital Markets, Insurance and Digital Payments",
+        "subtopic": "Primary and Secondary Markets, Exchanges and Indices",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-17-s2",
+        "topic": "Capital Markets, Insurance and Digital Payments",
+        "subtopic": "Securities Regulation and Investor Protection",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-17-s3",
+        "topic": "Capital Markets, Insurance and Digital Payments",
+        "subtopic": "Government Securities, Corporate Bonds and Mutual Funds",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-17-s4",
+        "topic": "Capital Markets, Insurance and Digital Payments",
+        "subtopic": "Insurance and Pension Regulation",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-18-s3",
+        "topic": "Government Budget, Deficits and Public Debt",
+        "subtopic": "Revenue and Capital Expenditure",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-19-s1",
+        "topic": "Taxation and Fiscal Federalism",
+        "subtopic": "Direct and Indirect Taxes and Their Economic Effects",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-19-s2",
+        "topic": "Taxation and Fiscal Federalism",
+        "subtopic": "Income Tax and Corporate Tax in India",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-19-s3",
+        "topic": "Taxation and Fiscal Federalism",
+        "subtopic": "The Goods and Services Tax: Design, Rates and Outstanding Issues",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-19-s4",
+        "topic": "Taxation and Fiscal Federalism",
+        "subtopic": "Customs Duty, Cesses and Other Levies",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-19-s6",
+        "topic": "Taxation and Fiscal Federalism",
+        "subtopic": "Centre-State Financial Relations and the Finance Commission",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-20-s1",
+        "topic": "Balance of Payments, Trade and the Exchange Rate",
+        "subtopic": "Current Account, Capital Account and the Balance of Payments",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-22-s1",
+        "topic": "Agriculture and Irrigation in Madhya Pradesh",
+        "subtopic": "Land Use, Rainfed Farming and the Cropping Pattern of the State",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-22-s2",
+        "topic": "Agriculture and Irrigation in Madhya Pradesh",
+        "subtopic": "Major Food and Cash Crops and Their Regions",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-22-s3",
+        "topic": "Agriculture and Irrigation in Madhya Pradesh",
+        "subtopic": "Irrigation Potential Created, Command Area Development and Groundwater",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-22-s4",
+        "topic": "Agriculture and Irrigation in Madhya Pradesh",
+        "subtopic": "Procurement, Minimum Support Price Operations and Food Security in the State",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-22-s5",
+        "topic": "Agriculture and Irrigation in Madhya Pradesh",
+        "subtopic": "Livestock, Dairy, Fisheries and Minor Forest Produce in the Tribal Economy",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-23-s1",
+        "topic": "Industry, Minerals and Energy in Madhya Pradesh",
+        "subtopic": "Location of Mineral Deposits in the State",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-23-s2",
+        "topic": "Industry, Minerals and Energy in Madhya Pradesh",
+        "subtopic": "Mining, Quarrying and Their Environmental Limits",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-23-s3",
+        "topic": "Industry, Minerals and Energy in Madhya Pradesh",
+        "subtopic": "Industrial Regions, Centres, Parks and Investment Zones",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-23-s4",
+        "topic": "Industry, Minerals and Energy in Madhya Pradesh",
+        "subtopic": "Small and Medium Enterprise Promotion and Self-Employment",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-23-s5",
+        "topic": "Industry, Minerals and Energy in Madhya Pradesh",
+        "subtopic": "Power Generation, Transmission and the Performance of Distribution Companies",
+        "verdict": "NONE",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-24-s1",
+        "topic": "Infrastructure, Social Indicators and the State Budget",
+        "subtopic": "Roads, Rail Connectivity and Air Services in the State",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-24-s2",
+        "topic": "Infrastructure, Social Indicators and the State Budget",
+        "subtopic": "Telecommunications, Digital Services and Urban Development",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-24-s3",
+        "topic": "Infrastructure, Social Indicators and the State Budget",
+        "subtopic": "Population, Literacy and Education Indicators of the State",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-24-s4",
+        "topic": "Infrastructure, Social Indicators and the State Budget",
+        "subtopic": "Health, Nutrition and Child Development Indicators",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-24-s5",
+        "topic": "Infrastructure, Social Indicators and the State Budget",
+        "subtopic": "Human Development Standing of the State and Regional Disparity",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      },
+      {
+        "unit_id": "t-24-s6",
+        "topic": "Infrastructure, Social Indicators and the State Budget",
+        "subtopic": "State Budget, Own Revenue, Central Transfers and State Planning",
+        "verdict": "PARTLY",
+        "reason": "no story segment holds the chapter this unit links to"
+      }
+    ],
+    "placed_by": {
+      "syllabus_topic_title": 0,
+      "sheet_range": 17,
+      "matched_row_children": 8,
+      "unexplained": 0
+    }
+  }
+}

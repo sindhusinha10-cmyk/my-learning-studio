@@ -32,6 +32,8 @@ SCHEMA_VERSION = 'step1.coverage.v1'
 STATUS_COVERED = 'COVERED'
 STATUS_PARTIAL = 'PARTIAL'
 STATUS_GAP = 'GAP'
+CONFIRMED_STATUS = 'CONFIRMED'
+DRAFT_STATUS = 'DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION'
 # A row whose heading could not be separated from a twin refuses credit (A-004).
 STATUS_AMBIGUOUS = 'AMBIGUOUS_HEADING'
 # A row whose only sighting is too far from its computed sheet refuses credit too:
@@ -323,6 +325,7 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
     global last_unplaced_overrides, last_segments
     last_unplaced_overrides = []
     last_segments = [dict(segment) for segment in segments]
+    tree_status = str(last_syllabus_meta.get('status') or '')
     segment_owner = _segment_index(segments)
     prepared = [(row, topic_spine.specific_tokens(row.get('title')),
                  _row_source_map(row)) for row in rows_in]
@@ -364,9 +367,11 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
         # its own title as a part would pretend the check had run.
         part_conflict = False
         part_check = PART_NO_UNIT_PART
-        if not part_rule:
+        if not part_rule or tree_status != CONFIRMED_STATUS:
             # The comparison is turned off for one measurement on purpose, so the
             # report can show what the rule itself costs. The row says so.
+            # A draft tree may inform layout and must not refuse a unit, so the
+            # rule also stays off unless the loaded tree is CONFIRMED.
             part_check = 'RULE_OFF'
         elif matched is not None and status == STATUS_COVERED:
             part_tokens = topic_spine.specific_tokens(unit.get('part'))
@@ -430,7 +435,13 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
         subject=_clean(subject, 80),
         syllabus=dict(file=str(syllabus_file or ''), units=len(units),
                       status=str(last_syllabus_meta.get('status') or ''),
-                      title=_clean(last_syllabus_meta.get('title'))),
+                      title=_clean(last_syllabus_meta.get('title')),
+                      exam_id=str(last_syllabus_meta.get('exam_id') or ''),
+                      exam_title=_clean(last_syllabus_meta.get('exam_title')),
+                      exam_date=str(last_syllabus_meta.get('exam_date') or ''),
+                      exam_url=str(last_syllabus_meta.get('exam_url') or ''),
+                      content_sha256=str(last_syllabus_meta.get('content_sha256') or ''),
+                      paper_title=_clean(last_syllabus_meta.get('paper_title'))),
         rows=rows,
         totals=compute_totals(rows, segments),
     )
@@ -592,18 +603,31 @@ def _render_link_section(rows, totals):
 def _syllabus_caveat(coverage):
     """Plain words on what the percentage measures, printed next to the number.
 
-    The tree is authored in this project. A reader who quotes the percentage must
-    see in the same place that it is not a percentage of the official MPPSC
-    syllabus, or a later quote will call it one.
+    A reader who quotes the percentage must see in the same place which tree it
+    measures and what that tree's status is, or a later quote will call a draft
+    tree the official syllabus. The wording is generated from the loaded tree,
+    so it cannot drift from the run that produced the number.
     """
     syllabus = coverage.get('syllabus') if isinstance(coverage.get('syllabus'), dict) else {}
     status = str(syllabus.get('status') or '')
-    title = _clean(syllabus.get('title')) or 'this project\'s own syllabus tree'
+    title = _clean(syllabus.get('title')) or 'the syllabus tree this run loaded'
     file_name = str(syllabus.get('file') or 'the subject syllabus file')
-    text = ('What this percentage measures: coverage of %s (%s, status %s). It is a tree '
-            'authored in this project and it is NOT the official MPPSC syllabus. Do not '
-            'quote it as official syllabus coverage.'
-            % (title, file_name, status or 'no status recorded'))
+    if status == CONFIRMED_STATUS:
+        text = ('What this percentage measures: coverage of %s (%s, status %s), '
+                'a confirmed official printed structure loaded for this subject. '
+                'Read it per tagged paper and per exam, never merged with another '
+                'exam or paper into one percentage.'
+                % (title, file_name, status))
+    elif status == DRAFT_STATUS:
+        text = ('What this percentage measures: coverage of %s (%s, status %s). '
+                'It is a tree authored in this project, not a confirmed official '
+                'printed structure. Do not quote it as official syllabus coverage.'
+                % (title, file_name, status))
+    else:
+        text = ('What this percentage measures: coverage of %s (%s, status %s). '
+                'No confirmed status was recorded for this tree, so do not quote '
+                'it as official printed syllabus coverage.'
+                % (title, file_name, status or 'no status recorded'))
     return text
 
 
@@ -735,4 +759,10 @@ def syllabus_meta(tree):
     if not isinstance(tree, dict):
         return {}
     return dict(status=' '.join(str(tree.get('status') or '').split()),
-                title=' '.join(str(tree.get('title') or '').split()))
+                title=' '.join(str(tree.get('title') or '').split()),
+                exam_id=' '.join(str(tree.get('exam_id') or '').split()),
+                exam_title=' '.join(str(tree.get('exam_title') or '').split()),
+                exam_date=' '.join(str(tree.get('exam_date') or '').split()),
+                exam_url=str(tree.get('exam_url') or tree.get('source') or ''),
+                content_sha256=str(tree.get('content_sha256') or ''),
+                paper_title=' '.join(str(tree.get('paper_title') or '').split()))

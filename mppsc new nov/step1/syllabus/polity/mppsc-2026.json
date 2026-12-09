@@ -1,0 +1,185 @@
+{
+  "exam_id": "mppsc-2026",
+  "exam_title": "State Service Examination 2026",
+  "exam_date": "2026-01-05",
+  "exam_url": "https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf",
+  "content_sha256": "d71c53f302f3acee49020d5feca9bc92ae56307ed72ee30e8543f214351f6072",
+  "content_bytes": 1286387,
+  "content_pages": 46,
+  "source_note": "Wording copied from the PDF text layer of the official document above. Only spacing artifacts such as ofIndia were normalised with a space. No topic was added, removed or reworded. Obvious OCR letter errors in the text layer were corrected and are listed in normalization_notes.",
+  "status": "CONFIRMED",
+  "schema": "step1.syllabus.v1",
+  "subject": "polity",
+  "title": "State Service Examination 2026: polity printed structures (Prelims Paper I part 5 and Mains Second Paper Part (A))",
+  "source": "https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf (1286387 bytes, 46 pages, metadata date 05 January 2026).",
+  "normalization_notes": [
+    "Spacing normalised: e.g. 'ofIndia' read as 'of India' where the text layer drops the space.",
+    "OCR letter corrections in Mains bullets: import^t -> important; Fimction -> Function; Panehayati -> Panchayati; Baekword -> Backward; Scenerio -> Scenario; Secretaiy -> Secretary."
+  ],
+  "paper_title": "PAPER-I GENERAL STUDIES and SECOND PAPER PART-(A)",
+  "parts": [
+    {
+      "id": "part-p1",
+      "title": "Prelims Paper I part 5: Constitutional System of India and Madhya Pradesh",
+      "topics": [
+        {
+          "id": "t-p1",
+          "title": "Constituent Assembly",
+          "subtopics": []
+        },
+        {
+          "id": "t-p2",
+          "title": "Federal Executive, President and Parliament",
+          "subtopics": []
+        },
+        {
+          "id": "t-p3",
+          "title": "Supreme Court and Judicial System",
+          "subtopics": []
+        },
+        {
+          "id": "t-p4",
+          "title": "Constitutional Amendments",
+          "subtopics": []
+        },
+        {
+          "id": "t-p5",
+          "title": "Fundamental Rights and Duties of Citizens, Duties and Directive Principle of State",
+          "subtopics": []
+        },
+        {
+          "id": "t-p6",
+          "title": "National and Regional Constitutional and Statutory Commissions and Institutions",
+          "subtopics": []
+        },
+        {
+          "id": "t-p7",
+          "title": "Constitutional System of Madhya Pradesh (Governor, Cabinet, Legislative Assembly, High Court)",
+          "subtopics": []
+        },
+        {
+          "id": "t-p8",
+          "title": "Three-Tier Panchayati Raj and Civil Administration system, in Madhya Pradesh",
+          "subtopics": []
+        },
+        {
+          "id": "t-p9",
+          "title": "Good Governance in Madhya Pradesh (Governance System)",
+          "subtopics": []
+        }
+      ]
+    },
+    {
+      "id": "part-m1",
+      "title": "Mains Second Paper Part (A): Constitution, Governance, Political and Administrative Structure",
+      "topics": [
+        {
+          "id": "t-m1",
+          "title": "UNIT-I",
+          "subtopics": [
+            {
+              "id": "t-m1-s1",
+              "title": "Constitution of India: Its Formation, characteristics, Basic Structure and important amendments"
+            },
+            {
+              "id": "t-m1-s2",
+              "title": "Conceptual elements: Objectives, Fundamental Rights, Fundamental Duties and directive principles of state policy"
+            },
+            {
+              "id": "t-m1-s3",
+              "title": "Federalism: Central-State Relations, Supreme Court, High Court, Judicial Review, Judicial Activism, Lok Adalat and Public Interest Litigation"
+            }
+          ]
+        },
+        {
+          "id": "t-m2",
+          "title": "UNIT-II",
+          "subtopics": [
+            {
+              "id": "t-m2-s1",
+              "title": "Election Commission of India, Comptroller and Auditor General of India, Union Public Service Commission, Madhya Pradesh Public Service Commission and NITI Aayog"
+            },
+            {
+              "id": "t-m2-s2",
+              "title": "Role of caste, Religion, class, Ethnicity, language and gender in Indian politics, Political parties and voting behavior in Indian politics, civil society and Mass movement, Issues related to National Integrity and security"
+            }
+          ]
+        },
+        {
+          "id": "t-m3",
+          "title": "UNIT-III",
+          "subtopics": [
+            {
+              "id": "t-m3-s1",
+              "title": "Salient Features of democracy: Political Representations, Participation of Citizens in the Decision making Process"
+            },
+            {
+              "id": "t-m3-s2",
+              "title": "Community Based Organizations (CBO), Non Government Organizations (NGOs) and Self Help Groups (SHG)"
+            },
+            {
+              "id": "t-m3-s3",
+              "title": "Role of Media and Problems (Electronic, Print and Social Media)"
+            },
+            {
+              "id": "t-m3-s4",
+              "title": "Indian Political Thinkers: Kautilya, Devi Ahilya Bai Holkar, Mahatma Gandhi, Jawaharlal Nehru, Sardar Vallabh Bhai Patel, Ram Manohar Lohia, Dr. Bhimrao Ambedkar, Pandit Deendayal Upadhyaya, Jayaprakash Narayan"
+            }
+          ]
+        },
+        {
+          "id": "t-m4",
+          "title": "UNIT-IV",
+          "subtopics": [
+            {
+              "id": "t-m4-s1",
+              "title": "Reorganization of State 1956 and Foundation of Madhya Pradesh, Partition of Madhya Pradesh (2000)"
+            },
+            {
+              "id": "t-m4-s2",
+              "title": "Governor: Appointment, Powers, Status, Chief Minister and Council of Ministers: Structure, Function and Role"
+            },
+            {
+              "id": "t-m4-s3",
+              "title": "The State Legislature of Madhya Pradesh: Constitution and Powers, Role of Speaker, Role of Opposition"
+            },
+            {
+              "id": "t-m4-s4",
+              "title": "High Court of Madhya Pradesh: Constitution Jurisdiction and Role"
+            },
+            {
+              "id": "t-m4-s5",
+              "title": "Accountability and Rights: Competition Commission, Scheduled Caste Commission, Scheduled Tribes Commission and Other Backward Caste Commission, Central Vigilance Commission, Human Rights Commission, Information Commission, Consumer Forum, Children's Commission, Women's Commission"
+            }
+          ]
+        },
+        {
+          "id": "t-m5",
+          "title": "UNIT-V",
+          "subtopics": [
+            {
+              "id": "t-m5-s1",
+              "title": "Administration of Madhya Pradesh: Secretariat, Chief Secretary, Secretary and Commissioner, District Administration in Madhya Pradesh, Role of District Collector"
+            },
+            {
+              "id": "t-m5-s2",
+              "title": "Rural Local Self Government in Madhya Pradesh: Panchayati Raj organization and Powers, Urban Local Self Government: Organization and Power, Finance Bureaucracy in Local Self Government and importance of autonomy"
+            },
+            {
+              "id": "t-m5-s3",
+              "title": "Political Scenario of Madhya Pradesh: Upliftment of Tribal, Backward and Deprived classes and issues related to Naxalite problem"
+            },
+            {
+              "id": "t-m5-s4",
+              "title": "Contribution of Women in Politics of Madhya Pradesh"
+            },
+            {
+              "id": "t-m5-s5",
+              "title": "Current Issues in the Politics of Madhya Pradesh"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
