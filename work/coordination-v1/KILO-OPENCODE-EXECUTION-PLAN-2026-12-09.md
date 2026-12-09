@@ -422,3 +422,56 @@ specific: import `plainCheck` and `statusWord` in `Step1View.jsx`, render `means
 `you_do` when it is not null, keep `agent_only` ids hidden unless the Owner opens technical checks, and
 leave `plainCheckText` only as the fallback for an id the dictionary does not know. No new wording should
 be invented in the view, because the dictionary is the single place the meaning is maintained.
+
+## 12. Second cross-check of freebuff's corrected numbers, done by qoder on 2026-12-09
+
+The Owner forwarded freebuff's correction mail, which claimed the audit was fixed and published new
+locator measurements. A read-only subagent re-measured every claim against the JSON artifacts and the
+book markdown rather than reading their document. Mail:
+`work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-CORRECTIONS-VERIFIED-2026-12-09.md`.
+
+Verified exactly as claimed:
+
+- Section 4.3, the section path defect. Rows 4231, 2667, 3254. Zero rows carry a parent or section
+  key, and the key union is precisely the thirteen they listed. Polity `location_method`:
+  contents_offset 3820, markdown_heading 316, contents_block_and_body_heading 56, unlocated 24,
+  full_volume_binding 11, body_text_match 4. `toc-2c940c5896ea3d5b` `7.1. Historical background` at
+  sheet 224 of `1ac7b5ef63d41cf38914f195` is cited by exactly t-1-s1 to t-1-s6, and lines 11994 to
+  11995 of that markdown read `7. All India Judicial Service (AIJS)` then `7.1. Historical
+  background`. Reuse: polity 108 units on 64 rows across 7 books, economy 108 on 65 with one row
+  holding 10 units, modern-history 104 on 72.
+- The Fundamental Rights citation is wrong on the page. Sheet 19 of `393955fe70ad39bd73997f30` opens
+  with `Student Notes: Why Separation of Powers/Functions?` and a Montesquieu line.
+- Modern-history `work/subjects/modern-history/reports/step2/implementation.json` is 1281 bytes,
+  status PASSED, 26 of 27 books, 2026-12-07T04:50:00Z. Steps 3 to 5 are 2 bytes for all subjects.
+- Zero U+2013, zero U+2014, in fact zero non-ASCII in both files, 17978 and 3941 bytes.
+- No importer of `lib/checkPlainEnglish.js` anywhere under `mppsc new nov/frontend`.
+- Their commit `8f5ed823` holds exactly the audit, the reply mail and their session record, and is
+  not reachable from any remote ref.
+
+Not reproduced:
+
+- The polity table 72 on, 26 one late, 8 one early, 2 two late. Own-line heading requiring every
+  title token gives 71 on, 22 one late, 1 two late, 0 one early, 14 no heading near. Page text with
+  every token gives 79, 21, 2, 0, 6. Title substring gives 56, 22, 2, 0, 28. No method produces
+  early-by-one at all, and none accounts for 108 rows in their four buckets. The direction survives,
+  about a fifth point one sheet late. The economy split does not reproduce either.
+- Their 107 of 108 printed-number claim reproduces from the page text only. From the stored
+  `printed_label` field it is 77 of 108, with 22 equal, 2 at plus one, 6 at plus five, 1 missing.
+  They did not say which source they measured, and the two sources disagree.
+
+New finding, from this check rather than theirs: "only modern-history has a real Step 2 report" is
+true of tracked copies only. Polity has a real 2930 byte `validation.json` under
+`mppsc new nov/runtime/reports/subjects/polity/step2/`, and `mppsc new nov/.gitignore` line 6 excludes
+runtime. Real reports exist on this host and are never published, so a fresh checkout reads 2 byte
+placeholders as evidence that nothing ran. That is a publishing defect, and it is the same class of
+failure `AGENTS.md` section 9 warns about.
+
+State at this check: origin tip is Kilo's `74913a93`, which wires the webapp to the subject API, adds
+a Reject TOC button and defines Steps 2 to 5 stage names. Nobody has opened any of it in a browser.
+The Owner asked for the webapp and it runs on http://localhost:3000 as task `b2f5skzch`, reading
+`mppsc new nov/runtime` through its own Next API routes, so it does not need the 8089 server. The
+8089 server is stopped by the Owner's instruction that nothing persistent runs here. `frontend/dist`
+is clean, so freebuff's stale claim was corrected. The only repo-wide modification is someone else's
+`mppsc new nov/step0/check_ui.py`. No gate accepted, `accept_toc` still PENDING_M4_REVIEW, and the
+section path repair remains held for the Owner's decision.
