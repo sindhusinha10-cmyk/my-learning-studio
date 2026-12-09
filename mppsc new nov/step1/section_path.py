@@ -20,6 +20,11 @@ sheet:
                          sheet to adopt. The sighting is kept as evidence, the
                          computed sheet stays, and the row refuses coverage
                          credit: a locator nobody could confirm is not paid for.
+  UNLEGIBLE_TEXT         the title is not readable text (A-007). The row records
+                         the offending codepoints and the book id, is never
+                         matched to a body heading, and refuses coverage credit.
+                         A heading a reader cannot read is not evidence of
+                         anything.
 
 An observed heading always outranks a computed offset: a row whose only body
 heading sits on a different sheet adopts that sheet, and the previous computed
@@ -30,10 +35,16 @@ Standard library only. No model call, no network, deterministic.
 
 import re
 
+try:
+    from . import legibility
+except ImportError:  # flat import when only step1 is on sys.path
+    import legibility
+
 OBSERVED = 'observed_body_heading'
 CONTENTS = 'contents_offset'
 AMBIGUOUS = 'AMBIGUOUS_HEADING'
 UNCONFIRMED = 'UNCONFIRMED_LOCATOR'
+UNLEGIBLE = legibility.UNLEGIBLE_STATUS
 UNLOCATED = 'unlocated'
 FULL_VOLUME = 'full_volume_binding'
 
@@ -160,10 +171,42 @@ def _mark_duplicate_paths(rows):
         if not key[0] or len(group) < 2:
             continue
         for row in group:
+            if str(row.get('status') or '') == UNLEGIBLE:
+                # An unreadable heading is already refused for a stronger reason.
+                # Overwriting it with AMBIGUOUS_HEADING would hide the real one.
+                continue
             row['status'] = AMBIGUOUS
             row['ambiguous_reason'] = ('same title and same section path on more than one row '
                                        'of this book')
             marked += 1
+    return marked
+
+
+def _mark_unlegible(rows):
+    """Refuse every row whose title a reader cannot read (A-007).
+
+    This runs before any body-heading matching, so an unreadable row is never
+    matched to a line in the book, never adopts a sheet and never keeps an
+    observed locator. The refusal is written on the row itself (status, the
+    offending codepoints, the book id) so it cannot be silent, and it is counted
+    in the report the caller discloses.
+    """
+    marked = 0
+    for row in rows:
+        if str(row.get('status') or '') == UNLEGIBLE:
+            marked += 1
+            continue
+        detail = legibility.mark_row(row)
+        if detail is None:
+            continue
+        row['locator_evidence'] = dict(kind=UNLEGIBLE,
+                                       sheet=_sheet(row.get('sheet_start')),
+                                       printed_label=row.get('printed_label'),
+                                       codepoints=detail['codepoints'],
+                                       offending_count=detail['offending_count'],
+                                       book_id=detail['book_id'])
+        row['location_method'] = UNLEGIBLE
+        marked += 1
     return marked
 
 
@@ -205,12 +248,18 @@ def annotate(rows, text='', pages_total=None):
     """
     rows = [row for row in rows or [] if isinstance(row, dict)]
     report = dict(rows=len(rows), observed=0, adopted=0, elsewhere=0, unconfirmed=0,
-                  ambiguous=0, contents=0, unlocated=0, reranged=0)
+                  ambiguous=0, contents=0, unlocated=0, reranged=0, unlegible=0)
     if not rows:
         return report
     index = observations(text)
     _ancestry(rows)
+    # A-007: refuse unreadable headings before anything can match or credit them.
+    report['unlegible'] = _mark_unlegible(rows)
     for row in rows:
+        if str(row.get('status') or '') == UNLEGIBLE:
+            # Never matched: an unreadable heading names no chapter, so no body
+            # line may be adopted for it and no observed locator may be recorded.
+            continue
         if row.get('whole_book'):
             row['locator_evidence'] = dict(kind=FULL_VOLUME,
                                            sheet=_sheet(row.get('sheet_start')))

@@ -29,6 +29,11 @@ import json
 import re
 from pathlib import Path
 
+try:
+    from . import legibility
+except ImportError:  # flat import when only step1 is on sys.path
+    import legibility
+
 SCHEMA_VERSION = 'step1.topic_spine.v1'
 DASHES = (chr(8211), chr(8212))
 
@@ -253,6 +258,11 @@ def derive_topic_spine(chapters, declared=None, root=None):
         declared = load_design_topics(root or Path('.'))
     here, foreign, admin = split_design_topics(declared)
     chapters = [chapter for chapter in chapters if isinstance(chapter, dict)]
+    # A-007: a chapter whose heading a reader cannot read is not a chapter. It is
+    # dropped from the spine before any topic can claim it, so a topic can never
+    # be promoted to COVERED on the strength of an unreadable heading.
+    chapters = [chapter for chapter in chapters
+                if not legibility.is_unlegible(chapter.get('title'))]
 
     topics = []
     topic_design = []

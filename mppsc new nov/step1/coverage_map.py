@@ -27,6 +27,11 @@ try:
 except ImportError:  # package import through step1.*
     from step1 import topic_spine
 
+try:
+    import legibility
+except ImportError:  # package import through step1.*
+    from step1 import legibility
+
 SCHEMA_VERSION = 'step1.coverage.v1'
 
 STATUS_COVERED = 'COVERED'
@@ -39,7 +44,11 @@ STATUS_AMBIGUOUS = 'AMBIGUOUS_HEADING'
 # A row whose only sighting is too far from its computed sheet refuses credit too:
 # an unconfirmed locator is not evidence of where the chapter is.
 STATUS_UNCONFIRMED = 'UNCONFIRMED_LOCATOR'
-REFUSED_STATUSES = (STATUS_AMBIGUOUS, STATUS_UNCONFIRMED)
+# A row whose heading a reader cannot read refuses credit as well (A-007). The
+# detector lives in step1/legibility.py and is re-applied here, so a row that
+# arrives still marked COVERED cannot earn coverage with an unreadable title.
+STATUS_UNLEGIBLE = legibility.UNLEGIBLE_STATUS
+REFUSED_STATUSES = (STATUS_AMBIGUOUS, STATUS_UNCONFIRMED, STATUS_UNLEGIBLE)
 
 # How the syllabus part check ended for one unit. The check compares the part the
 # unit belongs to against the part the linked row sits under. A row with no parent
@@ -177,8 +186,9 @@ def _first_override_row(patterns, rows):
     """First row in toc_rows order that an override names and that has evidence.
 
     An override is a human placement, not a licence to skip the refusal rules: a
-    row whose heading is ambiguous, or whose only sighting was too far away, is
-    skipped here exactly as the scored path skips it.
+    row whose heading is ambiguous, whose only sighting was too far away, or
+    whose heading a reader cannot read, is skipped here exactly as the scored
+    path skips it.
     """
     for row in rows:
         if not _row_source_map(row):
@@ -204,9 +214,9 @@ def _natural_row(tokens, prepared):
         if not source_map:
             continue
         if str(row.get('status') or '') in REFUSED_STATUSES:
-            # A heading the section path cannot tell apart from a twin, or whose
-            # only sighting was far from the computed sheet, names no confirmed
-            # chapter, so it evidences nothing.
+            # A heading the section path cannot tell apart from a twin, whose
+            # only sighting was far from the computed sheet, or that a reader
+            # cannot read, names no confirmed chapter, so it evidences nothing.
             continue
         if not topic_spine.scope_satisfied(tokens, row_tokens):
             continue
@@ -318,7 +328,16 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
     human decided that the token score does not reproduce.
     """
     units = [unit for unit in units or [] if isinstance(unit, dict)]
-    rows_in = [row for row in toc_rows or [] if isinstance(row, dict)]
+    # A-007: the legibility rule is re-applied at the credit point, so a row that
+    # arrives with any status but an unreadable title can never be matched and
+    # can never be credited. The caller's rows are copied, never mutated.
+    rows_in = []
+    for row in toc_rows or []:
+        if not isinstance(row, dict):
+            continue
+        copy = dict(row)
+        legibility.mark_row(copy)
+        rows_in.append(copy)
     segments = [segment for segment in segments or [] if isinstance(segment, dict)]
     overrides = overrides or {}
 

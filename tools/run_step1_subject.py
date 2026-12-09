@@ -117,6 +117,23 @@ def _legacy():
     return []
 
 
+def _quarantine(nov, book_id):
+    """The recorded NOT_USABLE decision for one book, or None.
+
+    A quarantined book is never dropped and never hidden: its rows are still
+    extracted and still visible. The decision is copied onto the book record so
+    the artifact itself says the book is not usable, instead of leaving that
+    only in a side file.
+    """
+    state = _read(Path(nov) / 'runtime' / 'step2' / 'books' / str(book_id) / 'state.json')
+    if not isinstance(state, dict):
+        return None
+    quarantine = state.get('quarantine')
+    if state.get('usable') is False or str(state.get('status') or '') == 'NOT_USABLE':
+        return quarantine if isinstance(quarantine, dict) else dict(decision='NOT_USABLE')
+    return None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Rebuild one subject Step 1 artifacts.')
     parser.add_argument('--subject', required=True)
@@ -172,8 +189,18 @@ def main(argv=None):
 
     generated_at = current.get('generated_at')
     toc = toc_extractor.build_toc(specs, generated_at=generated_at)
+    quarantined = []
     for entry in toc.get('books') or []:
         entry.setdefault('md_status', 'COMPLETED')
+        decision = _quarantine(nov, entry.get('book_id'))
+        if decision is None:
+            continue
+        entry['usable'] = False
+        entry['quarantine'] = decision
+        quarantined.append(str(entry.get('book_id') or ''))
+        notes = entry.get('toc_notes')
+        if isinstance(notes, list):
+            notes.append('NOT_USABLE: ' + str(decision.get('reason') or 'no reason recorded'))
 
     if args.locators_only:
         rows = [dict(book_id=row.get('book_id'), id=row.get('id'), title=row.get('title'),
@@ -252,6 +279,10 @@ def main(argv=None):
                                              if row.get('status') == 'AMBIGUOUS_HEADING'),
                           unconfirmed_rows=sum(1 for row in toc.get('toc') or []
                                                if row.get('status') == 'UNCONFIRMED_LOCATOR'),
+                          unlegible_rows=sum(1 for row in toc.get('toc') or []
+                                             if row.get('status') == 'UNLEGIBLE_TEXT'),
+                          quarantined_books=quarantined,
+                          skeleton_nodes_unlegible=(skeleton.get('coverage') or {}).get('nodes_unlegible'),
                           rows_with_part=sum(1 for row in toc.get('toc') or []
                                              if row.get('part_title')),
                           rows_with_chapter=sum(1 for row in toc.get('toc') or []

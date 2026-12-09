@@ -6,12 +6,18 @@ from pathlib import Path
 import re
 from datetime import datetime, timezone
 
+try:
+    from . import legibility
+except ImportError:  # flat import when only step1 is on sys.path
+    import legibility
+
 SCHEMA_VERSION = 'step1.skeleton.v1'
 ACCEPTANCE_STATUS = 'PENDING_M4_REVIEW'
 AI_PREFIX = '[AI_SKELETON_DRAFT_UNVERIFIED]'
 AI_SYSTEM = ('Return one JSON object with a nodes array. Each node needs title and optional level. '
              'Do not claim coverage. Unsupported structure will be ignored.')
 DASHES = (chr(8211), chr(8212))
+UNLEGIBLE = legibility.UNLEGIBLE_STATUS
 
 
 def utc_now():
@@ -247,6 +253,20 @@ def _ai_nodes(router, toc):
     return nodes, None
 
 
+def _mark_unlegible(nodes):
+    """Refuse every node whose title a reader cannot read (A-007).
+
+    The node keeps the book id and the offending codepoints, loses its coverage
+    status, and is counted so the caller can disclose it. Returns how many nodes
+    were refused.
+    """
+    marked = 0
+    for node in nodes:
+        if legibility.mark_row(node) is not None:
+            marked += 1
+    return marked
+
+
 def _validate_nodes(nodes):
     ids = {}
     for node in nodes:
@@ -286,6 +306,7 @@ def _coverage(nodes, books, toc):
     gaps = [node for node in nodes if node['status'] == 'GAP']
     legacy = [node for node in nodes if node['status'] == 'LEGACY_REFERENCE']
     ai = [node for node in nodes if node['status'] == 'AI_DRAFT']
+    unlegible = [node for node in nodes if node['status'] == UNLEGIBLE]
     maps = [item for node in nodes for item in node.get('source_map', [])]
     sheets = set()
     for item in maps:
@@ -299,7 +320,8 @@ def _coverage(nodes, books, toc):
             except (TypeError, ValueError):
                 pass
     return dict(nodes_total=len(nodes), nodes_covered=len(covered), nodes_gap=len(gaps),
-                nodes_legacy=len(legacy), nodes_ai_draft=len(ai), source_maps=len(maps),
+                nodes_legacy=len(legacy), nodes_ai_draft=len(ai), nodes_unlegible=len(unlegible),
+                source_maps=len(maps),
                 sheets_mapped=len(sheets), pages_total=pages_total,
                 nodes_coverage=dict(numerator=len(covered), denominator=len(nodes)),
                 sheets_coverage=dict(numerator=len(sheets), denominator=pages_total),
@@ -371,6 +393,11 @@ def _apply_topic_spine(nodes, spine):
             for node in by_key.get(_norm(child.get('title')), []):
                 if node['id'] in claimed or node.get('source') == 'legacy':
                     continue
+                if str(node.get('status') or '') == UNLEGIBLE:
+                    # A-007: an unreadable child is never claimed and never
+                    # hands its range to a topic, so a topic cannot be reported
+                    # covered on the strength of a heading nobody can read.
+                    continue
                 node['parent_id'] = topic['id']
                 node['level'] = 2
                 node['spine'] = 'derived_topic'
@@ -427,6 +454,11 @@ def _map_subtopics_to_topics(toc_nodes, legacy_nodes):
     children_by_topic = {topic['id']: [] for topic in legacy_nodes}
     unmatched = []
     for node in toc_nodes:
+        if str(node.get('status') or '') == UNLEGIBLE:
+            # A-007: an unreadable node stays visible and unparented. It never
+            # hands its range to a canonical topic and never promotes one.
+            unmatched.append(node)
+            continue
         ntoks = {t for t in _norm(node.get('title')).split() if len(t) >= 3}
         best_topic = None
         best_score = 0
@@ -466,6 +498,9 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
                    spine=None):
     rows, books = _toc_items(toc)
     nodes = _build_toc_nodes(rows)
+    # A-007: refuse unreadable headings before any spine or legacy pass can
+    # claim them, hand their range to a topic or promote a topic on them.
+    _mark_unlegible(nodes)
     legacy_nodes, legacy_refs = _legacy_nodes(legacy, len(nodes))
     # The derived topic spine names learning goals and owns the real chapters as
     # its children. While it is present the legacy outline stays declared
@@ -481,6 +516,7 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
         ai_nodes, ai_gap = _ai_nodes(router, toc)
         nodes.extend(ai_nodes)
     if spine_nodes:
+        _mark_unlegible(spine_nodes)
         nodes = spine_nodes + nodes
     _validate_nodes(nodes)
     for node in nodes:
@@ -492,7 +528,9 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
             node['source_map'] = []
         # C1-06: every node carries an explicit kind so source-derived topics
         # stay distinct from gap candidates, canonical topics and AI drafts.
-        if node.get('source') == 'legacy':
+        if node.get('status') == UNLEGIBLE:
+            node['kind'] = UNLEGIBLE
+        elif node.get('source') == 'legacy':
             node['kind'] = 'CANONICAL_TOPIC' if node['status'] == 'COVERED' else 'LEGACY_REFERENCE'
         elif node.get('source') == 'derived_topic':
             node['kind'] = 'CANONICAL_TOPIC' if node['status'] == 'COVERED' else 'GAP_CANDIDATE'
@@ -512,6 +550,16 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
     if ai_gap:
         gaps.append(dict(id='gap-ai-draft', kind=ai_gap['kind'], node_id=None, book_id='', sheet=None,
                          detail=ai_gap['detail']))
+    # Honest disclosure for every unreadable heading (A-007). The node stays
+    # visible, the refusal names the book and the codepoints, and no reader can
+    # mistake it for coverage.
+    for node in nodes:
+        if node['status'] == UNLEGIBLE:
+            gaps.append(dict(id='gap-' + node['id'][5:], kind=UNLEGIBLE, node_id=node['id'],
+                             book_id=node.get('unlegible_book_id') or node.get('book_id') or '',
+                             sheet=None,
+                             detail='Unreadable heading kept, not coverage: '
+                                    + str(node.get('unlegible_reason') or 'no reason recorded')))
     # Honest disclosure for every legacy reference that stayed unresolved: no
     # built book.md heading with a concrete range matched it with two or more
     # specific title tokens. These nodes are visible and are not coverage.
@@ -536,9 +584,9 @@ def _coverage_markdown(skeleton):
     lines = ['# Step 1 coverage', '', 'Status: PENDING_M4_REVIEW. This is not an accepted table of contents.', '',
              '| Measure | Value |', '| --- | --- |']
     for key in ('nodes_total', 'nodes_covered', 'nodes_gap', 'nodes_legacy', 'nodes_ai_draft',
-                'source_maps', 'sheets_mapped', 'pages_total'):
+                'nodes_unlegible', 'source_maps', 'sheets_mapped', 'pages_total'):
         lines.append('| ' + key + ' | ' + str(coverage.get(key, 0)) + ' |')
-    lines.extend(['', 'Every COVERED node has a concrete book and sheet range. GAP and LEGACY_REFERENCE nodes are visible and are not coverage.', ''])
+    lines.extend(['', 'Every COVERED node has a concrete book and sheet range. GAP, LEGACY_REFERENCE and UNLEGIBLE_TEXT nodes are visible and are not coverage.', ''])
     return '\n'.join(lines)
 
 
