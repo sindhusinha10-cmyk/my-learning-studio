@@ -195,3 +195,15 @@ Owner decision (2026-12-09): every agent must leave a comprehensive written reco
 - Record disagreements between two tools or readings instead of choosing the flattering one.
 - An agent reading another agent's record treats it as a claim to verify against the current files, not as proof.
 
+## 11. Architecture change log
+
+Owner decision (2026-12-09): every change to the shape of the pipeline, to how a screen presents it, or to how a step is divided must be written in `architecture/ARCHITECTURE-CHANGE-LOG.md`.
+
+- One entry per change, newest at the top, ids `A-NNN`, never reused and never deleted. A reversed decision is a new entry that points back to the old one.
+- Each entry carries a local ISO 8601 timestamp with offset, the area, the status, and the same six fields in order: what the Owner said, what the agent planned, what the agent did, verification, status, related files.
+- "What the Owner said" keeps the Owner's own words. "What the agent did" is written only after the work exists; while work runs it says `in progress`.
+- Write the entry when the change is decided and complete it when the work is done, in the same commit as the work where possible.
+- This log never accepts a gate and never replaces a session record. Session records describe one agent session at `work/sessions/`; this log describes one architecture change and outlives the session.
+- Zero U+2013 and zero U+2014 in the log, per section 2.
+
+
