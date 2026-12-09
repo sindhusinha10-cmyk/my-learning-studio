@@ -28,6 +28,7 @@ from pathlib import Path
 
 import coverage_map
 import fiction
+import link_audit
 import story_builder
 import syllabus
 import validator_guard
@@ -190,6 +191,10 @@ def run(root, subject):
     prepared_rows = coverage_map.normalise_toc_rows(rows)
     coverage = coverage_map.map_units(units, prepared_rows, segments=translated,
                                       subject=subject, syllabus_file=syllabus_file)
+    # Read the linked sheets before the artifact is written, so a row that is credited
+    # to a chapter states whether that chapter's own pages carry the unit words. The
+    # audit cannot raise the coverage percentage and does not try to.
+    link_audit.audit_coverage(coverage)
     paths = coverage_map.write_coverage(root, coverage, segments=translated)
     md_text = Path(paths[1]).read_text(encoding='utf-8')
     gates = validator_guard.run_story_coverage_gates(story, coverage, md_text, minimum=90.0)

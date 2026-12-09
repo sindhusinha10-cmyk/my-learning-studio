@@ -76,13 +76,21 @@ def test_children_are_translated_from_node_ids_to_row_ids(tmp_path):
     assert covered
     assert covered[0]['story_segment'] == 'seg-1'
     assert covered[0]['evidence'] == [dict(book_id='book-p', sheet_start=10, sheet_end=30)]
+    # One run audits the link as well: this fixture book is not in the real book_md
+    # directory, so the honest answer is that the text could not be read, not silence.
+    assert covered[0]['link']['text_checked'] == 'NO_MD_FILE'
+    assert covered[0]['link']['fully_covered'] == 'NOT_MEASURED'
+    assert coverage['totals']['text_checked_units'] == 0
 
 
 def test_unknown_subject_without_units_reports_unmeasured(tmp_path):
     nodes = [child('node-a', 'topic-x', 'Loose chapter', 'book-p', 10, 30)]
     rows = [row('toc-a', 'Loose chapter', 'book-p', 10, 30)]
     write_subject(tmp_path, nodes, rows)
-    result = story_coverage.run(tmp_path, 'economy')
+    # A slug with no registered syllabus tree and no topic node in the skeleton.
+    # Economy, modern-history and polity all have a tree now, so they can no longer
+    # stand for the unmeasured case.
+    result = story_coverage.run(tmp_path, 'geography')
     assert result['coverage'] is None
     assert 'not' in result['units_note'].lower() or result['units_note']
     assert result['gates']['ok'] is True

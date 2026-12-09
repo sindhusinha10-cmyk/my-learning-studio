@@ -185,7 +185,10 @@ def test_totals_arithmetic_and_percentage_rounding():
                 segment('seg-3', 'Three', [], provenance='MIXED')]
     totals = coverage.compute_totals(rows, segments)
     assert totals == dict(units=4, covered_real=2, partial=1, gap=1,
-                          topic_coverage_pct=50.0, fiction_segments=1, segments=3)
+                          topic_coverage_pct=50.0, fiction_segments=1, segments=3,
+                          link_scope_refused=0, link_locator_missing=0,
+                          text_checked_units=0, text_unavailable_units=0,
+                          word_complete_units=0, word_absent_units=0)
     one_of_seven = [dict(status=coverage.STATUS_GAP, counts_as_coverage=False)] * 6
     one_of_seven.append(dict(status=coverage.STATUS_COVERED, counts_as_coverage=True))
     assert coverage.compute_totals(one_of_seven)['topic_coverage_pct'] == 14.3
@@ -197,7 +200,56 @@ def test_totals_arithmetic_and_percentage_rounding():
 def test_totals_of_an_empty_map_are_zero_and_never_divide_by_zero():
     totals = coverage.compute_totals([], None)
     assert totals == dict(units=0, covered_real=0, partial=0, gap=0,
-                          topic_coverage_pct=0.0, fiction_segments=0, segments=0)
+                          topic_coverage_pct=0.0, fiction_segments=0, segments=0,
+                          link_scope_refused=0, link_locator_missing=0,
+                          text_checked_units=0, text_unavailable_units=0,
+                          word_complete_units=0, word_absent_units=0)
+
+
+def test_a_covered_row_reports_which_words_matched_and_that_the_text_was_not_read():
+    units = [unit('t-4-s1', 'Fundamental Rights', 'Right to Equality', 't-4')]
+    rows = [toc_row('r-1', 'Fundamental Rights and Remedies')]
+    result = coverage.map_units(units, rows)
+    link = result['rows'][0]['link']
+    assert link['locator'] == coverage.LINK_LOCATOR_PRESENT
+    assert link['scope'] == coverage.LINK_SCOPE_SATISFIED
+    assert set(link['shared_tokens']) == {'fundamental', 'rights'}
+    assert 'equality' not in link['shared_tokens']
+    assert link['text_checked'] == coverage.TEXT_NOT_MEASURED
+    assert link['fully_covered'] == coverage.TEXT_NOT_MEASURED
+    assert link['tokens_total'] == len(coverage.unit_tokens(units[0]))
+
+
+def test_a_gap_row_reports_no_locator_and_no_words():
+    units = [unit('t-9-s1', 'Madhya Pradesh Polity', 'Formation of the State', 't-9')]
+    rows = [toc_row('r-1', 'Development of Education')]
+    result = coverage.map_units(units, rows)
+    link = result['rows'][0]['link']
+    assert link['locator'] == coverage.LINK_LOCATOR_MISSING
+    assert link['scope'] == coverage.LINK_SCOPE_NONE
+    assert link['shared_count'] == 0
+    assert result['totals']['link_locator_missing'] == 1
+
+
+def test_an_override_outside_the_unit_scope_is_reported_as_refused():
+    units = [unit('t-9-s1', 'Madhya Pradesh Economy', 'Agriculture in the State', 't-9')]
+    rows = [toc_row('r-1', 'Agriculture and Rural Development'),
+            toc_row('r-2', 'Madhya Pradesh Agriculture and Rural Development')]
+    result = coverage.map_units(units, rows, overrides={'t-9-s1': ['r-1']})
+    link = result['rows'][0]['link']
+    assert link['scope'] == coverage.LINK_SCOPE_REFUSED
+    assert link['locator'] == coverage.LINK_LOCATOR_PRESENT
+    assert result['totals']['link_scope_refused'] == 1
+
+
+def test_the_link_section_names_the_shared_words_of_a_partial_row():
+    units = [unit('t-4-s1', 'Fundamental Rights', 'Right to Equality', 't-4')]
+    rows = [toc_row('r-1', 'Rights')]
+    result = coverage.map_units(units, rows)
+    text = coverage._render_markdown(result, [])
+    assert '## Link quality' in text
+    assert 'linked text NOT_MEASURED' in text
+    assert 'How sound the link is' in text
 
 
 def test_write_coverage_writes_both_files_with_matching_table_rows(tmp_path):

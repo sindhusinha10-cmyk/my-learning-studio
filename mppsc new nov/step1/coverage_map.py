@@ -40,6 +40,24 @@ PROVENANCE_NONE = 'NONE'
 SEGMENT_PROVENANCE_FICTIONAL = 'FICTIONAL'
 SEGMENT_PROVENANCE_MIXED = 'MIXED'
 
+# A link says what a reader may trust about the chapter a unit is credited to. A
+# title match can prove that a chapter shares words with a unit and that a real
+# locator exists. It cannot prove that the chapter teaches the unit, so the two
+# text fields stay NOT_MEASURED until someone actually reads the linked passage.
+LINK_LOCATOR_PRESENT = 'PRESENT'
+LINK_LOCATOR_MISSING = 'MISSING'
+LINK_SCOPE_SATISFIED = 'SATISFIED'
+LINK_SCOPE_REFUSED = 'REFUSED'
+LINK_SCOPE_NONE = 'NONE'
+TEXT_NOT_MEASURED = 'NOT_MEASURED'
+TEXT_READ = 'READ'
+TEXT_NO_MD_FILE = 'NO_MD_FILE'
+TEXT_NO_SHEETS = 'NO_SHEETS'
+TEXT_NO_LINK = 'NO_LINK'
+WORD_ALL_PRESENT = 'ALL_UNIT_WORDS_IN_LINKED_RANGE'
+WORD_SOME_MISSING = 'SOME_UNIT_WORDS_MISSING'
+TEXT_UNAVAILABLE = (TEXT_NO_MD_FILE, TEXT_NO_SHEETS)
+
 DASHES = (chr(8211), chr(8212))
 
 # A unit needs two shared specific tokens to count as covered. One shared word is
@@ -166,6 +184,39 @@ def _natural_row(tokens, prepared):
     return best_row, best_score
 
 
+def _link_info(unit_tokens, matched, evidence, tokens_by_row):
+    """How sound the link between one unit and its matched chapter actually is.
+
+    The Owner asked, for every partial row, whether the coverage is properly linked
+    and whether it is complete. These fields answer the first question with what can
+    be proved from the data: does the row carry a real locator, which specific words
+    were shared, and does the chapter stay inside the scope the unit names. The
+    second question is answered by NOT_MEASURED, because no code here has read the
+    linked passage, and a shared word in a title is not proof that a chapter teaches
+    a subtopic.
+    """
+    if matched is None:
+        return dict(locator=LINK_LOCATOR_MISSING, shared_tokens=[], shared_count=0,
+                    scope=LINK_SCOPE_NONE, text_checked=TEXT_NOT_MEASURED,
+                    fully_covered=TEXT_NOT_MEASURED, tokens_total=0,
+                    tokens_found_count=0, text_match_pct=None)
+    row_tokens = tokens_by_row.get(str(matched.get('id') or ''), set())
+    shared = unit_tokens & row_tokens
+    return dict(
+        locator=LINK_LOCATOR_PRESENT if evidence else LINK_LOCATOR_MISSING,
+        shared_tokens=sorted(shared),
+        shared_count=len(shared),
+        scope=(LINK_SCOPE_SATISFIED
+               if topic_spine.scope_satisfied(unit_tokens, row_tokens)
+               else LINK_SCOPE_REFUSED),
+        text_checked=TEXT_NOT_MEASURED,
+        fully_covered=TEXT_NOT_MEASURED,
+        tokens_total=len(unit_tokens),
+        tokens_found_count=0,
+        text_match_pct=None,
+    )
+
+
 def _sheet(value):
     """A 1-based sheet number, or None. A missing bound is never guessed."""
     if value is None or isinstance(value, bool):
@@ -227,6 +278,8 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
     segment_owner = _segment_index(segments)
     prepared = [(row, topic_spine.specific_tokens(row.get('title')),
                  _row_source_map(row)) for row in rows_in]
+    tokens_by_row = {str(row.get('id') or ''): row_tokens
+                     for row, row_tokens, _ in prepared}
 
     rows = []
     for unit in units:
@@ -288,6 +341,7 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
             matched_row_id=str(matched.get('id') or '') if matched is not None else '',
             matched_row_title=_clean(matched.get('title')) if matched is not None else '',
             evidence=evidence,
+            link=_link_info(tokens, matched, evidence, tokens_by_row),
             status=status,
             provenance=provenance,
             counts_as_coverage=bool(status == STATUS_COVERED
@@ -304,6 +358,30 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
     )
 
 
+def link_totals(rows):
+    """The four link counters, kept apart so an audit can refresh them alone.
+
+    compute_totals needs the story segments as well, and a caller that only audits
+    the links must not have to supply segments to avoid zeroing the segment counts.
+    """
+    rows = [row for row in rows or [] if isinstance(row, dict)]
+    links = [row.get('link') for row in rows if isinstance(row.get('link'), dict)]
+    return dict(
+        link_scope_refused=sum(1 for link in links
+                               if link.get('scope') == LINK_SCOPE_REFUSED),
+        link_locator_missing=sum(1 for link in links
+                                 if link.get('locator') == LINK_LOCATOR_MISSING),
+        text_checked_units=sum(1 for link in links if link.get('text_checked') == TEXT_READ),
+        text_unavailable_units=sum(1 for link in links
+                                   if link.get('text_checked') in TEXT_UNAVAILABLE),
+        word_complete_units=sum(1 for link in links
+                                if link.get('fully_covered') == WORD_ALL_PRESENT),
+        word_absent_units=sum(1 for link in links
+                              if link.get('text_checked') == TEXT_READ
+                              and not link.get('tokens_found_count')),
+    )
+
+
 def compute_totals(rows, segments=None):
     """Totals for one coverage record. Percentages count REAL COVERED rows only."""
     rows = [row for row in rows or [] if isinstance(row, dict)]
@@ -314,7 +392,7 @@ def compute_totals(rows, segments=None):
     gap = sum(1 for row in rows if row.get('status') == STATUS_GAP)
     fiction_segments = sum(1 for segment in segments
                            if _segment_provenance(segment) == SEGMENT_PROVENANCE_FICTIONAL)
-    return dict(
+    totals = dict(
         units=units,
         covered_real=covered_real,
         partial=partial,
@@ -323,6 +401,8 @@ def compute_totals(rows, segments=None):
         fiction_segments=fiction_segments,
         segments=len(segments),
     )
+    totals.update(link_totals(rows))
+    return totals
 
 
 def _evidence_cell(evidence):
@@ -362,6 +442,69 @@ def _depth_line(rows):
             % (len(chapters), len(books)))
 
 
+def _link_sentence(row):
+    """One row's link stated in words a reader can act on."""
+    link = row.get('link') if isinstance(row.get('link'), dict) else {}
+    if not link:
+        return 'link fields were not recorded for this row'
+    if link.get('locator') == LINK_LOCATOR_MISSING:
+        return 'no real book and sheet range, so nothing to read'
+    words = ', '.join(link.get('shared_tokens') or []) or 'none'
+    first = (row.get('evidence') or [{}])[0]
+    parts = 'sheets %s-%s' % (first.get('sheet_start'), first.get('sheet_end'))
+    scope = ('' if link.get('scope') != LINK_SCOPE_REFUSED
+             else '; the chapter is outside the scope this unit names')
+    if link.get('text_checked') == TEXT_READ:
+        return ('shared word(s): %s; locator %s%s; %s of %s unit word(s) found in the '
+                'linked sheets (%s percent), which is a word check and not a judgement '
+                'that the unit is taught in full' % (
+                    words, parts, scope, link.get('tokens_found_count', 0),
+                    link.get('tokens_total', 0), link.get('text_match_pct')))
+    return ('shared word(s): %s; locator %s%s; linked text %s, so whether the unit is '
+            'taught in full is %s' % (words, parts, scope,
+                                      link.get('text_checked'), link.get('fully_covered')))
+
+
+def _render_link_section(rows, totals):
+    """State plainly what the link fields do and do not prove."""
+    units = totals.get('units', 0)
+    checked = totals.get('text_checked_units', 0)
+    lines = ['', '## Link quality', '',
+             '%d of %d unit(s) had the linked sheets actually read on this host. Of those, '
+             '%d unit(s) have every one of their own words present in the linked text, %d '
+             'have some words missing, and %d have none at all, which means the cited pages '
+             'do not carry the unit even though a chapter title matched it.'
+             % (checked, units, totals.get('word_complete_units', 0),
+                checked - totals.get('word_complete_units', 0) - totals.get('word_absent_units', 0),
+                totals.get('word_absent_units', 0)),
+             'That is a word presence check: it is not a judgement that a chapter teaches '
+             'the subtopic in full, and no row in this report claims that. A COVERED row '
+             'means a named chapter shares the unit words and carries a real book and sheet '
+             'range. That is the whole claim.',
+             '',
+             '- chapter outside the scope the unit names: %d' % totals.get('link_scope_refused', 0),
+             '- no real book and sheet range: %d' % totals.get('link_locator_missing', 0),
+             '- linked text actually read: %d' % checked,
+             '- linked text not available to read: %d' % totals.get('text_unavailable_units', 0),
+             '- every unit word present in the linked text: %d' % totals.get('word_complete_units', 0),
+             '- linked text read but no unit word present: %d' % totals.get('word_absent_units', 0),
+             '']
+    partial = [row for row in rows if isinstance(row, dict)
+               and row.get('status') == STATUS_PARTIAL]
+    if partial:
+        lines.extend([
+            '| Topic | Subtopic | Matched chapter | How sound the link is |',
+            '| --- | --- | --- | --- |'])
+        for row in partial:
+            lines.append('| %s | %s | %s | %s |' % (
+                _cell(row.get('topic')), _cell(row.get('subtopic')),
+                _cell(row.get('matched_row_title')), _cell(_link_sentence(row))))
+        lines.append('')
+    else:
+        lines.extend(['No partial row.', ''])
+    return lines
+
+
 def _render_markdown(coverage, segments):
     totals = coverage.get('totals') or {}
     lines = ['# Step 1 syllabus coverage: %s' % (_clean(coverage.get('subject')) or 'subject'),
@@ -392,6 +535,7 @@ def _render_markdown(coverage, segments):
             _evidence_cell(row.get('evidence')),
             _cell(row.get('provenance')),
         ))
+    lines.extend(_render_link_section(coverage.get('rows') or [], totals))
     lines.extend(['', '## Fictional segments', ''])
     fiction = [segment for segment in segments
                if _segment_provenance(segment) in (SEGMENT_PROVENANCE_FICTIONAL,
