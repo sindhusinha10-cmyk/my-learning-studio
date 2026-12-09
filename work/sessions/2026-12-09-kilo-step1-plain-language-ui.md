@@ -91,6 +91,20 @@ These live totals differ from the plan snapshot for polity word-complete count. 
 - Targeted dash scan over Step1View.jsx and StepGateBar.jsx: zero U+2013, zero U+2014, zero backslash-u2013, zero backslash-u2014, zero backslash-u00B7, and zero backslash-U00B7.
 - Live API fetch script: returned totals and example rows for polity, modern-history, and economy listed above.
 - Browser screenshots: polity recaptured after the StepGateBar fix; modern-history and economy captures prove the Step1View link sentences and banners, and the shared gate bar was verified in the final polity capture.
+
+### Follow-on story-first restructure on 2026-12-09
+
+- The Owner then asked for the Step 1 view to lead with the story tree, show kind labels instead of Pass badges on book headings, replace internal labels with plain words, add an exam and paper selector, and show syllabus and draft-tree denominators separately.
+- Step1View.jsx was restructured so the story tree renders first inside the coverage card, with segment order, title, beat, provenance in plain words, segment counts, and segment selection narrowing the coverage pane.
+- The extraction tab was renamed to Extracted headings from source books.
+- Book-heading badges now show From book, Syllabus topic, or No source yet; Pass is reserved for actual check badges.
+- The exam selector defaults to MPPSC and handles UPSC, UPPSC, MPSC, and Other commissions. The live payload has no exam or paper breakdown fields, so non-MPPSC selections show the exact sentence "No official syllabus loaded for this exam yet." and paper selection remains All papers with a note that no papers are tagged in the loaded coverage yet.
+- The denominators panel shows the loaded syllabus denominator and the draft-tree denominator side by side when both exist. The draft-tree box is labelled "Coverage of the draft tree we authored" and states that it is not official syllabus coverage.
+- Final browser screenshots were recaptured for all three subjects after this restructure and copied over the session assets.
+- Final Polity screenshot shows the story tree first, exam selector, dual denominators, plain link sentences, and the corrected unplaced count.
+- Final Modern History screenshot shows the story tree first, exam selector, dual denominators, and properly linked 7 of 128 with link not readable 25.
+- Final Economy screenshot shows the story tree first and coverage rows, but it exposes a backend payload defect outside Lane B: the Economy story segments shown by the API use Polity segment titles such as Historical Background and Making of the Constitution and Fundamental Rights. Kilo did not edit backend step1 files to repair that payload.
+- No gate was accepted during the follow-on restructure. No push was made for the follow-on commit, per the follow-on instruction.
 - git diff --check: no whitespace errors reported; only Git line-ending warnings.
 
 ### Gates after this work
@@ -113,7 +127,7 @@ These live totals differ from the plan snapshot for polity word-complete count. 
 - C1-04 remains an upstream Step 0 locator gap where printed labels were not observed; it is disclosed on screen and was not repaired in Lane B.
 - C1-09 remains an Owner decision where the plan requires it.
 - Modern-history still has 12 locator-missing units and 13 text-unavailable units in the live totals.
-- Economy still has zero story segments; the screen now shows coverage with an honest no-story sentence instead of loading forever.
+- Economy live payload now exposes a story-tree data defect: the Economy screen shows Polity segment titles and counts. This is a backend payload defect outside Lane B ownership and must be repaired by the step1 owner before Economy story coverage can be trusted.
 - Polity and modern-history still have PARTIAL rows whose link sentence correctly says a title match is not proof that the subtopic is taught.
 - Concurrent modifications to mppsc new nov/step1/coverage_map.py and mppsc new nov/step1/section_path.py were present in the worktree and were intentionally not staged or committed by Kilo because they belong to Lane A.
 - mppsc new nov/step0/check_ui.py also had a pre-existing unrelated modification and was intentionally not staged by Kilo.

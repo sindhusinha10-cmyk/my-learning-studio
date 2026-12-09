@@ -10,7 +10,7 @@ import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
 import { stepReportHref } from '../lib/reports.js';
 import { subjectFromPath } from '../lib/subjects.js';
-import { plainCheck, statusWord } from '../lib/checkPlainEnglish.js';
+import { plainCheck, statusWord, checkLabel, isAgentOnly } from '../lib/checkPlainEnglish.js';
 
 const STEP_STAGES = [
   { key: 'build', label: 'Build TOC and Skeleton', desc: 'Extract book TOCs and map to syllabus skeleton' },
@@ -20,25 +20,55 @@ const STEP_STAGES = [
   { key: 'accept', label: 'Owner Freeze TOC', desc: 'Explicit Owner acceptance (M4 gate)' },
 ];
 
+const EXAM_OPTIONS = [
+  { id: 'mppsc', label: 'MPPSC' },
+  { id: 'upsc', label: 'UPSC' },
+  { id: 'uppsc', label: 'UPPSC' },
+  { id: 'mpsc', label: 'MPSC' },
+  { id: 'other-commissions', label: 'Other commissions' },
+];
+
+function detectExamId(...values) {
+  const text = values.map((value) => String(value || '')).join(' ').toLowerCase().replace(/[^a-z]/g, '');
+  if (!text) return null;
+  if (text.includes('mppsc')) return 'mppsc';
+  if (text.includes('uppsc')) return 'uppsc';
+  if (text.includes('upsc')) return 'upsc';
+  if (text.includes('mpsc')) return 'mpsc';
+  return null;
+}
+
+function paperValue(row) {
+  return String(row?.paper_id || row?.paper || row?.exam_paper || '').trim();
+}
+
+function humanizeToken(value) {
+  const known = { mppsc: 'MPPSC', upsc: 'UPSC', uppsc: 'UPPSC', mpsc: 'MPSC', psc: 'PSC', mp: 'MP' };
+  const words = String(value || '').replace(/[_-]+/g, ' ').split(/\s+/).filter(Boolean)
+    .map((token) => known[token.toLowerCase()] || token.toLowerCase());
+  const joined = words.join(' ');
+  return joined ? joined.charAt(0).toUpperCase() + joined.slice(1) : '';
+}
+
 const C1_CRITERIA = [
   { id: 'C1-01', question: 'Does each mapped source have an identity tuple?', evidence_required: 'Source ID, file name, bytes, SHA-256, repository path' },
   { id: 'C1-02', question: 'Is the edition or version recorded?', evidence_required: 'Title page or metadata observation, not an assumed reprint' },
   { id: 'C1-03', question: 'Was the region actually readable?', evidence_required: 'Extraction method plus a rendered page sample' },
   { id: 'C1-04', question: 'Are printed page and PDF sheet separate, observed fields?', evidence_required: 'Both locator values for every mapped region' },
-  { id: 'C1-05', question: 'Is region coverage complete for the assigned chapter?', evidence_required: 'Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN' },
+  { id: 'C1-05', question: 'Is region coverage complete for the assigned chapter?', evidence_required: 'Region list with mapped, partly covered, blocked, or not run states' },
   { id: 'C1-06', question: 'Are source-derived topics separated from gap candidates?', evidence_required: 'Explicit kind on every topic' },
-  { id: 'C1-07', question: 'Are blockers classified with evidence?', evidence_required: 'BLOCKED_ENCRYPTED, BLOCKED_MISSING_CORPUS, OCR_PENDING with paths or attempts' },
+  { id: 'C1-07', question: 'Are blockers classified with evidence?', evidence_required: 'Blocked encrypted, blocked missing corpus, or OCR pending, with paths or attempts' },
   { id: 'C1-08', question: 'Are unread regions disclosed?', evidence_required: 'Named regions and reason, not an empty list by default' },
   { id: 'C1-09', question: 'Does the chapter agree with the candidate skeleton?', evidence_required: 'Diff or explicit proposal to Chief1' },
   { id: 'C1-10', question: 'Do legacy references join to real files?', evidence_required: 'legacy_id_crosswalk_v2 join status and missing file names' },
-  { id: 'C1-11', question: 'Are Step 2 and Step 3 held?', evidence_required: 'HELD_STEP2 and HELD_STEP3 markers' },
+  { id: 'C1-11', question: 'Are Step 2 and Step 3 held?', evidence_required: 'Held markers for Step 2 and Step 3' },
   { id: 'C1-12', question: 'Is the return free of invented facts and forbidden dashes?', evidence_required: 'Zero U+2013 and U+2014 in authored text; claims traced to a region' },
 ];
 
 const STORY_PROVENANCE = {
-  REAL: { cls: 'badge-ok', label: 'REAL', hint: 'Traced to a real source page range' },
-  MIXED: { cls: 'badge-warn', label: 'MIXED', hint: 'Partly sourced, partly authored' },
-  FICTIONAL: { cls: '', label: 'FICTIONAL', hint: 'Authored illustration, not source evidence' },
+  REAL: { cls: 'badge-ok', label: 'Real source', hint: 'Traced to a real source page range' },
+  MIXED: { cls: 'badge-warn', label: 'Mixed source', hint: 'Partly sourced, partly authored' },
+  FICTIONAL: { cls: '', label: 'Authored illustration', hint: 'Authored illustration, not source evidence' },
 };
 
 const COVERAGE_STATUS_CLASS = {
@@ -75,7 +105,7 @@ function countRowsByStatus(rows, status) {
 
 function ProvenanceBadge({ provenance }) {
   const key = String(provenance || '').toUpperCase();
-  const cfg = STORY_PROVENANCE[key] || { cls: '', label: key || 'UNSPECIFIED', hint: 'Provenance not recorded' };
+  const cfg = STORY_PROVENANCE[key] || { cls: '', label: 'Source not recorded', hint: 'Provenance not recorded' };
   const style = key === 'FICTIONAL'
     ? { background: 'var(--surface-2)', borderColor: 'var(--danger)', color: 'var(--danger)' }
     : undefined;
@@ -173,21 +203,25 @@ function linkQualitySentence(row) {
 const STATUS_BADGE = {
   PASS: { cls: 'badge-ok', icon: CheckCircle, label: 'Pass' },
   FAIL: { cls: 'badge-error', icon: AlertTriangle, label: 'Fail' },
-  GAP: { cls: 'badge-warn', icon: AlertTriangle, label: 'Gap' },
+  GAP: { cls: 'badge-warn', icon: AlertTriangle, label: 'Not covered' },
   BLOCKED: { cls: 'badge-warn', icon: ShieldAlert, label: 'Blocked' },
   NOT_RUN: { cls: 'badge-warn', icon: MinusCircle, label: 'Not run' },
   PENDING: { cls: 'badge-warn', icon: AlertCircle, label: 'Pending' },
+  FROM_BOOK: { cls: '', icon: FileText, label: 'From book' },
+  SYLLABUS_TOPIC: { cls: 'badge-warn', icon: BookOpen, label: 'Syllabus topic' },
+  NO_SOURCE: { cls: '', icon: MinusCircle, label: 'No source yet' },
 };
 
 function nodeBadgeStatus(node) {
   const status = String(node.status || '').toUpperCase();
-  const kind = String(node.kind || '').toUpperCase();
-  if (status === 'COVERED') return 'PASS';
   if (status === 'BLOCKED') return 'BLOCKED';
-  if (status === 'LEGACY_REFERENCE') return 'PENDING';
-  if (status === 'GAP' || kind === 'GAP_CANDIDATE') return 'GAP';
-  if (status === 'FAIL' || status === 'NOT_RUN' || status === 'PENDING') return status;
-  return 'PENDING';
+  const sourceMap = Array.isArray(node?.source_map) ? node.source_map : [];
+  const hasSource = sourceMap.length > 0 || node?.matched_row_title || node?.matched_row_id || (Array.isArray(node?.evidence) && node.evidence.length > 0);
+  if (!hasSource) return 'NO_SOURCE';
+  const kind = String(node.kind || '').toUpperCase();
+  const hasSyllabus = kind.includes('SYLLABUS') || node?.syllabus_topic_id || node?.topic_id || node?.unit_id;
+  if (hasSyllabus) return 'SYLLABUS_TOPIC';
+  return 'FROM_BOOK';
 }
 
 function StatusBadge({ status }) {
@@ -203,13 +237,13 @@ function StatusBadge({ status }) {
 
 function ValidationBadge({ check, showTechnical = false }) {
   const pc = plainCheck(check?.check);
-  const showDetail = showTechnical || pc.you_do !== null || pc.agent_only === false;
+  const showDetail = showTechnical || pc.you_do !== null || !isAgentOnly(check?.check);
   return (
     <div className="card-2" style={{ padding: 10, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--error)'}` }}>
       <div style={{ fontWeight: 600, fontSize: 11, marginBottom: 4 }}>{pc.means}</div>
       {pc.you_do && <div style={{ fontSize: 11, color: 'var(--accent)', marginBottom: 4, fontWeight: 500 }}>{pc.you_do}</div>}
       <div style={{ fontSize: 11, color: 'var(--muted)' }}>{check.detail}</div>
-      {showDetail && <div style={{ fontSize: 9, color: 'var(--muted)', marginTop: 2 }}>technical: {pc.id}</div>}
+      {showDetail && <div style={{ fontSize: 9, color: 'var(--muted)', marginTop: 2 }}>{checkLabel(check?.check)}: {pc.id}</div>}
       <StatusBadge status={check.ok ? 'PASS' : 'FAIL'} />
     </div>
   );
@@ -281,11 +315,16 @@ export default function Step1View() {
   const [activeTab, setActiveTabLocal] = useState('toc'); // 'toc' | 'blockers' | 'checklist'
   const [showOptions, setShowOptions] = useState(false);
   const [gapOnly, setGapOnly] = useState(false);
+  const [showTechnical, setShowTechnical] = useState(false);
+  const [selectedStorySegment, setSelectedStorySegment] = useState('');
+  const [selectedExam, setSelectedExam] = useState('mppsc');
+  const [selectedPaper, setSelectedPaper] = useState('all');
+
+  // Reset paper and story segment selection when subject or exam changes
+  useEffect(() => { setSelectedPaper('all'); setSelectedStorySegment(''); }, [selectedSubject, selectedExam]);
   const [planMode, setPlanMode] = useState('syllabus');
   const [coverageFilter, setCoverageFilter] = useState('ALL');
   const [coverageSearch, setCoverageSearch] = useState('');
-  const [showTechnical, setShowTechnical] = useState(false);
-
   const load = async () => {
     setLoading(true);
     try {
@@ -342,20 +381,156 @@ export default function Step1View() {
   }, [data]);
   const coverageRows = Array.isArray(coverageMap?.rows) ? coverageMap.rows : [];
   const coverageTotals = coverageMap?.totals || {};
-  const coveredRealCount = numOr(coverageTotals.covered_real, countRowsByStatus(coverageRows, 'COVERED'));
-  const partialCount = numOr(coverageTotals.partial, countRowsByStatus(coverageRows, 'PARTIAL'));
-  const gapCount = numOr(coverageTotals.gap, countRowsByStatus(coverageRows, 'GAP'));
-  const coverageUnitTotal = numOr(coverageTotals.units, numOr(coverageMap?.syllabus?.units, coverageRows.length));
+  const syllabusInfo = coverageMap?.syllabus || data?.syllabus || {};
+  const loadedExamId = detectExamId(syllabusInfo?.title, syllabusInfo?.file, syllabusInfo?.status)
+    || (syllabusInfo?.file ? 'mppsc' : null);
+  const selectedExamOption = EXAM_OPTIONS.find((exam) => exam.id === selectedExam) || EXAM_OPTIONS[0];
+  const selectedExamView = useMemo(() => {
+    const sources = [data?.exam_views, data?.coverage_by_exam, coverageMap?.exam_views, coverageMap?.coverage_by_exam, coverageMap?.by_exam, coverageMap?.exams];
+    for (const source of sources) {
+      if (!source) continue;
+      if (Array.isArray(source)) {
+        const hit = source.find((item) => {
+          const itemExam = detectExamId(item?.exam_id, item?.id, item?.exam, item?.label, item?.exam_label, item?.title);
+          return itemExam === selectedExam || String(item?.exam_id || item?.id || '').toLowerCase() === selectedExam;
+        });
+        if (hit) return hit;
+      } else if (typeof source === 'object') {
+        const direct = source[selectedExam] || source[selectedExamOption?.label] || source[selectedExamOption?.label?.toUpperCase()];
+        if (direct) return direct;
+        const hit = Object.values(source).find((item) => detectExamId(item?.exam_id, item?.id, item?.exam, item?.label, item?.exam_label, item?.title) === selectedExam);
+        if (hit) return hit;
+      }
+    }
+    return null;
+  }, [data, coverageMap, selectedExam, selectedExamOption?.label]);
+  const examHasLoadedSyllabus = Boolean(selectedExamView || (coverageMap && (selectedExam === loadedExamId || (selectedExam === 'mppsc' && syllabusInfo?.file))));
+  const examPaperSourceRows = Array.isArray(selectedExamView?.rows) ? selectedExamView.rows : coverageRows;
+  const paperOptions = useMemo(() => {
+    const values = new Map([['all', { id: 'all', label: 'All papers' }]]);
+    const add = (value, label) => {
+      const id = String(value || '').trim();
+      if (id && !values.has(id)) values.set(id, { id, label: String(label || id) });
+    };
+    const collect = (source) => {
+      if (Array.isArray(source)) {
+        source.forEach((item) => {
+          if (typeof item === 'string') add(item);
+          else if (item) add(item.id || item.paper_id || item.paper || item.name || item.label, item.label || item.name || item.title);
+        });
+      } else if (source && typeof source === 'object') {
+        Object.entries(source).forEach(([key, value]) => add(key, typeof value === 'string' ? value : key));
+      }
+    };
+    collect(selectedExamView?.papers);
+    collect(coverageMap?.papers);
+    collect(data?.papers);
+    examPaperSourceRows.forEach((row) => add(paperValue(row)));
+    return [...values.values()];
+  }, [selectedExamView, coverageMap, data, examPaperSourceRows]);
+  const effectivePaper = paperOptions.some((paper) => paper.id === selectedPaper) ? selectedPaper : 'all';
+  const examCoverageRows = useMemo(() => {
+    if (!examHasLoadedSyllabus) return [];
+    const baseRows = Array.isArray(selectedExamView?.rows) ? selectedExamView.rows : coverageRows;
+    if (effectivePaper === 'all') return baseRows;
+    return baseRows.filter((row) => paperValue(row) === effectivePaper);
+  }, [selectedExamView, coverageRows, examHasLoadedSyllabus, effectivePaper]);
+  const examTotals = selectedExamView?.totals || (examHasLoadedSyllabus ? coverageTotals : {});
+  const storyCoverageBySegment = useMemo(() => {
+    const list = Array.isArray(story?.coverage_by_segment) ? story.coverage_by_segment : [];
+    const map = new Map();
+    list.forEach((entry) => {
+      const id = String(entry?.segment_id || entry?.id || '');
+      if (id) map.set(id, entry);
+    });
+    return map;
+  }, [data]);
+  const storySummary = coverageMap?.story || story?.coverage_summary || null;
+  const storyRowsBySegment = useMemo(() => {
+    const map = new Map();
+    storySegments.forEach((segment) => map.set(String(segment?.id || ''), []));
+    const childToSegment = new Map();
+    storySegments.forEach((segment) => {
+      (Array.isArray(segment?.children) ? segment.children : []).forEach((child) => {
+        childToSegment.set(String(child), String(segment?.id || ''));
+      });
+    });
+    examCoverageRows.forEach((row) => {
+      let segmentId = String(row?.story_segment || '');
+      if (!segmentId) segmentId = childToSegment.get(String(row?.matched_row_id || '')) || '';
+      if (segmentId) {
+        if (!map.has(segmentId)) map.set(segmentId, []);
+        map.get(segmentId).push(row);
+      }
+    });
+    return map;
+  }, [examCoverageRows, storySegments]);
+  const storyTreeParts = useMemo(() => {
+    const parts = [];
+    const byPart = new Map();
+    storySegments.forEach((segment) => {
+      const partName = segment?.part || 'Story';
+      let part = byPart.get(partName);
+      if (!part) {
+        part = { name: partName, segments: [] };
+        byPart.set(partName, part);
+        parts.push(part);
+      }
+      const joined = storyCoverageBySegment.get(String(segment?.id || '')) || {};
+      const rows = storyRowsBySegment.get(String(segment?.id || '')) || [];
+      const derived = { full: 0, partly: 0, none: 0 };
+      rows.forEach((row) => {
+        const verdict = String(row?.verdict || '').toUpperCase();
+        const status = String(row?.status || '').toUpperCase();
+        if (verdict === 'FULL' || verdict === 'COVERED' || status === 'COVERED') derived.full += 1;
+        else if (verdict === 'PARTLY' || verdict === 'PARTIAL' || status === 'PARTIAL') derived.partly += 1;
+        else derived.none += 1;
+      });
+      part.segments.push({
+        ...segment,
+        beat: joined.beat || segment?.beat,
+        coverageCounts: {
+          full: numOr(joined.full, derived.full),
+          partly: numOr(joined.partly, derived.partly),
+          none: numOr(joined.none, derived.none),
+        },
+        rows,
+      });
+    });
+    return parts;
+  }, [storySegments, storyCoverageBySegment, storyRowsBySegment]);
+  const coveredRealCount = effectivePaper !== 'all'
+    ? countRowsByStatus(examCoverageRows, 'COVERED')
+    : numOr(examTotals.covered_real, countRowsByStatus(examCoverageRows, 'COVERED'));
+  const partialCount = effectivePaper !== 'all'
+    ? countRowsByStatus(examCoverageRows, 'PARTIAL')
+    : numOr(examTotals.partial, countRowsByStatus(examCoverageRows, 'PARTIAL'));
+  const gapCount = effectivePaper !== 'all'
+    ? countRowsByStatus(examCoverageRows, 'GAP')
+    : numOr(examTotals.gap, countRowsByStatus(examCoverageRows, 'GAP'));
+  const coverageUnitTotal = effectivePaper !== 'all'
+    ? examCoverageRows.length
+    : numOr(examTotals.units, numOr(syllabusInfo?.units, examCoverageRows.length));
   // A subject without an authored syllabus tree is measured on scaffold topic
   // nodes instead, so the reader must not be told those rows are the syllabus.
   const unitsNote = String(data?.units_note || '');
   const unitLabel = unitsNote ? 'scaffold units' : 'syllabus units';
   const rowLabel = unitsNote ? 'scaffold row(s)' : 'syllabus row(s)';
   const coveragePct = numOr(
-    coverageTotals.topic_coverage_pct,
+    effectivePaper === 'all' ? examTotals.topic_coverage_pct : undefined,
     coverageUnitTotal > 0 ? Math.round((coveredRealCount / coverageUnitTotal) * 100) : 0,
   );
-  const shownCoverageRows = coverageRows.filter((row) => {
+  const draftTreeTotal = numOr(data?.coverage?.nodes_total, nodes.length);
+  const draftTreeCovered = numOr(data?.coverage?.nodes_covered, 0);
+  const draftTreePct = draftTreeTotal > 0 ? Math.round((draftTreeCovered / draftTreeTotal) * 1000) / 10 : 0;
+  const effectiveStorySegmentId = selectedStorySegment && storySegments.some((segment) => String(segment?.id || '') === selectedStorySegment)
+    ? selectedStorySegment
+    : '';
+  const shownCoverageRows = examCoverageRows.filter((row) => {
+    if (effectiveStorySegmentId) {
+      const segmentRows = storyRowsBySegment.get(String(effectiveStorySegmentId)) || [];
+      if (!segmentRows.includes(row)) return false;
+    }
     const status = String(row?.status || '').toUpperCase();
     if (coverageFilter === 'PARTIAL') return status === 'PARTIAL';
     if (coverageFilter === 'GAP') return status === 'GAP';
@@ -363,7 +538,7 @@ export default function Step1View() {
   });
 
   // Check if coverage exists but story has no segments (economy infinite loading fix)
-  const hasCoverageButNoStory = coverageRows.length > 0 && storySegments.length === 0;
+  const hasCoverageButNoStory = examCoverageRows.length > 0 && storySegments.length === 0;
 
   // Real book titles, so a coverage line names a book a reader can find.
   const bookTitles = useMemo(() => {
@@ -390,7 +565,7 @@ export default function Step1View() {
   const planParts = useMemo(() => {
     const parts = [];
     const byPart = new Map();
-    coverageRows.forEach((row) => {
+    examCoverageRows.forEach((row) => {
       const partName = segmentParts[String(row.story_segment || '')]
         || (row.story_segment ? 'Story part' : 'Not placed in the story yet');
       let part = byPart.get(partName);
@@ -408,7 +583,7 @@ export default function Step1View() {
       topic.subtopics.push(row);
     });
     return parts.map((part) => ({ name: part.name, topics: [...part.topics.values()] }));
-  }, [coverageRows, segmentParts]);
+  }, [examCoverageRows, segmentParts]);
 
   const coverageGroups = useMemo(() => {
     const query = coverageSearch.trim().toLowerCase();
@@ -708,9 +883,9 @@ export default function Step1View() {
           <button type="button" className={`btn ${currentStageIndex === 1 ? 'btn-primary' : ''}`} onClick={merge} disabled={loading || nodes.length === 0} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <GitMerge size={14} /> Merge TOC
           </button>
-          <button type="button" className={`btn ${currentStageIndex === 2 ? 'btn-primary' : ''}`} onClick={runResearch} disabled={researching || !data?.toc?.consolidated_id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <Brain size={14} /> Independent Research
-          </button>
+            <button type="button" className={`btn ${currentStageIndex === 2 ? 'btn-primary' : ''}`} onClick={runResearch} disabled={researching || !data?.toc?.consolidated_id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Brain size={14} /> Independent research
+            </button>
           <button type="button" className="btn" onClick={() => setShowOptions(!showOptions)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
             <ChevronDown size={14} /> Options
           </button>
@@ -754,7 +929,7 @@ export default function Step1View() {
           </div>
           {p0Blockers.map((b, i) => (
             <div key={i} style={{ fontSize: 13, marginBottom: 6, padding: 8, background: 'rgba(0,0,0,0.05)', borderRadius: 6 }}>
-              <strong>{b.filename}</strong> ({b.book_id}) - {b.status}/{b.detail}: {b.message}
+              <strong>{b.filename}</strong> ({b.book_id}) - {humanizeToken(b.status)} - {humanizeToken(b.detail)}: {b.message}
             </div>
           ))}
           <div style={{ fontSize: 12, opacity: 0.9, marginTop: 8 }}>
@@ -800,7 +975,7 @@ export default function Step1View() {
                   {currentAffairsSlots.map((slot, i) => (
                     <div key={i} style={{ padding: 8, background: 'var(--surface)', borderRadius: 6, fontSize: 11, borderLeft: '3px solid var(--success)' }}>
                       <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.topic}</div>
-                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{slot.domain} - {slot.source_type} - {slot.date_identified} - {slot.exam_relevance}</div>
+                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{humanizeToken(slot.domain)} - {humanizeToken(slot.source_type)} - {slot.date_identified} - {slot.exam_relevance}</div>
                       <ul style={{ margin: 0, paddingLeft: 16, fontSize: 10 }}>
                         {slot.subtopics?.map((st, si) => <li key={si}>{st}</li>)}
                       </ul>
@@ -818,7 +993,7 @@ export default function Step1View() {
                   {examTrendSlots.map((slot, i) => (
                     <div key={i} style={{ padding: 8, background: 'var(--surface)', borderRadius: 6, fontSize: 11, borderLeft: '3px solid var(--info)' }}>
                       <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.topic}</div>
-                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{slot.domain} - {slot.source_type} - {slot.date_identified} - {slot.exam_relevance}</div>
+                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{humanizeToken(slot.domain)} - {humanizeToken(slot.source_type)} - {slot.date_identified} - {slot.exam_relevance}</div>
                       <ul style={{ margin: 0, paddingLeft: 16, fontSize: 10 }}>
                         {slot.subtopics?.map((st, si) => <li key={si}>{st}</li>)}
                       </ul>
@@ -851,6 +1026,45 @@ export default function Step1View() {
         </div>
       )}
 
+      {/* Exam selector */}
+      <div className="card" style={{ padding: 12, marginBottom: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+          <label style={{ fontSize: 12, fontWeight: 600 }}>
+            Exam:
+            <select
+              className="field"
+              value={selectedExam}
+              onChange={(e) => setSelectedExam(e.target.value)}
+              style={{ marginLeft: 8, fontSize: 12, padding: '4px 6px' }}
+            >
+              {EXAM_OPTIONS.map((exam) => (
+                <option key={exam.id} value={exam.id}>{exam.label}</option>
+              ))}
+            </select>
+          </label>
+          <label style={{ fontSize: 12, fontWeight: 600 }}>
+            Paper:
+            <select
+              className="field"
+              value={effectivePaper}
+              onChange={(e) => setSelectedPaper(e.target.value)}
+              disabled={paperOptions.length <= 1}
+              style={{ marginLeft: 8, fontSize: 12, padding: '4px 6px' }}
+            >
+              {paperOptions.map((paper) => (
+                <option key={paper.id} value={paper.id}>{paper.label}</option>
+              ))}
+            </select>
+          </label>
+          <span className="muted" style={{ fontSize: 11 }}>
+            {examHasLoadedSyllabus
+              ? `Loaded syllabus tree for ${selectedExamOption.label}`
+              : 'No official syllabus loaded for this exam yet.'}
+            {examHasLoadedSyllabus && paperOptions.length <= 1 ? ' No papers are tagged in the loaded coverage yet.' : ''}
+          </span>
+        </div>
+      </div>
+
       {/* Story TOC and syllabus coverage */}
       <div className="card" style={{ padding: 16, marginBottom: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
@@ -873,37 +1087,172 @@ export default function Step1View() {
           </div>
         ) : (
           <>
-            {coverageMap ? (
-              <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', margin: '10px 0 6px' }}>
-                <CoverageStat label="Covered with real source" value={coveredRealCount} color="var(--success)" />
-                <CoverageStat label="Partial" value={partialCount} color="var(--warn)" />
-                <CoverageStat label="Gap" value={gapCount} color="var(--muted)" />
-                <CoverageStat
-                  label={unitsNote ? 'Scaffold coverage' : 'Syllabus coverage'}
-                  value={`${coveragePct}%`}
-                  color="var(--accent)"
-                  note={`${coveragePct}% of ${coverageUnitTotal} ${unitLabel}`}
-                />
+            <div style={{ padding: 12, marginBottom: 12, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: 13 }}>Story tree</div>
+                  <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
+                    Read in story order. Counts below are for the selected exam only.
+                    {examHasLoadedSyllabus ? '' : ' No official syllabus loaded for this exam yet.'}
+                  </div>
+                </div>
+                {selectedStorySegment && (
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => setSelectedStorySegment('')}
+                    style={{ fontSize: 11, padding: '4px 8px' }}
+                  >
+                    Show all segments
+                  </button>
+                )}
               </div>
+              {storySegments.length === 0 ? (
+                <div className="muted" style={{ fontSize: 12 }}>
+                  {examHasLoadedSyllabus
+                    ? 'No story has been built for this subject yet. Coverage below is based on matched chapters.'
+                    : 'No official syllabus loaded for this exam yet.'}
+                </div>
+              ) : (
+                <div style={{ display: 'grid', gap: 6 }}>
+                  {storyTreeParts.map((part, pi) => (
+                    <details
+                      key={`${part.name}-${pi}`}
+                      open={pi === 0 || part.segments.some((segment) => String(segment.id || '') === effectiveStorySegmentId)}
+                      style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '8px 10px' }}
+                    >
+                      <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: 13, color: 'var(--text)' }}>
+                        {part.name}
+                        <span className="muted" style={{ fontWeight: 400, fontSize: 11 }}>{` | ${part.segments.length} ${part.segments.length === 1 ? 'segment' : 'segments'}`}</span>
+                      </summary>
+                      <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>
+                        {part.segments.map((seg, si) => {
+                          const segId = String(seg.id || '');
+                          const provKey = String(seg.provenance || '').toUpperCase();
+                          const showNote = Boolean(seg.fiction_note) && (provKey === 'FICTIONAL' || provKey === 'MIXED');
+                          const isSelected = effectiveStorySegmentId === segId;
+                          return (
+                            <div
+                              key={segId || si}
+                              style={{
+                                padding: 10,
+                                background: 'var(--surface-2)',
+                                border: '1px solid var(--border)',
+                                borderRadius: 8,
+                                borderLeft: `3px solid ${isSelected ? 'var(--accent)' : provKey === 'REAL' ? 'var(--success)' : provKey === 'MIXED' ? 'var(--warn)' : 'var(--muted)'}`,
+                              }}
+                            >
+                              <button
+                                type="button"
+                                onClick={() => setSelectedStorySegment(isSelected ? '' : segId)}
+                                aria-pressed={isSelected}
+                                style={{
+                                  display: 'block',
+                                  width: '100%',
+                                  textAlign: 'left',
+                                  background: 'none',
+                                  border: 'none',
+                                  padding: 0,
+                                  cursor: 'pointer',
+                                  color: 'var(--text)',
+                                  fontWeight: 600,
+                                  fontSize: 13,
+                                }}
+                              >
+                                {seg.order ? `${seg.order}. ` : ''}{seg.title || seg.id || 'Untitled segment'}
+                              </button>
+                              <div style={{ marginTop: 4, display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                                <ProvenanceBadge provenance={seg.provenance} />
+                                {examHasLoadedSyllabus ? (
+                                  <span className="muted" style={{ fontSize: 11 }}>
+                                    {seg.coverageCounts.full} covered, {seg.coverageCounts.partly} partly covered, {seg.coverageCounts.none} not covered
+                                  </span>
+                                ) : (
+                                  <span className="muted" style={{ fontSize: 11 }}>No official syllabus loaded for this exam yet.</span>
+                                )}
+                              </div>
+                              {seg.beat && (
+                                <div style={{ fontSize: 12, marginTop: 4, lineHeight: 1.5 }}>{seg.beat}</div>
+                              )}
+                              <div className="muted" style={{ fontSize: 10, marginTop: 4 }}>
+                                {seg.rows.length} subtopic row(s) assigned to this segment
+                                {isSelected ? ' - coverage below is narrowed to this segment' : ''}
+                              </div>
+                              {showNote && (
+                                <div
+                                  className="muted"
+                                  style={{ fontSize: 11, fontStyle: 'italic', marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)', lineHeight: 1.5 }}
+                                >
+                                  {seg.fiction_note}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              )}
+            </div>
+            {!examHasLoadedSyllabus ? (
+              <div style={{ padding: 10, background: 'var(--warn)', color: 'var(--warning-foreground)', borderRadius: 8, border: '1px solid var(--border)', marginBottom: 10, fontSize: 12, fontWeight: 600 }}>
+                No official syllabus loaded for this exam yet. Coverage for {selectedExamOption.label} is not measured here.
+              </div>
+            ) : coverageMap ? (
+              <>
+                <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', margin: '10px 0 6px' }}>
+                  <CoverageStat label="Covered with real source" value={coveredRealCount} color="var(--success)" />
+                  <CoverageStat label="Partly covered" value={partialCount} color="var(--warn)" />
+                  <CoverageStat label="Not covered" value={gapCount} color="var(--muted)" />
+                </div>
+                {(coverageUnitTotal > 0 || draftTreeTotal > 0) && (
+                  <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', margin: '0 0 10px' }}>
+                    {coverageUnitTotal > 0 && (
+                      <div style={{ padding: 12, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 8 }}>
+                        <div className="muted" style={{ fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>
+                          {unitsNote ? 'Scaffold units we authored' : `Loaded syllabus tree - ${selectedExamOption.label}`}
+                        </div>
+                        <div style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.1, color: 'var(--accent)' }}>{coveragePct}%</div>
+                        <div style={{ fontSize: 11, marginTop: 4 }}>{coveredRealCount} of {coverageUnitTotal} {unitLabel}</div>
+                        <div className="muted" style={{ fontSize: 10, marginTop: 2 }}>
+                          {syllabusInfo?.title || syllabusInfo?.file || 'Loaded syllabus file not recorded in payload'}
+                          {syllabusInfo?.status ? ` - ${humanizeToken(syllabusInfo.status)}` : ''}
+                        </div>
+                      </div>
+                    )}
+                    {draftTreeTotal > 0 && (
+                      <div style={{ padding: 12, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 8 }}>
+                        <div className="muted" style={{ fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>
+                          Coverage of the draft tree we authored
+                        </div>
+                        <div style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.1 }}>{draftTreePct}%</div>
+                        <div style={{ fontSize: 11, marginTop: 4 }}>{draftTreeCovered} of {draftTreeTotal} draft-tree nodes</div>
+                        <div className="muted" style={{ fontSize: 10, marginTop: 2 }}>
+                          This is not official syllabus coverage.
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </>
             ) : (
               <div className="muted" style={{ fontSize: 12, padding: '8px 0' }}>No coverage map for this subject yet.</div>
             )}
-            {coverageMap && (
+            {examHasLoadedSyllabus && coverageMap && (
               <div className="muted" style={{ fontSize: 10, marginBottom: 10 }}>
                 These counts come from coverage rows only. Story segment or node counts are not coverage.
               </div>
             )}
-            {coverageMap && unitsNote && (
+            {examHasLoadedSyllabus && coverageMap && unitsNote && (
               <div style={{ fontSize: 11, marginBottom: 10, color: 'var(--warn)' }}>{unitsNote}</div>
             )}
-            {coverageMap && (() => {
-              const textCheckedUnits = numOr(coverageTotals.text_checked_units, 0);
-              const textUnavailableUnits = numOr(coverageTotals.text_unavailable_units, 0);
-              const wordCompleteUnits = numOr(coverageTotals.word_complete_units, 0);
-              const wordAbsentUnits = numOr(coverageTotals.word_absent_units, 0);
-              const linkScopeRefused = numOr(coverageTotals.link_scope_refused, 0);
-              const linkLocatorMissing = numOr(coverageTotals.link_locator_missing, 0);
-              const totalUnits = coverageUnitTotal || coverageRows.length;
+            {examHasLoadedSyllabus && coverageMap && (() => {
+              const textCheckedUnits = numOr(examTotals.text_checked_units, 0);
+              const wordCompleteUnits = numOr(examTotals.word_complete_units, 0);
+              const linkScopeRefused = numOr(examTotals.link_scope_refused, 0);
+              const linkLocatorMissing = numOr(examTotals.link_locator_missing, 0);
+              const totalUnits = coverageUnitTotal || examCoverageRows.length;
               const properlyLinked = wordCompleteUnits;
               const notReadable = Math.max(0, totalUnits - textCheckedUnits);
               if (totalUnits > 0) {
@@ -963,7 +1312,9 @@ export default function Step1View() {
                 </div>
                 {planMode === 'syllabus' ? (
                   planParts.length === 0 ? (
-                    <div className="muted" style={{ fontSize: 12 }}>No plan rows for this subject yet.</div>
+                    <div className="muted" style={{ fontSize: 12 }}>
+                      {!examHasLoadedSyllabus ? 'No official syllabus loaded for this exam yet.' : 'No plan rows for this subject yet.'}
+                    </div>
                   ) : (
                     <div style={{ display: 'grid', gap: 6, maxHeight: 620, overflow: 'auto' }}>
                       {planParts.map((part, pi) => (
@@ -1040,7 +1391,9 @@ export default function Step1View() {
                     />
                   </div>
                 </div>
-                {!coverageMap ? (
+                {!examHasLoadedSyllabus ? (
+                  <div className="muted" style={{ fontSize: 12 }}>No official syllabus loaded for this exam yet.</div>
+                ) : !coverageMap ? (
                   <div className="muted" style={{ fontSize: 12 }}>No coverage map for this subject yet.</div>
                 ) : coverageGroups.length === 0 ? (
                   <div className="muted" style={{ fontSize: 12 }}>
@@ -1095,70 +1448,16 @@ export default function Step1View() {
         )}
       </div>
 
-      {/* Story draft: kept reachable, out of the main view, rebuilt in Step 2b */}
-      <details className="card" style={{ padding: 16, marginBottom: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
-        <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 600 }}>
-          {`Story draft (${storySegments.length} segment(s)): a draft only, Step 2b rebuilds the story from linked sources`}
-        </summary>
-        {!story ? (
-          <div className="muted" style={{ fontSize: 12, marginTop: 10 }}>No story artifact for this subject yet.</div>
-        ) : storySegments.length === 0 ? (
-          <div className="muted" style={{ fontSize: 12, marginTop: 10 }}>Story artifact has no segments yet.</div>
-        ) : (
-          <div style={{ display: 'grid', gap: 6, marginTop: 10, maxHeight: 420, overflow: 'auto' }}>
-            {storySegments.map((seg, i) => {
-              const provKey = String(seg.provenance || '').toUpperCase();
-              const showNote = Boolean(seg.fiction_note) && (provKey === 'FICTIONAL' || provKey === 'MIXED');
-              const childCount = Array.isArray(seg.children) ? seg.children.length : 0;
-              return (
-                <div
-                  key={seg.id || i}
-                  style={{
-                    padding: 10,
-                    background: 'var(--surface-2)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 8,
-                    borderLeft: `3px solid ${provKey === 'REAL' ? 'var(--success)' : provKey === 'MIXED' ? 'var(--warn)' : 'var(--muted)'}`,
-                  }}
-                >
-                  <div className="muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 2 }}>
-                    {seg.part || 'Unassigned part'}
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                    <div style={{ fontWeight: 600, fontSize: 13, flex: '1 1 180px', minWidth: 0 }}>
-                      {seg.title || seg.id || 'Untitled segment'}
-                    </div>
-                    <ProvenanceBadge provenance={seg.provenance} />
-                  </div>
-                  {seg.beat && (
-                    <div style={{ fontSize: 12, marginTop: 4, lineHeight: 1.5 }}>{seg.beat}</div>
-                  )}
-                  <div className="muted" style={{ fontSize: 10, marginTop: 4 }}>
-                    {`${childCount} source chapter row(s)`}
-                  </div>
-                  {showNote && (
-                    <div
-                      className="muted"
-                      style={{ fontSize: 11, fontStyle: 'italic', marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)', lineHeight: 1.5 }}
-                    >
-                      {seg.fiction_note}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </details>
+      {/* Story tree is rendered above with coverage. */}
 
       {/* 3-Tab Content Area */}
       <div className="card" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
         {/* Tab Navigation */}
         <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', background: 'var(--card)' }}>
           {[
-            { key: 'toc', label: 'Syllabus and Book TOC Tree', icon: Layers },
+            { key: 'toc', label: 'Extracted headings from source books', icon: Layers },
             { key: 'blockers', label: `Blockers and Gaps (${p0Blockers.length + gaps.length})`, icon: AlertCircle },
-            { key: 'research', label: `Independent Research (${totalResearchSlots})`, icon: Brain },
+            { key: 'research', label: totalResearchSlots > 0 ? `Independent research (${totalResearchSlots})` : 'Independent research', icon: Brain },
             { key: 'checklist', label: 'Checklist and QA', icon: ClipboardList },
           ].map((tab) => (
             <button
@@ -1247,7 +1546,7 @@ export default function Step1View() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
                           <div style={{ flex: 1 }}>
                             <div style={{ fontWeight: 600, marginBottom: 4 }}>{b.filename} ({b.book_id})</div>
-                            <div style={{ color: 'var(--muted)', fontSize: 11 }}>{b.status} / {b.detail}</div>
+                            <div style={{ color: 'var(--muted)', fontSize: 11 }}>{humanizeToken(b.status)} - {humanizeToken(b.detail)}</div>
                             <div style={{ marginTop: 6, fontSize: 11 }}>{b.message}</div>
                           </div>
                           <StatusBadge status="BLOCKED" />
@@ -1282,7 +1581,7 @@ export default function Step1View() {
                       <div key={i} className="card-2" style={{ padding: 10, fontSize: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontWeight: 500 }}>{g.detail || g.title || g.reason || 'Uncovered section'}</div>
-                          <div className="muted" style={{ fontSize: 11 }}>{g.kind || 'GAP'} - {g.book_id || 'no book'} - sheet: {g.sheet ?? 'N/A'}</div>
+                          <div className="muted" style={{ fontSize: 11 }}>{humanizeToken(g.kind || 'Not covered')} - {g.book_id || 'no book'} - sheet: {g.sheet ?? 'N/A'}</div>
                         </div>
                         <StatusBadge status={g.kind === 'BLOCKER' ? 'BLOCKED' : 'PENDING'} />
                       </div>
@@ -1315,7 +1614,7 @@ export default function Step1View() {
                       <div><strong>Subject:</strong> {researchReport.subject || 'Unknown'}</div>
                       <div><strong>TOC Rows Inspected:</strong> {researchReport.toc_rows || 0}</div>
                       <div><strong>Skeleton Nodes Inspected:</strong> {researchReport.skeleton_nodes || 0}</div>
-                      <div><strong>Research Domains:</strong> {researchReport.research_domains?.join(', ') || 'N/A'}</div>
+                      <div><strong>Research domains:</strong> {(researchReport.research_domains || []).map(humanizeToken).filter(Boolean).join(', ') || 'N/A'}</div>
                       <div><strong>Generated:</strong> {researchReport.generated_at || 'N/A'}</div>
                       <div><strong>Status:</strong> {researchReport.ok ? 'COMPLETED' : 'FAILED'}</div>
                     </div>
@@ -1421,7 +1720,7 @@ export default function Step1View() {
                     {data.c1_checklist.map((item) => {
                       const st = String(item.status || item.verdict || 'PENDING').toUpperCase();
                       const pc = plainCheck(item.id);
-                      const showDetail = showTechnical || pc.you_do !== null || pc.agent_only === false;
+                      const showDetail = showTechnical || pc.you_do !== null || !isAgentOnly(item.id);
                       return (
                         <div key={item.id} className="card-2" style={{ padding: 10, fontSize: 12, display: 'flex', flexDirection: 'column', gap: 6, borderLeft: `4px solid ${st === 'PASS' ? 'var(--success)' : st === 'FAIL' || st === 'BLOCKED' ? 'var(--error)' : 'var(--warning)'}` }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -1541,7 +1840,7 @@ export default function Step1View() {
             <ul style={{ margin: '0 0 8px 16px', padding: 0, fontSize: 11, color: 'var(--muted)' }}>
               {preparedC1Blocked.map((row) => {
                 const pc = plainCheck(row.id);
-                const showDetail = showTechnical || pc.you_do !== null || pc.agent_only === false;
+                const showDetail = showTechnical || pc.you_do !== null || !isAgentOnly(row.id);
                 return (
                   <li key={row.id}>
                     <span style={{ fontWeight: 500, color: 'var(--text)' }}>{pc.means}</span>
@@ -1652,7 +1951,7 @@ function NodeAccordion({ node, depth, allNodes }) {
             {node.title || node.id}
           </div>
           <div className="muted" style={{ fontSize: 11 }}>
-            {depth === 0 ? 'Main Topic' : `Subtopic (Level ${node.level || 1})`} - {(node.source_map || []).length > 0 ? `${(node.source_map || []).length} source section(s)` : 'No source section mapped'}
+            {depth === 0 ? 'Main topic' : `Subtopic (level ${node.level || 1})`} - {(node.source_map || []).length > 0 ? `${(node.source_map || []).length} passage(s) from the source books` : 'No passage from the source books mapped yet'}
           </div>
         </div>
         <StatusBadge status={nodeBadgeStatus(node)} />
