@@ -405,3 +405,20 @@ What is left for opencode, since Lane C was taken:
   placeholders should be shown as not run rather than as a verdict, and whether the section path work
   should be a Step 1 repair before any further coverage percentage is published.
 - Do not edit `checkPlainEnglish.js`, `Step1View.jsx`, `step1/**` or `step2/**`. Findings only.
+
+## 11. Kilo's first Lane B commit, checked the moment it landed
+
+`9e9c8740` touches only `Step1View.jsx`, 44 insertions and 36 deletions. Verified: no literal `U00B7`
+remains anywhere under `frontend/src`, so screen defect 1 and defect 4 are cleared, and the validation
+badge now shows a title-cased label with the gate's own `detail` sentence under it.
+
+One thing is not finished, and it is the Owner's requirement 2 rather than a polish item. The new
+`plainCheckText` at `Step1View.jsx:166-171` only replaces underscores and title cases the id, so
+`forbidden_dashes` becomes "Forbidden Dashes". That is the same code with prettier spacing, not a human
+sentence. freebuff's dictionary is real, tested and imported by nobody: `checkPlainEnglish.js` exports
+`plainCheck(id)`, `statusWord(status)`, `checkLabel(id)` and `isAgentOnly(id)` over 92 codes and 9 status
+words, each with `means`, `you_do` and `defined_at`. Lane B's remaining step is therefore small and
+specific: import `plainCheck` and `statusWord` in `Step1View.jsx`, render `means` as the sentence and
+`you_do` when it is not null, keep `agent_only` ids hidden unless the Owner opens technical checks, and
+leave `plainCheckText` only as the fallback for an id the dictionary does not know. No new wording should
+be invented in the view, because the dictionary is the single place the meaning is maintained.
