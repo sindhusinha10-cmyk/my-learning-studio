@@ -178,3 +178,20 @@ After each completed task, inspect authoritative remote mail immediately and han
 - Record a measurement with `python tools/pipeline_state.py record --subject <slug> --step <step> --verdict <PASS|FAIL|BLOCKED|NOT_RUN|PENDING> --evidence <path>`. It stores the verdict, timestamp, evidence hashes, acceptance and revision commit.
 - State is append-only in normal work. A reset requires explicit user instruction and must be recorded as `python tools/pipeline_state.py reset --subject <slug> [--step <step>] --confirm USER_APPROVED_RESET --reason <why>`; the previous verdict is written to history instead of being deleted. An agent never resets on its own, and a handoff, restart, new model or new chat is not a reset event.
 - Rebuild the Step 0 index after a runtime refresh with `python tools/rebuild_book_md_index.py`; it writes runtime and the tracked snapshot `work/state/book_md_index.json`.
+
+## 10. Session records: every agent writes one, in full
+
+Owner decision (2026-12-09): every agent must leave a comprehensive written record of its session so that any later agent or reviewer can read exactly what the Owner discussed with that agent, what the agent planned, and what the agent actually did. A commit message alone is not enough.
+
+- Write one record per substantive session at `work/sessions/<YYYY-MM-DD>-<agent>-<short-topic>.md` and commit it with the work it describes. Use plain hyphens; the record itself must contain zero U+2013 and U+2014.
+- The record must contain these sections, in this order:
+  1. **Who did this work**: agent name, system or app name the agent runs in, profile account name, mail identity, the git author identity actually in use, workspace path and branch. State plainly when the git identity is the repository default rather than the agent's own, and never change commit authorship without an Owner instruction.
+  2. **What the Owner discussed with this agent**: the Owner's requests and decisions in the Owner's own terms, in the order they happened, including decisions to stop or hold.
+  3. **What was planned**: the agreed design, the rules and thresholds, and where the design document and task brief live.
+  4. **What was done**: files created or changed with their purpose, the real measured numbers, the commands actually run with their results, and the state of every Owner gate afterwards.
+  5. **What the Owner decided in this session**: each decision, and an explicit note when a statement of approval is an opinion and not a gate acceptance.
+  6. **Open items**: what remains, what is blocked, and what needs a human decision.
+- Record what was verified and how, with the command and its result. Do not record a check that was not run, a number that was not measured, or a reviewer that did not exist.
+- Record disagreements between two tools or readings instead of choosing the flattering one.
+- An agent reading another agent's record treats it as a claim to verify against the current files, not as proof.
+
