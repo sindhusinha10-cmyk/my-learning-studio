@@ -94,8 +94,10 @@ the top of `step0/server.py` in the Step 3 handler, at the top of `step4/assembl
 
 Command: sample every n-th COVERED row per subject, open the cited sheets in
 `mppsc new nov/book_md/<book_id>.md`, read the text, and judge whether the cited pages discuss the
-subtopic. 15 rows per subject. The full excerpts are in the working notes of this session; the row ids
-are below.
+subtopic. 15 rows per subject. The full excerpts are in
+`work/coordination-v1/data/COVERAGE-SPOT-AUDIT-2026-12-09.md`, with the book id, chapter title,
+sheet range, missing unit words and 600 characters of the cited page for every row; the row ids are
+below.
 
 | Subject | COVERED rows | sampled | cited pages genuinely discuss the subtopic | discuss it partly | do not discuss it | pages not readable |
 | --- | --- | --- | --- | --- | --- | --- |
