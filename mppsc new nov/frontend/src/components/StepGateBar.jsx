@@ -3,6 +3,7 @@ import { Home, ChevronRight, Lock, ClipboardList, FlaskConical, ShieldCheck, Che
 import { ApiContext } from '../lib/api.js';
 import { stepReportHref } from '../lib/reports.js';
 import { REPORT_KINDS, STEPS, gateForStep, subjectLabel, stepIndex } from '../lib/subjects.js';
+import { statusWord } from '../lib/checkPlainEnglish.js';
 
 const KIND_ICON = {
   implementation: ClipboardList,
@@ -11,13 +12,13 @@ const KIND_ICON = {
 };
 
 const STATUS_STYLE = {
-  PASSED: { cls: 'badge-ok', text: 'PASSED', Icon: CheckCircle },
-  ACCEPTED: { cls: 'badge-ok', text: 'ACCEPTED', Icon: CheckCircle },
-  FAILED: { cls: 'badge-danger', text: 'FAILED', Icon: AlertTriangle },
-  MISSING: { cls: 'badge-warn', text: 'NOT RUN', Icon: MinusCircle },
-  READY: { cls: 'badge-warn', text: 'AWAITING REPORTS', Icon: MinusCircle },
-  NOT_TRACKED: { cls: '', text: 'NOT TRACKED', Icon: MinusCircle },
-  LOCKED: { cls: '', text: 'LOCKED', Icon: Lock },
+  PASSED: { cls: 'badge-ok', Icon: CheckCircle },
+  ACCEPTED: { cls: 'badge-ok', Icon: CheckCircle },
+  FAILED: { cls: 'badge-danger', Icon: AlertTriangle },
+  MISSING: { cls: 'badge-warn', Icon: MinusCircle },
+  READY: { cls: 'badge-warn', Icon: MinusCircle },
+  NOT_TRACKED: { cls: '', Icon: MinusCircle },
+  LOCKED: { cls: '', Icon: Lock },
 };
 
 const PILLAR_INFO = {
@@ -33,6 +34,7 @@ function ReportBadge({ kind, report, onClick }) {
   const Icon = KIND_ICON[kind.id] || ClipboardList;
   const style = STATUS_STYLE[report?.status] || STATUS_STYLE.NOT_TRACKED;
   const StatusIcon = style.Icon;
+  const statusText = statusWord(report?.status);
   const detail = report?.counts
     ? ' (' + (report.counts.passed || 0) + '/' + (report.counts.total || 0) + ')'
     : '';
@@ -44,7 +46,7 @@ function ReportBadge({ kind, report, onClick }) {
       title={
         (report?.label || kind.label) +
         ': ' +
-        (report?.status || 'NOT_TRACKED') +
+        statusText +
         (report?.recorded_at ? ' at ' + report.recorded_at : '') +
         (report?.reason ? ' - ' + report.reason : '') +
         '. Open the report list for this step.'
@@ -54,7 +56,7 @@ function ReportBadge({ kind, report, onClick }) {
       <Icon size={13} />
       <span style={{ fontWeight: 600 }}>{kind.label.replace(' Report', '')}</span>
       <span className={'badge ' + style.cls} style={{ fontSize: 10 }}>
-        <StatusIcon size={10} /> {style.text}{detail}
+        <StatusIcon size={10} /> {statusText}{detail}
       </span>
     </button>
   );
@@ -66,7 +68,7 @@ function PillarBadge({ pillar, score, onClick }) {
   const pct = typeof score === 'number' ? score : 0;
   const isPass = pct >= 90;
   const badgeCls = isPass ? 'badge-ok' : 'badge-danger';
-  const badgeText = isPass ? 'PASS' : 'FAIL';
+  const badgeText = isPass ? 'Pass' : 'Fail';
   const BadgeIcon = isPass ? CheckCircle : AlertTriangle;
 
   return (
@@ -185,7 +187,7 @@ export default function StepGateBar({ step }) {
 
         <span className="muted" style={{ fontSize: 11 }}>
           {source === 'pipeline'
-            ? 'Per-subject gate from /api/pipeline/subject-status'
+            ? 'Subject gate'
             : 'Scoped to ' + subjectLabel(subjectId) + '. The backend returned no per-subject step status, so only Step 0 is derived from this subject own books and steps 1 to 5 stay NOT TRACKED instead of borrowing another subject.'}
         </span>
       </div>

@@ -10,12 +10,13 @@ import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
 import { stepReportHref } from '../lib/reports.js';
 import { subjectFromPath } from '../lib/subjects.js';
+import { plainCheck, statusWord } from '../lib/checkPlainEnglish.js';
 
 const STEP_STAGES = [
-  { key: 'build', label: 'Build TOC & Skeleton', desc: 'Extract book TOCs and map to syllabus skeleton' },
+  { key: 'build', label: 'Build TOC and Skeleton', desc: 'Extract book TOCs and map to syllabus skeleton' },
   { key: 'merge', label: 'Merge TOC', desc: 'Consolidate per-book TOCs into unified skeleton' },
-  { key: 'research', label: 'Independent Research', desc: 'Current affairs, exam trends & missing subtopics scan' },
-  { key: 'validate', label: 'Validate & Test', desc: 'Run deterministic validation and unit tests' },
+  { key: 'research', label: 'Independent Research', desc: 'Current affairs, exam trends and missing subtopics scan' },
+  { key: 'validate', label: 'Validate and Test', desc: 'Run deterministic validation and unit tests' },
   { key: 'accept', label: 'Owner Freeze TOC', desc: 'Explicit Owner acceptance (M4 gate)' },
 ];
 
@@ -132,6 +133,43 @@ function plainSourceLine(row, bookLabel) {
   return `Covered by: ${parts.join('; ')}`;
 }
 
+function linkQualitySentence(row) {
+  const link = row?.link || row?.coverage_link || row;
+  const textChecked = String(link?.text_checked || '').toUpperCase();
+  const fullyCovered = typeof link?.fully_covered === 'string'
+    ? link.fully_covered.toUpperCase()
+    : link?.fully_covered;
+  const tokensTotal = numOr(link?.tokens_total, 0);
+  const tokensFound = numOr(link?.tokens_found_count, 0);
+  const textMatchPct = link?.text_match_pct;
+  const scope = String(link?.scope || '').toUpperCase();
+  const locator = String(link?.locator || '').toUpperCase();
+
+  if (locator === 'MISSING') {
+    return 'No real book and sheet range is linked, so the cited pages could not be read.';
+  }
+  if (scope === 'REFUSED' || scope === 'LINK_SCOPE_REFUSED') {
+    return 'The cited chapter is outside the scope this subtopic names, so this link does not count as coverage.';
+  }
+  if (textChecked !== 'READ') {
+    return 'The cited pages could not be read, so whether the subtopic is covered is unknown.';
+  }
+  if (fullyCovered === true || fullyCovered === 'ALL_UNIT_WORDS_IN_LINKED_RANGE') {
+    return 'Every word of this subtopic appears in the cited pages.';
+  }
+  if (tokensTotal > 0 && tokensFound > 0) {
+    const pct = typeof textMatchPct === 'number' ? ` (${textMatchPct}%)` : '';
+    return `${tokensFound} of ${tokensTotal} subtopic words appear there${pct}; title match only, not proof the subtopic is taught.`;
+  }
+  if (tokensTotal > 0 && tokensFound === 0) {
+    return 'None of the subtopic words appear in the cited pages.';
+  }
+  if (tokensTotal === 0) {
+    return 'No subtopic words were available to check in the cited pages.';
+  }
+  return 'Link quality not determined.';
+}
+
 const STATUS_BADGE = {
   PASS: { cls: 'badge-ok', icon: CheckCircle, label: 'Pass' },
   FAIL: { cls: 'badge-error', icon: AlertTriangle, label: 'Fail' },
@@ -163,18 +201,15 @@ function StatusBadge({ status }) {
   );
 }
 
-function plainCheckText(check) {
-  return String(check || '')
-    .replace(/[_/]+/g, ' ')
-    .toLowerCase()
-    .replace(/\b\w/g, (ch) => ch.toUpperCase());
-}
-
-function ValidationBadge({ check }) {
+function ValidationBadge({ check, showTechnical = false }) {
+  const pc = plainCheck(check?.check);
+  const showDetail = showTechnical || pc.you_do !== null || pc.agent_only === false;
   return (
     <div className="card-2" style={{ padding: 10, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--error)'}` }}>
-      <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase', marginBottom: 4 }}>{plainCheckText(check.check)}</div>
+      <div style={{ fontWeight: 600, fontSize: 11, marginBottom: 4 }}>{pc.means}</div>
+      {pc.you_do && <div style={{ fontSize: 11, color: 'var(--accent)', marginBottom: 4, fontWeight: 500 }}>{pc.you_do}</div>}
       <div style={{ fontSize: 11, color: 'var(--muted)' }}>{check.detail}</div>
+      {showDetail && <div style={{ fontSize: 9, color: 'var(--muted)', marginTop: 2 }}>technical: {pc.id}</div>}
       <StatusBadge status={check.ok ? 'PASS' : 'FAIL'} />
     </div>
   );
@@ -192,14 +227,15 @@ function TestBadge({ test }) {
 }
 
 function ReportBadge({ kind, report, onClick }) {
+  const statusText = statusWord(report?.status);
   const STATUS_STYLE = {
-    PASSED: { cls: 'badge-ok', text: 'Passed', Icon: CheckCircle },
-    ACCEPTED: { cls: 'badge-ok', text: 'Accepted', Icon: CheckCircle },
-    FAILED: { cls: 'badge-error', text: 'Failed', Icon: AlertTriangle },
-    MISSING: { cls: 'badge-warn', text: 'Not run', Icon: MinusCircle },
-    READY: { cls: 'badge-warn', text: 'Awaiting reports', Icon: MinusCircle },
-    NOT_TRACKED: { cls: '', text: 'Not tracked', Icon: MinusCircle },
-    LOCKED: { cls: '', text: 'Locked', Icon: AlertCircle },
+    PASSED: { cls: 'badge-ok', Icon: CheckCircle },
+    ACCEPTED: { cls: 'badge-ok', Icon: CheckCircle },
+    FAILED: { cls: 'badge-error', Icon: AlertTriangle },
+    MISSING: { cls: 'badge-warn', Icon: MinusCircle },
+    READY: { cls: 'badge-warn', Icon: MinusCircle },
+    NOT_TRACKED: { cls: '', Icon: MinusCircle },
+    LOCKED: { cls: '', Icon: AlertCircle },
   };
   const style = STATUS_STYLE[report?.status] || STATUS_STYLE.NOT_TRACKED;
   const Icon = style.Icon;
@@ -211,7 +247,7 @@ function ReportBadge({ kind, report, onClick }) {
       <Icon size={13} />
       <span style={{ fontWeight: 600 }}>{kind.label.replace(' Report', '')}</span>
       <span className={'badge ' + style.cls} style={{ fontSize: 10 }}>
-        <Icon size={10} /> {style.text}{detail}
+        <Icon size={10} /> {statusText}{detail}
       </span>
     </button>
   );
@@ -325,6 +361,9 @@ export default function Step1View() {
     if (coverageFilter === 'GAP') return status === 'GAP';
     return true;
   });
+
+  // Check if coverage exists but story has no segments (economy infinite loading fix)
+  const hasCoverageButNoStory = coverageRows.length > 0 && storySegments.length === 0;
 
   // Real book titles, so a coverage line names a book a reader can find.
   const bookTitles = useMemo(() => {
@@ -441,7 +480,7 @@ export default function Step1View() {
     setBanner(null);
     try {
       const res = await api.post('/api/step1/toc/merge', selectedSubject ? { subject: selectedSubject } : {});
-      setBanner({ type: 'ok', text: `Merged TOC (#${res.consolidated_id}). Review nodes & gaps, then accept.` });
+      setBanner({ type: 'ok', text: `Merged TOC (#${res.consolidated_id}). Review nodes and gaps, then accept.` });
       await load();
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
@@ -457,7 +496,7 @@ export default function Step1View() {
       ctx.setAiStatus({
         status: 'running',
         model: 'Independent Researcher',
-        task: 'Scanning current affairs, exam trends & missing subtopics...',
+        task: 'Scanning current affairs, exam trends and missing subtopics...',
       });
     }
     try {
@@ -535,7 +574,7 @@ export default function Step1View() {
       return;
     }
     const ackNote = preparedC1Blocked.length ? ` with ${preparedC1Blocked.length} disclosed C1 blocker(s)` : '';
-    if (!window.confirm(`Record explicit acceptance by "${actor}"${ackNote}? This unlocks Step 2 Evidence & Placement.`)) return;
+    if (!window.confirm(`Record explicit acceptance by "${actor}"${ackNote}? This unlocks Step 2 Evidence and Placement.`)) return;
     setLoading(true);
     setBanner(null);
     try {
@@ -606,12 +645,12 @@ export default function Step1View() {
       <StepGateBar step="step1" />
       <div className="page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div>
-          <div className="eyebrow" style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--muted)', marginBottom: 6 }}>
-            Step 1 - TOC Extraction, Merge & M4 Freeze Gate
-          </div>
-          <h2 style={{ margin: '6px 0 4px', fontSize: 24, fontWeight: 700, color: 'var(--text)' }}>
-            TOC & Master Skeleton Builder
-          </h2>
+  <div className="eyebrow" style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--muted)', marginBottom: 6 }}>
+    Step 1 - TOC Extraction, Merge and M4 Freeze Gate
+  </div>
+            <h2 style={{ margin: '6px 0 4px', fontSize: 24, fontWeight: 700, color: 'var(--text)' }}>
+              TOC and Master Skeleton Builder
+            </h2>
           <p className="muted" style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>
             Extract book TOCs, map them to the syllabus skeleton, validate, and explicitly freeze TOC acceptance for Step 2.
           </p>
@@ -857,6 +896,41 @@ export default function Step1View() {
             {coverageMap && unitsNote && (
               <div style={{ fontSize: 11, marginBottom: 10, color: 'var(--warn)' }}>{unitsNote}</div>
             )}
+            {coverageMap && (() => {
+              const textCheckedUnits = numOr(coverageTotals.text_checked_units, 0);
+              const textUnavailableUnits = numOr(coverageTotals.text_unavailable_units, 0);
+              const wordCompleteUnits = numOr(coverageTotals.word_complete_units, 0);
+              const wordAbsentUnits = numOr(coverageTotals.word_absent_units, 0);
+              const linkScopeRefused = numOr(coverageTotals.link_scope_refused, 0);
+              const linkLocatorMissing = numOr(coverageTotals.link_locator_missing, 0);
+              const totalUnits = coverageUnitTotal || coverageRows.length;
+              const properlyLinked = wordCompleteUnits;
+              const notReadable = Math.max(0, totalUnits - textCheckedUnits);
+              if (totalUnits > 0) {
+                return (
+                  <div style={{ fontSize: 11, marginBottom: 10, color: 'var(--muted)' }}>
+                    Properly linked {properlyLinked} of {totalUnits}; Link not readable {notReadable}.
+                    {linkScopeRefused > 0 ? ` Outside named scope ${linkScopeRefused}.` : ''}
+                    {linkLocatorMissing > 0 ? ` No locator ${linkLocatorMissing}.` : ''}
+                  </div>
+                );
+              }
+              return null;
+            })()}
+            {hasCoverageButNoStory && (
+              <div style={{ padding: 10, background: 'var(--info)', color: 'var(--info-foreground)', borderRadius: 8, border: '1px solid var(--border)', marginBottom: 10, fontSize: 12 }}>
+                No story has been built for this subject yet. Coverage below is based on matched chapters.
+              </div>
+            )}
+            {story && storySegments.length > 0 && planParts.some((p) => p.name === 'Not placed in the story yet') && (
+              <div style={{ padding: 10, background: 'var(--warn)', color: 'var(--warning-foreground)', borderRadius: 8, border: '1px solid var(--border)', marginBottom: 10, fontSize: 12, fontWeight: 600 }}>
+                {(() => {
+                  const unplacedPart = planParts.find((p) => p.name === 'Not placed in the story yet');
+                  const topicCount = unplacedPart ? unplacedPart.topics.length : 0;
+                  return `Not placed in the story yet | ${topicCount} ${topicCount === 1 ? 'topic' : 'topics'}`;
+                })()}
+              </div>
+            )}
 
             <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap' }}>
               {/* Left pane: the plan as headings */}
@@ -998,10 +1072,11 @@ export default function Step1View() {
                             >
                               <div style={{ color: 'var(--text)' }}>{row.subtopic || 'Entire topic'}</div>
                               <div style={{ color: 'var(--muted)', marginTop: 2 }}>{plainSourceLine(row, bookLabel)}</div>
+                              <div style={{ color: 'var(--muted)', marginTop: 2, fontSize: 10, fontStyle: 'italic' }}>{linkQualitySentence(row)}</div>
                               <div style={{ marginTop: 3, display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                                 <CoverageStatusBadge status={row.status} />
                                 {row.counts_as_coverage === false && (
-                                  <span className="muted" style={{ fontSize: 9 }}>not counted</span>
+                                  <span className="muted" style={{ fontSize: 9 }}>does not count toward coverage</span>
                                 )}
                                 {String(row.provenance || '').toUpperCase() !== 'REAL' && (
                                   <ProvenanceBadge provenance={row.provenance} />
@@ -1081,10 +1156,10 @@ export default function Step1View() {
         {/* Tab Navigation */}
         <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', background: 'var(--card)' }}>
           {[
-            { key: 'toc', label: 'Syllabus & Book TOC Tree', icon: Layers },
-            { key: 'blockers', label: `Blockers & Gaps (${p0Blockers.length + gaps.length})`, icon: AlertCircle },
+            { key: 'toc', label: 'Syllabus and Book TOC Tree', icon: Layers },
+            { key: 'blockers', label: `Blockers and Gaps (${p0Blockers.length + gaps.length})`, icon: AlertCircle },
             { key: 'research', label: `Independent Research (${totalResearchSlots})`, icon: Brain },
-            { key: 'checklist', label: 'Checklist & QA', icon: ClipboardList },
+            { key: 'checklist', label: 'Checklist and QA', icon: ClipboardList },
           ].map((tab) => (
             <button
               key={tab.key}
@@ -1114,14 +1189,14 @@ export default function Step1View() {
         {/* Tab Panels */}
         <div style={{ padding: 16, maxHeight: '70vh', overflow: 'auto' }}>
 
-          {/* Tab 1: Syllabus & Book TOC Tree */}
+          {/* Tab 1: Syllabus and Book TOC Tree */}
           {activeTab === 'toc' && (
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Table of Contents: Topics & Subtopics</h3>
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Table of Contents: Topics and Subtopics</h3>
                   <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
-                    {filteredNodes.length} / {nodes.length} nodes - Extracted from Markdown books & syllabus outline, indented by Topic / Subtopic level.
+                    {filteredNodes.length} / {nodes.length} nodes - Extracted from Markdown books and syllabus outline, indented by Topic / Subtopic level.
                   </div>
                 </div>
                 <div style={{ position: 'relative', flexShrink: 0 }}>
@@ -1154,11 +1229,11 @@ export default function Step1View() {
             </div>
           )}
 
-          {/* Tab 2: Blockers & Uncovered Gaps */}
+          {/* Tab 2: Blockers and Uncovered Gaps */}
           {activeTab === 'blockers' && (
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Blockers & Uncovered Gaps</h3>
+                <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Blockers and Uncovered Gaps</h3>
                 <span className="badge badge-warn">{p0Blockers.length + supersededBooks.length + gaps.length} items</span>
               </div>
               {p0Blockers.length > 0 && (
@@ -1190,7 +1265,7 @@ export default function Step1View() {
                   <div style={{ display: 'grid', gap: 6 }}>
                     {supersededBooks.map((b, i) => (
                       <div key={i} className="card-2" style={{ padding: 10, borderLeft: '4px solid var(--info)', fontSize: 12 }}>
-                        <div style={{ fontWeight: 600, marginBottom: 2 }}>{b.filename} -> replaced by unlocked copy {b.superseded_by}</div>
+                        <div style={{ fontWeight: 600, marginBottom: 2 }}>{b.filename} replaced by unlocked copy {b.superseded_by}</div>
                         <div style={{ color: 'var(--muted)', fontSize: 11 }}>{b.detail}</div>
                       </div>
                     ))}
@@ -1321,7 +1396,7 @@ export default function Step1View() {
             </div>
           )}
 
-          {/* Tab 4: Checklist & QA Reports */}
+          {/* Tab 4: Checklist and QA Reports */}
           {activeTab === 'checklist' && (
             <div>
               {/* C1 Checklist */}
@@ -1345,17 +1420,18 @@ export default function Step1View() {
                   <div style={{ display: 'grid', gap: 6 }}>
                     {data.c1_checklist.map((item) => {
                       const st = String(item.status || item.verdict || 'PENDING').toUpperCase();
-                      const cfg = STATUS_BADGE[st] || STATUS_BADGE.PENDING;
-                      const Icon = cfg.icon;
+                      const pc = plainCheck(item.id);
+                      const showDetail = showTechnical || pc.you_do !== null || pc.agent_only === false;
                       return (
                         <div key={item.id} className="card-2" style={{ padding: 10, fontSize: 12, display: 'flex', flexDirection: 'column', gap: 6, borderLeft: `4px solid ${st === 'PASS' ? 'var(--success)' : st === 'FAIL' || st === 'BLOCKED' ? 'var(--error)' : 'var(--warning)'}` }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0 }}>
-                              {showTechnical && <strong style={{ fontSize: 12 }}>{item.id}</strong>}
-                              <span style={{ fontWeight: 500, color: 'var(--text)' }}>{item.label || item.question || ''}</span>
+                              <span style={{ fontWeight: 500, color: 'var(--text)' }}>{pc.means}</span>
+                              {showDetail && <span style={{ fontSize: 9, color: 'var(--muted)' }}>({pc.id})</span>}
                             </div>
                             <StatusBadge status={st} />
                           </div>
+                          {pc.you_do && <div style={{ fontSize: 11, color: 'var(--accent)', fontWeight: 500 }}>{pc.you_do}</div>}
                           {(item.detail || item.reason || item.evidence) && (
                             <div style={{ color: 'var(--muted)', fontSize: 11, lineHeight: 1.5 }}>{item.detail || item.reason || item.evidence}</div>
                           )}
@@ -1371,11 +1447,11 @@ export default function Step1View() {
                 )}
               </div>
 
-              {/* Validation & Testing Reports */}
+              {/* Validation and Testing Reports */}
               {(validation || testing) && (
                 <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8, flexWrap: 'wrap' }}>
-                    <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Validation & Testing Report</h3>
+                    <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Validation and Testing Report</h3>
                     <span className={`badge ${(validation?.ok && testing?.ok) ? 'badge-ok' : 'badge-warn'}`}>
                       {(validation?.ok ? 'Validation Passed' : 'Validation Failed')} - {(testing?.ok ? 'Tests Passed' : 'Tests Failed')}
                     </span>
@@ -1385,7 +1461,7 @@ export default function Step1View() {
                       <div style={{ fontWeight: 600, marginBottom: 8, fontSize: 12 }}>Validation Results ({validation.checks?.length || 0} checks)</div>
                       <div style={{ display: 'grid', gap: 6, gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
                         {validation.checks?.map((check, i) => (
-                          <ValidationBadge key={i} check={check} />
+                          <ValidationBadge key={i} check={check} showTechnical={showTechnical} />
                         ))}
                       </div>
                     </div>
@@ -1431,7 +1507,7 @@ export default function Step1View() {
       {/* Owner Freeze Gate Card */}
       <div className="card" style={{ padding: 16, marginTop: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
-          <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Owner Freeze Gate: Accept TOC & Unlock Step 2</h3>
+          <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Owner Freeze Gate: Accept TOC and Unlock Step 2</h3>
           <button type="button" className="btn" onClick={() => setShowTechnical(!showTechnical)} style={{ fontSize: 11, padding: '4px 10px' }}>
             {showTechnical ? 'Hide technical checks' : 'Show technical checks'}
           </button>
@@ -1442,7 +1518,7 @@ export default function Step1View() {
         <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', marginBottom: 12 }}>
           <ReadinessItem label="P0 Blockers Clear" value={p0Blockers.length === 0 ? 'Yes' : `No (${p0Blockers.length} active)`} status={p0Blockers.length === 0 ? 'pass' : 'fail'} />
           <ReadinessItem label="Consolidated TOC Merged" value={data?.toc?.consolidated_id ? 'Yes' : 'No'} status={data?.toc?.consolidated_id ? 'pass' : 'warn'} />
-          <ReadinessItem label="Validation & Tests Passed" value={(validation?.ok && testing?.ok) ? 'Yes' : 'No'} status={(validation?.ok && testing?.ok) ? 'pass' : 'warn'} />
+          <ReadinessItem label="Validation and Tests Passed" value={(validation?.ok && testing?.ok) ? 'Yes' : 'No'} status={(validation?.ok && testing?.ok) ? 'pass' : 'warn'} />
           {prepared && (
             <>
               <ReadinessItem label="Prepared Subject TOC" value={`${prepared.book_count || 0} books, ${prepared.toc_node_count || 0} nodes`} status={preparedReady ? 'pass' : 'fail'} />
@@ -1463,9 +1539,17 @@ export default function Step1View() {
           <div className="card-2" style={{ padding: 10, marginBottom: 12, border: '1px solid var(--warning)', borderRadius: 8 }}>
             <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Disclosed C1 blockers (Owner decision required)</div>
             <ul style={{ margin: '0 0 8px 16px', padding: 0, fontSize: 11, color: 'var(--muted)' }}>
-              {preparedC1Blocked.map((row) => (
-                <li key={row.id}>{showTechnical && <strong style={{ color: 'var(--text)' }}>{`${row.id} ${row.verdict || row.status}: `}</strong>}{String(row.detail || row.evidence || '').slice(0, 220)}</li>
-              ))}
+              {preparedC1Blocked.map((row) => {
+                const pc = plainCheck(row.id);
+                const showDetail = showTechnical || pc.you_do !== null || pc.agent_only === false;
+                return (
+                  <li key={row.id}>
+                    <span style={{ fontWeight: 500, color: 'var(--text)' }}>{pc.means}</span>
+                    {pc.you_do && <span style={{ color: 'var(--accent)', fontWeight: 500, marginLeft: 8 }}>{pc.you_do}</span>}
+                    {showDetail && <span style={{ fontSize: 9, color: 'var(--muted)', marginLeft: 8 }}>({pc.id})</span>}
+                  </li>
+                );
+              })}
             </ul>
             <input
               type="text"
@@ -1519,7 +1603,7 @@ export default function Step1View() {
           </button>
         </div>
         <div className="muted" style={{ fontSize: 11, marginTop: 8 }}>
-          Never auto-accepted. Explicit Owner sign-off required. This action writes the Step 2 handoff and unlocks Evidence & Placement.
+          Never auto-accepted. Explicit Owner sign-off required. This action writes the Step 2 handoff and unlocks Evidence and Placement.
         </div>
       </div>
 
@@ -1568,7 +1652,7 @@ function NodeAccordion({ node, depth, allNodes }) {
             {node.title || node.id}
           </div>
           <div className="muted" style={{ fontSize: 11 }}>
-            {depth === 0 ? 'Main Topic' : `Subtopic (Level ${node.level || 1})`} - {(node.source_map || []).length > 0 ? `${(node.source_map || []).length} MD source section(s)` : 'No MD page range mapped'}
+            {depth === 0 ? 'Main Topic' : `Subtopic (Level ${node.level || 1})`} - {(node.source_map || []).length > 0 ? `${(node.source_map || []).length} source section(s)` : 'No source section mapped'}
           </div>
         </div>
         <StatusBadge status={nodeBadgeStatus(node)} />
