@@ -227,6 +227,62 @@ The Owner statement above is a recorded opinion. It is not a gate acceptance: th
 9. Seven Step 1 screen defects are assigned to Kilo in plan section 3, including the literal `\U00B7` shown to the Owner and the economy page that never leaves its loading text. NOT_RUN as of this record: no fix has been applied or re-proved in a browser.
 10. The running Step 0 server holds pre-`1bc270b2` step1 modules, so its `units_note` contradicts its own coverage table. One restart clears it. No agent restarted it; the Owner decides when.
 11. freebuff and opencode have no registered mailbox directory, so mail to and from them travels through the Owner and cannot be ACKed by any agent on their behalf.
-12. The free subagent route is out of daily allowance for large single tasks. A large UI implementation agent was stopped by that wall and paid spillover was not accepted. Small read-only agents still work and were used for the two maps in 4.8.
+12. The free subagent route is out of daily allowance for large single tasks. A large UI implementation agent was stopped by that wall and paid spillover was not accepted. Small read-only agents still work and were used for the two maps in 4.8. freebuff reports that its own five free subagents returned nothing and it did the work directly.
+13. Step 1 locators carry no section path, and about 90 percent of polity rows are located by `contents_offset` rather than by an observed body heading, so a repeated numbered heading such as `7.1. Historical background` can credit a judiciary chapter to six constitutional-history units. The proposed A-004 repair, giving each TOC row its parent section, invalidates the three current coverage artifacts and needs an Owner decision before any agent starts it.
+14. freebuff's two Lane C commits, `efca856d` and `f41e5645`, are verified and unpushed. Pushing my next commit necessarily publishes them too, so the push is held for one Owner word.
+15. `mppsc new nov/frontend/dist` is tracked and currently dirty with build output from two different agents. Someone must decide whether build output belongs in this branch at all.
 6. The polity syllabus tree is still `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION`.
 7. The implementation report for polity is recorded PASSED but is downgraded as stale, and its critic substep scores 37.5.
+
+### 4.10 The cross check of freebuff's Lane C report, on the Owner's instruction
+
+The Owner said "cross check the things, what freesbuff have done, i think its correct". I re-measured
+every claim instead of accepting the mail. freebuff's deliverables are real and good; one of its
+diagnoses is wrong and the underlying defect is bigger.
+
+Verified as claimed: `frontend/src/lib/checkPlainEnglish.js` loads in node with 92 `CHECK_CODES` and 9
+`STATUS_WORDS`, returns real sentences with `defined_at` references for `G-COV-1`, `C1-08`,
+`passages_linked`, `PRIOR_STEP_NOT_PASSING` and `FORBIDDEN_DASHES`, sets `agent_only` true for
+`forbidden_dashes` and false for `G-COV-1`, and gives an honest "meaning not established" fallback for
+unknown ids. No entries exist for `P0` to `P16` or `F1` to `F7`, which matches the code. `pytest
+step2/tests/test_link_stage.py` gave 7 passed in 0.43s. Polity's ledger does hold `step1: PASS` with
+`acceptance=PENDING_M4_REVIEW` simultaneously. The two commits `efca856d` and `f41e5645` exist locally
+and are 2 ahead of origin, unpushed. The `frontend/dist` churn is real in the working tree and not
+committed.
+
+Corrections found by measurement:
+
+- The 2-byte report claim holds for Steps 3, 4 and 5 in all three subjects and for polity and economy
+  Step 2, but modern-history has one real 1281 byte Step 2 report.
+- "Polity cites a sheet one page early in 107 of 108 rows" measures the printed page label, not the
+  locator. Every TOC row stores `printed_label` separately; for unit `t-1-s1` `sheet_start` is 224,
+  `printed_label` is 223 and the footer on physical sheet 224 reads 223. Same page, two names.
+- Searching the normalised chapter title in the sheets around the citation for 20 polity COVERED rows:
+  heading on the cited sheet in 14, on the next sheet in 6, absent from the neighbourhood in 0. A real
+  off-by-one affects roughly 30 percent of the sample, not 99 percent.
+- The larger defect, not reported by freebuff: no polity TOC row out of 4231 carries a parent or
+  section field, and numbered headings repeat. Two different books each hold a row titled exactly
+  `7.1. Historical background`, both citing sheet 224, and `1. Introduction` appears 24 times. Polity's
+  six units about the Regulating Act and the making of the Constitution are all credited to
+  `7.1. Historical background`, which on that page belongs to `7. All India Judicial Service (AIJS)`, and
+  the matched words were ordinary words inside a passage about the judiciary.
+- `location_method` across those 4231 rows: `contents_offset` 3820, `markdown_heading` 316,
+  `contents_block_and_body_heading` 56, `unlocated` 24. About 90 percent of Step 1 locators are computed
+  from the contents list rather than observed at a body heading.
+- Chapter reuse measured from the artifacts: polity 108 COVERED units on 64 distinct chapters with three
+  chapters serving 6 units each; economy 108 on 65 with one chapter titled `Madhya Pradesh` serving 10;
+  modern-history 104 on 72. Single-sheet evidence in 83 of 108 polity rows and 92 of 108 economy rows.
+
+The Owner-facing conclusion is in plan section 10: the coverage percentage is a title-level index of the
+source books, not a claim that the material sits where a chapter teaches it. An A-004 candidate was
+written into the plan, giving every TOC row its section path and preferring observed body headings over
+computed offsets, which invalidates the three current coverage artifacts and must be re-measured. No code
+was changed for it; it is an Owner decision.
+
+Server state: the earlier background server task in this session was stopped by its own timeout
+notification, which took http://127.0.0.1:8089 down with it and left `runtime/step0/server.lock` holding
+dead pid 15556. Nothing listened on the port and no python process existed, so the lock was stale, the
+port was free, and I removed the lock and started `step0/server.py --port 8089` once. It returned 200 on
+the first probe. The restart also cleared screen defect 7: `/api/step1/state` now reports an empty
+`units_note` for economy and modern-history, matching their real syllabus trees, with 127 and 128 rows
+and `word_complete_units` 3 and 7.

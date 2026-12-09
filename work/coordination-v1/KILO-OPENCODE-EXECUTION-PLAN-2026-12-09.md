@@ -259,10 +259,11 @@ the only lane allowed to say a number is wrong.
 | Step 1 screen rebuild | Kilo, Lane B | freebuff at `a42fb6d4`, verified in browser by qoder today | qoder, opencode |
 | The seven screen defects in section 3 | Kilo, Lane B | located with file and line, no search needed | opencode |
 | Step 2a link stage | nobody, complete | freebuff at `a42fb6d4`, 7 tests re-run by qoder today | qoder, Kilo, opencode |
-| Check-code plain English dictionary | opencode, Lane C | inventory of every real id in section 6 | Kilo writes UI only |
-| End-to-end step visibility spec | opencode, Lane C | pipeline map in section 6 | Kilo implements later |
+| Check-code plain English dictionary | freebuff, Lane C | DONE, verified by qoder in section 10, commits `efca856d` and `f41e5645`, not pushed | opencode must not redo it, Kilo imports it |
+| End-to-end step visibility spec | freebuff, Lane C | DONE, `PIPELINE-END-TO-END-AUDIT-2026-12-09.md`, one diagnosis corrected in section 10 | opencode verifies the correction instead |
+| Coverage spot audit, 45 rows | freebuff, Lane C | DONE, `work/coordination-v1/data/COVERAGE-SPOT-AUDIT-2026-12-09.md` | opencode |
 | Browser proof of the new screen | qoder | DONE today for polity and economy | Kilo re-proves after fixes |
-| Server restart for the stale step1 modules | Owner decision | NOT_RUN | no agent restarts on its own |
+| Server restart for the stale step1 modules | qoder | DONE, defect 7 cleared, `units_note` now matches the table | no agent restarts on its own again |
 | Architecture change log entries | qoder, Lane A | A-001 and A-002 DONE by freebuff | append only, never rewrite |
 | Session records | each agent for itself | qoder's today | each writes its own |
 
@@ -323,3 +324,84 @@ For opencode:
 > gate. Never record a check you did not run or a number you did not measure. Zero en dashes and em
 > dashes. Stage only your own files, commit with an `opencode:` prefix, push, and write your own
 > session record at `work/sessions/2026-12-09-opencode-pipeline-visibility.md` in the same commit.
+
+## 10. Cross-check of freebuff's Lane C report, done by qoder on 2026-12-09
+
+The Owner asked for a cross check. freebuff's work is real and mostly correct; one diagnosis is wrong
+and the defect behind it is larger than reported. Everything below was measured again from the bytes,
+not read from the mail.
+
+Confirmed as claimed:
+
+- `mppsc new nov/frontend/src/lib/checkPlainEnglish.js` loads in node and carries 92 `CHECK_CODES`
+  entries plus 9 `STATUS_WORDS`. `plainCheck('G-COV-1')`, `C1-08`, `passages_linked`,
+  `PRIOR_STEP_NOT_PASSING` and `FORBIDDEN_DASHES` all return a real sentence with a `defined_at`
+  reference, `isAgentOnly('forbidden_dashes')` is true and `isAgentOnly('G-COV-1')` is false, and an
+  unknown id gets an honest "meaning not established" sentence rather than a guess. `statusWord('NOT_RUN')`
+  returns "Not run yet". No entries exist for `P0` to `P16` or `F1` to `F7`, which matches the code: no
+  Python file emits them.
+- Step 2a still refuses while the TOC is unaccepted, and `pytest step2/tests/test_link_stage.py` gives
+  7 passed in 0.43s.
+- Polity's ledger really does hold `step1: PASS` and `acceptance=PENDING_M4_REVIEW` at the same time.
+- Nothing was pushed: `git rev-list --left-right --count origin/arena/deepai-master-factory...HEAD`
+  reports 2 local commits ahead, `efca856d` and `f41e5645`. Whether to push them is the Owner's call.
+- The build churn is real in the working tree, not committed: two `frontend/dist/assets` files deleted,
+  `frontend/dist/index.html` modified and two new hashed assets untracked. `frontend/dist` is tracked in
+  this repo, so whoever commits must decide about build output. qoder will not commit it.
+
+One correction, then the bigger finding:
+
+1. The 2-byte report claim is right for Steps 3, 4 and 5 in all three subjects and for polity and
+   economy Step 2, but modern-history has one real Step 2 report of 1281 bytes beside 2-byte files.
+   Measured with `find work/subjects/<slug>/reports/<step> -name '*.json' -printf '%s '`.
+2. "Polity cites a sheet one page early in 107 of 108 rows" does not hold as a locator finding. The
+   method read the first number printed on the cited page and compared it with `sheet_start`. That
+   number is the book's own printed page label, and `printed_label` is a stored field on every TOC row
+   precisely because labels and PDF indices are different fields. Example, polity unit `t-1-s1`:
+   `sheet_start` 224, `printed_label` 223, and the footer on physical sheet 224 really reads 223. So the
+   citation is not one page early, it is the same page named two ways.
+3. I tested where the cited chapter heading actually is, for 20 polity COVERED rows, by searching the
+   normalised title text in sheets start minus one, start, start plus one and start plus two. Result:
+   the heading is on the cited sheet in 14 of 20, on the next sheet in 6 of 20, and missing from the
+   whole neighbourhood in 0 of 20. So a real off-by-one locator defect affects roughly 30 percent of the
+   sample, not 99 percent, and it is not the main problem.
+4. The main problem is section identity, and freebuff did not report it. Not one of the 4231 polity TOC
+   rows carries a parent or section field, and numbered headings repeat: two different books each hold a
+   row titled exactly `7.1. Historical background`, both citing sheet 224, and `1. Introduction` appears
+   24 times in one book. Polity's six units about the Regulating Act and the making of the Constitution
+   are all credited to `7.1. Historical background`, and on that page that heading belongs to
+   `7. All India Judicial Service (AIJS)`. The words that matched, "historical", "background", "early",
+   "making", "act", are ordinary words inside a passage about the judiciary. All six Fundamental Rights
+   subtopics are credited to `3.8. Fundamental Rights` at sheet 19, where the heading is not on sheet 19
+   at all but on 20 and 21.
+5. How locators were obtained explains why this survives: `location_method` across the 4231 polity rows
+   is `contents_offset` 3820, `markdown_heading` 316, `contents_block_and_body_heading` 56 and
+   `unlocated` 24. So about 90 percent of Step 1 locators are computed from the contents list offset,
+   not observed at a body heading, and the coverage join then matches on a title string that is not
+   unique.
+6. One chapter is doing duty for many units, measured from the written artifacts: polity's 108 COVERED
+   units are credited to 64 distinct chapters, with three chapters serving 6 units each; economy's 108
+   are credited to 65, with one chapter titled `Madhya Pradesh` serving 10 units; modern-history's 104
+   are credited to 72. Single-sheet evidence is the norm: 83 of 108 polity rows and 92 of 108 economy
+   rows cite exactly one sheet.
+7. Read together with the word check, this is the honest picture: polity 96.4 percent coverage, 29 of
+   112 units with all their words in the cited page, and freebuff's own reading of 8 of 15 sampled rows
+   genuinely discussing the subtopic. The percentage is a title-level index of the source books. It is
+   not a statement that the material is placed where a chapter teaches it.
+
+Proposed next architecture change, for the Owner to decide, not for an agent to start:
+
+- A-004 candidate: give every TOC row its section path, the parent heading text above it, and prefer
+  `markdown_heading` or `contents_block_and_body_heading` evidence over `contents_offset`. Until a row
+  has a section path, `coverage.md` and the Step 1 screen should say the locator is estimated, so a
+  COVERED row cannot be read as a teaching claim. This changes Step 1 extraction, so it invalidates the
+  current polity, modern-history and economy coverage artifacts and must be re-measured afterwards.
+
+What is left for opencode, since Lane C was taken:
+
+- Verify points 2 to 6 above independently, in particular re-run the heading-location test on a larger
+  sample than 20 rows and report the real percentage of rows whose heading is not on the cited sheet.
+- Answer the two questions freebuff left open: whether a subject whose Steps 2 to 5 reports are 2-byte
+  placeholders should be shown as not run rather than as a verdict, and whether the section path work
+  should be a Step 1 repair before any further coverage percentage is published.
+- Do not edit `checkPlainEnglish.js`, `Step1View.jsx`, `step1/**` or `step2/**`. Findings only.
