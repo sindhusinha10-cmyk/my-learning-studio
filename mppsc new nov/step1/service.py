@@ -1802,6 +1802,7 @@ class Step1Service:
         story = story if isinstance(story, dict) and story else None
         coverage = coverage if isinstance(coverage, dict) and coverage else None
         gates = None
+        units_note = ''
         if story is not None:
             import story_coverage
             import validator_guard
@@ -1814,7 +1815,18 @@ class Step1Service:
                     gates = {'ok': False, 'checks': [], 'error': str(error)}
             else:
                 gates = story_coverage.story_only_gates(story)
-        return dict(story=story, coverage_map=coverage, story_coverage_gates=gates)
+        if coverage is not None:
+            # The unit source decides what the percentage means: a real syllabus
+            # tree or scaffold topic nodes. The reader must see which one it is.
+            skeleton = read_json(self.root / 'skeleton.json', {})
+            nodes = skeleton.get('nodes') if isinstance(skeleton.get('nodes'), list) else []
+            try:
+                import story_coverage
+                _units, _source, units_note = story_coverage._unit_plan(self.subject_slug, nodes)
+            except (OSError, ValueError):
+                units_note = ''
+        return dict(story=story, coverage_map=coverage, story_coverage_gates=gates,
+                    units_note=units_note)
 
     def state(self, subject=None):
         self._ensure_p0_book_states()

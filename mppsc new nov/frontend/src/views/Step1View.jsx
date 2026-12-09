@@ -268,6 +268,11 @@ export default function Step1View() {
   const partialCount = numOr(coverageTotals.partial, countRowsByStatus(coverageRows, 'PARTIAL'));
   const gapCount = numOr(coverageTotals.gap, countRowsByStatus(coverageRows, 'GAP'));
   const coverageUnitTotal = numOr(coverageTotals.units, numOr(coverageMap?.syllabus?.units, coverageRows.length));
+  // A subject without an authored syllabus tree is measured on scaffold topic
+  // nodes instead, so the reader must not be told those rows are the syllabus.
+  const unitsNote = String(data?.units_note || '');
+  const unitLabel = unitsNote ? 'scaffold units' : 'syllabus units';
+  const rowLabel = unitsNote ? 'scaffold row(s)' : 'syllabus row(s)';
   const coveragePct = numOr(
     coverageTotals.topic_coverage_pct,
     coverageUnitTotal > 0 ? Math.round((coveredRealCount / coverageUnitTotal) * 100) : 0,
@@ -707,7 +712,7 @@ export default function Step1View() {
           </div>
           {data && (
             <span className="badge">
-              {storySegments.length} segment(s) / {coverageRows.length} syllabus row(s)
+              {storySegments.length} segment(s) / {coverageRows.length} {rowLabel}
             </span>
           )}
         </div>
@@ -726,10 +731,10 @@ export default function Step1View() {
                 <CoverageStat label="Partial" value={partialCount} color="var(--warn)" />
                 <CoverageStat label="Gap" value={gapCount} color="var(--muted)" />
                 <CoverageStat
-                  label="Syllabus coverage"
+                  label={unitsNote ? 'Scaffold coverage' : 'Syllabus coverage'}
                   value={`${coveragePct}%`}
                   color="var(--accent)"
-                  note={`${coveragePct}% of ${coverageUnitTotal} syllabus units`}
+                  note={`${coveragePct}% of ${coverageUnitTotal} ${unitLabel}`}
                 />
               </div>
             ) : (
@@ -737,8 +742,11 @@ export default function Step1View() {
             )}
             {coverageMap && (
               <div className="muted" style={{ fontSize: 10, marginBottom: 10 }}>
-                These counts come from syllabus rows only. Story segment or node counts are not coverage.
+                These counts come from coverage rows only. Story segment or node counts are not coverage.
               </div>
+            )}
+            {coverageMap && unitsNote && (
+              <div style={{ fontSize: 11, marginBottom: 10, color: 'var(--warn)' }}>{unitsNote}</div>
             )}
 
             <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap' }}>
