@@ -51,6 +51,69 @@ gets one entry here, written when the change is decided and completed when the w
 
 ---
 
+### A-007: A heading the reader cannot read is a measured failure, not a Pass
+
+- Timestamp: 2026-12-09T18:40:19+00:00
+- Area: Step 0 extraction, Step 1 locator contract, Step 1 screen, validation gates
+- Status: IN_PROGRESS
+
+**What the Owner said**
+
+"validate the same for all books and also check i asked you that i dont understnad the toc but you
+didnt do anything see screenshot which kind of toc is this and which kind of work you guys are doing
+Isnt there is proper validation and testing for the toc?" The screenshot showed the polity tree full
+of unreadable headings, each prefixed with a bare `0`, each ending "Main Topic - 1 source section(s)",
+each carrying a green Pass badge.
+
+**What the agent planned**
+
+Measure where the corruption enters before touching any code, then make legibility a gate that fails
+closed in three places at once: the locator status so an unreadable heading earns no coverage, the
+book registry so a book with a broken text layer is either re-extracted or marked unusable in the open,
+and the screen so no unreadable heading can ever be badged Pass. Keep the detector in one place so the
+pipeline and the UI cannot disagree.
+
+**What the agent did**
+
+in progress. Measured and published `work/subjects/polity/reports/step0/TEXT-LEGIBILITY-AUDIT-2026-12-09.md`
+and `work/state/book_text_audit.json`. Confirmed the API is clean UTF-8 and the corruption is in the
+data. Briefed freebuff (`work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-LEGIBILITY-GATE-2026-12-09.md`)
+on the `UNLEGIBLE_TEXT` status, the failing test first, the fate of the broken Hindi book, triage of the
+other 35 flagged books and the re-measurement. Briefed Kilo
+(`work/mailboxes/kilo/inbox/QODER-TO-KILO-UNREADABLE-HEADINGS-2026-12-09.md`) on never badging an
+unreadable heading, showing the source book, removing meaningless labels, leading with the story tree
+and stamping every panel with its run time.
+
+**Verification**
+
+Measured on this host, 2026-12-09. `GET /api/step1/state?subject=polity` returned
+`Content-Type: application/json; charset=utf-8`, 2419505 bytes, first nodes clean English.
+86 polity skeleton headings fail the junk-glyph test and all 86 have status `COVERED`. They trace to one
+book, `book_md/1307f2201fea6637d62961de.md`, 1105940 bytes, 89847 latin letters, 0 Devanagari letters,
+193520 junk glyphs, 17.498 percent junk rate, containing `U+F8FF`, a Mac Roman only codepoint.
+Re-decoding through `cp10000`, `mac_roman`, `cp1252`, `latin-1`, `cp437` and `cp866` recovered no
+Devanagari, so the PDF text layer itself is broken. 52 of 226 books in `book_md/` carry more than 500
+genuine Devanagari characters, so correct extraction works elsewhere. 36 of 226 books have a junk rate
+of 0.3 percent or more. modern-history and economy have 0 headings tripping the detector. Separately
+measured: the live `coverage.json` for polity says 108 of 112 units covered while freebuff's commit
+`dd4b29ae` says 55 of 112 with the part rule on, so the screen was showing a stale run.
+
+**Status**
+
+IN_PROGRESS. No code changed by this entry. The gate is not enforced until freebuff lands the status and
+Kilo stops badging, and the Owner has not accepted anything.
+
+**Related files**
+
+`work/subjects/polity/reports/step0/TEXT-LEGIBILITY-AUDIT-2026-12-09.md`,
+`work/state/book_text_audit.json`,
+`work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-LEGIBILITY-GATE-2026-12-09.md`,
+`work/mailboxes/kilo/inbox/QODER-TO-KILO-UNREADABLE-HEADINGS-2026-12-09.md`,
+`mppsc new nov/runtime/step1/polity/skeleton.json`, `mppsc new nov/book_md/`,
+`mppsc new nov/frontend/src/views/Step1View.jsx`
+
+---
+
 ### A-006: The book serves multiple commissions, so the syllabus contract is keyed by exam
 
 - Timestamp: 2026-12-09T16:35:36+00:00

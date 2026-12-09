@@ -534,3 +534,69 @@ is the coverage denominator, or both tagged separately, is a scope decision abov
 
 No gate accepted by anyone. `accept_toc` remains PENDING_M4_REVIEW for all three subjects, C1-04
 remains BLOCKED, and the recorded polity verdict was not reset or downgraded by me.
+
+## 4.17 The Owner's screenshot was right and my briefs missed it
+
+The Owner sent a screenshot of `127.0.0.1:8089/#/step1?subject=polity` showing the tree full of
+unreadable headings such as `¬⁄U ÷Ê⁄UÃ ∑§Ê ŸÊªÁ⁄U∑§ ‚◊¤ÊÊ ¡Ê∞ªÊ`, every row prefixed with a bare `0`,
+every row ending "Main Topic - 1 source section(s)", every row badged green Pass, and the story still
+collapsed into one line above it. They asked what kind of TOC this is, whether I had done anything about
+"i dont understnad the toc", and whether there is proper validation and testing for the TOC.
+
+I own the miss. My earlier work verified locators, part rules and syllabus labels, and I routed the
+screen complaint to Kilo as a presentation problem. None of my checks asked whether a heading is text a
+human can read, so a corrupted book passed every structural test and still earned Pass.
+
+### What I measured, and how
+
+- `curl -s -D - http://127.0.0.1:8089/api/step1/state?subject=polity`: HTTP 200,
+  `Content-Type: application/json; charset=utf-8`, 2419505 bytes. So the page and API declare UTF-8.
+- Fetched that payload with the venv interpreter and printed the first nodes: "Historical Background and
+  Making of the Constitution", "Preamble", "Salient Features of the Constitution", "Fundamental Rights".
+  Clean. 4030 nodes, 82 with exotic glyphs. The corruption is in the data, not the render.
+- `runtime/step1/polity/skeleton.json` codepoint histogram of titles: blocks 0x0 (124231), 0x20 (477),
+  0x1 (217), 0x22 (185), 0xf8 (126), 0x2 (58), 0xfb (53), 0x25 (38). `U+F8FF` is the Apple logo, which
+  exists only in the Mac Roman family, so this is mojibake from a Mac Roman style mapping.
+- Repair attempt on a garbled heading through `cp10000`, `mac_roman`, `cp1252`, `latin-1`, `cp437`,
+  `cp866` re-read as UTF-8: no Devanagari recovered in any case. The garbage is already in the extracted
+  text, so this is a broken or absent ToUnicode CMap in that PDF's text layer.
+- Damage: 86 polity headings fail the junk-glyph test and all 86 have status `COVERED`.
+  modern-history 2253 nodes and economy 1526 nodes have 0 failing headings.
+- Corpus scan of all 226 `book_md/*.md`: `1307f2201fea6637d62961de.md` is 1105940 bytes with 89847 latin
+  letters, 0 Devanagari letters, 193520 junk glyphs, a 17.498 percent junk rate. 36 of 226 books are at
+  0.3 percent or above. 52 of 226 books contain more than 500 genuine Devanagari characters, so correct
+  Hindi extraction is achievable here. Per-book numbers written to `work/state/book_text_audit.json`.
+- A first scan of `runtime/step2/books/*/book.md` found only small files at 1.04 percent or less. That
+  corpus is not the one the locator reads body headings from, so the `book_md` scan is the one that
+  matters. Recorded rather than quietly dropped.
+- A subject attribution attempt returned 0 for every subject because I compared a path-prefixed key
+  against a bare book id. I did not re-run it, so the other 35 flagged books are not yet mapped.
+- Separate stale-data defect found while measuring: live `runtime/step1/polity/coverage.json` reports
+  108 of 112 units covered, while freebuff's commit `dd4b29ae` reports 55 of 112 with the part rule on.
+  The Owner was reading an old run and nothing on screen said so.
+- Ledger attempt: `python tools/pipeline_state.py record --subject polity --step step0 --verdict FAIL
+  --evidence work/subjects/polity/reports/step0/TEXT-LEGIBILITY-AUDIT-2026-12-09.md` printed
+  "refusing to downgrade step0 from PASS to FAIL without --confirm USER_APPROVED_RESET". I did not use
+  that phrase. polity still shows step0 PASS and step1 PASS dated 2026-12-07T22:46:05Z.
+
+### What I wrote
+
+- `work/subjects/polity/reports/step0/TEXT-LEGIBILITY-AUDIT-2026-12-09.md`: the audit, the method, the
+  detector, and the limits, including that the threshold is heuristic and can pass a real but useless
+  heading such as "1. Introduction".
+- `work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-LEGIBILITY-GATE-2026-12-09.md`: `UNLEGIBLE_TEXT` status
+  treated like `AMBIGUOUS_HEADING`, a failing test written first with a real garbled fixture, the honest
+  fate of the broken Hindi book (re-extract with provenance or mark `NOT_USABLE`, never silent), triage
+  of the other 35 books, before and after re-measurement, and the stale artifact fix.
+- `work/mailboxes/kilo/inbox/QODER-TO-KILO-UNREADABLE-HEADINGS-2026-12-09.md`: never badge an unreadable
+  heading, show the source book, delete meaningless labels such as the bare `0` and "Independent Research
+  (0)", lead with the story tree, stamp every panel with its run timestamp, and verify in the browser.
+  I also told Kilo their `74913a93..fd241db8` push was not authorised and to confirm before pushing
+  again.
+- Architecture entry A-007, status IN_PROGRESS, no code claimed.
+
+### Gates afterwards
+
+Nothing accepted, nothing reset, nothing pushed by me. `accept_toc` remains PENDING_M4_REVIEW for all
+three subjects and C1-04 remains BLOCKED. The step0 legibility FAIL is measured and reported but not in
+the ledger, because writing it needs the Owner's own reset phrase.
