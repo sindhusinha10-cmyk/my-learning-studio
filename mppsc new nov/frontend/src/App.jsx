@@ -79,6 +79,10 @@ export default function App() {
   const [subjectCatalogLoaded, setSubjectCatalogLoaded] = useState(false);
   const [pipelinePayload, setPipelinePayload] = useState(null);
   const [inspectLocked, setInspectLocked] = useState({});
+  // Nothing polls unless the reader asks for it. Auto check always starts off,
+  // so opening the app is one load and not a repeating process.
+  const [liveChecks, setLiveChecks] = useState(false);
+  const [lastCheckedAt, setLastCheckedAt] = useState(null);
   // Views register an Escape handler for their own dialog. The most recently
   // registered handler that reports it handled the key wins, so Escape closes
   // one layer at a time instead of leaving the screen doing nothing.
@@ -150,14 +154,20 @@ export default function App() {
     try { localStorage.setItem('mppsc_theme', theme); } catch {}
   }, [theme]);
 
-  useEffect(() => {
-    refresh();
-    refreshAiStatus();
-    refreshSubjectData();
-    const iv = setInterval(refresh, 5000);
-    const subjectIv = setInterval(refreshSubjectData, 15000);
-    return () => { clearInterval(iv); clearInterval(subjectIv); };
+  const checkNow = useCallback(async () => {
+    await Promise.all([refresh(), refreshAiStatus(), refreshSubjectData()]);
+    setLastCheckedAt(new Date());
   }, [refresh, refreshAiStatus, refreshSubjectData]);
+
+  useEffect(() => {
+    checkNow();
+  }, [checkNow]);
+
+  useEffect(() => {
+    if (!liveChecks) return undefined;
+    const id = setInterval(checkNow, 30000);
+    return () => clearInterval(id);
+  }, [liveChecks, checkNow]);
 
   // Rows follow the backend subject registry once /api/pipeline/subject-status
   // answers, so a subject created from Smart Intake shows up immediately.
@@ -225,6 +235,9 @@ export default function App() {
   const ctx = {
     state,
     refresh,
+    checkNow,
+    liveChecks,
+    lastCheckedAt,
     aiInfo,
     refreshAiStatus,
     aiStatus,
@@ -345,6 +358,34 @@ export default function App() {
                 </motion.div>
               )}
             </AnimatePresence>
+
+            <button
+              type="button"
+              onClick={checkNow}
+              className="btn"
+              style={{ padding: '6px 11px', fontSize: 12 }}
+              title="Fetch the current state once. Nothing repeats unless Auto check is on."
+            >
+              <RefreshCw size={14} />
+              <span>Check now</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setLiveChecks((on) => !on)}
+              className="btn"
+              aria-pressed={liveChecks}
+              style={{ padding: '6px 11px', fontSize: 12 }}
+              title="Repeat the check every 30 seconds while this page is open"
+            >
+              <span>{liveChecks ? 'Auto check: On (30s)' : 'Auto check: Off'}</span>
+            </button>
+
+            {lastCheckedAt && (
+              <span className="muted" style={{ fontSize: 11 }}>
+                Last checked {lastCheckedAt.toLocaleTimeString()}
+              </span>
+            )}
 
             <button
               type="button"

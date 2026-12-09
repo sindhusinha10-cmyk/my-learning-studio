@@ -14,7 +14,7 @@ const STATUS_STYLE = {
 export default function ActivityConsole({ open, onToggle, aiStatus }) {
   const [logs, setLogs] = useState([]);
   const [filter, setFilter] = useState('all');
-  const [autoRefresh, setAutoRefresh] = useState(true);
+  const [autoRefresh, setAutoRefresh] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const isRunning = aiStatus?.status === 'running';
@@ -32,9 +32,9 @@ export default function ActivityConsole({ open, onToggle, aiStatus }) {
   }, []);
 
   useEffect(() => {
-    if (!open && !isRunning) return;
+    if (!open) return;
     fetchLogs();
-    if (!autoRefresh && !isRunning) return;
+    if (!autoRefresh) return;
     const ms = isRunning ? 1200 : 3500;
     const iv = setInterval(fetchLogs, ms);
     return () => clearInterval(iv);

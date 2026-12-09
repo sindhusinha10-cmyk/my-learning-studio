@@ -170,13 +170,24 @@ export default function Step0View() {
     return () => { cancelled = true; };
   }, [subjectFilter]);
 
-  // Poll catalog while jobs are active
+  // Poll catalog while jobs are active, only when the reader started Auto check.
+  const liveChecks = Boolean(ctx?.liveChecks);
+  const lastCheckedAt = ctx?.lastCheckedAt || null;
+  const loadBooksRef = useRef(loadBooks);
+  loadBooksRef.current = loadBooks;
   const hasRunning = books.some((b) => ['QUEUED', 'RUNNING'].includes(b?.latest?.status || ''));
   useEffect(() => {
-    if (!hasRunning) return undefined;
-    const id = setInterval(() => { loadBooks(true); }, 3500);
+    if (!hasRunning || !liveChecks) return undefined;
+    const id = setInterval(() => { loadBooksRef.current(true); }, 3500);
     return () => clearInterval(id);
-  }, [hasRunning]);
+  }, [hasRunning, liveChecks]);
+
+  // The header Check now button refreshes this view too, so a stopped Auto
+  // check still shows current books on demand.
+  useEffect(() => {
+    if (!lastCheckedAt) return;
+    loadBooksRef.current(true);
+  }, [lastCheckedAt]);
 
   const subjectStats = useMemo(() => {
     const map = {};
