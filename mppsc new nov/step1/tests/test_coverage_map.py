@@ -227,6 +227,7 @@ def test_write_coverage_writes_both_files_with_matching_table_rows(tmp_path):
     assert 'partial: 1' in text
     assert 'gap: 0' in text
     assert 'topic_coverage_pct: 50.0' in text
+    assert 'covered units rest on 1 distinct chapter(s) from 1 distinct book(s)' in text
 
 
 def test_write_coverage_lists_fictional_segments(tmp_path):

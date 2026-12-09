@@ -344,6 +344,24 @@ def _cell(value):
     return _sans_dashes(_clean(value)).replace('|', r'\|') or 'none'
 
 
+def _depth_line(rows):
+    """How many distinct chapters and books stand behind the covered units.
+
+    A percentage alone hides whether the covered units rest on one chapter or on
+    a wide library, so the Owner reads the depth next to the number.
+    """
+    covered = [row for row in rows if isinstance(row, dict) and row.get('counts_as_coverage')]
+    chapters = {str(row.get('matched_row_id') or '') for row in covered}
+    chapters.discard('')
+    books = set()
+    for row in covered:
+        for item in row.get('evidence') or []:
+            if isinstance(item, dict) and item.get('book_id'):
+                books.add(str(item['book_id']))
+    return ('covered units rest on %d distinct chapter(s) from %d distinct book(s)'
+            % (len(chapters), len(books)))
+
+
 def _render_markdown(coverage, segments):
     totals = coverage.get('totals') or {}
     lines = ['# Step 1 syllabus coverage: %s' % (_clean(coverage.get('subject')) or 'subject'),
@@ -356,6 +374,11 @@ def _render_markdown(coverage, segments):
              'partial: %s' % totals.get('partial', 0),
              'gap: %s' % totals.get('gap', 0),
              'topic_coverage_pct: %s' % totals.get('topic_coverage_pct', 0.0),
+             '',
+             _depth_line(coverage.get('rows') or []),
+             'A covered unit means a named chapter in the library shares the unit '
+             'words and carries a real source range. It does not mean the unit is '
+             'taught in full, and one chapter can stand behind several units.',
              '',
              '| Topic | Subtopic | Segment | Status | Matched chapter | Evidence | Provenance |',
              '| --- | --- | --- | --- | --- | --- | --- |']
