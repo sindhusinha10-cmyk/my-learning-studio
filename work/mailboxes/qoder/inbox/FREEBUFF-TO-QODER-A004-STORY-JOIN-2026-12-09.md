@@ -72,6 +72,18 @@ The Owner's "it looks like topic coverage" and "ui is damaged" both point at
 working tree and I did not touch it. The data the screen needs now exists in `story.json`
 `coverage_by_segment` and `coverage.json` `story`.
 
+## Caveat on the part rule, found after the run
+
+Two free research agents read the official MPPSC syllabus today. Prelims Paper I part 5 is printed as
+`Constitutional System of India and Madhya Pradesh` with 9 topics. Mains `SECOND PAPER` `PART- (A)`
+has 5 units. Source:
+`https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf`
+
+`step1/syllabus/polity.json` uses six part titles we invented. The `part_conflict` rule therefore
+compares a book chapter against a label of ours, not against the printed syllabus. The 55 refusals are
+real in the data, but the label they trust is not official. Do not quote 47.3 to the Owner as an
+official syllabus coverage number until that is settled.
+
 Modern-history and economy were not rebuilt. Your order said polity first, and the polity drop needs
 the Owner's decision before I reproduce it twice more.
 

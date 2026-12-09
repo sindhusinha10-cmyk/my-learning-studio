@@ -103,9 +103,32 @@ After:
 - Dash scan of every authored file: zero U+2013 and zero U+2014.
 - NOT_RUN: the screen was not opened in a browser, so the story view is unverified on screen.
 
+## Official syllabus check on the part rule
+
+Two free research agents read the official MPPSC syllabus on 2026-12-09.
+
+- Prelims, Paper I General Studies, part 5 is printed as `Constitutional System of India and Madhya
+  Pradesh`, with 9 printed topics from `Constituent Assembly` to `Good Governance in Madhya Pradesh`.
+- Mains, `SECOND PAPER`, `PART- (A) Constitution, Governance, Political and Administrative
+  Structure`, has 5 printed units.
+- Source: `https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf`
+
+Our `step1/syllabus/polity.json` uses six part titles of our own making: `Foundations of the
+Constitution`, `Rights and Duties`, `Amendment and Basic Structure`, `Union and State Government`,
+`Judiciary, Federalism and Emergency`, `Local Government, Elections and Schedules`. None of them is a
+printed MPPSC part title.
+
+So the `part_conflict` rule compares a book chapter against a grouping this project invented. The 55
+refused units are refused because they do not match our label, not because they do not match the
+printed exam syllabus. The rule is doing what it was told, but the label it trusts is not official.
+This is the first decision the Owner should take before the number is reproduced on modern-history
+and economy.
+
 ## Still open for the Owner
 
 - The acceptance click. Nothing here accepts a gate.
 - Whether to re-extract page ledgers for the 32 books that lost them.
 - Whether a `part_conflict` downgrade should stay as strict as it is: it moved 55 polity units from
-  COVERED to PARTIAL and is the single largest reason for the drop.
+  COVERED to PARTIAL and is the single largest reason for the drop, and the part titles it compares
+  against are ours, not the printed MPPSC ones.
+- Whether `step1/syllabus/polity.json` should be re-cut to the 9 printed Prelims topics.
