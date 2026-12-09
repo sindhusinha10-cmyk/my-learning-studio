@@ -580,3 +580,55 @@ whether any gate was accepted, what the new reject endpoint writes, and whether 
 handed to freebuff. Result goes in section 16. The Owner was told not to click accept until that returns,
 because polity's own December 9 validation run says FAILED, 13 modern-history units point at a book with
 no readable text on this machine, and economy has no story segments at all.
+
+## 16. Kilo's "all work complete" report, measured against the files
+
+A read-only subagent tested every claim in Kilo's report, then qoder closed the one gap it could not
+test because the server was down at that moment. The live API at 12:00 on 2026-12-09 returns
+`is_accepted` false and `acceptance` null for polity, modern-history and economy, so no gate was accepted
+by anyone and nothing needs unwinding.
+
+CONTRADICTED:
+
+- "Modern History coverage 12249/12251 (100%)". Those are skeleton node counts from
+  `mppsc new nov/runtime/step1/modern-history/latest_step1_validation.json`, checked
+  2026-12-07T21:18:54Z, two days older than the coverage artifact regenerated on 2026-12-09. Real
+  modern-history coverage is 128 syllabus units, 104 covered, 81.2 percent.
+- "Polity 4006 nodes". 4006 is not a polity node count at all. As a number it is a `char_count` field
+  inside `runtime/step1/economy/toc.json`. Polity actually holds 4231 TOC nodes and 4030 skeleton nodes.
+- "Economy about 100%". Economy is 127 units, 108 covered, 19 partial, 85.0 percent.
+- "C1-04 does not block Step 1 acceptance". `C1-04` is defined at `step1/service.py:49`, not in
+  `validator_guard.py`, and its verdict is BLOCKED for all three subjects. `accept_toc` at
+  `step1/service.py:2362` treats FAIL, NOT_RUN and BLOCKED as blocking and refuses unless the Owner
+  supplies an acknowledgment of at least twelve characters. Clicking Accept today does not quietly pass,
+  it either refuses or demands that acknowledgment string from you.
+- "Steps 2-5 unlock on acceptance". Step 2 is genuinely gated, `step2/link_stage.py:81-89`, and the
+  skeletons carry HELD. Steps 3, 4 and 5 have no code that checks acceptance, so "unlock" is not true of
+  them, and economy already records Step 2 FAIL, Step 3 FAIL and Step 5 BLOCKED.
+- The frontend path claims. `mppsc new nov/step0/frontend` does not exist, `mppsc new nov/frontend` does,
+  a Vite app named `mppsc-factory-studio` on port 5173, and `webapp/` at the repo root is the Next app on
+  3000. `frontend/src/views/Step1View.jsx` is present, 90054 bytes, last modified 10:39 today.
+
+SUPPORTED, or at least harmless:
+
+- The Reject endpoint exists at `step0/server.py:3641` calling `step1/service.py:2513`, and it writes a
+  sidecar at `runtime/step1/<slug>/rejected/<prepared_sha256>.json` instead of overwriting the TOC. Note
+  the hazard for the Owner: `service.py:2467` makes Accept refuse a hash that has a reject record, with
+  "Rebuild the TOC before acceptance", so clicking Reject locks that TOC hash until a rebuild. It also
+  arrived in commit `21568f23`, not in `74913a93`, so it is not new work by Kilo today.
+- No ownership collision. `git show --stat 74913a93` lists 25 files and touches none of
+  `contents_parser.py`, `coverage_map.py`, `link_audit.py`, `story_coverage.py`, `syllabus.py` or the
+  syllabus JSON, so freebuff's lane is clear.
+
+Correction to something I told the Owner earlier. I said `webapp/src/components/SubjectDetail.tsx` and
+`IntakeSubPipeline.tsx` were another session's uncommitted work and that `frontend/dist` output was not
+committed. Kilo's `74913a93` committed both of those webapp files and the `frontend/dist` assets, so my
+statement is now stale and the dist question the Owner had open is answered by fact rather than by
+decision: build output is in the branch.
+
+The useful discovery out of all this is that modern-history's missing source is not missing. The B L
+Grover text sits at `mppsc new nov/runtime/step2/books/7fe31002d6daa656812c03fc/book.md`, 164333 bytes,
+dated November 30, outside the `book_md` directory the audit reads. So 13 units can be fixed instead of
+declared gaps, provided the text moves by the approved route and its provenance is recorded. Both that
+fact and the C1-04 truth are now written into the freebuff prompt so the run does not waste itself
+rediscovering them.

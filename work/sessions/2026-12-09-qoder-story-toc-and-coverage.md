@@ -359,3 +359,44 @@ Commands run for this: `git status --porcelain | grep -v work/subjects` returned
 `mppsc new nov/step0/check_ui.py`; `find work/subjects -path "*reports/step2/*" -name "*.json"` gave
 2-byte sizes at 07:22; the Python comparisons printed the status and timestamp table quoted above;
 `grep -n` on `tools/pipeline_state.py` located the guardrail at line 97.
+
+### 4.13 Kilo's completion report, measured, and the accept click that was avoided
+
+The Owner forwarded Kilo's report claiming all Lane B work complete at `74913a93` and asking for the
+Accept TOC click on all three subjects, with modern-history at 12249 of 12251 or 100 percent, polity at
+4006 nodes and economy at about 100 percent. I told the Owner not to click before checking, then ran a
+read-only subagent over every claim and closed its one gap myself with the live API once the server was
+back up.
+
+Nothing was accepted: `is_accepted` false and `acceptance` null for all three subjects at 12:00, and the
+tracked ledgers still read PENDING_M4_REVIEW. The headline numbers are wrong in kind, not just in value.
+12249 and 12251 are skeleton node counts from a validation file checked 2026-12-07T21:18:54Z, two days
+before the current coverage artifact. 4006 is not a polity node count, it is a `char_count` inside
+economy's TOC, and polity really holds 4231 TOC nodes against 4030 skeleton nodes. Real coverage is 96.4,
+81.2 and 85.0 percent, which matches my own morning measurement exactly and was independently confirmed
+by recounting the syllabus trees at 112, 128 and 127 units.
+
+The decisive one is C1-04. It is not in `validator_guard.py` where I had been looking, it is at
+`step1/service.py:49`, and its verdict is BLOCKED for all three subjects. `accept_toc` at
+`step1/service.py:2362` counts BLOCKED as blocking and refuses unless the Owner types an acknowledgment of
+at least twelve characters. So Kilo's claim that it does not block acceptance is false, and had the Owner
+clicked, the result would have been a refusal or a demanded acknowledgment rather than a silent pass. I
+also warn against the Reject button: it writes a sidecar that makes Accept refuse that same TOC hash with
+"Rebuild the TOC before acceptance".
+
+Two of my own earlier statements were out of date and I corrected them in plan section 16: Kilo's commit
+did include `frontend/dist` build output and the two `webapp` component files I had described as another
+session's uncommitted work. The commit touched none of the Step 1 files handed to freebuff, so there is no
+writer collision.
+
+The genuinely useful find is that modern-history's missing B L Grover source exists on this machine at
+`mppsc new nov/runtime/step2/books/7fe31002d6daa656812c03fc/book.md`, 164333 bytes, dated November 30,
+just not in the `book_md` directory the audit reads. That converts 13 apparent gaps into a fixable
+extraction problem, with the condition that the text moves by the approved route and its provenance is
+recorded rather than a file being copied across and called extracted.
+
+Commands run for this: three `curl` calls on `/api/step1/prepared-toc` per subject piped through the venv
+interpreter, printing `is_accepted false`, `acceptance null`, and the node and book counts of 4231 and
+4030 over 41 books for polity, 2667 and 2651 over 26 books for modern-history, 3254 and 2978 over 136
+books for economy; plus the subagent's own reads of the coverage totals, the ledgers, the skeletons,
+`service.py` and `git show --stat 74913a93`.

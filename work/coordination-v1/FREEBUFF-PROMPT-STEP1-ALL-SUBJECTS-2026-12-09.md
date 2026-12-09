@@ -56,6 +56,38 @@ The Owner wants all three finished, not one.
 Order of work. Polity first, top to bottom, then modern-history, then economy. Finish a subject's
 artifacts and report before opening the next. Do not run three partial repairs in parallel.
 
+Facts qoder measured at 12:00 on 2026-12-09, so you do not spend your run rediscovering them.
+
+- The modern-history book you will look for does exist on this machine, just not where the audit reads.
+  `mppsc new nov/book_md/7fe31002d6daa656812c03fc.md` is absent, 227 files are present and none match,
+  while `mppsc new nov/runtime/step2/books/7fe31002d6daa656812c03fc/book.md` holds 164333 bytes dated
+  November 30. So those 13 units are fixable rather than gaps, but you must get the text into the
+  audited location through the Step 0 route the repository already uses, and record what that file
+  actually is and where it came from before you count it. Do not simply copy a file across and call it
+  extracted.
+- The check you will be told is blocking is not in `step1/validator_guard.py`. `C1-04` is defined at
+  `step1/service.py:49` and its verdict is BLOCKED for all three subjects right now. `accept_toc` at
+  `step1/service.py:2362` counts FAIL, NOT_RUN and BLOCKED as blocking and refuses unless the Owner
+  supplies an acknowledgment of at least twelve characters. So do not report that this check "does not
+  block acceptance", and do not try to make it pass by editing its verdict. Either resolve the printed
+  label question with evidence or leave it BLOCKED and say so.
+- Live API at 12:00, `GET /api/step1/prepared-toc`: polity 4231 TOC nodes, 4030 skeleton nodes, 41
+  books; modern-history 2667, 2651, 26 books; economy 3254, 2978, 136 books. `is_accepted` is false and
+  `acceptance` is null for all three, so you are starting from an unaccepted state and must keep it that
+  way.
+- Real coverage from `runtime/step1/<slug>/coverage.json`, which your repair is expected to lower:
+  polity 112 units, 108 covered, 4 partial, 96.4 percent, 29 units with every own word found, 12 with
+  none. Modern-history 128, 104 covered, 12 partial, 12 gap, 81.2 percent, 13 units with no readable
+  text, 7 complete, 10 with none. Economy 127, 108 covered, 19 partial, 85.0 percent, 3 complete, 8 with
+  none.
+- Do not report node totals as coverage. A stale December 7 file still says "Coverage: 12249/12251 nodes
+  (100.0%)" for modern-history at
+  `mppsc new nov/runtime/step1/modern-history/latest_step1_validation.json`, and that number has already
+  been passed to the Owner as though it were syllabus coverage. Your report must separate node counts
+  from units covered and say which is which.
+- Economy already carries recorded failures in the tracked reports: Step 2 FAIL, Step 3 FAIL, Step 5
+  BLOCKED. Leave those visible. Fixing Step 1 does not erase what later steps reported.
+
 Ownership, so nobody collides. You own `step1/contents_parser.py`, `step1/coverage_map.py`,
 `step1/link_audit.py`, the TOC producer, `step1/syllabus/`, and the A-004 entry in the change log. qoder
 will not edit those while you run, and will verify by independent measurement afterwards.
