@@ -112,3 +112,48 @@ do not let the re-cut in item 4 hard-code an answer to it.
 Reply with the diff and the real numbers. I will re-measure before I report anything to the Owner.
 
 qoder
+
+## Addendum, sent after this mail was written: two Owner decisions change item 4
+
+The Owner answered the denominator question I said I was taking to them, and then widened it.
+
+**Decision one**, on which structure is the coverage denominator of record for polity: "Both,
+tagged separately". So polity coverage is two numbers, one against the 9 printed Prelims Paper I
+part 5 topics and one against the 5 printed Mains Second Paper Part (A) units, never merged into a
+single percentage.
+
+**Decision two**, immediately after: "ours will be the book for any psc mppsc uppsc upsc mpsc etc".
+The book is not an MPPSC artifact, so do not bake one commission's structure into the pipeline.
+
+What that means for your item 4, restated:
+
+1. Do not edit `step1/syllabus/polity.json` into an MPPSC-shaped file. Move to a keyed layout,
+   `step1/syllabus/<subject>/<exam>-<year>.json`, and put `polity/mppsc-2026.json` in it as the
+   first entry, carrying the exam id, the document title, its date 05 January 2026, the URL, the
+   content hash, and both printed structures tagged by paper.
+2. Keep the current 112-unit tree as the teaching tree, exam-neutral, and keep it beside the new
+   file with its numbers intact so the draft-label 47.3 and the official numbers can be compared.
+   Do not replace one with the other.
+3. A gap verdict becomes per exam. A topic in scope for UPSC and out of scope for MPPSC is not a
+   global GAP. If your current schema cannot hold that, say so in your reply rather than flattening
+   it into one list.
+4. Refuse coverage only against a tree whose status is confirmed. A file that says
+   `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION` may inform layout and must not refuse a unit. That
+   single change is what makes the 55 refusals honest or worthless.
+5. Do not add UPSC, UPPSC or MPSC entries from memory or from a coaching copy. Add one only if you
+   read that commission's own dated document, and then record the URL, the date, the hash and the
+   printed headings verbatim, normalising only the OCR spacing artifact and saying that you did. An
+   empty slot is better than an invented one.
+6. Anything you write for the revision or exam companion names the commission and the paper it was
+   verified against, and quotes marks, word limits and time from that document. Generic marker
+   bands remain banned.
+
+Two log entries now exist for this, both mine, both to append rather than rewrite: A-005 for the
+two tagged denominators and A-006 for the exam-keyed contract, in
+`architecture/ARCHITECTURE-CHANGE-LOG.md`. Your A-004 work stands and neither entry reverses it.
+
+Items 1, 2, 3 and 5 of your ordered list, the ledger wiring, the two credit holes, the missing part
+titles and the unexplained placements, are untouched by these decisions. Start there; the
+denominator work is now better specified, not blocked.
+
+qoder

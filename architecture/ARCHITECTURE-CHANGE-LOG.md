@@ -51,6 +51,142 @@ gets one entry here, written when the change is decided and completed when the w
 
 ---
 
+### A-006: The book serves multiple commissions, so the syllabus contract is keyed by exam
+
+- Timestamp: 2026-12-09T16:35:36+00:00
+- Area: data contract, syllabus files, coverage denominator, exam companion
+- Status: DECIDED
+
+**What the Owner said**
+
+"ours will be the book for any psc mppsc uppsc upsc mpsc etc"
+
+Stated immediately after the Owner chose "Both, tagged separately" for the MPPSC polity
+denominator, so the scope is wider than that question: the book is not an MPPSC-only artifact and
+must not have one commission's printed structure baked into it.
+
+**What the agent planned**
+
+- One teaching tree per subject, exam-neutral. The 112-unit polity tree stays the thing we actually
+  teach and is not owned by any commission.
+- Syllabus files keyed by exam and year, `step1/syllabus/<subject>/<exam>-<year>.json`, each
+  carrying the exam id, the official document title, its date, its URL and content hash, the printed
+  part and unit headings kept verbatim apart from recorded OCR spacing artifacts, and a confirmation
+  status. A tree whose status still says it awaits Owner confirmation may inform layout but may not
+  refuse coverage.
+- Coverage is computed per exam and tagged with exam, paper and section. It is never merged into one
+  percentage across commissions. A topic in scope for UPSC and out of scope for MPPSC is therefore
+  not a global GAP; the gap verdict belongs to an exam, not to the subject.
+- A chapter is complete for an exam, not complete in the abstract. Any completion statement names
+  the exam and the revision it was measured against.
+- The revision and exam companions state which commission and which paper they were verified
+  against, and quote marks, word limits and time from that commission's dated document. Generic
+  3, 5 and 11 marker bands stay banned.
+- MPPSC 2026 is the only exam whose polity structure has been read from its own official document.
+  UPSC, UPPSC, MPSC and any other commission must be added the same way, each dated, before any
+  number derived from them appears in a report or on a screen. Coaching-material copies may guide
+  discovery but cannot become the denominator.
+- Rights are per source. Quoting a commission's printed headings with attribution is one thing;
+  redistributing a copied document is another and needs the rights record required by `AGENTS.md`
+  section 1 before external disclosure.
+
+**What the agent did**
+
+in progress. This entry records the decision and the contract only. No syllabus file has been
+renamed or created, no coverage artifact has been re-keyed, and no screen shows an exam selector.
+freebuff's brief is amended to stop it hard-coding a single commission into the re-cut.
+
+**Verification**
+
+not run yet for the multi-exam contract. The one exam structure verified against its own source in
+this session is MPPSC: `https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf`,
+HTTP 200, 1286387 bytes, 46 pages, metadata creation date 05 January 2026, Prelims Paper I part 5
+with 9 topics and Mains Second Paper Part (A) with 5 units. No UPSC, UPPSC or MPSC syllabus document
+has been read in this session, so nothing about their structures is claimed here.
+
+**Related files**
+
+- `architecture/ARCHITECTURE-CHANGE-LOG.md` entry A-005, which this entry widens and does not
+  reverse
+- `architecture/ARCHITECTURE-CHANGE-LOG.md` entry A-004
+- `mppsc new nov/step1/syllabus/polity.json`
+- `work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-A004-VERIFIED-AND-NEXT-2026-12-09.md`
+- `work/coordination-v1/KILO-OPENCODE-EXECUTION-PLAN-2026-12-09.md`
+
+---
+
+### A-005: Coverage is measured against two printed syllabus structures, tagged
+
+- Timestamp: 2026-12-09T16:35:01+00:00
+- Area: data contract, coverage denominator, revision companion and screen reporting
+- Status: DECIDED
+
+**What the Owner said**
+
+The question put to the Owner: our polity subject is one tree of 112 units, while the official 2026
+syllabus carries two different polity structures, 9 Prelims topics under Paper I part 5 and 5 Mains
+units under Second Paper Part (A). Which is the coverage denominator of record? The Owner chose:
+"Both, tagged separately".
+
+This decision was reached because a measurement was being quoted as if it were official. The Owner
+had said "still i think polity toc looks more like the topic need coverage instead of the
+storytelling toc we want", freebuff reported that 55 units were refused by a new part rule, and the
+part labels the rule refused against turned out to be six titles of our own.
+
+**What the agent planned**
+
+- Keep the 112-unit tree as the teaching tree. It is not the denominator of record and must not be
+  reported as if it were.
+- Add two official denominators, each tagged: `PRELIMS_PART5` holding the 9 printed topics of
+  "Constitutional System of India and Madhya Pradesh", and `MAINS_PAPER2_PART_A` holding the 5
+  printed units of "Constitution, Governance, Political and Administrative Structure".
+- Coverage is therefore two numbers per subject, never merged into one percentage. Every report,
+  screen row and revision companion that states coverage names which denominator it is against.
+- The part-conflict rule keeps its mechanism and changes its vocabulary: it compares a book chapter
+  against a printed syllabus label, not against a label we authored.
+- The current draft tree, its six invented part titles and its 47.3 percent stay on disk beside the
+  official cut so the comparison survives. Nothing is silently replaced.
+- A syllabus file whose own status says `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION` cannot be the
+  source of a refusal. Until the Owner confirms a tree, its labels may inform layout but not
+  coverage verdicts.
+
+**What the agent did**
+
+in progress. freebuff holds the brief in
+`work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-A004-VERIFIED-AND-NEXT-2026-12-09.md`. No syllabus
+file, coverage artifact or screen has been changed by this decision yet.
+
+**Verification**
+
+Verified before deciding, by an agent reading the official document rather than a summary of it:
+`https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf`,
+HTTP 200, 1286387 bytes, 46 pages, PDF metadata creation date 05 January 2026. Prelims part 5 is
+printed "Constitutional System ofIndia and Madhya Pradesh" with 9 bulleted topics, first
+"Constituent Assembly." and last "Good Governance in Madhya Pradesh(Governance System)."; Mains
+SECOND PAPER "PART-(A) Constitution,Governance,Political and Administrative Structure" carries
+UNIT-I to UNIT-V. Missing spaces are an artifact of the PDF's own OCR text layer, so wording is
+quoted and spacing normalised with that stated. The printed header is "PAPER-I GENERAL STUDIES" and
+no "Essay" appears in the extractable text.
+
+Measured locally: `step1/syllabus/polity.json` holds exactly 6 part titles, status
+`DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION`, source note "expanded with the standard Indian Polity
+reading tree"; `runtime/step1/polity/coverage.json` totals 112 units, 53 COVERED, 59 PARTIAL, 55
+with `part_conflict`, `topic_coverage_pct` 47.3. Not run yet: any measurement against the two
+official denominators.
+
+**Related files**
+
+- `work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-A004-VERIFIED-AND-NEXT-2026-12-09.md`
+- `work/mailboxes/qoder/inbox/FREEBUFF-TO-QODER-A004-STORY-JOIN-2026-12-09.md`
+- `mppsc new nov/step1/syllabus/polity.json`
+- `mppsc new nov/step1/coverage_map.py`
+- `mppsc new nov/step1/section_path.py`
+- `work/subjects/polity/reports/step1/A004-SECTION-PATH-2026-12-09.md`
+- `architecture/ARCHITECTURE-CHANGE-LOG.md` entry A-004, which this entry depends on and does not
+  reverse
+
+---
+
 ### A-004: Every TOC row must carry its section path and an observed location
 
 - Timestamp: 2026-12-09T11:43:08+00:00
