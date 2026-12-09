@@ -1,12 +1,20 @@
 {
   "policy": {
-    "history": [],
+    "history": [
+      {
+        "at": "2026-12-09T22:16:10Z",
+        "from": "PASS",
+        "reason": "recorded a new measurement; not a reset",
+        "step": "step1",
+        "to": "FAILED"
+      }
+    ],
     "note": "State may only be reset with --confirm USER_APPROVED_RESET",
     "reset": "explicit_user_only"
   },
   "revision": {
     "branch": "arena/deepai-master-factory",
-    "commit": "91fc91a9"
+    "commit": "6a1c43c3"
   },
   "schema_version": "factory.pipeline-state.v1",
   "steps": {
@@ -32,25 +40,17 @@
     },
     "step1": {
       "acceptance": "PENDING_M4_REVIEW",
-      "checked_at": "2026-12-07T22:46:05Z",
+      "checked_at": "2026-12-09T22:16:10Z",
       "evidence": [
         {
           "path": "work/subjects/polity/reports/step1/validation.json",
-          "sha256": "dc29b717c8b8af99f70b2a027c53dfe5d3e952585c620e54f925034444cb069c"
-        },
-        {
-          "path": "work/subjects/polity/reports/step1/implementation.json",
-          "sha256": "4ede0ac971986f5494d1652dcccec453abc2f1bf9adced82a7c79eb22aad2d90"
-        },
-        {
-          "path": "work/subjects/polity/reports/step1/testing.json",
-          "sha256": "8679c5e049b7850d207fddac2c4a7bb330df68fef83633d795822331d9e92bc9"
+          "sha256": "491c80fb3e3393e42af6b448b8cd622816eae0e989eb0778f0aee88395b12439"
         }
       ],
-      "note": "Step 1 validation 15/15 PASSED (hash verified). Testing 153/156 passed, 0 failed. Owner gate OPEN: acceptance_status PENDING_M4_REVIEW, is_accepted_toc false, never auto-accepted. IMPORTANT: the 12061 node polity skeleton is NOT on disk; runtime/step1 is a shared root now holding a modern-history run (26 books, 0 polity paths, 859 nodes). Read-only in-memory rebuild over the 19 polity books gives 2677 nodes, 3132 TOC rows, 0 printable page locators because all 19 pages.json ledgers are empty. 4 modern-history pins leak into polity level 1. TOC quality recommended DEFER pending Owner decision.",
-      "verdict": "PASS"
+      "note": "Owner approved the downgrade on 2026-12-09. Fresh report from the committed validator via tools/step1_validate_snapshot.py on the 2026-12-09 21:07 runtime data (snapshot inventory empty, disclosed): 86 skeleton nodes and 242 TOC rows fail the legibility detector from quarantined book 1307f2201fea6637d62961de (sha256 25d86f1f...), 89 skeleton nodes and 285 TOC rows refused by the NOT_USABLE book decision including 46 that pass character level legibility, 5639 titles promoted from body text in 21 books, coverage.json freshness stamp missing, syllabus provenance missing on 4 of 7 syllabus files. Previous PASSED report preserved as validation.2026-12-09-PASSED-stale.json.",
+      "verdict": "FAILED"
     }
   },
   "subject": "polity",
-  "updated_at": "2026-12-07T22:46:05Z"
+  "updated_at": "2026-12-09T22:16:10Z"
 }

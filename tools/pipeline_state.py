@@ -162,6 +162,7 @@ def main(argv=None):
     p_rec.add_argument('--verdict', required=True)
     p_rec.add_argument('--evidence', action='append', default=[])
     p_rec.add_argument('--note')
+    p_rec.add_argument('--confirm', help='required when downgrading a PASS verdict, same phrase as reset')
     p_reset = sub.add_parser('reset')
     p_reset.add_argument('--subject', required=True)
     p_reset.add_argument('--step')
@@ -172,7 +173,7 @@ def main(argv=None):
         print(show(args.subject))
         return 0
     if args.command == 'record':
-        path = record(args.subject, args.step, args.verdict, args.evidence, args.note)
+        path = record(args.subject, args.step, args.verdict, args.evidence, args.note, args.confirm)
         print('recorded ' + args.subject + ' ' + args.step + ' ' + args.verdict.upper())
         print('state: ' + str(path.relative_to(ROOT)).replace('\\', '/'))
         return 0

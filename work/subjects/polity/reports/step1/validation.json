@@ -1,104 +1,223 @@
 {
+  "c1_checklist": [
+    {
+      "detail": "Identity tuple (id, title, path, sha256) present for 41/41 TOC books in scope: economy, polity.",
+      "evidence": "Identity tuple (id, title, path, sha256) present for 41/41 TOC books in scope: economy, polity.",
+      "evidence_required": "Source ID, file name, bytes, SHA-256, repository path",
+      "id": "C1-01",
+      "label": "Does each mapped source have an identity tuple?",
+      "question": "Does each mapped source have an identity tuple?",
+      "reason": "Identity tuple (id, title, path, sha256) present for 41/41 TOC books in scope: economy, polity.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Edition or version recorded from inspected title or copyright pages for 2/41 TOC books; the remaining 39 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: economy, polity; sample: copyright year 2019.",
+      "evidence": "Edition or version recorded from inspected title or copyright pages for 2/41 TOC books; the remaining 39 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: economy, polity; sample: copyright year 2019.",
+      "evidence_required": "Title page or metadata observation, not an assumed reprint",
+      "id": "C1-02",
+      "label": "Is the edition or version recorded?",
+      "question": "Is the edition or version recorded?",
+      "reason": "Edition or version recorded from inspected title or copyright pages for 2/41 TOC books; the remaining 39 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: economy, polity; sample: copyright year 2019.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Unreadable headings in scope: 242 TOC row(s) and 86 skeleton node(s) of 8261 heading(s) inspected fail the legibility detector; books: 1307f2201fea6637d62961de (328).",
+      "evidence": "Unreadable headings in scope: 242 TOC row(s) and 86 skeleton node(s) of 8261 heading(s) inspected fail the legibility detector; books: 1307f2201fea6637d62961de (328).",
+      "evidence_required": "Legibility detector result per heading in scope, with counts and book ids",
+      "id": "C1-03",
+      "label": "Was the region actually readable?",
+      "question": "Was the region actually readable?",
+      "reason": "Unreadable headings in scope: 242 TOC row(s) and 86 skeleton node(s) of 8261 heading(s) inspected fail the legibility detector; books: 1307f2201fea6637d62961de (328).",
+      "status": "FAIL",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "Separate locator fields observed on 4040 located rows from the printed contents reader (integer PDF sheet plus printed page label); 56 located rows from the contents-block reader carry a sheet but no printed page number, across 1 books (that reader does not parse labels); 127 located rows come from other readers that print no page numbers (setext 111, book_binding 10, front_matter 4, heading 2); 8 unlocated rows remain GAP with their printed label kept where printed.",
+      "evidence": "Separate locator fields observed on 4040 located rows from the printed contents reader (integer PDF sheet plus printed page label); 56 located rows from the contents-block reader carry a sheet but no printed page number, across 1 books (that reader does not parse labels); 127 located rows come from other readers that print no page numbers (setext 111, book_binding 10, front_matter 4, heading 2); 8 unlocated rows remain GAP with their printed label kept where printed.",
+      "evidence_required": "Both locator values for every mapped region",
+      "id": "C1-04",
+      "label": "Are printed page and PDF sheet separate, observed fields?",
+      "question": "Are printed page and PDF sheet separate, observed fields?",
+      "reason": "Separate locator fields observed on 4040 located rows from the printed contents reader (integer PDF sheet plus printed page label); 56 located rows from the contents-block reader carry a sheet but no printed page number, across 1 books (that reader does not parse labels); 127 located rows come from other readers that print no page numbers (setext 111, book_binding 10, front_matter 4, heading 2); 8 unlocated rows remain GAP with their printed label kept where printed.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "All 41 TOC books mapped with headings; 11 books carry only disclosed structure or ledger limits (ledger-absent 0, bound-no-structure 11, page-heading-fallback 0), no unread-region blocker.",
+      "evidence": "All 41 TOC books mapped with headings; 11 books carry only disclosed structure or ledger limits (ledger-absent 0, bound-no-structure 11, page-heading-fallback 0), no unread-region blocker.",
+      "evidence_required": "Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN",
+      "id": "C1-05",
+      "label": "Is region coverage complete for the assigned chapter?",
+      "question": "Is region coverage complete for the assigned chapter?",
+      "reason": "All 41 TOC books mapped with headings; 11 books carry only disclosed structure or ledger limits (ledger-absent 0, bound-no-structure 11, page-heading-fallback 0), no unread-region blocker.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Explicit non empty kind present on 4030/4030 nodes.",
+      "evidence": "Explicit non empty kind present on 4030/4030 nodes.",
+      "evidence_required": "Explicit kind on every topic",
+      "id": "C1-06",
+      "label": "Are source-derived topics separated from gap candidates?",
+      "question": "Are source-derived topics separated from gap candidates?",
+      "reason": "Explicit non empty kind present on 4030/4030 nodes.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence_required": "BLOCKED_ENCRYPTED, BLOCKED_MISSING_CORPUS, OCR_PENDING with paths or attempts",
+      "id": "C1-07",
+      "label": "Are blockers classified with evidence?",
+      "question": "Are blockers classified with evidence?",
+      "reason": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "No non-completed regions to disclose.",
+      "evidence": "No non-completed regions to disclose.",
+      "evidence_required": "Named regions and reason, not an empty list by default",
+      "id": "C1-08",
+      "label": "Are unread regions disclosed?",
+      "question": "Are unread regions disclosed?",
+      "reason": "No non-completed regions to disclose.",
+      "status": "NOT_RUN",
+      "verdict": "NOT_RUN"
+    },
+    {
+      "detail": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence_required": "Diff or explicit proposal to Chief1",
+      "id": "C1-09",
+      "label": "Does the chapter agree with the candidate skeleton?",
+      "question": "Does the chapter agree with the candidate skeleton?",
+      "reason": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "status": "PENDING",
+      "verdict": "PENDING"
+    },
+    {
+      "detail": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence_required": "legacy_id_crosswalk_v2 join status and missing file names",
+      "id": "C1-10",
+      "label": "Do legacy references join to real files?",
+      "question": "Do legacy references join to real files?",
+      "reason": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence_required": "HELD_STEP2 and HELD_STEP3 markers",
+      "id": "C1-11",
+      "label": "Are Step 2 and Step 3 held?",
+      "question": "Are Step 2 and Step 3 held?",
+      "reason": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence_required": "Zero U+2013 and U+2014 in authored text; claims traced to a region",
+      "id": "C1-12",
+      "label": "Is the return free of invented facts and forbidden dashes?",
+      "question": "Is the return free of invented facts and forbidden dashes?",
+      "reason": "Zero U+2013/U+2014 in skeleton output: True.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Readable extraction (md_ready) for 41 books.",
+      "evidence": "Readable extraction (md_ready) for 41 books.",
+      "evidence_required": "md_ready and md_path present per book in scope",
+      "id": "C1-13",
+      "label": "Does a readable extraction exist for every book in scope?",
+      "question": "Does a readable extraction exist for every book in scope?",
+      "reason": "Readable extraction (md_ready) for 41 books.",
+      "status": "PASS",
+      "verdict": "PASS"
+    }
+  ],
+  "checked_at": "2026-12-09T22:15:35Z",
   "checks": [
     {
-      "check": "toc_built",
-      "detail": "41 book(s) with a Step 1 TOC for Polity",
-      "ok": true
-    },
-    {
-      "check": "toc_nodes_exist",
-      "detail": "4231 TOC node(s) in this subject",
-      "ok": true
-    },
-    {
       "check": "toc_nodes_complete",
-      "detail": "0 node(s) missing id or title",
+      "detail": "All 4231 TOC nodes have id and title",
+      "ok": true
+    },
+    {
+      "check": "skeleton_nodes_complete",
+      "detail": "All 4030 skeleton nodes have id, title, and level",
       "ok": true
     },
     {
       "check": "duplicate_node_ids",
-      "detail": "no duplicate node ids",
+      "detail": "No duplicate node IDs",
       "ok": true
     },
     {
-      "check": "no_p0_blockers",
-      "detail": "unresolved blocker(s): pages.json is missing; pages.json is missing; No printed contents list or readable chapter headings were found in this volume; it is bound as one region and no chapte; pages.json is missing",
-      "ok": false
+      "check": "p0_blockers",
+      "detail": "No P0 encrypted blockers",
+      "ok": true
+    },
+    {
+      "check": "gap_coverage",
+      "detail": "95 skeleton gaps documented (2.4% of 4030)",
+      "ok": true
+    },
+    {
+      "check": "coverage_map",
+      "detail": "Coverage: 3935/4030 nodes (97.6%)",
+      "ok": true
     },
     {
       "check": "forbidden_dashes",
-      "detail": "0 U+2013/U+2014 hit(s) in subject TOC output",
+      "detail": "No forbidden dashes (U+2013/U+2014) in skeleton",
       "ok": true
+    },
+    {
+      "check": "unreadable_headings",
+      "detail": "Unreadable headings: 242 TOC row(s) and 86 skeleton node(s) of 8261 heading(s) in scope fail the legibility detector; books: 1307f2201fea6637d62961de (328)",
+      "ok": false
+    },
+    {
+      "check": "not_usable_book_rows",
+      "detail": "Sourced from a NOT_USABLE book: 285 TOC row(s) and 89 skeleton node(s); 46 of them pass the legibility detector and are refused by the book level decision instead; quarantined books in scope: 1307f2201fea6637d62961de",
+      "ok": false
+    },
+    {
+      "check": "promoted_body_headings",
+      "detail": "Headings that are not headings: 5639 title(s) promoted from body text in 21 book(s) whose markdown carries no heading a reader wrote; 054d5bee03a129878f337a3f (61 heading line(s), 60 page marker(s), 1 generated, 0 real heading(s), 114 title(s) promoted from body text); 1307f2201fea6637d62961de (551 heading line(s), 550 page marker(s), 1 generated, 0 real heading(s), 374 title(s) promoted from body text); 1ac7b5ef63d41cf38914f195 (242 heading line(s), 241 page marker(s), 1 generated, 0 real heading(s), 692 title(s) promoted from body text); 28213f581e1df2a88c20539b (1199 heading line(s), 1198 page marker(s), 1 generated, 0 real heading(s), 12 title(s) promoted from body text); promoted title source(s): printed_contents 5126, setext 412, derived_topic 101",
+      "ok": false
+    },
+    {
+      "check": "artifact_freshness",
+      "detail": "Artifact freshness failed: coverage.json carries no generated_at or updated_at stamp. Stamps: toc.json=2026-12-09T08:25:24Z, skeleton.json=2026-12-09T08:25:24Z, coverage.json=none; newest citing report(s): toc.json <- A004-SECTION-PATH-2026-12-09.md 2026-12-09T00:00:00Z",
+      "ok": false
+    },
+    {
+      "check": "syllabus_provenance",
+      "detail": "Syllabus provenance missing on 4 of 7 syllabus file(s): economy.json (missing exam_id, exam_date, exam_url, content_sha256); modern-history.json (missing exam_id, exam_date, exam_url, content_sha256); polity.json (missing exam_id, exam_date, exam_url, content_sha256); polity_official_draft.json (missing exam_id, exam_date, exam_url, content_sha256)",
+      "ok": false
+    },
+    {
+      "check": "duplicate_titles",
+      "detail": "Duplicate titles: 1761 title(s) appear more than once across 8261 heading(s) in scope, 6313 extra heading(s); worst offenders: \"1. introduction\" (35), \"8. vision ias gs mains test series questions\" (14), \"13. upsc previous years mains questions\" (12), \"14. vision ias gs mains test series questions\" (12), \"13. upsc previous years’ questions\" (10). Reported as a warning because the same printed heading legitimately recurs across different books.",
+      "ok": true,
+      "severity": "warn"
     }
   ],
-  "counts": {
-    "failed": 1,
-    "passed": 5,
-    "total": 6
-  },
-  "generated_at": "2026-12-09T08:49:36Z",
-  "html_latest": "runtime/reports/subjects/polity/step1/latest.html",
-  "html_report": "20261209T084936Z_step1_validation_f5b77eb3.html",
-  "kind": "validation",
+  "limitations": [
+    "pages.json is missing for 41/41 built books; their sheet locators come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md (verified against the source PDFs on 3 books, see inline_page_marker_verification.json) and their printed page labels are unobserved: 02c5f602c7e030ee7a1f27bc, 054d5bee03a129878f337a3f, 058e211a44e013c064e64ede, 1307f2201fea6637d62961de, 1ac7b5ef63d41cf38914f195, 28213f581e1df2a88c20539b.",
+    "Owner Accept TOC stays PENDING_M4_REVIEW by instruction; nothing in this build is accepted."
+  ],
   "ok": false,
-  "report": {
-    "checks": [
-      {
-        "check": "toc_built",
-        "detail": "41 book(s) with a Step 1 TOC for Polity",
-        "ok": true
-      },
-      {
-        "check": "toc_nodes_exist",
-        "detail": "4231 TOC node(s) in this subject",
-        "ok": true
-      },
-      {
-        "check": "toc_nodes_complete",
-        "detail": "0 node(s) missing id or title",
-        "ok": true
-      },
-      {
-        "check": "duplicate_node_ids",
-        "detail": "no duplicate node ids",
-        "ok": true
-      },
-      {
-        "check": "no_p0_blockers",
-        "detail": "unresolved blocker(s): pages.json is missing; pages.json is missing; No printed contents list or readable chapter headings were found in this volume; it is bound as one region and no chapte; pages.json is missing",
-        "ok": false
-      },
-      {
-        "check": "forbidden_dashes",
-        "detail": "0 U+2013/U+2014 hit(s) in subject TOC output",
-        "ok": true
-      }
-    ],
-    "counts": {
-      "failed": 1,
-      "passed": 5,
-      "total": 6
-    },
-    "duration_ms": 47.8,
-    "generated_at": "2026-12-09T08:49:36Z",
-    "kind": "validation",
-    "mode": "deterministic",
-    "model": "auto",
-    "ok": false,
-    "report_path": "",
-    "schema_version": "step1.validation.v1",
-    "status": "FAILED",
-    "step": "step1",
-    "subject": "Polity",
-    "subject_slug": "polity"
-  },
-  "report_id": "20261209T084936Z_step1_validation_f5b77eb3",
-  "report_sha256": "06f1bc7d72b2c5d343c06c77e3cceb4806f0a8beaef93011d5d281218793687f",
-  "rollup_path": "runtime/step1/latest_step1_validation.json",
   "schema_version": "step1.validation.v1",
-  "status": "FAILED",
-  "step": "step1",
-  "subject": "Polity",
-  "subject_id": "polity",
-  "subject_slug": "polity"
+  "subject": "polity"
 }

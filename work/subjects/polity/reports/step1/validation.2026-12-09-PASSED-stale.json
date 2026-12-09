@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "check": "toc_built",
+      "detail": "41 book(s) with a Step 1 TOC for Polity",
+      "ok": true
+    },
+    {
+      "check": "toc_nodes_exist",
+      "detail": "4231 TOC node(s) in this subject",
+      "ok": true
+    },
+    {
+      "check": "toc_nodes_complete",
+      "detail": "0 node(s) missing id or title",
+      "ok": true
+    },
+    {
+      "check": "duplicate_node_ids",
+      "detail": "no duplicate node ids",
+      "ok": true
+    },
+    {
+      "check": "no_p0_blockers",
+      "detail": "unresolved blocker(s): pages.json is missing; pages.json is missing; No printed contents list or readable chapter headings were found in this volume; it is bound as one region and no chapte; pages.json is missing",
+      "ok": false
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "0 U+2013/U+2014 hit(s) in subject TOC output",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 1,
+    "passed": 5,
+    "total": 6
+  },
+  "generated_at": "2026-12-09T08:49:36Z",
+  "html_latest": "runtime/reports/subjects/polity/step1/latest.html",
+  "html_report": "20261209T084936Z_step1_validation_f5b77eb3.html",
+  "kind": "validation",
+  "ok": false,
+  "report": {
+    "checks": [
+      {
+        "check": "toc_built",
+        "detail": "41 book(s) with a Step 1 TOC for Polity",
+        "ok": true
+      },
+      {
+        "check": "toc_nodes_exist",
+        "detail": "4231 TOC node(s) in this subject",
+        "ok": true
+      },
+      {
+        "check": "toc_nodes_complete",
+        "detail": "0 node(s) missing id or title",
+        "ok": true
+      },
+      {
+        "check": "duplicate_node_ids",
+        "detail": "no duplicate node ids",
+        "ok": true
+      },
+      {
+        "check": "no_p0_blockers",
+        "detail": "unresolved blocker(s): pages.json is missing; pages.json is missing; No printed contents list or readable chapter headings were found in this volume; it is bound as one region and no chapte; pages.json is missing",
+        "ok": false
+      },
+      {
+        "check": "forbidden_dashes",
+        "detail": "0 U+2013/U+2014 hit(s) in subject TOC output",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "failed": 1,
+      "passed": 5,
+      "total": 6
+    },
+    "duration_ms": 47.8,
+    "generated_at": "2026-12-09T08:49:36Z",
+    "kind": "validation",
+    "mode": "deterministic",
+    "model": "auto",
+    "ok": false,
+    "report_path": "",
+    "schema_version": "step1.validation.v1",
+    "status": "FAILED",
+    "step": "step1",
+    "subject": "Polity",
+    "subject_slug": "polity"
+  },
+  "report_id": "20261209T084936Z_step1_validation_f5b77eb3",
+  "report_sha256": "06f1bc7d72b2c5d343c06c77e3cceb4806f0a8beaef93011d5d281218793687f",
+  "rollup_path": "runtime/step1/latest_step1_validation.json",
+  "schema_version": "step1.validation.v1",
+  "status": "FAILED",
+  "step": "step1",
+  "subject": "Polity",
+  "subject_id": "polity",
+  "subject_slug": "polity"
+}
