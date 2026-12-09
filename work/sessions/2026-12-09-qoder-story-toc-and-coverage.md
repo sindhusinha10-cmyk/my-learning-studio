@@ -600,3 +600,69 @@ human can read, so a corrupted book passed every structural test and still earne
 Nothing accepted, nothing reset, nothing pushed by me. `accept_toc` remains PENDING_M4_REVIEW for all
 three subjects and C1-04 remains BLOCKED. The step0 legibility FAIL is measured and reported but not in
 the ledger, because writing it needs the Owner's own reset phrase.
+
+## 4.18 The Owner asked whether it was fixed, then told me to use free agents and fix it
+
+The Owner's words: "this issue is fix or not if not then deploy free subagent and get it fixed", with a
+screenshot showing the relabelled screen. The tab read "Extracted headings from source books" and the
+badge read "From book", so Kilo's label work had landed, but the same unreadable headings were still
+rendered as titles and the bare `0` was still on every row. My answer was: not fixed.
+
+Two free subagents dispatched in parallel, both told not to commit and not to touch the other's files:
+
+1. Legibility gate and quarantine. Add one detector, give unreadable headings the status `UNLEGIBLE_TEXT`
+   treated like `AMBIGUOUS_HEADING` and `UNCONFIRMED_LOCATOR`, write the test first with a real garbled
+   fixture, quarantine book `1307f2201fea6637d62961de` in the open, rebuild polity and report before and
+   after. Still running when this section was written; the working tree showed edits to
+   `step1/coverage_map.py`, `section_path.py`, `skeleton_builder.py` and `topic_spine.py`.
+2. Recovery feasibility for the broken book. Finished.
+
+### What the recovery agent measured
+
+- Source PDF found: `polity/resource/JN Pandey - constitution (JN Pandey) (Z-Library).pdf`, 4462951 bytes,
+  sha256 `25d86f1f3c7f9723771fbe396cab1682506bbadf2281226ec2861cd1995c95d1`, 550 pages, not encrypted,
+  Producer `www.ilovepdf.com`, ModDate 2020-06-29. All 234 workspace PDFs were hashed and only this one
+  matches. `runtime/step0/runs/1307f2201fea6637d62961de` is empty and the step2 `state.json` records no
+  source path, edition or hash. The path came from `runtime/step0/catalog.json`, whose `missing` flag is
+  unreliable: 228 of 230 entries carry it while the files exist.
+- Fonts are Type1 or CFF subsets of XpressChanak. Every ToUnicode CMap has zero targets in U+0900 to
+  U+097F and the CharSet lists only Adobe Latin and symbol glyph names, so glyph names and CMap were
+  rewritten together and the mapping is destroyed at both layers.
+- Eleven sampled pages: pypdf 20472 characters and 0 Devanagari, pdfminer.six 22799 and 0, pdfplumber
+  20718 and 0, pdfminer.six with ToUnicode removed and Adobe Glyph List fallback 22799 and 0. Whole
+  document through pypdf: 1097086 characters, 0 Devanagari, 0 pages carrying any.
+- No route on this machine recovers the text. Remaining routes need the Owner's approval to install
+  software: an OCR engine with trained data, PyMuPDF, or the original XpressChanak font. A cleaner copy of
+  the same book needs no install.
+
+### Two corrections I had to make to my own record
+
+1. I called the broken book a Hindi book. It is an English polity book by JN Pandey, and the corruption
+   came from an ilovepdf re-encode, not from a missing Devanagari font. Corrected in the audit report and
+   in the session record rather than left standing.
+2. The mechanism is worse than a bad book. The 86 garbled titles are not headings in the markdown at all:
+   that book has 551 heading lines and all 551 are clean, because they are the extractor's own markers
+   such as `## Page 1`. I confirmed the garbled fragment does appear in the markdown body. So the skeleton
+   builder promoted unreadable body lines to headings for a book with no real heading structure, and those
+   invented headings were then credited as coverage. Quarantining the book is necessary but not sufficient.
+
+### The other flagged books
+
+The five worst remaining books, all economy: `2855738033c454c9a7d95851` with 107 junk characters,
+`3ec62f742ee8b0830e682a86` and `7dbfe5c6fb01acaeb0ee1f81` with 172 each, `1c532ba42e484d1ec8c57813` with
+178, `bd05aaffdd5972a1d34daaab` with 78. Their junk is the single symbol codepoint `U+F0B7` and it sits
+entirely in body lines with zero occurrences in headings. The tree is not affected by them.
+
+### Written and committed
+
+- `work/subjects/polity/reports/step0/TEXT-LEGIBILITY-AUDIT-2026-12-09.md`, extended with the correction
+  and the deeper defect. Dash scan clean.
+- `work/subjects/polity/reports/step0/BROKEN-BOOK-RECOVERY-2026-12-09.md`, written by the recovery agent,
+  dash scan clean.
+- `work/mailboxes/kilo/inbox/QODER-TO-KILO-STILL-UNREADABLE-2026-12-09.md`: render an unreadable heading as
+  a plain sentence rather than a title, show the source book, remove the bare `0`, drop the "Independent
+  research" tab, stamp panels with the run time, and switch to the pipeline status when it lands.
+
+Gates afterwards: nothing accepted, nothing reset, nothing pushed. The working tree also contains
+untracked scratch scripts under `mppsc new nov/step0/` and deletions under `.cache/avd-070-mail/` from
+other sessions; neither was staged by me.

@@ -86,3 +86,36 @@ gates. None of them asserts that a heading is readable text in a script the read
 garbage heading is a non-empty string, so it satisfies every structural test on offer and then earns
 coverage from a title match. This is the missing gate, and it must fail closed: a heading that does
 not pass legibility cannot be credited, cannot be badged Pass, and cannot be silent.
+
+## Correction and deeper finding, same day, after the recovery probe
+
+The audit above called the broken book a Hindi book. That was wrong, and the correction matters because
+it changes what a fix looks like.
+
+- The source is `polity/resource/JN Pandey - constitution (JN Pandey) (Z-Library).pdf`, 4462951 bytes,
+  sha256 `25d86f1f3c7f9723771fbe396cab1682506bbadf2281226ec2861cd1995c95d1`, 550 pages, not encrypted,
+  Producer `www.ilovepdf.com`, ModDate 2020-06-29. It is an English polity book. Its text layer was
+  destroyed by a PDF re-encode, not by a missing Hindi font.
+- The fonts are Type1 or CFF subsets of XpressChanak. Every ToUnicode CMap has zero targets in the
+  Devanagari range and the CharSet lists only Adobe Latin and symbol glyph names. The glyph names and
+  the CMap were rewritten together, so the mapping is gone at both layers.
+- Measured on eleven sampled pages plus the whole document: pypdf 20472 characters with 0 Devanagari,
+  pdfminer.six 22799 with 0, pdfplumber 20718 with 0, pdfminer.six with ToUnicode removed and Adobe
+  Glyph List fallback 22799 with 0. Whole document through pypdf: 1097086 characters, 0 Devanagari,
+  0 pages carrying any. No route available on this machine recovers the text.
+- The only remaining routes need the Owner's approval to install software: an OCR engine with trained
+  data, PyMuPDF, or the original XpressChanak font to match the preserved Widths. A cleaner copy of the
+  same book would also solve it and needs no install.
+- Deeper defect, and the reason quarantine alone is not the fix: the 86 garbled titles are not in the
+  markdown as headings. That book has 551 heading lines and all 551 are clean, because they are the
+  extractor's own markers such as `## Page 1`. The garbled strings appear in the markdown body, and
+  the skeleton builder promoted body lines to headings for a book that has no real heading structure.
+  So the pipeline is inventing headings out of unreadable body text, and crediting them.
+
+## The other flagged books are not a tree problem
+
+Sampled the five worst remaining books, all in economy: `2855738033c454c9a7d95851` with 107 junk
+characters, `3ec62f742ee8b0830e682a86` and `7dbfe5c6fb01acaeb0ee1f81` with 172 each,
+`1c532ba42e484d1ec8c57813` with 178, `bd05aaffdd5972a1d34daaab` with 78. Their junk is `U+F0B7`, a
+single symbol codepoint, and it sits entirely in body lines with zero occurrences in headings. The
+tree is unaffected. Full probe report: `work/subjects/polity/reports/step0/BROKEN-BOOK-RECOVERY-2026-12-09.md`.
