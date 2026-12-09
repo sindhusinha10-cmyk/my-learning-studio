@@ -477,3 +477,60 @@ root.
 
 No gate was accepted. `accept_toc` remains PENDING_M4_REVIEW for polity, modern-history and
 economy, and C1-04 remains BLOCKED for all three.
+
+### 4.16 freebuff's A-004 run verified, official MPPSC headings confirmed, two credit holes found
+
+Owner relayed freebuff's report and asked what freebuff can do now. I verified before answering.
+
+What I measured myself, polity artifacts after their run:
+
+- `toc.json`: 4231 rows. `section_path` on 4231, `locator_evidence` on 4231, but
+  `part_title` and `chapter_title` on only 3023. `location_method` histogram:
+  observed_body_heading 2519, body_text_match 1114, ambiguous_body_heading 492,
+  contents_block_and_body_heading 43, markdown_heading 38, full_volume_binding 11,
+  contents_offset 10, unlocated 4. Row `status`: COVERED 3543, AMBIGUOUS_HEADING 684, GAP 4.
+- `coverage.json`: 112 units, COVERED 53, PARTIAL 59, `part_conflict` true on 55, verdict FULL 19
+  and PARTLY 93, `topic_coverage_pct` 47.3, word_complete_units 31, word_absent_units 0.
+  110 of 112 units carry `story_segment`; `story_segment_source` is `syllabus_topic_title` 75,
+  empty 35, `sheet_range` 2. The 2 unplaced units are both State Executive.
+- `story.json`: join lives at top level in `coverage_by_segment` (20 entries) and
+  `coverage_summary`, not inside segment objects. My first probe guessed per-segment keys and
+  returned zero, which would have produced a false contradiction; corrected by reading the real
+  top-level keys.
+- `step1/syllabus/polity.json`: exactly 6 part titles, all ours, status
+  `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION`, source note admits it was "expanded with the
+  standard Indian Polity reading tree". So the part rule refuses against a self-declared draft.
+
+What the code and test agent found (read-only, its own commands): `git show --stat 04328864` lists
+20 files, no screen file, no runtime path, no syllabus JSON. `pytest step1/tests/test_section_path.py
+-q` 8 passed in 0.05s; full suite 338 passed and 2 skipped in 59.50s. `section_path.py` is 260 lines.
+Two credit holes: the ambiguous filter only in `_natural_row` lines 181 to 184 while the override
+path lines 297 to 308 checks only `source_map` (measured: same row uncovered one way, COVERED the
+other), and `heading_seen_elsewhere` at lines 228 to 236 keeps its computed sheet and still earns
+coverage. `tools/run_step1_subject.py` lines 134 to 138 hard-set PENDING_M4_REVIEW and HELD, so it
+cannot accept.
+
+What the web agent verified independently: the official PDF at
+`https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf`,
+HTTP 200, 1286387 bytes, 46 pages, metadata creation date 05 January 2026. Prelims PAPER-I GENERAL
+STUDIES part 5 is printed "Constitutional System of India and Madhya Pradesh" with 9 topics from
+"Constituent Assembly" to "Good Governance in Madhya Pradesh (Governance System)". Mains SECOND
+PAPER PART-(A) "Constitution, Governance, Political and Administrative Structure" has UNIT-I to
+UNIT-V. Notes: no "Essay" appears in the extractable text, and missing spaces such as "ofIndia" are
+an artifact of the PDF's own OCR layer, so spacing was normalised and recorded rather than copied.
+
+Corrections I sent back in
+`work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-A004-VERIFIED-AND-NEXT-2026-12-09.md`: their
+pages.json diagnosis is wrong, `runtime/step0/runs/` exists with 85 subdirectories holding zero
+ledgers while `runtime/step2/books/*/pages.json` has 171 present, so it is a wiring job not a
+recovery; their "every row" claim for part titles is 3023 of 4231; and 35 placements are
+unexplained. Ordered next work: wire the ledgers, close the two credit holes with tests that fail
+before the fix, finish the part titles and placements, re-cut the syllabus to printed headings as a
+draft keeping both numbers side by side, then explain the residual ambiguity.
+
+Open item I took to the Owner rather than deciding: the official document has two different polity
+structures, 9 Prelims topics and 5 Mains units, while our polity subject is one 112-unit tree. Which
+is the coverage denominator, or both tagged separately, is a scope decision above the agents.
+
+No gate accepted by anyone. `accept_toc` remains PENDING_M4_REVIEW for all three subjects, C1-04
+remains BLOCKED, and the recorded polity verdict was not reset or downgraded by me.
