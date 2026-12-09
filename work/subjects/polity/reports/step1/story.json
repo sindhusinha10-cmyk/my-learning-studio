@@ -101,6 +101,11 @@
         },
         {
           "book_id": "6e5a1938f61ed0b4173aa913",
+          "sheet_start": 7,
+          "sheet_end": 68
+        },
+        {
+          "book_id": "6e5a1938f61ed0b4173aa913",
           "sheet_start": 9,
           "sheet_end": 10
         },
@@ -2414,6 +2419,11 @@
         },
         {
           "book_id": "6e5a1938f61ed0b4173aa913",
+          "sheet_start": 7,
+          "sheet_end": 68
+        },
+        {
+          "book_id": "6e5a1938f61ed0b4173aa913",
           "sheet_start": 9,
           "sheet_end": 10
         },
@@ -2649,49 +2659,56 @@
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Regulating Act and Early Constitutional Development",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-1-s2",
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Government of India Acts of 1919 and 1935",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-1-s3",
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Cabinet Mission Plan and Formation of the Constituent Assembly",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-1-s4",
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Objectives Resolution and Constituent Assembly Debates",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-1-s5",
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Committees of the Constituent Assembly and the Drafting Process",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-1-s6",
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Enactment and Commencement of the Constitution",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-2-s4",
           "topic": "Preamble",
           "subtopic": "Preamble as Part of the Constitution",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
       "full": 1,
@@ -2779,28 +2796,32 @@
           "topic": "Preamble",
           "subtopic": "Text and Components of the Preamble",
           "verdict": "PARTLY",
-          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit"
+          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-2-s2",
           "topic": "Preamble",
           "subtopic": "Sovereign, Socialist, Secular, Democratic Republic",
           "verdict": "PARTLY",
-          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit"
+          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-2-s3",
           "topic": "Preamble",
           "subtopic": "Ideals of Justice, Liberty, Equality and Fraternity",
           "verdict": "PARTLY",
-          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit"
+          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-2-s5",
           "topic": "Preamble",
           "subtopic": "Amendability of the Preamble",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
       "full": 1,
@@ -2828,42 +2849,48 @@
           "topic": "Salient Features of the Constitution",
           "subtopic": "Written Constitution and Its Length",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-3-s2",
           "topic": "Salient Features of the Constitution",
           "subtopic": "Parliamentary System of Government",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-3-s3",
           "topic": "Salient Features of the Constitution",
           "subtopic": "Federal Structure with Unitary Features",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-3-s4",
           "topic": "Salient Features of the Constitution",
           "subtopic": "Limited Government and Judicial Review",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-3-s5",
           "topic": "Salient Features of the Constitution",
           "subtopic": "Single Citizenship and Integrated Judiciary",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-3-s6",
           "topic": "Salient Features of the Constitution",
           "subtopic": "Emergency Provisions and Flexibility of Amendment",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         }
       ],
       "full": 0,
@@ -3106,46 +3133,52 @@
           "topic": "Fundamental Rights",
           "subtopic": "Right to Equality",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-4-s2",
           "topic": "Fundamental Rights",
           "subtopic": "Right to Freedom",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-4-s3",
           "topic": "Fundamental Rights",
           "subtopic": "Right against Exploitation",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-4-s4",
           "topic": "Fundamental Rights",
           "subtopic": "Right to Freedom of Religion",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-4-s5",
           "topic": "Fundamental Rights",
           "subtopic": "Cultural and Educational Rights",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-4-s6",
           "topic": "Fundamental Rights",
           "subtopic": "Right to Constitutional Remedies",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
         }
       ],
-      "full": 0,
-      "partly": 6,
+      "full": 1,
+      "partly": 5,
       "none": 0
     },
     {
@@ -3304,56 +3337,64 @@
           "topic": "Directive Principles of State Policy",
           "subtopic": "Features and Classification of Directive Principles",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-5-s2",
           "topic": "Directive Principles of State Policy",
           "subtopic": "Socialistic Principles",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-5-s3",
           "topic": "Directive Principles of State Policy",
           "subtopic": "Gandhian Principles",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-5-s4",
           "topic": "Directive Principles of State Policy",
           "subtopic": "Liberal and Intellectual Principles",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-5-s5",
           "topic": "Directive Principles of State Policy",
           "subtopic": "Relationship between Fundamental Rights and Directive Principles",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-5-s6",
           "topic": "Directive Principles of State Policy",
           "subtopic": "Implementation of Directive Principles",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-10-s5",
           "topic": "State Executive",
           "subtopic": "Advocate General of the State",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-17-s3",
           "topic": "Constitutional Bodies",
           "subtopic": "State Public Service Commission",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
       "full": 1,
@@ -3466,35 +3507,40 @@
           "topic": "Fundamental Duties",
           "subtopic": "Origin and Insertion of Fundamental Duties",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-6-s2",
           "topic": "Fundamental Duties",
           "subtopic": "List of Fundamental Duties",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-6-s3",
           "topic": "Fundamental Duties",
           "subtopic": "Nature and Scope of Fundamental Duties",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-6-s4",
           "topic": "Fundamental Duties",
           "subtopic": "Enforcement of Fundamental Duties",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-6-s5",
           "topic": "Fundamental Duties",
           "subtopic": "Significance of Fundamental Duties",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
       "full": 3,
@@ -3552,35 +3598,40 @@
           "topic": "Amendment of the Constitution",
           "subtopic": "Procedure for Amendment of the Constitution",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-7-s2",
           "topic": "Amendment of the Constitution",
           "subtopic": "Amendment by Simple Majority",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-7-s3",
           "topic": "Amendment of the Constitution",
           "subtopic": "Amendment by Special Majority",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-7-s4",
           "topic": "Amendment of the Constitution",
           "subtopic": "Ratification by State Legislatures",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-7-s5",
           "topic": "Amendment of the Constitution",
           "subtopic": "Scope and Limits of the Amending Power",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         }
       ],
       "full": 0,
@@ -3658,35 +3709,40 @@
           "topic": "Basic Structure Doctrine",
           "subtopic": "Origins of the Basic Structure Doctrine",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-8-s2",
           "topic": "Basic Structure Doctrine",
           "subtopic": "Judicial Pronouncements on the Basic Structure",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-8-s3",
           "topic": "Basic Structure Doctrine",
           "subtopic": "Elements of the Basic Structure",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-8-s4",
           "topic": "Basic Structure Doctrine",
           "subtopic": "Judicial Review and the Basic Structure",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-8-s5",
           "topic": "Basic Structure Doctrine",
           "subtopic": "Basic Structure and Constitutional Amendments",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         }
       ],
       "full": 0,
@@ -3759,53 +3815,60 @@
           "topic": "Union Executive",
           "subtopic": "Election and Qualifications of the President",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-9-s2",
           "topic": "Union Executive",
           "subtopic": "Powers and Functions of the President",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-9-s3",
           "topic": "Union Executive",
           "subtopic": "Vice-President of India",
-          "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict": "PARTLY",
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-9-s4",
           "topic": "Union Executive",
           "subtopic": "Prime Minister and Council of Ministers",
-          "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict": "PARTLY",
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-9-s5",
           "topic": "Union Executive",
           "subtopic": "Cabinet Committees and the Cabinet Secretariat",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-9-s6",
           "topic": "Union Executive",
           "subtopic": "Attorney General of India",
           "verdict": "PARTLY",
-          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit"
+          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-17-s2",
           "topic": "Constitutional Bodies",
           "subtopic": "Union Public Service Commission",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
-      "full": 2,
-      "partly": 5,
+      "full": 0,
+      "partly": 7,
       "none": 0
     },
     {
@@ -3909,42 +3972,48 @@
           "topic": "Parliament",
           "subtopic": "Composition of the Rajya Sabha",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-11-s2",
           "topic": "Parliament",
           "subtopic": "Composition of the Lok Sabha",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-11-s3",
           "topic": "Parliament",
           "subtopic": "Sessions and Legislative Procedure",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-11-s4",
           "topic": "Parliament",
           "subtopic": "Budgetary and Financial Procedure",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-11-s5",
           "topic": "Parliament",
           "subtopic": "Parliamentary Committees",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-11-s6",
           "topic": "Parliament",
           "subtopic": "Privileges of Parliament and Its Members",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         }
       ],
       "full": 0,
@@ -3992,35 +4061,40 @@
           "topic": "State Legislature",
           "subtopic": "Composition of the Legislative Assembly",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-12-s2",
           "topic": "State Legislature",
           "subtopic": "Composition of the Legislative Council",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-12-s3",
           "topic": "State Legislature",
           "subtopic": "Legislative Procedure in the State Legislature",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-12-s4",
           "topic": "State Legislature",
           "subtopic": "Presiding Officers of the State Legislature",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-12-s5",
           "topic": "State Legislature",
           "subtopic": "Committees of the State Legislature",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         }
       ],
       "full": 2,
@@ -4153,46 +4227,52 @@
           "topic": "Supreme Court and Judiciary",
           "subtopic": "Composition of the Supreme Court",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-13-s2",
           "topic": "Supreme Court and Judiciary",
           "subtopic": "Original, Appellate and Advisory Jurisdiction",
-          "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict": "PARTLY",
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-13-s3",
           "topic": "Supreme Court and Judiciary",
           "subtopic": "Judicial Review and Writ Jurisdiction",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-13-s4",
           "topic": "Supreme Court and Judiciary",
           "subtopic": "High Courts in the States",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-13-s5",
           "topic": "Supreme Court and Judiciary",
           "subtopic": "Subordinate Courts and the District Judiciary",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-13-s6",
           "topic": "Supreme Court and Judiciary",
           "subtopic": "Independence of the Judiciary",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
-      "full": 2,
-      "partly": 4,
+      "full": 1,
+      "partly": 5,
       "none": 0
     },
     {
@@ -4241,42 +4321,48 @@
           "topic": "Centre-State Relations",
           "subtopic": "Legislative Relations between Centre and States",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-14-s2",
           "topic": "Centre-State Relations",
           "subtopic": "Administrative Relations between Centre and States",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-14-s3",
           "topic": "Centre-State Relations",
           "subtopic": "Financial Relations and Distribution of Revenue",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-14-s4",
           "topic": "Centre-State Relations",
           "subtopic": "Inter-State Council and Cooperative Federalism",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-14-s5",
           "topic": "Centre-State Relations",
           "subtopic": "Inter-State Trade, Commerce and Water Disputes",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-14-s6",
           "topic": "Centre-State Relations",
           "subtopic": "Sarkaria and Punchhi Commission Recommendations",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
       "full": 0,
@@ -4374,39 +4460,44 @@
           "topic": "Emergency Provisions",
           "subtopic": "National Emergency",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-15-s2",
           "topic": "Emergency Provisions",
           "subtopic": "President's Rule and State Emergency",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-15-s3",
           "topic": "Emergency Provisions",
           "subtopic": "Financial Emergency",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-15-s4",
           "topic": "Emergency Provisions",
           "subtopic": "Grounds and Procedure for Proclamation",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-15-s5",
           "topic": "Emergency Provisions",
           "subtopic": "Effect of Emergency on Fundamental Rights",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
-      "full": 3,
-      "partly": 2,
+      "full": 4,
+      "partly": 1,
       "none": 0
     },
     {
@@ -4475,42 +4566,48 @@
           "topic": "Local Self-Government",
           "subtopic": "Evolution of Panchayati Raj in India",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-16-s2",
           "topic": "Local Self-Government",
           "subtopic": "Constitutional Provisions on Panchayats",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-16-s3",
           "topic": "Local Self-Government",
           "subtopic": "Urban Local Bodies and Municipalities",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-16-s4",
           "topic": "Local Self-Government",
           "subtopic": "District Planning and Rural Development",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-16-s5",
           "topic": "Local Self-Government",
           "subtopic": "Finance Commission for Panchayats",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-16-s6",
           "topic": "Local Self-Government",
           "subtopic": "Reservation of Seats in Local Bodies",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         }
       ],
       "full": 1,
@@ -4633,21 +4730,24 @@
           "topic": "Constitutional Bodies",
           "subtopic": "Election Commission of India",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-17-s4",
           "topic": "Constitutional Bodies",
           "subtopic": "Comptroller and Auditor General of India",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-17-s5",
           "topic": "Constitutional Bodies",
           "subtopic": "Finance Commission",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "syllabus_topic_title"
         }
       ],
       "full": 2,
@@ -4805,56 +4905,64 @@
           "topic": "State Executive",
           "subtopic": "Appointment and Powers of the Governor",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
         },
         {
           "unit_id": "t-10-s2",
           "topic": "State Executive",
           "subtopic": "Discretionary Powers of the Governor",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "sheet_range"
         },
         {
           "unit_id": "t-18-s1",
           "topic": "Elections and Political Parties",
           "subtopic": "Election Machinery and Conduct of Elections",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-18-s2",
           "topic": "Elections and Political Parties",
           "subtopic": "Electoral Reforms and Representation of the People Acts",
           "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets"
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-18-s3",
           "topic": "Elections and Political Parties",
           "subtopic": "Election Disputes and Corrupt Practices",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-18-s4",
           "topic": "Elections and Political Parties",
           "subtopic": "Registration and Recognition of Political Parties",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-18-s5",
           "topic": "Elections and Political Parties",
           "subtopic": "Anti-Defection Provisions",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-18-s6",
           "topic": "Elections and Political Parties",
           "subtopic": "Party System and Coalition Politics",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         }
       ],
       "full": 1,
@@ -4912,42 +5020,48 @@
           "topic": "Constitutional Bodies",
           "subtopic": "National Commission for Scheduled Castes and Scheduled Tribes",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-19-s1",
           "topic": "Special Provisions and Scheduled Areas",
           "subtopic": "Provisions for Scheduled Castes and Scheduled Tribes",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-19-s2",
           "topic": "Special Provisions and Scheduled Areas",
           "subtopic": "Scheduled Areas and Tribal Areas",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-19-s3",
           "topic": "Special Provisions and Scheduled Areas",
           "subtopic": "Special Provisions for Certain States and Union Territories",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-19-s4",
           "topic": "Special Provisions and Scheduled Areas",
           "subtopic": "Fifth Schedule and Sixth Schedule Areas",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-19-s5",
           "topic": "Special Provisions and Scheduled Areas",
           "subtopic": "Protection of Linguistic and Religious Minorities",
           "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
       "full": 0,
@@ -4985,42 +5099,48 @@
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Language Provisions of the Constitution",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-20-s2",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Official Language and the Language Commission",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-20-s3",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Protection of Regional Languages",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-20-s4",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "First and Second Schedules",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-20-s5",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Third, Fourth and Fifth Schedules",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-20-s6",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Sixth to Twelfth Schedules",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path"
+          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "placed_by": "syllabus_topic_title"
         }
       ],
       "full": 0,
@@ -5044,8 +5164,8 @@
   ],
   "coverage_summary": {
     "units": 112,
-    "full": 19,
-    "partly": 93,
+    "full": 18,
+    "partly": 94,
     "none": 0,
     "segments": 20,
     "unplaced_units": 2,
@@ -5064,6 +5184,12 @@
         "verdict": "PARTLY",
         "reason": "no story segment holds the chapter this unit links to"
       }
-    ]
+    ],
+    "placed_by": {
+      "syllabus_topic_title": 70,
+      "sheet_range": 2,
+      "matched_row_children": 38,
+      "unexplained": 0
+    }
   }
 }

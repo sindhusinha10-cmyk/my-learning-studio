@@ -177,6 +177,12 @@ def _story_join(story, coverage):
         if segment_id:
             row['story_segment'] = segment_id
             row['story_segment_source'] = 'sheet_range'
+    # Every placed unit must say how it was placed. A unit whose linked chapter is
+    # a direct child of a segment was placed by that link, and saying nothing
+    # about it left the placement unexplained.
+    for row in rows:
+        if str(row.get('story_segment') or '') and not str(row.get('story_segment_source') or ''):
+            row['story_segment_source'] = 'matched_row_children'
     by_segment = {}
     for row in rows:
         segment_id = str(row.get('story_segment') or '')
@@ -207,7 +213,8 @@ def _story_join(story, coverage):
                         topic=str(row.get('topic') or ''),
                         subtopic=str(row.get('subtopic') or ''),
                         verdict=str(row.get('verdict') or 'NONE'),
-                        verdict_reason=str(row.get('verdict_reason') or ''))
+                        verdict_reason=str(row.get('verdict_reason') or ''),
+                        placed_by=str(row.get('story_segment_source') or ''))
                    for row in units],
             full=tally['FULL'], partly=tally['PARTLY'], none=tally['NONE']))
     unplaced = [dict(unit_id=str(row.get('unit_id') or ''),
@@ -217,12 +224,18 @@ def _story_join(story, coverage):
                      reason='no story segment holds the chapter this unit links to')
                 for row in rows if str(row.get('unit_id') or '') not in placed]
     overall = {'FULL': 0, 'PARTLY': 0, 'NONE': 0}
+    placed_by = {'syllabus_topic_title': 0, 'sheet_range': 0, 'matched_row_children': 0,
+                 'unexplained': 0}
     for row in rows:
         word = str(row.get('verdict') or 'NONE')
         overall[word] = overall.get(word, 0) + 1
+        if str(row.get('story_segment') or ''):
+            key = str(row.get('story_segment_source') or '')
+            placed_by[key if key in placed_by else 'unexplained'] += 1
     summary = dict(units=len(rows), full=overall['FULL'], partly=overall['PARTLY'],
                    none=overall['NONE'], segments=len(segments),
-                   unplaced_units=len(unplaced), unplaced=unplaced)
+                   unplaced_units=len(unplaced), unplaced=unplaced,
+                   placed_by=placed_by)
     return dict(segments=segments, summary=summary)
 
 

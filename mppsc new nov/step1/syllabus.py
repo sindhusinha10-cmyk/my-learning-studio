@@ -142,6 +142,25 @@ def load_syllabus(subject, root=None):
     return validate_syllabus(tree)
 
 
+def load_syllabus_file(path):
+    """Read and validate one tree by its own path.
+
+    A subject has one registered file, but a comparison needs a second tree beside
+    it (for example a cut that follows the printed exam syllabus). This reader
+    applies the same schema checks as load_syllabus and adds no other rule.
+    """
+    path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError('syllabus file not found: %s' % (path.as_posix(),))
+    with path.open('r', encoding='utf-8-sig') as handle:
+        try:
+            tree = json.load(handle)
+        except ValueError as error:
+            raise ValueError('syllabus file is not valid JSON: %s (%s)'
+                             % (path.as_posix(), error))
+    return validate_syllabus(tree)
+
+
 def iter_units(tree):
     """Flatten the tree into coverage units, one per subtopic, in file order.
 

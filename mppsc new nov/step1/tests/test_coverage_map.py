@@ -40,7 +40,12 @@ def test_two_shared_tokens_with_evidence_cover_a_unit():
     assert row['provenance'] == coverage.PROVENANCE_REAL
     assert row['counts_as_coverage'] is True
     assert row['evidence'] == [dict(book_id='book-a', sheet_start=12, sheet_end=30)]
-    assert result['syllabus'] == dict(file='step1/syllabus/polity.json', units=1)
+    assert result['syllabus']['file'] == 'step1/syllabus/polity.json'
+    assert result['syllabus']['units'] == 1
+    # The record names the tree the percentage is a percentage of, and its status,
+    # so a reader cannot mistake it for the official exam syllabus.
+    assert result['syllabus']['status'] == 'DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION'
+    assert result['syllabus']['title']
 
 
 def test_one_shared_token_is_partial():
@@ -186,6 +191,7 @@ def test_totals_arithmetic_and_percentage_rounding():
     totals = coverage.compute_totals(rows, segments)
     assert totals == dict(units=4, covered_real=2, partial=1, gap=1,
                           topic_coverage_pct=50.0, fiction_segments=1, segments=3,
+                          part_conflict_units=0, part_unchecked_units=0,
                           link_scope_refused=0, link_locator_missing=0,
                           text_checked_units=0, text_unavailable_units=0,
                           word_complete_units=0, word_absent_units=0)
@@ -201,6 +207,7 @@ def test_totals_of_an_empty_map_are_zero_and_never_divide_by_zero():
     totals = coverage.compute_totals([], None)
     assert totals == dict(units=0, covered_real=0, partial=0, gap=0,
                           topic_coverage_pct=0.0, fiction_segments=0, segments=0,
+                          part_conflict_units=0, part_unchecked_units=0,
                           link_scope_refused=0, link_locator_missing=0,
                           text_checked_units=0, text_unavailable_units=0,
                           word_complete_units=0, word_absent_units=0)

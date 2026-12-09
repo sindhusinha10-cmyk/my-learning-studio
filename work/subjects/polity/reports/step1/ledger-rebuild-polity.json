@@ -1,0 +1,335 @@
+{
+  "subject": "polity",
+  "rebuilt": 41,
+  "books": 41,
+  "rows": [
+    {
+      "book_id": "02c5f602c7e030ee7a1f27bc",
+      "state": "REBUILT",
+      "pages": 103,
+      "labelled": 9,
+      "empty": 9,
+      "pdf": "polity\\resource\\INDIAN POLITY SHORT NOTES BY IAS NETWORK.pdf"
+    },
+    {
+      "book_id": "054d5bee03a129878f337a3f",
+      "state": "REBUILT",
+      "pages": 60,
+      "labelled": 0,
+      "empty": 2,
+      "pdf": "polity\\resource\\VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1.pdf"
+    },
+    {
+      "book_id": "058e211a44e013c064e64ede",
+      "state": "REBUILT",
+      "pages": 513,
+      "labelled": 0,
+      "empty": 511,
+      "pdf": "polity\\resource\\Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "1307f2201fea6637d62961de",
+      "state": "REBUILT",
+      "pages": 550,
+      "labelled": 459,
+      "empty": 4,
+      "pdf": "polity\\resource\\JN Pandey - constitution (JN Pandey) (Z-Library).pdf"
+    },
+    {
+      "book_id": "1ac7b5ef63d41cf38914f195",
+      "state": "REBUILT",
+      "pages": 241,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\vision\\23.)  Polity Part-2    (VISION-2021).pdf"
+    },
+    {
+      "book_id": "28213f581e1df2a88c20539b",
+      "state": "REBUILT",
+      "pages": 1198,
+      "labelled": 1183,
+      "empty": 15,
+      "pdf": "polity\\resource\\Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "2b347d0e6cf32f3a9511dbe5",
+      "state": "REBUILT",
+      "pages": 98,
+      "labelled": 84,
+      "empty": 2,
+      "pdf": "polity\\resource\\UPSC 2026 Udaan 500+ Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "323729517b34af4a17a8794d",
+      "state": "REBUILT",
+      "pages": 178,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\25.)  Polity Part-4   (VISION-2021).pdf"
+    },
+    {
+      "book_id": "393955fe70ad39bd73997f30",
+      "state": "REBUILT",
+      "pages": 263,
+      "labelled": 260,
+      "empty": 0,
+      "pdf": "polity\\resource\\vision\\Vision Polity 2021 (1).pdf"
+    },
+    {
+      "book_id": "45c647ad8fd1b4c50be0bad8",
+      "state": "REBUILT",
+      "pages": 64,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\M.Laxmikant Polity Notes By Raj holkar.pdf"
+    },
+    {
+      "book_id": "477ef4224c6582c17d001e1b",
+      "state": "REBUILT",
+      "pages": 98,
+      "labelled": 0,
+      "empty": 98,
+      "pdf": "polity\\resource\\Polity  Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library).pdf"
+    },
+    {
+      "book_id": "49c7613c4f9c8216ed63e573",
+      "state": "REBUILT",
+      "pages": 105,
+      "labelled": 0,
+      "empty": 1,
+      "pdf": "polity\\resource\\UPSC Prelims 2026 Magnum CA Yearly Polity and Governance (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "49f717bb600644c2e84867e0",
+      "state": "REBUILT",
+      "pages": 222,
+      "labelled": 115,
+      "empty": 4,
+      "pdf": "polity\\resource\\SAMPOORNA INDIAN POLITY AND CONSTITUTION 2 (onlyIAS) (Z-Library).pdf"
+    },
+    {
+      "book_id": "50f7292a80dcf17840fec1d2",
+      "state": "REBUILT",
+      "pages": 120,
+      "labelled": 0,
+      "empty": 12,
+      "pdf": "polity\\resource\\INDIAN POLITY HINDI NOTES BY IAS NETWORK.pdf"
+    },
+    {
+      "book_id": "52305784c24542e2fd8a5188",
+      "state": "REBUILT",
+      "pages": 521,
+      "labelled": 0,
+      "empty": 13,
+      "pdf": "polity\\resource\\Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "58033227e2d13b0e2d79f4f4",
+      "state": "REBUILT",
+      "pages": 178,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\vision\\25.)  Polity Part-4   (VISION-2021).pdf"
+    },
+    {
+      "book_id": "60ff3a2b3ef2eeeb44b1d4ce",
+      "state": "REBUILT",
+      "pages": 140,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\vision\\Vision Polity 2021 (3).pdf"
+    },
+    {
+      "book_id": "6360e274f9b83ed9a595fe4f",
+      "state": "REBUILT",
+      "pages": 248,
+      "labelled": 0,
+      "empty": 248,
+      "pdf": "polity\\resource\\Introduction to the Constitution of India by D D Basu (z-lib.org).pdf"
+    },
+    {
+      "book_id": "67c0932dba67b52bf1e4a8c7",
+      "state": "REBUILT",
+      "pages": 96,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\7. Polity complete Hand Written.pdf"
+    },
+    {
+      "book_id": "6e5a1938f61ed0b4173aa913",
+      "state": "REBUILT",
+      "pages": 68,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\Indian Polity Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "72ba2ad8e1a75625bf89ed9d",
+      "state": "REBUILT",
+      "pages": 96,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\Khan sir_Polity.pdf"
+    },
+    {
+      "book_id": "8ea0a6a00a9be7e434c3227c",
+      "state": "REBUILT",
+      "pages": 241,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\23.)  Polity Part-2    (VISION-2021).pdf"
+    },
+    {
+      "book_id": "a28fcdc1c45405c0e08e0bcd",
+      "state": "REBUILT",
+      "pages": 263,
+      "labelled": 260,
+      "empty": 0,
+      "pdf": "polity\\resource\\Vision Polity 2021 (1).pdf"
+    },
+    {
+      "book_id": "a680fe945b9ab1457f927aac",
+      "state": "REBUILT",
+      "pages": 158,
+      "labelled": 135,
+      "empty": 1,
+      "pdf": "polity\\resource\\UPSC Udaan 2026 Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "aac0e26b87630a961351857b",
+      "state": "REBUILT",
+      "pages": 331,
+      "labelled": 328,
+      "empty": 2,
+      "pdf": "polity\\resource\\UPSC CSE Smash Mains 2026 X-Factor Notes Indian Polity (CivilsDaily IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "b0f854cccbcfcca76ced0a5f",
+      "state": "REBUILT",
+      "pages": 1646,
+      "labelled": 36,
+      "empty": 1,
+      "pdf": "polity\\resource\\Indian Polity (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "b15037a07071dda11884d161",
+      "state": "REBUILT",
+      "pages": 322,
+      "labelled": 159,
+      "empty": 2,
+      "pdf": "polity\\resource\\SAMPOORNA INDIAN POLITY AND CONSTITUTION 1 (onlyIAS) (Z-Library).pdf"
+    },
+    {
+      "book_id": "b19bde51386eb678fa5acefc",
+      "state": "REBUILT",
+      "pages": 140,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\vision\\24.)  Polity Part-3   (VISION-2021).pdf"
+    },
+    {
+      "book_id": "b1ae75c6a4b53a7af964037a",
+      "state": "REBUILT",
+      "pages": 530,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\Ghatna Chakra Preview Purvavlokan Polity 2026 Indian Polity and Governance (Ghatna Chakra) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "c0eb0027dcdf81474e1ea5e0",
+      "state": "REBUILT",
+      "pages": 263,
+      "labelled": 260,
+      "empty": 0,
+      "pdf": "polity\\resource\\22.)  Polity Part-1  (Vision-2021).pdf"
+    },
+    {
+      "book_id": "c6b3721719781697104ac805",
+      "state": "REBUILT",
+      "pages": 250,
+      "labelled": 25,
+      "empty": 0,
+      "pdf": "polity\\resource\\Polity Notes Manuj Jindal AIR 53.pdf"
+    },
+    {
+      "book_id": "cb1ea93a7ffecc4d0541d37c",
+      "state": "REBUILT",
+      "pages": 658,
+      "labelled": 86,
+      "empty": 5,
+      "pdf": "polity\\resource\\Polity (Ufaber, UPSC Pathshala) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "ce650bd90c248a77604c3dd8",
+      "state": "REBUILT",
+      "pages": 60,
+      "labelled": 0,
+      "empty": 2,
+      "pdf": "polity\\resource\\vision\\VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1.pdf"
+    },
+    {
+      "book_id": "d7f39a8f153df0fe2068e35f",
+      "state": "REBUILT",
+      "pages": 140,
+      "labelled": 0,
+      "empty": 0,
+      "pdf": "polity\\resource\\24.)  Polity Part-3   (VISION-2021).pdf"
+    },
+    {
+      "book_id": "e291db530823594ef96c8531",
+      "state": "REBUILT",
+      "pages": 134,
+      "labelled": 94,
+      "empty": 0,
+      "pdf": "polity\\resource\\UPSC Mindmap Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "e392b65e506e49cf4809c47b",
+      "state": "REBUILT",
+      "pages": 220,
+      "labelled": 3,
+      "empty": 1,
+      "pdf": "polity\\resource\\The Polity  Governance Compendium for IAS Prelims General Studies CSAT Paper 1, UPSC  State PSC (Disha Experts) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "e60f01d6c2d7acf9aed81074",
+      "state": "REBUILT",
+      "pages": 98,
+      "labelled": 0,
+      "empty": 98,
+      "pdf": "polity\\resource\\vision\\Polity  Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library).pdf"
+    },
+    {
+      "book_id": "e9827b7d3bb6a114c448ed5a",
+      "state": "REBUILT",
+      "pages": 263,
+      "labelled": 260,
+      "empty": 0,
+      "pdf": "polity\\resource\\vision\\22.)  Polity Part-1  (Vision-2021).pdf"
+    },
+    {
+      "book_id": "ea5452a94bd40c8f595bc155",
+      "state": "REBUILT",
+      "pages": 1186,
+      "labelled": 1186,
+      "empty": 0,
+      "pdf": "polity\\resource\\Laxmikant 8th edition (M. Laxmikant) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    },
+    {
+      "book_id": "f0c78ea155c30b5aa4792941",
+      "state": "REBUILT",
+      "pages": 505,
+      "labelled": 6,
+      "empty": 1,
+      "pdf": "economy\\resource\\General Studies for Civil Services Preliminary Examination Vol II Indian Polity and Economy by Edgar Thorpe, Showick Thorpe (z-lib.org).pdf"
+    },
+    {
+      "book_id": "fe8bbdbf8784f5e44f997e24",
+      "state": "REBUILT",
+      "pages": 61,
+      "labelled": 60,
+      "empty": 0,
+      "pdf": "polity\\resource\\A Complete Solution to Important Judgements and Their Significance for upsc civil services examination (Only IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+    }
+  ]
+}

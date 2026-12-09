@@ -39,8 +39,10 @@ def test_every_row_carries_a_readable_section_path():
     rows = [_row('a', '7. All India Judicial Service (AIJS)', 1, 39),
             _row('b', '7.1. Historical background', 3, 40)]
     section_path.annotate(rows, _book_text(), pages_total=41)
+    # A row with no parent heading is its own chapter; its part stays empty
+    # because the book printed no parent heading above it.
     assert rows[0]['part_title'] == ''
-    assert rows[0]['chapter_title'] == ''
+    assert rows[0]['chapter_title'] == '7. All India Judicial Service (AIJS)'
     assert rows[0]['section_path'] == '7. All India Judicial Service (AIJS)'
     assert rows[1]['part_title'] == '7. All India Judicial Service (AIJS)'
     assert rows[1]['chapter_title'] == '7. All India Judicial Service (AIJS)'
@@ -70,6 +72,9 @@ def test_a_heading_far_from_the_computed_sheet_never_moves_the_row():
     assert rows[0]['locator_evidence']['kind'] == 'heading_seen_elsewhere'
     assert rows[0]['locator_evidence']['seen_sheet'] == 40
     assert report['elsewhere'] == 1
+    # The computed sheet was never confirmed, so the row refuses coverage credit.
+    assert rows[0]['status'] == section_path.UNCONFIRMED
+    assert report['unconfirmed'] == 1
 
 
 def test_a_row_seen_on_its_own_sheet_keeps_that_sheet():
@@ -104,6 +109,46 @@ def test_a_row_without_any_observation_keeps_the_computed_location():
     assert rows[0]['location_method'] == 'contents_offset'
     assert rows[0]['locator_evidence']['sheet'] == 12
     assert 'line' not in rows[0]['locator_evidence']
+
+
+def test_an_unconfirmed_locator_is_never_credited_as_coverage():
+    rows = [dict(id='far', title='Historical Background', level=1, sheet_start=12,
+                 sheet_end=12, status=section_path.UNCONFIRMED)]
+    units = [dict(unit_id='u1', topic_id='t1', topic='Historical Background',
+                  subtopic='', part='')]
+    result = coverage_map.map_units(units, coverage_map.normalise_toc_rows(rows))
+    row = result['rows'][0]
+    assert row['matched_row_id'] == ''
+    assert row['status'] == coverage_map.STATUS_GAP
+    assert row['counts_as_coverage'] is False
+
+
+def test_an_override_cannot_credit_an_ambiguous_row():
+    rows = [dict(id='amb', title='Historical Background', level=1, sheet_start=5,
+                 sheet_end=5, status=section_path.AMBIGUOUS)]
+    units = [dict(unit_id='u1', topic_id='t1', topic='Historical Background',
+                  subtopic='', part='')]
+    result = coverage_map.map_units(units, coverage_map.normalise_toc_rows(rows),
+                                    overrides={'u1': ['amb']})
+    row = result['rows'][0]
+    # An override is a human placement, not a licence to skip the refusal rule.
+    assert row['status'] == coverage_map.STATUS_GAP
+    assert row['counts_as_coverage'] is False
+
+
+def test_the_part_rule_does_not_borrow_the_chapter_title_as_a_part():
+    rows = [dict(id='r1', title='Fundamental Rights and Duties', level=1, sheet_start=8,
+                 sheet_end=12, status='COVERED', part_title='',
+                 chapter_title='Fundamental Rights and Duties')]
+    units = [dict(unit_id='u1', topic_id='t1', topic='Fundamental Rights', subtopic='',
+                  part='Foundations of the Constitution')]
+    result = coverage_map.map_units(units, coverage_map.normalise_toc_rows(rows))
+    row = result['rows'][0]
+    assert row['status'] == coverage_map.STATUS_COVERED
+    assert row['part_conflict'] is False
+    # The check did not run, and it says so rather than passing silently.
+    assert row['part_check'] == coverage_map.PART_NO_ROW_PART
+    assert result['totals']['part_unchecked_units'] == 1
 
 
 def test_an_ambiguous_row_is_never_credited_as_coverage():

@@ -3,7 +3,9 @@
   "subject": "polity",
   "syllabus": {
     "file": "step1/syllabus/polity.json",
-    "units": 112
+    "units": 112,
+    "status": "DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION",
+    "title": "MPPSC State Service Examination: Polity syllabus tree"
   },
   "rows": [
     {
@@ -51,6 +53,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -101,6 +104,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -155,6 +159,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -208,6 +213,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -262,6 +268,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -310,6 +317,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -354,6 +362,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": false,
+      "part_check": "UNIT_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -401,6 +410,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": false,
+      "part_check": "UNIT_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -448,6 +458,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": false,
+      "part_check": "UNIT_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -491,10 +502,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-2-s5",
@@ -533,10 +546,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-3-s1",
@@ -544,14 +559,14 @@
       "topic": "Salient Features of the Constitution",
       "subtopic": "Written Constitution and Its Length",
       "story_segment": "seg-3",
-      "story_title": "",
-      "matched_row_id": "toc-248f6ff8c9007aa4",
-      "matched_row_title": "4.1. Salient Features of the Constitution",
+      "story_title": "Salient Features of the Constitution",
+      "matched_row_id": "toc-79733db67b70506d",
+      "matched_row_title": "SALIENT FEATURES OF CONSTITUTION",
       "evidence": [
         {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 5,
-          "sheet_end": 21
+          "book_id": "6e5a1938f61ed0b4173aa913",
+          "sheet_start": 8,
+          "sheet_end": 8
         }
       ],
       "link": {
@@ -579,11 +594,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
       "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-      "story_segment_source": "syllabus_topic_title"
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-3-s2",
@@ -626,6 +642,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -673,6 +690,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -686,13 +704,13 @@
       "subtopic": "Limited Government and Judicial Review",
       "story_segment": "seg-3",
       "story_title": "",
-      "matched_row_id": "toc-067444a6590aafa4",
-      "matched_row_title": "6.7. Power of Judicial review",
+      "matched_row_id": "toc-be01951f159cd7bb",
+      "matched_row_title": "1.9.6. Power of Judicial Review (Art. 13 and Art. 226)",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 159,
-          "sheet_end": 159
+          "sheet_start": 215,
+          "sheet_end": 215
         }
       ],
       "link": {
@@ -710,17 +728,18 @@
         "text_match_pct": 66.7,
         "tokens_found": [
           "constitution",
+          "government",
           "judicial",
-          "limited",
           "review"
         ],
         "tokens_missing": [
-          "government",
+          "limited",
           "salient"
         ]
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -734,45 +753,46 @@
       "subtopic": "Single Citizenship and Integrated Judiciary",
       "story_segment": "seg-3",
       "story_title": "",
-      "matched_row_id": "toc-248f6ff8c9007aa4",
-      "matched_row_title": "4.1. Salient Features of the Constitution",
+      "matched_row_id": "toc-757fe7da86ce5fc3",
+      "matched_row_title": "2.1. Article 5- Citizenship at the commencement of the Constitution",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 5,
-          "sheet_end": 21
+          "sheet_start": 109,
+          "sheet_end": 109
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "constitution",
-          "salient"
+          "citizenship",
+          "constitution"
         ],
         "shared_count": 2,
         "scope": "SATISFIED",
         "text_checked": "READ",
         "fully_covered": "SOME_UNIT_WORDS_MISSING",
         "tokens_total": 6,
-        "tokens_found_count": 5,
-        "text_match_pct": 83.3,
+        "tokens_found_count": 2,
+        "text_match_pct": 33.3,
         "tokens_found": [
           "citizenship",
-          "constitution",
+          "constitution"
+        ],
+        "tokens_missing": [
+          "integrated",
           "judiciary",
           "salient",
           "single"
-        ],
-        "tokens_missing": [
-          "integrated"
         ]
       },
-      "status": "COVERED",
-      "part_conflict": false,
+      "status": "PARTIAL",
+      "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
-      "counts_as_coverage": true,
+      "counts_as_coverage": false,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "verdict_reason": "the syllabus part does not match the chapter section path",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -817,6 +837,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -829,14 +850,14 @@
       "topic": "Fundamental Rights",
       "subtopic": "Right to Equality",
       "story_segment": "seg-4",
-      "story_title": "",
-      "matched_row_id": "toc-c1c34a9646a0ea01",
-      "matched_row_title": "3.8. Fundamental Rights",
+      "story_title": "Fundamental Rights",
+      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 5,
-          "sheet_end": 20
+          "sheet_start": 143,
+          "sheet_end": 143
         }
       ],
       "link": {
@@ -848,25 +869,27 @@
         "shared_count": 2,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "fully_covered": "SOME_UNIT_WORDS_MISSING",
         "tokens_total": 4,
-        "tokens_found_count": 4,
-        "text_match_pct": 100.0,
+        "tokens_found_count": 3,
+        "text_match_pct": 75.0,
         "tokens_found": [
-          "equality",
           "fundamental",
           "right",
           "rights"
         ],
-        "tokens_missing": []
+        "tokens_missing": [
+          "equality"
+        ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-4-s2",
@@ -874,14 +897,14 @@
       "topic": "Fundamental Rights",
       "subtopic": "Right to Freedom",
       "story_segment": "seg-4",
-      "story_title": "",
-      "matched_row_id": "toc-c1c34a9646a0ea01",
-      "matched_row_title": "3.8. Fundamental Rights",
+      "story_title": "Fundamental Rights",
+      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 5,
-          "sheet_end": 20
+          "sheet_start": 143,
+          "sheet_end": 143
         }
       ],
       "link": {
@@ -905,13 +928,14 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-4-s3",
@@ -919,14 +943,14 @@
       "topic": "Fundamental Rights",
       "subtopic": "Right against Exploitation",
       "story_segment": "seg-4",
-      "story_title": "",
-      "matched_row_id": "toc-c1c34a9646a0ea01",
-      "matched_row_title": "3.8. Fundamental Rights",
+      "story_title": "Fundamental Rights",
+      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 5,
-          "sheet_end": 20
+          "sheet_start": 143,
+          "sheet_end": 143
         }
       ],
       "link": {
@@ -951,13 +975,14 @@
           "exploitation"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-4-s4",
@@ -965,14 +990,14 @@
       "topic": "Fundamental Rights",
       "subtopic": "Right to Freedom of Religion",
       "story_segment": "seg-4",
-      "story_title": "",
-      "matched_row_id": "toc-c1c34a9646a0ea01",
-      "matched_row_title": "3.8. Fundamental Rights",
+      "story_title": "Fundamental Rights",
+      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 5,
-          "sheet_end": 20
+          "sheet_start": 143,
+          "sheet_end": 143
         }
       ],
       "link": {
@@ -998,13 +1023,14 @@
           "religion"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-4-s5",
@@ -1012,14 +1038,14 @@
       "topic": "Fundamental Rights",
       "subtopic": "Cultural and Educational Rights",
       "story_segment": "seg-4",
-      "story_title": "",
-      "matched_row_id": "toc-c1c34a9646a0ea01",
-      "matched_row_title": "3.8. Fundamental Rights",
+      "story_title": "Fundamental Rights",
+      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 5,
-          "sheet_end": 20
+          "sheet_start": 143,
+          "sheet_end": 143
         }
       ],
       "link": {
@@ -1044,13 +1070,14 @@
           "educational"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-4-s6",
@@ -1059,19 +1086,19 @@
       "subtopic": "Right to Constitutional Remedies",
       "story_segment": "seg-4",
       "story_title": "",
-      "matched_row_id": "toc-c1c34a9646a0ea01",
-      "matched_row_title": "3.8. Fundamental Rights",
+      "matched_row_id": "toc-78c6e0736e5c6688",
+      "matched_row_title": "2.4. Constitutional Rights",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 5,
-          "sheet_end": 20
+          "sheet_start": 142,
+          "sheet_end": 142
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "fundamental",
+          "constitutional",
           "rights"
         ],
         "shared_count": 2,
@@ -1091,12 +1118,13 @@
           "remedies"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1142,6 +1170,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1191,6 +1220,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1240,6 +1270,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1290,6 +1321,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1343,10 +1375,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-5-s6",
@@ -1391,10 +1425,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-6-s1",
@@ -1402,14 +1438,14 @@
       "topic": "Fundamental Duties",
       "subtopic": "Origin and Insertion of Fundamental Duties",
       "story_segment": "seg-6",
-      "story_title": "",
-      "matched_row_id": "toc-2fab861328142503",
-      "matched_row_title": "11.10. Fundamental Duties",
+      "story_title": "Fundamental Duties",
+      "matched_row_id": "toc-dd0fb4238ad88d85",
+      "matched_row_title": "1. Genesis of Fundamental Duties in India",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 27,
-          "sheet_end": 41
+          "sheet_start": 229,
+          "sheet_end": 229
         }
       ],
       "link": {
@@ -1434,13 +1470,14 @@
           "origin"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-6-s2",
@@ -1481,10 +1518,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-6-s3",
@@ -1527,10 +1566,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-6-s4",
@@ -1571,10 +1612,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-6-s5",
@@ -1615,10 +1658,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-7-s1",
@@ -1659,6 +1704,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1705,6 +1751,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1751,6 +1798,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1798,6 +1846,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1846,6 +1895,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1893,6 +1943,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1941,6 +1992,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -1988,6 +2040,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2035,6 +2088,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2082,6 +2136,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2129,6 +2184,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2176,6 +2232,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2189,13 +2246,13 @@
       "subtopic": "Vice-President of India",
       "story_segment": "seg-9",
       "story_title": "",
-      "matched_row_id": "toc-04ff25c341ea470a",
-      "matched_row_title": "3. Vice President",
+      "matched_row_id": "toc-ca3750c81120063a",
+      "matched_row_title": "3.8. Comparison with the USA Vice President",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 4,
-          "sheet_end": 4
+          "sheet_start": 25,
+          "sheet_end": 25
         }
       ],
       "link": {
@@ -2207,24 +2264,26 @@
         "shared_count": 2,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "fully_covered": "SOME_UNIT_WORDS_MISSING",
         "tokens_total": 4,
-        "tokens_found_count": 4,
-        "text_match_pct": 100.0,
+        "tokens_found_count": 2,
+        "text_match_pct": 50.0,
         "tokens_found": [
-          "executive",
           "president",
-          "union",
           "vice"
         ],
-        "tokens_missing": []
+        "tokens_missing": [
+          "executive",
+          "union"
+        ]
       },
-      "status": "COVERED",
-      "part_conflict": false,
+      "status": "PARTIAL",
+      "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
-      "counts_as_coverage": true,
-      "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets",
+      "counts_as_coverage": false,
+      "verdict": "PARTLY",
+      "verdict_reason": "the syllabus part does not match the chapter section path",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2234,44 +2293,46 @@
       "subtopic": "Prime Minister and Council of Ministers",
       "story_segment": "seg-9",
       "story_title": "",
-      "matched_row_id": "toc-8d2c9f433009375b",
-      "matched_row_title": "4. Prime Minister",
+      "matched_row_id": "toc-0abe1b0ddd51dcff",
+      "matched_row_title": "4.3.1. In Relation to the Council of Ministers",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 4,
-          "sheet_end": 4
+          "sheet_start": 27,
+          "sheet_end": 27
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "minister",
-          "prime"
+          "council",
+          "ministers"
         ],
         "shared_count": 2,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "fully_covered": "SOME_UNIT_WORDS_MISSING",
         "tokens_total": 6,
-        "tokens_found_count": 6,
-        "text_match_pct": 100.0,
+        "tokens_found_count": 5,
+        "text_match_pct": 83.3,
         "tokens_found": [
           "council",
-          "executive",
           "minister",
           "ministers",
           "prime",
           "union"
         ],
-        "tokens_missing": []
+        "tokens_missing": [
+          "executive"
+        ]
       },
-      "status": "COVERED",
-      "part_conflict": false,
+      "status": "PARTIAL",
+      "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
-      "counts_as_coverage": true,
-      "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets",
+      "counts_as_coverage": false,
+      "verdict": "PARTLY",
+      "verdict_reason": "the syllabus part does not match the chapter section path",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2315,6 +2376,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2358,6 +2420,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": false,
+      "part_check": "UNIT_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2405,6 +2468,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -2452,6 +2516,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -2500,6 +2565,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2545,6 +2611,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2589,10 +2656,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-11-s1",
@@ -2634,6 +2703,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2680,6 +2750,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2727,10 +2798,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-11-s4",
@@ -2772,10 +2845,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-11-s5",
@@ -2784,13 +2859,13 @@
       "subtopic": "Parliamentary Committees",
       "story_segment": "seg-10",
       "story_title": "",
-      "matched_row_id": "toc-6573af3b3a9058a9",
-      "matched_row_title": "12. Parliamentary Committees",
+      "matched_row_id": "toc-e8c1d9536b3a4ea3",
+      "matched_row_title": "12.1. Important Parliamentary Committees",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 88,
-          "sheet_end": 88
+          "sheet_start": 110,
+          "sheet_end": 110
         }
       ],
       "link": {
@@ -2802,24 +2877,24 @@
         "shared_count": 2,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 3,
-        "tokens_found_count": 2,
-        "text_match_pct": 66.7,
+        "tokens_found_count": 3,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "committees",
+          "parliament",
           "parliamentary"
         ],
-        "tokens_missing": [
-          "parliament"
-        ]
+        "tokens_missing": []
       },
-      "status": "COVERED",
-      "part_conflict": false,
+      "status": "PARTIAL",
+      "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
-      "counts_as_coverage": true,
+      "counts_as_coverage": false,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "verdict_reason": "the syllabus part does not match the chapter section path",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2862,6 +2937,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -2910,6 +2986,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -2958,6 +3035,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3005,6 +3083,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3052,6 +3131,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3097,6 +3177,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -3143,6 +3224,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -3155,47 +3237,49 @@
       "topic": "Supreme Court and Judiciary",
       "subtopic": "Original, Appellate and Advisory Jurisdiction",
       "story_segment": "seg-12",
-      "story_title": "Supreme Court and Judiciary",
-      "matched_row_id": "toc-be6ff9393a190e0d",
-      "matched_row_title": "6. Jurisdiction of Supreme Court",
+      "story_title": "",
+      "matched_row_id": "toc-84c4d804f0658785",
+      "matched_row_title": "2.2. Seat of Supreme Court",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 156,
-          "sheet_end": 159
+          "sheet_start": 157,
+          "sheet_end": 157
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "court",
-          "jurisdiction",
           "supreme"
         ],
-        "shared_count": 3,
+        "shared_count": 2,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "fully_covered": "SOME_UNIT_WORDS_MISSING",
         "tokens_total": 7,
-        "tokens_found_count": 7,
-        "text_match_pct": 100.0,
+        "tokens_found_count": 3,
+        "text_match_pct": 42.9,
         "tokens_found": [
-          "advisory",
           "appellate",
           "court",
-          "judiciary",
-          "jurisdiction",
-          "original",
           "supreme"
         ],
-        "tokens_missing": []
+        "tokens_missing": [
+          "advisory",
+          "judiciary",
+          "jurisdiction",
+          "original"
+        ]
       },
-      "status": "COVERED",
-      "part_conflict": false,
+      "status": "PARTIAL",
+      "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
-      "counts_as_coverage": true,
-      "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "counts_as_coverage": false,
+      "verdict": "PARTLY",
+      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "story_segment_source": "syllabus_topic_title"
     },
     {
       "unit_id": "t-13-s3",
@@ -3203,48 +3287,50 @@
       "topic": "Supreme Court and Judiciary",
       "subtopic": "Judicial Review and Writ Jurisdiction",
       "story_segment": "seg-12",
-      "story_title": "Supreme Court and Judiciary",
-      "matched_row_id": "toc-be6ff9393a190e0d",
-      "matched_row_title": "6. Jurisdiction of Supreme Court",
+      "story_title": "",
+      "matched_row_id": "toc-22fb8c109d44f630",
+      "matched_row_title": "11.8.3. Independence of Judiciary and Judicial Review",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 156,
-          "sheet_end": 159
+          "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 40,
+          "sheet_end": 40
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "court",
-          "jurisdiction",
-          "supreme"
+          "judicial",
+          "judiciary",
+          "review"
         ],
         "shared_count": 3,
         "scope": "SATISFIED",
         "text_checked": "READ",
         "fully_covered": "SOME_UNIT_WORDS_MISSING",
         "tokens_total": 7,
-        "tokens_found_count": 6,
-        "text_match_pct": 85.7,
+        "tokens_found_count": 5,
+        "text_match_pct": 71.4,
         "tokens_found": [
           "court",
           "judicial",
           "judiciary",
-          "jurisdiction",
           "review",
           "supreme"
         ],
         "tokens_missing": [
+          "jurisdiction",
           "writ"
         ]
       },
-      "status": "COVERED",
-      "part_conflict": false,
+      "status": "PARTIAL",
+      "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
-      "counts_as_coverage": true,
+      "counts_as_coverage": false,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "story_segment_source": "syllabus_topic_title"
     },
     {
       "unit_id": "t-13-s4",
@@ -3289,10 +3375,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-13-s5",
@@ -3336,6 +3424,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -3382,10 +3471,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-14-s1",
@@ -3429,10 +3520,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-14-s2",
@@ -3476,10 +3569,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-14-s3",
@@ -3524,10 +3619,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-14-s4",
@@ -3573,10 +3670,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-14-s5",
@@ -3623,10 +3722,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-14-s6",
@@ -3672,10 +3773,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-15-s1",
@@ -3715,10 +3818,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-15-s2",
@@ -3761,6 +3866,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3805,6 +3911,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3852,6 +3959,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3864,47 +3972,46 @@
       "topic": "Emergency Provisions",
       "subtopic": "Effect of Emergency on Fundamental Rights",
       "story_segment": "seg-14",
-      "story_title": "",
-      "matched_row_id": "toc-1561b6d24ba63536",
-      "matched_row_title": "11.9.1. Suspension of Fundamental Rights During Emergency",
+      "story_title": "Emergency Provisions",
+      "matched_row_id": "toc-f88372176d15e5a3",
+      "matched_row_title": "5. Criticisms of Emergency Provisions",
       "evidence": [
         {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 21,
-          "sheet_end": 26
+          "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 12,
+          "sheet_end": 12
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "emergency",
-          "fundamental",
-          "rights"
+          "provisions"
         ],
-        "shared_count": 3,
+        "shared_count": 2,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 5,
-        "tokens_found_count": 4,
-        "text_match_pct": 80.0,
+        "tokens_found_count": 5,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "effect",
           "emergency",
           "fundamental",
+          "provisions",
           "rights"
         ],
-        "tokens_missing": [
-          "provisions"
-        ]
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-16-s1",
@@ -3949,6 +4056,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -3997,6 +4105,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -4045,10 +4154,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-16-s4",
@@ -4093,6 +4204,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -4141,6 +4253,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -4189,6 +4302,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -4234,6 +4348,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -4284,10 +4399,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-17-s3",
@@ -4333,10 +4450,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-17-s4",
@@ -4378,6 +4497,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4423,6 +4543,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -4473,10 +4594,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-18-s1",
@@ -4520,6 +4643,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4532,22 +4656,22 @@
       "topic": "Elections and Political Parties",
       "subtopic": "Electoral Reforms and Representation of the People Acts",
       "story_segment": "seg-17",
-      "story_title": "Elections and Political Parties",
-      "matched_row_id": "toc-47a979726de28375",
-      "matched_row_title": "7. Other important issues related to Elections and Electoral Reforms in India",
+      "story_title": "",
+      "matched_row_id": "toc-7c6800e96cf95bf7",
+      "matched_row_title": "7.5.1. Funding to Political Parties & Electoral Bonds",
       "evidence": [
         {
           "book_id": "323729517b34af4a17a8794d",
-          "sheet_start": 67,
-          "sheet_end": 74
+          "sheet_start": 70,
+          "sheet_end": 70
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "elections",
           "electoral",
-          "reforms"
+          "parties",
+          "political"
         ],
         "shared_count": 3,
         "scope": "SATISFIED",
@@ -4570,10 +4694,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
-      "verdict_reason": "every unit word found in the linked sheets"
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "syllabus_topic_title"
     },
     {
       "unit_id": "t-18-s3",
@@ -4618,10 +4744,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-18-s4",
@@ -4664,10 +4792,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-18-s5",
@@ -4711,6 +4841,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "MATCHED",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4760,6 +4891,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -4809,10 +4941,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-19-s2",
@@ -4856,10 +4990,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-19-s3",
@@ -4906,6 +5042,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -4956,10 +5093,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-19-s5",
@@ -5006,10 +5145,12 @@
       },
       "status": "COVERED",
       "part_conflict": false,
+      "part_check": "ROW_HAS_NO_PART",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets"
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-20-s1",
@@ -5052,6 +5193,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -5099,6 +5241,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -5148,6 +5291,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -5195,6 +5339,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -5244,6 +5389,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -5292,6 +5438,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": true,
+      "part_check": "CONFLICT",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -5301,17 +5448,19 @@
   ],
   "totals": {
     "units": 112,
-    "covered_real": 53,
-    "partial": 59,
+    "covered_real": 55,
+    "partial": 57,
     "gap": 0,
-    "topic_coverage_pct": 47.3,
+    "topic_coverage_pct": 49.1,
     "fiction_segments": 1,
     "segments": 20,
+    "part_conflict_units": 53,
+    "part_unchecked_units": 40,
     "link_scope_refused": 0,
     "link_locator_missing": 0,
     "text_checked_units": 112,
     "text_unavailable_units": 0,
-    "word_complete_units": 31,
+    "word_complete_units": 29,
     "word_absent_units": 0
   },
   "link_audit": {
@@ -5321,8 +5470,8 @@
   },
   "story": {
     "units": 112,
-    "full": 19,
-    "partly": 93,
+    "full": 18,
+    "partly": 94,
     "none": 0,
     "segments": 20,
     "unplaced_units": 2,
@@ -5341,6 +5490,12 @@
         "verdict": "PARTLY",
         "reason": "no story segment holds the chapter this unit links to"
       }
-    ]
+    ],
+    "placed_by": {
+      "syllabus_topic_title": 70,
+      "sheet_range": 2,
+      "matched_row_children": 38,
+      "unexplained": 0
+    }
   }
 }

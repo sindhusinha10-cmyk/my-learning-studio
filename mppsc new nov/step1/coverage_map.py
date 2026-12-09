@@ -34,6 +34,19 @@ STATUS_PARTIAL = 'PARTIAL'
 STATUS_GAP = 'GAP'
 # A row whose heading could not be separated from a twin refuses credit (A-004).
 STATUS_AMBIGUOUS = 'AMBIGUOUS_HEADING'
+# A row whose only sighting is too far from its computed sheet refuses credit too:
+# an unconfirmed locator is not evidence of where the chapter is.
+STATUS_UNCONFIRMED = 'UNCONFIRMED_LOCATOR'
+REFUSED_STATUSES = (STATUS_AMBIGUOUS, STATUS_UNCONFIRMED)
+
+# How the syllabus part check ended for one unit. The check compares the part the
+# unit belongs to against the part the linked row sits under. A row with no parent
+# heading has no part to compare, so the check does not run and says so, instead of
+# quietly borrowing the chapter title as if it were a part.
+PART_MATCHED = 'MATCHED'
+PART_CONFLICT = 'CONFLICT'
+PART_NO_ROW_PART = 'ROW_HAS_NO_PART'
+PART_NO_UNIT_PART = 'UNIT_HAS_NO_PART'
 
 PROVENANCE_REAL = 'REAL'
 PROVENANCE_FICTIONAL = 'FICTIONAL'
@@ -70,6 +83,9 @@ PARTIAL_MIN_SCORE = 1
 # Filled by the most recent map_units call so a caller can report work it asked
 # for that could not be placed. Always reset at the start of every call.
 last_unplaced_overrides = []
+# Status and title of the syllabus tree the last collect_units call loaded, so the
+# written report can say what the percentage is a percentage of.
+last_syllabus_meta = {}
 # The segments of the most recent map_units call, kept so write_coverage can name
 # the fictional segments without widening the pinned coverage.json shape.
 last_segments = []
@@ -156,9 +172,16 @@ def _segment_for_gap(unit_id, tokens, segments):
 
 
 def _first_override_row(patterns, rows):
-    """First row in toc_rows order that an override names and that has evidence."""
+    """First row in toc_rows order that an override names and that has evidence.
+
+    An override is a human placement, not a licence to skip the refusal rules: a
+    row whose heading is ambiguous, or whose only sighting was too far away, is
+    skipped here exactly as the scored path skips it.
+    """
     for row in rows:
         if not _row_source_map(row):
+            continue
+        if str(row.get('status') or '') in REFUSED_STATUSES:
             continue
         for pattern in patterns:
             if _override_matches(pattern, row):
@@ -178,8 +201,9 @@ def _natural_row(tokens, prepared):
     for row, row_tokens, source_map in prepared:
         if not source_map:
             continue
-        if str(row.get('status') or '') == STATUS_AMBIGUOUS:
-            # A heading the section path cannot tell apart from a twin names no
+        if str(row.get('status') or '') in REFUSED_STATUSES:
+            # A heading the section path cannot tell apart from a twin, or whose
+            # only sighting was far from the computed sheet, names no confirmed
             # chapter, so it evidences nothing.
             continue
         if not topic_spine.scope_satisfied(tokens, row_tokens):
@@ -261,8 +285,26 @@ def normalise_toc_rows(rows):
     return prepared
 
 
+def part_labels(tree):
+    """Unit id to the title of the part it belongs to, for one loaded tree."""
+    part_of = {}
+    if not isinstance(tree, dict):
+        return part_of
+    for part in tree.get('parts') or []:
+        title = ' '.join(str(part.get('title') or '').split())
+        for topic in part.get('topics') or []:
+            topic_id = str(topic.get('id') or '').strip()
+            if topic_id:
+                part_of.setdefault(topic_id, title)
+            for subtopic in topic.get('subtopics') or []:
+                unit_id = str(subtopic.get('id') or '').strip()
+                if unit_id:
+                    part_of[unit_id] = title
+    return part_of
+
+
 def map_units(units, toc_rows, segments=None, overrides=None, subject='',
-              syllabus_file=''):
+              syllabus_file='', part_rule=True):
     """Join syllabus units to Step 1 rows and return the coverage record.
 
     units: syllabus units from step1/syllabus.py iter_units, each with unit_id,
@@ -316,16 +358,29 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
                 matched = None
 
         # A unit whose syllabus part names a different scope than the row's own
-        # part or chapter path does not count as COVERED. The link stays visible
-        # as PARTIAL, so the Owner sees what was credited and what was not.
+        # part does not count as COVERED. The link stays visible as PARTIAL, so
+        # the Owner sees what was credited and what was not. The comparison uses
+        # the row's part only: a top-level chapter has no parent part, and using
+        # its own title as a part would pretend the check had run.
         part_conflict = False
-        if matched is not None and status == STATUS_COVERED:
+        part_check = PART_NO_UNIT_PART
+        if not part_rule:
+            # The comparison is turned off for one measurement on purpose, so the
+            # report can show what the rule itself costs. The row says so.
+            part_check = 'RULE_OFF'
+        elif matched is not None and status == STATUS_COVERED:
             part_tokens = topic_spine.specific_tokens(unit.get('part'))
-            path_tokens = topic_spine.specific_tokens(
-                matched.get('part_title') or matched.get('chapter_title') or '')
-            if part_tokens and path_tokens and not (part_tokens & path_tokens):
+            path_tokens = topic_spine.specific_tokens(matched.get('part_title'))
+            if not part_tokens:
+                part_check = PART_NO_UNIT_PART
+            elif not path_tokens:
+                part_check = PART_NO_ROW_PART
+            elif not (part_tokens & path_tokens):
                 part_conflict = True
+                part_check = PART_CONFLICT
                 status = STATUS_PARTIAL
+            else:
+                part_check = PART_MATCHED
 
         evidence = _row_source_map(matched) if matched is not None else []
         if not evidence:
@@ -362,6 +417,7 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
             link=_link_info(tokens, matched, evidence, tokens_by_row),
             status=status,
             part_conflict=part_conflict,
+            part_check=part_check,
             provenance=provenance,
             counts_as_coverage=bool(status == STATUS_COVERED
                                     and provenance == PROVENANCE_REAL
@@ -372,7 +428,9 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
     return dict(
         schema=SCHEMA_VERSION,
         subject=_clean(subject, 80),
-        syllabus=dict(file=str(syllabus_file or ''), units=len(units)),
+        syllabus=dict(file=str(syllabus_file or ''), units=len(units),
+                      status=str(last_syllabus_meta.get('status') or ''),
+                      title=_clean(last_syllabus_meta.get('title'))),
         rows=rows,
         totals=compute_totals(rows, segments),
     )
@@ -420,6 +478,12 @@ def compute_totals(rows, segments=None):
         topic_coverage_pct=round(100.0 * covered_real / units, 1) if units else 0.0,
         fiction_segments=fiction_segments,
         segments=len(segments),
+        # How many units escaped the part check because the linked row printed no
+        # parent part. This is visible on purpose: a check that did not run is not
+        # a check that passed.
+        part_conflict_units=sum(1 for row in rows if row.get('part_conflict')),
+        part_unchecked_units=sum(1 for row in rows
+                                 if row.get('part_check') == PART_NO_ROW_PART),
     )
     totals.update(link_totals(rows))
     return totals
@@ -525,12 +589,32 @@ def _render_link_section(rows, totals):
     return lines
 
 
+def _syllabus_caveat(coverage):
+    """Plain words on what the percentage measures, printed next to the number.
+
+    The tree is authored in this project. A reader who quotes the percentage must
+    see in the same place that it is not a percentage of the official MPPSC
+    syllabus, or a later quote will call it one.
+    """
+    syllabus = coverage.get('syllabus') if isinstance(coverage.get('syllabus'), dict) else {}
+    status = str(syllabus.get('status') or '')
+    title = _clean(syllabus.get('title')) or 'this project\'s own syllabus tree'
+    file_name = str(syllabus.get('file') or 'the subject syllabus file')
+    text = ('What this percentage measures: coverage of %s (%s, status %s). It is a tree '
+            'authored in this project and it is NOT the official MPPSC syllabus. Do not '
+            'quote it as official syllabus coverage.'
+            % (title, file_name, status or 'no status recorded'))
+    return text
+
+
 def _render_markdown(coverage, segments):
     totals = coverage.get('totals') or {}
     lines = ['# Step 1 syllabus coverage: %s' % (_clean(coverage.get('subject')) or 'subject'),
              '',
              'The coverage percentage counts only rows carrying REAL evidence; '
              'a partial row or a fictional segment never raises it.',
+             '',
+             _syllabus_caveat(coverage),
              '',
              'units: %s' % totals.get('units', 0),
              'covered_real: %s' % totals.get('covered_real', 0),
@@ -616,19 +700,11 @@ def collect_units(subject):
         return [], ''
     tree = module.load_syllabus(subject)
     units = list(module.iter_units(tree))
-    part_of = {}
-    for part in tree.get('parts') or []:
-        title = ' '.join(str(part.get('title') or '').split())
-        for topic in part.get('topics') or []:
-            topic_id = str(topic.get('id') or '').strip()
-            if topic_id:
-                part_of.setdefault(topic_id, title)
-            for subtopic in topic.get('subtopics') or []:
-                unit_id = str(subtopic.get('id') or '').strip()
-                if unit_id:
-                    part_of[unit_id] = title
+    part_of = part_labels(tree)
     for unit in units:
         unit['part'] = part_of.get(str(unit.get('unit_id') or ''), '')
+    global last_syllabus_meta
+    last_syllabus_meta = syllabus_meta(tree)
     return units, _syllabus_file(module, subject, tree)
 
 
@@ -652,3 +728,11 @@ def _syllabus_file(module, subject, tree):
         return 'step1/' + resolved.relative_to(module_dir).as_posix()
     except (OSError, ValueError):
         return ''
+
+
+def syllabus_meta(tree):
+    """Status and title of a loaded tree, for the report and the coverage record."""
+    if not isinstance(tree, dict):
+        return {}
+    return dict(status=' '.join(str(tree.get('status') or '').split()),
+                title=' '.join(str(tree.get('title') or '').split()))

@@ -4,6 +4,12 @@ Subject: polity. Run date: 2026-12-09. Agent: freebuff. Delivery: QODER-DISPATCH
 
 Status: repair built and re-measured. No gate was accepted. `accept_toc` stays PENDING_M4_REVIEW.
 
+SUPERSEDED IN PART, same day: the page-ledger fact in section "Blocking facts" is wrong (the ledger
+files exist and 32 of them hold an empty list), the part rule gained two corrections, and the numbers
+in this report were re-measured at 55 of 112 (49.1 percent). Read
+`LEDGER-AND-LABEL-2026-12-09.md` for the current numbers. This file is kept as the record of the
+first pass.
+
 ## What changed
 
 1. `step1/section_path.py` (new). Every TOC row now carries `part_title`, `chapter_title`,

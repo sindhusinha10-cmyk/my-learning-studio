@@ -126,20 +126,58 @@ Measured on the rebuilt polity artifacts, 2026-12-09:
 Polity now fails G-COV-1 at 47.3 percent against the 90 percent floor. The number fell because the
 repair refused credit, which is the expected direction.
 
-Two data facts, disclosed rather than worked around: 32 of the 41 polity books have no `pages.json`
-ledger on this host any more, because `runtime/step0/runs/` is gone; and the repository has no book
-quarantine mechanism, only `tools/apply_quarantine_guard.py` for retired legacy scripts, so none was
-invented. `tools/pipeline_state.py record` refused a FAIL verdict because the subject holds a
-recorded PASS awaiting the Owner; no reset was performed.
+Two data facts, disclosed rather than worked around: the repository has no book quarantine mechanism,
+only `tools/apply_quarantine_guard.py` for retired legacy scripts, so none was invented; and
+`tools/pipeline_state.py record` refused a FAIL verdict because the subject holds a recorded PASS
+awaiting the Owner, so no reset was performed.
+
+**Second pass, same day, after qoder's review**
+
+The first pass said 32 of 41 polity books had lost `pages.json` because `runtime/step0/runs/` is gone.
+That was half right. The files exist for 40 of 41 books, and 32 of them hold an empty list, so the
+count of file presence and the count of pages differ. Three changes followed:
+
+- `tools/run_step1_subject.py` counts pages in a ledger, not the file. `tools/rebuild_page_ledgers.py`
+  (new) rebuilds a ledger from the source PDF with pypdf into
+  `runtime/step1/<subject>/rebuilt_ledgers/`, never over Step 0 evidence. `step1/toc_extractor.py`
+  falls back to the inline sheet markers for a page count when a ledger holds no pages, and says so.
+  Result: usable ledgers 9 of 41 before, 41 of 41 after; 12,629 pages; 5,008 printed labels; rebuilt
+  page counts equal the markdown marker count for 41 of 41 books. The ambiguous count stayed 684,
+  because 492 of those rows sit in books that always had a usable ledger.
+- Two credit holes found in review are closed: an override can no longer credit an ambiguous row, and
+  a row whose only sighting is more than 5 sheets away now carries `UNCONFIRMED_LOCATOR` and refuses
+  credit (683 rows). The part rule no longer borrows the chapter title as a part: a row with no parent
+  part records `part_check` `ROW_HAS_NO_PART` and is counted in `part_unchecked_units`.
+- The two honesty defects in our own output are fixed: every row now carries a `chapter_title`
+  (4,231 of 4,231, was 3,023), and every unit placed in a story segment names its placement route
+  (110 of 110, was 75 of 110).
+- `coverage.md` now prints, under the percentage, that the tree measured is authored in this project
+  and is not the official MPPSC syllabus. `coverage.json` carries the same fact in `syllabus.status`.
+- `tools/explain_ambiguous_rows.py` (new) explains all 684 ambiguous rows: 491 one title printed on
+  several sheets, 146 OCR debris, 47 repeated title and path. None is resolvable by a stricter rule.
+- `tools/compare_syllabus_labels.py` (new) measures the same 4,231 rows against two trees with the
+  part rule on and off: authored tree 55 of 112 (49.1%) with the rule, 108 of 112 (96.4%) without;
+  printed-headings draft tree 7 of 28 (25.0%) with the rule, 14 of 28 (50.0%) without. The whole fall
+  from 96.4 to 49.1 is the part rule. `step1/syllabus/polity_official_draft.json` (new) is the draft
+  cut from the printed PDF, still PENDING_OWNER_CONFIRMATION, beside the authored tree.
+- Modern-history and economy got locators only (`--locators-only`), which writes `locators.json` and
+  changes no coverage artifact: 2,326 rows for modern-history, 1,619 for economy, every row with a
+  chapter path, 285 and 160 ambiguous. Their coverage numbers are deliberately not re-measured.
+
+Report: `work/subjects/polity/reports/step1/LEDGER-AND-LABEL-2026-12-09.md`.
+No gate was accepted and no verdict was downgraded in either pass.
 
 **Verification**
 
 - `"mppsc new nov/step0/.venv/Scripts/python.exe" -m pytest "mppsc new nov/step1/tests" -q`:
-  338 passed, 2 skipped. New cases in `step1/tests/test_section_path.py` cover the section path
-  chain, an observed heading beating a computed offset, a far heading never moving a row,
-  `AMBIGUOUS_HEADING` refusing credit, and a contradicted syllabus part not counting as coverage.
-- `tools/run_step1_subject.py --subject polity`: exit 0, 41 books, 4231 rows, 112 units, 53 covered,
-  47.3 percent, G-COV-1 fails, all other story gates pass.
+  341 passed, 2 skipped after the second pass. New cases in `step1/tests/test_section_path.py` cover
+  the section path chain, an observed heading beating a computed offset, a far heading never moving a
+  row, `AMBIGUOUS_HEADING` refusing credit, an `UNCONFIRMED_LOCATOR` refusing credit, an override not
+  crediting an ambiguous row, the part rule not borrowing the chapter title, and a contradicted
+  syllabus part not counting as coverage. `step1/tests/test_story_coverage.py` covers the placement
+  route on every placed unit.
+- `tools/run_step1_subject.py --subject polity`: exit 0, 41 books, 4231 rows, 112 units, 55 covered,
+  49.1 percent, G-COV-1 fails, all other story gates pass.
 - Dash scan of every authored file: zero U+2013 and zero U+2014.
 - NOT_RUN: the Step 1 screen was not opened, so the story and coverage join is unverified on screen.
   Modern-history and economy were not rebuilt in this pass.

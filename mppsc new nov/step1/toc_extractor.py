@@ -430,6 +430,18 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
     pages, pages_total = _page_ledger(pages_payload)
     ledger_present = pages_total > 0 or bool(pages)
     items, markers = _parse_markdown(text, pages)
+    # A ledger file can exist and hold zero pages: work/subjects keeps such an
+    # empty placeholder for books whose extraction never wrote a ledger. The
+    # inline sheet markers are then the only page evidence in the file, so the
+    # page count comes from them and the note below says so. No page number is
+    # invented, and the missing ledger stays a blocker.
+    pages_from_markers = False
+    if not ledger_present and markers:
+        pages_total = max(markers)
+        pages = {page: dict(page=page, printed_label=None, native_chars=None,
+                            route='sheet_marker', flags=['PAGE_COUNT_FROM_SHEET_MARKERS'])
+                 for page in range(1, pages_total + 1)}
+        pages_from_markers = True
     # The Step 0 markdown writer opens every book.md with an unmarked wrapper
     # heading that merely repeats the file title before the first '## PDF sheet'
     # marker. It is document framing, not a chapter: keeping it turns the book
@@ -656,6 +668,10 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
                      + ' (structural labels, book credits, prose fragments or over long text)')
     notes.append('printed page labels observed: ' + str(labelled) + ' of ' + str(len(toc))
                  + ' rows; the rest are left null because no printed label was observable')
+    if pages_from_markers:
+        notes.append('page count taken from the inline sheet markers (' + str(pages_total)
+                     + ' sheets); the page ledger is empty or missing, so no printed label,'
+                     ' route or OCR record comes from a ledger')
     notes.append('section paths: ' + str(section_report['rows']) + ' rows carry a path; '
                  'locator observed at a body heading: ' + str(section_report['observed'])
                  + '; sheet adopted from an observed heading: ' + str(section_report['adopted'])

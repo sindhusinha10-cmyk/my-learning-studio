@@ -75,12 +75,27 @@ def test_children_are_translated_from_node_ids_to_row_ids(tmp_path):
     covered = [r for r in coverage['rows'] if r['status'] == 'COVERED']
     assert covered
     assert covered[0]['story_segment'] == 'seg-1'
+    # Every placed unit says how it was placed. A unit whose chapter is a direct
+    # child of the segment is placed by that link, and says so.
+    assert covered[0]['story_segment_source'] == 'matched_row_children'
+    assert result_source_ok(tmp_path) == 0
     assert covered[0]['evidence'] == [dict(book_id='book-p', sheet_start=10, sheet_end=30)]
     # One run audits the link as well: this fixture book is not in the real book_md
     # directory, so the honest answer is that the text could not be read, not silence.
     assert covered[0]['link']['text_checked'] == 'NO_MD_FILE'
     assert covered[0]['link']['fully_covered'] == 'NOT_MEASURED'
     assert coverage['totals']['text_checked_units'] == 0
+
+
+def result_source_ok(tmp_path):
+    """Number of placed units that name no placement route."""
+    story = json.loads((tmp_path / 'story.json').read_text(encoding='utf-8'))
+    unexplained = 0
+    for segment in story.get('coverage_by_segment') or []:
+        for unit in segment.get('units') or []:
+            if not unit.get('placed_by'):
+                unexplained += 1
+    return unexplained
 
 
 def test_unknown_subject_without_units_reports_unmeasured(tmp_path):

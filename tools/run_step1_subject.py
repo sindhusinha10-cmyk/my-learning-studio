@@ -39,12 +39,45 @@ def _first_existing(candidates):
     return None
 
 
-def _book_paths(book):
-    """The compiled book directory first, because it holds both files.
+def _ledger_pages(path):
+    """Pages in one ledger file, or 0 when it is missing, unreadable or empty.
 
-    `runtime/step2/books/<book_id>/` is where the Step 0 extraction keeps the
-    markdown and the page ledger together. Without the ledger every row loses its
-    page count, so it must be found before anything else is tried.
+    A file that exists but holds an empty list is not a ledger. Counting the file
+    instead of its pages once hid this: 32 polity books carry a `pages.json` that
+    is `[]`, and the earlier report read their presence as evidence.
+    """
+    payload = _read(path) if path else None
+    if isinstance(payload, list):
+        return len(payload)
+    if isinstance(payload, dict):
+        pages = payload.get('pages')
+        if isinstance(pages, list) and pages:
+            return len(pages)
+        try:
+            return int(payload.get('page_count') or 0)
+        except (TypeError, ValueError):
+            return 0
+    return 0
+
+
+def _usable_ledger(candidates):
+    """First candidate path that holds at least one page, with its page count."""
+    for candidate in candidates:
+        if candidate and Path(candidate).is_file():
+            count = _ledger_pages(candidate)
+            if count:
+                return Path(candidate), count
+    return None, 0
+
+
+def _book_paths(book, subject=''):
+    """The markdown and a ledger that actually holds pages, for one book.
+
+    `runtime/step2/books/<book_id>/` is where the Step 0 extraction keeps both
+    files. `work/subjects/<subject>/books/<book_id>/` keeps a copy, but for many
+    books that copy is an empty placeholder, so a candidate counts only when it
+    holds at least one page. A rebuilt ledger under
+    `runtime/step1/<subject>/rebuilt_ledgers/` comes last.
     """
     book_id = str(book.get('book_id') or '')
     md_rel = str(book.get('md_rel') or '')
@@ -55,12 +88,16 @@ def _book_paths(book):
         PROJECT / md_rel,
         NOV / md_rel,
     ])
-    pages = _first_existing([compiled / 'pages.json'])
-    if pages is None and md is not None:
-        pages = _first_existing([md.with_name('pages.json')])
-    if pages is None:
-        found = sorted(NOV.glob('runtime/step0/runs/*/%s/pages.json' % book_id))
-        pages = found[-1] if found else None
+    candidates = [compiled / 'pages.json']
+    if md is not None:
+        candidates.append(md.with_name('pages.json'))
+    if subject:
+        candidates.extend(sorted((PROJECT / 'work' / 'subjects').glob(
+            '*/books/%s/pages.json' % book_id)))
+        candidates.append(NOV / 'runtime' / 'step1' / subject / 'rebuilt_ledgers' /
+                          ('%s.pages.json' % book_id))
+    candidates.extend(sorted(NOV.glob('runtime/step0/runs/*/%s/pages.json' % book_id)))
+    pages, _ = _usable_ledger(candidates)
     return md, pages
 
 
@@ -81,6 +118,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='Rebuild one subject Step 1 artifacts.')
     parser.add_argument('--subject', required=True)
     parser.add_argument('--nov', default=str(NOV))
+    parser.add_argument('--locators-only', action='store_true',
+                        help='write section paths and locator evidence only; no coverage number')
+    parser.add_argument('--ledgers-only', action='store_true',
+                        help='report which books have a usable page ledger and stop')
     args = parser.parse_args(argv)
 
     nov = Path(args.nov)
@@ -100,11 +141,16 @@ def main(argv=None):
 
     specs = []
     missing = []
+    ledgers = []
     for book in books:
-        md, pages = _book_paths(book)
+        md, pages = _book_paths(book, args.subject)
         if md is None:
             missing.append(str(book.get('book_id') or ''))
             continue
+        ledgers.append(dict(book_id=str(book.get('book_id') or ''),
+                            ledger=str(pages.relative_to(PROJECT)) if pages is not None
+                            and pages.is_relative_to(PROJECT) else (str(pages) if pages else ''),
+                            pages=_ledger_pages(pages) if pages is not None else 0))
         specs.append(dict(book_id=str(book.get('book_id') or ''),
                           title=str(book.get('title') or ''),
                           md_path=str(md),
@@ -112,10 +158,62 @@ def main(argv=None):
                           md_rel=str(md.relative_to(PROJECT)) if md.is_relative_to(PROJECT) else str(md),
                           relative_path=str(book.get('relative_path') or '')))
 
+    if args.ledgers_only:
+        with_ledger = [item for item in ledgers if item['pages']]
+        print(json.dumps(dict(subject=args.subject, books=len(ledgers),
+                              with_usable_ledger=len(with_ledger),
+                              without_usable_ledger=[item['book_id'] for item in ledgers
+                                                     if not item['pages']],
+                              ledgers=ledgers), indent=2))
+        return 0
+
     generated_at = current.get('generated_at')
     toc = toc_extractor.build_toc(specs, generated_at=generated_at)
     for entry in toc.get('books') or []:
         entry.setdefault('md_status', 'COMPLETED')
+
+    if args.locators_only:
+        rows = [dict(book_id=row.get('book_id'), id=row.get('id'), title=row.get('title'),
+                     level=row.get('level'), sheet_start=row.get('sheet_start'),
+                     sheet_end=row.get('sheet_end'), status=row.get('status'),
+                     part_title=row.get('part_title'), chapter_title=row.get('chapter_title'),
+                     section_path=row.get('section_path'),
+                     location_method=row.get('location_method'),
+                     locator_evidence=row.get('locator_evidence'))
+                for row in toc.get('toc') or []]
+        payload = dict(schema='step1.locators.v1', subject=args.subject,
+                       generated_at=toc.get('generated_at'), rows=rows,
+                       books=[dict(book_id=book.get('book_id'), title=book.get('title'),
+                                   pages_total=book.get('pages_total'),
+                                   sheets_mapped=book.get('sheets_mapped'),
+                                   section_path=book.get('section_path'),
+                                   blockers=book.get('blockers'))
+                              for book in toc.get('books') or []],
+                       totals=dict(rows=len(rows),
+                                   with_part=sum(1 for row in rows if row.get('part_title')),
+                                   with_chapter=sum(1 for row in rows
+                                                    if row.get('chapter_title')),
+                                   ambiguous=sum(1 for row in rows
+                                                 if row.get('status') == 'AMBIGUOUS_HEADING'),
+                                   unconfirmed=sum(1 for row in rows
+                                                   if row.get('status') == 'UNCONFIRMED_LOCATOR'),
+                                   observed=sum(1 for row in rows
+                                                if (row.get('locator_evidence') or {}).get('kind')
+                                                == 'observed_body_heading'),
+                                   contents=sum(1 for row in rows
+                                                if (row.get('locator_evidence') or {}).get('kind')
+                                                == 'contents_offset')))
+        target = root / 'locators.json'
+        target.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n',
+                          encoding='utf-8')
+        print(json.dumps(dict(subject=args.subject, books=len(payload['books']),
+                              rows=payload['totals']['rows'],
+                              books_without_usable_ledger=sum(1 for item in ledgers
+                                                              if not item['pages']),
+                              totals=payload['totals'], written=str(target)),
+                         indent=2))
+        return 0
+
     toc_path = root / 'toc.json'
     toc_path.write_text(json.dumps(toc, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
@@ -145,6 +243,16 @@ def main(argv=None):
     print(json.dumps(dict(subject=args.subject,
                           books_in_toc=len(toc.get('books') or []),
                           books_unreadable=missing,
+                          books_without_usable_ledger=sum(1 for item in ledgers
+                                                          if not item['pages']),
+                          ambiguous_rows=sum(1 for row in toc.get('toc') or []
+                                             if row.get('status') == 'AMBIGUOUS_HEADING'),
+                          unconfirmed_rows=sum(1 for row in toc.get('toc') or []
+                                               if row.get('status') == 'UNCONFIRMED_LOCATOR'),
+                          rows_with_part=sum(1 for row in toc.get('toc') or []
+                                             if row.get('part_title')),
+                          rows_with_chapter=sum(1 for row in toc.get('toc') or []
+                                                if row.get('chapter_title')),
                           toc_rows=len(toc.get('toc') or []),
                           skeleton_nodes=len(skeleton.get('nodes') or []),
                           units=totals.get('units'),

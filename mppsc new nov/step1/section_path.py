@@ -16,6 +16,10 @@ sheet:
   AMBIGUOUS_HEADING      the same title was found at more than one place and the
                          section path cannot separate them, so the row refuses
                          coverage credit. Refusing is the honest outcome here.
+  UNCONFIRMED_LOCATOR    the title was seen once, but too far from the computed
+                         sheet to adopt. The sighting is kept as evidence, the
+                         computed sheet stays, and the row refuses coverage
+                         credit: a locator nobody could confirm is not paid for.
 
 An observed heading always outranks a computed offset: a row whose only body
 heading sits on a different sheet adopts that sheet, and the previous computed
@@ -29,6 +33,7 @@ import re
 OBSERVED = 'observed_body_heading'
 CONTENTS = 'contents_offset'
 AMBIGUOUS = 'AMBIGUOUS_HEADING'
+UNCONFIRMED = 'UNCONFIRMED_LOCATOR'
 UNLOCATED = 'unlocated'
 FULL_VOLUME = 'full_volume_binding'
 
@@ -121,7 +126,13 @@ def _sheet(value):
 
 
 def _ancestry(rows):
-    """Fill part_title, chapter_title and section_path from the row levels."""
+    """Fill part_title, chapter_title and section_path from the row levels.
+
+    A row with no parent heading is its own chapter: that is a definition, not a
+    claim about the book. Its part stays empty because the book printed no parent
+    heading, and the empty string says exactly that. Before, such a row carried
+    no chapter title either, so nothing explained its path.
+    """
     stack = []
     for row in rows:
         try:
@@ -131,10 +142,11 @@ def _ancestry(rows):
         while stack and stack[-1][0] >= level:
             stack.pop()
         parents = [title for _, title in stack]
+        title = str(row.get('title') or '')
         row['part_title'] = parents[0] if parents else ''
-        row['chapter_title'] = parents[-1] if parents else ''
-        row['section_path'] = ' > '.join(parents + [str(row.get('title') or '')])
-        stack.append((level, str(row.get('title') or '')))
+        row['chapter_title'] = parents[-1] if parents else title
+        row['section_path'] = ' > '.join(parents + [title])
+        stack.append((level, title))
 
 
 def _mark_duplicate_paths(rows):
@@ -192,8 +204,8 @@ def annotate(rows, text='', pages_total=None):
     Returns a small report of what changed, for the caller to disclose.
     """
     rows = [row for row in rows or [] if isinstance(row, dict)]
-    report = dict(rows=len(rows), observed=0, adopted=0, elsewhere=0, ambiguous=0,
-                  contents=0, unlocated=0, reranged=0)
+    report = dict(rows=len(rows), observed=0, adopted=0, elsewhere=0, unconfirmed=0,
+                  ambiguous=0, contents=0, unlocated=0, reranged=0)
     if not rows:
         return report
     index = observations(text)
@@ -227,12 +239,18 @@ def annotate(rows, text='', pages_total=None):
             continue
         if len(hits) == 1 and hits[0].get('sheet') is not None:
             # Seen once, but too far from the computed place to move the row. The
-            # sighting is recorded so a reviewer can judge it.
+            # sighting is recorded so a reviewer can judge it, and the row refuses
+            # coverage credit: the computed sheet was never confirmed.
             hit = hits[0]
             row['locator_evidence'] = dict(kind='heading_seen_elsewhere', heading_text=hit['text'],
                                            line=hit['line'], sheet=sheet,
                                            seen_sheet=hit['sheet'], matched_by=matched_by)
+            row['status'] = UNCONFIRMED
+            row['ambiguous_reason'] = ('the only sighting of this heading is on sheet %s, more than '
+                                       '%d sheets from the computed sheet %s'
+                                       % (hit['sheet'], ADOPT_WINDOW, sheet))
             report['elsewhere'] += 1
+            report['unconfirmed'] += 1
             continue
         if len(hits) > 1:
             sheets = sorted({hit['sheet'] for hit in hits if hit.get('sheet') is not None})
