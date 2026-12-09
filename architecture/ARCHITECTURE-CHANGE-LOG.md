@@ -55,7 +55,7 @@ gets one entry here, written when the change is decided and completed when the w
 
 - Timestamp: 2026-12-09T09:21:06+00:00
 - Area: pipeline step 2
-- Status: DECIDED
+- Status: DONE
 
 **What the Owner said**
 
@@ -76,16 +76,34 @@ Owner also said that right now "we dont have the detail of the thing which is th
 
 **What the agent did**
 
-in progress
+Part 2a exists as `mppsc new nov/step2/link_stage.py`. It reads the Step 1 TOC, skeleton and
+coverage for one subject and writes `runtime/step2/<subject>/link.json` with schema
+`step2.link.v1`. Every TOC row becomes one link record: row id, title, book id, book title,
+sheet start and end, every locator, the coverage unit ids that point at the row, and a
+status of LINKED or UNLINKED. A row with no book id or no sheet pair is written as UNLINKED
+and counted, never dropped.
+
+The gate is Owner acceptance. While the Step 1 TOC is not accepted the module raises
+`LinkGateError` and writes no file. The command line form prints the reason and exits 2.
+The record carries sha256 of the Step 1 toc, skeleton and coverage files, so a later stage
+can tell if the link was built from the artifacts it names.
+
+No prose, claim, placement or story is written by 2a. Step 2b is not built and the Step 1
+screen still calls the story a draft.
 
 **Verification**
 
-not run yet
+- `python -m pytest mppsc new nov/step2/tests/test_link_stage.py -q`: 7 passed, exit 0.
+- Live run on the real Polity artifacts: `HELD: Step 1 TOC is not accepted (status
+  PENDING_M4_REVIEW)`, exit 2, and no `runtime/step2/polity/link.json` was written.
+- `python tools/nodash.py "mppsc new nov"`: clean, exit 0.
+- Not run: no live build of a link record, because the Owner has not accepted the Polity
+  TOC. The LINKED path is covered by fixture tests only.
 
 **Related files**
 
-- `mppsc new nov/frontend/src/views/Step1View.jsx`
-- `mppsc new nov/design/STORY-TOC-AND-COVERAGE-PLAN.md`
+- `mppsc new nov/step2/link_stage.py`
+- `mppsc new nov/step2/tests/test_link_stage.py`
 
 ---
 
@@ -93,7 +111,7 @@ not run yet
 
 - Timestamp: 2026-12-09T09:21:06+00:00
 - Area: Factory Studio Step 1 screen
-- Status: IN_PROGRESS
+- Status: DONE
 
 **What the Owner said**
 
@@ -127,14 +145,36 @@ better design" for both panes.
 
 **What the agent did**
 
-in progress
+The Step 1 screen now has two panes with plain words, and the story cards sit in a
+collapsed draft card below them.
+
+- Left pane, `The plan`: H1 part, H2 topic, H3 subtopic, built from the coverage rows. A
+  status word sits on every topic: Covered, Partly covered or Not covered. A mode switch
+  shows the real extracted book chapters as headings in the same pane.
+- Right pane, `How each topic is covered`: grouped by topic, one line per subtopic, reading
+  `Covered by: book title, chapter title, sheets start to end`. Book ids are joined to real
+  book titles from the TOC books list. A row with no source says so in words.
+- Filters read All, Partly covered, Not covered, plus a search box on topic, subtopic and
+  chapter title.
+- The three header numbers stay: covered with real source, partial, gap, plus the percent
+  of syllabus units.
+- The checklist tab and the Owner gate card hide internal ids and verdicts such as `C1-08
+  NOT_RUN` behind a `Show technical checks` switch. The default view shows the question in
+  plain words and a plain state.
+- The story segment cards moved out of the main view into a `Story draft` card that opens
+  on click and says it is a draft that Step 2b rebuilds.
+- No gate behaviour changed. Acceptance is still a click by the Owner or Kilo.
 
 **Verification**
 
-not run yet
+- `npm run build` in `mppsc new nov/frontend`: exit 0, 1947 modules, built in 4.50s, one
+  chunk size warning at 546.99 kB.
+- `python -m pytest mppsc new nov/step1/tests -q`: 318 passed, 2 skipped, exit 0.
+- `python tools/nodash.py "mppsc new nov"`: clean, exit 0.
+- Not run: the screen was not opened in a browser. The layout, the mode switch and the two
+  filters are checked by the build only.
 
 **Related files**
 
 - `mppsc new nov/frontend/src/views/Step1View.jsx`
-- `mppsc new nov/step1/service.py`
-- `mppsc new nov/step1/coverage_map.py`
+- `mppsc new nov/frontend/dist`

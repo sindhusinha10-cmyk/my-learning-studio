@@ -101,6 +101,36 @@ function CoverageStat({ label, value, color, note }) {
   );
 }
 
+function plainStatusText(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  if (!list.length) return 'Not covered';
+  const covered = list.filter((r) => String(r?.status || '').toUpperCase() === 'COVERED' && r?.counts_as_coverage !== false).length;
+  if (covered === list.length) return 'Covered';
+  if (covered > 0 || list.some((r) => String(r?.status || '').toUpperCase() === 'PARTIAL')) return 'Partly covered';
+  return 'Not covered';
+}
+
+function plainStatusClass(rows) {
+  const text = plainStatusText(rows);
+  if (text === 'Covered') return 'badge-ok';
+  if (text === 'Partly covered') return 'badge-warn';
+  return '';
+}
+
+function plainSourceLine(row, bookLabel) {
+  const evidence = Array.isArray(row?.evidence) ? row.evidence : [];
+  if (!row?.matched_row_title && evidence.length === 0) return 'Not covered by any chapter in the library.';
+  const parts = evidence.map((item) => {
+    const book = bookLabel(item?.book_id);
+    const range = item?.sheet_start === item?.sheet_end
+      ? `sheet ${item?.sheet_start ?? '?'}`
+      : `sheets ${item?.sheet_start ?? '?'} to ${item?.sheet_end ?? '?'}`;
+    return `${book}, ${row?.matched_row_title || 'unnamed chapter'}, ${range}`;
+  });
+  if (parts.length === 0) return `Covered by: ${row?.matched_row_title || 'unnamed chapter'} (no page range recorded).`;
+  return `Covered by: ${parts.join('; ')}`;
+}
+
 const STATUS_BADGE = {
   PASS: { cls: 'badge-ok', icon: CheckCircle, label: 'PASS' },
   FAIL: { cls: 'badge-error', icon: AlertTriangle, label: 'FAIL' },
@@ -207,6 +237,10 @@ export default function Step1View() {
   const [activeTab, setActiveTabLocal] = useState('toc'); // 'toc' | 'blockers' | 'checklist'
   const [showOptions, setShowOptions] = useState(false);
   const [gapOnly, setGapOnly] = useState(false);
+  const [planMode, setPlanMode] = useState('syllabus');
+  const [coverageFilter, setCoverageFilter] = useState('ALL');
+  const [coverageSearch, setCoverageSearch] = useState('');
+  const [showTechnical, setShowTechnical] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -277,9 +311,76 @@ export default function Step1View() {
     coverageTotals.topic_coverage_pct,
     coverageUnitTotal > 0 ? Math.round((coveredRealCount / coverageUnitTotal) * 100) : 0,
   );
-  const shownCoverageRows = gapOnly
-    ? coverageRows.filter((r) => String(r?.status || '').toUpperCase() === 'GAP')
-    : coverageRows;
+  const shownCoverageRows = coverageRows.filter((row) => {
+    const status = String(row?.status || '').toUpperCase();
+    if (coverageFilter === 'PARTIAL') return status === 'PARTIAL';
+    if (coverageFilter === 'GAP') return status === 'GAP';
+    return true;
+  });
+
+  // Real book titles, so a coverage line names a book a reader can find.
+  const bookTitles = useMemo(() => {
+    const map = {};
+    const tocBooks = Array.isArray(data?.toc?.books) ? data.toc.books : [];
+    const list = tocBooks.length ? tocBooks : books;
+    (list || []).forEach((book) => {
+      const id = book?.book_id || book?.id;
+      if (id) map[String(id)] = String(book?.title || book?.relative_path || id);
+    });
+    return map;
+  }, [data, books]);
+  const bookLabel = (id) => bookTitles[String(id || '')] || (id ? String(id).slice(0, 10) : 'unknown book');
+
+  const segmentParts = useMemo(() => {
+    const map = {};
+    storySegments.forEach((segment) => {
+      if (segment?.id) map[String(segment.id)] = segment.part || 'Story';
+    });
+    return map;
+  }, [storySegments]);
+
+  // H1 part, H2 topic, H3 subtopic, taken from the coverage rows themselves.
+  const planParts = useMemo(() => {
+    const parts = [];
+    const byPart = new Map();
+    coverageRows.forEach((row) => {
+      const partName = segmentParts[String(row.story_segment || '')]
+        || (row.story_segment ? 'Story part' : 'Not placed in the story yet');
+      let part = byPart.get(partName);
+      if (!part) {
+        part = { name: partName, topics: new Map() };
+        byPart.set(partName, part);
+        parts.push(part);
+      }
+      const key = row.topic_id || row.topic || 'topic';
+      let topic = part.topics.get(key);
+      if (!topic) {
+        topic = { id: key, name: row.topic || 'Untitled topic', subtopics: [] };
+        part.topics.set(key, topic);
+      }
+      topic.subtopics.push(row);
+    });
+    return parts.map((part) => ({ name: part.name, topics: [...part.topics.values()] }));
+  }, [coverageRows, segmentParts]);
+
+  const coverageGroups = useMemo(() => {
+    const query = coverageSearch.trim().toLowerCase();
+    const groups = new Map();
+    shownCoverageRows.forEach((row) => {
+      const hay = `${row.topic || ''} ${row.subtopic || ''} ${row.matched_row_title || ''}`.toLowerCase();
+      if (query && !hay.includes(query)) return;
+      const key = row.topic_id || row.topic || 'topic';
+      if (!groups.has(key)) {
+        groups.set(key, { key, name: row.topic || 'Untitled topic', rows: [], covered: 0 });
+      }
+      const group = groups.get(key);
+      group.rows.push(row);
+      if (String(row.status || '').toUpperCase() === 'COVERED' && row.counts_as_coverage !== false) {
+        group.covered += 1;
+      }
+    });
+    return [...groups.values()];
+  }, [shownCoverageRows, coverageSearch]);
 
   const filteredNodes = useMemo(() => {
     const q = nodeSearch.trim().toLowerCase();
@@ -708,7 +809,7 @@ export default function Step1View() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <BookOpen size={18} style={{ color: 'var(--accent)' }} />
-            <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Story TOC and syllabus coverage</h3>
+            <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>The plan and how it is covered</h3>
           </div>
           {data && (
             <span className="badge">
@@ -750,137 +851,159 @@ export default function Step1View() {
             )}
 
             <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-              {/* Left pane: story */}
+              {/* Left pane: the plan as headings */}
               <div style={{ flex: '1 1 420px', minWidth: 300, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 10, padding: 12 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 8 }}>
-                  <div style={{ fontWeight: 600, fontSize: 13 }}>Story</div>
-                  <div className="muted" style={{ fontSize: 11 }}>{storySegments.length} in order</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+                  <div style={{ fontWeight: 600, fontSize: 13 }}>The plan</div>
+                  <div style={{ display: 'inline-flex', border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden' }}>
+                    {[
+                      { key: 'syllabus', label: 'Syllabus plan' },
+                      { key: 'chapters', label: 'Book chapters' },
+                    ].map((mode) => (
+                      <button
+                        key={mode.key}
+                        type="button"
+                        onClick={() => setPlanMode(mode.key)}
+                        style={{
+                          padding: '4px 10px',
+                          fontSize: 11,
+                          cursor: 'pointer',
+                          border: 'none',
+                          background: planMode === mode.key ? 'var(--accent)' : 'transparent',
+                          color: planMode === mode.key ? 'var(--accent-foreground)' : 'var(--muted)',
+                          fontWeight: planMode === mode.key ? 600 : 400,
+                        }}
+                      >
+                        {mode.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                {!story ? (
-                  <div className="muted" style={{ fontSize: 12 }}>No story artifact for this subject yet.</div>
-                ) : storySegments.length === 0 ? (
-                  <div className="muted" style={{ fontSize: 12 }}>Story artifact has no segments yet.</div>
-                ) : (
-                  <div style={{ display: 'grid', gap: 6, maxHeight: 560, overflow: 'auto' }}>
-                    {storySegments.map((seg, i) => {
-                      const provKey = String(seg.provenance || '').toUpperCase();
-                      const showNote = Boolean(seg.fiction_note) && (provKey === 'FICTIONAL' || provKey === 'MIXED');
-                      const childCount = Array.isArray(seg.children) ? seg.children.length : 0;
-                      return (
-                        <div
-                          key={seg.id || i}
-                          style={{
-                            padding: 10,
-                            background: 'var(--surface)',
-                            border: '1px solid var(--border)',
-                            borderRadius: 8,
-                            borderLeft: `3px solid ${provKey === 'REAL' ? 'var(--success)' : provKey === 'MIXED' ? 'var(--warn)' : 'var(--muted)'}`,
-                          }}
+                {planMode === 'syllabus' ? (
+                  planParts.length === 0 ? (
+                    <div className="muted" style={{ fontSize: 12 }}>No plan rows for this subject yet.</div>
+                  ) : (
+                    <div style={{ display: 'grid', gap: 6, maxHeight: 620, overflow: 'auto' }}>
+                      {planParts.map((part, pi) => (
+                        <details
+                          key={`${part.name}-${pi}`}
+                          open={pi === 0}
+                          style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '8px 10px' }}
                         >
-                          <div className="muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 2 }}>
-                            {seg.part || 'Unassigned part'}
+                          <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: 13, color: 'var(--text)' }}>
+                            {part.name}
+                            <span className="muted" style={{ fontWeight: 400, fontSize: 11 }}>{` | ${part.topics.length} topic(s)`}</span>
+                          </summary>
+                          <div style={{ display: 'grid', gap: 4, marginTop: 6 }}>
+                            {part.topics.map((topic) => (
+                              <details key={topic.id} style={{ borderLeft: '2px solid var(--accent-2)', paddingLeft: 8 }}>
+                                <summary style={{ cursor: 'pointer', fontSize: 12, fontWeight: 600 }}>
+                                  {topic.name}
+                                  <span className={`badge ${plainStatusClass(topic.subtopics)}`} style={{ marginLeft: 8, fontSize: 9 }}>
+                                    {plainStatusText(topic.subtopics)}
+                                  </span>
+                                </summary>
+                                <div style={{ display: 'grid', gap: 2, marginTop: 4, paddingLeft: 8 }}>
+                                  {topic.subtopics.map((row, ri) => (
+                                    <div
+                                      key={row.unit_id || `${topic.id}-${ri}`}
+                                      style={{ display: 'flex', gap: 8, alignItems: 'baseline', fontSize: 11, color: 'var(--muted)' }}
+                                    >
+                                      <span style={{ color: 'var(--text)' }}>{row.subtopic || 'Entire topic'}</span>
+                                      <span style={{ fontSize: 10 }}>{plainStatusText([row])}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </details>
+                            ))}
                           </div>
-                          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                            <div style={{ fontWeight: 600, fontSize: 13, flex: '1 1 180px', minWidth: 0 }}>
-                              {seg.title || seg.id || 'Untitled segment'}
-                            </div>
-                            <ProvenanceBadge provenance={seg.provenance} />
-                          </div>
-                          {seg.beat && (
-                            <div style={{ fontSize: 12, marginTop: 4, lineHeight: 1.5 }}>{seg.beat}</div>
-                          )}
-                          <div className="muted" style={{ fontSize: 10, marginTop: 4 }}>
-                            {childCount} source chapter row(s)
-                            {seg.order !== undefined && seg.order !== null ? ` | order ${seg.order}` : ''}
-                          </div>
-                          {showNote && (
-                            <div
-                              className="muted"
-                              style={{ fontSize: 11, fontStyle: 'italic', marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)', lineHeight: 1.5 }}
-                            >
-                              {seg.fiction_note}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
+                        </details>
+                      ))}
+                    </div>
+                  )
+                ) : nodes.length === 0 ? (
+                  <div className="muted" style={{ fontSize: 12 }}>No extracted book chapters for this subject yet.</div>
+                ) : (
+                  <div style={{ display: 'grid', gap: 6, maxHeight: 620, overflow: 'auto' }}>
+                    {nodeTree.map((root, idx) => (
+                      <NodeAccordion key={root.id || idx} node={root} depth={0} allNodes={nodeTree} />
+                    ))}
                   </div>
                 )}
               </div>
 
-              {/* Right pane: coverage */}
+              {/* Right pane: how each topic is covered */}
               <div style={{ flex: '1 1 460px', minWidth: 300, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 10, padding: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
-                  <div style={{ fontWeight: 600, fontSize: 13 }}>Coverage</div>
-                  <label className="muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, cursor: 'pointer' }}>
-                    <input type="checkbox" checked={gapOnly} onChange={(e) => setGapOnly(e.target.checked)} />
-                    Show only GAP rows
-                  </label>
+                  <div style={{ fontWeight: 600, fontSize: 13 }}>How each topic is covered</div>
+                  <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <select
+                      className="field"
+                      value={coverageFilter}
+                      onChange={(e) => setCoverageFilter(e.target.value)}
+                      style={{ fontSize: 11, padding: '4px 6px' }}
+                      aria-label="Coverage filter"
+                    >
+                      <option value="ALL">All</option>
+                      <option value="PARTIAL">Partly covered</option>
+                      <option value="GAP">Not covered</option>
+                    </select>
+                    <input
+                      type="search"
+                      className="field"
+                      value={coverageSearch}
+                      onChange={(e) => setCoverageSearch(e.target.value)}
+                      placeholder="Search topic or subtopic"
+                      style={{ fontSize: 11, padding: '4px 6px', width: 180 }}
+                    />
+                  </div>
                 </div>
                 {!coverageMap ? (
                   <div className="muted" style={{ fontSize: 12 }}>No coverage map for this subject yet.</div>
-                ) : shownCoverageRows.length === 0 ? (
+                ) : coverageGroups.length === 0 ? (
                   <div className="muted" style={{ fontSize: 12 }}>
-                    {gapOnly ? 'No GAP rows in this coverage map.' : 'Coverage map has no rows yet.'}
+                    {coverageFilter === 'ALL' && !coverageSearch.trim()
+                      ? 'Coverage map has no rows yet.'
+                      : 'No coverage row matches this filter or search.'}
                   </div>
                 ) : (
-                  <div style={{ overflowX: 'auto', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8 }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
-                      <thead>
-                        <tr>
-                          <th style={COVERAGE_TH_STYLE}>Topic</th>
-                          <th style={COVERAGE_TH_STYLE}>Subtopic</th>
-                          <th style={COVERAGE_TH_STYLE}>Segment</th>
-                          <th style={COVERAGE_TH_STYLE}>Status</th>
-                          <th style={COVERAGE_TH_STYLE}>Evidence</th>
-                          <th style={COVERAGE_TH_STYLE}>Provenance</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {shownCoverageRows.map((row, i) => {
-                          const counted = row.counts_as_coverage !== false;
-                          const evidence = Array.isArray(row.evidence) ? row.evidence : [];
-                          return (
-                            <tr
-                              key={row.unit_id || row.topic_id || `${row.unit_id || 'row'}-${i}`}
+                  <div style={{ display: 'grid', gap: 8, maxHeight: 620, overflow: 'auto' }}>
+                    {coverageGroups.map((group) => (
+                      <div
+                        key={group.key}
+                        style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: 10 }}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
+                          <div style={{ fontWeight: 600, fontSize: 12 }}>{group.name}</div>
+                          <div className="muted" style={{ fontSize: 10 }}>{`${group.covered} of ${group.rows.length} covered`}</div>
+                        </div>
+                        <div style={{ display: 'grid', gap: 4 }}>
+                          {group.rows.map((row, ri) => (
+                            <div
+                              key={row.unit_id || `${group.key}-${ri}`}
                               style={{
-                                borderBottom: '1px solid var(--border)',
-                                background: counted ? 'transparent' : 'var(--surface-2)',
-                                fontStyle: counted ? 'normal' : 'italic',
-                                opacity: counted ? 1 : 0.8,
+                                fontSize: 11,
+                                paddingTop: 4,
+                                borderTop: ri === 0 ? 'none' : '1px dashed var(--border)',
+                                opacity: row.counts_as_coverage === false ? 0.8 : 1,
                               }}
                             >
-                              <td style={COVERAGE_TD_STYLE}>{row.topic || '-'}</td>
-                              <td style={COVERAGE_TD_STYLE}>{row.subtopic || '-'}</td>
-                              <td style={COVERAGE_TD_STYLE}>
-                                {row.story_title || row.story_segment || '-'}
-                              </td>
-                              <td style={COVERAGE_TD_STYLE}>
+                              <div style={{ color: 'var(--text)' }}>{row.subtopic || 'Entire topic'}</div>
+                              <div style={{ color: 'var(--muted)', marginTop: 2 }}>{plainSourceLine(row, bookLabel)}</div>
+                              <div style={{ marginTop: 3, display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                                 <CoverageStatusBadge status={row.status} />
-                                {!counted && (
-                                  <div style={{ fontSize: 9, color: 'var(--muted)', marginTop: 3 }}>not counted</div>
+                                {row.counts_as_coverage === false && (
+                                  <span className="muted" style={{ fontSize: 9 }}>not counted</span>
                                 )}
-                              </td>
-                              <td style={{ ...COVERAGE_TD_STYLE, color: 'var(--muted)' }}>
-                                {row.matched_row_title && (
-                                  <div style={{ color: 'var(--text)', marginBottom: 2 }}>{row.matched_row_title}</div>
+                                {String(row.provenance || '').toUpperCase() !== 'REAL' && (
+                                  <ProvenanceBadge provenance={row.provenance} />
                                 )}
-                                {evidence.length > 0
-                                  ? evidence.map((ev, ei) => (
-                                      <div key={ei} style={{ whiteSpace: 'nowrap' }}>
-                                        {`${ev.book_id || 'unknown book'}: ${ev.sheet_start ?? '?'}-${ev.sheet_end ?? '?'}`}
-                                      </div>
-                                    ))
-                                  : '-'}
-                              </td>
-                              <td style={COVERAGE_TD_STYLE}>
-                                <ProvenanceBadge provenance={row.provenance} />
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
@@ -888,6 +1011,62 @@ export default function Step1View() {
           </>
         )}
       </div>
+
+      {/* Story draft: kept reachable, out of the main view, rebuilt in Step 2b */}
+      <details className="card" style={{ padding: 16, marginBottom: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
+        <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 600 }}>
+          {`Story draft (${storySegments.length} segment(s)): a draft only, Step 2b rebuilds the story from linked sources`}
+        </summary>
+        {!story ? (
+          <div className="muted" style={{ fontSize: 12, marginTop: 10 }}>No story artifact for this subject yet.</div>
+        ) : storySegments.length === 0 ? (
+          <div className="muted" style={{ fontSize: 12, marginTop: 10 }}>Story artifact has no segments yet.</div>
+        ) : (
+          <div style={{ display: 'grid', gap: 6, marginTop: 10, maxHeight: 420, overflow: 'auto' }}>
+            {storySegments.map((seg, i) => {
+              const provKey = String(seg.provenance || '').toUpperCase();
+              const showNote = Boolean(seg.fiction_note) && (provKey === 'FICTIONAL' || provKey === 'MIXED');
+              const childCount = Array.isArray(seg.children) ? seg.children.length : 0;
+              return (
+                <div
+                  key={seg.id || i}
+                  style={{
+                    padding: 10,
+                    background: 'var(--surface-2)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 8,
+                    borderLeft: `3px solid ${provKey === 'REAL' ? 'var(--success)' : provKey === 'MIXED' ? 'var(--warn)' : 'var(--muted)'}`,
+                  }}
+                >
+                  <div className="muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 2 }}>
+                    {seg.part || 'Unassigned part'}
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                    <div style={{ fontWeight: 600, fontSize: 13, flex: '1 1 180px', minWidth: 0 }}>
+                      {seg.title || seg.id || 'Untitled segment'}
+                    </div>
+                    <ProvenanceBadge provenance={seg.provenance} />
+                  </div>
+                  {seg.beat && (
+                    <div style={{ fontSize: 12, marginTop: 4, lineHeight: 1.5 }}>{seg.beat}</div>
+                  )}
+                  <div className="muted" style={{ fontSize: 10, marginTop: 4 }}>
+                    {`${childCount} source chapter row(s)`}
+                  </div>
+                  {showNote && (
+                    <div
+                      className="muted"
+                      style={{ fontSize: 11, fontStyle: 'italic', marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)', lineHeight: 1.5 }}
+                    >
+                      {seg.fiction_note}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </details>
 
       {/* 3-Tab Content Area */}
       <div className="card" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
@@ -897,7 +1076,7 @@ export default function Step1View() {
             { key: 'toc', label: 'Syllabus & Book TOC Tree', icon: Layers },
             { key: 'blockers', label: `Blockers & Gaps (${p0Blockers.length + gaps.length})`, icon: AlertCircle },
             { key: 'research', label: `Independent Research (${totalResearchSlots})`, icon: Brain },
-            { key: 'checklist', label: 'Checklist (C1-01 to C1-12) & QA', icon: ClipboardList },
+            { key: 'checklist', label: 'Checklist & QA', icon: ClipboardList },
           ].map((tab) => (
             <button
               key={tab.key}
@@ -1140,8 +1319,11 @@ export default function Step1View() {
               {/* C1 Checklist */}
               <div style={{ marginBottom: 20 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8, flexWrap: 'wrap' }}>
-                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Step 1 Checklist (C1-01 to C1-12)</h3>
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Step 1 Checklist</h3>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    <button type="button" className="btn" onClick={() => setShowTechnical(!showTechnical)} style={{ fontSize: 11, padding: '4px 10px' }}>
+                      {showTechnical ? 'Hide technical checks' : 'Show technical checks'}
+                    </button>
                     {data?.c1_checklist && (() => {
                       const backendList = data.c1_checklist;
                       const passCount = backendList.filter((c) => String(c.status || c.verdict || '').toUpperCase() === 'PASS').length;
@@ -1161,7 +1343,7 @@ export default function Step1View() {
                         <div key={item.id} className="card-2" style={{ padding: 10, fontSize: 12, display: 'flex', flexDirection: 'column', gap: 6, borderLeft: `4px solid ${st === 'PASS' ? 'var(--success)' : st === 'FAIL' || st === 'BLOCKED' ? 'var(--error)' : 'var(--warning)'}` }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0 }}>
-                              <strong style={{ fontSize: 12 }}>{item.id}</strong>
+                              {showTechnical && <strong style={{ fontSize: 12 }}>{item.id}</strong>}
                               <span style={{ fontWeight: 500, color: 'var(--text)' }}>{item.label || item.question || ''}</span>
                             </div>
                             <StatusBadge status={st} />
@@ -1222,7 +1404,7 @@ export default function Step1View() {
               <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
                 <h3 style={{ margin: '0 0 12px', fontSize: 14, fontWeight: 600 }}>Step 1 Readiness Summary</h3>
                 <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-                  <ReadinessItem label="C1-01 to C1-12" value={data?.c1_checklist ? (() => {
+                  <ReadinessItem label="Checklist questions" value={data?.c1_checklist ? (() => {
                     const list = data.c1_checklist;
                     const passed = list.filter(c => String(c.status || c.verdict || '').toUpperCase() === 'PASS').length;
                     return passed === list.length ? 'All PASS' : `${passed}/${list.length} PASS`;
@@ -1242,6 +1424,9 @@ export default function Step1View() {
       <div className="card" style={{ padding: 16, marginTop: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
           <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Owner Freeze Gate: Accept TOC & Unlock Step 2</h3>
+          <button type="button" className="btn" onClick={() => setShowTechnical(!showTechnical)} style={{ fontSize: 11, padding: '4px 10px' }}>
+            {showTechnical ? 'Hide technical checks' : 'Show technical checks'}
+          </button>
           <span className={`badge ${isAccepted ? 'badge-ok' : p0Blockers.length ? 'badge-error' : 'badge-warn'}`}>
             {isAccepted ? 'ACCEPTED_M4' : p0Blockers.length ? 'BLOCKED' : 'PENDING'}
           </span>
@@ -1254,7 +1439,7 @@ export default function Step1View() {
             <>
               <ReadinessItem label="Prepared Subject TOC" value={`${prepared.book_count || 0} books, ${prepared.toc_node_count || 0} nodes`} status={preparedReady ? 'pass' : 'fail'} />
               <ReadinessItem label="Skeleton Nodes" value={String(prepared.skeleton_node_count || 0)} status={Number(prepared.skeleton_node_count) > 0 ? 'pass' : 'fail'} />
-              <ReadinessItem label="C1 Checklist" value={preparedC1Blocked.length === 0 ? `All ${preparedC1.length} pass` : `${preparedC1Blocked.length} blocked: ${preparedC1Blocked.map((r) => r.id).slice(0, 4).join(', ')}`} status={preparedC1Blocked.length === 0 ? 'pass' : 'fail'} />
+              <ReadinessItem label="Checklist" value={preparedC1Blocked.length === 0 ? `All ${preparedC1.length} checks pass` : showTechnical ? `${preparedC1Blocked.length} blocked: ${preparedC1Blocked.map((r) => r.id).slice(0, 4).join(', ')}` : `${preparedC1Blocked.length} check(s) need a disclosure`} status={preparedC1Blocked.length === 0 ? 'pass' : 'fail'} />
             </>
           )}
         </div>
@@ -1271,7 +1456,7 @@ export default function Step1View() {
             <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 6 }}>Disclosed C1 blockers (Owner decision required)</div>
             <ul style={{ margin: '0 0 8px 16px', padding: 0, fontSize: 11, color: 'var(--muted)' }}>
               {preparedC1Blocked.map((row) => (
-                <li key={row.id}><strong style={{ color: 'var(--text)' }}>{row.id} {row.verdict || row.status}:</strong> {String(row.detail || row.evidence || '').slice(0, 220)}</li>
+                <li key={row.id}>{showTechnical && <strong style={{ color: 'var(--text)' }}>{`${row.id} ${row.verdict || row.status}: `}</strong>}{String(row.detail || row.evidence || '').slice(0, 220)}</li>
               ))}
             </ul>
             <input
