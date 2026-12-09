@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "economy",
+  "run_id": "run-b0ab71709f9c",
+  "score": 100.0,
+  "substeps": [
+    {
+      "substep": "build_skeleton",
+      "status": "PASS",
+      "score": 100.0
+    },
+    {
+      "substep": "validate",
+      "status": "PASS",
+      "score": 100.0
+    },
+    {
+      "substep": "test",
+      "status": "PASS",
+      "score": 100.0
+    },
+    {
+      "substep": "critic",
+      "status": "CRITIQUE",
+      "score": 37.5
+    }
+  ],
+  "counts": {
+    "total": 4,
+    "passed": 3
+  },
+  "recorded_at": "2026-12-07T05:10:45.899569Z",
+  "kind": "implementation",
+  "subject_slug": "economy",
+  "generated_at": "2026-12-07T05:10:45Z"
+}

@@ -1,33 +1,44 @@
 {
   "checks": null,
   "counts": {
-    "excluded_encrypted": 1,
-    "passed": 26,
-    "total": 27
+    "passed": 1,
+    "total": 2
   },
-  "generated_at": "2026-12-07T04:50:00Z",
+  "generated_at": "2026-12-07T15:03:11Z",
   "html_latest": "runtime/reports/subjects/modern-history/step2/latest.html",
-  "html_report": "20261207T045000Z_step2_implementation_bb032ccd.html",
+  "html_report": "20261207T150311Z_step2_implementation_628686fe.html",
   "kind": "implementation",
   "ok": true,
   "report": {
     "counts": {
-      "excluded_encrypted": 1,
-      "passed": 26,
-      "total": 27
+      "passed": 1,
+      "total": 2
     },
-    "detail": "Step 2 evidence placement: 26 of 27 books built (1 encrypted source excluded by design); validate 10/10, tests 3/3",
-    "generated_at": "2026-12-07T04:50:00Z",
+    "generated_at": "2026-12-07T15:03:11Z",
     "kind": "implementation",
     "ok": true,
-    "recorded_at": "2026-12-07T04:50:00.674507Z",
+    "recorded_at": "2026-12-07T15:03:11.744855Z",
+    "run_id": "run-afb0d750f868",
+    "score": 100.0,
     "status": "PASSED",
     "step": "step2",
     "subject": "modern-history",
-    "subject_slug": "modern-history"
+    "subject_slug": "modern-history",
+    "substeps": [
+      {
+        "score": 100.0,
+        "status": "PASS",
+        "substep": null
+      },
+      {
+        "score": 37.5,
+        "status": "CRITIQUE",
+        "substep": "critic"
+      }
+    ]
   },
-  "report_id": "20261207T045000Z_step2_implementation_bb032ccd",
-  "report_sha256": "a1c848ff02cf191779fee0558989c684890895d60d673e27f324d6d8cbc354df",
+  "report_id": "20261207T150311Z_step2_implementation_628686fe",
+  "report_sha256": "5d27395975d5c6b8d2c39be2d6bef429fc2810cc6343daeb719c4156aadab435",
   "rollup_path": "runtime/step2/latest_step2_implementation.json",
   "schema_version": "step2.implementation.v1",
   "status": "PASSED",

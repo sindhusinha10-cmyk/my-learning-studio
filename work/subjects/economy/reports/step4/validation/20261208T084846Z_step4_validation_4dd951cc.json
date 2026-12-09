@@ -1,0 +1,67 @@
+{
+  "schema_version": "step4.validation.v1",
+  "step": "step4",
+  "kind": "validation",
+  "subject_slug": "economy",
+  "subject": "Economy",
+  "status": "PASSED",
+  "ok": true,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 2223.7,
+  "generated_at": "2026-12-08T08:48:46Z",
+  "checks": [
+    {
+      "check": "subject_attribution",
+      "ok": true,
+      "detail": "assembled book belongs to Economy"
+    },
+    {
+      "check": "output_exists",
+      "ok": true,
+      "detail": "book.html present, 10693384 bytes"
+    },
+    {
+      "check": "html_structure",
+      "ok": true,
+      "detail": "doctype, title and body present"
+    },
+    {
+      "check": "toc_present",
+      "ok": true,
+      "detail": "table of contents section found"
+    },
+    {
+      "check": "chapters_in_book",
+      "ok": true,
+      "detail": "2727 chapter section(s)"
+    },
+    {
+      "check": "forbidden_dashes",
+      "ok": true,
+      "detail": "0 U+2013/U+2014 hit(s) in the assembled book"
+    },
+    {
+      "check": "svg_validity",
+      "ok": true,
+      "detail": "no SVG elements in output"
+    },
+    {
+      "check": "broken_links",
+      "ok": true,
+      "detail": "0 empty or placeholder anchor link(s)"
+    },
+    {
+      "check": "pdf_proof",
+      "ok": true,
+      "detail": "book_proof.pdf 30368358 bytes, 2616 page object(s)"
+    }
+  ],
+  "counts": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "report_path": "",
+  "attribution": "economy"
+}

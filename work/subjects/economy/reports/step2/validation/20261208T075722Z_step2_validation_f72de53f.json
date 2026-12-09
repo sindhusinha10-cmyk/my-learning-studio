@@ -1,0 +1,51 @@
+{
+  "schema_version": "step2.validation.v1",
+  "step": "step2",
+  "kind": "validation",
+  "subject_slug": "economy",
+  "subject": "Economy",
+  "status": "PASSED",
+  "ok": true,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 25142.0,
+  "generated_at": "2026-12-08T07:57:22Z",
+  "checks": [
+    {
+      "check": "our_data_present",
+      "ok": true,
+      "detail": "136 Step 2 our_data.json file(s) for Economy"
+    },
+    {
+      "check": "our_data_schema",
+      "ok": true,
+      "detail": "claims, omissions, nodes, book_id and counts present"
+    },
+    {
+      "check": "claims_present",
+      "ok": true,
+      "detail": "every subject file carries claims"
+    },
+    {
+      "check": "citations_resolve",
+      "ok": true,
+      "detail": "every claim has a page and a valid sheet range"
+    },
+    {
+      "check": "no_unresolved_conflicts",
+      "ok": true,
+      "detail": "no unresolved conflicts"
+    },
+    {
+      "check": "passages_linked",
+      "ok": true,
+      "detail": "5649/6810 claim(s) carry a TOC node id (83.0%); 0 unplaced block(s) without a recorded reason; no linked claim in: 3f8170973c78f958d1393371, 93d5578fc973b84b010f294f, dbff450caf2ca93c262a3abd, f61ba27d283b48aab243b52e"
+    }
+  ],
+  "counts": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "report_path": ""
+}

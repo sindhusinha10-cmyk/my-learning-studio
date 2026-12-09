@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "status": "PASSED",
+  "step": "step2",
+  "subject": "modern-history",
+  "run_id": "run-afb0d750f868",
+  "score": 100.0,
+  "substeps": [
+    {
+      "substep": null,
+      "status": "PASS",
+      "score": 100.0
+    },
+    {
+      "substep": "critic",
+      "status": "CRITIQUE",
+      "score": 37.5
+    }
+  ],
+  "counts": {
+    "total": 2,
+    "passed": 1
+  },
+  "recorded_at": "2026-12-07T15:03:11.744855Z",
+  "kind": "implementation",
+  "subject_slug": "modern-history",
+  "generated_at": "2026-12-07T15:03:11Z"
+}

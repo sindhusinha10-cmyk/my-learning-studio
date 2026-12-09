@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "economy",
+  "detail": "Step 1 unit test suite executed by the pipeline run",
+  "tests": [
+    {
+      "file": "step1/tests (toc_extractor, skeleton_builder, service, era_parenting)",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  },
+  "recorded_at": "2026-12-07T05:11:26.424117Z",
+  "kind": "testing",
+  "subject_slug": "economy",
+  "generated_at": "2026-12-07T05:11:26Z"
+}

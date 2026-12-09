@@ -1,0 +1,51 @@
+{
+  "schema_version": "step1.validation.v1",
+  "step": "step1",
+  "kind": "validation",
+  "subject_slug": "polity",
+  "subject": "Polity",
+  "status": "PASSED",
+  "ok": true,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 22.7,
+  "generated_at": "2026-12-08T10:45:35Z",
+  "checks": [
+    {
+      "check": "toc_built",
+      "ok": true,
+      "detail": "9 book(s) with a Step 1 TOC for Polity"
+    },
+    {
+      "check": "toc_nodes_exist",
+      "ok": true,
+      "detail": "633 TOC node(s) in this subject"
+    },
+    {
+      "check": "toc_nodes_complete",
+      "ok": true,
+      "detail": "0 node(s) missing id or title"
+    },
+    {
+      "check": "duplicate_node_ids",
+      "ok": true,
+      "detail": "no duplicate node ids"
+    },
+    {
+      "check": "no_p0_blockers",
+      "ok": true,
+      "detail": "no blockers recorded for this subject"
+    },
+    {
+      "check": "forbidden_dashes",
+      "ok": true,
+      "detail": "0 U+2013/U+2014 hit(s) in subject TOC output"
+    }
+  ],
+  "counts": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "report_path": ""
+}

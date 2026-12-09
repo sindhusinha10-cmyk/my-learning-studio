@@ -1,0 +1,52 @@
+{
+  "schema_version": "step5.validation.v1",
+  "step": "step5",
+  "kind": "validation",
+  "subject_slug": "economy",
+  "subject": "Economy",
+  "status": "FAILED",
+  "ok": false,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 226.9,
+  "generated_at": "2026-12-08T08:48:50Z",
+  "checks": [
+    {
+      "check": "prior_steps_passed",
+      "ok": false,
+      "detail": "not passing: step2:FAILED, step3:FAILED"
+    },
+    {
+      "check": "verdict_recorded",
+      "ok": true,
+      "detail": "verdict REJECTED at final_verdict.json"
+    },
+    {
+      "check": "verdict_consistent",
+      "ok": true,
+      "detail": "verdict REJECTED with 4 recorded reason(s)"
+    },
+    {
+      "check": "artifact_hash_bound",
+      "ok": true,
+      "detail": "verdict binds the current book.html"
+    },
+    {
+      "check": "defect_register",
+      "ok": true,
+      "detail": "5 defect(s) and 2 suggestion(s) recorded"
+    },
+    {
+      "check": "owner_signoff",
+      "ok": false,
+      "detail": "no Owner sign-off: verdict is REJECTED and acceptance needs an explicit Owner click"
+    }
+  ],
+  "counts": {
+    "total": 6,
+    "passed": 4,
+    "failed": 2
+  },
+  "report_path": "",
+  "blocked": false
+}

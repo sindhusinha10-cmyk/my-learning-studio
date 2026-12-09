@@ -1,1 +1,125 @@
-{}
+{
+  "checks": [
+    {
+      "check": "subject_attribution",
+      "detail": "assembled artifacts belong to Economy",
+      "ok": true
+    },
+    {
+      "check": "chapters_exist",
+      "detail": "514 chapter file(s)",
+      "ok": true
+    },
+    {
+      "check": "exam_companions_present",
+      "detail": "every chapter has an exam companion",
+      "ok": true
+    },
+    {
+      "check": "checkers_ok",
+      "detail": "0 chapter checker record(s), all ok",
+      "ok": false
+    },
+    {
+      "check": "chapter_hash_bindings",
+      "detail": "0 of 514 chapter(s) bound to a checker record",
+      "ok": false
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "0 U+2013/U+2014 hit(s) across 514 chapter(s)",
+      "ok": true
+    },
+    {
+      "check": "checker_sample",
+      "detail": "sampled 16 of 513 chapter(s); failing checker(s): all_books_coverage, current_affairs_subtopic_coverage, current_facts, data_fact_checker, storytelling_teaching_style, technical_zero_dash_print",
+      "ok": false
+    },
+    {
+      "check": "non_author_critique",
+      "detail": "critique status: issues; reviewer: freebuff-buffy; independent: yes",
+      "ok": false
+    }
+  ],
+  "counts": {
+    "failed": 4,
+    "passed": 4,
+    "total": 8
+  },
+  "generated_at": "2026-12-08T08:48:41Z",
+  "html_latest": "runtime/reports/subjects/economy/step3/latest.html",
+  "html_report": "20261208T084841Z_step3_validation_53abd326.html",
+  "kind": "validation",
+  "ok": false,
+  "report": {
+    "attribution": "economy",
+    "checks": [
+      {
+        "check": "subject_attribution",
+        "detail": "assembled artifacts belong to Economy",
+        "ok": true
+      },
+      {
+        "check": "chapters_exist",
+        "detail": "514 chapter file(s)",
+        "ok": true
+      },
+      {
+        "check": "exam_companions_present",
+        "detail": "every chapter has an exam companion",
+        "ok": true
+      },
+      {
+        "check": "checkers_ok",
+        "detail": "0 chapter checker record(s), all ok",
+        "ok": false
+      },
+      {
+        "check": "chapter_hash_bindings",
+        "detail": "0 of 514 chapter(s) bound to a checker record",
+        "ok": false
+      },
+      {
+        "check": "forbidden_dashes",
+        "detail": "0 U+2013/U+2014 hit(s) across 514 chapter(s)",
+        "ok": true
+      },
+      {
+        "check": "checker_sample",
+        "detail": "sampled 16 of 513 chapter(s); failing checker(s): all_books_coverage, current_affairs_subtopic_coverage, current_facts, data_fact_checker, storytelling_teaching_style, technical_zero_dash_print",
+        "ok": false
+      },
+      {
+        "check": "non_author_critique",
+        "detail": "critique status: issues; reviewer: freebuff-buffy; independent: yes",
+        "ok": false
+      }
+    ],
+    "counts": {
+      "failed": 4,
+      "passed": 4,
+      "total": 8
+    },
+    "duration_ms": 2277.2,
+    "generated_at": "2026-12-08T08:48:41Z",
+    "kind": "validation",
+    "mode": "deterministic",
+    "model": "auto",
+    "ok": false,
+    "report_path": "",
+    "schema_version": "step3.validation.v1",
+    "status": "FAILED",
+    "step": "step3",
+    "subject": "Economy",
+    "subject_slug": "economy"
+  },
+  "report_id": "20261208T084841Z_step3_validation_53abd326",
+  "report_sha256": "5de9d045e49e617e47c44c0724c3bcd5e104eb4d6881c4e77309ba2a5c569e4b",
+  "rollup_path": "runtime/step3/latest_step3_validation.json",
+  "schema_version": "step3.validation.v1",
+  "status": "FAILED",
+  "step": "step3",
+  "subject": "Economy",
+  "subject_id": "economy",
+  "subject_slug": "economy"
+}

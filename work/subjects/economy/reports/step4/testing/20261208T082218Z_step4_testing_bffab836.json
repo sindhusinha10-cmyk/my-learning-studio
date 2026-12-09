@@ -1,0 +1,37 @@
+{
+  "schema_version": "step4.testing.v1",
+  "step": "step4",
+  "kind": "testing",
+  "subject_slug": "economy",
+  "subject": "Economy",
+  "status": "PASSED",
+  "ok": true,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 1278.9,
+  "generated_at": "2026-12-08T08:22:18Z",
+  "checks": [
+    {
+      "check": "validation_reproducible",
+      "ok": true,
+      "detail": "deterministic validation status PASSED"
+    },
+    {
+      "check": "pdf_header",
+      "ok": true,
+      "detail": "book_proof.pdf starts with %PDF-"
+    },
+    {
+      "check": "book_title",
+      "ok": true,
+      "detail": "title: MPPSC Economy"
+    }
+  ],
+  "counts": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "report_path": "",
+  "attribution": "modern-history"
+}

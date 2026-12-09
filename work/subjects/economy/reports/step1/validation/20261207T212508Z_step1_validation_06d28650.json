@@ -1,0 +1,186 @@
+{
+  "c1_checklist": [
+    {
+      "detail": "Identity tuple (id, title, path, sha256) present for 136/136 TOC books in scope: economy.",
+      "evidence": "Identity tuple (id, title, path, sha256) present for 136/136 TOC books in scope: economy.",
+      "evidence_required": "Source ID, file name, bytes, SHA-256, repository path",
+      "id": "C1-01",
+      "label": "Does each mapped source have an identity tuple?",
+      "question": "Does each mapped source have an identity tuple?",
+      "reason": "Identity tuple (id, title, path, sha256) present for 136/136 TOC books in scope: economy.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Edition or version recorded from inspected title or copyright pages for 6/136 TOC books; the remaining 130 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: economy; sample: updated edition.",
+      "evidence": "Edition or version recorded from inspected title or copyright pages for 6/136 TOC books; the remaining 130 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: economy; sample: updated edition.",
+      "evidence_required": "Title page or metadata observation, not an assumed reprint",
+      "id": "C1-02",
+      "label": "Is the edition or version recorded?",
+      "question": "Is the edition or version recorded?",
+      "reason": "Edition or version recorded from inspected title or copyright pages for 6/136 TOC books; the remaining 130 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: economy; sample: updated edition.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Readable extraction (md_ready) for 136 books.",
+      "evidence": "Readable extraction (md_ready) for 136 books.",
+      "evidence_required": "Extraction method plus a rendered page sample",
+      "id": "C1-03",
+      "label": "Was the region actually readable?",
+      "question": "Was the region actually readable?",
+      "reason": "Readable extraction (md_ready) for 136 books.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 136/136 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 0f20ee8dcb11a8394c75ea26 (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable); 2855738033c454c9a7d95851 (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable).",
+      "evidence": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 136/136 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 0f20ee8dcb11a8394c75ea26 (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable); 2855738033c454c9a7d95851 (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable).",
+      "evidence_required": "Both locator values for every mapped region",
+      "id": "C1-04",
+      "label": "Are printed page and PDF sheet separate, observed fields?",
+      "question": "Are printed page and PDF sheet separate, observed fields?",
+      "reason": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 136/136 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: 0f20ee8dcb11a8394c75ea26 (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable); 2855738033c454c9a7d95851 (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable).",
+      "status": "BLOCKED",
+      "verdict": "BLOCKED"
+    },
+    {
+      "detail": "Region coverage carries real blockers on 69/136 TOC books: 0bf975cc5434c81cb9ac6568: No printed contents page was found in the front matter; chapter nodes come from the first heading line of each page, so ; 0ce8928d85f9892111cd3712: No printed contents page was found in the front matter; chapter nodes come from the first heading line of each page, so ; 0f20ee8dcb11a8394c75ea26: No printed contents page was found in the front matter; chapter nodes come from the first heading line of each page, so .",
+      "evidence": "Region coverage carries real blockers on 69/136 TOC books: 0bf975cc5434c81cb9ac6568: No printed contents page was found in the front matter; chapter nodes come from the first heading line of each page, so ; 0ce8928d85f9892111cd3712: No printed contents page was found in the front matter; chapter nodes come from the first heading line of each page, so ; 0f20ee8dcb11a8394c75ea26: No printed contents page was found in the front matter; chapter nodes come from the first heading line of each page, so .",
+      "evidence_required": "Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN",
+      "id": "C1-05",
+      "label": "Is region coverage complete for the assigned chapter?",
+      "question": "Is region coverage complete for the assigned chapter?",
+      "reason": "Region coverage carries real blockers on 69/136 TOC books: 0bf975cc5434c81cb9ac6568: No printed contents page was found in the front matter; chapter nodes come from the first heading line of each page, so ; 0ce8928d85f9892111cd3712: No printed contents page was found in the front matter; chapter nodes come from the first heading line of each page, so ; 0f20ee8dcb11a8394c75ea26: No printed contents page was found in the front matter; chapter nodes come from the first heading line of each page, so .",
+      "status": "FAIL",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "Explicit non empty kind present on 2978/2978 nodes.",
+      "evidence": "Explicit non empty kind present on 2978/2978 nodes.",
+      "evidence_required": "Explicit kind on every topic",
+      "id": "C1-06",
+      "label": "Are source-derived topics separated from gap candidates?",
+      "question": "Are source-derived topics separated from gap candidates?",
+      "reason": "Explicit non empty kind present on 2978/2978 nodes.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence_required": "BLOCKED_ENCRYPTED, BLOCKED_MISSING_CORPUS, OCR_PENDING with paths or attempts",
+      "id": "C1-07",
+      "label": "Are blockers classified with evidence?",
+      "question": "Are blockers classified with evidence?",
+      "reason": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "No non-completed regions to disclose.",
+      "evidence": "No non-completed regions to disclose.",
+      "evidence_required": "Named regions and reason, not an empty list by default",
+      "id": "C1-08",
+      "label": "Are unread regions disclosed?",
+      "question": "Are unread regions disclosed?",
+      "reason": "No non-completed regions to disclose.",
+      "status": "NOT_RUN",
+      "verdict": "NOT_RUN"
+    },
+    {
+      "detail": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence_required": "Diff or explicit proposal to Chief1",
+      "id": "C1-09",
+      "label": "Does the chapter agree with the candidate skeleton?",
+      "question": "Does the chapter agree with the candidate skeleton?",
+      "reason": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "status": "PENDING",
+      "verdict": "PENDING"
+    },
+    {
+      "detail": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence_required": "legacy_id_crosswalk_v2 join status and missing file names",
+      "id": "C1-10",
+      "label": "Do legacy references join to real files?",
+      "question": "Do legacy references join to real files?",
+      "reason": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Step 2 and Step 3 are not both held; missing: HELD_STEP2 marker and HELD_STEP3 marker and step3_status HELD (observed: absent).",
+      "evidence": "Step 2 and Step 3 are not both held; missing: HELD_STEP2 marker and HELD_STEP3 marker and step3_status HELD (observed: absent).",
+      "evidence_required": "HELD_STEP2 and HELD_STEP3 markers",
+      "id": "C1-11",
+      "label": "Are Step 2 and Step 3 held?",
+      "question": "Are Step 2 and Step 3 held?",
+      "reason": "Step 2 and Step 3 are not both held; missing: HELD_STEP2 marker and HELD_STEP3 marker and step3_status HELD (observed: absent).",
+      "status": "FAIL",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence_required": "Zero U+2013 and U+2014 in authored text; claims traced to a region",
+      "id": "C1-12",
+      "label": "Is the return free of invented facts and forbidden dashes?",
+      "question": "Is the return free of invented facts and forbidden dashes?",
+      "reason": "Zero U+2013/U+2014 in skeleton output: True.",
+      "status": "PASS",
+      "verdict": "PASS"
+    }
+  ],
+  "checked_at": "2026-12-07T21:18:57Z",
+  "checks": [
+    {
+      "check": "toc_nodes_complete",
+      "detail": "All 3254 TOC nodes have id and title",
+      "ok": true
+    },
+    {
+      "check": "skeleton_nodes_complete",
+      "detail": "All 2978 skeleton nodes have id, title, and level",
+      "ok": true
+    },
+    {
+      "check": "duplicate_node_ids",
+      "detail": "No duplicate node IDs",
+      "ok": true
+    },
+    {
+      "check": "p0_blockers",
+      "detail": "No P0 encrypted blockers",
+      "ok": true
+    },
+    {
+      "check": "gap_coverage",
+      "detail": "27 skeleton gaps documented (0.9% of 2978)",
+      "ok": true
+    },
+    {
+      "check": "coverage_map",
+      "detail": "Coverage: 2951/2978 nodes (99.1%)",
+      "ok": true
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "No forbidden dashes (U+2013/U+2014) in skeleton",
+      "ok": true
+    }
+  ],
+  "limitations": [
+    "pages.json is missing for 136/136 built books; their sheet locators come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md (verified against the source PDFs on 3 books, see inline_page_marker_verification.json) and their printed page labels are unobserved: 01564532453a5ff6a28c1171, 0301e48d53b6ddabc2d35813, 03cdc4978774f52d123f0785, 04cfe465038e0fc13c5b1d27, 0605cb41cfd3ebd18a305334, 07e7d6815deae3c81b9874db.",
+    "Owner Accept TOC stays PENDING_M4_REVIEW by instruction; nothing in this build is accepted."
+  ],
+  "ok": true,
+  "schema_version": "step1.validation.v1",
+  "subject": "Economy",
+  "step": "step1",
+  "kind": "validation",
+  "subject_slug": "economy",
+  "status": "PASSED",
+  "generated_at": "2026-12-07T21:25:08Z"
+}

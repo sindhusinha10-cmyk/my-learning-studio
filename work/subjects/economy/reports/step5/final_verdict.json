@@ -1,0 +1,130 @@
+{
+  "book": {
+    "path": "runtime/step4/subjects/economy/book.html",
+    "sha256": "a78d52bc049a83a17cf74c2e2d5bb2bcdeab1ecd59827c45859295e77d3c0224"
+  },
+  "critique": {
+    "error": null,
+    "path": "runtime/step3/subjects/economy/critique.json",
+    "status": "issues"
+  },
+  "defects": [
+    {
+      "code": "CRIT-MARKDOWN-LEAK",
+      "detail": "Rendered prose keeps source scaffolding such as '## PDF sheet 3' and '### OCR additions' inside the body text of sampled chapters.",
+      "severity": "medium",
+      "source": "step3 independent critique"
+    },
+    {
+      "code": "CRIT-NO-TEACHING-TRANSFORM",
+      "detail": "Chapters reproduce source passages and claims without the curiosity opening, causal explanation or evidence discussion the Step 3 checkers look for, so storytelling_teaching_style and data_fact_checker fail on every sampled chapter.",
+      "severity": "high",
+      "source": "step3 independent critique"
+    },
+    {
+      "code": "CRIT-NO-MP-CONTEXT",
+      "detail": "Sampled chapters contain no Madhya Pradesh keyword, so mp_coverage fails. Economy topics that do carry MP material were not selected by the node sample.",
+      "severity": "medium",
+      "source": "step3 independent critique"
+    },
+    {
+      "code": "CRIT-NO-VISUAL",
+      "detail": "All 514 chapter files contain zero SVG elements and zero sr-only text twins, so no chapter offers a diagram with an accessible equivalent.",
+      "severity": "high",
+      "source": "step3 independent critique"
+    },
+    {
+      "code": "CRIT-TITLE-REPEAT",
+      "detail": "The chapter title appears as the h1 and again as the first line of the body text.",
+      "severity": "low",
+      "source": "step3 independent critique"
+    }
+  ],
+  "facts": {
+    "bytes": 10693384,
+    "dashes": 0,
+    "empty_anchors": 0,
+    "exam_companions": 1028,
+    "sections": 2727,
+    "svg_blocks": 0,
+    "svg_without_twin": 0
+  },
+  "gates": {
+    "step0": {
+      "ok": true,
+      "status": "PASSED",
+      "testing": "PASSED",
+      "testing_at": "2026-12-07T10:15:32Z",
+      "testing_report": "",
+      "validation": "PASSED",
+      "validation_at": "2026-12-07T10:15:32Z",
+      "validation_report": ""
+    },
+    "step1": {
+      "ok": true,
+      "status": "PASSED",
+      "testing": "PASSED",
+      "testing_at": "2026-12-07T21:25:08Z",
+      "testing_report": "",
+      "validation": "PASSED",
+      "validation_at": "2026-12-07T21:25:08Z",
+      "validation_report": ""
+    },
+    "step2": {
+      "ok": true,
+      "status": "PASSED",
+      "testing": "PASSED",
+      "testing_at": "2026-12-08T08:01:02Z",
+      "testing_report": "",
+      "validation": "PASSED",
+      "validation_at": "2026-12-08T08:00:53Z",
+      "validation_report": ""
+    },
+    "step3": {
+      "ok": false,
+      "status": "FAILED",
+      "testing": "FAILED",
+      "testing_at": "2026-12-08T08:46:03Z",
+      "testing_report": "",
+      "validation": "FAILED",
+      "validation_at": "2026-12-08T08:46:02Z",
+      "validation_report": ""
+    },
+    "step4": {
+      "ok": true,
+      "status": "PASSED",
+      "testing": "PASSED",
+      "testing_at": "2026-12-08T08:22:18Z",
+      "testing_report": "",
+      "validation": "PASSED",
+      "validation_at": "2026-12-08T08:22:17Z",
+      "validation_report": ""
+    }
+  },
+  "generated_at": "2026-12-08T08:46:41Z",
+  "independent": true,
+  "owner": {
+    "path": "runtime/step5/subjects/economy/owner_acceptance.json",
+    "status": null
+  },
+  "owner_gate_auto_accepted": false,
+  "pdf": {
+    "bytes": 30368358,
+    "path": "runtime/step4/subjects/economy/book_proof.pdf"
+  },
+  "reasons": [
+    "PRIOR_STEP_NOT_PASSING: step3 is FAILED",
+    "CRIT-NO-TEACHING-TRANSFORM: Chapters reproduce source passages and claims without the curiosity opening, causal explanation or evidence discussion the Step 3 checkers look for, so storytelling_teaching_style and data_fact_checker fail on every sampled chapter.",
+    "CRIT-NO-VISUAL: All 514 chapter files contain zero SVG elements and zero sr-only text twins, so no chapter offers a diagram with an accessible equivalent.",
+    "OWNER_SIGNOFF_MISSING: no signed Owner record binds this exact book"
+  ],
+  "reviewer": "step5.acceptance_gate.evaluate_subject (deterministic, independent of the Step 3 writer and Step 4 assembler)",
+  "schema_version": "step5.subject_verdict.v1",
+  "subject": "economy",
+  "subject_label": "Economy",
+  "suggestions": [
+    "Clear the failing earlier step; the release gate cannot skip it.",
+    "The Owner must sign the exact assembled revision; this gate never signs on the Owner's behalf."
+  ],
+  "verdict": "REJECTED"
+}

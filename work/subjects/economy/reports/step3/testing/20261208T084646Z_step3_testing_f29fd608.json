@@ -1,0 +1,27 @@
+{
+  "schema_version": "step3.testing.v1",
+  "step": "step3",
+  "kind": "testing",
+  "subject_slug": "economy",
+  "subject": "Economy",
+  "status": "FAILED",
+  "ok": false,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 644.2,
+  "generated_at": "2026-12-08T08:46:46Z",
+  "checks": [
+    {
+      "check": "validation_reproducible",
+      "ok": false,
+      "detail": "deterministic validation status FAILED"
+    }
+  ],
+  "counts": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1
+  },
+  "report_path": "",
+  "attribution": "modern-history"
+}

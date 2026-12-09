@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "polity",
+  "run_id": "run-2676ebdf3a4b",
+  "score": 100.0,
+  "substeps": [
+    {
+      "substep": "build_skeleton",
+      "status": "PASS",
+      "score": 100.0
+    },
+    {
+      "substep": "validate",
+      "status": "PASS",
+      "score": 100.0
+    },
+    {
+      "substep": "test",
+      "status": "PASS",
+      "score": 100.0
+    },
+    {
+      "substep": "critic",
+      "status": "CRITIQUE",
+      "score": 37.5
+    }
+  ],
+  "counts": {
+    "total": 4,
+    "passed": 3
+  },
+  "recorded_at": "2026-12-08T08:02:37.583446Z",
+  "kind": "implementation",
+  "subject_slug": "polity",
+  "generated_at": "2026-12-08T08:02:37Z"
+}

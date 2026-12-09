@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'/>
+<title>Allure Report: STEP1 (testing)</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px;}.wrap{max-width:1180px;margin:0 auto;}.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px;}.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px;}.card b{display:block;font-size:24px;margin-top:4px;}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;}.pass{color:#4ade80;border-color:#166534;} .badge.pass{background:rgba(34,197,94,0.18);color:#4ade80;}.fail{color:#f87171;border-color:#991b1b;} .badge.fail{background:rgba(239,68,68,0.18);color:#f87171;}.skip{color:#fbbf24;} .badge.skip{background:rgba(245,158,11,0.18);color:#fbbf24;}table{width:100%;border-collapse:collapse;background:#1e293b;border:1px solid #334155;border-radius:10px;overflow:hidden;}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #334155;font-size:13px;vertical-align:top;}th{background:#0f172a;color:#94a3b8;font-size:11px;text-transform:uppercase;}.muted{color:#94a3b8;font-size:11px;margin-top:2px;}.detail{word-break:break-word;max-width:460px;color:#cbd5e1;}</style>
+</head>
+<body>
+<div class='wrap'>
+<div class='head'><div><div class='muted'>MPPSC FACTORY STUDIO ALLURE REPORT</div><h1 style='margin:4px 0'>STEP1 : testing</h1><div class='muted'>Subject: Modern History</div><div class='muted'>Timestamp: 2026-12-07T21:25:08Z | SHA-256: c87465984b678b6b</div></div><span class='badge pass' style='font-size:13px;padding:6px 14px'>PASSED</span></div>
+<div class='cards'><div class='card'><span class='muted'>Total Cases</span><b>5</b></div><div class='card'><span class='muted'>Passed</span><b class='pass'>5</b></div><div class='card'><span class='muted'>Failed</span><b class='fail'>0</b></div><div class='card'><span class='muted'>Skipped</span><b class='skip'>0</b></div><div class='card'><span class='muted'>Pass Rate</span><b>100.0%</b></div></div>
+<table><thead><tr><th>Status</th><th>Test / Check Case</th><th>Duration</th><th>AI Model</th><th>Details / Reasons</th></tr></thead><tbody><tr class='case-row pass'><td><span class='badge pass'>PASSED</span></td><td><strong>step1/tests/test_toc_extractor.py</strong><div class='muted'>step1 (testing)</div></td><td>0 ms</td><td>-</td><td class='detail'>actor.py::test_book_binding_when_no_headings PASSED [ 66%]
+step1/tests/test_toc_extractor.py::test_missing_files_become_blockers PASSED [ 77%]
+step1/tests/test_toc_extractor.py::test_build_toc_is_order_independent_and_hashes PASSED [ 88%]
+step1/tests/test_toc_extractor.py::test_no_dash_characters PASSED        [100%]
+
+============================== 9 passed in 1.01s ==============================
+</td></tr>
+<tr class='case-row pass'><td><span class='badge pass'>PASSED</span></td><td><strong>step1/tests/test_front_matter.py</strong><div class='muted'>step1 (testing)</div></td><td>0 ms</td><td>-</td><td class='detail'>xt_has_none PASSED [ 66%]
+step1/tests/test_front_matter.py::test_page_headings_anchor_to_the_page_and_skip_running_headers PASSED [ 77%]
+step1/tests/test_front_matter.py::test_page_headings_need_more_than_one_entry PASSED [ 88%]
+step1/tests/test_front_matter.py::test_no_forbidden_dashes_in_module_output PASSED [100%]
+
+============================== 9 passed in 0.05s ==============================
+</td></tr>
+<tr class='case-row pass'><td><span class='badge pass'>PASSED</span></td><td><strong>step1/tests/test_skeleton_builder.py</strong><div class='muted'>step1 (testing)</div></td><td>0 ms</td><td>-</td><td class='detail'>_draft_is_prefixed_and_never_coverage PASSED [ 70%]
+step1/tests/test_skeleton_builder.py::test_ai_failure_keeps_deterministic_skeleton PASSED [ 80%]
+step1/tests/test_skeleton_builder.py::test_export_hashes_and_pending_status PASSED [ 90%]
+step1/tests/test_skeleton_builder.py::test_no_dash_characters PASSED     [100%]
+
+============================= 10 passed in 0.12s ==============================
+</td></tr>
+<tr class='case-row pass'><td><span class='badge pass'>PASSED</span></td><td><strong>step1/tests/test_service.py</strong><div class='muted'>step1 (testing)</div></td><td>0 ms</td><td>-</td><td class='detail'>st_service.py::test_build_state_node_and_export PASSED     [ 25%]
+step1/tests/test_service.py::test_build_rejects_empty_scope_and_busy PASSED [ 50%]
+step1/tests/test_service.py::test_state_has_no_absolute_source_path PASSED [ 75%]
+step1/tests/test_service.py::test_missing_markdown_is_reported_as_blocker PASSED [100%]
+
+============================== 4 passed in 6.28s ==============================
+</td></tr>
+<tr class='case-row pass'><td><span class='badge pass'>PASSED</span></td><td><strong>step1/tests/test_toc_handoff.py</strong><div class='muted'>step1 (testing)</div></td><td>0 ms</td><td>-</td><td class='detail'>ndoff.py::TocHandoffTests::test_accept_toc_reads_status_when_verdict_is_missing PASSED [ 50%]
+step1/tests/test_toc_handoff.py::TocHandoffTests::test_merge_then_accept_writes_handoff_and_requires_accepted_by PASSED [ 75%]
+step1/tests/test_toc_handoff.py::TocHandoffTests::test_step2_gate_reads_the_handoff PASSED [100%]
+
+============================== 4 passed in 2.91s ==============================
+</td></tr></tbody></table>
+</div>
+</body>
+</html>

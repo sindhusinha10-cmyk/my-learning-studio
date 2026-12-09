@@ -1,1 +1,84 @@
-{}
+{
+  "checks": [
+    {
+      "check": "verdict_present",
+      "detail": "verdict REJECTED at final_verdict.json",
+      "ok": true
+    },
+    {
+      "check": "defect_list",
+      "detail": "5 defect(s) recorded",
+      "ok": true
+    },
+    {
+      "check": "suggestions_list",
+      "detail": "2 suggestion(s) recorded",
+      "ok": true
+    },
+    {
+      "check": "owner_gate_not_auto_accepted",
+      "detail": "verdict REJECTED waits for an Owner sign-off",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 4,
+    "total": 4
+  },
+  "generated_at": "2026-12-08T08:48:50Z",
+  "html_latest": "runtime/reports/subjects/economy/step5/latest.html",
+  "html_report": "20261208T084850Z_step5_testing_360a536a.html",
+  "kind": "testing",
+  "ok": true,
+  "report": {
+    "checks": [
+      {
+        "check": "verdict_present",
+        "detail": "verdict REJECTED at final_verdict.json",
+        "ok": true
+      },
+      {
+        "check": "defect_list",
+        "detail": "5 defect(s) recorded",
+        "ok": true
+      },
+      {
+        "check": "suggestions_list",
+        "detail": "2 suggestion(s) recorded",
+        "ok": true
+      },
+      {
+        "check": "owner_gate_not_auto_accepted",
+        "detail": "verdict REJECTED waits for an Owner sign-off",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 4,
+      "total": 4
+    },
+    "duration_ms": 0.7,
+    "generated_at": "2026-12-08T08:48:50Z",
+    "kind": "testing",
+    "mode": "deterministic",
+    "model": "auto",
+    "ok": true,
+    "report_path": "",
+    "schema_version": "step5.testing.v1",
+    "status": "PASSED",
+    "step": "step5",
+    "subject": "Economy",
+    "subject_slug": "economy"
+  },
+  "report_id": "20261208T084850Z_step5_testing_360a536a",
+  "report_sha256": "67dc3adb6ecb15b0ef712364d665ec6d8624c532b10b6e128a910821dd990d25",
+  "rollup_path": "runtime/step5/latest_step5_testing.json",
+  "schema_version": "step5.testing.v1",
+  "status": "PASSED",
+  "step": "step5",
+  "subject": "Economy",
+  "subject_id": "economy",
+  "subject_slug": "economy"
+}

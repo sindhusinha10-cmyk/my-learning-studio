@@ -1,0 +1,41 @@
+{
+  "schema_version": "step5.testing.v1",
+  "step": "step5",
+  "kind": "testing",
+  "subject_slug": "economy",
+  "subject": "Economy",
+  "status": "PASSED",
+  "ok": true,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 0.7,
+  "generated_at": "2026-12-08T08:48:50Z",
+  "checks": [
+    {
+      "check": "verdict_present",
+      "ok": true,
+      "detail": "verdict REJECTED at final_verdict.json"
+    },
+    {
+      "check": "defect_list",
+      "ok": true,
+      "detail": "5 defect(s) recorded"
+    },
+    {
+      "check": "suggestions_list",
+      "ok": true,
+      "detail": "2 suggestion(s) recorded"
+    },
+    {
+      "check": "owner_gate_not_auto_accepted",
+      "ok": true,
+      "detail": "verdict REJECTED waits for an Owner sign-off"
+    }
+  ],
+  "counts": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "report_path": ""
+}

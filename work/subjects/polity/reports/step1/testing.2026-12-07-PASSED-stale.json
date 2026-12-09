@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "check": "pytest suite executed for real (not a placeholder row)",
+      "detail": "python -m pytest 'mppsc new nov/step1' run in this session; 153 passed, 0 failed, 3 skipped",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 153,
+    "skipped": 3,
+    "total": 156
+  },
+  "generated_at": "2026-12-07T22:43:47.055380Z",
+  "html_latest": "runtime/reports/subjects/polity/step1/latest.html",
+  "html_report": "20261207T224555Z_step1_testing_c62d903f.html",
+  "kind": "testing",
+  "ok": true,
+  "report": {
+    "checks": [
+      {
+        "check": "pytest suite executed for real (not a placeholder row)",
+        "detail": "python -m pytest 'mppsc new nov/step1' run in this session; 153 passed, 0 failed, 3 skipped",
+        "ok": true
+      }
+    ],
+    "command": "python -m pytest \"mppsc new nov/step1\" -q",
+    "counts": {
+      "failed": 0,
+      "passed": 153,
+      "skipped": 3,
+      "total": 156
+    },
+    "coverage_note": "153 of 156 collected tests passed, 3 skipped, 0 failed. These are Step 1 builder tests (toc_extractor, skeleton_builder, service, era_parenting) and do not prove polity TOC correctness: the polity Step 1 run that produced 12,061 nodes is no longer on disk. See step1/validation.json for the measured in-memory rebuild.",
+    "coverage_scope": "Step 0 and Step 1 shared tooling only. No Step 2 to Step 5 content exists for polity yet.",
+    "detail": "Replaces an earlier single umbrella row ('step1 tests ... ok true') that recorded no actual test execution. These counts come from a real pytest run of the whole directory in this session. Coverage note: 153 of 156 ran and passed; the two Step 0 failures are pre-existing Step 0 defects unrelated to polity content and are recorded, not suppressed.",
+    "generated_at": "2026-12-07T22:43:47.055380Z",
+    "kind": "testing",
+    "not_run": [
+      "Step 2 to Step 5 tests (no polity content yet)",
+      "Browser/print rendering checks for polity",
+      "Accessibility (screen reader, keyboard) checks for polity"
+    ],
+    "ok": true,
+    "pass_rate_percent": 98.1,
+    "schema_version": "subject_reports.testing.v2",
+    "score": 98.1,
+    "status": "PASSED",
+    "step": "step1",
+    "subject": "polity",
+    "subject_slug": "polity"
+  },
+  "report_id": "20261207T224555Z_step1_testing_c62d903f",
+  "report_sha256": "9b5dc241fd636b5eaca53a07c2f69fc656385c6a605544767c7eb9bbbf21d332",
+  "rollup_path": "runtime/step1/latest_step1_testing.json",
+  "schema_version": "step1.testing.v1",
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "polity",
+  "subject_id": "polity",
+  "subject_slug": "polity"
+}

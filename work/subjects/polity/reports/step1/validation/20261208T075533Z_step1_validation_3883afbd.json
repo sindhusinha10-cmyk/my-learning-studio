@@ -1,0 +1,186 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "check": "toc_nodes_complete",
+      "ok": true,
+      "detail": "All 633 TOC nodes have id and title"
+    },
+    {
+      "check": "skeleton_nodes_complete",
+      "ok": true,
+      "detail": "All 623 skeleton nodes have id, title, and level"
+    },
+    {
+      "check": "duplicate_node_ids",
+      "ok": true,
+      "detail": "No duplicate node IDs"
+    },
+    {
+      "check": "p0_blockers",
+      "ok": true,
+      "detail": "No P0 encrypted blockers"
+    },
+    {
+      "check": "gap_coverage",
+      "ok": true,
+      "detail": "1 skeleton gaps documented (0.2% of 623)"
+    },
+    {
+      "check": "coverage_map",
+      "ok": true,
+      "detail": "Coverage: 622/623 nodes (99.8%)"
+    },
+    {
+      "check": "forbidden_dashes",
+      "ok": true,
+      "detail": "No forbidden dashes (U+2013/U+2014) in skeleton"
+    }
+  ],
+  "checked_at": "2026-12-08T07:55:33Z",
+  "schema_version": "step1.validation.v1",
+  "subject": "polity",
+  "limitations": [
+    "pages.json is missing for 9/9 built books; their sheet locators come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md (verified against the source PDFs on 3 books, see inline_page_marker_verification.json) and their printed page labels are unobserved: 02c5f602c7e030ee7a1f27bc, 323729517b34af4a17a8794d, 52305784c24542e2fd8a5188, 67c0932dba67b52bf1e4a8c7, 8ea0a6a00a9be7e434c3227c, b1ae75c6a4b53a7af964037a.",
+    "Owner Accept TOC stays PENDING_M4_REVIEW by instruction; nothing in this build is accepted."
+  ],
+  "c1_checklist": [
+    {
+      "id": "C1-01",
+      "label": "Does each mapped source have an identity tuple?",
+      "question": "Does each mapped source have an identity tuple?",
+      "status": "PASS",
+      "verdict": "PASS",
+      "detail": "Identity tuple (id, title, path, sha256) present for 9/9 TOC books in scope: polity.",
+      "reason": "Identity tuple (id, title, path, sha256) present for 9/9 TOC books in scope: polity.",
+      "evidence": "Identity tuple (id, title, path, sha256) present for 9/9 TOC books in scope: polity.",
+      "evidence_required": "Source ID, file name, bytes, SHA-256, repository path"
+    },
+    {
+      "id": "C1-02",
+      "label": "Is the edition or version recorded?",
+      "question": "Is the edition or version recorded?",
+      "status": "PASS",
+      "verdict": "PASS",
+      "detail": "Edition or version recorded from inspected title or copyright pages for 2/9 TOC books; the remaining 7 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: polity; sample: copyright year 2019.",
+      "reason": "Edition or version recorded from inspected title or copyright pages for 2/9 TOC books; the remaining 7 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: polity; sample: copyright year 2019.",
+      "evidence": "Edition or version recorded from inspected title or copyright pages for 2/9 TOC books; the remaining 7 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: polity; sample: copyright year 2019.",
+      "evidence_required": "Title page or metadata observation, not an assumed reprint"
+    },
+    {
+      "id": "C1-03",
+      "label": "Was the region actually readable?",
+      "question": "Was the region actually readable?",
+      "status": "PASS",
+      "verdict": "PASS",
+      "detail": "Readable extraction (md_ready) for 9 books.",
+      "reason": "Readable extraction (md_ready) for 9 books.",
+      "evidence": "Readable extraction (md_ready) for 9 books.",
+      "evidence_required": "Extraction method plus a rendered page sample"
+    },
+    {
+      "id": "C1-04",
+      "label": "Are printed page and PDF sheet separate, observed fields?",
+      "question": "Are printed page and PDF sheet separate, observed fields?",
+      "status": "BLOCKED",
+      "verdict": "BLOCKED",
+      "detail": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 9/9 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: c0eb0027dcdf81474e1ea5e0 (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable); 8ea0a6a00a9be7e434c3227c (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable).",
+      "reason": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 9/9 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: c0eb0027dcdf81474e1ea5e0 (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable); 8ea0a6a00a9be7e434c3227c (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable).",
+      "evidence": "Both separate locator fields (integer PDF sheet and printed label) cannot be observed for 9/9 readable books; this is an upstream Step 0 ledger gap, disclosed, not repaired here. Samples: c0eb0027dcdf81474e1ea5e0 (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable); 8ea0a6a00a9be7e434c3227c (pages.json ledger absent; PDF sheet numbers come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md and printed labels were not observable).",
+      "evidence_required": "Both locator values for every mapped region"
+    },
+    {
+      "id": "C1-05",
+      "label": "Is region coverage complete for the assigned chapter?",
+      "question": "Is region coverage complete for the assigned chapter?",
+      "status": "PASS",
+      "verdict": "PASS",
+      "detail": "All 9 TOC books mapped with headings; 0 books carry only the disclosed missing-ledger note, no unread-region blocker.",
+      "reason": "All 9 TOC books mapped with headings; 0 books carry only the disclosed missing-ledger note, no unread-region blocker.",
+      "evidence": "All 9 TOC books mapped with headings; 0 books carry only the disclosed missing-ledger note, no unread-region blocker.",
+      "evidence_required": "Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN"
+    },
+    {
+      "id": "C1-06",
+      "label": "Are source-derived topics separated from gap candidates?",
+      "question": "Are source-derived topics separated from gap candidates?",
+      "status": "PASS",
+      "verdict": "PASS",
+      "detail": "Explicit non empty kind present on 623/623 nodes.",
+      "reason": "Explicit non empty kind present on 623/623 nodes.",
+      "evidence": "Explicit non empty kind present on 623/623 nodes.",
+      "evidence_required": "Explicit kind on every topic"
+    },
+    {
+      "id": "C1-07",
+      "label": "Are blockers classified with evidence?",
+      "question": "Are blockers classified with evidence?",
+      "status": "PASS",
+      "verdict": "PASS",
+      "detail": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "reason": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence_required": "BLOCKED_ENCRYPTED, BLOCKED_MISSING_CORPUS, OCR_PENDING with paths or attempts"
+    },
+    {
+      "id": "C1-08",
+      "label": "Are unread regions disclosed?",
+      "question": "Are unread regions disclosed?",
+      "status": "NOT_RUN",
+      "verdict": "NOT_RUN",
+      "detail": "No non-completed regions to disclose.",
+      "reason": "No non-completed regions to disclose.",
+      "evidence": "No non-completed regions to disclose.",
+      "evidence_required": "Named regions and reason, not an empty list by default"
+    },
+    {
+      "id": "C1-09",
+      "label": "Does the chapter agree with the candidate skeleton?",
+      "question": "Does the chapter agree with the candidate skeleton?",
+      "status": "PENDING",
+      "verdict": "PENDING",
+      "detail": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "reason": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence_required": "Diff or explicit proposal to Chief1"
+    },
+    {
+      "id": "C1-10",
+      "label": "Do legacy references join to real files?",
+      "question": "Do legacy references join to real files?",
+      "status": "PASS",
+      "verdict": "PASS",
+      "detail": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "reason": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence_required": "legacy_id_crosswalk_v2 join status and missing file names"
+    },
+    {
+      "id": "C1-11",
+      "label": "Are Step 2 and Step 3 held?",
+      "question": "Are Step 2 and Step 3 held?",
+      "status": "PASS",
+      "verdict": "PASS",
+      "detail": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "reason": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence_required": "HELD_STEP2 and HELD_STEP3 markers"
+    },
+    {
+      "id": "C1-12",
+      "label": "Is the return free of invented facts and forbidden dashes?",
+      "question": "Is the return free of invented facts and forbidden dashes?",
+      "status": "PASS",
+      "verdict": "PASS",
+      "detail": "Zero U+2013/U+2014 in skeleton output: True.",
+      "reason": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence_required": "Zero U+2013 and U+2014 in authored text; claims traced to a region"
+    }
+  ],
+  "step": "step1",
+  "kind": "validation",
+  "subject_slug": "polity",
+  "status": "PASSED",
+  "generated_at": "2026-12-08T07:55:33Z"
+}

@@ -1,1 +1,54 @@
-{}
+{
+  "checks": [
+    {
+      "check": "our_data_integrity",
+      "detail": "136 our_data.json file(s) consistent",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-08T08:48:38Z",
+  "html_latest": "runtime/reports/subjects/economy/step2/latest.html",
+  "html_report": "20261208T084838Z_step2_testing_51d626a9.html",
+  "kind": "testing",
+  "ok": true,
+  "report": {
+    "checks": [
+      {
+        "check": "our_data_integrity",
+        "detail": "136 our_data.json file(s) consistent",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 1,
+      "total": 1
+    },
+    "duration_ms": 18404.6,
+    "generated_at": "2026-12-08T08:48:38Z",
+    "kind": "testing",
+    "mode": "deterministic",
+    "model": "auto",
+    "ok": true,
+    "report_path": "",
+    "schema_version": "step2.testing.v1",
+    "status": "PASSED",
+    "step": "step2",
+    "subject": "Economy",
+    "subject_slug": "economy"
+  },
+  "report_id": "20261208T084838Z_step2_testing_51d626a9",
+  "report_sha256": "a4e9d984ebf05676ec7469e94981a4f50efff7a986e63dc79ebf71273e3e425b",
+  "rollup_path": "runtime/step2/latest_step2_testing.json",
+  "schema_version": "step2.testing.v1",
+  "status": "PASSED",
+  "step": "step2",
+  "subject": "Economy",
+  "subject_id": "economy",
+  "subject_slug": "economy"
+}

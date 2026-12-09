@@ -1,0 +1,51 @@
+{
+  "schema_version": "step2.validation.v1",
+  "step": "step2",
+  "kind": "validation",
+  "subject_slug": "polity",
+  "subject": "Polity",
+  "status": "PASSED",
+  "ok": true,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 2127.5,
+  "generated_at": "2026-12-08T08:03:52Z",
+  "checks": [
+    {
+      "check": "our_data_present",
+      "ok": true,
+      "detail": "9 Step 2 our_data.json file(s) for Polity"
+    },
+    {
+      "check": "our_data_schema",
+      "ok": true,
+      "detail": "claims, omissions, nodes, book_id and counts present"
+    },
+    {
+      "check": "claims_present",
+      "ok": true,
+      "detail": "every subject file carries claims"
+    },
+    {
+      "check": "citations_resolve",
+      "ok": true,
+      "detail": "every claim has a page and a valid sheet range"
+    },
+    {
+      "check": "no_unresolved_conflicts",
+      "ok": true,
+      "detail": "no unresolved conflicts"
+    },
+    {
+      "check": "passages_linked",
+      "ok": true,
+      "detail": "2025/2651 claim(s) carry a TOC node id (76.4%); 0 unplaced block(s) without a recorded reason"
+    }
+  ],
+  "counts": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "report_path": ""
+}

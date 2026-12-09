@@ -1,0 +1,26 @@
+{
+  "schema_version": "step2.testing.v1",
+  "step": "step2",
+  "kind": "testing",
+  "subject_slug": "economy",
+  "subject": "Economy",
+  "status": "PASSED",
+  "ok": true,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 18404.6,
+  "generated_at": "2026-12-08T08:48:38Z",
+  "checks": [
+    {
+      "check": "our_data_integrity",
+      "ok": true,
+      "detail": "136 our_data.json file(s) consistent"
+    }
+  ],
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  },
+  "report_path": ""
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "step2.testing.v1",
+  "step": "step2",
+  "kind": "testing",
+  "subject_slug": "polity",
+  "subject": "Polity",
+  "status": "PASSED",
+  "ok": true,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 1124.8,
+  "generated_at": "2026-12-08T08:05:36Z",
+  "checks": [
+    {
+      "check": "our_data_integrity",
+      "ok": true,
+      "detail": "9 our_data.json file(s) consistent"
+    }
+  ],
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  },
+  "report_path": ""
+}

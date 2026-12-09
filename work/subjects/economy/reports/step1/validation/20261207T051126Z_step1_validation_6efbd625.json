@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "status": "PASSED",
+  "step": "step1",
+  "subject": "economy",
+  "detail": "Step 1 deterministic validation passed: TOC + skeleton built from 137 economy books, C1 checklist PASS, acceptance held at PENDING_M4_REVIEW for the Owner",
+  "checks": [
+    {
+      "ok": true,
+      "detail": "skeleton built: 5616 nodes"
+    },
+    {
+      "ok": true,
+      "detail": "C1-01..C1-11 PASS, C1-12 PENDING (Owner gate)"
+    },
+    {
+      "ok": true,
+      "detail": "acceptance_status PENDING_M4_REVIEW, is_accepted_toc false (never auto-accepted)"
+    },
+    {
+      "ok": true,
+      "detail": "zero U+2013/U+2014 in emitted skeleton"
+    }
+  ],
+  "counts": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "recorded_at": "2026-12-07T05:11:26.424117Z",
+  "kind": "validation",
+  "subject_slug": "economy",
+  "generated_at": "2026-12-07T05:11:26Z"
+}

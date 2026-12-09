@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "status": "PASSED",
+  "step": "step2",
+  "subject": "modern-history",
+  "detail": "Step 2 evidence placement: 26 of 27 books built (1 encrypted source excluded by design); validate 10/10, tests 3/3",
+  "counts": {
+    "total": 27,
+    "passed": 26,
+    "excluded_encrypted": 1
+  },
+  "recorded_at": "2026-12-07T04:50:00.674507Z",
+  "kind": "implementation",
+  "subject_slug": "modern-history",
+  "generated_at": "2026-12-07T04:50:00Z"
+}

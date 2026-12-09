@@ -1,44 +1,62 @@
 {
-  "checks": null,
-  "counts": {
-    "failed": 0,
-    "passed": 1,
-    "total": 1
-  },
-  "generated_at": "2026-12-07T05:11:26Z",
-  "html_latest": "runtime/reports/subjects/economy/step1/latest.html",
-  "html_report": "20261207T051126Z_step1_testing_afe848e9.html",
+  "checks": [],
+  "counts": null,
+  "generated_at": "2026-12-07T21:25:08Z",
+  "html_latest": "reports/subjects/economy/step1/latest.html",
+  "html_report": "20261207T212508Z_step1_testing_3681168d.html",
   "kind": "testing",
   "ok": true,
   "report": {
-    "counts": {
-      "failed": 0,
-      "passed": 1,
-      "total": 1
-    },
-    "detail": "Step 1 unit test suite executed by the pipeline run",
-    "generated_at": "2026-12-07T05:11:26Z",
+    "checks": [],
+    "generated_at": "2026-12-07T21:25:08Z",
     "kind": "testing",
     "ok": true,
-    "recorded_at": "2026-12-07T05:11:26.424117Z",
+    "schema_version": "step1.testing.v1",
     "status": "PASSED",
     "step": "step1",
-    "subject": "economy",
+    "subject": "Economy",
     "subject_slug": "economy",
+    "tested_at": "2026-12-07T21:20:31Z",
     "tests": [
       {
-        "file": "step1/tests (toc_extractor, skeleton_builder, service, era_parenting)",
-        "ok": true
+        "file": "step1/tests/test_toc_extractor.py",
+        "ok": true,
+        "stderr": "",
+        "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\AkshatSinha\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.14.2, langsmith-0.10.17, base-url-2.1.0, playwright-0.9.0\ncollecting ... collected 9 items\n\nstep1/tests/test_toc_extractor.py::test_levels_ranges_and_stable_output PASSED [ 11%]\nstep1/tests/test_toc_extractor.py::test_boilerplate_part_and_letter_rows_are_ignored PASSED [ 22%]\nstep1/tests/test_toc_extractor.py::test_generic_chapter_gets_subtitle_from_its_own_body PASSED [ 33%]\nstep1/tests/test_toc_extractor.py::test_four_levels_and_deeper_headings_are_clamped PASSED [ 44%]\nstep1/tests/test_toc_extractor.py::test_gap_before_first_sheet_and_ignored_ocr PASSED [ 55%]\nstep1/tests/test_toc_extractor.py::test_book_binding_when_no_headings PASSED [ 66%]\nstep1/tests/test_toc_extractor.py::test_missing_files_become_blockers PASSED [ 77%]\nstep1/tests/test_toc_extractor.py::test_build_toc_is_order_independent_and_hashes PASSED [ 88%]\nstep1/tests/test_toc_extractor.py::test_no_dash_characters PASSED        [100%]\n\n============================== 9 passed in 0.21s ==============================\n"
+      },
+      {
+        "file": "step1/tests/test_front_matter.py",
+        "ok": true,
+        "stderr": "",
+        "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\AkshatSinha\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.14.2, langsmith-0.10.17, base-url-2.1.0, playwright-0.9.0\ncollecting ... collected 9 items\n\nstep1/tests/test_front_matter.py::test_page_texts_normalises_crlf PASSED [ 11%]\nstep1/tests/test_front_matter.py::test_printed_contents_needs_a_run_and_reads_titles PASSED [ 22%]\nstep1/tests/test_front_matter.py::test_numbered_question_list_is_not_a_contents_page PASSED [ 33%]\nstep1/tests/test_front_matter.py::test_locate_title_finds_the_body_page_and_reports_absence PASSED [ 44%]\nstep1/tests/test_front_matter.py::test_edition_evidence_reads_a_title_page PASSED [ 55%]\nstep1/tests/test_front_matter.py::test_edition_evidence_is_absent_when_the_text_has_none PASSED [ 66%]\nstep1/tests/test_front_matter.py::test_page_headings_anchor_to_the_page_and_skip_running_headers PASSED [ 77%]\nstep1/tests/test_front_matter.py::test_page_headings_need_more_than_one_entry PASSED [ 88%]\nstep1/tests/test_front_matter.py::test_no_forbidden_dashes_in_module_output PASSED [100%]\n\n============================== 9 passed in 0.04s ==============================\n"
+      },
+      {
+        "file": "step1/tests/test_skeleton_builder.py",
+        "ok": true,
+        "stderr": "",
+        "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\AkshatSinha\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.14.2, langsmith-0.10.17, base-url-2.1.0, playwright-0.9.0\ncollecting ... collected 10 items\n\nstep1/tests/test_skeleton_builder.py::test_hierarchy_merge_gap_and_levels PASSED [ 10%]\nstep1/tests/test_skeleton_builder.py::test_same_title_in_two_books_stays_separate PASSED [ 20%]\nstep1/tests/test_skeleton_builder.py::test_four_level_parent_chain PASSED [ 30%]\nstep1/tests/test_skeleton_builder.py::test_ids_stable_when_book_order_changes PASSED [ 40%]\nstep1/tests/test_skeleton_builder.py::test_invalid_level_and_duplicate_item_id_rejected PASSED [ 50%]\nstep1/tests/test_skeleton_builder.py::test_legacy_is_reference_only PASSED [ 60%]\nstep1/tests/test_skeleton_builder.py::test_ai_draft_is_prefixed_and_never_coverage PASSED [ 70%]\nstep1/tests/test_skeleton_builder.py::test_ai_failure_keeps_deterministic_skeleton PASSED [ 80%]\nstep1/tests/test_skeleton_builder.py::test_export_hashes_and_pending_status PASSED [ 90%]\nstep1/tests/test_skeleton_builder.py::test_no_dash_characters PASSED     [100%]\n\n============================= 10 passed in 0.08s ==============================\n"
+      },
+      {
+        "file": "step1/tests/test_service.py",
+        "ok": true,
+        "stderr": "",
+        "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\AkshatSinha\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.14.2, langsmith-0.10.17, base-url-2.1.0, playwright-0.9.0\ncollecting ... collected 4 items\n\nstep1/tests/test_service.py::test_build_state_node_and_export PASSED     [ 25%]\nstep1/tests/test_service.py::test_build_rejects_empty_scope_and_busy PASSED [ 50%]\nstep1/tests/test_service.py::test_state_has_no_absolute_source_path PASSED [ 75%]\nstep1/tests/test_service.py::test_missing_markdown_is_reported_as_blocker PASSED [100%]\n\n============================== 4 passed in 6.02s ==============================\n"
+      },
+      {
+        "file": "step1/tests/test_toc_handoff.py",
+        "ok": true,
+        "stderr": "",
+        "stdout": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- C:\\Users\\AkshatSinha\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\mppsc new nov\nconfigfile: pytest.ini\nplugins: anyio-4.14.2, langsmith-0.10.17, base-url-2.1.0, playwright-0.9.0\ncollecting ... collected 4 items\n\nstep1/tests/test_toc_handoff.py::TocHandoffTests::test_accept_toc_blocks_on_failing_c1_verdict PASSED [ 25%]\nstep1/tests/test_toc_handoff.py::TocHandoffTests::test_accept_toc_reads_status_when_verdict_is_missing PASSED [ 50%]\nstep1/tests/test_toc_handoff.py::TocHandoffTests::test_merge_then_accept_writes_handoff_and_requires_accepted_by PASSED [ 75%]\nstep1/tests/test_toc_handoff.py::TocHandoffTests::test_step2_gate_reads_the_handoff PASSED [100%]\n\n============================== 4 passed in 2.79s ==============================\n"
       }
     ]
   },
-  "report_id": "20261207T051126Z_step1_testing_afe848e9",
-  "report_sha256": "6e99ae57352577a65f57f2d7a08d7a970d04e01e614dbb2232f3c9b69f8131d0",
-  "rollup_path": "runtime/step1/latest_step1_testing.json",
+  "report_id": "20261207T212508Z_step1_testing_3681168d",
+  "report_sha256": "05bdeba85cee82a33ce9d50a487dc87d2e37219762740c8c743955a2ae78d4bb",
+  "rollup_path": "step1/latest_step1_testing.json",
   "schema_version": "step1.testing.v1",
   "status": "PASSED",
   "step": "step1",
-  "subject": "economy",
+  "subject": "Economy",
   "subject_id": "economy",
   "subject_slug": "economy"
 }

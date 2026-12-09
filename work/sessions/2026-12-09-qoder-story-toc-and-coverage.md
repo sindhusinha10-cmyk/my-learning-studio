@@ -327,3 +327,35 @@ Commands actually run and their results: `npm run dev` in `webapp`, log `Ready i
 `GET / 200 in 129ms`; `curl` on http://127.0.0.1:3000/ returned 200; `taskkill /PID 4744 /F` returned
 SUCCESS; `netstat -ano | grep :8089` returned 0 lines; `git merge-base --is-ancestor 8f5ed823 HEAD`
 said yes, so freebuff's commit is local only and I have not pushed it.
+
+### 4.12 Lane EVIDENCE, and the polity Step 1 pass that no longer holds
+
+The Owner said step 0 of my plan was already running slowly and told me to do whatever was needed. I
+checked first: `work/subjects/polity/reports/step2/validation.json` was still 2 bytes, nothing under
+`work/subjects` had been touched since 07:22, no process was writing there and the last commit under
+that path predates it. So it was not slow, it had never started. I ran it as a bounded subagent task
+rather than a watcher. It copied 147 files, all hashes matched, and wrote
+`work/subjects/REPORT-PROVENANCE-2026-12-09.md`.
+
+It also contradicted two things I had told it, which is why I write that down instead of the success
+line: the Step 1 folders already had real reports, and economy has genuine Step 2 to Step 5 reports in
+runtime including a Step 5 final verdict of REJECTED that the tracked tree never showed.
+
+The real finding is the polity conflict. Tracked Step 1 validation says PASSED from 2026-12-07 against
+a 12061 node artifact that no longer exists. The runtime run of 2026-12-09T08:49:36Z says FAILED
+because `no_p0_blockers` does not hold, three polity volumes missing `pages.json` and one with no
+readable contents. My no-shrink rule first preserved the stale PASSED, which is the wrong trade, so I
+installed the December 9 validation and testing as the tracked files and archived the older ones beside
+them under explicit stale names. Verified with sha256, 3493b843042a and 2af7cc3be973, both matching the
+runtime source. Nothing was deleted.
+
+I did not touch `work/subjects/polity/pipeline-state.json`, which still says step0 and step1 PASS from
+2026-12-07T22:46:05Z. `tools/pipeline_state.py` line 97 refuses that downgrade without
+`--confirm USER_APPROVED_RESET` and that phrase is the Owner's, not mine. So the honest state to report
+is: the evidence now shows the failure, the ledger still shows the pass, and the Owner has to decide
+whether four unreadable books out of 41 block a Step 1 acceptance when coverage itself measured 96.4.
+
+Commands run for this: `git status --porcelain | grep -v work/subjects` returned only another agent's
+`mppsc new nov/step0/check_ui.py`; `find work/subjects -path "*reports/step2/*" -name "*.json"` gave
+2-byte sizes at 07:22; the Python comparisons printed the status and timestamp table quoted above;
+`grep -n` on `tools/pipeline_state.py` located the guardrail at line 97.

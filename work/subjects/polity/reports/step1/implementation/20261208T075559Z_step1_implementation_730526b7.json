@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "status": "PASSED",
+  "step": "step1",
+  "kind": "implementation",
+  "mode": "deterministic",
+  "checks": [
+    {
+      "name": "toc_nodes",
+      "ok": true,
+      "detail": "623 node(s) built"
+    },
+    {
+      "name": "gaps",
+      "ok": true,
+      "detail": "1 gap(s) recorded, non blocking"
+    }
+  ],
+  "counts": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "subject_slug": "polity",
+  "subject": "Polity",
+  "generated_at": "2026-12-08T07:55:59Z"
+}

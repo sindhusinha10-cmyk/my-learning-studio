@@ -512,3 +512,41 @@ and the Owner accepts Step 1. `step2/link_stage.py` already enforces that and re
 Held for the Owner: whether Steps 3 to 5 must hard-refuse while the TOC is unaccepted, whether
 "properly linked" becomes a gate, and whether the two unpushed commits `8f5ed823` and `9e5d5ff4` go to
 origin. My own commit sits on top of freebuff's, so pushing publishes their work as well as mine.
+
+## 14. Lane EVIDENCE result, and the polity Step 1 conflict it exposed
+
+The subagent pass copied 147 files from `mppsc new nov/runtime/reports/subjects/` into
+`work/subjects/`, all 147 sha256 pairs matching their source, nothing written outside `work/subjects`,
+and `mppsc new nov/step0/check_ui.py` untouched. Index at
+`work/subjects/REPORT-PROVENANCE-2026-12-09.md`, 298 lines, zero U+2013 and zero U+2014.
+
+Two assumptions I had given it were wrong, and it said so:
+
+- The Step 1 folders already held real reports for all three subjects, 8535 and 16161 and 14292 bytes,
+  not stubs. Only Steps 2 to 5 were placeholders, plus polity Step 2 implementation, where no runtime
+  report exists at all.
+- The Owner's belief that this was already running was half right: economy has real reports for Steps 2,
+  3, 4 and 5 in runtime, and Step 5 carries a final verdict of REJECTED, which the tracked tree did not
+  show. Nobody should read the old tracked tree and conclude economy passed.
+
+The important find is a conflict, not a copy. Polity Step 1 tracked `validation.json` says PASSED,
+8535 bytes, generated 2026-12-07T22:26:00Z, and it describes an artifact of 12061 nodes across 159 books
+that has since been overwritten. The runtime copy is the December 9 run, generated 2026-12-09T08:49:36Z,
+3056 bytes, status FAILED, because `no_p0_blockers` does not hold: three polity volumes are missing
+`pages.json` and one has no readable contents list or chapter headings. My own rule against shrinking a
+tracked file first kept the stale PASSED, which would have hidden a newer failure, so at 11:50 I
+installed the December 9 `validation.json` and `testing.json` as the tracked copies and archived the
+December files beside them as `validation.2026-12-07-PASSED-stale.json` and
+`testing.2026-12-07-PASSED-stale.json`. Nothing deleted, bytes hashed before and after.
+
+`work/subjects/polity/pipeline-state.json` still records step0 and step1 as PASS at
+2026-12-07T22:46:05Z. `tools/pipeline_state.py` line 97 refuses a downgrade without
+`--confirm USER_APPROVED_RESET`, which under `AGENTS.md` section 9 belongs to the Owner, so I did not
+use it. This is now an explicit Owner decision: does a Step 1 that fails the blocker check, on grounds
+that are four unreadable books out of 41 rather than a coverage problem, still count as a Step 1 pass
+for the purposes of acceptance?
+
+Also recorded: 25 tracked placeholders stay empty with a stated reason each, modern-history Step 1
+implementation run history was deliberately not all copied because 9848 near-identical 532-byte stubs
+would add 45 MB, and a Python file sits inside a reports folder at
+`work/subjects/modern-history/reports/step1/_reproduce_subagent3.py`, left alone for its owner.

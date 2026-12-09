@@ -1,0 +1,36 @@
+{
+  "schema_version": "step1.testing.v1",
+  "step": "step1",
+  "kind": "testing",
+  "subject_slug": "polity",
+  "subject": "Polity",
+  "status": "PASSED",
+  "ok": true,
+  "mode": "deterministic",
+  "model": "auto",
+  "duration_ms": 45.5,
+  "generated_at": "2026-12-09T08:49:36Z",
+  "checks": [
+    {
+      "check": "toc_hash",
+      "ok": true,
+      "detail": "toc.json sha256 matches recorded state"
+    },
+    {
+      "check": "skeleton_hash",
+      "ok": true,
+      "detail": "skeleton.json sha256 matches recorded state"
+    },
+    {
+      "check": "toc_scope",
+      "ok": true,
+      "detail": "41 book(s) in TOC scope"
+    }
+  ],
+  "counts": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "report_path": ""
+}

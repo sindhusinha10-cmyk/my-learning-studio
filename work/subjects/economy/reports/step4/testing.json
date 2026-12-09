@@ -1,1 +1,75 @@
-{}
+{
+  "checks": [
+    {
+      "check": "validation_reproducible",
+      "detail": "deterministic validation status PASSED",
+      "ok": true
+    },
+    {
+      "check": "pdf_header",
+      "detail": "book_proof.pdf starts with %PDF-",
+      "ok": true
+    },
+    {
+      "check": "book_title",
+      "detail": "title: MPPSC Economy",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 3,
+    "total": 3
+  },
+  "generated_at": "2026-12-08T08:48:49Z",
+  "html_latest": "runtime/reports/subjects/economy/step4/latest.html",
+  "html_report": "20261208T084849Z_step4_testing_d171d1b7.html",
+  "kind": "testing",
+  "ok": true,
+  "report": {
+    "attribution": "modern-history",
+    "checks": [
+      {
+        "check": "validation_reproducible",
+        "detail": "deterministic validation status PASSED",
+        "ok": true
+      },
+      {
+        "check": "pdf_header",
+        "detail": "book_proof.pdf starts with %PDF-",
+        "ok": true
+      },
+      {
+        "check": "book_title",
+        "detail": "title: MPPSC Economy",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 3,
+      "total": 3
+    },
+    "duration_ms": 2708.8,
+    "generated_at": "2026-12-08T08:48:49Z",
+    "kind": "testing",
+    "mode": "deterministic",
+    "model": "auto",
+    "ok": true,
+    "report_path": "",
+    "schema_version": "step4.testing.v1",
+    "status": "PASSED",
+    "step": "step4",
+    "subject": "Economy",
+    "subject_slug": "economy"
+  },
+  "report_id": "20261208T084849Z_step4_testing_d171d1b7",
+  "report_sha256": "c2d2f21bc65153cc735914c2a635e1ed7fcfa55ecb8e7e75b9d9711e2ec5b179",
+  "rollup_path": "runtime/step4/latest_step4_testing.json",
+  "schema_version": "step4.testing.v1",
+  "status": "PASSED",
+  "step": "step4",
+  "subject": "Economy",
+  "subject_id": "economy",
+  "subject_slug": "economy"
+}

@@ -1,1 +1,54 @@
-{}
+{
+  "checks": [
+    {
+      "check": "our_data_integrity",
+      "detail": "9 our_data.json file(s) consistent",
+      "ok": true
+    }
+  ],
+  "counts": {
+    "failed": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "generated_at": "2026-12-08T08:05:36Z",
+  "html_latest": "runtime/reports/subjects/polity/step2/latest.html",
+  "html_report": "20261208T080536Z_step2_testing_2b719365.html",
+  "kind": "testing",
+  "ok": true,
+  "report": {
+    "checks": [
+      {
+        "check": "our_data_integrity",
+        "detail": "9 our_data.json file(s) consistent",
+        "ok": true
+      }
+    ],
+    "counts": {
+      "failed": 0,
+      "passed": 1,
+      "total": 1
+    },
+    "duration_ms": 1124.8,
+    "generated_at": "2026-12-08T08:05:36Z",
+    "kind": "testing",
+    "mode": "deterministic",
+    "model": "auto",
+    "ok": true,
+    "report_path": "",
+    "schema_version": "step2.testing.v1",
+    "status": "PASSED",
+    "step": "step2",
+    "subject": "Polity",
+    "subject_slug": "polity"
+  },
+  "report_id": "20261208T080536Z_step2_testing_2b719365",
+  "report_sha256": "9602b71bedaa12e5ae698bffd4ff20fab1e0ade67d72d0e709760300f777e2b7",
+  "rollup_path": "runtime/step2/latest_step2_testing.json",
+  "schema_version": "step2.testing.v1",
+  "status": "PASSED",
+  "step": "step2",
+  "subject": "Polity",
+  "subject_id": "polity",
+  "subject_slug": "polity"
+}
