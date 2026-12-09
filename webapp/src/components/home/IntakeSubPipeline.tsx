@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { Plus, Check, ArrowRight, AlertTriangle, FileText, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { IntakeSubPipeline as IntakeSubPipelineData } from '@/lib/intake';
 import {
-  IntakeSubPipeline,
   newIntakeItem,
   markScopeChecked,
   markRightsChecked,
@@ -16,8 +16,8 @@ import {
 import type { IntakeItem } from '@/lib/pipeline';
 
 interface IntakeSubPipelineProps {
-  pipeline: IntakeSubPipeline;
-  onChange: (pipeline: IntakeSubPipeline) => void;
+  pipeline: IntakeSubPipelineData;
+  onChange: (pipeline: IntakeSubPipelineData) => void;
 }
 
 export default function IntakeSubPipeline({

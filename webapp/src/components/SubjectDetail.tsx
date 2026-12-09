@@ -79,9 +79,7 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
   const params = useParams();
   const subject = getSubjectData(subjectSlug);
   const chapters = getSubjectChapters(subjectSlug);
-  
-  if (!subject) return null;
-  
+
   const [viewMode, setViewMode] = useState<'overview' | 'pipeline' | 'blueprints' | 'chapters' | 'assets' | 'comms' | 'hierarchy'>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [backendStats, setBackendStats] = useState<BackendStats | null>(null);
@@ -114,7 +112,9 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
       };
     }
   }, [subjectSlug]);
-  
+
+  if (!subject) return null;
+
   const chaptersByPart = groupChaptersByPart(chapters);
   const completedChapters = chapters.filter(c => c.status === 'completed').length;
   const inProgressChapters = chapters.filter(c => c.status === 'in-progress').length;
