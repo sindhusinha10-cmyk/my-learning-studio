@@ -51,6 +51,86 @@ gets one entry here, written when the change is decided and completed when the w
 
 ---
 
+### A-003: Coverage rows must state whether the link is actually sound
+
+- Timestamp: 2026-12-09T10:13:03+00:00
+- Area: pipeline step 1, coverage data contract
+- Status: DONE
+
+**What the Owner said**
+
+The Owner asked, about the PARTIAL and COVERED rows: "in partial one make sure to put whether
+coverage is properly linked and properly 100%".
+
+**What the agent planned**
+
+- A COVERED row only means a named chapter shares at least two specific words with a syllabus
+  subtopic and carries a real book id and sheet range. That is a title match, not proof the
+  subtopic is taught. The percentage could not answer the Owner's question, so a second,
+  separate measurement was needed rather than a redefinition of COVERED.
+- New module `step1/link_audit.py` opens the sheets each row cites, from the extracted markdown
+  in `mppsc new nov/book_md/`, and reports which of the unit's own words are present there.
+- Per-row fields: `text_checked` (READ, NO_MD_FILE, NO_SHEETS, NO_LINK, NOT_MEASURED),
+  `fully_covered` (ALL_UNIT_WORDS_IN_LINKED_RANGE, SOME_UNIT_WORDS_MISSING, NOT_MEASURED),
+  `tokens_total`, `tokens_found_count`, `tokens_missing`, `text_match_pct`, plus `locator` and
+  `scope`. Totals add `text_checked_units`, `text_unavailable_units`, `word_complete_units`,
+  `word_absent_units`, `link_scope_refused`, `link_locator_missing`.
+- Hard rule: the audit may never raise `topic_coverage_pct`. It is read inside
+  `story_coverage.run()` between the mapping and the write, so the artifact carries the words
+  check with it, and `coverage.md` gains a `## Link quality` section the Owner reads at the gate.
+- One linguistic licence only: a unit word matches its plain singular or plural form. Nothing
+  else is forgiven, and no judgement about teaching quality is made.
+
+**What the agent did**
+
+`step1/link_audit.py` added with a per-book sheet cache so each book markdown is parsed once.
+`step1/coverage_map.py` gained the link constants, `_link_info`, `link_totals`, `_link_sentence`
+and `_render_link_section`. `step1/story_coverage.py` calls the audit before the write.
+`step1/syllabus.py` registered the two new trees, and `step1/syllabus/modern-history.json`
+(7 parts, 23 topics, 128 units) and `step1/syllabus/economy.json` (7 parts, 24 topics, 127
+units) were authored so both subjects have a real denominator instead of a scaffold one.
+`step1/tests/test_link_audit.py` added with 8 tests.
+
+Measured on the real artifacts, all three subjects:
+
+| subject | units | covered | pct | sheets read | every unit word present | no unit word present |
+| --- | --- | --- | --- | --- | --- | --- |
+| polity | 112 | 108 | 96.4 | 112 | 29 | 12 |
+| modern-history | 128 | 104 | 81.2 | 103 | 7 | 10 |
+| economy | 127 | 108 | 85.0 | 127 | 3 | 8 |
+
+Polity gates still all six pass and its percentage stayed 96.4, so the audit did not move a
+coverage number. Modern-history G-COV-1 fails honestly at 81.2 against the 90.0 floor, with 13
+units unreadable because the B_L_Grover book markdown `7fe31002d6daa656812c03fc` is not in
+`book_md/` and 12 units carry no locator. Economy has 127 coverage rows and zero story segments
+because its skeleton has no `topic-` node; G-STORY-1 and G-STORY-2 pass there only because there
+is nothing to fail, and that is recorded as a gap, not as a pass.
+
+**Verification**
+
+- `"mppsc new nov/step0/.venv/Scripts/python.exe" -m pytest "mppsc new nov/step1/tests" -q`:
+  330 passed, 2 skipped in 46.04s.
+- `story_coverage.run()` for polity, modern-history and economy: the table above, read from the
+  written `coverage.json` totals.
+- `"mppsc new nov/step0/.venv/Scripts/python.exe" -m pytest "mppsc new nov/step2/tests/test_link_stage.py" -q`:
+  7 passed in 0.43s, so the Step 2a stage still runs against the new coverage file.
+- `tools/nodash.py`: clean. Per-file scan of the nine authored files: zero U+2013 and zero
+  U+2014, no non-ASCII in the plan or the mails.
+- `GET /api/step1/state?subject=polity` on the running server: 112 rows carry `link`, totals
+  carry `word_complete_units` 29 and `word_absent_units` 12, `story_coverage_gates` present.
+- NOT_RUN: no independent reviewer has inspected this change, and no gate was accepted.
+
+**Related files**
+
+- `mppsc new nov/step1/link_audit.py`
+- `mppsc new nov/step1/coverage_map.py`
+- `mppsc new nov/step1/story_coverage.py`
+- `mppsc new nov/step1/syllabus.py`, `step1/syllabus/modern-history.json`, `step1/syllabus/economy.json`
+- `mppsc new nov/step1/tests/test_link_audit.py`
+- `work/coordination-v1/KILO-OPENCODE-EXECUTION-PLAN-2026-12-09.md`
+
+---
+
 ### A-002: Step 2 split into a deterministic link part and a detail part
 
 - Timestamp: 2026-12-09T09:21:06+00:00

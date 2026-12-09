@@ -31,6 +31,10 @@ In order, in the Owner's own terms:
 7. The Owner then asked for a web app that is online and said they do not want a process that checks repeatedly, with an option in the web app to start it and stopped by default.
 8. On 2026-12-09 the Owner stated they are "ok with the toc and its mapping with coverage", that more input is needed later, and asked what the C1 blockers are and why some coverage is partial.
 9. The Owner then asked this agent to write down what was planned and discussed and to commit it in detail so that everyone can understand it, and to tell all agents in `AGENTS.md` that the Owner wants a comprehensive record showing what the user discussed with that agent (agent name, system name and profile account name), what that agent planned and what that agent did.
+10. The Owner asked for a better Step 1 screen: the whole TOC as heading levels on the left because "we can plan not in detail as right now we dont have the detail", all topics and subtopics on the right with how their text goes to the actual TOC, and "I dont want such thing like c108 is nto done what is this toally non understandable thing". The Owner also proposed splitting Step 2 into a deterministic link part and a detail part, and asked for a plan plus an architecture change log in the `architecture` folder with timestamps, what the user said, what the agent planned and what the agent did.
+11. The Owner then said: "in partial one make sure to put whether coverage is properly linked and properly 100%", "This c1 c2 thing if appear then tell me properly human understanding way please otherwise agent can solve it by his own", "now complete the step1 for polity modern history economics", "check mails" and "continue with free subagentd".
+12. The Owner asked for a plan to be created and said they will ask Kilo and opencode to execute it right now, that "we have to see how the things are going from last to end of pipeline steps so keep it in mind", and "also see we have no duplicate work".
+13. The Owner forwarded freebuff's completion report for A-001 and A-002, which ended with the request "Please open Step 1 for Polity and look at the plan pane, the mode switch and the two filters."
 
 ## 3. What was planned
 
@@ -151,6 +155,50 @@ Modern History has two PARTIAL rows (Post-Independence Consolidation and Reorgan
 
 Full coverage cannot be produced by lowering the two token threshold or by rewording the syllabus, because that would inflate the number without adding a source. It needs one of: real chapters in the library that teach those units (for example a Madhya Pradesh history source, which the library does not currently hold), or an Owner approved placement override, which can raise a row to at most PARTIAL unless a token is actually shared.
 
+### 4.7 The link quality measurement, answering "properly linked and properly 100"
+
+A COVERED row only means a chapter title shares two specific words with a syllabus subtopic and carries a real locator. To answer the Owner's question a second measurement was added that does not touch the percentage:
+
+- `mppsc new nov/step1/link_audit.py` (new) opens the sheets each row cites from `mppsc new nov/book_md/<book_id>.md` through `contents_parser.page_texts`, caches one parse per book, and records which of the unit's own words appear there. The only linguistic licence is plain singular and plural matching, stated in the module docstring.
+- `mppsc new nov/step1/coverage_map.py` gained the link constants, `_link_info`, `link_totals`, `_link_sentence` and `_render_link_section`, so `coverage.md` now carries a `## Link quality` section with the counters and a per-PARTIAL-row table.
+- `mppsc new nov/step1/story_coverage.py` calls `link_audit.audit_coverage(coverage)` between the mapping and the write, with a comment stating the audit cannot raise the coverage percentage.
+- `mppsc new nov/step1/syllabus/modern-history.json` (7 parts, 23 topics, 128 units) and `step1/syllabus/economy.json` (7 parts, 24 topics, 127 units) were authored by free subagents, registered in `step1/syllabus.py`, so both subjects now have a real denominator instead of scaffold topic nodes.
+- `mppsc new nov/step1/tests/test_link_audit.py` (new, 8 tests) and updates to `test_coverage_map.py` and `test_story_coverage.py`.
+
+Measured today on the real artifacts:
+
+| subject | units | covered | pct | sheets read | every unit word present | no unit word present | gates |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| polity | 112 | 108 | 96.4 | 112 | 29 | 12 | all six pass |
+| modern-history | 128 | 104 | 81.2 | 103 | 7 | 10 | G-COV-1 fails |
+| economy | 127 | 108 | 85.0 | 127 | 3 | 8 | G-COV-1 fails |
+
+Polity's percentage did not move, which is the point: the audit reports against the same rows. Modern-history 13 units are unreadable because `book_md/7fe31002d6daa656812c03fc.md` (B_L_Grover) does not exist and 12 units have no locator. Economy has 127 coverage rows and zero story segments because its skeleton has no `topic-` node, so G-STORY-1 and G-STORY-2 pass there only vacuously; that is recorded as a gap in Step 1, not as a pass.
+
+### 4.8 The plan for Kilo and opencode
+
+`work/coordination-v1/KILO-OPENCODE-EXECUTION-PLAN-2026-12-09.md` was written and committed at `1bc270b2`, then rewritten after the two maps below returned. It carries the Owner's five instructions, the ground rules, the measured Step 1 table, three lanes that do not overlap, a no-duplicate-work ownership table, the real Steps 2 to 5 map, the human-decision list and paste-ready dispatch prompts. `work/mailboxes/kilo/inbox/QODER-TO-KILO-STEP1-PLAIN-LANGUAGE-PLAN-2026-12-09.md` and `.../QODER-TO-KILO-STEP1-BROWSER-FINDINGS-2026-12-09.md` are the handoffs. opencode and freebuff have no registered mailbox directory, so their copies travel through the Owner.
+
+Two free `Explore` subagents were used for the reading, because the main context should not hold a corpus scan. Both returned with file and line evidence. The parts that changed the plan:
+
+- Only Step 2 refuses to run while the Step 1 TOC is unaccepted (`step2/link_stage.py:81-89`, `step2/service.py:568` raising `STEP1_NOT_ACCEPTED`). Steps 3, 4 and 5 do not check Step 1 acceptance at all (`step0/server.py:3983-3985`, `:4047`, `step5/acceptance_gate.py:538-565`), so chapters and a PDF are reachable today for an unaccepted subject.
+- Steps 2 to 5 write only into gitignored `runtime/`; `tools/mirror_reports.py` is what copies into tracked `work/subjects/<slug>/reports/stepN/`. For economy those tracked copies are 2-byte `{}` placeholders, so `work/subjects/economy/pipeline-state.json:44-101` points at evidence another host cannot read.
+- Economy's 2026-12-08 records have real reasons: step2 FAIL at 5649 of 6810 claims node-linked, 83.0 against a 0.90 threshold (`step0/subject_reports.py:57`, `:675`); step3 FAIL with 6 of 12 checkers failing on a 16-chapter sample; step5 BLOCKED on prior steps plus no Owner sign-off.
+- The full id inventory for the plain-English dictionary: `G-STORY-*` and `G-COV-*` at `step1/validator_guard.py:131`; `C2-01` to `C2-12` at `step2/service.py:125-136`; Step 3 has no `C3-xx` ids at all, only checker names at `step3/checkers/run_all.py:21-28`; Step 4 uses check names at `step4/assemble.py:154-254`; Step 5 uses uppercase codes at `step5/acceptance_gate.py:643-685`. `P0-P16` and `F1-F7` exist only as prose, not as ids any code emits.
+- A per-subject Steps 0 to 5 view already partly exists (`/api/pipeline/gates` at `step0/server.py:2141`, `HomeView.jsx:23`, `StepGateBar.jsx:93` imported by five step views but not by `Step5View.jsx`), while `tools/pipeline_state.py` is CLI only and is not exposed over HTTP.
+
+### 4.9 The browser verification freebuff did not run
+
+freebuff's commit `a42fb6d4` was build-verified only and asked for the screen to be opened. This agent opened http://127.0.0.1:8089 in the built-in browser, reloaded with cache ignored, and read the accessibility tree plus screenshots for polity and economy.
+
+Confirmed working: the four tiles, "The plan" pane with the Syllabus plan and Book chapters switch, topic headings with Covered and Partly covered chips, the All, Partly covered and Not covered filter, the search box, and the right pane line `Covered by: 23.) Polity Part-2 (VISION-2021), 7.1. Historical background, sheet 224`.
+
+Seven defects found and assigned to Lane B, all in plan section 3. Two are visible nonsense to the Owner: a literal `\U00B7` printed in the Step 1 heading and in Book chapters mode, and `Per-subject gate from /api/pipeline/subject-status` used as user text. One is a real functional fault: `#/step1?subject=economy` sits on `Loading Step 1 story and coverage artifacts.` forever although the same endpoint returns 127 coverage rows at 85.0 percent, because economy has zero story segments. One is a stale-process fault: the running server still holds the pre-`1bc270b2` `step1` modules, so its `units_note` contradicts its own table; clearing it needs one restart, which was left to the Owner rather than done by an agent.
+
+`GET /api/step1/state?subject=polity` was probed directly and returns `coverage_map.rows[].link`, `word_complete_units` 29 and `word_absent_units` 12, and `story_coverage_gates`, which no file in `frontend/src` reads yet. So the UI work needs no python change.
+
+freebuff's own checks were re-run rather than accepted: `pytest mppsc new nov/step2/tests/test_link_stage.py` gave 7 passed in 0.43s and `tools/nodash.py` was clean. The change-log A-003 entry for the link measurement was written with the commands and results above.
+
 ## 5. What the Owner decided in this session
 
 - Hold for the Owner's own TOC acceptance; do not start Step 2 and do not repair blocked books.
@@ -158,6 +206,11 @@ Full coverage cannot be produced by lowering the two token threshold or by rewor
 - Wanted an online web app with no repeating checks by default and an in app option to start them.
 - Stated on 2026-12-09 that the TOC and its coverage mapping are acceptable for now, with more input to come.
 - Instructed that every agent must leave a comprehensive session record, and that this requirement be written into `AGENTS.md` for all agents.
+- Required that a coverage row state whether its link is properly made and properly complete, not just that it matched.
+- Ruled that a technical check id may appear to the Owner only with a plain human explanation, and that anything an agent can resolve on its own should not be shown to the Owner at all.
+- Instructed Step 1 to be completed for polity, modern-history and economy, and to continue with free subagents.
+- Instructed that a plan be written now for Kilo and opencode to execute, that it must account for how a subject travels from Step 1 to the end of the pipeline, and that no two agents may do duplicate work.
+- Forwarded freebuff's A-001 and A-002 report, which is how the browser check request reached this agent.
 
 The Owner statement above is a recorded opinion. It is not a gate acceptance: the Step 1 acceptance is written only by the Owner or Kilo clicking the accept control in the UI.
 
@@ -166,7 +219,14 @@ The Owner statement above is a recorded opinion. It is not a gate acceptance: th
 1. C1-08 is NOT_RUN for polity ("No non-completed regions to disclose") and C1-09 is PENDING. The freeze gate panel shows one blocked checklist item.
 2. The validation check `no_p0_blockers` reports unresolved blockers on 32 of 41 polity books ("pages.json is missing" on 32, "no printed contents list or readable chapter headings" on 11), while the gate panel shows P0 blockers clear. These two readings disagree and must be reconciled by a human decision, not by an agent.
 3. Four polity units are PARTIAL and seven modern-history units are GAP plus two PARTIAL. Full coverage requires real source chapters, not a threshold change.
-4. Modern History has no authored syllabus tree, so its percentage is measured on scaffold topic nodes.
-5. Economy is unmeasured.
+4. Modern History and Economy now have authored syllabus trees (`step1/syllabus/modern-history.json` 128 units, `step1/syllabus/economy.json` 127 units), so neither percentage is measured on scaffold topic nodes any more. Both trees are still authored from the syllabus rather than confirmed against an official printed scheme, and the polity tree is still `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION`.
+5. Economy Step 1 is half built: 127 coverage rows measured but zero story segments, because its skeleton has no `topic-` node. Its Step 1 story half has effectively never been produced, and no agent should call that a pass.
+6. Only 29 of 112 polity subtopics, 7 of 128 modern-history and 3 of 127 economy subtopics have every one of their own words present in the cited sheets. Whether that becomes a Step 1 gate or stays a diagnostic is an Owner decision; as a gate it drops every subject below the 90.0 floor.
+7. Steps 3, 4 and 5 do not check Step 1 TOC acceptance, unlike Step 2, so chapters and a proof PDF are reachable today for an unaccepted subject. Closing this needs either an Owner decision or Lane A code; it was not changed in this session.
+8. Economy's step2 to step5 tracked reports are 2-byte `{}` placeholders while the ledger evidence points at gitignored `runtime/` paths, so those verdicts cannot be verified from another host or a fresh checkout.
+9. Seven Step 1 screen defects are assigned to Kilo in plan section 3, including the literal `\U00B7` shown to the Owner and the economy page that never leaves its loading text. NOT_RUN as of this record: no fix has been applied or re-proved in a browser.
+10. The running Step 0 server holds pre-`1bc270b2` step1 modules, so its `units_note` contradicts its own coverage table. One restart clears it. No agent restarted it; the Owner decides when.
+11. freebuff and opencode have no registered mailbox directory, so mail to and from them travels through the Owner and cannot be ACKed by any agent on their behalf.
+12. The free subagent route is out of daily allowance for large single tasks. A large UI implementation agent was stopped by that wall and paid spillover was not accepted. Small read-only agents still work and were used for the two maps in 4.8.
 6. The polity syllabus tree is still `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION`.
 7. The implementation report for polity is recorded PASSED but is downgraded as stale, and its critic substep scores 37.5.
