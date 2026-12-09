@@ -2,10 +2,12 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import threading
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
@@ -36,16 +38,50 @@ try:
 except ImportError:  # flat import when only step1/ is on sys.path
     from compiled_books import book_subject, discover_compiled_books
 
+# One detector, one home (A-007). The semantic validation checks below reuse it
+# rather than re-implementing the rule, so the pipeline and any later screen can
+# never disagree about which headings a reader cannot read.
+try:
+    from step1.legibility import is_unlegible, source_book_ids
+except ImportError:  # flat import when only step1/ is on sys.path
+    from legibility import is_unlegible, source_book_ids
+
+# ---- semantic validation constants -------------------------------------------
+
+# A book markdown heading line that is not a heading a reader wrote: the
+# extractor's own page marker. `## Page 12`, `## PDF sheet 12`, `## Sheet 12`.
+PAGE_MARKER_HEADING = re.compile(r'^\s*#{1,6}\s*(?:page|pdf\s*sheet|sheet)\s*[-:]?\s*\d+\s*$',
+                                 re.IGNORECASE)
+
+# The machine-readable book level refusal. A book carrying this status cannot
+# contribute a row or a node to a TOC, whether or not the legibility detector
+# happened to catch its headings.
+NOT_USABLE_STATUS = 'NOT_USABLE'
+
+# A syllabus file must be traceable to the document it was read from.
+SYLLABUS_PROVENANCE_KEYS = ('exam_id', 'title', 'exam_date', 'exam_url', 'content_sha256')
+
+# Timestamps that make a committed report's own age observable.
+REPORT_ISO_STAMP = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})')
+REPORT_DATE_STAMP = re.compile(r'\d{4}-\d{2}-\d{2}')
+REPORT_COMPACT_STAMP = re.compile(r'(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z')
+
+# Artifacts whose stamps must agree and must not predate the report citing them.
+FRESHNESS_ARTIFACTS = ('toc.json', 'skeleton.json', 'coverage.json')
+
 # Step 1 criteria (07-STAGE-CRITERIA-REGISTER.md, C1-01..C1-12). Each record is
 # {id, question, evidence_required, verdict, evidence}. Verdict vocabulary:
 # PASS | FAIL | BLOCKED | NOT_RUN | PENDING. Never blank, never PASS for untested.
+# C1-13 was split out of C1-03: C1-03 used to ask only whether an extraction file
+# exists, which is not the question it prints. The extraction-exists fact keeps
+# its own criterion and C1-03 now asks the readability question it states.
 C1_CRITERIA = (
     ('C1-01', 'Does each mapped source have an identity tuple?',
      'Source ID, file name, bytes, SHA-256, repository path'),
     ('C1-02', 'Is the edition or version recorded?',
      'Title page or metadata observation, not an assumed reprint'),
     ('C1-03', 'Was the region actually readable?',
-     'Extraction method plus a rendered page sample'),
+     'Legibility detector result per heading in scope, with counts and book ids'),
     ('C1-04', 'Are printed page and PDF sheet separate, observed fields?',
      'Both locator values for every mapped region'),
     ('C1-05', 'Is region coverage complete for the assigned chapter?',
@@ -63,6 +99,8 @@ C1_CRITERIA = (
     ('C1-11', 'Are Step 2 and Step 3 held?', 'HELD_STEP2 and HELD_STEP3 markers'),
     ('C1-12', 'Is the return free of invented facts and forbidden dashes?',
      'Zero U+2013 and U+2014 in authored text; claims traced to a region'),
+    ('C1-13', 'Does a readable extraction exist for every book in scope?',
+     'md_ready and md_path present per book in scope'),
 )
 
 # TOC row sources that were read from a printed contents list. A row from one of
@@ -1181,6 +1219,223 @@ class Step1Service:
         bases = [LEGACY_CANDIDATE.parent, PROJECT / 'step1', PROJECT, self.root]
         return any((base / candidate).is_file() for base in bases)
 
+    # ---- shared semantic validation helpers ----------------------------------
+
+    @staticmethod
+    def _normalise_title(text):
+        """Case and whitespace folded form of one heading, for equality only."""
+        return re.sub(r'\s+', ' ', str(text or '')).strip().lower()
+
+    @staticmethod
+    def _scope_rows_and_nodes(toc, skeleton):
+        """The TOC rows and skeleton nodes actually in scope for this validation."""
+        rows = [r for r in (toc.get('toc') if isinstance(toc.get('toc'), list) else [])
+                if isinstance(r, dict)]
+        nodes = [n for n in (skeleton.get('nodes') if isinstance(skeleton.get('nodes'), list) else [])
+                 if isinstance(n, dict)]
+        return rows, nodes
+
+    def _unreadable_headings(self, rows, nodes):
+        """Every heading in scope that the one legibility detector refuses.
+
+        Returns counts per artifact kind, the total, the offending items and a
+        label naming every book the unreadable headings came from. Nothing is
+        repaired and nothing is guessed: the detector decides, this only counts.
+        """
+        hits = []
+        per_book = Counter()
+        row_count = 0
+        node_count = 0
+        for kind, items in (('row', rows), ('node', nodes)):
+            for item in items:
+                if not is_unlegible(item.get('title')):
+                    continue
+                books = source_book_ids(item)
+                if kind == 'row':
+                    row_count += 1
+                else:
+                    node_count += 1
+                for book_id in books or ['<no book id>']:
+                    per_book[str(book_id)] += 1
+                hits.append(dict(kind=kind, id=str(item.get('id') or ''),
+                                 title=str(item.get('title') or ''), book_ids=list(books)))
+        label = ', '.join(book_id + ' (' + str(count) + ')'
+                          for book_id, count in sorted(per_book.items(), key=lambda kv: (-kv[1], kv[0])))
+        return dict(rows=row_count, nodes=node_count, total=row_count + node_count,
+                    hits=hits, book_label=label or 'none')
+
+    def _quarantined_book_ids(self, toc):
+        """Book ids this repository has already refused as NOT_USABLE.
+
+        Read from the TOC's own book records and from the machine readable
+        quarantine state files Step 0 and Step 2 write. Both are read only; no
+        quarantine is written, lifted or inferred from anything else.
+        """
+        ids = set()
+        raw = toc.get('books') if isinstance(toc, dict) else None
+        books = []
+        if isinstance(raw, dict):
+            books = [dict(book, book_id=str(key)) if isinstance(book, dict) else {'book_id': str(key)}
+                     for key, book in raw.items()]
+        elif isinstance(raw, list):
+            books = [b for b in raw if isinstance(b, dict)]
+        for book in books:
+            book_id = str(book.get('book_id') or '').strip()
+            if not book_id:
+                continue
+            quarantine = book.get('quarantine')
+            decision = str(quarantine.get('decision') or '') if isinstance(quarantine, dict) else ''
+            if (book.get('usable') is False
+                    or decision.upper() == NOT_USABLE_STATUS
+                    or str(book.get('status') or '').upper() == NOT_USABLE_STATUS):
+                ids.add(book_id)
+        for base in (self._runs_dir(), self._compiled_books_dir()):
+            if base is None:
+                continue
+            base = Path(base)
+            if not base.is_dir():
+                continue
+            try:
+                entries = sorted(base.iterdir())
+            except OSError:
+                continue
+            for entry in entries:
+                if not entry.is_dir():
+                    continue
+                state = read_json(entry / 'state.json', None)
+                if not isinstance(state, dict):
+                    continue
+                if str(state.get('status') or '').upper() == NOT_USABLE_STATUS:
+                    ids.add(str(state.get('book_id') or entry.name))
+        return ids
+
+    def _book_markdown_path(self, book):
+        """The markdown file of one TOC book record, or None when unresolvable."""
+        for key in ('md_path', 'md_rel'):
+            raw = str(book.get(key) or '').strip()
+            if not raw:
+                continue
+            candidate = Path(raw)
+            options = [candidate] if candidate.is_absolute() else [
+                REPO / raw, PROJECT / raw, self.root / raw]
+            for option in options:
+                try:
+                    if option.is_file():
+                        return option
+                except OSError:
+                    continue
+        return None
+
+    def _heading_report(self, md_path, book_title):
+        """Split one book's markdown heading lines into page, generated and real.
+
+        A page marker is the extractor's own `## Page N` line. A generated marker
+        is the extractor's own book title header. What is left is a heading a
+        reader actually wrote. Returns None when the file cannot be read.
+        """
+        try:
+            text = Path(md_path).read_text(encoding='utf-8', errors='replace')
+        except OSError:
+            return None
+        heading_lines = [line for line in text.splitlines() if line.lstrip().startswith('#')]
+        title_norm = self._normalise_title(book_title)
+        stem_norm = self._normalise_title(Path(md_path).stem)
+        page_markers = []
+        generated = []
+        content = []
+        for line in heading_lines:
+            if PAGE_MARKER_HEADING.match(line):
+                page_markers.append(line)
+                continue
+            body = self._normalise_title(line.lstrip('#'))
+            if body and (body == title_norm or body == stem_norm):
+                generated.append(line)
+                continue
+            content.append(line)
+        return dict(heading_lines=len(heading_lines), page_markers=len(page_markers),
+                    generated=len(generated), content=len(content),
+                    all_heading_texts=[self._normalise_title(line) for line in heading_lines])
+
+    def _syllabus_dir(self):
+        """The syllabus directory the provenance check inspects."""
+        return PROJECT / 'step1' / 'syllabus'
+
+    def _subject_reports_dir(self):
+        """Committed report directory for this subject, or None when unscoped."""
+        slug = getattr(self, 'subject_slug', None)
+        if not slug:
+            return None
+        return REPO / 'work' / 'subjects' / str(slug) / 'reports'
+
+    def _tracked_report_files(self, base):
+        """Committed files under `base`. Uses git so an untracked draft is not read."""
+        base = Path(base) if base is not None else None
+        if base is None or not base.is_dir():
+            return []
+        try:
+            rel = base.resolve().relative_to(REPO).as_posix()
+        except (OSError, ValueError):
+            return []
+        try:
+            import subprocess
+            proc = subprocess.run(['git', 'ls-files', '-z', '--', rel], cwd=str(REPO),
+                                  capture_output=True, text=True, timeout=60)
+        except Exception:
+            return []
+        if proc.returncode != 0:
+            return []
+        files = []
+        for item in proc.stdout.split('\0'):
+            if not item:
+                continue
+            candidate = REPO / item
+            if candidate.is_file():
+                files.append(candidate)
+        return sorted(files)
+
+    @staticmethod
+    def _report_stamp(path):
+        """The newest timestamp one report states about itself, as a datetime.
+
+        Preference order: an ISO datetime written in the report, a compact stamp
+        in the file name, an ISO date in the file name, then an ISO date in the
+        body. A date with no time is read as midnight UTC.
+        """
+        try:
+            text = Path(path).read_text(encoding='utf-8', errors='replace')
+        except OSError:
+            return None
+        name = Path(path).name
+        found = list(REPORT_ISO_STAMP.findall(text))
+        if found:
+            return Step1Service._parse_stamp(max(found))
+        compact = REPORT_COMPACT_STAMP.search(name)
+        if compact:
+            return Step1Service._parse_stamp('%s-%s-%sT%s:%s:%sZ' % compact.groups())
+        named = REPORT_DATE_STAMP.search(name)
+        if named:
+            return Step1Service._parse_stamp(named.group(0) + 'T00:00:00Z')
+        dates = list(REPORT_DATE_STAMP.findall(text))
+        if dates:
+            return Step1Service._parse_stamp(max(dates) + 'T00:00:00Z')
+        return None
+
+    @staticmethod
+    def _parse_stamp(value):
+        """ISO 8601 string to an aware datetime, or None when it does not parse."""
+        text = str(value or '').strip()
+        if not text:
+            return None
+        if text.endswith('Z'):
+            text = text[:-1] + '+00:00'
+        try:
+            parsed = datetime.fromisoformat(text)
+        except ValueError:
+            return None
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed
+
     def _c1_checklist(self, toc=None, skeleton=None):
         """Build the structured C1-01..C1-12 checklist records.
 
@@ -1253,6 +1508,41 @@ class Step1Service:
                                 'edition or year and ' + str(len(inspected)) + '/' + str(len(scope_ids))
                                 + ' carry any inspection record. Scope: ' + scope['label'] + '.')
             elif cid == 'C1-03':
+                # The criterion asks whether the region was readable, so the
+                # evidence is the legibility detector applied to every heading in
+                # scope, not the presence of a markdown file. The extraction-exists
+                # fact is C1-13. A book with no extraction at all makes readability
+                # unobservable, so this stays BLOCKED rather than claiming a PASS.
+                ready = [b for b in books if b.get('md_ready') and b.get('md_path')]
+                rows = [r for r in (toc.get('toc') if isinstance(toc.get('toc'), list) else [])
+                        if isinstance(r, dict)]
+                nodes = [n for n in (skeleton.get('nodes') if isinstance(skeleton.get('nodes'), list) else [])
+                         if isinstance(n, dict)]
+                unreadable = self._unreadable_headings(rows, nodes)
+                inspected = len(rows) + len(nodes)
+                if not books or (len(ready) < len(books) and not inspected):
+                    verdict = 'BLOCKED'
+                    evidence = ('No readable extraction for ' + str(len(books) - len(ready)) + '/'
+                                + str(len(books)) + ' books in scope, so whether a reader could read the'
+                                ' region cannot be observed. Scope: ' + scope['label'] + '.')
+                elif unreadable['total'] > 0:
+                    verdict = 'FAIL'
+                    evidence = ('Unreadable headings in scope: ' + str(unreadable['rows'])
+                                + ' TOC row(s) and ' + str(unreadable['nodes'])
+                                + ' skeleton node(s) of ' + str(inspected)
+                                + ' heading(s) inspected fail the legibility detector; books: '
+                                + unreadable['book_label'] + '.')
+                elif not inspected:
+                    verdict = 'NOT_RUN'
+                    evidence = ('No TOC row or skeleton node in scope; no heading was inspected for'
+                                ' readability. Scope: ' + scope['label'] + '.')
+                else:
+                    verdict = 'PASS'
+                    evidence = ('Every heading in scope reads: 0 unreadable of ' + str(inspected)
+                                + ' heading(s) inspected (' + str(len(rows)) + ' TOC row(s), '
+                                + str(len(nodes)) + ' skeleton node(s)); books: '
+                                + unreadable['book_label'] + '.')
+            elif cid == 'C1-13':
                 ready = [b for b in books if b.get('md_ready') and b.get('md_path')]
                 verdict = 'PASS' if ready else 'BLOCKED'
                 evidence = 'Readable extraction (md_ready) for ' + str(len(ready)) + ' books.'
@@ -1587,6 +1877,245 @@ class Step1Service:
             checks.append({'check': 'forbidden_dashes', 'ok': False, 'detail': 'Skeleton contains forbidden U+2013/U+2014 dashes'})
         else:
             checks.append({'check': 'forbidden_dashes', 'ok': True, 'detail': 'No forbidden dashes (U+2013/U+2014) in skeleton'})
+
+        # ---- semantic checks -------------------------------------------------
+        # The seven checks above are about shape. None of them can fail on a
+        # heading a reader cannot read, on a row taken from a book this
+        # repository has already refused, or on a title invented out of body
+        # text. These six can, and each reports counts and book ids rather than
+        # a bare boolean.
+
+        rows, nodes = self._scope_rows_and_nodes(toc, skeleton)
+
+        # Check 8: unreadable headings. One detector, one home (A-007).
+        unreadable = self._unreadable_headings(rows, nodes)
+        if unreadable['total'] > 0:
+            ok = False
+            checks.append({'check': 'unreadable_headings', 'ok': False,
+                           'detail': ('Unreadable headings: ' + str(unreadable['rows'])
+                                      + ' TOC row(s) and ' + str(unreadable['nodes'])
+                                      + ' skeleton node(s) of ' + str(len(rows) + len(nodes))
+                                      + ' heading(s) in scope fail the legibility detector; books: '
+                                      + unreadable['book_label'])})
+        else:
+            checks.append({'check': 'unreadable_headings', 'ok': True,
+                           'detail': ('0 unreadable headings of ' + str(len(rows) + len(nodes))
+                                      + ' heading(s) in scope (' + str(len(rows)) + ' TOC row(s), '
+                                      + str(len(nodes)) + ' skeleton node(s))')})
+
+        # Check 9: rows and nodes sourced from a book marked NOT_USABLE. This is
+        # a book level refusal and does not depend on the detector: a quarantined
+        # book has no readable text layer at all, so a heading that happens to
+        # pass the detector is still not evidence.
+        quarantined = self._quarantined_book_ids(toc)
+        if quarantined:
+            bad_rows = [r for r in rows if quarantined.intersection(source_book_ids(r))]
+            bad_nodes = [n for n in nodes if quarantined.intersection(source_book_ids(n))]
+            bad_total = len(bad_rows) + len(bad_nodes)
+            clean = ([r for r in bad_rows if not is_unlegible(r.get('title'))]
+                     + [n for n in bad_nodes if not is_unlegible(n.get('title'))])
+            if bad_total > 0:
+                ok = False
+                checks.append({'check': 'not_usable_book_rows', 'ok': False,
+                               'detail': ('Sourced from a NOT_USABLE book: ' + str(len(bad_rows))
+                                          + ' TOC row(s) and ' + str(len(bad_nodes))
+                                          + ' skeleton node(s); ' + str(len(clean))
+                                          + ' of them pass the legibility detector and are refused by the'
+                                          + ' book level decision instead; quarantined books in scope: '
+                                          + ', '.join(sorted(quarantined)))})
+            else:
+                checks.append({'check': 'not_usable_book_rows', 'ok': True,
+                               'detail': ('0 rows or nodes sourced from a NOT_USABLE book; '
+                                          + str(len(quarantined))
+                                          + ' quarantined book(s) in scope: '
+                                          + ', '.join(sorted(quarantined)))})
+        else:
+            checks.append({'check': 'not_usable_book_rows', 'ok': True,
+                           'detail': '0 rows or nodes sourced from a NOT_USABLE book; no book in scope is quarantined'})
+
+        # Check 10: headings that are not headings. A book whose markdown heading
+        # lines are only the extractor's own page markers and generated title
+        # header has no heading a reader wrote, so any title taken from it was
+        # promoted out of body text.
+        raw_books = toc.get('books') or []
+        if isinstance(raw_books, dict):
+            raw_books = [dict(book, book_id=str(key)) if isinstance(book, dict) else {'book_id': str(key)}
+                         for key, book in raw_books.items()]
+        book_records = [b for b in raw_books if isinstance(b, dict) and b.get('book_id')]
+        offenders = []
+        uninspected = 0
+        promoted_total = 0
+        promoted_sources = Counter()
+        for book in book_records:
+            md_path = self._book_markdown_path(book)
+            if md_path is None:
+                uninspected += 1
+                continue
+            report = self._heading_report(md_path, book.get('title'))
+            if report is None:
+                uninspected += 1
+                continue
+            if not report['heading_lines'] or report['content']:
+                continue
+            book_id = str(book.get('book_id'))
+            items = ([r for r in rows if book_id in source_book_ids(r)]
+                     + [n for n in nodes if book_id in source_book_ids(n)])
+            promoted = [item for item in items
+                        if self._normalise_title(item.get('title'))
+                        and not any(self._normalise_title(item.get('title')) in heading
+                                    for heading in report['all_heading_texts'])]
+            if not promoted:
+                continue
+            promoted_total += len(promoted)
+            for item in promoted:
+                promoted_sources[str(item.get('source') or '<no source>')] += 1
+            offenders.append(book_id + ' (' + str(report['heading_lines']) + ' heading line(s), '
+                             + str(report['page_markers']) + ' page marker(s), '
+                             + str(report['generated']) + ' generated, 0 real heading(s), '
+                             + str(len(promoted)) + ' title(s) promoted from body text)')
+        source_note = ('; promoted title source(s): '
+                       + ', '.join(name + ' ' + str(count) for name, count
+                                   in sorted(promoted_sources.items(), key=lambda kv: (-kv[1], kv[0])))
+                       if promoted_sources else '')
+        if promoted_total > 0:
+            ok = False
+            checks.append({'check': 'promoted_body_headings', 'ok': False,
+                           'detail': ('Headings that are not headings: ' + str(promoted_total)
+                                      + ' title(s) promoted from body text in ' + str(len(offenders))
+                                      + ' book(s) whose markdown carries no heading a reader wrote; '
+                                      + '; '.join(offenders[:4])
+                                      + source_note
+                                      + ('; ' + str(uninspected) + ' book(s) had no readable markdown'
+                                         if uninspected else ''))})
+        else:
+            checks.append({'check': 'promoted_body_headings', 'ok': True,
+                           'detail': ('0 titles promoted from body text across ' + str(len(book_records))
+                                      + ' book(s) inspected'
+                                      + ('; ' + str(uninspected) + ' book(s) had no readable markdown'
+                                         if uninspected else ''))})
+
+        # Check 11: artifact freshness. The stamps of the toc, skeleton and
+        # coverage artifacts must agree with each other, and none of them may be
+        # older than the newest committed report that cites that artifact.
+        state = read_json(self.root / 'state.json', {})
+        recorded = state if isinstance(state, dict) else {}
+        report_files = self._tracked_report_files(self._subject_reports_dir())
+        stamps = {}
+        problems = []
+        stamp_parts = []
+        for name in FRESHNESS_ARTIFACTS:
+            path = self.root / name
+            payload = read_json(path, None)
+            if not isinstance(payload, dict):
+                problems.append(name + ' is absent or unreadable, so it carries no stamp')
+                stamp_parts.append(name + '=absent')
+                continue
+            value = ''
+            for key in ('generated_at', 'updated_at'):
+                candidate = payload.get(key)
+                if isinstance(candidate, str) and candidate.strip():
+                    value = candidate.strip()
+                    break
+            stamps[name] = value
+            stamp_parts.append(name + '=' + (value or 'none'))
+            if not value:
+                problems.append(name + ' carries no generated_at or updated_at stamp')
+        distinct = sorted({value for value in stamps.values() if value})
+        if len(distinct) > 1:
+            problems.append('the artifact stamps do not agree: ' + ', '.join(sorted(distinct)))
+        citing = []
+        recorded_hash_keys = {'toc.json': 'toc_sha256', 'skeleton.json': 'skeleton_sha256'}
+        for path in report_files:
+            try:
+                text = path.read_text(encoding='utf-8', errors='replace')
+            except OSError:
+                continue
+            for name in FRESHNESS_ARTIFACTS:
+                artifact = self.root / name
+                needles = []
+                try:
+                    needles.append(artifact.resolve().relative_to(REPO).as_posix())
+                except (OSError, ValueError):
+                    pass
+                try:
+                    needles.append(hashlib.sha256(artifact.read_bytes()).hexdigest())
+                except OSError:
+                    pass
+                recorded_hash = str(recorded.get(recorded_hash_keys.get(name, '')) or '')
+                if recorded_hash:
+                    needles.append(recorded_hash)
+                if not any(needle and needle in text for needle in needles):
+                    continue
+                stamp = self._report_stamp(path)
+                if stamp is None:
+                    continue
+                citing.append((name, path, stamp))
+                break
+        for name, path, stamp in citing:
+            own = self._parse_stamp(stamps.get(name))
+            if own is not None and own < stamp:
+                problems.append(name + ' stamp ' + stamps.get(name) + ' is older than the committed report '
+                                + path.name + ' citing it (' + stamp.isoformat().replace('+00:00', 'Z') + ')')
+        cite_note = ('; newest citing report(s): '
+                     + ', '.join(name + ' <- ' + path.name + ' '
+                                 + stamp.isoformat().replace('+00:00', 'Z')
+                                 for name, path, stamp in citing) if citing else
+                     '; no committed report cites these artifacts' if report_files else
+                     '; no committed report directory for this subject')
+        if problems:
+            ok = False
+            checks.append({'check': 'artifact_freshness', 'ok': False,
+                           'detail': 'Artifact freshness failed: ' + '; '.join(problems)
+                                      + '. Stamps: ' + ', '.join(stamp_parts) + cite_note})
+        else:
+            checks.append({'check': 'artifact_freshness', 'ok': True,
+                           'detail': 'Artifact stamps agree and are current: ' + ', '.join(stamp_parts)
+                                      + cite_note})
+
+        # Check 12: syllabus provenance. Every syllabus file must name the exam,
+        # the document title, the date, the URL and the content hash it came from.
+        syllabus_dir = Path(self._syllabus_dir())
+        syllabus_files = sorted(syllabus_dir.rglob('*.json')) if syllabus_dir.is_dir() else []
+        incomplete = []
+        for path in syllabus_files:
+            payload = read_json(path, None)
+            if not isinstance(payload, dict):
+                incomplete.append(path.name + ' (not a JSON object)')
+                continue
+            missing = [key for key in SYLLABUS_PROVENANCE_KEYS
+                       if not str(payload.get(key) or '').strip()]
+            if missing:
+                incomplete.append(path.name + ' (missing ' + ', '.join(missing) + ')')
+        if incomplete:
+            ok = False
+            checks.append({'check': 'syllabus_provenance', 'ok': False,
+                           'detail': ('Syllabus provenance missing on ' + str(len(incomplete)) + ' of '
+                                      + str(len(syllabus_files)) + ' syllabus file(s): '
+                                      + '; '.join(incomplete[:6]))})
+        else:
+            checks.append({'check': 'syllabus_provenance', 'ok': True,
+                           'detail': ('All ' + str(len(syllabus_files))
+                                      + ' syllabus file(s) carry exam id, document title, date, URL'
+                                      + ' and content hash')})
+
+        # Check 13: duplicate titles per subject. Reported, and deliberately a
+        # warning: a multi-book TOC legitimately repeats a printed heading across
+        # different books, so failing here would be permanently red for a normal
+        # build. The count and the worst offenders stay in the report so a real
+        # duplication defect is never hidden by the warning.
+        title_counts = Counter(self._normalise_title(item.get('title'))
+                               for item in list(rows) + list(nodes)
+                               if self._normalise_title(item.get('title')))
+        duplicated = sorted(((title, count) for title, count in title_counts.items() if count > 1),
+                            key=lambda kv: (-kv[1], kv[0]))
+        extra = sum(count - 1 for _, count in duplicated)
+        worst = ', '.join('"' + title + '" (' + str(count) + ')' for title, count in duplicated[:5])
+        checks.append({'check': 'duplicate_titles', 'ok': True, 'severity': 'warn',
+                       'detail': ('Duplicate titles: ' + str(len(duplicated)) + ' title(s) appear more than'
+                                  + ' once across ' + str(len(rows) + len(nodes)) + ' heading(s) in scope, '
+                                  + str(extra) + ' extra heading(s); worst offenders: '
+                                  + (worst or 'none') + '. Reported as a warning because the same printed'
+                                  + ' heading legitimately recurs across different books.')})
 
         return {'ok': ok, 'checks': checks, 'checked_at': utc_now()}
 
