@@ -46,6 +46,13 @@ Result on 2026-12-09, byte counts of the tracked copies:
 A 2 byte file holds `{}`. So for all three subjects, Steps 2 to 5 have no verifiable report in the
 repository, and only Step 1 has one.
 
+Scope of that table, corrected after a cross check: it counts the `validation` report of each step
+only. Modern-history also has one real Step 2 report,
+`work/subjects/modern-history/reports/step2/implementation.json`, 1281 bytes, `status` `PASSED`,
+"26 of 27 books built (1 encrypted source excluded by design)", dated 2026-12-07. So the honest
+sentence is narrower than the table reads on its own: Steps 3 to 5 have no readable report for any
+subject, and Step 2 has one readable report, for modern-history only.
+
 The durable ledger `work/subjects/<slug>/pipeline-state.json` still records economy Step 2 to Step 5
 with evidence paths inside `mppsc new nov/runtime/reports/subjects/economy/...`, for example
 `work/subjects/economy/pipeline-state.json:44` and `:101`. Those paths are gitignored. A reader on
@@ -119,18 +126,55 @@ This is 15 rows per subject, not a rate for the whole subject. It says the COVER
 "the chapter teaches this subtopic". It never did: COVERED means the chapter title shares two specific
 words with the unit and a real sheet range stands behind it.
 
-Two causes are visible in the samples and both are measured, not guessed:
+Three causes are visible and all are measured, not guessed:
 
-1. A sheet range often starts one page before the named chapter. Command: read the first number in the
-   cited page text and compare it with the cited sheet start. For polity the first number equals the
-   cited sheet minus one in 107 of 108 rows, and the text at that page is the tail of the previous
-   section. For economy: 20 rows equal, 25 rows one less, 23 rows unreadable or without a number, 40
-   rows where the first number is something else. For modern-history: 22 rows one less, 13 unreadable,
-   69 with a different first number. The polity result is close to systematic and should be treated as
-   a locator defect in the coverage build, not as a reading mistake.
+1. Locator precision, corrected after a cross check. My first reading was wrong and I keep the
+   measurement with the correction. The first number printed on a cited sheet equals the cited sheet
+   minus one in 107 of 108 polity COVERED rows. I first called that a locator defect. It is not one:
+   that number is the book's printed page label, `sheet_start` is the PDF sheet index, and `AGENTS.md`
+   section 1 says never to calculate one from the other. `step1/contents_parser.py` stores
+   `printed_label` on every row for exactly this reason. Row `t-1-s1` holds `sheet_start` 224 and
+   `printed_label` 223, and the footer on physical sheet 224 reads 223: one page, two names.
+   A smaller effect remains after the correction. I searched the normalized chapter title on the
+   cited sheet, one sheet before and two sheets after it, for every COVERED row. This is token
+   overlap, so it shows where a heading probably sits, not an exact heading match. Result: polity 72
+   of 108 on the cited sheet, 26 on the next sheet, 8 on the previous sheet, 2 two sheets later.
+   Economy 91 of 108 on the cited sheet, 9 one early, 8 with no heading in the neighbourhood.
+   Modern-history 73 of 104 on the cited sheet, 7 one early, 5 one late, 1 two late, 5 with no heading
+   near, 13 unreadable because that book has no markdown here. So roughly a quarter of polity rows
+   point one sheet late. That is imprecision from computed offsets, not the main defect below.
 2. Many sampled economy rows land on a contents page or a scanned page with no text: t-2-s2 reads
    `[No extractable text - scanned/image page; OCR unavailable in this environment]`, and t-6-s4,
    t-12-s5, t-17-s5 land on chapter contents lists.
+
+3. The larger defect, which the page label confusion hid: no TOC row carries a parent or section
+   path, and most locators are computed from the contents list, never observed at a body heading.
+   - Field check: the rows in `runtime/step1/polity/toc.json` carry `book_id`, `id`, `level`,
+     `location_method`, `location_score`, `printed_label`, `sheet_end`, `sheet_start`, `source`,
+     `source_comment`, `status`, `title`, `whole_book`. There is no section or parent field on any of
+     the 4231 rows. The same holds for modern-history (2667 rows) and economy (3254 rows).
+   - Method check: polity `location_method` counts are `contents_offset` 3820, `markdown_heading`
+     316, `contents_block_and_body_heading` 56, `unlocated` 24, `full_volume_binding` 11,
+     `body_text_match` 4. `contents_parser.py` in `locate_entries` computes `contents_offset` as the
+     printed page plus the median offset of its unit, so about 90 percent of polity locators are an
+     estimate from the contents list, not a heading seen on that page.
+   - Consequence 1, a wrong chapter. Numbered headings repeat across books. Row
+     `toc-2c940c5896ea3d5b` is titled `7.1. Historical background` at sheet 224 of book
+     `1ac7b5ef63d41cf38914f195`, and all six units `t-1-s1` to `t-1-s6` (Regulating Act, Government of
+     India Acts, Cabinet Mission, Objectives Resolution, committees, enactment) are credited to it.
+     On that sheet the heading sits under `7. All India Judicial Service (AIJS)` (lines 11994 to 11995
+     of `book_md/1ac7b5ef63d41cf38914f195.md`), and the page text is about courts, recruitment of
+     judges and arbitration. So six constitutional history subtopics cite a passage about the
+     judiciary. The same shape repeats on Fundamental Rights: all six `t-4-s*` subtopics point at
+     `3.8. Fundamental Rights` at sheet 19 of book `393955fe70ad39bd73997f30`, and sheet 19 of that
+     book is Separation of Powers text.
+   - Consequence 2, reuse. Polity's 108 COVERED units point at only 64 different TOC rows across 7
+     books. Economy's 108 point at 65 rows, and one row serves 10 units. Modern-history's 104 point at
+     72 rows. A row that serves 6 or 10 subtopics cannot be teaching each of them.
+   Neither consequence inflates the coverage percentage, because the link audit can only lower a
+   number; polity still measures 96.4 percent with these links in place. The repair is to give every
+   TOC row its section path and to prefer an observed body heading over a computed offset. It
+   rebuilds all three coverage artifacts, so it needs the Owner's word, and nobody started it.
 
 ## 5. The view that exists today, and what it hides
 
@@ -174,7 +218,7 @@ For each step row, these fields, in this order:
    `frontend/src/lib/checkPlainEnglish.js`.
 
 Below the five rows, one block per subject: "Why coverage is 96.4 percent but only 8 of 15 sampled
-subtopics were really in the cited pages" with the sampled tally and the two causes from section 4,
+subtopics were really in the cited pages" with the sampled tally and the three causes from section 4,
 and the sentence "15 rows sampled per subject, not a rate for the whole subject".
 
 Rules the screen must follow:
@@ -214,5 +258,7 @@ of it".
 
 1. Do Steps 3, 4 and 5 refuse to run while the Step 1 TOC is unaccepted, or not? Today they do not.
 2. Does a subject with a 2 byte report count as "not run", and may the ledger keep a verdict for it?
-3. Does the one page sheet locator defect in section 4 become a Step 1 repair task before any further
-   coverage claim is made?
+3. Does the section path and observed heading repair in section 4.3 come before any further coverage
+   claim, and who owns it?
+4. Does the one page imprecision in section 4.1 need a separate repair, or does the section path fix
+   remove it?

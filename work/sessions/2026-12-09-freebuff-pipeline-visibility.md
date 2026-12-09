@@ -48,8 +48,10 @@ one of those ids on a screen, that is a finding about the prose, not a gate.
 
 1. Tracked report copies, byte counts. polity step1 8535, step2 to step5 all 2 bytes. modern-history
    step1 16161, step2 to step5 all 2 bytes except step2 implementation at 1281. economy step1 2094,
-   step2 to step5 all 2 bytes. A 2 byte file holds `{}`. So Steps 2 to 5 have no verifiable evidence in
-   the repository for any of the three subjects.
+   step2 to step5 all 2 bytes. A 2 byte file holds `{}`. These counts are the `validation` report of
+   each step only. Modern-history's 1281 byte step2 `implementation` report is real and says PASSED,
+   26 of 27 books, 2026-12-07, so Step 2 does have one readable report. Steps 3 to 5 have none for any
+   subject, and Step 2 has none for polity or economy.
 2. Step 2a refuses today. Command printed `HELD: Step 1 TOC is not accepted (status PENDING_M4_REVIEW)`,
    exit 2, no `link.json` written.
 3. Polity proves the acceptance hole: `work/subjects/polity/pipeline-state.json` holds
@@ -59,10 +61,19 @@ one of those ids on a screen, that is a finding about the prose, not a gate.
    polity 8 discuss, 1 partly, 6 do not. modern-history 4 discuss, 2 partly, 7 do not, 2 unreadable
    because book `7fe31002d6daa656812c03fc` has no markdown on this host. economy 3 discuss, 8 partly,
    4 do not.
-5. Locator defect: in polity the first page number in the cited sheet text equals the cited sheet minus
-   one in 107 of 108 COVERED rows, and that page holds the tail of the previous section. Economy: 20
-   equal, 25 one less, 23 unreadable or without a number, 40 other. modern-history: 22 one less, 13
-   unreadable, 69 other. This is a locator defect in the coverage build, reported, not repaired.
+5. Locator reading, corrected. I first reported a systematic off-by-one because the first number in
+   the cited page text equals the cited sheet minus one in 107 of 108 polity rows. That number is the
+   printed page label, not the sheet index, so the reading was wrong. My own heading search over all
+   COVERED rows now says: polity 72 of 108 on the cited sheet, 26 one late, 8 one early, 2 two late.
+   Economy 91 on the cited sheet, 9 one early, 8 with no heading near. Modern-history 73 on the cited
+   sheet, 7 early, 5 late, 1 two late, 5 none near, 13 unreadable. Not systematic, but about a quarter
+   of polity rows are one sheet late.
+6. The larger defect: no TOC row carries a parent or section path (checked on all 4231 polity, 2667
+   modern-history and 3254 economy rows), polity `contents_offset` is 3820 of 4231 locators, and
+   numbered headings repeat, so all six `t-1-s*` units are credited to `7.1. Historical background`
+   at sheet 224 of book `1ac7b5ef63d41cf38914f195`, where the heading belongs to `7. All India
+   Judicial Service (AIJS)`. Reuse: polity 108 units on 64 rows, economy 108 on 65 with one row on 10
+   units, modern-history 104 on 72. Reported, not repaired; the repair needs the Owner.
 
 ## 5. What was not done
 
@@ -88,4 +99,7 @@ one of those ids on a screen, that is a finding about the prose, not a gate.
 2. The two `step0/subject_pipeline.py` fields are the smallest change that makes a fresh checkout
    honest. Nobody owns them yet.
 3. Steps 3, 4 and 5 still run for an unaccepted TOC.
-4. The polity sheet locator is one page early in 107 of 108 rows.
+4. The section path and observed heading repair is unbuilt and unapproved. Until the Owner decides, no
+   further coverage claim should be made from these artifacts.
+5. The dictionary is still imported by nothing. Kilo owns `Step1View.jsx` and owes the import; if it
+   does not happen, Qoder raises it with the Owner rather than two agents editing one screen.
