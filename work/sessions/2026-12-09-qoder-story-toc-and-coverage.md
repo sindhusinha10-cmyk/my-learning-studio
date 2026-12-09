@@ -666,3 +666,50 @@ entirely in body lines with zero occurrences in headings. The tree is not affect
 Gates afterwards: nothing accepted, nothing reset, nothing pushed. The working tree also contains
 untracked scratch scripts under `mppsc new nov/step0/` and deletions under `.cache/avd-070-mail/` from
 other sessions; neither was staged by me.
+
+## 4.19 The legibility gate landed, and my own claim about its damage was wrong
+
+The second subagent finished and I verified its work before committing. Commit `901282c8`.
+
+### What I checked myself, not from the report
+
+- Scope: `git diff --stat` shows five modified files, `step1/coverage_map.py`, `section_path.py`,
+  `skeleton_builder.py`, `topic_spine.py` and `tools/run_step1_subject.py`, plus two new files,
+  `step1/legibility.py` and `step1/tests/test_legibility.py`. 169 insertions, 12 deletions. Nothing in
+  `frontend/`, nothing in `step1/syllabus/`.
+- No acceptance logic: a grep of the whole diff for `accept`, `USER_APPROVED`, `push` and `reset` returned
+  nothing.
+- Tests: `pytest step1/tests/test_legibility.py -q` gave 12 passed in 0.05s on my run.
+- Artifacts: `runtime/step1/polity/skeleton.json` has 4030 nodes, 86 with status `UNLEGIBLE_TEXT`, and
+  none of those 86 carries a `source_map`.
+- Served payload: `GET /api/step1/state?subject=polity` returns 4030 nodes with COVERED 3935, GAP 9,
+  UNLEGIBLE_TEXT 86, `acceptance_status` PENDING_M4_REVIEW, `is_accepted_toc` false.
+
+### Correction: the 86 headings never inflated the coverage percentage
+
+The agent ran the gate on and off against identical rebuilt rows and the covered unit count changed by
+zero. Measured before and after: 112 units, 108 covered, 96.4 percent both times. I had told the Owner
+those 86 headings "earn coverage credit". That was wrong. The defect was false Pass badges on the tree,
+not an inflated number. The number stayed honest; the screen lied about the rows.
+
+### What is still open after the gate
+
+- Six nodes with an odd character are still COVERED, and I inspected each: three carry `U+FB03`, the
+  ordinary "ffi" ligature in "Office" and "Officer", which is correct typography; two start with a
+  Symbol-font bullet `U+F0B7` or `U+F0A7` in front of readable English; one is a table fragment ending in
+  an ideographic full stop. Only the last is a junk heading, and the detector's two-character threshold
+  does not catch a single stray glyph. Stripping known Symbol bullets is the right fix, not refusing the
+  title.
+- 40 further rows from the quarantined book pass the detector while still looking like garbage. Refusing
+  every row from a `NOT_USABLE` book needs the Owner's decision to exclude the book.
+- The quarantine state files are under `mppsc new nov/runtime/`, which is gitignored, so a fresh checkout
+  loses the decision. I wrote a tracked record at
+  `work/subjects/polity/books/1307f2201fea6637d62961de/QUARANTINE.md` and named the gap in it. Making the
+  runner read a tracked quarantine is still to do.
+- Two tests fail in the tree and neither is caused by this work. `test_coverage_map.py::test_two_shared_tokens_with_evidence_cover_a_unit`
+  expects `step1/syllabus/polity.json` with status `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION`, which
+  freebuff's exam-keyed split in `8dabd94b` replaced. `test_story_builder.py` fails on the "Further
+  topics" fallback I reproduced earlier.
+
+Gates afterwards: nothing accepted, nothing reset, nothing pushed. `accept_toc` is PENDING_M4_REVIEW and
+C1-04 is BLOCKED, confirmed from the served payload.
