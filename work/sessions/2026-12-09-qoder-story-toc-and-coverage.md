@@ -400,3 +400,49 @@ interpreter, printing `is_accepted false`, `acceptance null`, and the node and b
 4030 over 41 books for polity, 2667 and 2651 over 26 books for modern-history, 3254 and 2978 over 136
 books for economy; plus the subagent's own reads of the coverage totals, the ledgers, the skeletons,
 `service.py` and `git show --stat 74913a93`.
+
+### 4.14 Owner reads the polity tree as coverage instead of storytelling
+
+Owner words: "still i think polity toc looks more like the topic need coverage instead of the
+storytelling toc we want", with a screenshot of the polity Step 1 screen.
+
+What I measured, not what I assumed. Commands and real output, all against
+`mppsc new nov/runtime/step1/polity/`:
+
+- Python probe over `skeleton.json`: 4030 nodes. Level histogram `[(1, 551), (2, 459),
+  (3, 3020)]`. Status histogram `{'COVERED': 4005, 'GAP': 25}`. Kinds SOURCE_DERIVED 3986,
+  CANONICAL_TOPIC 19, GAP_CANDIDATE 25. 1278 titles repeat two or more times, worst case
+  "1. Introduction" 11 times and "8. Vision IAS GS Mains Test Series Questions" 7 times.
+- Python probe over `story.json`: 20 top segments, 336 children, 318 source ranges,
+  provenance REAL 19 and FICTIONAL 1, `unframed_topics` one entry
+  (`topic-state-executive`, "State Executive"), `fiction_refused` empty.
+- Second probe on the fictional segment printed `seg-f20`, part "Fiction frames", title "A
+  frame without a source: State Executive", a beat stating no book in the library covers that
+  topic and the frame carries no coverage, a non-empty `fiction_note` saying the pipeline wrote
+  it rather than a book, `source_map` 0 entries and children 0. That same probe errored partway:
+  segment children are plain strings, not objects, so `c.get('beat')` raised `AttributeError:
+  'str' object has no attribute 'get'`. This corrects my earlier phrasing of "336 child
+  segments": they are 336 string entries under 20 real segment objects, and I did not measure
+  per-child beats, so I do not claim them.
+- Recursive title scan for leading zeros: 8 zero-padded titles across all 4030 nodes.
+
+Read-only file checks: `Step1View.jsx` line 1027 collapses the story to one line, line 1085
+labels the tree tab "Syllabus & Book TOC Tree", line 1125 says the nodes were "Extracted from
+Markdown books & syllabus outline", line 145 `nodeBadgeStatus` maps status COVERED to the PASS
+badge, line 1572 prints "N MD source section(s)".
+
+What I wrote: `work/mailboxes/kilo/inbox/QODER-TO-KILO-STORY-VS-COVERAGE-SCREEN-2026-12-09.md`
+with the measured split, four screen asks, the note that none of them needs TOC acceptance, and
+an explicit withdrawal of my own unreproducible "leading 0 on every row" claim.
+
+Server state at this checkpoint: the background task `b0ymbfdyu` that had been running the
+Factory Studio server on 8089 was stopped by its own 600000 ms limit, and `netstat` shows zero
+listeners on 8089. I did not restart it. Per the Owner's rule of 2026-12-09, nothing persistent
+is mine to keep alive in this repository; I reported the page is down and handed over the manual
+command for the Owner to run.
+
+Owner decisions still open, unchanged by this: the December 9 polity FAILED versus acceptance,
+the ledger downgrade, pushing my six unpushed commits, pywin32 for prompt dispatch, "properly
+linked" as a gate, and hard refusal of Steps 3 to 5 while a TOC is unaccepted. No gate was
+accepted by me in this checkpoint, and `accept_toc` remains PENDING_M4_REVIEW for all three
+subjects.

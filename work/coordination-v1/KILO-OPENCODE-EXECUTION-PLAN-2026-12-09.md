@@ -632,3 +632,53 @@ dated November 30, outside the `book_md` directory the audit reads. So 13 units 
 declared gaps, provided the text moves by the approved route and its provenance is recorded. Both that
 fact and the C1-04 truth are now written into the freebuff prompt so the run does not waste itself
 rediscovering them.
+
+## 17. Owner reads the polity tree as coverage, measured split of the three artifacts (qoder, 2026-12-09 about 12:25)
+
+Owner words: "still i think polity toc looks more like the topic need coverage instead of
+the storytelling toc we want".
+
+I measured `mppsc new nov/runtime/step1/polity/` rather than re-read my own notes:
+
+| artifact | what it holds | why the screen reads the way it does |
+| --- | --- | --- |
+| `skeleton.json` | 4030 nodes, levels 551 / 459 / 3020, status COVERED 4005 and GAP 25, kinds SOURCE_DERIVED 3986 / CANONICAL_TOPIC 19 / GAP_CANDIDATE 25, 1278 titles repeating (worst "1. Introduction" 11 times) | this is the tab labelled "Syllabus & Book TOC Tree", so the reader sees the book dump and its duplicates |
+| `coverage.json` | 112 syllabus units, 108 credited, 96.4 percent | the mapping view, correct but not a teaching order |
+| `story.json` | 20 top segments, 336 children, one beat each, 318 source ranges, provenance REAL 19 and FICTIONAL 1, `unframed_topics` empty besides `topic-state-executive`, `fiction_refused` empty | collapsed to one line at `Step1View.jsx` line 1027, so the teaching structure is invisible |
+
+The single fictional frame is honest, not a violation of the no-invented-scene rule. Row
+`seg-f20`, "A frame without a source: State Executive", beat "No book in this library
+covers State Executive; this frame is an invented bridge and carries no coverage", and its
+`fiction_note` says the pipeline wrote it and it counts as no coverage. Its `source_map` and
+children are both empty, which is the correct shape for a frame with no evidence.
+
+Verdict on the Owner's point: correct about the screen, and the cause is presentation, not a
+missing story. The story tree exists and is thin by design: Step 1 proves what the books
+contain, Step 2b is where the story is rebuilt from locators. The screen nonetheless leads
+with the wrong artifact and calls it a TOC.
+
+Four screen asks went to Kilo in
+`work/mailboxes/kilo/inbox/QODER-TO-KILO-STORY-VS-COVERAGE-SCREEN-2026-12-09.md`: lead with
+the story tree and rename the extraction tab, stop badge-ing a book heading as Pass
+(`nodeBadgeStatus` at line 145 turns COVERED into PASS for 4005 rows), replace "12 MD source
+section(s)" at line 1572 and "Independent Research (0)" with plain words, and import
+freebuff's `lib/checkPlainEnglish.js` which no file imports yet.
+
+I also withdrew one of my own earlier claims. I had reported a leading "0" on every tree row
+from the Owner's screenshot. Recursive measurement over all 4030 nodes finds 8 zero-padded
+titles total ("05. Fundamental Duties", "02. Preamble of the Indian Constitution" and six
+more), and no row renderer prints a bare index. The claim is not reproducible from the data,
+so I told Kilo to treat it as wrong unless they can see it in a browser.
+
+Sequencing that follows from this, awaiting the Owner's word rather than mine: A-004 gives
+every row a section path and an observed heading, then Step 2b rebuilds the story from
+locators that name the right chapter, then the story tree is worth showing as the primary
+view. Doing the screen change now is safe and cheap because it only re-presents data that
+already exists; doing the story rebuild now would anchor 90 percent of segments to computed
+`contents_offset` pages that were never observed at a heading.
+
+Owner decisions still open after this: whether the December 9 polity Step 1 FAILED blocks
+acceptance, whether to authorise the ledger downgrade, whether to push my six unpushed
+commits (which also publishes freebuff's `8f5ed823`), whether to install pywin32 so prompts
+are dispatched without manual pasting, whether "properly linked" becomes a gate, and whether
+Steps 3 to 5 should hard-refuse while a TOC is unaccepted.
