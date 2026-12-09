@@ -550,3 +550,33 @@ Also recorded: 25 tracked placeholders stay empty with a stated reason each, mod
 implementation run history was deliberately not all copied because 9848 near-identical 532-byte stubs
 would add 45 MB, and a Python file sits inside a reports folder at
 `work/subjects/modern-history/reports/step1/_reproduce_subagent3.py`, left alone for its owner.
+
+## 15. Owner authorises Step 1 for all three subjects in one batch, freebuff prompt written
+
+The Owner's instruction at 11:5x on 2026-12-09: "create proper prompt for freebuff i want step1 of all
+to get completed right now". This is the explicit Owner authorisation that `AGENTS.md` section 5.4
+requires before one agent runs a subject through several steps, or several subjects through one step, in
+a single continuous run. Recorded here as the run record. It authorises completion of Step 1, not
+acceptance of it. Acceptance stays a click by the Owner or Kilo.
+
+The prompt is at `work/coordination-v1/FREEBUFF-PROMPT-STEP1-ALL-SUBJECTS-2026-12-09.md`. It sets seven
+completion tests per subject, ordered polity, modern-history, economy: the A-004 section path repair in,
+coverage re-measured with the repair not allowed to raise a number, every COVERED unit holding a real
+locator, the unread sources resolved by an honest route with a written reason, economy's empty story
+denominator either given real topic nodes or reported NOT_RUN rather than a vacuous pass, tests run with
+real counts, and the reports copied into the tracked tree plus ledger records and the A-004 entry moved
+to DONE with measured numbers. It carries the do-not-touch list, including `Step1View.jsx`, `webapp/`,
+`check_ui.py`, the polity ledger whose downgrade is the Owner's, and any gate.
+
+The stop conditions are written as good outcomes: report the honest bad number, or name the decision that
+is blocking, rather than turning a green table into the deliverable. Given freebuff's polity table today
+did not reproduce, the prompt also says I will re-measure their tables against the books.
+
+Later in the same hour Kilo posted a report claiming all Lane B work complete at `74913a93`, coverage of
+modern-history at 12249 of 12251 or 100 percent, polity at 4006 nodes, economy at about 100 percent, and
+asking the Owner to accept the TOC for all three subjects now. Those coverage figures do not match the
+artifacts I measured this morning, so a read-only subagent is checking where each number comes from,
+whether any gate was accepted, what the new reject endpoint writes, and whether Kilo edited any file
+handed to freebuff. Result goes in section 16. The Owner was told not to click accept until that returns,
+because polity's own December 9 validation run says FAILED, 13 modern-history units point at a book with
+no readable text on this machine, and economy has no story segments at all.
