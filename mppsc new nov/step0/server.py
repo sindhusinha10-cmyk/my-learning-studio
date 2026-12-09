@@ -2456,6 +2456,17 @@ def build_handler(store):
                             'acceptance was recorded for a different subject')
                         continue
                     accepted = candidate
+                story = {}
+                coverage_summary = {}
+                try:
+                    story = json.loads((svc.root / 'story.json').read_text(encoding='utf-8'))
+                    coverage_summary = json.loads((svc.root / 'coverage.json').read_text(encoding='utf-8'))
+                except (OSError, json.JSONDecodeError):
+                    pass
+                story_segments = story.get('segments') if isinstance(story, dict) else []
+                story_segments = story_segments if isinstance(story_segments, list) else []
+                coverage_totals = coverage_summary.get('totals') if isinstance(coverage_summary, dict) else {}
+                coverage_totals = coverage_totals if isinstance(coverage_totals, dict) else {}
                 return self.output(200, {
                     'subject': subject,
                     'prepared_toc_path': 'runtime/step1/' + subject + '/toc.json',
@@ -2466,6 +2477,13 @@ def build_handler(store):
                     'skeleton_node_count': len(skeleton.get('nodes') or []),
                     'generated_at': toc.get('generated_at'),
                     'c1_checklist': c1,
+                    'story_segment_count': len(story_segments),
+                    'story_provenance': {
+                        key: sum(1 for seg in story_segments
+                                 if isinstance(seg, dict) and str(seg.get('provenance') or '').upper() == key)
+                        for key in ('REAL', 'MIXED', 'FICTIONAL')
+                    },
+                    'coverage_totals': coverage_totals,
                     'is_accepted': bool(accepted),
                     'acceptance': accepted,
                     'acceptance_stale': bool(accepted is None and stale_reason),

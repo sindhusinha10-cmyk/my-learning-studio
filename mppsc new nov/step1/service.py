@@ -960,6 +960,10 @@ class Step1Service:
             atomic_json(self.root / 'state.json', dict(updated_at=generated_at, toc_sha256=self._sha(self.root / 'toc.json'),
                                                        skeleton_sha256=self._sha(self.root / 'skeleton.json'),
                                                        job_id=book_id, include_ai=bool(include_ai)))
+            # Story TOC, fictional frames and syllabus coverage in the same run.
+            # A failure here is a real defect and must not be hidden behind a
+            # successful TOC write, so it is allowed to raise.
+            self.run_story_coverage()
 
             # Persist TOC nodes per book to DB. build_toc keeps the node rows under
             # the 'toc' key, so filter them by book; reading a non-existent 'nodes'
@@ -1784,6 +1788,34 @@ class Step1Service:
             return 'exam'
         return 'other'
 
+    def run_story_coverage(self):
+        """Run the story and coverage stage, or None for the unscoped shared root."""
+        if not self.subject_slug:
+            return None
+        import story_coverage
+        return story_coverage.run(self.root, self.subject_slug)
+
+    def story_coverage_state(self):
+        """Story, coverage and gates exactly as last written, or None keys."""
+        story = read_json(self.root / 'story.json', {})
+        coverage = read_json(self.root / 'coverage.json', {})
+        story = story if isinstance(story, dict) and story else None
+        coverage = coverage if isinstance(coverage, dict) and coverage else None
+        gates = None
+        if story is not None:
+            import story_coverage
+            import validator_guard
+            md_path = self.root / 'coverage.md'
+            if coverage is not None and md_path.exists():
+                try:
+                    gates = validator_guard.run_story_coverage_gates(
+                        story, coverage, md_path.read_text(encoding='utf-8'), minimum=90.0)
+                except (OSError, ValueError) as error:
+                    gates = {'ok': False, 'checks': [], 'error': str(error)}
+            else:
+                gates = story_coverage.story_only_gates(story)
+        return dict(story=story, coverage_map=coverage, story_coverage_gates=gates)
+
     def state(self, subject=None):
         self._ensure_p0_book_states()
         toc = read_json(self.root / 'toc.json', {})
@@ -1830,7 +1862,7 @@ class Step1Service:
                     books=inventory, blockers=self._blockers(toc), superseded_books=self._superseded_books(toc),
                     c1_checklist=self._c1_checklist(toc, skeleton),
                     manifest=(packet or {}).get('manifest', {}), export=packet,
-                    has_skeleton=bool(nodes))
+                    has_skeleton=bool(nodes), **self.story_coverage_state())
 
     def _blockers(self, toc):
         blockers = []

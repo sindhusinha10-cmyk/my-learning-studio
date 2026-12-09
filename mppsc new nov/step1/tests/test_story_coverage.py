@@ -1,0 +1,105 @@
+"""One-run story and coverage stage: artifacts written together, gates attached."""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import story_coverage
+
+DASHES = (chr(8211), chr(8212))
+
+
+def write_subject(tmp, nodes, rows):
+    (tmp / 'toc.json').write_text(json.dumps({'toc': rows}), encoding='utf-8')
+    (tmp / 'skeleton.json').write_text(json.dumps({'nodes': nodes}), encoding='utf-8')
+
+
+def topic(node_id, title, order):
+    return dict(id=node_id, parent_id=None, level=1, title=title, order=order,
+                status='GAP', source_map=[])
+
+
+def child(node_id, parent_id, title, book, start, end):
+    return dict(id=node_id, parent_id=parent_id, level=2, title=title, book_id=book,
+                sheet_start=start, sheet_end=end,
+                source_map=[dict(book_id=book, sheet_start=start, sheet_end=end)])
+
+
+def row(row_id, title, book, start, end):
+    return dict(id=row_id, title=title, book_id=book, sheet_start=start, sheet_end=end)
+
+
+def test_stage_writes_three_artifacts_and_six_gates(tmp_path):
+    nodes = [topic('topic-fundamental-rights', 'Fundamental Rights', 0),
+             topic('topic-preamble', 'Preamble', 1),
+             child('node-a', 'topic-fundamental-rights', 'Fundamental Rights and Remedies',
+                   'book-p', 10, 30),
+             child('node-b', 'topic-preamble', 'The Preamble of the Constitution',
+                   'book-p', 31, 40)]
+    rows = [row('toc-a', 'Fundamental Rights and Remedies', 'book-p', 10, 30),
+            row('toc-b', 'The Preamble of the Constitution', 'book-p', 31, 40)]
+    write_subject(tmp_path, nodes, rows)
+    result = story_coverage.run(tmp_path, 'polity')
+    for name in ('story.json', 'coverage.json', 'coverage.md'):
+        assert (tmp_path / name).exists()
+    assert result['coverage']['totals']['units'] > 0
+    check_ids = [check['check'] for check in result['gates']['checks']]
+    assert check_ids == ['G-STORY-1', 'G-STORY-2', 'G-COV-1', 'G-COV-2', 'G-COV-3', 'G-COV-4']
+    for path in (tmp_path / 'story.json', tmp_path / 'coverage.json', tmp_path / 'coverage.md'):
+        text = path.read_text(encoding='utf-8')
+        for dash in DASHES:
+            assert dash not in text
+
+
+def test_unframed_topic_gets_a_fictional_frame_and_failed_floor(tmp_path):
+    nodes = [topic('topic-preamble', 'Preamble', 0)]
+    rows = [row('toc-a', 'Fundamental Rights and Remedies', 'book-p', 10, 30)]
+    write_subject(tmp_path, nodes, rows)
+    result = story_coverage.run(tmp_path, 'economy')
+    story = json.loads((tmp_path / 'story.json').read_text(encoding='utf-8'))
+    fictions = [segment for segment in story['segments']
+                if segment.get('provenance') == 'FICTIONAL']
+    assert fictions and fictions[0]['fiction_note']
+    assert result['coverage']['totals']['covered_real'] == 0
+    assert result['gates']['ok'] is False
+
+
+def test_children_are_translated_from_node_ids_to_row_ids(tmp_path):
+    nodes = [topic('topic-fundamental-rights', 'Fundamental Rights', 0),
+             child('node-a', 'topic-fundamental-rights', 'Fundamental Rights and Remedies',
+                   'book-p', 10, 30)]
+    rows = [row('toc-a', 'Fundamental Rights and Remedies', 'book-p', 10, 30)]
+    write_subject(tmp_path, nodes, rows)
+    story_coverage.run(tmp_path, 'polity')
+    coverage = json.loads((tmp_path / 'coverage.json').read_text(encoding='utf-8'))
+    covered = [r for r in coverage['rows'] if r['status'] == 'COVERED']
+    assert covered
+    assert covered[0]['story_segment'] == 'seg-1'
+    assert covered[0]['evidence'] == [dict(book_id='book-p', sheet_start=10, sheet_end=30)]
+
+
+def test_unknown_subject_without_units_reports_unmeasured(tmp_path):
+    nodes = [child('node-a', 'topic-x', 'Loose chapter', 'book-p', 10, 30)]
+    rows = [row('toc-a', 'Loose chapter', 'book-p', 10, 30)]
+    write_subject(tmp_path, nodes, rows)
+    result = story_coverage.run(tmp_path, 'economy')
+    assert result['coverage'] is None
+    assert 'not' in result['units_note'].lower() or result['units_note']
+    assert result['gates']['ok'] is True
+    assert not (tmp_path / 'coverage.json').exists()
+
+
+def test_run_is_deterministic(tmp_path):
+    nodes = [topic('topic-fundamental-rights', 'Fundamental Rights', 0),
+             child('node-a', 'topic-fundamental-rights', 'Fundamental Rights and Remedies',
+                   'book-p', 10, 30)]
+    rows = [row('toc-a', 'Fundamental Rights and Remedies', 'book-p', 10, 30)]
+    one, two = tmp_path / 'one', tmp_path / 'two'
+    one.mkdir()
+    two.mkdir()
+    write_subject(one, nodes, rows)
+    write_subject(two, nodes, rows)
+    story_coverage.run(one, 'polity')
+    story_coverage.run(two, 'polity')
+    for name in ('story.json', 'coverage.json', 'coverage.md'):
+        assert (one / name).read_text(encoding='utf-8') == (two / name).read_text(encoding='utf-8')

@@ -34,6 +34,73 @@ const C1_CRITERIA = [
   { id: 'C1-12', question: 'Is the return free of invented facts and forbidden dashes?', evidence_required: 'Zero U+2013 and U+2014 in authored text; claims traced to a region' },
 ];
 
+const STORY_PROVENANCE = {
+  REAL: { cls: 'badge-ok', label: 'REAL', hint: 'Traced to a real source page range' },
+  MIXED: { cls: 'badge-warn', label: 'MIXED', hint: 'Partly sourced, partly authored' },
+  FICTIONAL: { cls: '', label: 'FICTIONAL', hint: 'Authored illustration, not source evidence' },
+};
+
+const COVERAGE_STATUS_CLASS = {
+  COVERED: 'badge-ok',
+  PARTIAL: 'badge-warn',
+  GAP: '',
+};
+
+const COVERAGE_TH_STYLE = {
+  textAlign: 'left',
+  padding: '8px',
+  fontSize: 10,
+  textTransform: 'uppercase',
+  letterSpacing: '0.04em',
+  color: 'var(--muted)',
+  borderBottom: '1px solid var(--border)',
+  whiteSpace: 'nowrap',
+};
+
+const COVERAGE_TD_STYLE = {
+  padding: '7px 8px',
+  verticalAlign: 'top',
+  fontSize: 11,
+};
+
+function numOr(value, fallback) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function countRowsByStatus(rows, status) {
+  return (rows || []).filter((r) => String(r?.status || '').toUpperCase() === status).length;
+}
+
+function ProvenanceBadge({ provenance }) {
+  const key = String(provenance || '').toUpperCase();
+  const cfg = STORY_PROVENANCE[key] || { cls: '', label: key || 'UNSPECIFIED', hint: 'Provenance not recorded' };
+  const style = key === 'FICTIONAL'
+    ? { background: 'var(--surface-2)', borderColor: 'var(--danger)', color: 'var(--danger)' }
+    : undefined;
+  return (
+    <span className={`badge ${cfg.cls}`} style={style} title={cfg.hint}>
+      {cfg.label}
+    </span>
+  );
+}
+
+function CoverageStatusBadge({ status }) {
+  const key = String(status || '').toUpperCase();
+  const cls = COVERAGE_STATUS_CLASS[key] !== undefined ? COVERAGE_STATUS_CLASS[key] : '';
+  return <span className={`badge ${cls}`}>{key || 'GAP'}</span>;
+}
+
+function CoverageStat({ label, value, color, note }) {
+  return (
+    <div style={{ padding: 12, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 8 }}>
+      <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.1, color: color || 'var(--text)' }}>{value}</div>
+      {note && <div style={{ fontSize: 10, color: 'var(--muted)', marginTop: 2 }}>{note}</div>}
+    </div>
+  );
+}
+
 const STATUS_BADGE = {
   PASS: { cls: 'badge-ok', icon: CheckCircle, label: 'PASS' },
   FAIL: { cls: 'badge-error', icon: AlertTriangle, label: 'FAIL' },
@@ -139,6 +206,7 @@ export default function Step1View() {
   const [nodeSearch, setNodeSearch] = useState('');
   const [activeTab, setActiveTabLocal] = useState('toc'); // 'toc' | 'blockers' | 'checklist'
   const [showOptions, setShowOptions] = useState(false);
+  const [gapOnly, setGapOnly] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -186,6 +254,27 @@ export default function Step1View() {
   const examTrendSlots = researchReport?.exam_trend_slots || [];
   const missingSubtopicSlots = researchReport?.missing_subtopic_slots || [];
   const totalResearchSlots = researchReport?.total_slots_added || 0;
+
+  // Story TOC and syllabus coverage artifacts (both may be null for unbuilt subjects)
+  const story = data?.story || null;
+  const coverageMap = data?.coverage_map || null;
+  const storySegments = useMemo(() => {
+    const list = Array.isArray(story?.segments) ? story.segments : [];
+    return [...list].sort((a, b) => numOr(a?.order, 0) - numOr(b?.order, 0));
+  }, [data]);
+  const coverageRows = Array.isArray(coverageMap?.rows) ? coverageMap.rows : [];
+  const coverageTotals = coverageMap?.totals || {};
+  const coveredRealCount = numOr(coverageTotals.covered_real, countRowsByStatus(coverageRows, 'COVERED'));
+  const partialCount = numOr(coverageTotals.partial, countRowsByStatus(coverageRows, 'PARTIAL'));
+  const gapCount = numOr(coverageTotals.gap, countRowsByStatus(coverageRows, 'GAP'));
+  const coverageUnitTotal = numOr(coverageTotals.units, numOr(coverageMap?.syllabus?.units, coverageRows.length));
+  const coveragePct = numOr(
+    coverageTotals.topic_coverage_pct,
+    coverageUnitTotal > 0 ? Math.round((coveredRealCount / coverageUnitTotal) * 100) : 0,
+  );
+  const shownCoverageRows = gapOnly
+    ? coverageRows.filter((r) => String(r?.status || '').toUpperCase() === 'GAP')
+    : coverageRows;
 
   const filteredNodes = useMemo(() => {
     const q = nodeSearch.trim().toLowerCase();
@@ -608,6 +697,189 @@ export default function Step1View() {
           )}
         </div>
       )}
+
+      {/* Story TOC and syllabus coverage */}
+      <div className="card" style={{ padding: 16, marginBottom: 16, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <BookOpen size={18} style={{ color: 'var(--accent)' }} />
+            <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Story TOC and syllabus coverage</h3>
+          </div>
+          {data && (
+            <span className="badge">
+              {storySegments.length} segment(s) / {coverageRows.length} syllabus row(s)
+            </span>
+          )}
+        </div>
+
+        {!data ? (
+          <div className="muted" style={{ fontSize: 12, padding: '8px 0' }}>Loading Step 1 story and coverage artifacts.</div>
+        ) : !story && !coverageMap ? (
+          <div className="muted" style={{ fontSize: 12, padding: '8px 0' }}>
+            No story or coverage artifact for this subject yet.
+          </div>
+        ) : (
+          <>
+            {coverageMap ? (
+              <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', margin: '10px 0 6px' }}>
+                <CoverageStat label="Covered with real source" value={coveredRealCount} color="var(--success)" />
+                <CoverageStat label="Partial" value={partialCount} color="var(--warn)" />
+                <CoverageStat label="Gap" value={gapCount} color="var(--muted)" />
+                <CoverageStat
+                  label="Syllabus coverage"
+                  value={`${coveragePct}%`}
+                  color="var(--accent)"
+                  note={`${coveragePct}% of ${coverageUnitTotal} syllabus units`}
+                />
+              </div>
+            ) : (
+              <div className="muted" style={{ fontSize: 12, padding: '8px 0' }}>No coverage map for this subject yet.</div>
+            )}
+            {coverageMap && (
+              <div className="muted" style={{ fontSize: 10, marginBottom: 10 }}>
+                These counts come from syllabus rows only. Story segment or node counts are not coverage.
+              </div>
+            )}
+
+            <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+              {/* Left pane: story */}
+              <div style={{ flex: '1 1 420px', minWidth: 300, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 10, padding: 12 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 8 }}>
+                  <div style={{ fontWeight: 600, fontSize: 13 }}>Story</div>
+                  <div className="muted" style={{ fontSize: 11 }}>{storySegments.length} in order</div>
+                </div>
+                {!story ? (
+                  <div className="muted" style={{ fontSize: 12 }}>No story artifact for this subject yet.</div>
+                ) : storySegments.length === 0 ? (
+                  <div className="muted" style={{ fontSize: 12 }}>Story artifact has no segments yet.</div>
+                ) : (
+                  <div style={{ display: 'grid', gap: 6, maxHeight: 560, overflow: 'auto' }}>
+                    {storySegments.map((seg, i) => {
+                      const provKey = String(seg.provenance || '').toUpperCase();
+                      const showNote = Boolean(seg.fiction_note) && (provKey === 'FICTIONAL' || provKey === 'MIXED');
+                      const childCount = Array.isArray(seg.children) ? seg.children.length : 0;
+                      return (
+                        <div
+                          key={seg.id || i}
+                          style={{
+                            padding: 10,
+                            background: 'var(--surface)',
+                            border: '1px solid var(--border)',
+                            borderRadius: 8,
+                            borderLeft: `3px solid ${provKey === 'REAL' ? 'var(--success)' : provKey === 'MIXED' ? 'var(--warn)' : 'var(--muted)'}`,
+                          }}
+                        >
+                          <div className="muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 2 }}>
+                            {seg.part || 'Unassigned part'}
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                            <div style={{ fontWeight: 600, fontSize: 13, flex: '1 1 180px', minWidth: 0 }}>
+                              {seg.title || seg.id || 'Untitled segment'}
+                            </div>
+                            <ProvenanceBadge provenance={seg.provenance} />
+                          </div>
+                          {seg.beat && (
+                            <div style={{ fontSize: 12, marginTop: 4, lineHeight: 1.5 }}>{seg.beat}</div>
+                          )}
+                          <div className="muted" style={{ fontSize: 10, marginTop: 4 }}>
+                            {childCount} source chapter row(s)
+                            {seg.order !== undefined && seg.order !== null ? ` | order ${seg.order}` : ''}
+                          </div>
+                          {showNote && (
+                            <div
+                              className="muted"
+                              style={{ fontSize: 11, fontStyle: 'italic', marginTop: 6, paddingTop: 6, borderTop: '1px dashed var(--border)', lineHeight: 1.5 }}
+                            >
+                              {seg.fiction_note}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Right pane: coverage */}
+              <div style={{ flex: '1 1 460px', minWidth: 300, background: 'var(--surface-2)', border: '1px solid var(--border)', borderRadius: 10, padding: 12 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+                  <div style={{ fontWeight: 600, fontSize: 13 }}>Coverage</div>
+                  <label className="muted" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, cursor: 'pointer' }}>
+                    <input type="checkbox" checked={gapOnly} onChange={(e) => setGapOnly(e.target.checked)} />
+                    Show only GAP rows
+                  </label>
+                </div>
+                {!coverageMap ? (
+                  <div className="muted" style={{ fontSize: 12 }}>No coverage map for this subject yet.</div>
+                ) : shownCoverageRows.length === 0 ? (
+                  <div className="muted" style={{ fontSize: 12 }}>
+                    {gapOnly ? 'No GAP rows in this coverage map.' : 'Coverage map has no rows yet.'}
+                  </div>
+                ) : (
+                  <div style={{ overflowX: 'auto', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8 }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
+                      <thead>
+                        <tr>
+                          <th style={COVERAGE_TH_STYLE}>Topic</th>
+                          <th style={COVERAGE_TH_STYLE}>Subtopic</th>
+                          <th style={COVERAGE_TH_STYLE}>Segment</th>
+                          <th style={COVERAGE_TH_STYLE}>Status</th>
+                          <th style={COVERAGE_TH_STYLE}>Evidence</th>
+                          <th style={COVERAGE_TH_STYLE}>Provenance</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {shownCoverageRows.map((row, i) => {
+                          const counted = row.counts_as_coverage !== false;
+                          const evidence = Array.isArray(row.evidence) ? row.evidence : [];
+                          return (
+                            <tr
+                              key={row.unit_id || row.topic_id || `${row.unit_id || 'row'}-${i}`}
+                              style={{
+                                borderBottom: '1px solid var(--border)',
+                                background: counted ? 'transparent' : 'var(--surface-2)',
+                                fontStyle: counted ? 'normal' : 'italic',
+                                opacity: counted ? 1 : 0.8,
+                              }}
+                            >
+                              <td style={COVERAGE_TD_STYLE}>{row.topic || '-'}</td>
+                              <td style={COVERAGE_TD_STYLE}>{row.subtopic || '-'}</td>
+                              <td style={COVERAGE_TD_STYLE}>
+                                {row.story_title || row.story_segment || '-'}
+                              </td>
+                              <td style={COVERAGE_TD_STYLE}>
+                                <CoverageStatusBadge status={row.status} />
+                                {!counted && (
+                                  <div style={{ fontSize: 9, color: 'var(--muted)', marginTop: 3 }}>not counted</div>
+                                )}
+                              </td>
+                              <td style={{ ...COVERAGE_TD_STYLE, color: 'var(--muted)' }}>
+                                {row.matched_row_title && (
+                                  <div style={{ color: 'var(--text)', marginBottom: 2 }}>{row.matched_row_title}</div>
+                                )}
+                                {evidence.length > 0
+                                  ? evidence.map((ev, ei) => (
+                                      <div key={ei} style={{ whiteSpace: 'nowrap' }}>
+                                        {`${ev.book_id || 'unknown book'}: ${ev.sheet_start ?? '?'}-${ev.sheet_end ?? '?'}`}
+                                      </div>
+                                    ))
+                                  : '-'}
+                              </td>
+                              <td style={COVERAGE_TD_STYLE}>
+                                <ProvenanceBadge provenance={row.provenance} />
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+      </div>
 
       {/* 3-Tab Content Area */}
       <div className="card" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
