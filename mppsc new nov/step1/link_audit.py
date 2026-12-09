@@ -167,6 +167,34 @@ def audit_row(row, reader=None):
     return link
 
 
+VERDICT_FULL = 'FULL'
+VERDICT_PARTLY = 'PARTLY'
+VERDICT_NONE = 'NONE'
+
+
+def verdict(row):
+    """One of three honest words for a syllabus unit, and the reason for it.
+
+    FULL means the unit is credited as covered and every one of its own words was
+    found in the linked sheets. PARTLY means it is credited or linked but a word
+    is missing, or the syllabus part disagrees with the chapter's own path. NONE
+    means nothing real holds it up. A title match alone is never FULL.
+    """
+    link = row.get('link') if isinstance(row.get('link'), dict) else {}
+    status = str(row.get('status') or '')
+    if row.get('counts_as_coverage') and link.get('fully_covered') == coverage_map.WORD_ALL_PRESENT:
+        return VERDICT_FULL, 'every unit word found in the linked sheets'
+    if row.get('part_conflict'):
+        return VERDICT_PARTLY, 'the syllabus part does not match the chapter section path'
+    if row.get('counts_as_coverage'):
+        return VERDICT_PARTLY, 'credited, but some unit words are missing from the linked sheets'
+    if status == coverage_map.STATUS_PARTIAL and link.get('locator') == coverage_map.LINK_LOCATOR_PRESENT:
+        return VERDICT_PARTLY, 'a chapter is linked, but the title match is not proof it teaches the unit'
+    if link.get('text_checked') in coverage_map.TEXT_UNAVAILABLE:
+        return VERDICT_NONE, 'the linked source text could not be read'
+    return VERDICT_NONE, 'no real chapter is linked to this unit'
+
+
 def audit_coverage(coverage, reader=None):
     """Audit every row of one coverage record and refresh the link totals.
 
@@ -179,6 +207,7 @@ def audit_coverage(coverage, reader=None):
     rows = [row for row in (coverage.get('rows') or []) if isinstance(row, dict)]
     for row in rows:
         audit_row(row, reader)
+        row['verdict'], row['verdict_reason'] = verdict(row)
     totals = dict(coverage.get('totals') or {})
     totals.update(coverage_map.link_totals(rows))
     coverage['totals'] = totals

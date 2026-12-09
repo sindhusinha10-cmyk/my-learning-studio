@@ -759,6 +759,14 @@ def locate_entries(entries, page_map, after_page):
         unit = entry['unit']
         if entry.get('printed_page') is None:
             continue
+        # A page this entry's own title was observed on outranks a number
+        # derived from the unit's median offset. The offset was overwriting the
+        # observed sheet for every row in a unit that had three anchors, which is
+        # how a computed locator was reported as if it were seen (A-004).
+        if entry.get('text_sheet') is not None:
+            entry['sheet_start'] = entry['text_sheet']
+            entry['location_method'] = 'body_text_match'
+            continue
         if unit in offsets:
             sheet = int(entry['printed_page']) + offsets[unit]
             if 1 <= sheet <= total_pages:
@@ -766,10 +774,6 @@ def locate_entries(entries, page_map, after_page):
                 entry['location_method'] = 'contents_offset'
                 entry['location_score'] = round(
                     len(anchors.get(unit, [])) / float(max(1, _unit_total(entries, unit))), 3)
-            continue
-        if entry.get('text_sheet') is not None:
-            entry['sheet_start'] = entry['text_sheet']
-            entry['location_method'] = 'body_text_match'
     return entries
 
 

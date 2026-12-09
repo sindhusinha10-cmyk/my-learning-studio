@@ -314,7 +314,10 @@ def test_printed_page_is_stored_in_its_own_field_and_sheet_by_offset():
     assert rows['Middle Trade']['printed_label'] == 22
     assert rows['Early Trade']['sheet_start'] == 11
     assert rows['Dusk Trade']['sheet_start'] == 15
-    assert rows['Early Trade']['location_method'] == 'contents_offset'
+    # A-004: a page this entry's own title was observed on outranks the offset
+    # derived from the unit's printed pages. Early Trade is seen on sheet 11, so
+    # it reports the observed sheet and not the computed one.
+    assert rows['Early Trade']['location_method'] == 'body_text_match'
     # A printed page number never leaks into the title.
     for title in rows:
         assert not title.endswith(('21', '22', '23', '24', '25'))

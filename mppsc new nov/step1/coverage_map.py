@@ -32,6 +32,8 @@ SCHEMA_VERSION = 'step1.coverage.v1'
 STATUS_COVERED = 'COVERED'
 STATUS_PARTIAL = 'PARTIAL'
 STATUS_GAP = 'GAP'
+# A row whose heading could not be separated from a twin refuses credit (A-004).
+STATUS_AMBIGUOUS = 'AMBIGUOUS_HEADING'
 
 PROVENANCE_REAL = 'REAL'
 PROVENANCE_FICTIONAL = 'FICTIONAL'
@@ -176,6 +178,10 @@ def _natural_row(tokens, prepared):
     for row, row_tokens, source_map in prepared:
         if not source_map:
             continue
+        if str(row.get('status') or '') == STATUS_AMBIGUOUS:
+            # A heading the section path cannot tell apart from a twin names no
+            # chapter, so it evidences nothing.
+            continue
         if not topic_spine.scope_satisfied(tokens, row_tokens):
             continue
         score = len(tokens & row_tokens)
@@ -309,6 +315,18 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
             else:
                 matched = None
 
+        # A unit whose syllabus part names a different scope than the row's own
+        # part or chapter path does not count as COVERED. The link stays visible
+        # as PARTIAL, so the Owner sees what was credited and what was not.
+        part_conflict = False
+        if matched is not None and status == STATUS_COVERED:
+            part_tokens = topic_spine.specific_tokens(unit.get('part'))
+            path_tokens = topic_spine.specific_tokens(
+                matched.get('part_title') or matched.get('chapter_title') or '')
+            if part_tokens and path_tokens and not (part_tokens & path_tokens):
+                part_conflict = True
+                status = STATUS_PARTIAL
+
         evidence = _row_source_map(matched) if matched is not None else []
         if not evidence:
             # Without a locator the row cannot stand behind any status.
@@ -343,10 +361,12 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
             evidence=evidence,
             link=_link_info(tokens, matched, evidence, tokens_by_row),
             status=status,
+            part_conflict=part_conflict,
             provenance=provenance,
             counts_as_coverage=bool(status == STATUS_COVERED
                                     and provenance == PROVENANCE_REAL
-                                    and evidence),
+                                    and evidence
+                                    and not part_conflict),
         ))
 
     return dict(
@@ -585,12 +605,31 @@ def _syllabus_module():
 
 
 def collect_units(subject):
-    """Thin bridge to the sibling syllabus loader: (units, syllabus_file)."""
+    """Thin bridge to the sibling syllabus loader: (units, syllabus_file).
+
+    Every unit also carries the title of the part it belongs to, because the
+    part is what a row's section path is checked against (A-004). The tree
+    walk stays in syllabus.iter_units; only the part label is added here.
+    """
     module = _syllabus_module()
     if module is None:
         return [], ''
     tree = module.load_syllabus(subject)
-    return list(module.iter_units(tree)), _syllabus_file(module, subject, tree)
+    units = list(module.iter_units(tree))
+    part_of = {}
+    for part in tree.get('parts') or []:
+        title = ' '.join(str(part.get('title') or '').split())
+        for topic in part.get('topics') or []:
+            topic_id = str(topic.get('id') or '').strip()
+            if topic_id:
+                part_of.setdefault(topic_id, title)
+            for subtopic in topic.get('subtopics') or []:
+                unit_id = str(subtopic.get('id') or '').strip()
+                if unit_id:
+                    part_of[unit_id] = title
+    for unit in units:
+        unit['part'] = part_of.get(str(unit.get('unit_id') or ''), '')
+    return units, _syllabus_file(module, subject, tree)
 
 
 def _syllabus_file(module, subject, tree):

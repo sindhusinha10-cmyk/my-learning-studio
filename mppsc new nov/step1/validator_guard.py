@@ -448,13 +448,33 @@ def check_segment_evidence(story: Any) -> List[str]:
     return problems
 
 
-def _gate_row(check_id: str, problems: List[str], summary: str) -> Dict[str, Any]:
+EMPTY_STORY_REASON = ("NOT_RUN: this subject has no story segment and no topic node, so the "
+                      "check has an empty denominator and a pass would prove nothing")
+
+
+def _story_empty(story: Any, segments: List[Any]) -> bool:
+    """True when there is nothing at all for a story check to look at."""
+    if segments:
+        return False
+    topics = story.get("topics") if isinstance(story, dict) else None
+    return not _as_list(topics)
+
+
+def _gate_row(check_id: str, problems: List[str], summary: str,
+              not_run: str = "") -> Dict[str, Any]:
     problems = list(problems)
     if problems:
         detail = "%s; %d problem(s): %s" % (summary, len(problems), "; ".join(problems))
     else:
         detail = summary
-    return {"check": check_id, "ok": not problems, "detail": detail}
+    row = {"check": check_id, "ok": not problems, "detail": detail}
+    if not_run:
+        # A check with nothing to look at is not a pass. The state says NOT_RUN
+        # so no reader mistakes it for evidence.
+        row["state"] = "NOT_RUN"
+        row["ok"] = False
+        row["detail"] = not_run + "; " + detail
+    return row
 
 
 def run_story_coverage_gates(
@@ -487,18 +507,24 @@ def run_story_coverage_gates(
     fiction_count = sum(1 for s in segments if _provenance(s) in ("FICTIONAL", "MIXED"))
     real_count = sum(1 for s in segments if _provenance(s) == "REAL")
 
+    # A subject with no segment at all cannot pass a story check: a pass on an
+    # empty denominator is not evidence that the story is sound. Both story gates
+    # report NOT_RUN with the reason instead (Owner direction, 2026-12-09).
+    empty_story = _story_empty(story, segments)
     checks = [
         _gate_row(
             "G-STORY-1",
             story_only,
             "%d segments checked, provenance in %s, non-empty fiction_note required when not REAL"
             % (len(segments), "/".join(STORY_PROVENANCE)),
+            not_run=EMPTY_STORY_REASON if empty_story else "",
         ),
         _gate_row(
             "G-STORY-2",
             fiction_problems,
             "%d fictional or mixed segments checked against %s"
             % (fiction_count, FICTION_HEADING),
+            not_run=EMPTY_STORY_REASON if empty_story else "",
         ),
         _gate_row(
             "G-COV-1",
@@ -523,4 +549,5 @@ def run_story_coverage_gates(
             "%d REAL segments checked for a source_map with a book_id" % real_count,
         ),
     ]
-    return {"ok": all(check["ok"] for check in checks), "checks": checks}
+    return {"ok": all(check["ok"] for check in checks), "checks": checks,
+            "story_empty": empty_story}

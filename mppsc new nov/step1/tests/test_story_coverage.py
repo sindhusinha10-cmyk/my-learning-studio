@@ -93,7 +93,10 @@ def test_unknown_subject_without_units_reports_unmeasured(tmp_path):
     result = story_coverage.run(tmp_path, 'geography')
     assert result['coverage'] is None
     assert 'not' in result['units_note'].lower() or result['units_note']
-    assert result['gates']['ok'] is True
+    # A subject with no story segment and no topic node has an empty
+    # denominator, so the story gates report NOT_RUN instead of a pass.
+    assert result['gates']['ok'] is False
+    assert all(check['state'] == 'NOT_RUN' for check in result['gates']['checks'])
     assert not (tmp_path / 'coverage.json').exists()
 
 

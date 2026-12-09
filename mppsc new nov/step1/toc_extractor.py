@@ -10,9 +10,11 @@ from datetime import datetime, timezone
 try:
     from . import contents_parser
     from . import front_matter
+    from . import section_path
 except ImportError:
     import contents_parser
     import front_matter
+    import section_path
 
 SCHEMA_VERSION = 'step1.toc.v1'
 # Three page-marker dialects exist in the extracted markdown. The Step 0
@@ -614,6 +616,11 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
                         location_method=item.get('location_method') or 'markdown_heading',
                         location_score=item.get('location_score'),
                         whole_book=bool(item.get('whole_book'))))
+    # A-004: every row carries its readable chain (part, chapter, section path)
+    # and what actually proves its sheet. An observed body heading outranks the
+    # number derived from the printed contents list, and a repeated heading the
+    # path cannot separate is marked AMBIGUOUS_HEADING and refuses coverage.
+    section_report = section_path.annotate(toc, text, pages_total)
     headings_by_sheet = {}
     covered_sheets = set()
     for item in toc:
@@ -649,7 +656,17 @@ def extract_book(md_path, pages_path, book_id, title, generated_at=None, pdf_pat
                      + ' (structural labels, book credits, prose fragments or over long text)')
     notes.append('printed page labels observed: ' + str(labelled) + ' of ' + str(len(toc))
                  + ' rows; the rest are left null because no printed label was observable')
+    notes.append('section paths: ' + str(section_report['rows']) + ' rows carry a path; '
+                 'locator observed at a body heading: ' + str(section_report['observed'])
+                 + '; sheet adopted from an observed heading: ' + str(section_report['adopted'])
+                 + '; still computed from the contents list: ' + str(section_report['contents'])
+                 + '; unlocated: ' + str(section_report['unlocated'])
+                 + '; ambiguous headings: ' + str(section_report['ambiguous']))
+    if section_report.get('elsewhere'):
+        notes.append('headings seen away from the computed sheet, kept as evidence only: '
+                     + str(section_report['elsewhere']))
     book = dict(book_id=book_id, title=_title(title), md_sha256=sha256_bytes(md_bytes),
+                section_path=dict(section_report),
                 pages_sha256=sha256_file(pages_path) if pages_path.is_file() else '',
                 pages_total=pages_total, sheets_mapped=len(covered_sheets),
                 headings_found=len(toc), nodes_located=len(located),

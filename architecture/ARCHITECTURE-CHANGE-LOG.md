@@ -55,7 +55,7 @@ gets one entry here, written when the change is decided and completed when the w
 
 - Timestamp: 2026-12-09T11:43:08+00:00
 - Area: pipeline step 1, TOC row contract and locator method
-- Status: DECIDED
+- Status: DONE
 
 **What the Owner said**
 
@@ -87,19 +87,67 @@ rule that matters here: nothing after the repair starts before the repair finish
 
 **What the agent did**
 
-in progress. The change is decided and tasked to freebuff, who found and measured the defect. The
-brief is at `work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-A004-SECTION-PATH-BRIEF-2026-12-09.md`.
-Ownership of `step1/contents_parser.py`, `step1/coverage_map.py` and `step1/link_audit.py` is handed to
-freebuff for the duration of this repair, and qoder will not edit those files while it runs, so there
-is one writer per artifact. qoder verifies the result by independent measurement rather than by
-reading the report.
+Built and measured on polity, by freebuff.
+
+- `step1/section_path.py` added. Every TOC row gains `part_title`, `chapter_title`, `section_path`
+  and `locator_evidence`, from the row levels in reading order. A heading line observed in the book
+  markdown on the row's own sheet is recorded with its line number and text and outranks the computed
+  sheet. A computed sheet is corrected by an observed heading only within 5 sheets; a heading seen
+  further away is recorded as `heading_seen_elsewhere` and never moves the row. A title seen at more
+  than one place that the path cannot separate, or a row that shares both title and path with another
+  row of the same book, is marked `AMBIGUOUS_HEADING`.
+- `step1/contents_parser.py`: an observed page for an entry now outranks its unit's median contents
+  offset. The offset used to overwrite the observed page for every row of a unit with three anchors.
+- `step1/coverage_map.py`: an `AMBIGUOUS_HEADING` row is never matched, and a unit whose syllabus part
+  shares no specific word with the linked row's own part or chapter path is downgraded from COVERED to
+  PARTIAL with `part_conflict` true.
+- `step1/link_audit.py`: every unit gains `verdict` FULL, PARTLY or NONE plus `verdict_reason`. The
+  existing `text_checked` and `fully_covered` words are unchanged.
+- `step1/story_coverage.py` and `step1/validator_guard.py`: the story and the coverage are joined in
+  one run (each segment lists the units it answers; each unit names its segment), and story gates with
+  an empty denominator report NOT_RUN with the reason instead of passing.
+- `tools/run_step1_subject.py` added: offline per-subject Step 1 rebuild from the books recorded in the
+  subject TOC. It keeps PENDING_M4_REVIEW and the HELD markers and accepts no gate.
+
+Measured on the rebuilt polity artifacts, 2026-12-09:
+
+| measure | before | after |
+| --- | --- | --- |
+| rows carrying a section path | 0 of 4231 | 4231 of 4231 |
+| `contents_offset` rows | 3820 | 10 |
+| `observed_body_heading` rows | 0 | 2519 |
+| `AMBIGUOUS_HEADING` rows | 0 | 684 |
+| computed sheets corrected by an observed heading | 0 | 380 |
+| units covered | 108 (96.4%) | 53 (47.3%) |
+| units PARTIAL | 1 | 59 (55 `part_conflict`) |
+| verdict FULL / PARTLY / NONE | not measured | 19 / 93 / 0 |
+| units placed in a story segment | not measured | 110 of 112 |
+
+Polity now fails G-COV-1 at 47.3 percent against the 90 percent floor. The number fell because the
+repair refused credit, which is the expected direction.
+
+Two data facts, disclosed rather than worked around: 32 of the 41 polity books have no `pages.json`
+ledger on this host any more, because `runtime/step0/runs/` is gone; and the repository has no book
+quarantine mechanism, only `tools/apply_quarantine_guard.py` for retired legacy scripts, so none was
+invented. `tools/pipeline_state.py record` refused a FAIL verdict because the subject holds a
+recorded PASS awaiting the Owner; no reset was performed.
 
 **Verification**
 
-not run yet. The measured facts that motivated this entry, taken by a read-only subagent on 2026-12-09
-against the real artifacts, are: zero rows out of 4231 polity, 2667 modern-history and 3254 economy
-carry any parent or section key; polity `location_method` is contents_offset 3820, markdown_heading
-316, contents_block_and_body_heading 56, unlocated 24, full_volume_binding 11, body_text_match 4;
+- `"mppsc new nov/step0/.venv/Scripts/python.exe" -m pytest "mppsc new nov/step1/tests" -q`:
+  338 passed, 2 skipped. New cases in `step1/tests/test_section_path.py` cover the section path
+  chain, an observed heading beating a computed offset, a far heading never moving a row,
+  `AMBIGUOUS_HEADING` refusing credit, and a contradicted syllabus part not counting as coverage.
+- `tools/run_step1_subject.py --subject polity`: exit 0, 41 books, 4231 rows, 112 units, 53 covered,
+  47.3 percent, G-COV-1 fails, all other story gates pass.
+- Dash scan of every authored file: zero U+2013 and zero U+2014.
+- NOT_RUN: the Step 1 screen was not opened, so the story and coverage join is unverified on screen.
+  Modern-history and economy were not rebuilt in this pass.
+
+The measured facts that motivated this entry, taken by a read-only subagent on 2026-12-09 against the
+artifacts as they were, are: zero rows out of 4231 polity, 2667 modern-history and 3254 economy carry
+any parent or section key; polity `location_method` was contents_offset 3820, markdown_heading 316,
+contents_block_and_body_heading 56, unlocated 24, full_volume_binding 11, body_text_match 4;
 `toc-2c940c5896ea3d5b` titled `7.1. Historical background` at sheet 224 of book
 `1ac7b5ef63d41cf38914f195` is cited by exactly the six units t-1-s1 to t-1-s6, while lines 11994 and
 11995 of that book's markdown read `7. All India Judicial Service (AIJS)` then `7.1. Historical
@@ -111,6 +159,12 @@ sheet 19 text is about Separation of Powers; and 108 polity covered units share 
 - `mppsc new nov/step1/contents_parser.py`
 - `mppsc new nov/step1/coverage_map.py`
 - `mppsc new nov/step1/link_audit.py`
+- `mppsc new nov/step1/section_path.py`
+- `mppsc new nov/step1/story_coverage.py`
+- `mppsc new nov/step1/validator_guard.py`
+- `mppsc new nov/step1/tests/test_section_path.py`
+- `tools/run_step1_subject.py`
+- `work/subjects/polity/reports/step1/A004-SECTION-PATH-2026-12-09.md`
 - `mppsc new nov/runtime/step1/polity/toc.json`
 - `work/coordination-v1/PIPELINE-END-TO-END-AUDIT-2026-12-09.md`
 - `work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-A004-SECTION-PATH-BRIEF-2026-12-09.md`

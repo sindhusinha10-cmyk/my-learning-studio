@@ -148,16 +148,132 @@ def _unit_plan(subject, nodes):
     return [], '', 'No syllabus tree and no topic nodes exist for this subject.'
 
 
+def _story_join(story, coverage):
+    """Attach every syllabus unit to the story segment that holds it.
+
+    A unit whose linked row belongs to no segment is reported as unplaced instead
+    of being dropped, so the story and the coverage always add up to the same
+    number of units.
+    """
+    rows = [row for row in (coverage.get('rows') or []) if isinstance(row, dict)]
+    segments_in = [segment for segment in story.get('segments') or [] if isinstance(segment, dict)]
+    # A unit whose chapter is not a child of any topic still belongs to the
+    # segment that answers its own syllabus topic, and then to a segment whose
+    # cited sheets contain the chapter. Both routes are stated on the row.
+    by_title = {}
+    for segment in segments_in:
+        by_title.setdefault(_norm(segment.get('title')), str(segment.get('id') or ''))
+    for row in rows:
+        if str(row.get('story_segment') or ''):
+            continue
+        segment_id = by_title.get(_norm(row.get('topic')), '')
+        if segment_id:
+            row['story_segment'] = segment_id
+            row['story_segment_source'] = 'syllabus_topic_title'
+    for row in rows:
+        if str(row.get('story_segment') or ''):
+            continue
+        segment_id = _segment_for_row(row, segments_in)
+        if segment_id:
+            row['story_segment'] = segment_id
+            row['story_segment_source'] = 'sheet_range'
+    by_segment = {}
+    for row in rows:
+        segment_id = str(row.get('story_segment') or '')
+        if segment_id:
+            by_segment.setdefault(segment_id, []).append(row)
+    placed = set()
+    segments = []
+    counts = {'FULL': 0, 'PARTLY': 0, 'NONE': 0}
+    for segment in story.get('segments') or []:
+        units = by_segment.get(str(segment.get('id') or ''), [])
+        for row in units:
+            placed.add(str(row.get('unit_id') or ''))
+        tally = {'FULL': 0, 'PARTLY': 0, 'NONE': 0}
+        for row in units:
+            word = str(row.get('verdict') or 'NONE')
+            tally[word] = tally.get(word, 0) + 1
+            counts[word] = counts.get(word, 0) + 1
+        segments.append(dict(
+            segment_id=str(segment.get('id') or ''),
+            order=segment.get('order'),
+            title=str(segment.get('title') or ''),
+            part=str(segment.get('part') or ''),
+            beat=str(segment.get('beat') or ''),
+            provenance=str(segment.get('provenance') or ''),
+            fiction_note=str(segment.get('fiction_note') or ''),
+            source_map=[item for item in (segment.get('source_map') or []) if isinstance(item, dict)],
+            units=[dict(unit_id=str(row.get('unit_id') or ''),
+                        topic=str(row.get('topic') or ''),
+                        subtopic=str(row.get('subtopic') or ''),
+                        verdict=str(row.get('verdict') or 'NONE'),
+                        verdict_reason=str(row.get('verdict_reason') or ''))
+                   for row in units],
+            full=tally['FULL'], partly=tally['PARTLY'], none=tally['NONE']))
+    unplaced = [dict(unit_id=str(row.get('unit_id') or ''),
+                     topic=str(row.get('topic') or ''),
+                     subtopic=str(row.get('subtopic') or ''),
+                     verdict=str(row.get('verdict') or 'NONE'),
+                     reason='no story segment holds the chapter this unit links to')
+                for row in rows if str(row.get('unit_id') or '') not in placed]
+    overall = {'FULL': 0, 'PARTLY': 0, 'NONE': 0}
+    for row in rows:
+        word = str(row.get('verdict') or 'NONE')
+        overall[word] = overall.get(word, 0) + 1
+    summary = dict(units=len(rows), full=overall['FULL'], partly=overall['PARTLY'],
+                   none=overall['NONE'], segments=len(segments),
+                   unplaced_units=len(unplaced), unplaced=unplaced)
+    return dict(segments=segments, summary=summary)
+
+
+def _segment_for_row(row, segments):
+    """The segment whose cited sheets contain this row's own chapter range."""
+    for item in row.get('evidence') or []:
+        if not isinstance(item, dict):
+            continue
+        book = str(item.get('book_id') or '')
+        start = item.get('sheet_start')
+        end = item.get('sheet_end')
+        if not book or start is None or end is None:
+            continue
+        for segment in segments:
+            for cited in segment.get('source_map') or []:
+                if not isinstance(cited, dict):
+                    continue
+                if str(cited.get('book_id') or '') != book:
+                    continue
+                low = cited.get('sheet_start')
+                high = cited.get('sheet_end')
+                if low is None or high is None:
+                    continue
+                if int(start) >= int(low) and int(end) <= int(high):
+                    return str(segment.get('id') or '')
+    return ''
+
+
 def story_only_gates(story):
-    """G-STORY-1 and G-COV-4 when a subject has no coverage artifact yet."""
+    """G-STORY-1 and G-COV-4 when a subject has no coverage artifact yet.
+
+    A subject with no segment and no topic node has nothing for the check to
+    look at, so it reports NOT_RUN with the reason instead of a pass on an empty
+    denominator.
+    """
     checks = []
     problems = validator_guard.check_story_gates(story)
     evidence = validator_guard.check_segment_evidence(story)
-    checks.append(dict(check='G-STORY-1', ok=not problems,
-                       detail='; '.join(problems) or '%d segment(s) carry provenance' % len(story.get('segments') or [])))
-    checks.append(dict(check='G-COV-4', ok=not evidence,
-                       detail='; '.join(evidence) or 'every REAL segment carries a source range'))
-    return dict(ok=not problems and not evidence, checks=checks)
+    segments = story.get('segments') or []
+    empty = not segments and not (story.get('topics') or [])
+    reason = getattr(validator_guard, 'EMPTY_STORY_REASON', 'NOT_RUN: nothing to check')
+    checks.append(dict(check='G-STORY-1', ok=(False if empty else not problems),
+                       state='NOT_RUN' if empty else ('PASS' if not problems else 'FAIL'),
+                       detail=(reason + '; ' if empty else '')
+                       + ('; '.join(problems) or '%d segment(s) carry provenance' % len(segments))))
+    checks.append(dict(check='G-COV-4', ok=(False if empty else not evidence),
+                       state='NOT_RUN' if empty else ('PASS' if not evidence else 'FAIL'),
+                       detail=(reason + '; ' if empty else '')
+                       + ('; '.join(evidence) or 'every REAL segment carries a source range')))
+    return dict(ok=bool(not empty and not problems and not evidence), checks=checks,
+                story_empty=empty)
 
 
 def run(root, subject):
@@ -195,10 +311,18 @@ def run(root, subject):
     # to a chapter states whether that chapter's own pages carry the unit words. The
     # audit cannot raise the coverage percentage and does not try to.
     link_audit.audit_coverage(coverage)
+    # Join the story and the coverage at Step 1: each segment lists the syllabus
+    # units it answers, with the three-word verdict, and every unit says which
+    # segment holds it. The coverage number is not touched by this join.
+    join = _story_join(story, coverage)
+    coverage['story'] = join['summary']
+    story['coverage_by_segment'] = join['segments']
+    story['coverage_summary'] = join['summary']
+    _atomic_json(root / STORY_FILE, story)
     paths = coverage_map.write_coverage(root, coverage, segments=translated)
     md_text = Path(paths[1]).read_text(encoding='utf-8')
     gates = validator_guard.run_story_coverage_gates(story, coverage, md_text, minimum=90.0)
     result.update(coverage=coverage, coverage_paths=[str(path) for path in paths],
-                  gates=gates,
+                  gates=gates, story_join=join['summary'],
                   unplaced_overrides=list(getattr(coverage_map, 'last_unplaced_overrides', []) or []))
     return result
