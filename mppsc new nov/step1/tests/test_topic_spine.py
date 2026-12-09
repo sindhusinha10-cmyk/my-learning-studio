@@ -183,7 +183,7 @@ def test_scaffold_is_read_as_a_design_source_not_an_approval():
     declared = spine.load_design_topics(STEP1)
     assert declared, 'the canonical scaffold should be readable'
     by_title = {t['title']: t for t in declared}
-    scaffold = by_title['Revolt of 1857 and Its Aftermath']
+    scaffold = by_title['Fundamental Rights']
     assert scaffold['origin'] == 'scaffold'
     assert 'PENDING' in scaffold['approval']
     assert scaffold['approval'] != 'ACCEPTED'
@@ -206,12 +206,12 @@ def test_real_scaffold_emits_one_node_for_every_declared_topic():
 
 def test_real_scaffold_keeps_unmapped_topics_as_gap_without_invented_locators():
     declared = spine.load_design_topics(STEP1)
-    rows = [dict(title='The Revolt of 1857', book_id='book-a', sheet_start=212, sheet_end=236)]
+    rows = [dict(title='Fundamental Rights and Remedies', book_id='book-a', sheet_start=212, sheet_end=236)]
     result = spine.derive_topic_spine(rows, declared=declared, root=STEP1)
     assert len(result['topics']) == 20
     covered = [node for node in result['topics'] if node['status'] == 'COVERED']
     gaps = [node for node in result['topics'] if node['status'] == 'GAP']
-    assert len(covered) == 1 and covered[0]['title'] == 'Revolt of 1857 and Its Aftermath'
+    assert len(covered) == 1 and covered[0]['title'] == 'Fundamental Rights'
     assert len(gaps) >= 18
     for node in gaps:
         assert node['source_map'] == []

@@ -137,7 +137,7 @@ def test_topic_with_a_mapped_child_is_covered(tmp_path):
     run = tmp_path / 'run'
     run.mkdir()
     (run / 'book.md').write_text(
-        '## PDF sheet 212\n# Revolt of 1857 and Its Aftermath\nbody\n'
+        '## PDF sheet 212\n# Fundamental Rights and Duties\nbody\n'
         '## PDF sheet 213\n### Detail\nmore\n', encoding='utf-8')
     (run / 'pages.json').write_text(json.dumps({'page_count': 2, 'pages': [
         {'page': 212, 'printed_label': '1'}, {'page': 213, 'printed_label': '2'}]}), encoding='utf-8')
@@ -147,7 +147,7 @@ def test_topic_with_a_mapped_child_is_covered(tmp_path):
     state = service.build()
     assert_syllabus_spine(state)
     topic = next(node for node in spine_nodes(state)
-                 if node['title'] == 'Revolt of 1857 and Its Aftermath')
+                 if node['title'] == 'Fundamental Rights')
     assert topic['status'] == 'COVERED'
     assert topic['source_map'][0]['book_id'] == 'b1'
     assert topic['source_map'][0]['sheet_start'] == 212

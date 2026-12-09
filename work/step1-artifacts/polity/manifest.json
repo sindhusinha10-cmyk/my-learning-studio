@@ -1,0 +1,28 @@
+{
+  "acceptance_status": "PENDING_M4_REVIEW",
+  "coverage": {
+    "is_accepted_toc": false,
+    "nodes_ai_draft": 0,
+    "nodes_coverage": {
+      "denominator": 4006,
+      "numerator": 3982
+    },
+    "nodes_covered": 3982,
+    "nodes_gap": 24,
+    "nodes_legacy": 0,
+    "nodes_total": 4006,
+    "pages_total": 2651,
+    "sheets_coverage": {
+      "denominator": 2651,
+      "numerator": 7494
+    },
+    "sheets_mapped": 7494,
+    "source_maps": 4483
+  },
+  "gap_count": 24,
+  "generated_at": "2026-12-08T23:56:00Z",
+  "is_accepted_toc": false,
+  "node_count": 4006,
+  "schema_version": "step1.skeleton.v1",
+  "toc_evidence_sha256": "ddecd7f1cbe67ab86e9b028841c033560b5c841950b73e0af4f116f2edcdc4ab"
+}
