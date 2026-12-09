@@ -88,7 +88,8 @@ function ProvenanceBadge({ provenance }) {
 function CoverageStatusBadge({ status }) {
   const key = String(status || '').toUpperCase();
   const cls = COVERAGE_STATUS_CLASS[key] !== undefined ? COVERAGE_STATUS_CLASS[key] : '';
-  return <span className={`badge ${cls}`}>{key || 'GAP'}</span>;
+  const label = key === 'COVERED' ? 'Covered' : key === 'PARTIAL' ? 'Partly covered' : 'Not covered';
+  return <span className={`badge ${cls}`}>{label}</span>;
 }
 
 function CoverageStat({ label, value, color, note }) {
@@ -132,12 +133,12 @@ function plainSourceLine(row, bookLabel) {
 }
 
 const STATUS_BADGE = {
-  PASS: { cls: 'badge-ok', icon: CheckCircle, label: 'PASS' },
-  FAIL: { cls: 'badge-error', icon: AlertTriangle, label: 'FAIL' },
-  GAP: { cls: 'badge-warn', icon: AlertTriangle, label: 'GAP' },
-  BLOCKED: { cls: 'badge-warn', icon: ShieldAlert, label: 'BLOCKED' },
-  NOT_RUN: { cls: 'badge-warn', icon: MinusCircle, label: 'NOT RUN' },
-  PENDING: { cls: 'badge-warn', icon: AlertCircle, label: 'PENDING' },
+  PASS: { cls: 'badge-ok', icon: CheckCircle, label: 'Pass' },
+  FAIL: { cls: 'badge-error', icon: AlertTriangle, label: 'Fail' },
+  GAP: { cls: 'badge-warn', icon: AlertTriangle, label: 'Gap' },
+  BLOCKED: { cls: 'badge-warn', icon: ShieldAlert, label: 'Blocked' },
+  NOT_RUN: { cls: 'badge-warn', icon: MinusCircle, label: 'Not run' },
+  PENDING: { cls: 'badge-warn', icon: AlertCircle, label: 'Pending' },
 };
 
 function nodeBadgeStatus(node) {
@@ -162,10 +163,17 @@ function StatusBadge({ status }) {
   );
 }
 
+function plainCheckText(check) {
+  return String(check || '')
+    .replace(/[_/]+/g, ' ')
+    .toLowerCase()
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
 function ValidationBadge({ check }) {
   return (
     <div className="card-2" style={{ padding: 10, fontSize: 12, borderLeft: `4px solid ${check.ok ? 'var(--success)' : 'var(--error)'}` }}>
-      <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase', marginBottom: 4 }}>{check.check}</div>
+      <div style={{ fontWeight: 600, fontSize: 11, textTransform: 'uppercase', marginBottom: 4 }}>{plainCheckText(check.check)}</div>
       <div style={{ fontSize: 11, color: 'var(--muted)' }}>{check.detail}</div>
       <StatusBadge status={check.ok ? 'PASS' : 'FAIL'} />
     </div>
@@ -177,7 +185,7 @@ function TestBadge({ test }) {
     <div className="card-2" style={{ padding: 10, fontSize: 12, borderLeft: `4px solid ${test.ok ? 'var(--success)' : 'var(--error)'}` }}>
       <div style={{ fontWeight: 600, fontSize: 11 }}>{test.file}</div>
       <div style={{ fontSize: 11, marginTop: 2, color: test.ok ? 'var(--success)' : 'var(--error)' }}>
-        {test.ok ? 'PASSED' : `FAILED: ${test.error || test.stderr?.slice(0, 100) || 'unknown error'}`}
+        {test.ok ? 'Passed' : `Failed: ${test.error || test.stderr?.slice(0, 100) || 'unknown error'}`}
       </div>
     </div>
   );
@@ -185,13 +193,13 @@ function TestBadge({ test }) {
 
 function ReportBadge({ kind, report, onClick }) {
   const STATUS_STYLE = {
-    PASSED: { cls: 'badge-ok', text: 'PASSED', Icon: CheckCircle },
-    ACCEPTED: { cls: 'badge-ok', text: 'ACCEPTED', Icon: CheckCircle },
-    FAILED: { cls: 'badge-error', text: 'FAILED', Icon: AlertTriangle },
-    MISSING: { cls: 'badge-warn', text: 'NOT RUN', Icon: MinusCircle },
-    READY: { cls: 'badge-warn', text: 'AWAITING REPORTS', Icon: MinusCircle },
-    NOT_TRACKED: { cls: '', text: 'NOT TRACKED', Icon: MinusCircle },
-    LOCKED: { cls: '', text: 'LOCKED', Icon: AlertCircle },
+    PASSED: { cls: 'badge-ok', text: 'Passed', Icon: CheckCircle },
+    ACCEPTED: { cls: 'badge-ok', text: 'Accepted', Icon: CheckCircle },
+    FAILED: { cls: 'badge-error', text: 'Failed', Icon: AlertTriangle },
+    MISSING: { cls: 'badge-warn', text: 'Not run', Icon: MinusCircle },
+    READY: { cls: 'badge-warn', text: 'Awaiting reports', Icon: MinusCircle },
+    NOT_TRACKED: { cls: '', text: 'Not tracked', Icon: MinusCircle },
+    LOCKED: { cls: '', text: 'Locked', Icon: AlertCircle },
   };
   const style = STATUS_STYLE[report?.status] || STATUS_STYLE.NOT_TRACKED;
   const Icon = style.Icon;
@@ -599,7 +607,7 @@ export default function Step1View() {
       <div className="page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div>
           <div className="eyebrow" style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--muted)', marginBottom: 6 }}>
-            Step 1 \u00B7 TOC Extraction, Merge & M4 Freeze Gate
+            Step 1 - TOC Extraction, Merge & M4 Freeze Gate
           </div>
           <h2 style={{ margin: '6px 0 4px', fontSize: 24, fontWeight: 700, color: 'var(--text)' }}>
             TOC & Master Skeleton Builder
@@ -707,7 +715,7 @@ export default function Step1View() {
           </div>
           {p0Blockers.map((b, i) => (
             <div key={i} style={{ fontSize: 13, marginBottom: 6, padding: 8, background: 'rgba(0,0,0,0.05)', borderRadius: 6 }}>
-              <strong>{b.filename}</strong> ({b.book_id}) \u00B7 {b.status}/{b.detail}: {b.message}
+              <strong>{b.filename}</strong> ({b.book_id}) - {b.status}/{b.detail}: {b.message}
             </div>
           ))}
           <div style={{ fontSize: 12, opacity: 0.9, marginTop: 8 }}>
@@ -741,7 +749,7 @@ export default function Step1View() {
             <span className="badge badge-ok">{totalResearchSlots} slots added</span>
           </div>
           <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 12 }}>
-            Subject: {researchReport.subject || 'Unknown'} \u00B7 TOC Rows: {researchReport.toc_rows || 0} \u00B7 Skeleton Nodes: {researchReport.skeleton_nodes || 0} \u00B7 Generated: {researchReport.generated_at || 'N/A'}
+            Subject: {researchReport.subject || 'Unknown'} - TOC Rows: {researchReport.toc_rows || 0} - Skeleton Nodes: {researchReport.skeleton_nodes || 0} - Generated: {researchReport.generated_at || 'N/A'}
           </div>
           <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
             {currentAffairsSlots.length > 0 && (
@@ -753,7 +761,7 @@ export default function Step1View() {
                   {currentAffairsSlots.map((slot, i) => (
                     <div key={i} style={{ padding: 8, background: 'var(--surface)', borderRadius: 6, fontSize: 11, borderLeft: '3px solid var(--success)' }}>
                       <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.topic}</div>
-                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{slot.domain} \u00B7 {slot.source_type} \u00B7 {slot.date_identified} \u00B7 {slot.exam_relevance}</div>
+                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{slot.domain} - {slot.source_type} - {slot.date_identified} - {slot.exam_relevance}</div>
                       <ul style={{ margin: 0, paddingLeft: 16, fontSize: 10 }}>
                         {slot.subtopics?.map((st, si) => <li key={si}>{st}</li>)}
                       </ul>
@@ -771,7 +779,7 @@ export default function Step1View() {
                   {examTrendSlots.map((slot, i) => (
                     <div key={i} style={{ padding: 8, background: 'var(--surface)', borderRadius: 6, fontSize: 11, borderLeft: '3px solid var(--info)' }}>
                       <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.topic}</div>
-                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{slot.domain} \u00B7 {slot.source_type} \u00B7 {slot.date_identified} \u00B7 {slot.exam_relevance}</div>
+                      <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>{slot.domain} - {slot.source_type} - {slot.date_identified} - {slot.exam_relevance}</div>
                       <ul style={{ margin: 0, paddingLeft: 16, fontSize: 10 }}>
                         {slot.subtopics?.map((st, si) => <li key={si}>{st}</li>)}
                       </ul>
@@ -789,7 +797,7 @@ export default function Step1View() {
                   {missingSubtopicSlots.map((slot, i) => (
                     <div key={i} style={{ padding: 8, background: 'var(--surface)', borderRadius: 6, fontSize: 11, borderLeft: '3px solid var(--warning)' }}>
                       <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.canonical_topic}</div>
-                      <div style={{ color: 'var(--muted)', fontSize: 10 }}>{slot.reason} \u00B7 Level: {slot.canonical_level} \u00B7 Identified: {slot.date_identified}</div>
+                      <div style={{ color: 'var(--muted)', fontSize: 10 }}>{slot.reason} - Level: {slot.canonical_level} - Identified: {slot.date_identified}</div>
                     </div>
                   ))}
                 </div>
@@ -1113,7 +1121,7 @@ export default function Step1View() {
                 <div>
                   <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Table of Contents: Topics & Subtopics</h3>
                   <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
-                    {filteredNodes.length} / {nodes.length} nodes \u00B7 Extracted from Markdown books & syllabus outline, indented by Topic / Subtopic level.
+                    {filteredNodes.length} / {nodes.length} nodes - Extracted from Markdown books & syllabus outline, indented by Topic / Subtopic level.
                   </div>
                 </div>
                 <div style={{ position: 'relative', flexShrink: 0 }}>
@@ -1133,7 +1141,7 @@ export default function Step1View() {
                   {books.length === 0 ? (
                     'Complete at least one book extraction in Step 0 first, then return here to build the TOC.'
                   ) : (
-                    'Click \u201CBuild Skeleton\u201D above to extract TOC headings and generate syllabus topics.'
+                    'Click "Build Skeleton" above to extract TOC headings and generate syllabus topics.'
                   )}
                 </div>
               ) : (
@@ -1182,7 +1190,7 @@ export default function Step1View() {
                   <div style={{ display: 'grid', gap: 6 }}>
                     {supersededBooks.map((b, i) => (
                       <div key={i} className="card-2" style={{ padding: 10, borderLeft: '4px solid var(--info)', fontSize: 12 }}>
-                        <div style={{ fontWeight: 600, marginBottom: 2 }}>{b.filename} \u2192 replaced by unlocked copy {b.superseded_by}</div>
+                        <div style={{ fontWeight: 600, marginBottom: 2 }}>{b.filename} -> replaced by unlocked copy {b.superseded_by}</div>
                         <div style={{ color: 'var(--muted)', fontSize: 11 }}>{b.detail}</div>
                       </div>
                     ))}
@@ -1199,7 +1207,7 @@ export default function Step1View() {
                       <div key={i} className="card-2" style={{ padding: 10, fontSize: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontWeight: 500 }}>{g.detail || g.title || g.reason || 'Uncovered section'}</div>
-                          <div className="muted" style={{ fontSize: 11 }}>{g.kind || 'GAP'} \u00B7 {g.book_id || 'no book'} \u00B7 sheet: {g.sheet ?? 'N/A'}</div>
+                          <div className="muted" style={{ fontSize: 11 }}>{g.kind || 'GAP'} - {g.book_id || 'no book'} - sheet: {g.sheet ?? 'N/A'}</div>
                         </div>
                         <StatusBadge status={g.kind === 'BLOCKER' ? 'BLOCKED' : 'PENDING'} />
                       </div>
@@ -1247,7 +1255,7 @@ export default function Step1View() {
                           <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--success)', fontSize: 12 }}>
                             <div style={{ fontWeight: 600, marginBottom: 6 }}>{slot.topic}</div>
                             <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 6 }}>
-                              Domain: {slot.domain} \u00B7 Source: {slot.source_type} \u00B7 Date: {slot.date_identified} \u00B7 Relevance: {slot.exam_relevance}
+                              Domain: {slot.domain} - Source: {slot.source_type} - Date: {slot.date_identified} - Relevance: {slot.exam_relevance}
                             </div>
                             <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11 }}>
                               {slot.subtopics?.map((st, si) => <li key={si} style={{ marginBottom: 2 }}>{st}</li>)}
@@ -1267,7 +1275,7 @@ export default function Step1View() {
                           <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--info)', fontSize: 12 }}>
                             <div style={{ fontWeight: 600, marginBottom: 6 }}>{slot.topic}</div>
                             <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 6 }}>
-                              Domain: {slot.domain} \u00B7 Source: {slot.source_type} \u00B7 Date: {slot.date_identified} \u00B7 Relevance: {slot.exam_relevance}
+                              Domain: {slot.domain} - Source: {slot.source_type} - Date: {slot.date_identified} - Relevance: {slot.exam_relevance}
                             </div>
                             <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11 }}>
                               {slot.subtopics?.map((st, si) => <li key={si} style={{ marginBottom: 2 }}>{st}</li>)}
@@ -1287,7 +1295,7 @@ export default function Step1View() {
                           <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--warning)', fontSize: 12 }}>
                             <div style={{ fontWeight: 600, marginBottom: 4 }}>{slot.canonical_topic}</div>
                             <div style={{ color: 'var(--muted)', fontSize: 10 }}>
-                              Reason: {slot.reason} \u00B7 Canonical Level: {slot.canonical_level} \u00B7 Canonical ID: {slot.canonical_id} \u00B7 Identified: {slot.date_identified}
+                              Reason: {slot.reason} - Canonical Level: {slot.canonical_level} - Canonical ID: {slot.canonical_id} - Identified: {slot.date_identified}
                             </div>
                           </div>
                         ))}
@@ -1304,7 +1312,7 @@ export default function Step1View() {
                 <div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)' }}>
                   <Brain size={48} style={{ marginBottom: 12, color: 'var(--accent)' }} />
                   <div style={{ fontWeight: 600, marginBottom: 4 }}>No Independent Research Run Yet</div>
-                  <div style={{ fontSize: 12, marginBottom: 16 }}>Click \u201CIndependent Research\u201D in the workflow to scan for current affairs, exam trends, and missing subtopics.</div>
+                  <div style={{ fontSize: 12, marginBottom: 16 }}>Click "Independent Research" in the workflow to scan for current affairs, exam trends, and missing subtopics.</div>
                   <button type="button" className="btn btn-primary" onClick={runResearch} disabled={researching || !data?.toc?.consolidated_id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                     <Brain size={14} /> Run Independent Research
                   </button>
@@ -1329,7 +1337,7 @@ export default function Step1View() {
                       const passCount = backendList.filter((c) => String(c.status || c.verdict || '').toUpperCase() === 'PASS').length;
                       const totalCount = backendList.length;
                       const badgeCls = passCount === totalCount ? 'badge-ok' : 'badge-warn';
-                      return <span className={`badge ${badgeCls}`} style={{ fontSize: 11 }}>{passCount} / {totalCount} PASS</span>;
+                      return <span className={`badge ${badgeCls}`} style={{ fontSize: 11 }}>{passCount} / {totalCount} Pass</span>;
                     })()}
                   </div>
                 </div>
@@ -1369,7 +1377,7 @@ export default function Step1View() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8, flexWrap: 'wrap' }}>
                     <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Validation & Testing Report</h3>
                     <span className={`badge ${(validation?.ok && testing?.ok) ? 'badge-ok' : 'badge-warn'}`}>
-                      {(validation?.ok ? 'Validation Passed' : 'Validation Failed')} \u00B7 {(testing?.ok ? 'Tests Passed' : 'Tests Failed')}
+                      {(validation?.ok ? 'Validation Passed' : 'Validation Failed')} - {(testing?.ok ? 'Tests Passed' : 'Tests Failed')}
                     </span>
                   </div>
                   {validation && (
@@ -1407,9 +1415,9 @@ export default function Step1View() {
                   <ReadinessItem label="Checklist questions" value={data?.c1_checklist ? (() => {
                     const list = data.c1_checklist;
                     const passed = list.filter(c => String(c.status || c.verdict || '').toUpperCase() === 'PASS').length;
-                    return passed === list.length ? 'All PASS' : `${passed}/${list.length} PASS`;
+                    return passed === list.length ? 'All pass' : `${passed}/${list.length} Pass`;
                   })() : 'Not run'} status={data?.c1_checklist && data.c1_checklist.every(c => String(c.status || c.verdict || '').toUpperCase() === 'PASS') ? 'pass' : 'warn'} />
-                  <ReadinessItem label="Step 1 Tests" value={testing?.ok ? 'PASSED' : testing ? 'FAILED' : 'Not run'} status={testing?.ok ? 'pass' : testing ? 'fail' : 'warn'} />
+                  <ReadinessItem label="Step 1 Tests" value={testing?.ok ? 'Passed' : testing ? 'Failed' : 'Not run'} status={testing?.ok ? 'pass' : testing ? 'fail' : 'warn'} />
                   <ReadinessItem label="Consolidated TOC" value={data?.toc?.consolidated_id ? `Merged (#${data.toc.consolidated_id})` : 'Not merged'} status={data?.toc?.consolidated_id ? 'pass' : 'warn'} />
                   <ReadinessItem label="P0 Blockers" value={p0Blockers.length === 0 ? 'Clear' : `${p0Blockers.length} active`} status={p0Blockers.length === 0 ? 'pass' : 'fail'} />
                 </div>
@@ -1428,7 +1436,7 @@ export default function Step1View() {
             {showTechnical ? 'Hide technical checks' : 'Show technical checks'}
           </button>
           <span className={`badge ${isAccepted ? 'badge-ok' : p0Blockers.length ? 'badge-error' : 'badge-warn'}`}>
-            {isAccepted ? 'ACCEPTED_M4' : p0Blockers.length ? 'BLOCKED' : 'PENDING'}
+            {isAccepted ? 'Accepted M4' : p0Blockers.length ? 'Blocked' : 'Pending'}
           </span>
         </div>
         <div style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', marginBottom: 12 }}>
@@ -1560,7 +1568,7 @@ function NodeAccordion({ node, depth, allNodes }) {
             {node.title || node.id}
           </div>
           <div className="muted" style={{ fontSize: 11 }}>
-            {depth === 0 ? 'Main Topic' : `Subtopic (Level ${node.level || 1})`} \u00B7 {(node.source_map || []).length > 0 ? `${(node.source_map || []).length} MD source section(s)` : 'No MD page range mapped'}
+            {depth === 0 ? 'Main Topic' : `Subtopic (Level ${node.level || 1})`} - {(node.source_map || []).length > 0 ? `${(node.source_map || []).length} MD source section(s)` : 'No MD page range mapped'}
           </div>
         </div>
         <StatusBadge status={nodeBadgeStatus(node)} />
