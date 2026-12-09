@@ -475,3 +475,40 @@ The Owner asked for the webapp and it runs on http://localhost:3000 as task `b2f
 is clean, so freebuff's stale claim was corrected. The only repo-wide modification is someone else's
 `mppsc new nov/step0/check_ui.py`. No gate accepted, `accept_toc` still PENDING_M4_REVIEW, and the
 section path repair remains held for the Owner's decision.
+
+## 13. The plan relabelled, because my numbering collided with the pipeline steps
+
+On 2026-12-09 the Owner asked, in reply to my plan: "we can ask freebuff to do step1 step2 but until
+step1 is done how we can go with step2?" That question was caused by my writing. I had labelled four
+actions Step 0 to Step 4 while the pipeline has its own Steps 0 to 5, so two different things were
+called by one name. The plan items are lanes now, and the word Step belongs to the pipeline only.
+
+The Owner's rule is correct and stays: nothing in pipeline Step 2 runs before the TOC repair finishes
+and the Owner accepts Step 1. `step2/link_stage.py` already enforces that and refuses while
+`accept_toc` is PENDING_M4_REVIEW.
+
+- Lane EVIDENCE, qoder, running now as a subagent task. Copy the real reports that exist under the
+  gitignored `mppsc new nov/runtime/reports/subjects/` into the tracked
+  `work/subjects/<slug>/reports/<step>/`, add `work/subjects/REPORT-PROVENANCE-2026-12-09.md` with
+  hashes, and never overwrite a tracked file that already has more content. Measured reason: polity
+  `work/subjects/polity/reports/step2/validation.json` is 2 bytes while the real report is 2930 bytes,
+  written 2026-12-08, and nothing was updating it. The Owner thought this was already running slowly.
+  It was not running at all, no process had touched those files since 07:22, and the last commit under
+  `work/subjects` is older than that.
+- Lane REPAIR, freebuff, approved by the Owner today and logged as A-004. Section path on every TOC
+  row, observed body headings preferred over contents offsets, `AMBIGUOUS_HEADING` refuses credit,
+  polity alone first, re-measure, and a coverage number that rises after the repair is a defect. Brief:
+  `work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-A004-SECTION-PATH-BRIEF-2026-12-09.md`.
+- Lane SCREEN, Kilo, unchanged and genuinely independent of the repair, which is the answer to the
+  Owner's question. Import `plainCheck` and `statusWord` from `lib/checkPlainEnglish.js` in
+  `Step1View.jsx`, stop inventing sentences in the view, then prove it in a browser on all three
+  subjects. Rendering a field does not decide what the field means, so this can run while freebuff
+  fixes the data. Nobody may open a gate from that screen.
+- Lane LOOK, freebuff or qoder, after Lane SCREEN builds. Kilo's origin tip `74913a93` changed the
+  webapp to load subjects from the API, added a Reject TOC button and defined Steps 2 to 5, and no
+  human has seen any of it in a browser. The webapp is running on port 3000 now, so the look is cheap.
+- Lane VERIFY, opencode, unchanged: the independent spot checks and freebuff's two open questions.
+
+Held for the Owner: whether Steps 3 to 5 must hard-refuse while the TOC is unaccepted, whether
+"properly linked" becomes a gate, and whether the two unpushed commits `8f5ed823` and `9e5d5ff4` go to
+origin. My own commit sits on top of freebuff's, so pushing publishes their work as well as mine.

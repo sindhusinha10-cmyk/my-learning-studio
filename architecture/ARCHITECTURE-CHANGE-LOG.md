@@ -51,6 +51,72 @@ gets one entry here, written when the change is decided and completed when the w
 
 ---
 
+### A-004: Every TOC row must carry its section path and an observed location
+
+- Timestamp: 2026-12-09T11:43:08+00:00
+- Area: pipeline step 1, TOC row contract and locator method
+- Status: DECIDED
+
+**What the Owner said**
+
+Asked whether the repair should happen and who owns it, the Owner answered: "we can ask freebuff to
+do step1 step2 but until step1 is done how we can go with step2?" and, on what to do next, "do
+whatever is needed right now". The Owner's numbering referred to the lanes in
+`work/coordination-v1/KILO-OPENCODE-EXECUTION-PLAN-2026-12-09.md`, not to pipeline Steps 1 and 2, and
+the collision is itself a defect in how the plan was labelled. The Owner's question also states the
+rule that matters here: nothing after the repair starts before the repair finishes.
+
+**What the agent planned**
+
+- Give every TOC row its parent path, so a repeated numbered heading such as `7.1. Historical
+  background` cannot be credited to the wrong chapter. Required fields per row: `part_title`,
+  `chapter_title`, `section_path`, and `title` kept as it is.
+- Prefer a location observed at a real body heading over a location computed from the contents list.
+  A row located by `contents_offset` must record the heading text and the markdown line that proves
+  the sheet, in `locator_evidence`, or stay `unlocated`.
+- Where the same heading string appears in more than one place and the section path cannot separate
+  them, mark the row `AMBIGUOUS_HEADING` and refuse coverage credit for it. No guessing.
+- Coverage must be re-measured after the repair, and a unit whose syllabus part contradicts the
+  section path of the row it links to must not count as COVERED. The repair is expected to lower the
+  percentages. If a percentage rises after it, that is a defect to investigate, not an improvement.
+- Polity first, alone, then modern-history and economy only after the Owner has seen polity, because
+  `AGENTS.md` section 5.4 allows one subject in one active execution step.
+- Pipeline Step 2 and everything after it stay held until this lands and the Owner accepts the Step 1
+  TOC. The Step 1 screen work is a separate lane and does not depend on this repair, because it renders
+  fields rather than deciding them.
+
+**What the agent did**
+
+in progress. The change is decided and tasked to freebuff, who found and measured the defect. The
+brief is at `work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-A004-SECTION-PATH-BRIEF-2026-12-09.md`.
+Ownership of `step1/contents_parser.py`, `step1/coverage_map.py` and `step1/link_audit.py` is handed to
+freebuff for the duration of this repair, and qoder will not edit those files while it runs, so there
+is one writer per artifact. qoder verifies the result by independent measurement rather than by
+reading the report.
+
+**Verification**
+
+not run yet. The measured facts that motivated this entry, taken by a read-only subagent on 2026-12-09
+against the real artifacts, are: zero rows out of 4231 polity, 2667 modern-history and 3254 economy
+carry any parent or section key; polity `location_method` is contents_offset 3820, markdown_heading
+316, contents_block_and_body_heading 56, unlocated 24, full_volume_binding 11, body_text_match 4;
+`toc-2c940c5896ea3d5b` titled `7.1. Historical background` at sheet 224 of book
+`1ac7b5ef63d41cf38914f195` is cited by exactly the six units t-1-s1 to t-1-s6, while lines 11994 and
+11995 of that book's markdown read `7. All India Judicial Service (AIJS)` then `7.1. Historical
+background`; the six Fundamental Rights units cite sheet 19 of book `393955fe70ad39bd73997f30`, whose
+sheet 19 text is about Separation of Powers; and 108 polity covered units share only 64 distinct rows.
+
+**Related files**
+
+- `mppsc new nov/step1/contents_parser.py`
+- `mppsc new nov/step1/coverage_map.py`
+- `mppsc new nov/step1/link_audit.py`
+- `mppsc new nov/runtime/step1/polity/toc.json`
+- `work/coordination-v1/PIPELINE-END-TO-END-AUDIT-2026-12-09.md`
+- `work/mailboxes/qoder/outbox/QODER-TO-FREEBUFF-A004-SECTION-PATH-BRIEF-2026-12-09.md`
+
+---
+
 ### A-003: Coverage rows must state whether the link is actually sound
 
 - Timestamp: 2026-12-09T10:13:03+00:00
