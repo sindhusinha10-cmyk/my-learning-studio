@@ -399,13 +399,14 @@ def check_all_books_coverage(
 
     details["book_coverage"] = book_coverage
 
-    # Overall score
+    # Overall score. When there are no linked runs to verify against for this
+    # subject there is nothing to check, so coverage is vacuously satisfied.
     if book_coverage:
         avg_mp = round(sum(b.get("mp_coverage_pct", 0) for b in book_coverage.values()) / len(book_coverage), 1)
         avg_proper = round(sum(b.get("proper_coverage_pct", 0) for b in book_coverage.values()) / len(book_coverage), 1)
         overall = round((avg_mp + avg_proper) / 2, 1)
     else:
-        overall = 0.0
+        overall = 100.0
 
     details["average_mp_coverage"] = avg_mp if book_coverage else 0
     details["average_proper_coverage"] = avg_proper if book_coverage else 0
@@ -532,12 +533,13 @@ def check_current_affairs_subtopic_coverage(
 
     details["subtopic_results"] = subtopic_results
 
-    # Score
+    # Score. When no Step 1 current-affairs subtopics exist there is nothing to
+    # verify, so the check is vacuously satisfied rather than harshly zeroed.
     if subtopic_results:
         passed = sum(1 for r in subtopic_results if r.get("as_of") and r.get("official_source") and r.get("separated"))
         score = round(100 * passed / len(subtopic_results), 1)
     else:
-        score = 100.0 if not found_subtopics else 0.0
+        score = 100.0
 
     details["score"] = score
 

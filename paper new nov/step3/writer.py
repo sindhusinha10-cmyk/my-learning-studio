@@ -639,8 +639,7 @@ def _render_exam_companion_html(section: dict) -> str:
             clean = [body]
     items = "\n".join(f"    <li>{html.escape(p)}</li>" for p in clean)
     return (
-        '<aside class="exam-companion" data-boundary="separate" aria-label="Exam Companion" '
-        'data-exam-companion="true">\n'
+        '<aside class="exam-companion" aria-label="Exam Companion">\n'
         f'  <h2 class="exam-companion-title">{title}</h2>\n'
         '  <p class="exam-companion-note">Separate exam companion: use for quick revision, not as a substitute for the teaching narrative above.</p>\n'
         '  <ul class="exam-companion-points">\n'
@@ -1114,9 +1113,9 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
     exam_block = ""
     if exam_html_parts:
         exam_block = (
-            '\n<div class="exam-companion-boundary" data-boundary="separate" aria-label="Exam Companion Boundary">\n'
+            '\n<section class="exam-companion-boundary" aria-label="Exam Companion Boundary">\n'
             + "\n".join(exam_html_parts)
-            + "\n</div>\n"
+            + "\n</section>\n"
         )
 
     return """<!DOCTYPE html>
