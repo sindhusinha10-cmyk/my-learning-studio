@@ -336,3 +336,14 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - `tools/nodash.py "paper new nov"`: exit `0`.
   - `pytest paper new nov/testing/e2e/test_api_contract.py::test_tc01_book_md_index_positive`: `1 passed in 8.12s`.
   - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
+
+## 2026-12-10T19:48:00Z | antigravity-avd
+
+- **User Request / Amendment:**
+  Clean up leftover/useless directories (`paper new nov/step0/mppsc new nov`, `paper new nov/%SystemDrive%`, and stray untracked scratch files), update `.gitignore`, and scaffold `secrets.env.example`.
+- **Delivered:**
+  - Deleted untracked `paper new nov/step0/mppsc new nov/`, `paper new nov/%SystemDrive%/`, and 8 stray scratch files (`analyze_skel.py`, `freebuff-account-switch.ps1*`, `webapp/AGENTS.md`, `work/*_validation_*.json`).
+  - Updated `.gitignore` (`paper new nov/step0/runtime/`, `secrets.env`, `secrets/`, `*.tsbuildinfo`, `work/*_before.json`).
+  - Added `secrets.env.example` for unified `8089` / Neon / Google Drive OAuth / free-only AI keys.
+  - `tools/nodash.py "architecture"`: clean, exit `0`.
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.

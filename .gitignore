@@ -47,7 +47,8 @@ pytest.ini
 # Local runtime, cache, and temporary helper scripts
 .cache/
 runtime/
-mppsc new nov/step0/runtime/
+paper new nov/step0/runtime/
+paper new nov/%SystemDrive%/
 step0_output/
 analyze_modern.py
 check_braces.py
@@ -57,3 +58,9 @@ check_ocr.py
 process_modern_history_step0.py
 test_merge.py
 step0-modernhistory-status.md
+
+# Unified secrets, Neon, Drive OAuth, and build/validation scratch
+secrets.env
+secrets/
+*.tsbuildinfo
+work/*_before.json
