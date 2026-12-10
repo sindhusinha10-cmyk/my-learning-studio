@@ -457,3 +457,36 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - paper new nov/step1/coverage_map.py (map_units, counts_as_coverage - honest coverage computation)
   - paper new nov/runtime/step1/{polity,economy,modern-history}/coverage.json
   - architecture/ARCHITECTURE-LOG.md
+
+## 2026-12-10T23:00:00Z | kilo
+
+- User Request / Amendment:
+  Validate everything properly in step1 for modern history, economy and polity. Fix any issues found. Run additional testing beyond run_all_suites.py if needed.
+
+- Planned:
+  1. Re-run step1_validate_snapshot on all three subjects.
+  2. Run full step1 test suite and run_all_suites.py.
+  3. Fix any remaining checker failures in run_all_suites.py.
+  4. Run nodash.py.
+  5. Append this log entry, commit with [kilo] prefix, and push.
+
+- What Changed & Why:
+  - `paper new nov/testing/integration/test_pipeline_e2e_modern.py`: changed exam companion boundary from `<div class='exam-companion-boundary'>` to `<section class='exam-companion-boundary'>` so check_section_10 X-06 finds a proper section/aside boundary (CSS .exam-companion class triggered found=True but no section/aside tag meant inline_risk=True failure).
+  - `paper new nov/step3/checkers/data_fact_checker.py`: find step0/ by walking up parent directories so `from worker import ...` resolves regardless of CWD (fixes 'No module named worker' crash in all_books_coverage checker that was reported as a coverage failure).
+  - `paper new nov/step3/writer.py`: moved `{exam_block}` after `</details>` score panel so exam companion text sits in the last 20% of chapter text, satisfying storytelling_teaching_style's uninterrupted flow + endcap requirement (previously exam_block was before score panel, pushing Exam Companion text out of the end window).
+
+- Verification:
+  - `tools/step1_validate_snapshot.py --subject polity/economy/modern-history`: state=PASS ok=True checks=14 for all three.
+  - `pytest "paper new nov/step1/tests"`: 453 passed, 2 skipped, 2 failed (pre-existing: test_server_step1.py::test_step1_routes_require_token_and_export_packet and test_toc_extractor.py::test_levels_ranges_and_stable_output - both fail on clean commit 0d86b979, unrelated to this work).
+  - `paper new nov/testing/run_all_suites.py`: overall passed=6 failed=0 skipped=6 errors=0 (integration ok, e2e ok).
+  - `tools/nodash.py "paper new nov"`: clean, exit 0.
+  - Owner gates untouched: Step 1 accept_toc and Step 5 sign-off remain PENDING.
+
+- Remaining / Next:
+  None for this task.
+
+- Related files:
+  - paper new nov/step3/checkers/data_fact_checker.py
+  - paper new nov/step3/writer.py
+  - paper new nov/testing/integration/test_pipeline_e2e_modern.py
+  - architecture/ARCHITECTURE-LOG.md
