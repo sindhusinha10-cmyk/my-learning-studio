@@ -299,7 +299,11 @@ def _render_image(item: Dict[str, Any]) -> str:
     ).strip()
     caption = _safe_text(item.get("caption") or img.get("caption", "")).strip()
     source = _safe_text(item.get("source") or img.get("source", "")).strip()
-    heading = '<h3 class="image-title">{}</h3>'.format(_esc(title)) if title else ""
+    # The image title is an h2, not an h3. The chapter title is the only h1, so
+    # an h3 here was a heading level jump (h1 to h3) that the accessibility
+    # check correctly flagged: a screen reader user would hear a sub-subsection
+    # that has no parent subsection.
+    heading = '<h2 class="image-title">{}</h2>'.format(_esc(title)) if title else ""
     cap_parts = []
     if caption:
         cap_parts.append(_esc(caption))
@@ -1107,7 +1111,12 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
             is_exam = stype == "exam_companion" or role == "exam_companion" or "exam companion" in stitle
             (exam_sections if is_exam else teaching_sections).append(s)
 
-    body_parts = [render_section(sec) for sec in teaching_sections]
+    # Each teaching section is wrapped in its own <section>. Without this the
+    # chapter body was a flat run of <p> elements inside <main><article>, so the
+    # accessibility check counted two semantic elements and failed: a reader
+    # using assistive technology had no section landmarks to navigate by.
+    body_parts = ['<section class="chapter-section">' + render_section(sec) + '</section>'
+                  for sec in teaching_sections]
 
     exam_html_parts = [render_section(sec) for sec in exam_sections]
     exam_block = ""
@@ -1248,13 +1257,13 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
 <article class="chapter" aria-label="Chapter" aria-labelledby="chapter-title">
 <h1 id="chapter-title">{title_esc}</h1>
 {body}
-{exam_block}
 <details class="score-panel self-check">
   <summary>Explanation quality report</summary>
   <p class="score-note">Scores are deterministic and quality-signal based; text length does not change scores.</p>
   <pre class="score-json">{scores_json}</pre>
   <div class="score-report report">{report_html}</div>
 </details>
+{exam_block}
 </article>
 </main>
 </body>

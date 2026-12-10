@@ -18,6 +18,11 @@ differs by a real word stays a separate entry.
 """
 import re
 
+try:
+    from . import heading_text
+except ImportError:  # flat import when only step1 is on sys.path
+    import heading_text
+
 _TOKEN = re.compile(r'[^a-z0-9]+')
 # Leading labels a printed heading carries before its real words: a chapter word,
 # then a number, roman numeral or single letter, and the marker after it. The
@@ -83,7 +88,7 @@ def strip_dot_leader(value):
 
 def norm_title(value):
     """Compare-only form of a title: case, numbering and punctuation removed."""
-    text = strip_dot_leader(value).casefold()
+    text = strip_dot_leader(heading_text.clean_heading(value)).casefold()
     previous = None
     while previous != text:
         previous = text
@@ -102,7 +107,7 @@ def norm_title(value):
 
 
 def _clean(value, limit=400):
-    text = strip_dot_leader(value)
+    text = strip_dot_leader(heading_text.clean_heading(value))
     for dash in DASHES:
         text = text.replace(dash, '-')
     return text[:limit]

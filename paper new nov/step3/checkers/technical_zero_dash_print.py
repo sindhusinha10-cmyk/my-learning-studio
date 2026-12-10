@@ -121,6 +121,7 @@ class _AccessibilityProbe(HTMLParser):
         # Headings
         if tag_lower in {"h1", "h2", "h3", "h4", "h5", "h6"}:
             self.headings.append({
+                "tag": tag_lower,
                 "level": int(tag_lower[1]),
                 "text": "",
                 "id": attr.get("id", ""),
@@ -254,10 +255,16 @@ def _check_js_disabled(html: str, probe: _HTMLProbe, accessibility_probe: _Acces
     if "display:none" in html.lower() or "display: none" in html.lower():
         issues.append("CSS display:none detected - verify content accessible without JS")
 
-    # Check for content loaded via JS only (data-* attributes for JS frameworks)
+    # Check for content loaded via JS only (data-* attributes for JS frameworks).
+    # These are matched as real attribute names, not as bare substrings. A bare
+    # substring test reported three false failures on ordinary HTML: 'x-' matched
+    # inside 'max-width', 'ng-' inside 'padding-left' and 'ng_' inside
+    # 'svg_applicable'. A checker that fails on its own stylesheet is not
+    # evidence of anything.
     js_framework_attrs = ("data-", "v-", "x-", "wire:", "ng-", "ng_")
     for attr_name in js_framework_attrs:
-        if attr_name in html:
+        pattern = r'(?<![\w-])' + re.escape(attr_name) + r'[A-Za-z0-9_:.\-]*\s*='
+        if re.search(pattern, html):
             issues.append(f"JS framework attribute '{attr_name}' detected - verify progressive enhancement")
 
     return {

@@ -10,12 +10,14 @@ from datetime import datetime, timezone
 try:
     from . import contents_parser
     from . import front_matter
+    from . import heading_text
     from . import legibility
     from . import section_path
     from . import topic_dedup
 except ImportError:
     import contents_parser
     import front_matter
+    import heading_text
     import legibility
     import section_path
     import topic_dedup
@@ -60,8 +62,19 @@ IGNORED_EXACT = {
     'appendix',
     'credits for illustrations',
 }
+# A heading that ends on a function word is a sentence cut off by the page, not
+# a chapter name. Four such rows reached the accepted polity skeleton from one
+# book's contents block: 'Supremacy of the', 'The Ashok Mehta Committee and',
+# 'Effect on the Centre-state Relations While a proclamation of' and 'Himself is
+# the chairman of the Business Advisory Committee, the'. The original list held
+# only prepositions and conjunctions, so the copulas and articles that end most
+# truncated sentences ('is', 'are', 'was', 'a', 'an', 'that', 'which') passed
+# through. Punctuation is deliberately not a signal: this corpus also prints
+# real chapter names that wrap onto a second line and keep their comma, such as
+# 'Chapter 17: Emergence of Swarajists, Socialist Ideas,'.
 TRAILING_INCOMPLETE_RE = re.compile(
-    r'\b(and|or|the|of|in|to|for|with|by|from|on|at)\s*$',
+    r'\b(?:and|or|the|of|in|to|for|with|by|from|on|at'
+    r'|as|is|are|was|were|that|which|a|an)\s*$',
     re.I,
 )
 
@@ -143,7 +156,9 @@ def read_json(path, fallback=None):
 
 
 def _title(value):
-    text = ' '.join(str(value or '').split())
+    # PUA bullets and ligatures are typesetting, not part of the name, so they
+    # are removed before any other rule sees the heading.
+    text = ' '.join(heading_text.clean_heading(value).split())
     # A printed contents line ends in a dot leader that carries the eye to the
     # page number: '9. MISCELLANEOUS __________________'. The leader belongs to
     # the typesetter, not to the chapter, and it is removed first so the whole
@@ -226,10 +241,18 @@ def _row_is_noise(item):
     block) keep their rows: a genuine chapter can be named 'Contents', 'Index'
     or contain the word 'by', and dropping such a row would erase real
     structure.
+
+    A truncated sentence fragment is the one exception, and it applies to every
+    source including the printed ones. A contents block prints the heading as
+    the page broke it, so a line ending on 'the' or 'and' is the first line of a
+    wrapped body sentence, not a chapter. Those rows were reaching the accepted
+    skeleton from a book whose contents block lists running prose.
     """
     title = ' '.join(str(item.get('title') or '').split())
     source = str(item.get('source') or '')
     label = _normalised_label(title)
+    if TRAILING_INCOMPLETE_RE.search(title):
+        return True
     if source not in PRINTED_SOURCES and label in STRUCTURAL_TITLES:
         return True
     if source in LABEL_SOURCES and label in STRUCTURAL_LABELS:

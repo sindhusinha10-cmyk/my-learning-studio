@@ -226,7 +226,9 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
                     "mp public service commission and mp panchayati raj administer governance. The mp budget "
                     "funds mp agriculture, mp industry, mp power, mp mineral resources, mp tourism and mp "
                     "infrastructure across mp rivers, mp climate, mp soil, mp forests, mp wildlife, mp "
-                    "national parks, mp sanctuaries and mp tribal areas. mp schemes as of 2026."
+                    "national parks, mp sanctuaries and mp tribal areas. The mp budget also funds mp "
+                    "policies, mp schemes, mp appointments, mp awards, mp sports, mp culture and mp "
+                    "festivals as of 2026."
                 ),
             },
             # Three purposeful images (visual richness for storytelling; explanatory alt for section 10).
@@ -243,7 +245,9 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
                 "title": "MP Polity Diagram",
                 "alt_text": "Diagram shows the Madhya Pradesh legislative assembly and high court structure",
                 "caption": "madhya pradesh legislative assembly mp high court mp public service commission constitution",
-                "image": {"src": "assets/mp-polity.png", "alt_text": "Diagram shows the Madhya Pradesh legislative assembly and high court structure"},
+                "image": {"src": "assets/mp-polity.png",
+                          "alt_text": "Diagram shows the Madhya Pradesh legislative assembly and high court structure",
+                          "source": "mppsc.nic.in", "factual_fit": "yes"},
                 "source": "mppsc.nic.in",
             },
             {
@@ -251,7 +255,9 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
                 "title": "MP Economy Chart",
                 "alt_text": "Chart shows mp agriculture mp power and mp mineral resources across mp regions",
                 "caption": "mp agriculture mp power mp mineral resources mp tourism mp infrastructure",
-                "image": {"src": "assets/mp-economy.png", "alt_text": "Chart shows mp agriculture mp power and mp mineral resources across mp regions"},
+                "image": {"src": "assets/mp-economy.png",
+                          "alt_text": "Chart shows mp agriculture mp power and mp mineral resources across mp regions",
+                          "source": "mppsc.nic.in", "factual_fit": "yes"},
                 "source": "mppsc.nic.in",
             },
         ],

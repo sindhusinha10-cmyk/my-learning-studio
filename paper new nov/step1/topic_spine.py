@@ -88,6 +88,35 @@ def _norm(value):
     return re.sub(r'[^a-z0-9]+', ' ', str(value or '').casefold()).strip()
 
 
+def subtopic_tokens(topic):
+    """The extra words a declared topic names as its own parts.
+
+    A syllabus topic is often a container whose name shares no word with the
+    chapters that evidence it. 'State Executive' is the clearest case: the
+    library holds Governor, Chief Minister and Council of Ministers chapters,
+    and none of those headings contains the word 'executive', so the topic was
+    reported as an empty gap and a fictional frame was proposed for it.
+
+    A scaffold row may therefore list its own part names in `subtopics`. Those
+    words are design vocabulary, exactly like the topic title, and they are used
+    only to decide which chapter belongs to which topic. They are never copied
+    into a source map, never counted as evidence and never turn a topic COVERED
+    on their own: the topic still needs a child that carries a real book and
+    sheet range.
+    """
+    tokens = set()
+    rows = topic.get('subtopics') if isinstance(topic, dict) else None
+    for row in rows or []:
+        if isinstance(row, str):
+            tokens |= specific_tokens(row)
+    return tokens
+
+
+def topic_match_tokens(topic):
+    """Every word that can attach a chapter to this topic."""
+    return specific_tokens(topic.get('title')) | subtopic_tokens(topic)
+
+
 def specific_tokens(title):
     """Lower case word tokens that can actually evidence a topic."""
     return {token for token in _norm(title).split()
@@ -159,6 +188,8 @@ def load_design_topics(root, subject=None):
         seen.add(_norm(title))
         declared.append(dict(title=title, kind=_clean(row.get('kind'), 60),
                              family=_clean(row.get('family'), 40),
+                             subtopics=[_clean(item, 120) for item in row.get('subtopics') or []
+                                        if isinstance(item, str) and _clean(item, 120)],
                              approval=scaffold_status,
                              evidence_file=path.as_posix() if path is not None else '',
                              proposal_id='', origin='scaffold'))
@@ -303,6 +334,7 @@ def derive_topic_spine(chapters, declared=None, root=None, subject=None):
                     order=len(topics), book_id='', source_map=[], status='GAP',
                     source='derived_topic', kind='CANONICAL_TOPIC',
                     design_pins=[dict(title=topic['title'],
+                                      subtopics=list(topic.get('subtopics') or []),
                                       approval=topic.get('approval') or '',
                                       evidence_file=topic.get('evidence_file') or '',
                                       proposal_id=topic.get('proposal_id') or '',
@@ -316,9 +348,13 @@ def derive_topic_spine(chapters, declared=None, root=None, subject=None):
     # later topic matched on several tokens, and that stronger topic was then
     # reported as a gap. The ranking breaks ties by declared topic order and then
     # by chapter position, so the same inputs always give the same spine.
+    #
+    # A topic matches on its own title words and on the part names the scaffold
+    # declares for it, so a container topic such as 'State Executive' can claim
+    # the Governor and Chief Minister chapters that evidence it.
     candidates = []
     for topic_index, topic in enumerate(topic_design):
-        tokens = specific_tokens(topic['title'])
+        tokens = topic_match_tokens(topic)
         for position, chapter in enumerate(chapters):
             chapter_tokens = specific_tokens(chapter.get('title'))
             if not scope_satisfied(tokens, chapter_tokens):

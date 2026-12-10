@@ -38,7 +38,14 @@
     },
     {
       "level": 1,
-      "title": "State Executive"
+      "title": "State Executive",
+      "subtopics": [
+        "Governor",
+        "Chief Minister",
+        "State Council of Ministers",
+        "State Cabinet",
+        "Advocate General of the State"
+      ]
     },
     {
       "level": 1,
@@ -124,7 +131,14 @@
     },
     {
       "level": 1,
-      "title": "State Executive"
+      "title": "State Executive",
+      "subtopics": [
+        "Governor",
+        "Chief Minister",
+        "State Council of Ministers",
+        "State Cabinet",
+        "Advocate General of the State"
+      ]
     },
     {
       "level": 1,

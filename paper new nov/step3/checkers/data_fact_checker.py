@@ -320,7 +320,13 @@ def check_all_books_coverage(
     """
     from step0.linked_runs import discover_linked_runs, build_title_index
     import sys
-    sys.path.insert(0, str(root))
+    # step0/server.py does `from worker import ...`, a flat import that only
+    # resolves when step0 itself is on sys.path. The project root alone is not
+    # enough, so this checker crashed with "No module named 'worker'" and
+    # reported the crash as a coverage failure.
+    for extra in (str(root), str(root / 'step0')):
+        if extra not in sys.path:
+            sys.path.insert(0, extra)
     from step0.server import Store
     from step0.subject_pipeline import SubjectRegistry, subject_for_book
 

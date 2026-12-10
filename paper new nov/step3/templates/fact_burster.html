@@ -1,7 +1,7 @@
 <!-- fact_burster.html - Static, print-safe fact block with source citation -->
 <section class="fact-burster" role="region" aria-labelledby="fact-title-{{ fact_id }}">
   <p class="fact-burster-kicker">Fact Burster</p>
-  <h3 class="fact-burster-title" id="fact-title-{{ fact_id }}">{{ title or 'Fact' }}</h3>
+  <h2 class="fact-burster-title" id="fact-title-{{ fact_id }}">{{ title or 'Fact' }}</h2>
   <p class="fact-burster-text">{{ content or '' }}</p>
   <footer class="fact-burster-cite">
     <span class="fact-burster-source">Source: {{ source or 'Unknown' }}</span>

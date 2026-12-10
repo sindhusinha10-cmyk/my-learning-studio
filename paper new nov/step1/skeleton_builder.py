@@ -7,9 +7,11 @@ import re
 from datetime import datetime, timezone
 
 try:
+    from . import heading_text
     from . import legibility
     from . import topic_dedup
 except ImportError:  # flat import when only step1 is on sys.path
+    import heading_text
     import legibility
     import topic_dedup
 
@@ -527,7 +529,10 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
     nodes, __dedupe = topic_dedup.dedupe_nodes(nodes)
     _validate_nodes(nodes)
     for node in nodes:
-        title = str(node.get('title') or '')
+        # A stored title keeps its words but not its typesetting: a PUA bullet
+        # and a ligature are removed here as well as in the extractor, because a
+        # node can also arrive from the legacy outline or an AI draft.
+        title = heading_text.clean_heading(node.get('title'))
         for dash in DASHES:
             title = title.replace(dash, '-')
         node['title'] = title
