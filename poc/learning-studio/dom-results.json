@@ -1,6 +1,0 @@
-{
-  "status": "PASS",
-  "views_checked": 30,
-  "checks": "Five subject switches, six stages each, content present, unique DOM IDs, SVG naming references and XML parsing, final lesson answer controls.",
-  "limits": "JSDOM only. No real-browser layout, print pagination, clipboard permission, download interaction, screen-reader or academic review."
-}

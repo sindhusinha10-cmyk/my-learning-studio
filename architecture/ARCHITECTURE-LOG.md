@@ -347,3 +347,13 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - Added `secrets.env.example` for unified `8089` / Neon / Google Drive OAuth / free-only AI keys.
   - `tools/nodash.py "architecture"`: clean, exit `0`.
   - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
+
+## 2026-12-10T19:52:30Z | antigravity-avd
+
+- **User Request / Amendment:**
+  Remove unnecessary files and heavy folders (`webapp/node_modules/`, caches, and dead legacy folders) to keep the workspace lean for Drive sync, commit, and push.
+- **Delivered:**
+  - Deleted untracked `webapp/node_modules/` (~22,800 files), `.cloud-attachments/`, `.pytest_cache/`, `__pycache__/`, `scratch/`, `paper new nov/scratch/`, `paper new nov/.pytest_cache/`, `paper new nov/__pycache__/`.
+  - Removed tracked legacy/POC folders via `git rm -r`: `demo/`, `poc/`, `polity-New/`, `prompts manual/`, `svg representation/`.
+  - `tools/nodash.py "architecture"`: clean, exit `0`.
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
