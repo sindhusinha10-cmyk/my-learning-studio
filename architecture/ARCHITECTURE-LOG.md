@@ -137,3 +137,36 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - Collection of the whole tree with bare `pytest` stops on two files outside this work: `mppsc new nov/test_full.py` and `test_full_workflow.py` raise `NotADirectoryError` at collection. `tools/tests/test_h17_staging_verification.py` has 2 failing content invariants and `tools/tests/test_free_model_router.py` fails only when run next to other suites (9 pass alone). All three are pre-existing and untouched here.
   - The scaffold writes only the per book deliverables the plan names. Moving the live Step 0 to Step 5 readers to the new `subjects/<slug>/pipeline/` paths is the path resolver work, which this lane did not include.
   - Owner gates untouched: Step 1 `accept_toc` and Step 5 sign-off stay PENDING.
+## 2026-12-10T14:02:46Z | freebuff
+
+- **User Request / Amendment:**
+  "Since we are building English books right now, we do not need a KrutiDev-to-Unicode converter; we just need to reject/quarantine those garbled mojibake lines, strip trailing `____` dot-leaders, and fail validation if any unreadable mojibake enters `toc.json` or `skeleton.json`." The Owner also asked for regression tests, a rebuild of polity with a check of modern-history and economy, zero duplicate (parent, title) pairs, `pytest`, `tools/nodash.py`, a timestamped log entry, and a commit and push to `origin/arena/deepai-master-factory`. Step 1 `accept_toc` and Step 5 sign-off stay untouched.
+- **Planned:**
+  1. One legibility rule, extended in its existing home `step1/legibility.py`, to refuse the legacy Devanagari font signature as well as the Mac Roman one. No converter, no re-decode.
+  2. One dot leader rule in `step1/topic_dedup.py`, called by the TOC extractor, the skeleton builder, the printed contents reader, the front matter reader and the deduplication key, so all five agree on what a title is.
+  3. Refuse an unreadable heading at admission in `toc_extractor.build_toc`, keep the evidence as codepoints and counts without the junk text, and fail validation in `step1/validator_guard.py` and `step1/service.py` if a legacy font heading or a trailing leader is stored anyway.
+  4. Regression tests, a real rebuild of polity and economy, and a measured check of modern-history.
+- **What Changed & Why:**
+  - `legibility.py` gained `LEGACY_FONT_CODEPOINTS`, the measured signature of a Hindi book read as Latin text (`¬ ⁄ ÷ Ê ∑ § • ˇ ◊ ¤ ¡ ∞ ª Ò © ˜ ﬂ Á ÿ Œ` and their family). The rule is unchanged in shape: two or more offending characters refuse the heading, so one stray bullet or copyright sign still reads. The Mac Roman set stays.
+  - `topic_dedup.strip_dot_leader` is the single leader rule. It removes a trailing run of underscores or dots and a page number printed after it, and it is called by `toc_extractor._title`, `skeleton_builder._clean`, `contents_parser._clean_title`, `front_matter.clean_title` and `norm_title`. This is also the deduplication fix: `Trade ____` and `Trade` are now one topic.
+  - The first version of the leader pattern grouped a repeated run and backtracked exponentially on one long underscore run. It froze the polity rebuild for 15 minutes on the one book that prints them. The pattern is now a single greedy character class, and a regression test feeds it 200 underscores and 120 dots.
+  - `build_toc` refuses an unreadable row before deduplication. The refusal is kept as `output['refused']` with book id, sheet, codepoints, count and reason, and no title text, and each book record counts its own refused headings in `refused_unreadable_headings` and in its `toc_notes`. The stored `toc.json` and `skeleton.json` therefore carry no unreadable heading at all.
+  - `validator_guard.check_title_hygiene` and `title_hygiene_row` re-apply both rules to the stored artifacts. `service._validate_deterministic` runs it as check 8b and fails the report when it fails. `ai_tester.measure_title_hygiene` measures the same two rules for the tester, and question Q09 proves the check discriminates on a positive and a negative fixture.
+  - `tools/run_step1_subject.py` was used unchanged to rebuild the artifacts from the books already recorded in each TOC. It never accepts a gate.
+- **Delivered:**
+  - changed: `mppsc new nov/step1/legibility.py`, `topic_dedup.py`, `toc_extractor.py`, `skeleton_builder.py`, `contents_parser.py`, `front_matter.py`, `validator_guard.py`, `service.py`, `ai_tester.py`
+  - new: `mppsc new nov/step1/tests/test_mojibake_and_dot_leaders.py` (13 tests)
+  - rebuilt artifacts: `mppsc new nov/runtime/step1/polity/toc.json` and `skeleton.json`, `mppsc new nov/runtime/step1/economy/toc.json` and `skeleton.json`
+  - polity before: 2122 TOC rows, 148 legacy font headings, 57 trailing leaders, 1837 skeleton nodes with 84 legacy font headings and 47 leaders, coverage 55/112 units (49.1%)
+  - polity after: 1973 TOC rows, 0 legacy font headings, 0 trailing leaders, 1754 skeleton nodes with 0 and 0, 281 headings refused and recorded, coverage 108/112 units (96.4%), all six story and coverage gates pass
+  - economy before: 1412 TOC rows, 130 trailing leaders, 1391 skeleton nodes with 129 leaders, coverage 92/127 units (72.4%)
+  - economy after: 1547 TOC rows, 0 leaders, 1504 skeleton nodes with 0 leaders, 1 heading refused, coverage 92/127 units (72.4%), unchanged, and G-COV-1 still fails at 72.4% against the 90% floor (pre-existing, not caused by this change)
+  - modern-history: checked, 1509 TOC rows and 1530 skeleton nodes, 0 legacy font headings and 0 leaders before and after, so it was not rebuilt
+  - duplicates: 0 under the pipeline dedupe key in all three subjects. Same (parent, title) pairs across different books remain by design (polity 443, economy 112, modern-history 1), because two books that each open with "Introduction" are two chapters.
+  - `pytest "mppsc new nov/step1/tests"`: 448 passed, 2 skipped, 1 failed. The failure is the pre-existing `test_story_builder.py::test_real_modern_history_skeleton_builds_one_segment_per_supported_topic` part label "Further topics", unchanged from the baseline.
+  - `python tools/nodash.py "mppsc new nov"`: no dashes on the served surfaces, exit 0
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 sign-off stay PENDING.
+- **Remaining / Next:**
+  - Economy G-COV-1 is below the 90% floor at 72.4% (92 of 127 units). It was 72.4% before this change, so it is a separate coverage task, not a title task.
+  - The 281 refused polity headings come from one quarantined Hindi book (`1307f2201fea6637d62961de`). They are counted, not converted. An English replacement book for that subject area is the only way to recover them.
+  - Same (parent, title) pairs across books are kept on purpose. Merging them would need an Owner decision, because it would collapse two different chapters into one.

@@ -1903,6 +1903,20 @@ class Step1Service:
                                       + ' heading(s) in scope (' + str(len(rows)) + ' TOC row(s), '
                                       + str(len(nodes)) + ' skeleton node(s))')})
 
+        # Check 8b: title hygiene of the stored artifacts. A legacy font heading
+        # or a trailing underscore or dot leader must never reach toc.json or
+        # skeleton.json, whoever wrote it. The legibility rule and the dot
+        # leader rule each have one home, and this check re-applies both to the
+        # bytes that are actually stored.
+        try:
+            import validator_guard
+        except ImportError:  # pragma: no cover - package import path
+            from step1 import validator_guard
+        hygiene = validator_guard.title_hygiene_row(rows, nodes)
+        if not hygiene['ok']:
+            ok = False
+        checks.append(hygiene)
+
         # Check 9: rows and nodes sourced from a book marked NOT_USABLE. This is
         # a book level refusal and does not depend on the detector: a quarantined
         # book has no readable text layer at all, so a heading that happens to

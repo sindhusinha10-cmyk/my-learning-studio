@@ -8,12 +8,22 @@ about which headings are unreadable:
     - in the Unicode private use area U+E000 to U+F8FF, or
     - U+FFFD (the replacement character), or
     - in the Mac Roman mojibake set U+2211 U+25CA U+2044 U+2DC U+201A U+0152
-      U+0178 U+0192 U+02C7.
+      U+0178 U+0192 U+02C7, or
+    - in the legacy Devanagari font set listed in LEGACY_FONT_CODEPOINTS.
 
-That set is the measured signature of a PDF text layer extracted through a
-broken or absent ToUnicode CMap. U+F8FF (Apple logo) exists only in the Mac
-Roman family, which is why a Hindi book extracted through it produced 193,520
-junk characters and zero Devanagari.
+The Mac Roman set is the measured signature of a PDF text layer extracted
+through a broken or absent ToUnicode CMap. U+F8FF (Apple logo) exists only in
+the Mac Roman family, which is why a Hindi book extracted through it produced
+193,520 junk characters and zero Devanagari.
+
+The legacy Devanagari set is a second, different failure. A Hindi book set in
+KrutiDev or a related non-Unicode font carries real bytes, and a text layer that
+reads those bytes as Latin text returns strings such as '¬⁄U ÷Ê⁄UÃ ∑§Ê'. The
+2026-12-10 polity TOC carried 148 such headings. The books we build now are
+English, so this detector does not convert or re-decode anything: a heading in
+the legacy font signature is refused as unreadable text. One stray glyph of the
+family (a single bullet, a single copyright sign) is decoration and still
+passes, because the rule needs two characters before it refuses.
 
 The rule is a heuristic. It catches broken text layers and decorative glyphs.
 It does not prove that a heading is meaningful, and it can pass a heading that
@@ -43,6 +53,45 @@ MOJIBAKE_CODEPOINTS = frozenset((
     0x02C7,  # CARON
 ))
 
+# The measured signature of a legacy Devanagari font read as Latin text. Every
+# character here is a Latin, punctuation or symbol codepoint that the font uses
+# as a glyph slot for a Devanagari character, and none of them is a letter an
+# English heading needs in runs of two or more.
+LEGACY_FONT_CODEPOINTS = frozenset((
+    0x00A1,  # INVERTED EXCLAMATION MARK
+    0x00A4,  # CURRENCY SIGN
+    0x00A7,  # SECTION SIGN
+    0x00A9,  # COPYRIGHT SIGN
+    0x00AA,  # FEMININE ORDINAL INDICATOR
+    0x00AC,  # NOT SIGN
+    0x00B8,  # CEDILLA
+    0x00C1,  # LATIN CAPITAL LETTER A WITH ACUTE
+    0x00C8,  # LATIN CAPITAL LETTER E WITH GRAVE
+    0x00CA,  # LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+    0x00D2,  # LATIN CAPITAL LETTER O WITH GRAVE
+    0x00E3,  # LATIN SMALL LETTER A WITH TILDE
+    0x00E8,  # LATIN SMALL LETTER E WITH GRAVE
+    0x00F7,  # DIVISION SIGN
+    0x00FF,  # LATIN SMALL LETTER Y WITH DIAERESIS
+    0x0152,  # LATIN CAPITAL LIGATURE OE
+    0x0178,  # LATIN CAPITAL LETTER Y WITH DIAERESIS
+    0x0192,  # LATIN SMALL LETTER F WITH HOOK
+    0x02C6,  # MODIFIER LETTER CIRCUMFLEX ACCENT
+    0x02C7,  # CARON
+    0x02DC,  # SMALL TILDE
+    0x201A,  # SINGLE LOW-9 QUOTATION MARK
+    0x2022,  # BULLET
+    0x2039,  # SINGLE LEFT-POINTING ANGLE QUOTATION MARK
+    0x203A,  # SINGLE RIGHT-POINTING ANGLE QUOTATION MARK
+    0x2044,  # FRACTION SLASH
+    0x2122,  # TRADE MARK SIGN
+    0x2211,  # N-ARY SUMMATION
+    0x221E,  # INFINITY
+    0x25CA,  # LOZENGE
+    0xFB01,  # LATIN SMALL LIGATURE FI
+    0xFB02,  # LATIN SMALL LIGATURE FL
+))
+
 # One stray glyph is decoration; two or more is a broken text layer.
 MIN_OFFENDING_CHARS = 2
 
@@ -57,7 +106,7 @@ def is_offending(char):
         return True
     if point == REPLACEMENT:
         return True
-    return point in MOJIBAKE_CODEPOINTS
+    return point in MOJIBAKE_CODEPOINTS or point in LEGACY_FONT_CODEPOINTS
 
 
 def offending_codepoints(text):

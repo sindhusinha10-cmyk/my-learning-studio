@@ -176,6 +176,58 @@ def measure_story_placement(story: Any) -> Dict[str, Any]:
     }
 
 
+def _title_items(skeleton: Any, coverage: Any) -> List[Dict[str, Any]]:
+    """Every stored heading the tester can see, from the two artifacts it loads."""
+    items: List[Dict[str, Any]] = []
+    if isinstance(skeleton, dict):
+        for node in skeleton.get("nodes") or []:
+            if isinstance(node, dict):
+                items.append(node)
+    items.extend(_rows(coverage))
+    return items
+
+
+def measure_title_hygiene(skeleton: Any, coverage: Any) -> Dict[str, Any]:
+    """Count stored headings that carry a legacy font signature or a dot leader.
+
+    Owner direction, 2026-12-10: the books being built are English, so a
+    heading left in a legacy Devanagari font, or a title that still ends in the
+    printed dot leader, must not be stored. This measurement uses the two rules
+    that own those decisions (step1/legibility.py and step1/topic_dedup.py) and
+    only counts what they refuse.
+    """
+    try:
+        from . import legibility
+        from . import topic_dedup
+    except ImportError:  # pragma: no cover - flat import when step1 is on sys.path
+        import legibility
+        import topic_dedup
+    items = _title_items(skeleton, coverage)
+    unreadable = 0
+    leaders = 0
+    examples: List[str] = []
+    for item in items:
+        title = str(item.get("title") or "")
+        if not title:
+            continue
+        problem = ""
+        if legibility.is_unlegible(title):
+            unreadable += 1
+            problem = "unreadable heading with %d offending character(s)" % legibility.count_offending(title)
+        elif topic_dedup.strip_dot_leader(title) != " ".join(title.split()):
+            leaders += 1
+            problem = "trailing dot leader"
+        if problem and len(examples) < 5:
+            examples.append("%s: %s" % (item.get("id") or "?", problem))
+    return {
+        "headings": len([i for i in items if str(i.get("title") or "")]),
+        "unreadable": unreadable,
+        "dot_leaders": leaders,
+        "problems": unreadable + leaders,
+        "examples": examples,
+    }
+
+
 def evidence(root: str, subject: str) -> Dict[str, Any]:
     """All measured facts for one subject, in one structure."""
     arts = load_artifacts(root, subject)
@@ -191,6 +243,7 @@ def evidence(root: str, subject: str) -> Dict[str, Any]:
         "link": measure_link_integrity(arts["coverage"]),
         "provenance": measure_provenance(arts["story"]),
         "placement": measure_story_placement(arts["story"]),
+        "title_hygiene": measure_title_hygiene(arts["skeleton"], arts["coverage"]),
     }
 
 
@@ -240,6 +293,12 @@ def _q_story_placement(ev: Dict[str, Any]) -> bool:
 def _q_artifacts_present(ev: Dict[str, Any]) -> bool:
     present = ev.get("present") or {}
     return all(bool(present.get(k)) for k in ("coverage", "story", "skeleton"))
+
+
+def _q_title_hygiene(ev: Dict[str, Any]) -> bool:
+    """No stored heading may carry a legacy font signature or a dot leader."""
+    hygiene = ev.get("title_hygiene") or {}
+    return int(hygiene.get("problems") or 0) == 0
 
 
 QUESTIONS: List[Dict[str, Any]] = [
@@ -306,6 +365,14 @@ QUESTIONS: List[Dict[str, Any]] = [
         "check": _q_story_placement,
         "positive": {"placement": {"unplaced_units": 0}},
         "negative": {"placement": {"unplaced_units": 102}},
+    },
+    {
+        "id": "Q09",
+        "kind": "legibility",
+        "question": "Is every stored heading free of legacy font text and trailing dot leaders?",
+        "check": _q_title_hygiene,
+        "positive": {"title_hygiene": {"problems": 0}},
+        "negative": {"title_hygiene": {"problems": 148}},
     },
 ]
 

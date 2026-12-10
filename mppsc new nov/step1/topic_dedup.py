@@ -37,6 +37,17 @@ _PREPOSITIONS = frozenset(('of', 'in', 'on', 'for', 'to', 'with', 'by', 'from',
 _ARTICLES = frozenset(('the', 'a', 'an'))
 DASHES = (chr(8211), chr(8212))
 SKIP_SOURCES = ('legacy', 'derived_topic', 'ai_draft')
+# A printed contents line ends in a dot leader: a run of underscores or dots
+# that carries the eye to the printed page number. The leader is typesetting,
+# not part of the title, and leaving it on the title broke deduplication:
+# 'Trade ____' and 'Trade' were kept as two different topics. A page number
+# glued after the leader is removed with it.
+#
+# The pattern has no nested quantifier on purpose. A first attempt grouped a
+# repeated run ('(?:\s*[_.]{2,}\s*)+'), which backtracks exponentially on one
+# long underscore run and hung the polity rebuild on the book that prints them.
+# This form is one greedy character class, so the cost stays linear.
+DOT_LEADER_RE = re.compile(r'[_.]{2,}[ \t]*(?:[0-9]{1,4})?$')
 
 
 def _strip_label(text):
@@ -52,9 +63,27 @@ def _strip_label(text):
     return text
 
 
+def strip_dot_leader(value):
+    """One title with any trailing underscore or dot leader removed.
+
+    This is the single rule for every title a Step 1 artifact stores or
+    compares: the TOC extractor, the skeleton builder, the printed contents
+    reader and the deduplication key all call it, so the four can never
+    disagree about what the title of a heading is.
+    """
+    text = ' '.join(str(value or '').split())
+    previous = None
+    while previous != text:
+        previous = text
+        # The leader and any page number printed after it, then any remaining
+        # trailing dots or underscores, so an odd length run leaves nothing.
+        text = DOT_LEADER_RE.sub('', text).strip().rstrip('_. ').strip()
+    return text
+
+
 def norm_title(value):
     """Compare-only form of a title: case, numbering and punctuation removed."""
-    text = ' '.join(str(value or '').split()).casefold()
+    text = strip_dot_leader(value).casefold()
     previous = None
     while previous != text:
         previous = text
@@ -73,7 +102,7 @@ def norm_title(value):
 
 
 def _clean(value, limit=400):
-    text = ' '.join(str(value or '').split())
+    text = strip_dot_leader(value)
     for dash in DASHES:
         text = text.replace(dash, '-')
     return text[:limit]

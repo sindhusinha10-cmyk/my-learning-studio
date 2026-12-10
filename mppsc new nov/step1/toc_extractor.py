@@ -10,11 +10,13 @@ from datetime import datetime, timezone
 try:
     from . import contents_parser
     from . import front_matter
+    from . import legibility
     from . import section_path
     from . import topic_dedup
 except ImportError:
     import contents_parser
     import front_matter
+    import legibility
     import section_path
     import topic_dedup
 
@@ -142,6 +144,11 @@ def read_json(path, fallback=None):
 
 def _title(value):
     text = ' '.join(str(value or '').split())
+    # A printed contents line ends in a dot leader that carries the eye to the
+    # page number: '9. MISCELLANEOUS __________________'. The leader belongs to
+    # the typesetter, not to the chapter, and it is removed first so the whole
+    # run goes, odd or even. Leaving it on broke deduplication.
+    text = topic_dedup.strip_dot_leader(text)
     text = text.replace('**', '').replace('__', '').strip()
     text = text.replace(chr(8211), '-').replace(chr(8212), '-')
     # Strip a printed page number the typesetter glued to the end of a title
@@ -729,6 +736,37 @@ def build_toc(books, generated_at=None, router=None):
         output['toc'].extend(result['toc'])
         output['sheets'].extend(result['sheets'])
         output['gaps'].extend(result['gaps'])
+    # A heading that no reader can read is not admitted to the TOC. Since the
+    # books being built are English, a heading in a legacy Devanagari font
+    # signature (see step1/legibility.py) is refused at this point instead of
+    # being carried into toc.json, where it would be unreadable for every later
+    # step and for the Owner. The refusal is kept as evidence without the junk
+    # text: the codepoints, the count and the book stay in output['refused'],
+    # and each book record counts its own refused headings.
+    kept_rows = []
+    refused = []
+    refused_by_book = {}
+    for row in output['toc']:
+        if str(row.get('status') or '') != legibility.UNLEGIBLE_STATUS:
+            kept_rows.append(row)
+            continue
+        refused.append(dict(id=row.get('id'), book_id=row.get('book_id'),
+                            sheet=row.get('sheet_start'),
+                            codepoints=list(row.get('unlegible_codepoints') or []),
+                            offending_count=row.get('unlegible_offending_count'),
+                            reason=row.get('unlegible_reason') or 'unreadable heading'))
+        book_id = str(row.get('book_id') or '')
+        refused_by_book[book_id] = refused_by_book.get(book_id, 0) + 1
+    output['toc'] = kept_rows
+    for book in output['books']:
+        count = refused_by_book.get(str(book.get('book_id') or ''), 0)
+        if count:
+            book['refused_unreadable_headings'] = count
+            notes = book.get('toc_notes')
+            if isinstance(notes, list):
+                notes.append('refused unreadable headings before the TOC: ' + str(count)
+                             + ' (legacy font signature; codepoints in the refused list)')
+    output['refused'] = refused
     # Each book contributes its own copy of a topic, so the subject table of
     # contents is merged into one canonical entry per (part, parent, title) with
     # every locator kept in `sources`. A rebuild must not re-emit the copies.

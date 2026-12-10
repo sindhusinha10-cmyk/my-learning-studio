@@ -19,6 +19,11 @@ import json
 import re
 from pathlib import Path
 
+try:
+    from . import topic_dedup
+except ImportError:  # pragma: no cover - direct script import path
+    import topic_dedup
+
 # Same three dialects as toc_extractor.SHEET_RE. Without the '<!-- page N -->'
 # comment form the page map stayed empty for whole books and every front matter
 # reader reported 'no front matter' for a file that had 245 pages.
@@ -70,7 +75,7 @@ def page_texts(text):
 
 
 def clean_title(value):
-    text = ' '.join(str(value or '').split())
+    text = topic_dedup.strip_dot_leader(value)
     text = text.replace(chr(8211), '-').replace(chr(8212), '-')
     text = TRAILING_DOTS_RE.sub('', text)
     text = text.strip(' .;:-')

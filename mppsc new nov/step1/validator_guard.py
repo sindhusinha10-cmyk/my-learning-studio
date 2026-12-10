@@ -28,6 +28,11 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional
 
+try:
+    from . import legibility
+except ImportError:  # pragma: no cover - direct script import path
+    import legibility
+
 RATIO_RE = re.compile(r"(\d+)\s*/\s*(\d+)[^\d%]*\((\d+(?:\.\d+)?)\s*%\)")
 
 # check name -> minimum percent that must be met for the check to be credible
@@ -551,3 +556,60 @@ def run_story_coverage_gates(
     ]
     return {"ok": all(check["ok"] for check in checks), "checks": checks,
             "story_empty": empty_story}
+
+
+# ---------------------------------------------------------------------------
+# Title hygiene gate
+#
+# Owner direction, 2026-12-10: an English TOC must not carry a heading that is
+# left over from a legacy Devanagari font ('¬⁄U ÷Ê⁄UÃ ∑§Ê'), and must not carry
+# a trailing underscore or dot leader ('9. MISCELLANEOUS __________________').
+# The first is refused by the one legibility detector, the second by the one
+# dot leader rule in topic_dedup. This gate re-checks the stored artifacts, so a
+# title that reaches toc.json or skeleton.json by any path fails validation
+# instead of being displayed.
+# ---------------------------------------------------------------------------
+
+# A trailing leader on a stored title: two or more underscores or dots, with an
+# optional page number the typesetter printed after them.
+DOT_LEADER_TAIL_RE = re.compile(r"[_.]{2,}[ \t]*(?:[0-9]{1,4})?[ \t]*$")
+
+
+def check_title_hygiene(rows: Any, nodes: Any) -> List[str]:
+    """Return one problem string per heading that fails title hygiene."""
+    problems: List[str] = []
+    for label, items in (("toc", rows), ("skeleton", nodes)):
+        for index, item in enumerate(items or []):
+            if not isinstance(item, dict):
+                continue
+            title = str(item.get("title") or "")
+            if not title:
+                continue
+            name = str(item.get("id") or index)
+            if legibility.is_unlegible(title):
+                problems.append("%s %s: unreadable heading (%s offending character(s), %s)"
+                                % (label, name, legibility.count_offending(title),
+                                   " ".join(legibility.format_codepoint(p)
+                                            for p in sorted(set(legibility.offending_codepoints(title))))))
+                continue
+            if DOT_LEADER_TAIL_RE.search(title):
+                problems.append("%s %s: trailing dot leader on a stored title (%r)"
+                                % (label, name, title[:80]))
+    return problems
+
+
+def title_hygiene_row(rows: Any, nodes: Any) -> Dict[str, Any]:
+    """One check row for the validation report. Fails closed, names its counts."""
+    problems = check_title_hygiene(rows, nodes)
+    rows_count = len([r for r in rows or [] if isinstance(r, dict)])
+    nodes_count = len([n for n in nodes or [] if isinstance(n, dict)])
+    if problems:
+        shown = "; ".join(problems[:5])
+        if len(problems) > 5:
+            shown += "; and %d more" % (len(problems) - 5)
+        return {"check": "title_hygiene", "ok": False,
+                "detail": ("%d of %d stored heading(s) carry a legacy font signature or a trailing "
+                           "dot leader: %s" % (len(problems), rows_count + nodes_count, shown))}
+    return {"check": "title_hygiene", "ok": True,
+            "detail": ("0 of %d stored heading(s) carry a legacy font signature or a trailing dot "
+                       "leader" % (rows_count + nodes_count))}

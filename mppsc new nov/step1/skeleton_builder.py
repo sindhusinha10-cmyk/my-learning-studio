@@ -47,7 +47,7 @@ def _atomic_json(path, payload):
 
 
 def _clean(value, limit=500):
-    text = ' '.join(str(value or '').split())
+    text = topic_dedup.strip_dot_leader(value)
     for dash in DASHES:
         text = text.replace(dash, '-')
     return text[:limit]

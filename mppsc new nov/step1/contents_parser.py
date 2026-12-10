@@ -36,9 +36,11 @@ import re
 try:
     from . import front_matter
     from . import heading_recovery
+    from . import topic_dedup
 except ImportError:  # pragma: no cover - direct script import path
     import front_matter
     import heading_recovery
+    import topic_dedup
 
 MAX_PRINTED_PAGE = 1500
 MAX_REGION_ENTRIES = 2000
@@ -144,7 +146,9 @@ def _norm(value):
 
 
 def _clean_title(value):
-    text = ' '.join(str(value or '').split())
+    # The dot leader that carries the eye to the printed page number is not
+    # part of the title, and it is removed before the page number is split off.
+    text = topic_dedup.strip_dot_leader(value)
     text = BULLET_RE.sub('', text)
     text = text.replace(chr(8211), '-').replace(chr(8212), '-')
     return text.strip(' .;:-')[:MAX_TITLE_CHARS]
