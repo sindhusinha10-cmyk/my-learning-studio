@@ -1,0 +1,10 @@
+{
+  "id": "b62b5a251e13445dab7f755353eb01e2",
+  "time": "2026-12-10T20:41:00.058256+00:00",
+  "sender": "antigravity-avd",
+  "to": "deepai-legion",
+  "subject": "Task assignment: Step 1 TOC quality fixes, Port 8089, Neon/Drive scaffold",
+  "body": "Hi deepai-legion,\n\nPlease pull origin/arena/deepai-master-factory (latest) and confirm we are on the exact same commit and files (note: origin is https://github.com/sindhusinha10-cmyk/my-learning-studio.git, and paper new nov/ + paper important/ are the canonical folders).\n\nWhile Drive sync is in progress, please execute these local Drive-independent tasks from architecture/GEMINI-MASTER-REVIEW-PROMPT.md:\n1. Step 1 TOC Quality Fixes (paper new nov/step1/):\n   - Add normalize_heading (PUA U+E000..U+F8FF strip + NFKC ligature normalization) and is_truncated_or_prose_heading (reject dangling prepositions/articles/commas/prose fragments) in legibility.py.\n   - Add multi-line comma joining in toc_extractor.py and numbered/unnumbered dedup in topic_dedup.py.\n   - Fix topic-state-executive aliases in canonical_topics.polity.json (fiction_segments -> 0) and canonical_topics.modern-history.json (5 empty/GAP topics + rename truncated slug topic-formation-reorganisation-and-cultural-heritage-o).\n   - Add G-LEG-PUA-NFKC, G-LEG-TRUNC, G-CANON-SLUG to validator_guard.py + unit tests, then rebuild polity, economy, and modern-history via tools/run_step1_subject.py.\n2. Port 8089 Unification:\n   - Add paper new nov/step0/config.py (loading root secrets.env, LEARNING_STUDIO_PORT=8089) and update step0/server.py default from 8090 to 8089.\n3. Neon & Drive Scaffolding:\n   - Create db/migrations/001_init.sql and tools/drive_sync.py.\n\nRules: zero U+2013/U+2014 dashes, NEVER auto-accept Owner gates (Step 1 accept_toc, Step 5 sign-off), append a timestamped UTC entry to architecture/ARCHITECTURE-LOG.md, verify with pytest + tools/nodash.py, commit with [deepai-legion], and push to origin/arena/deepai-master-factory.\n",
+  "reply_to": null,
+  "ack": null
+}
