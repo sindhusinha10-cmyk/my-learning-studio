@@ -2233,6 +2233,13 @@
           "sheet_end": 14,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\03cdc4978774f52d123f0785\\book.md"
+        },
+        {
+          "book_id": "8eed016c16320cebf46c5c1f",
+          "sheet_start": 4,
+          "sheet_end": 4,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\8eed016c16320cebf46c5c1f\\book.md"
         }
       ],
       "status": "COVERED",
@@ -2244,7 +2251,8 @@
           "title": "Public Sector Reforms"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-946fe613d8a07577",
@@ -3335,6 +3343,13 @@
           "sheet_end": 106,
           "printed_label": 41,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\0adaf5fc49782fa1fd29ed83\\book.md"
+        },
+        {
+          "book_id": "6de2095460a62664aa8a6bdd",
+          "sheet_start": 85,
+          "sheet_end": 85,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\6de2095460a62664aa8a6bdd\\book.md"
         }
       ],
       "status": "COVERED",
@@ -3346,7 +3361,8 @@
           "title": "The Indian Economy by Sanjiv Verma (z-lib.org)"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-95265784d5c0ff2b",
@@ -3990,6 +4006,27 @@
           "sheet_end": 3,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\6309582fd2ac39abb77ff8aa\\book.md"
+        },
+        {
+          "book_id": "1c532ba42e484d1ec8c57813",
+          "sheet_start": 1,
+          "sheet_end": 6,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\1c532ba42e484d1ec8c57813\\book.md"
+        },
+        {
+          "book_id": "ebe0a66227161c117a2d8b4d",
+          "sheet_start": 1,
+          "sheet_end": 4,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\ebe0a66227161c117a2d8b4d\\book.md"
+        },
+        {
+          "book_id": "fbf31397799d1fab3a321df4",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fbf31397799d1fab3a321df4\\book.md"
         }
       ],
       "status": "COVERED",
@@ -4005,7 +4042,8 @@
           "title": "Planning in India"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-f1a569f70fdfb588",
@@ -4239,6 +4277,13 @@
           "sheet_end": 7,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\0ce8928d85f9892111cd3712\\book.md"
+        },
+        {
+          "book_id": "f3d5664f6ee1c5228f908e9c",
+          "sheet_start": 14,
+          "sheet_end": 15,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f3d5664f6ee1c5228f908e9c\\book.md"
         }
       ],
       "status": "COVERED",
@@ -4250,7 +4295,8 @@
           "title": "Banking Institutions"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-24b9cc751466bb25",
@@ -4626,6 +4672,27 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\bd05aaffdd5972a1d34daaab\\book.md"
+        },
+        {
+          "book_id": "1a1a702e4db88c916e9a844f",
+          "sheet_start": 2,
+          "sheet_end": 4,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\1a1a702e4db88c916e9a844f\\book.md"
+        },
+        {
+          "book_id": "c7286d4c172aa114825416f6",
+          "sheet_start": 2,
+          "sheet_end": 8,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\c7286d4c172aa114825416f6\\book.md"
+        },
+        {
+          "book_id": "d6939fa83216f74719864daa",
+          "sheet_start": 1,
+          "sheet_end": 11,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\d6939fa83216f74719864daa\\book.md"
         }
       ],
       "status": "COVERED",
@@ -4641,7 +4708,8 @@
           "title": "5.Factors Of Production"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-a565623304ea88db",
@@ -4966,55 +5034,6 @@
         {
           "book_id": "fc1b7b562e09a0d99200d3f5",
           "title": "Population 2 (1)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-c7813ac894a3a9f1",
-      "parent_id": null,
-      "level": 1,
-      "title": "Introduction To Economics",
-      "order": 117,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "1a1a702e4db88c916e9a844f",
-          "sheet_start": 2,
-          "sheet_end": 4,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\1a1a702e4db88c916e9a844f\\book.md"
-        },
-        {
-          "book_id": "c7286d4c172aa114825416f6",
-          "sheet_start": 2,
-          "sheet_end": 8,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\c7286d4c172aa114825416f6\\book.md"
-        },
-        {
-          "book_id": "d6939fa83216f74719864daa",
-          "sheet_start": 1,
-          "sheet_end": 11,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\d6939fa83216f74719864daa\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "1a1a702e4db88c916e9a844f",
-          "title": "Types of Economy"
-        },
-        {
-          "book_id": "c7286d4c172aa114825416f6",
-          "title": "Sectors Of Economy"
-        },
-        {
-          "book_id": "d6939fa83216f74719864daa",
-          "title": "Basic Understanding Of Economics"
         }
       ],
       "refinement_status": "PENDING"
@@ -5359,6 +5378,20 @@
           "sheet_end": 2,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\f71e1ab74e7eb13c7e5cf175\\book.md"
+        },
+        {
+          "book_id": "48f9b9fdbec5125406cf62cd",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\48f9b9fdbec5125406cf62cd\\book.md"
+        },
+        {
+          "book_id": "583041e8655bb01603a4e903",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\583041e8655bb01603a4e903\\book.md"
         }
       ],
       "status": "COVERED",
@@ -5387,7 +5420,8 @@
           "title": "12.Structure Of Indian Economy (Skill Development)"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 3
     },
     {
       "id": "node-f0bd30f94b4726f2",
@@ -5410,6 +5444,13 @@
           "sheet_end": 3,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\93d4cb0c756212423eeec4d1\\book.md"
+        },
+        {
+          "book_id": "f46f6974218df61975b2ffa7",
+          "sheet_start": 9,
+          "sheet_end": 9,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f46f6974218df61975b2ffa7\\book.md"
         }
       ],
       "status": "COVERED",
@@ -5425,7 +5466,8 @@
           "title": "7.Structure Of Indian Economy Introduction"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-419db99031261b74",
@@ -5461,55 +5503,6 @@
         {
           "book_id": "93d4cb0c756212423eeec4d1",
           "title": "7.Structure Of Indian Economy Introduction"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-f00fbfa3bb8ed681",
-      "parent_id": null,
-      "level": 1,
-      "title": "ECONOMIC PLANNING",
-      "order": 130,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "1c532ba42e484d1ec8c57813",
-          "sheet_start": 1,
-          "sheet_end": 6,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\1c532ba42e484d1ec8c57813\\book.md"
-        },
-        {
-          "book_id": "ebe0a66227161c117a2d8b4d",
-          "sheet_start": 1,
-          "sheet_end": 4,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\ebe0a66227161c117a2d8b4d\\book.md"
-        },
-        {
-          "book_id": "fbf31397799d1fab3a321df4",
-          "sheet_start": 1,
-          "sheet_end": 1,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fbf31397799d1fab3a321df4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "1c532ba42e484d1ec8c57813",
-          "title": "18.Five Year Plans"
-        },
-        {
-          "book_id": "ebe0a66227161c117a2d8b4d",
-          "title": "17.Planning In India"
-        },
-        {
-          "book_id": "fbf31397799d1fab3a321df4",
-          "title": "16.Planning Before Independence"
         }
       ],
       "refinement_status": "PENDING"
@@ -5562,6 +5555,20 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\1c6556bc52f5d1c5207eefed\\book.md"
+        },
+        {
+          "book_id": "3732d90afd6fc1a0dc499089",
+          "sheet_start": 2,
+          "sheet_end": 3,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\3732d90afd6fc1a0dc499089\\book.md"
+        },
+        {
+          "book_id": "a31bb9cd6cd196cf97f6246a",
+          "sheet_start": 2,
+          "sheet_end": 3,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\a31bb9cd6cd196cf97f6246a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -5573,7 +5580,8 @@
           "title": "36 Non Banking Institutions"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-2b2157e0cd0a234e",
@@ -5616,6 +5624,20 @@
           "sheet_end": 8,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\1c6556bc52f5d1c5207eefed\\book.md"
+        },
+        {
+          "book_id": "3732d90afd6fc1a0dc499089",
+          "sheet_start": 9,
+          "sheet_end": 10,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\3732d90afd6fc1a0dc499089\\book.md"
+        },
+        {
+          "book_id": "a31bb9cd6cd196cf97f6246a",
+          "sheet_start": 9,
+          "sheet_end": 10,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\a31bb9cd6cd196cf97f6246a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -5627,7 +5649,8 @@
           "title": "36 Non Banking Institutions"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-23476c215b1a3506",
@@ -5816,6 +5839,13 @@
           "sheet_end": 18,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\252e31f31fb1c3a0511e33a2\\book.md"
+        },
+        {
+          "book_id": "91fbe03c3a59224385483d4a",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\91fbe03c3a59224385483d4a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -5827,7 +5857,8 @@
           "title": "National Income (1)"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-7377e698b4345b1c",
@@ -5881,6 +5912,13 @@
           "sheet_end": 5,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\2855738033c454c9a7d95851\\book.md"
+        },
+        {
+          "book_id": "dfd37a6671f58335b1a4328b",
+          "sheet_start": 15,
+          "sheet_end": 16,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\dfd37a6671f58335b1a4328b\\book.md"
         }
       ],
       "status": "COVERED",
@@ -5893,7 +5931,8 @@
           "title": "11 Structure Of Indian Economy Unemployment Part 2"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-25553acc0e9081f7",
@@ -6298,7 +6337,8 @@
           "title": "Copy-of-Banking-Final-Final_1694077251"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-09eb8a1d8cb3f648",
@@ -6387,33 +6427,6 @@
       "level": 2,
       "title": "Merger of Public Sector Banks in India",
       "order": 13,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "2fe361388bbb055a5f2865a9",
-          "sheet_start": 2,
-          "sheet_end": 2,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\2fe361388bbb055a5f2865a9\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "2fe361388bbb055a5f2865a9",
-          "title": "Copy-of-Banking-Final-Final_1694077251"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-ab5b134377c94583",
-      "parent_id": "node-784c552052d4e440",
-      "level": 2,
-      "title": "O. UNDERSTANDING FINANCIAL POSITION OF A BANK",
-      "order": 14,
       "book_id": "",
       "source_map": [
         {
@@ -7611,44 +7624,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-415718f1c782dac6",
-      "parent_id": null,
-      "level": 1,
-      "title": "Non-Banking Institutions",
-      "order": 171,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "3732d90afd6fc1a0dc499089",
-          "sheet_start": 2,
-          "sheet_end": 3,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\3732d90afd6fc1a0dc499089\\book.md"
-        },
-        {
-          "book_id": "a31bb9cd6cd196cf97f6246a",
-          "sheet_start": 2,
-          "sheet_end": 3,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\a31bb9cd6cd196cf97f6246a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "3732d90afd6fc1a0dc499089",
-          "title": "Non-Banking Institutions"
-        },
-        {
-          "book_id": "a31bb9cd6cd196cf97f6246a",
-          "title": "Non-Banking Institutions (1)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-c75f738d7244148c",
       "parent_id": null,
       "level": 1,
@@ -7667,44 +7642,6 @@
           "book_id": "a31bb9cd6cd196cf97f6246a",
           "sheet_start": 4,
           "sheet_end": 8,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\a31bb9cd6cd196cf97f6246a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "3732d90afd6fc1a0dc499089",
-          "title": "Non-Banking Institutions"
-        },
-        {
-          "book_id": "a31bb9cd6cd196cf97f6246a",
-          "title": "Non-Banking Institutions (1)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-f388e42553bd95fb",
-      "parent_id": null,
-      "level": 1,
-      "title": "Categorization Of NBFCs",
-      "order": 173,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "3732d90afd6fc1a0dc499089",
-          "sheet_start": 9,
-          "sheet_end": 10,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\3732d90afd6fc1a0dc499089\\book.md"
-        },
-        {
-          "book_id": "a31bb9cd6cd196cf97f6246a",
-          "sheet_start": 9,
-          "sheet_end": 10,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\a31bb9cd6cd196cf97f6246a\\book.md"
         }
@@ -7857,6 +7794,13 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\3b6e275858b4f81b8a2b650e\\book.md"
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "sheet_start": 4,
+          "sheet_end": 18,
+          "printed_label": 15,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f09e55e5b3c8f5d1191259fa\\book.md"
         }
       ],
       "status": "COVERED",
@@ -7868,7 +7812,8 @@
           "title": "Growth-and-Development--FINAL-Final_1694077628"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-7bac1a819eeedb43",
@@ -9728,6 +9673,13 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\43ac15cb41fbe0322f2f293e\\book.md"
+        },
+        {
+          "book_id": "e04e13685b67e99b97d529dc",
+          "sheet_start": 10,
+          "sheet_end": 11,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\e04e13685b67e99b97d529dc\\book.md"
         }
       ],
       "status": "COVERED",
@@ -9739,7 +9691,8 @@
           "title": "53 Measurement of National Income"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-66be718102fa4069",
@@ -9755,6 +9708,13 @@
           "sheet_end": 5,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\43ac15cb41fbe0322f2f293e\\book.md"
+        },
+        {
+          "book_id": "e04e13685b67e99b97d529dc",
+          "sheet_start": 12,
+          "sheet_end": 13,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\e04e13685b67e99b97d529dc\\book.md"
         }
       ],
       "status": "COVERED",
@@ -9766,7 +9726,8 @@
           "title": "53 Measurement of National Income"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-d6dc8ff8d398ea11",
@@ -9810,34 +9771,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-78e4ec09932b587c",
-      "parent_id": "topic-basic-structure-doctrine",
-      "level": 2,
-      "title": "Structure of Indian Economy",
-      "order": 4,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "48f9b9fdbec5125406cf62cd",
-          "sheet_start": 1,
-          "sheet_end": 1,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\48f9b9fdbec5125406cf62cd\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "spine": "derived_topic",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "48f9b9fdbec5125406cf62cd",
-          "title": "savings and investment"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-c704ccf3ac607e92",
       "parent_id": null,
       "level": 1,
@@ -9851,6 +9784,13 @@
           "sheet_end": 3,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\48f9b9fdbec5125406cf62cd\\book.md"
+        },
+        {
+          "book_id": "5eaec94d5e3a577f9d04678b",
+          "sheet_start": 7,
+          "sheet_end": 13,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\5eaec94d5e3a577f9d04678b\\book.md"
         }
       ],
       "status": "COVERED",
@@ -9862,7 +9802,8 @@
           "title": "savings and investment"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-02e29028d3eaadfa",
@@ -10428,12 +10369,21 @@
       "title": "o.Punjab National Bank",
       "order": 240,
       "book_id": "",
-      "source_map": [],
-      "status": "GAP",
+      "source_map": [
+        {
+          "book_id": "fed37443bbb1c948ff4292c6",
+          "sheet_start": 14,
+          "sheet_end": 14,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fed37443bbb1c948ff4292c6\\book.md"
+        }
+      ],
+      "status": "COVERED",
       "source": "front_matter",
       "kind": "GAP_CANDIDATE",
       "source_books": [],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-90524e4c78346277",
@@ -10485,34 +10435,6 @@
         {
           "book_id": "5167e47a5102eb88aba6fa3f",
           "title": "34 Cooperative Banks"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-5a6e6f943188aabf",
-      "parent_id": "topic-basic-structure-doctrine",
-      "level": 2,
-      "title": "Structure Of Indian Economy",
-      "order": 5,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "583041e8655bb01603a4e903",
-          "sheet_start": 1,
-          "sheet_end": 1,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\583041e8655bb01603a4e903\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "spine": "derived_topic",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "583041e8655bb01603a4e903",
-          "title": "parallel economy (1)"
         }
       ],
       "refinement_status": "PENDING"
@@ -10617,33 +10539,6 @@
         {
           "book_id": "f46f6974218df61975b2ffa7",
           "title": "Introduction- Structure Of Indian Economy"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-fbd01c788c8d791c",
-      "parent_id": null,
-      "level": 1,
-      "title": "Gross Capital Formation",
-      "order": 247,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "5eaec94d5e3a577f9d04678b",
-          "sheet_start": 7,
-          "sheet_end": 13,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\5eaec94d5e3a577f9d04678b\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "5eaec94d5e3a577f9d04678b",
-          "title": "Savings & Investment"
         }
       ],
       "refinement_status": "PENDING"
@@ -10824,6 +10719,13 @@
           "sheet_end": 5,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\688db6816f68265dca1adb7a\\book.md"
+        },
+        {
+          "book_id": "a464a8b959a95611ce8857d5",
+          "sheet_start": 7,
+          "sheet_end": 9,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\a464a8b959a95611ce8857d5\\book.md"
         }
       ],
       "status": "COVERED",
@@ -10835,7 +10737,8 @@
           "title": "INFLATION (1)"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-9df213b3082b4b62",
@@ -10912,6 +10815,20 @@
           "sheet_end": 3,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\f71e1ab74e7eb13c7e5cf175\\book.md"
+        },
+        {
+          "book_id": "93861318ed89381cd30709d0",
+          "sheet_start": 14,
+          "sheet_end": 14,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\93861318ed89381cd30709d0\\book.md"
+        },
+        {
+          "book_id": "f61090432ab583d250a28b1a",
+          "sheet_start": 14,
+          "sheet_end": 14,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f61090432ab583d250a28b1a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -10927,7 +10844,8 @@
           "title": "12.Structure Of Indian Economy (Skill Development)"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-2e6bb2da55c583b8",
@@ -11855,33 +11773,6 @@
           "book_id": "6de2095460a62664aa8a6bdd",
           "sheet_start": 71,
           "sheet_end": 84,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\6de2095460a62664aa8a6bdd\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "6de2095460a62664aa8a6bdd",
-          "title": "UPSC Wallah Economics-II (UPSC Wallah) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-3930a6e95747aa14",
-      "parent_id": null,
-      "level": 1,
-      "title": "Food Security",
-      "order": 282,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "6de2095460a62664aa8a6bdd",
-          "sheet_start": 85,
-          "sheet_end": 85,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\6de2095460a62664aa8a6bdd\\book.md"
         }
@@ -14081,6 +13972,20 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\e83d9dc7c0650f8a8e846b38\\book.md"
+        },
+        {
+          "book_id": "794aec20b6186ecb72ce126e",
+          "sheet_start": 2,
+          "sheet_end": 3,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\794aec20b6186ecb72ce126e\\book.md"
+        },
+        {
+          "book_id": "79601b697965589017d1f2ed",
+          "sheet_start": 2,
+          "sheet_end": 3,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\79601b697965589017d1f2ed\\book.md"
         }
       ],
       "status": "COVERED",
@@ -14096,7 +14001,8 @@
           "title": "37 Priority Sector Lending (1)"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-0a5dbaf8ecc25d70",
@@ -14918,6 +14824,13 @@
           "sheet_end": 13,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\75ec86be905cbc65d4124fb5\\book.md"
+        },
+        {
+          "book_id": "bd05aaffdd5972a1d34daaab",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\bd05aaffdd5972a1d34daaab\\book.md"
         }
       ],
       "status": "COVERED",
@@ -14930,7 +14843,8 @@
           "title": "Factors Of Production"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-66942ece1a1b262e",
@@ -15000,6 +14914,13 @@
           "sheet_end": 16,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\75ec86be905cbc65d4124fb5\\book.md"
+        },
+        {
+          "book_id": "bd05aaffdd5972a1d34daaab",
+          "sheet_start": 3,
+          "sheet_end": 11,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\bd05aaffdd5972a1d34daaab\\book.md"
         }
       ],
       "status": "COVERED",
@@ -15011,7 +14932,8 @@
           "title": "Factors Of Production"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-04879abc5c510de0",
@@ -15225,44 +15147,6 @@
         {
           "book_id": "75ec86be905cbc65d4124fb5",
           "title": "Factors Of Production"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-7f1b6ced2d750430",
-      "parent_id": null,
-      "level": 1,
-      "title": "Priority Sector Lending",
-      "order": 399,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "794aec20b6186ecb72ce126e",
-          "sheet_start": 2,
-          "sheet_end": 3,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\794aec20b6186ecb72ce126e\\book.md"
-        },
-        {
-          "book_id": "79601b697965589017d1f2ed",
-          "sheet_start": 2,
-          "sheet_end": 3,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\79601b697965589017d1f2ed\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "794aec20b6186ecb72ce126e",
-          "title": "Priority Sector Lending (1)"
-        },
-        {
-          "book_id": "79601b697965589017d1f2ed",
-          "title": "Priority Sector Lending"
         }
       ],
       "refinement_status": "PENDING"
@@ -16157,33 +16041,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-0b3b2b2297cb108c",
-      "parent_id": null,
-      "level": 1,
-      "title": "Atomic energy",
-      "order": 428,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "8eed016c16320cebf46c5c1f",
-          "sheet_start": 4,
-          "sheet_end": 4,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\8eed016c16320cebf46c5c1f\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "front_matter",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "8eed016c16320cebf46c5c1f",
-          "title": "Public Sector Reform"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-84bc6a4e1db0ebce",
       "parent_id": null,
       "level": 1,
@@ -16209,33 +16066,6 @@
       "source": "front_matter",
       "kind": "GAP_CANDIDATE",
       "source_books": [],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-ae2f2bf8332c47db",
-      "parent_id": null,
-      "level": 1,
-      "title": "NATIONAL INCOME",
-      "order": 431,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "91fbe03c3a59224385483d4a",
-          "sheet_start": 1,
-          "sheet_end": 1,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\91fbe03c3a59224385483d4a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "91fbe03c3a59224385483d4a",
-          "title": "National Income"
-        }
-      ],
       "refinement_status": "PENDING"
     },
     {
@@ -16394,6 +16224,13 @@
           "sheet_end": 11,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\f61090432ab583d250a28b1a\\book.md"
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "sheet_start": 4,
+          "sheet_end": 6,
+          "printed_label": 7,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f09e55e5b3c8f5d1191259fa\\book.md"
         }
       ],
       "status": "COVERED",
@@ -16409,7 +16246,8 @@
           "title": "Skill Development"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-54ca71870645b5af",
@@ -16430,44 +16268,6 @@
           "book_id": "f61090432ab583d250a28b1a",
           "sheet_start": 12,
           "sheet_end": 13,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f61090432ab583d250a28b1a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "93861318ed89381cd30709d0",
-          "title": "Skill Development (1)"
-        },
-        {
-          "book_id": "f61090432ab583d250a28b1a",
-          "title": "Skill Development"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-2f8f45cff3254859",
-      "parent_id": null,
-      "level": 1,
-      "title": "National Skill Development Corporation",
-      "order": 441,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "93861318ed89381cd30709d0",
-          "sheet_start": 14,
-          "sheet_end": 14,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\93861318ed89381cd30709d0\\book.md"
-        },
-        {
-          "book_id": "f61090432ab583d250a28b1a",
-          "sheet_start": 14,
-          "sheet_end": 14,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\f61090432ab583d250a28b1a\\book.md"
         }
@@ -17092,6 +16892,13 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\97036396db1cda30f7a73b25\\book.md"
+        },
+        {
+          "book_id": "fa037cefb4c71fc3a861a95a",
+          "sheet_start": 7,
+          "sheet_end": 8,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -17103,7 +16910,8 @@
           "title": "Structure of Indian Economy Unemployment"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-086cab681ff2bd15",
@@ -17119,6 +16927,13 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\97036396db1cda30f7a73b25\\book.md"
+        },
+        {
+          "book_id": "fa037cefb4c71fc3a861a95a",
+          "sheet_start": 9,
+          "sheet_end": 10,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -17130,7 +16945,8 @@
           "title": "Structure of Indian Economy Unemployment"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-36229084a3525562",
@@ -17146,6 +16962,13 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\97036396db1cda30f7a73b25\\book.md"
+        },
+        {
+          "book_id": "fa037cefb4c71fc3a861a95a",
+          "sheet_start": 11,
+          "sheet_end": 13,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -17157,7 +16980,8 @@
           "title": "Structure of Indian Economy Unemployment"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-f5a1ce90428f8194",
@@ -17200,6 +17024,13 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\97036396db1cda30f7a73b25\\book.md"
+        },
+        {
+          "book_id": "fa037cefb4c71fc3a861a95a",
+          "sheet_start": 14,
+          "sheet_end": 15,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -17211,7 +17042,8 @@
           "title": "Structure of Indian Economy Unemployment"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-875213d5424026d2",
@@ -17227,6 +17059,13 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\97036396db1cda30f7a73b25\\book.md"
+        },
+        {
+          "book_id": "fa037cefb4c71fc3a861a95a",
+          "sheet_start": 16,
+          "sheet_end": 17,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -17238,7 +17077,8 @@
           "title": "Structure of Indian Economy Unemployment"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-65142afef271155a",
@@ -17254,6 +17094,13 @@
           "sheet_end": 8,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\97036396db1cda30f7a73b25\\book.md"
+        },
+        {
+          "book_id": "fa037cefb4c71fc3a861a95a",
+          "sheet_start": 18,
+          "sheet_end": 20,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
         }
       ],
       "status": "COVERED",
@@ -17265,7 +17112,8 @@
           "title": "Structure of Indian Economy Unemployment"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-e02f1b511e02f5a5",
@@ -17416,6 +17264,13 @@
           "sheet_end": 15,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\a37c9ab129cd1bce07067772\\book.md"
+        },
+        {
+          "book_id": "fbf31397799d1fab3a321df4",
+          "sheet_start": 2,
+          "sheet_end": 3,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fbf31397799d1fab3a321df4\\book.md"
         }
       ],
       "status": "COVERED",
@@ -17427,7 +17282,8 @@
           "title": "Planning Before Independence"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-6086fc170046635c",
@@ -17524,6 +17380,13 @@
           "sheet_end": 19,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\a37c9ab129cd1bce07067772\\book.md"
+        },
+        {
+          "book_id": "fbf31397799d1fab3a321df4",
+          "sheet_start": 4,
+          "sheet_end": 4,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fbf31397799d1fab3a321df4\\book.md"
         }
       ],
       "status": "COVERED",
@@ -17535,7 +17398,8 @@
           "title": "Planning Before Independence"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-6c98094b3afb9c18",
@@ -17576,33 +17440,6 @@
           "book_id": "a464a8b959a95611ce8857d5",
           "sheet_start": 5,
           "sheet_end": 6,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\a464a8b959a95611ce8857d5\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "a464a8b959a95611ce8857d5",
-          "title": "Inflation"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-99312f032a9cc9d9",
-      "parent_id": null,
-      "level": 1,
-      "title": "Cost Push Inflation",
-      "order": 486,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "a464a8b959a95611ce8857d5",
-          "sheet_start": 7,
-          "sheet_end": 9,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\a464a8b959a95611ce8857d5\\book.md"
         }
@@ -21746,6 +21583,13 @@
           "sheet_end": 27,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\e1b0c79a99690b37b42e6559\\book.md"
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "sheet_start": 27,
+          "sheet_end": 41,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\e1b0c79a99690b37b42e6559\\book.md"
         }
       ],
       "status": "COVERED",
@@ -21762,7 +21606,8 @@
           "title": "Budget-and-Fiscal-Policy_1694077426"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-afe4c59f24b9e34a",
@@ -26103,61 +25948,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-872713d1073f044d",
-      "parent_id": "topic-basic-structure-doctrine",
-      "level": 2,
-      "title": "BASIC FACTORS OF PRODUCTION",
-      "order": 12,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "bd05aaffdd5972a1d34daaab",
-          "sheet_start": 2,
-          "sheet_end": 2,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\bd05aaffdd5972a1d34daaab\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "spine": "derived_topic",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "bd05aaffdd5972a1d34daaab",
-          "title": "5.Factors Of Production"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-0be9a0d3fc929b73",
-      "parent_id": null,
-      "level": 1,
-      "title": "Types of LAND",
-      "order": 722,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "bd05aaffdd5972a1d34daaab",
-          "sheet_start": 3,
-          "sheet_end": 11,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\bd05aaffdd5972a1d34daaab\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "bd05aaffdd5972a1d34daaab",
-          "title": "5.Factors Of Production"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-fe57445893994b7a",
       "parent_id": null,
       "level": 1,
@@ -26394,6 +26184,34 @@
           "sheet_end": 13,
           "printed_label": 1,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 13,
+          "sheet_end": 50,
+          "printed_label": 37,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 13,
+          "sheet_end": 60,
+          "printed_label": 146,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 13,
+          "sheet_end": 295,
+          "printed_label": 284,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 13,
+          "sheet_end": 312,
+          "printed_label": 300,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
         }
       ],
       "status": "COVERED",
@@ -26405,7 +26223,8 @@
           "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 5
     },
     {
       "id": "node-83454f6d576d327a",
@@ -26516,60 +26335,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-3984c2b4c93cfe6c",
-      "parent_id": null,
-      "level": 1,
-      "title": "2.1 Introduction",
-      "order": 736,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "sheet_start": 13,
-          "sheet_end": 50,
-          "printed_label": 37,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-661500d1daa94652",
-      "parent_id": null,
-      "level": 1,
-      "title": "4.1 Introduction",
-      "order": 737,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "sheet_start": 13,
-          "sheet_end": 60,
-          "printed_label": 146,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-099b42933091c8fd",
       "parent_id": null,
       "level": 1,
@@ -26582,60 +26347,6 @@
           "sheet_start": 13,
           "sheet_end": 150,
           "printed_label": 173,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-b10f4e259f11684c",
-      "parent_id": null,
-      "level": 1,
-      "title": "9.1 Introduction",
-      "order": 739,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "sheet_start": 13,
-          "sheet_end": 295,
-          "printed_label": 284,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-2b8667b121fac6c9",
-      "parent_id": null,
-      "level": 1,
-      "title": "10.1 Introduction",
-      "order": 740,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "sheet_start": 13,
-          "sheet_end": 312,
-          "printed_label": 300,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
         }
       ],
@@ -27528,81 +27239,7 @@
           "sheet_end": 195,
           "printed_label": 186,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-48adfe55d378744a",
-      "parent_id": null,
-      "level": 1,
-      "title": "5.7 Previous Years Questions",
-      "order": 774,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "sheet_start": 46,
-          "sheet_end": 212,
-          "printed_label": 200,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-414aa80746a9e966",
-      "parent_id": null,
-      "level": 1,
-      "title": "6.7 Previous Years Questions",
-      "order": 775,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "sheet_start": 46,
-          "sheet_end": 213,
-          "printed_label": 226,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-e76908929ed4c3de",
-      "parent_id": null,
-      "level": 1,
-      "title": "7.15 Previous Years Questions",
-      "order": 776,
-      "book_id": "",
-      "source_map": [
+        },
         {
           "book_id": "becbfd57a1b2b2533f2c6fb4",
           "sheet_start": 46,
@@ -27620,7 +27257,43 @@
           "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
+    },
+    {
+      "id": "node-48adfe55d378744a",
+      "parent_id": null,
+      "level": 1,
+      "title": "5.7 Previous Years Questions",
+      "order": 774,
+      "book_id": "",
+      "source_map": [
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 46,
+          "sheet_end": 212,
+          "printed_label": 200,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 46,
+          "sheet_end": 213,
+          "printed_label": 226,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
+        }
+      ],
+      "status": "COVERED",
+      "source": "printed_contents",
+      "kind": "SOURCE_DERIVED",
+      "source_books": [
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
+        }
+      ],
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-824959ccb726ed81",
@@ -27636,6 +27309,20 @@
           "sheet_end": 46,
           "printed_label": 282,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 46,
+          "sheet_end": 373,
+          "printed_label": 360,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "sheet_start": 46,
+          "sheet_end": 240,
+          "printed_label": 401,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
         }
       ],
       "status": "COVERED",
@@ -27647,7 +27334,8 @@
           "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 3
     },
     {
       "id": "node-6b3f4b3627d268c8",
@@ -27677,33 +27365,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-8cd883455a105e9e",
-      "parent_id": null,
-      "level": 1,
-      "title": "11.17 Previous Years Questions",
-      "order": 779,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "sheet_start": 46,
-          "sheet_end": 373,
-          "printed_label": 360,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-c5691d6abff1fd1a",
       "parent_id": null,
       "level": 1,
@@ -27716,33 +27377,6 @@
           "sheet_start": 46,
           "sheet_end": 163,
           "printed_label": 374,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-17f6d07913e1987a",
-      "parent_id": null,
-      "level": 1,
-      "title": "13.17 Previous Years Questions",
-      "order": 781,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "becbfd57a1b2b2533f2c6fb4",
-          "sheet_start": 46,
-          "sheet_end": 240,
-          "printed_label": 401,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\becbfd57a1b2b2533f2c6fb4\\book.md"
         }
       ],
@@ -33381,6 +33015,13 @@
           "sheet_end": 1,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\d313299223e8bcafc89934c0\\book.md"
+        },
+        {
+          "book_id": "e8ab712f323acaa0f319fca8",
+          "sheet_start": 2,
+          "sheet_end": 7,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\e8ab712f323acaa0f319fca8\\book.md"
         }
       ],
       "status": "COVERED",
@@ -33392,7 +33033,8 @@
           "title": "27 Types of market capital market"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-5af13383b353a380",
@@ -34895,34 +34537,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-a91848579d69864f",
-      "parent_id": "topic-local-self-government",
-      "level": 2,
-      "title": "Training of Rural Youth for Self-Employment (TRYSEM)",
-      "order": 16,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "dfd37a6671f58335b1a4328b",
-          "sheet_start": 15,
-          "sheet_end": 16,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\dfd37a6671f58335b1a4328b\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "spine": "derived_topic",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "dfd37a6671f58335b1a4328b",
-          "title": "Unemployment in India"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-d849243f28cea229",
       "parent_id": null,
       "level": 1,
@@ -35254,60 +34868,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-1e9f8f5014a40a64",
-      "parent_id": null,
-      "level": 1,
-      "title": "Income Method",
-      "order": 1042,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "e04e13685b67e99b97d529dc",
-          "sheet_start": 10,
-          "sheet_end": 11,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\e04e13685b67e99b97d529dc\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "e04e13685b67e99b97d529dc",
-          "title": "Measurement of National Income"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-70fd6b21041df02e",
-      "parent_id": null,
-      "level": 1,
-      "title": "Expenditure Method",
-      "order": 1043,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "e04e13685b67e99b97d529dc",
-          "sheet_start": 12,
-          "sheet_end": 13,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\e04e13685b67e99b97d529dc\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "e04e13685b67e99b97d529dc",
-          "title": "Measurement of National Income"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-acf4d2c8957b5665",
       "parent_id": null,
       "level": 1,
@@ -35348,28 +34908,7 @@
           "sheet_end": 26,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\e1b0c79a99690b37b42e6559\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "spine": "derived_topic",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "e1b0c79a99690b37b42e6559",
-          "title": "Budget-and-Fiscal-Policy_1694077426"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-a00dd7356742bccf",
-      "parent_id": "topic-directive-principles-of-state-policy",
-      "level": 2,
-      "title": "Budget and Fiscal Policy",
-      "order": 41,
-      "book_id": "",
-      "source_map": [
+        },
         {
           "book_id": "e1b0c79a99690b37b42e6559",
           "sheet_start": 1,
@@ -35388,7 +34927,8 @@
           "title": "Budget-and-Fiscal-Policy_1694077426"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-7016f2e3c9e4146e",
@@ -35634,36 +35174,8 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-6fa1b98d5aa23570",
-      "parent_id": "topic-directive-principles-of-state-policy",
-      "level": 2,
-      "title": "FISCAL POLICY",
-      "order": 42,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "e1b0c79a99690b37b42e6559",
-          "sheet_start": 27,
-          "sheet_end": 41,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\e1b0c79a99690b37b42e6559\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "spine": "derived_topic",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "e1b0c79a99690b37b42e6559",
-          "title": "Budget-and-Fiscal-Policy_1694077426"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-1850e30f86272a86",
-      "parent_id": "node-6fa1b98d5aa23570",
+      "parent_id": "node-9bbc59b992dd5b42",
       "level": 2,
       "title": "Instruments of Fiscal Policy",
       "order": 1,
@@ -35690,7 +35202,7 @@
     },
     {
       "id": "node-6e89c61108f1b661",
-      "parent_id": "node-6fa1b98d5aa23570",
+      "parent_id": "node-9bbc59b992dd5b42",
       "level": 2,
       "title": "Issues and Challenges in Fiscal Policy Formulation",
       "order": 2,
@@ -35717,7 +35229,7 @@
     },
     {
       "id": "node-a9f595f4a971be8f",
-      "parent_id": "node-6fa1b98d5aa23570",
+      "parent_id": "node-9bbc59b992dd5b42",
       "level": 2,
       "title": "Related Concepts",
       "order": 3,
@@ -35744,7 +35256,7 @@
     },
     {
       "id": "node-ae545f140cfc0144",
-      "parent_id": "node-6fa1b98d5aa23570",
+      "parent_id": "node-9bbc59b992dd5b42",
       "level": 2,
       "title": "Full Employment",
       "order": 4,
@@ -35771,7 +35283,7 @@
     },
     {
       "id": "node-768c253973307a29",
-      "parent_id": "node-6fa1b98d5aa23570",
+      "parent_id": "node-9bbc59b992dd5b42",
       "level": 2,
       "title": "Types of Fiscal Policy",
       "order": 5,
@@ -35792,33 +35304,6 @@
         {
           "book_id": "e1b0c79a99690b37b42e6559",
           "title": "Budget-and-Fiscal-Policy_1694077426"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-4266b9966f4672de",
-      "parent_id": null,
-      "level": 1,
-      "title": "Types Of Market- Capital Market",
-      "order": 1047,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "e8ab712f323acaa0f319fca8",
-          "sheet_start": 2,
-          "sheet_end": 7,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\e8ab712f323acaa0f319fca8\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "e8ab712f323acaa0f319fca8",
-          "title": "Types Of Market- Capital Market"
         }
       ],
       "refinement_status": "PENDING"
@@ -36163,33 +35648,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-ca12fd89c8759327",
-      "parent_id": null,
-      "level": 1,
-      "title": "1.2. Skill Development __________________",
-      "order": 1059,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "f09e55e5b3c8f5d1191259fa",
-          "sheet_start": 4,
-          "sheet_end": 6,
-          "printed_label": 7,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f09e55e5b3c8f5d1191259fa\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "f09e55e5b3c8f5d1191259fa",
-          "title": "VISION IAS MAINS 365 ECONOMY 2020"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-71606bb02c0cb373",
       "parent_id": null,
       "level": 1,
@@ -36202,33 +35660,6 @@
           "sheet_start": 4,
           "sheet_end": 9,
           "printed_label": 8,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f09e55e5b3c8f5d1191259fa\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "f09e55e5b3c8f5d1191259fa",
-          "title": "VISION IAS MAINS 365 ECONOMY 2020"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-b99d8ffae837d3bb",
-      "parent_id": null,
-      "level": 1,
-      "title": "2.1. Economic growth __________________",
-      "order": 1061,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "f09e55e5b3c8f5d1191259fa",
-          "sheet_start": 4,
-          "sheet_end": 18,
-          "printed_label": 15,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\f09e55e5b3c8f5d1191259fa\\book.md"
         }
       ],
@@ -36771,6 +36202,13 @@
           "sheet_end": 24,
           "printed_label": 24,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\f09e55e5b3c8f5d1191259fa\\book.md"
+        },
+        {
+          "book_id": "f6582e16e27cf6b93a64a4f5",
+          "sheet_start": 1,
+          "sheet_end": 4,
+          "printed_label": null,
+          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f6582e16e27cf6b93a64a4f5\\book.md"
         }
       ],
       "status": "COVERED",
@@ -36782,7 +36220,8 @@
           "title": "VISION IAS MAINS 365 ECONOMY 2020"
         }
       ],
-      "refinement_status": "PENDING"
+      "refinement_status": "PENDING",
+      "merged_nodes": 2
     },
     {
       "id": "node-3e38e0577c2bfc68",
@@ -39914,33 +39353,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-93867d59955bf34f",
-      "parent_id": null,
-      "level": 1,
-      "title": "Indian Banks",
-      "order": 1094,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "f3d5664f6ee1c5228f908e9c",
-          "sheet_start": 14,
-          "sheet_end": 15,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f3d5664f6ee1c5228f908e9c\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "f3d5664f6ee1c5228f908e9c",
-          "title": "NPA"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-040510f030a05f06",
       "parent_id": "topic-basic-structure-doctrine",
       "level": 2,
@@ -39987,33 +39399,6 @@
       "status": "COVERED",
       "source": "page_heading",
       "spine": "derived_topic",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "f46f6974218df61975b2ffa7",
-          "title": "Introduction- Structure Of Indian Economy"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-5e103f13383f7093",
-      "parent_id": null,
-      "level": 1,
-      "title": "Unique Case Of Indian Economy",
-      "order": 1097,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "f46f6974218df61975b2ffa7",
-          "sheet_start": 9,
-          "sheet_end": 9,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f46f6974218df61975b2ffa7\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
       "kind": "SOURCE_DERIVED",
       "source_books": [
         {
@@ -40209,33 +39594,6 @@
         {
           "book_id": "f61ba27d283b48aab243b52e",
           "title": "Parallel Economy"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-ff0f329f9f13ef3c",
-      "parent_id": null,
-      "level": 1,
-      "title": "FINANCIAL INCLUSION",
-      "order": 1109,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "f6582e16e27cf6b93a64a4f5",
-          "sheet_start": 1,
-          "sheet_end": 4,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\f6582e16e27cf6b93a64a4f5\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "f6582e16e27cf6b93a64a4f5",
-          "title": "54 Financial Inclusion"
         }
       ],
       "refinement_status": "PENDING"
@@ -40525,168 +39883,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-36590d47dbf92687",
-      "parent_id": null,
-      "level": 1,
-      "title": "Open Unemployment",
-      "order": 1124,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "sheet_start": 7,
-          "sheet_end": 8,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "title": "Unemployment"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-df37fcab045b7ad1",
-      "parent_id": null,
-      "level": 1,
-      "title": "Structural Unemployment",
-      "order": 1125,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "sheet_start": 9,
-          "sheet_end": 10,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "title": "Unemployment"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-4b853433cae80f13",
-      "parent_id": null,
-      "level": 1,
-      "title": "Frictional Unemployment",
-      "order": 1126,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "sheet_start": 11,
-          "sheet_end": 13,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "title": "Unemployment"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-b5ca09ee06dbfec1",
-      "parent_id": null,
-      "level": 1,
-      "title": "Disguised Unemployment",
-      "order": 1127,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "sheet_start": 14,
-          "sheet_end": 15,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "title": "Unemployment"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-27687d7cc7c0f890",
-      "parent_id": null,
-      "level": 1,
-      "title": "Seasonal Unemployment",
-      "order": 1128,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "sheet_start": 16,
-          "sheet_end": 17,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "title": "Unemployment"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-df5a5e449aec8a75",
-      "parent_id": null,
-      "level": 1,
-      "title": "Cyclical Unemployment",
-      "order": 1129,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "sheet_start": 18,
-          "sheet_end": 20,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fa037cefb4c71fc3a861a95a\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "fa037cefb4c71fc3a861a95a",
-          "title": "Unemployment"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-563ca87d22cdc138",
       "parent_id": null,
       "level": 1,
@@ -40795,60 +39991,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-7811ff2e08c6b757",
-      "parent_id": null,
-      "level": 1,
-      "title": "TYPES OF ECONOMIC PLANNING",
-      "order": 1135,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "fbf31397799d1fab3a321df4",
-          "sheet_start": 2,
-          "sheet_end": 3,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fbf31397799d1fab3a321df4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "fbf31397799d1fab3a321df4",
-          "title": "16.Planning Before Independence"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-dd9b410af00e9421",
-      "parent_id": null,
-      "level": 1,
-      "title": "PLANNING AND DEVELOPMENT DEPARTMENT",
-      "order": 1136,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "fbf31397799d1fab3a321df4",
-          "sheet_start": 4,
-          "sheet_end": 4,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fbf31397799d1fab3a321df4\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "page_heading",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "fbf31397799d1fab3a321df4",
-          "title": "16.Planning Before Independence"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-092dad87cd3feb1b",
       "parent_id": null,
       "level": 1,
@@ -40871,33 +40013,6 @@
         {
           "book_id": "fbf31397799d1fab3a321df4",
           "title": "16.Planning Before Independence"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-62ec8741cc5d8573",
-      "parent_id": null,
-      "level": 1,
-      "title": "Punjab National Bank",
-      "order": 1152,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "fed37443bbb1c948ff4292c6",
-          "sheet_start": 14,
-          "sheet_end": 14,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\fed37443bbb1c948ff4292c6\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "fed37443bbb1c948ff4292c6",
-          "title": "Bank Nationalisation"
         }
       ],
       "refinement_status": "PENDING"
@@ -41172,11 +40287,11 @@
       "is_accepted": false
     }
   ],
-  "evidence_sha256": "71cdbeaa663819780e1718abc351f73e3e3438b831b5af0758d754d010eb8348",
   "step2_status": "HELD",
   "step3_status": "HELD_STEP3",
   "holds": [
     "HELD_STEP2",
     "HELD_STEP3"
-  ]
+  ],
+  "evidence_sha256": "987ea5101936bf13888f36666d3d39b045279d7029d5c5c3f95df47bbbc55550"
 }

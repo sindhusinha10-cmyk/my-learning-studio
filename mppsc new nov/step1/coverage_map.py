@@ -292,6 +292,20 @@ def normalise_toc_rows(rows):
             if start is not None and end is not None and end >= start:
                 items = [dict(book_id=str(copy.get('book_id') or ''),
                               sheet_start=start, sheet_end=end)]
+        # A canonical row lists every locator its merged copies carried. Each
+        # locator is matched on its own book and sheet range, so one topic that
+        # several books teach can be evidenced from any of them, and the stored
+        # row stays one entry per topic.
+        sources = [item for item in (copy.get('sources') or []) if isinstance(item, dict)]
+        if sources:
+            items = [dict(book_id=str(item.get('book_id') or ''),
+                          sheet_start=_sheet(item.get('sheet_start')),
+                          sheet_end=_sheet(item.get('sheet_end')))
+                     for item in sources]
+            items = [item for item in items
+                     if item['book_id'] and item['sheet_start'] is not None
+                     and item['sheet_end'] is not None
+                     and item['sheet_end'] >= item['sheet_start']]
         copy['source_map'] = items
         prepared.append(copy)
     return prepared

@@ -11,10 +11,12 @@ try:
     from . import contents_parser
     from . import front_matter
     from . import section_path
+    from . import topic_dedup
 except ImportError:
     import contents_parser
     import front_matter
     import section_path
+    import topic_dedup
 
 SCHEMA_VERSION = 'step1.toc.v1'
 # Three page-marker dialects exist in the extracted markdown. The Step 0
@@ -727,6 +729,10 @@ def build_toc(books, generated_at=None, router=None):
         output['toc'].extend(result['toc'])
         output['sheets'].extend(result['sheets'])
         output['gaps'].extend(result['gaps'])
+    # Each book contributes its own copy of a topic, so the subject table of
+    # contents is merged into one canonical entry per (part, parent, title) with
+    # every locator kept in `sources`. A rebuild must not re-emit the copies.
+    output['toc'], output['dedupe'] = topic_dedup.dedupe_rows(output['toc'])
     output['evidence_sha256'] = sha256_bytes(canonical_json(output).encode('utf-8'))
     return output
 

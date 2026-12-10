@@ -8,8 +8,10 @@ from datetime import datetime, timezone
 
 try:
     from . import legibility
+    from . import topic_dedup
 except ImportError:  # flat import when only step1 is on sys.path
     import legibility
+    import topic_dedup
 
 SCHEMA_VERSION = 'step1.skeleton.v1'
 ACCEPTANCE_STATUS = 'PENDING_M4_REVIEW'
@@ -518,6 +520,11 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
     if spine_nodes:
         _mark_unlegible(spine_nodes)
         nodes = spine_nodes + nodes
+    # The same topic arrives once per book, so nodes that share a parent heading
+    # and a normalized title are one canonical node with every source range
+    # merged. Children of a merged copy move to the canonical node, so no child
+    # loses its parent.
+    nodes, __dedupe = topic_dedup.dedupe_nodes(nodes)
     _validate_nodes(nodes)
     for node in nodes:
         title = str(node.get('title') or '')
