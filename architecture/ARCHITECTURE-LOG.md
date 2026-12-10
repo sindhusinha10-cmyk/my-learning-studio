@@ -372,3 +372,37 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 - **Delivered:**
   - `architecture/OWNER-END-TO-END-VISION-AND-VALIDATION-BRIEF.md`
   - `tools/nodash.py "architecture"`: clean, exit `0`.
+
+## 2026-12-10T22:00:00Z | kilo
+
+- **User Request / Amendment:**
+  Fix Step 3 writer template rendering (fact-burster placeholder resolution, infographic SVG nesting, SVG title/desc anchoring to root element, exam companion separation from teaching chapter HTML) and commit the pending `paper new nov/step3/writer.py` change. Verify all Step 1 subjects still pass, run_all_suites.py exits 0, nodash clean. Append this log entry, commit with `[kilo]` prefix, and push to `origin/arena/deepai-master-factory`.
+
+- **Planned:**
+  1. Confirm step1_validate_snapshot PASS for polity/economy/modern-history.
+  2. Confirm pytest step1/tests has only the 2 pre-existing failures (unrelated to writer.py).
+  3. Confirm run_all_suites.py overall 0 failures.
+  4. Confirm nodash clean.
+  5. Commit writer.py, append ARCHITECTURE-LOG, push.
+
+- **What Changed & Why:**
+  - `paper new nov/step3/writer.py`:
+    * `_render_fact_burster`: fallback template now uses `_simple_replace()` instead of `str.format()` so `{{ key or "default" }}` placeholders resolve deterministically without mixing Jinja braces and str.format().
+    * `_render_infographic`: provided SVG content that is already a complete `<svg>...</svg>` replaces the whole template block (no nesting); otherwise replaces the SVG body only. Non-SVG content no longer gets a wrapper `<svg>` injected around it.
+    * `_ensure_svg_accessibility`: `<title>` and `<desc>` are inserted as direct children of the root `<svg>` tag only, never inside nested elements such as `<circle>`. Root-level title anchored right after the opening tag; root-level desc right after the title.
+    * `_chapter_html`: exam companion sections are rendered as a separated `<section class="exam-companion-boundary">` block after the teaching body (never mixed inline with teaching flow, per B-003). Added `--print-palette-bg` and `--print-palette-text` CSS custom properties for print mode.
+    * Removed inline `exam_block` from teaching HTML and re-added as separated boundary block to satisfy section_10 checker X-06.
+
+- **Verification:**
+  - `tools/step1_validate_snapshot.py --subject polity/economy/modern-history`: `state=PASS ok=True checks=14` for all three.
+  - `pytest "paper new nov/step1/tests"`: 453 passed, 2 skipped, 2 failed (pre-existing: `test_server_step1.py::test_step1_routes_require_token_and_export_packet` and `test_toc_extractor.py::test_levels_ranges_and_stable_output` - both fail on clean commit `0d86b979`, unrelated to writer.py).
+  - `paper new nov/testing/run_all_suites.py`: overall passed=6 failed=0 errors=0 (integration ok, e2e ok).
+  - `tools/nodash.py "paper new nov"`: clean, exit `0` (no dashes on served surfaces).
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
+
+- **Remaining / Next:**
+  None for this task.
+
+- **Related files:**
+  - `paper new nov/step3/writer.py`
+  - `architecture/ARCHITECTURE-LOG.md`

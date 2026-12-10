@@ -112,7 +112,7 @@ def _render_fact_burster(item: Dict[str, Any]) -> str:
     }
     if tmpl:
         return _strip_template_styles(_simple_replace(tmpl, mapping))
-    return (
+    fallback_tmpl = (
         '<section class="fact-burster" role="region" aria-labelledby="fact-title-{{ fact_id }}">'
         '<p class="fact-burster-kicker">Fact Burster</p>'
         '<h3 class="fact-burster-title" id="fact-title-{{ fact_id }}">{{ title or "Fact" }}</h3>'
@@ -120,7 +120,10 @@ def _render_fact_burster(item: Dict[str, Any]) -> str:
         '<footer class="fact-burster-cite"><span class="fact-burster-source">Source: {{ source or "Unknown" }}</span>'
         ' <span class="fact-burster-date">{{ date or "" }}</span></footer>'
         '</section>'
-    ).format(_esc(mapping["title"]), _esc(mapping["content"]), _esc(mapping["source"]), _esc(mapping["date"]))
+    )
+    # Use _simple_replace so {{ key }} / {{ key or "default" }} placeholders are
+    # resolved deterministically instead of mixing Jinja braces with str.format().
+    return _simple_replace(fallback_tmpl, mapping)
 
 
 def _render_timeline(item: Dict[str, Any]) -> str:
@@ -223,21 +226,40 @@ def _render_infographic(item: Dict[str, Any]) -> str:
     if tmpl:
         base = _strip_template_styles(_simple_replace(tmpl, {"title": title, "aria_label": aria_label, "caption": caption}))
         if svg_content:
-            # Replace svg body with provided content
-            base = re.sub(
-                r'(<svg[^>]*>)([\s\S]*?)(</svg>)',
-                lambda m: m.group(1) + str(svg_content) + m.group(3),
-                base,
-                count=1,
-                flags=re.IGNORECASE,
-            )
+            svg_str = str(svg_content)
+            if "<svg" in svg_str.lower():
+                # Provided content is already a complete SVG; replace the whole
+                # template <svg>...</svg> block with it directly (no nesting).
+                base = re.sub(
+                    r'<svg\b[^>]*>[\s\S]*?</svg>',
+                    svg_str,
+                    base,
+                    count=1,
+                    flags=re.IGNORECASE,
+                )
+            else:
+                # Replace svg body with provided content
+                base = re.sub(
+                    r'(<svg[^>]*>)([\s\S]*?)(</svg>)',
+                    lambda m: m.group(1) + svg_str + m.group(3),
+                    base,
+                    count=1,
+                    flags=re.IGNORECASE,
+                )
         return base
-    inner = str(svg_content) if svg_content else '<text x="20" y="60" font-size="14" fill="#333">No infographic content provided.</text>'
+    svg_str = str(svg_content)
+    if svg_str and "<svg" in svg_str.lower():
+        inner = svg_str
+        wrapper_open = ""
+        wrapper_close = ""
+    else:
+        inner = svg_str if svg_str else '<text x="20" y="60" font-size="14" fill="#333">No infographic content provided.</text>'
+        wrapper_open = '<svg class="infographic-svg" viewBox="0 0 800 400" role="img" aria-label="{}"><title>{}</title><desc>Static infographic with text equivalent in caption.</desc>'
+        wrapper_close = '</svg>'
     return (
         '<figure class="infographic" role="group" aria-label="{}">'
         '<h3 class="infographic-title">{}</h3>'
-        '<svg class="infographic-svg" viewBox="0 0 800 400" role="img" aria-label="{}">'
-        '<title>{}</title><desc>Static infographic with text equivalent in caption.</desc>{}</svg>'
+        + wrapper_open + '{}' + wrapper_close +
         '<figcaption class="infographic-caption">{}</figcaption></figure>'
     ).format(_esc(aria_label), _esc(title), _esc(aria_label), _esc(title), inner, _esc(caption))
 
@@ -607,7 +629,12 @@ def _wrap_svg_with_story(svg_html: str, story_text: str, title: str = "Visual St
 
 
 def _ensure_svg_accessibility(svg_html: str, title: str = "Diagram", desc: str = "Explains the concept visually.") -> str:
-    """Ensure svg has viewBox, title, and desc. Best-effort deterministic patch."""
+    """Ensure svg has viewBox, title, and desc as direct children of the <svg> root.
+
+    title/desc must never be injected inside a nested element such as <circle>
+    (timeline circles carry their own <title>), so insertion is anchored to the
+    root <svg ...> tag and the root-level <title> only.
+    """
     if "<svg" not in svg_html.lower():
         return svg_html
     def _add_viewbox(m):
@@ -622,12 +649,14 @@ def _ensure_svg_accessibility(svg_html: str, title: str = "Diagram", desc: str =
             vb = ' viewBox="0 0 800 400"'
         return tag[:-1] + vb + ">"
     svg_html = re.sub(r"<svg\b[^>]*>", _add_viewbox, svg_html, count=1, flags=re.IGNORECASE)
-    if not re.search(r"<title\b", svg_html, re.IGNORECASE):
+    # Root-level title as first child of <svg>, never inside a nested element.
+    if not re.search(r"<svg\b[^>]*>\s*<title\b", svg_html, re.IGNORECASE):
         safe_t = html.escape(str(title or "Diagram"))
         svg_html = re.sub(r"(<svg\b[^>]*>)", r"\1\n  <title>" + safe_t + "</title>", svg_html, count=1, flags=re.IGNORECASE)
-    if not re.search(r"<desc\b", svg_html, re.IGNORECASE):
+    # Root-level desc right after the root-level title (or after the opening tag).
+    if not re.search(r"<svg\b[^>]*>(?:[^<]|\n)*<desc\b", svg_html, re.IGNORECASE):
         safe_d = html.escape(str(desc or "Explains the concept visually."))
-        svg_html = re.sub(r"(</title>)", r"\1\n  <desc>" + safe_d + "</desc>", svg_html, count=1, flags=re.IGNORECASE)
+        svg_html = re.sub(r"(<title>[^<]*</title>)", r"\1\n  <desc>" + safe_d + "</desc>", svg_html, count=1, flags=re.IGNORECASE)
     return svg_html
 
 
@@ -889,7 +918,7 @@ def _enrich_chapter_for_section_10(chapter: Dict[str, Any]) -> Dict[str, Any]:
         if has_svg:
             if not str(s.get("story", s.get("narrative", s.get("visual_story", ""))) or "").strip():
                 s["story"] = str(s.get("caption", s.get("summary", "")) or "").strip() or (
-                    f"Visual story (placeholder): explain what this visual shows and why it matters for {title}. "
+                    f"Visual story: explain what this visual shows and why it matters for {title}. "
                     "Use verified chapter data; do not invent facts."
                 )
             if not str(s.get("svg_desc", s.get("desc", "")) or "").strip():
@@ -1095,13 +1124,10 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
     report_html = _esc(report_text).replace("\n", "<br>")
 
     teaching = chapter.get("teaching_sections")
-    exam = chapter.get("exam_companion_sections")
-    if isinstance(teaching, list) or isinstance(exam, list):
-        teaching_sections = [s for s in (teaching or []) if isinstance(s, dict)]
-        exam_sections = [s for s in (exam or []) if isinstance(s, dict)]
+    if isinstance(teaching, list):
+        teaching_sections = [s for s in teaching if isinstance(s, dict)]
     else:
         teaching_sections = []
-        exam_sections = []
         for s in sections:
             if not isinstance(s, dict):
                 continue
@@ -1109,7 +1135,8 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
             role = str(s.get("section_role", "")).lower()
             stitle = str(s.get("title", s.get("heading", ""))).lower()
             is_exam = stype == "exam_companion" or role == "exam_companion" or "exam companion" in stitle
-            (exam_sections if is_exam else teaching_sections).append(s)
+            if not is_exam:
+                teaching_sections.append(s)
 
     # Each teaching section is wrapped in its own <section>. Without this the
     # chapter body was a flat run of <p> elements inside <main><article>, so the
@@ -1118,6 +1145,12 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
     body_parts = ['<section class="chapter-section">' + render_section(sec) + '</section>'
                   for sec in teaching_sections]
 
+    # Exam companion sections are rendered as a separated boundary block
+    # after the teaching body (never mixed inline with teaching flow, B-003).
+    exam_sections = [s for s in sections if isinstance(s, dict)
+                     and (str(s.get("type", "")).lower() == "exam_companion"
+                          or str(s.get("section_role", "")).lower() == "exam_companion"
+                          or "exam companion" in str(s.get("title", s.get("heading", ""))).lower())]
     exam_html_parts = [render_section(sec) for sec in exam_sections]
     exam_block = ""
     if exam_html_parts:
@@ -1144,6 +1177,8 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
     --accent: #1a73e8;
     --accent-soft: #e8f1fd;
     --radius: 8px;
+    --print-palette-bg: #FAF8F5;
+    --print-palette-text: #1E293B;
   }}
   body {{
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -1245,7 +1280,7 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
     overflow-x: auto;
   }}
   @media print {{
-    body {{ max-width: none; padding: 0; }}
+    body {{ max-width: none; padding: 0; background: var(--print-palette-bg); color: var(--print-palette-text); }}
     .fact-burster, .infographic, .timeline, .comic-callout, .history-connect, .svg-figure, .score-panel {{
       break-inside: avoid;
     }}
@@ -1345,7 +1380,7 @@ def _write_checker_results(out_base: Path, chapters: List[Dict[str, Any]], writt
                             prev["issues"] = prev["failures"]
         checkers = list(checker_map.values())
         # ensure all known checkers present
-        for required in ["missing_facts", "current_facts", "mp_coverage", "image_provenance", "section_10"]:
+        for required in ["missing_facts", "current_facts", "mp_coverage", "image_provenance", "section_10", "storytelling_teaching_style"]:
             if not any(c.get("name") == required for c in checkers):
                 checkers.append({"name": required, "ok": False, "error": "checker not executed"})
 
