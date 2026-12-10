@@ -1,6 +1,6 @@
 {
   "schema_version": "step1.skeleton.v1",
-  "generated_at": "2026-12-07T20:45:59Z",
+  "generated_at": "2026-12-10T11:16:51.238186Z",
   "acceptance_status": "PENDING_M4_REVIEW",
   "is_accepted_toc": false,
   "toc_evidence_sha256": "7d4257982882c9d1d9e4f5ce8bf4cea396c5f6c5d7d6df0b29d8a16e3fa68051",
@@ -1807,33 +1807,6 @@
           "book_id": "01564532453a5ff6a28c1171",
           "sheet_start": 393,
           "sheet_end": 393,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\01564532453a5ff6a28c1171\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "setext",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "01564532453a5ff6a28c1171",
-          "title": "26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers 1 2 (1995 - 2020) 11th Edition (Mrunal Patel) (Z-Library)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-2785862dde195609",
-      "parent_id": null,
-      "level": 1,
-      "title": "æö æö +ç÷ ç÷èø èø",
-      "order": 32,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "01564532453a5ff6a28c1171",
-          "sheet_start": 394,
-          "sheet_end": 397,
           "printed_label": null,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\01564532453a5ff6a28c1171\\book.md"
         }
@@ -8991,116 +8964,8 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-f714b877ac5e4186",
-      "parent_id": "node-fb092f47201f89c2",
-      "level": 3,
-      "title": "🔬🔬🔬🔬↗DEMAND ELASTICITY TYPE#1: AGAINST PRICE OF THE GOOD",
-      "order": 1,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 1,
-          "sheet_end": 6,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-c0a65ba0c129d22b",
-      "parent_id": "node-fb092f47201f89c2",
-      "level": 3,
-      "title": "📦📦📦📦TYPES OF GOODS",
-      "order": 2,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 3,
-          "sheet_end": 4,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-3f3064503d533789",
-      "parent_id": "node-fb092f47201f89c2",
-      "level": 2,
-      "title": "🔬🔬🔬🔬🔬🔬 MICROECONOMICS → DEMAND (मांग)",
-      "order": 3,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 5,
-          "sheet_end": 6,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-3f2c834e9f9d6775",
-      "parent_id": "node-3f3064503d533789",
-      "level": 3,
-      "title": "🔬🔬🔬🔬 DEMAND TYPES FOR ECONOMIC GOOD",
-      "order": 1,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 5,
-          "sheet_end": 5,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-0cc033ba317d2373",
-      "parent_id": "node-3f3064503d533789",
+      "parent_id": null,
       "level": 3,
       "title": "🔖🔖✋🧔🧔PRICE CONTROL",
       "order": 2,
@@ -9153,143 +9018,8 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-411e1a69a3c330d8",
-      "parent_id": "node-81244760ff836dbc",
-      "level": 3,
-      "title": "🔬🔬🔬🔬↗ DEMAND ELASTICITY TYPE#2: AGAINST INCOME OF PEOPLE",
-      "order": 1,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 10,
-          "sheet_end": 11,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-abc74e4df1ae86aa",
-      "parent_id": "node-fb092f47201f89c2",
-      "level": 2,
-      "title": "🔬🔬📦📦🔬🔬 MICROECONOMICS → SUPPLY (आपू�त)",
-      "order": 5,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 12,
-          "sheet_end": 12,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-1be5c8441bd20984",
-      "parent_id": "node-abc74e4df1ae86aa",
-      "level": 3,
-      "title": "📦📦↗ SUPPLY ELASTICITY AGAINST PRICE OFFERED",
-      "order": 1,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 12,
-          "sheet_end": 12,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-d4c82d61166cb8e3",
-      "parent_id": "node-fb092f47201f89c2",
-      "level": 2,
-      "title": "⚔MICROECONOMICS → MARKET & COMPETITION TYPES",
-      "order": 6,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 13,
-          "sheet_end": 15,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-4fbe1d332f425f10",
-      "parent_id": "node-fb092f47201f89c2",
-      "level": 2,
-      "title": "⚙ MICROECONOMICS → PRODUCTION (उ�ादन)",
-      "order": 7,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 16,
-          "sheet_end": 22,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-3c04eddd8a9388a8",
-      "parent_id": "node-4fbe1d332f425f10",
+      "parent_id": null,
       "level": 4,
       "title": "Types of Costs",
       "order": 1,
@@ -9315,143 +9045,8 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-760fad65dbe6b1e1",
-      "parent_id": "node-4fbe1d332f425f10",
-      "level": 3,
-      "title": "⚙ PRODUCTION → RETURNS TO SCALE",
-      "order": 2,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 18,
-          "sheet_end": 19,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-b2ee2447632d4852",
-      "parent_id": "node-4fbe1d332f425f10",
-      "level": 3,
-      "title": "�PREFERENCES, INDIFFERENCES (वरीयता, उदासीनता)",
-      "order": 3,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 20,
-          "sheet_end": 21,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-73bc5531e116890c",
-      "parent_id": "node-4fbe1d332f425f10",
-      "level": 3,
-      "title": "⚙📈📈PRODUCTION POSSIBILITY CURVE",
-      "order": 4,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 22,
-          "sheet_end": 22,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-37421dbf33deedb8",
-      "parent_id": "node-fb092f47201f89c2",
-      "level": 2,
-      "title": "🎭🎭ECONOMIC MODELS & CONCEPTS",
-      "order": 8,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 23,
-          "sheet_end": 29,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-f79527ff854ebb83",
-      "parent_id": "node-37421dbf33deedb8",
-      "level": 3,
-      "title": "⚙📈📈 PARETO OPTIMAL",
-      "order": 1,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 23,
-          "sheet_end": 23,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-da7b4da8af5a5f5e",
-      "parent_id": "node-37421dbf33deedb8",
+      "parent_id": null,
       "level": 3,
       "title": "💎💎🥛🥛 ADAM SMITH’S DIAMOND-WATER PARADOX",
       "order": 2,
@@ -9478,7 +9073,7 @@
     },
     {
       "id": "node-da8f0f85f139abce",
-      "parent_id": "node-37421dbf33deedb8",
+      "parent_id": null,
       "level": 3,
       "title": "🥇🥇COMMODITY THEORY OF MONEY (KARL MARX)",
       "order": 3,
@@ -9505,7 +9100,7 @@
     },
     {
       "id": "node-86ad608842621463",
-      "parent_id": "node-37421dbf33deedb8",
+      "parent_id": null,
       "level": 3,
       "title": "💦💦LIQUIDITY TRAP (J.M. KEYNES)",
       "order": 4,
@@ -9532,7 +9127,7 @@
     },
     {
       "id": "node-b3a1c15f05720780",
-      "parent_id": "node-37421dbf33deedb8",
+      "parent_id": null,
       "level": 3,
       "title": "💰💰🤑🤑 INCOME HYPOTHESIS: 4 TYPES",
       "order": 5,
@@ -9558,35 +9153,8 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-525c23594f58cf2d",
-      "parent_id": "node-37421dbf33deedb8",
-      "level": 3,
-      "title": "�📈📈🤵🤵KUZNETS CURVE (BY US ECONOMIST SIMON KUZNETS)",
-      "order": 6,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "sheet_start": 28,
-          "sheet_end": 28,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\42a8b7820d5bb20e4769d8ea\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "42a8b7820d5bb20e4769d8ea",
-          "title": "EF7_HDT_MicroEconomics_PCB9"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-a2ffedc9ef59dadb",
-      "parent_id": "node-37421dbf33deedb8",
+      "parent_id": null,
       "level": 3,
       "title": "😿😿📈📈🌱🌱🌱🌱 ENVIRONMENTAL KUZNETS CURVE",
       "order": 7,
@@ -14835,33 +14403,6 @@
           "sheet_start": 3,
           "sheet_end": 5,
           "printed_label": 3,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\728a823c4580bea688ce0857\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "printed_contents",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "728a823c4580bea688ce0857",
-          "title": "Indian Economy Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk)"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
-      "id": "node-f41f4a56eaf7f180",
-      "parent_id": null,
-      "level": 1,
-      "title": "©AKS IAS www.aksias.com",
-      "order": 370,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "728a823c4580bea688ce0857",
-          "sheet_start": 4,
-          "sheet_end": 4,
-          "printed_label": 2,
           "md_rel": "mppsc new nov\\runtime\\step2\\books\\728a823c4580bea688ce0857\\book.md"
         }
       ],
