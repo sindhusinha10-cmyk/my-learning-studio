@@ -60,7 +60,7 @@ test_merge.py
 step0-modernhistory-status.md
 
 # Unified secrets, Neon, Drive OAuth, and build/validation scratch
-secrets.env
+# Note: secrets.env is encrypted and tracked; .env.keys stays gitignored
 secrets/
 *.tsbuildinfo
 work/*_before.json
