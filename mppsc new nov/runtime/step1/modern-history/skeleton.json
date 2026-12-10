@@ -1,6 +1,6 @@
 {
   "schema_version": "step1.skeleton.v1",
-  "generated_at": "2026-12-08T10:36:19Z",
+  "generated_at": "2026-12-10T10:19:36Z",
   "acceptance_status": "PENDING_M4_REVIEW",
   "is_accepted_toc": false,
   "toc_evidence_sha256": "1f11aaaf0b33005fa742ae67489c18b973e20f43c1e60da4be8cd69892d4659d",
@@ -3884,7 +3884,7 @@
       "id": "node-781d93c8987290e0",
       "parent_id": "node-5cd4a4c0c1f9cbb0",
       "level": 3,
-      "title": "People’s Response",
+      "title": "People's Response",
       "order": 2,
       "book_id": "",
       "source_map": [
@@ -3960,7 +3960,7 @@
       "id": "node-e84e79a514173fd7",
       "parent_id": "node-5cd4a4c0c1f9cbb0",
       "level": 3,
-      "title": "Nationalists’ Response",
+      "title": "Nationalists' Response",
       "order": 4,
       "book_id": "",
       "source_map": [
@@ -7848,7 +7848,7 @@
       "id": "node-dcd710cca263dc28",
       "parent_id": "node-8654f54bf19eb1f7",
       "level": 3,
-      "title": "Mysore’s Resistance to the Company",
+      "title": "Mysore's Resistance to the Company",
       "order": 92,
       "book_id": "",
       "source_map": [
@@ -9793,7 +9793,7 @@
       "id": "node-3be33afe2ded9ebb",
       "parent_id": null,
       "level": 1,
-      "title": "Chapter 6: People’s Resistance Against British Before 1857",
+      "title": "Chapter 6: People's Resistance Against British Before 1857",
       "order": 34,
       "book_id": "",
       "source_map": [
@@ -9831,7 +9831,7 @@
       "id": "node-83bb1551d1f2fad6",
       "parent_id": "node-3be33afe2ded9ebb",
       "level": 3,
-      "title": "People’s Resistance: Meaning",
+      "title": "People's Resistance: Meaning",
       "order": 1,
       "book_id": "",
       "source_map": [
@@ -9869,7 +9869,7 @@
       "id": "node-fc0f20bd93fa2ef8",
       "parent_id": "node-3be33afe2ded9ebb",
       "level": 3,
-      "title": "Genesis of People’s Resistance",
+      "title": "Genesis of People's Resistance",
       "order": 2,
       "book_id": "",
       "source_map": [
@@ -10059,7 +10059,7 @@
       "id": "node-19233d1365daf772",
       "parent_id": "node-116a5db40bce8ac6",
       "level": 3,
-      "title": "Causative Factors for People’s Uprisings",
+      "title": "Causative Factors for People's Uprisings",
       "order": 1,
       "book_id": "",
       "source_map": [
@@ -10499,7 +10499,7 @@
       "id": "node-0319137012a176c3",
       "parent_id": "node-116a5db40bce8ac6",
       "level": 3,
-      "title": "Titu Mir‘s Movement",
+      "title": "Titu Mir's Movement",
       "order": 12,
       "book_id": "",
       "source_map": [
@@ -11058,7 +11058,7 @@
       "id": "node-55cf7fe04bf884e7",
       "parent_id": "node-bc245f6baf9a8d38",
       "level": 3,
-      "title": "Weaknesses of People’s Uprisings",
+      "title": "Weaknesses of People's Uprisings",
       "order": 5,
       "book_id": "",
       "source_map": [
@@ -11325,7 +11325,7 @@
       "id": "node-b109df933fca9746",
       "parent_id": "node-bc245f6baf9a8d38",
       "level": 3,
-      "title": "Change in Government’s Attitude",
+      "title": "Change in Government's Attitude",
       "order": 11,
       "book_id": "",
       "source_map": [
@@ -13013,7 +13013,7 @@
       "id": "node-6ccf8b0c9570f1f6",
       "parent_id": "node-8331cdf597359595",
       "level": 3,
-      "title": "Wood’s Despatch (1854)",
+      "title": "Wood's Despatch (1854)",
       "order": 26,
       "book_id": "",
       "source_map": [
@@ -13268,7 +13268,7 @@
       "id": "node-198f4cdfeb1a73e5",
       "parent_id": "node-5791fd51a54cc48f",
       "level": 3,
-      "title": "Gandhi’s Position",
+      "title": "Gandhi's Position",
       "order": 6,
       "book_id": "",
       "source_map": [
@@ -13599,7 +13599,7 @@
       "id": "node-0a2d72796f8ca08a",
       "parent_id": "node-5791fd51a54cc48f",
       "level": 3,
-      "title": "Gopalhari Deshmukh ‘Lokahitawadi’",
+      "title": "Gopalhari Deshmukh 'Lokahitawadi'",
       "order": 15,
       "book_id": "",
       "source_map": [
@@ -13713,7 +13713,7 @@
       "id": "node-f778e57bb3f1e613",
       "parent_id": "node-5791fd51a54cc48f",
       "level": 3,
-      "title": "Shastri’s Death",
+      "title": "Shastri's Death",
       "order": 18,
       "book_id": "",
       "source_map": [
@@ -14082,7 +14082,7 @@
       "id": "node-be66f40ed6c87b12",
       "parent_id": "node-5791fd51a54cc48f",
       "level": 3,
-      "title": "Gandhi’s Response",
+      "title": "Gandhi's Response",
       "order": 28,
       "book_id": "",
       "source_map": [
@@ -14283,7 +14283,7 @@
       "id": "node-5bb7d811a0e9a5c8",
       "parent_id": "node-5791fd51a54cc48f",
       "level": 3,
-      "title": "The Congress’s Position",
+      "title": "The Congress's Position",
       "order": 33,
       "book_id": "",
       "source_map": [
@@ -14735,7 +14735,7 @@
       "id": "node-daf17d28c07c2491",
       "parent_id": "node-2d5fafeff8f38269",
       "level": 3,
-      "title": "Rediscovery of India’s Past",
+      "title": "Rediscovery of India's Past",
       "order": 4,
       "book_id": "",
       "source_map": [
@@ -16270,7 +16270,7 @@
       "id": "node-32bc4e36a40c5c8c",
       "parent_id": "node-44cbd44bae286387",
       "level": 3,
-      "title": "Curzon’s Approach",
+      "title": "Curzon's Approach",
       "order": 3,
       "book_id": "",
       "source_map": [
@@ -16668,7 +16668,7 @@
       "id": "node-bcf84eaed5dd2ac1",
       "parent_id": "node-44cbd44bae286387",
       "level": 3,
-      "title": "Muslim League’s Stand",
+      "title": "Muslim League's Stand",
       "order": 12,
       "book_id": "",
       "source_map": [
@@ -18408,7 +18408,7 @@
       "id": "node-b6fe1ac64b02f40f",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Gandhi’s Attitude",
+      "title": "Gandhi's Attitude",
       "order": 3,
       "book_id": "",
       "source_map": [
@@ -18826,7 +18826,7 @@
       "id": "node-2bfc79e5f6243251",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Gandhi’s Experience in South Africa",
+      "title": "Gandhi's Experience in South Africa",
       "order": 14,
       "book_id": "",
       "source_map": [
@@ -18864,7 +18864,7 @@
       "id": "node-904be22a46ab24c4",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Gandhi’s Technique of Satyagraha",
+      "title": "Gandhi's Technique of Satyagraha",
       "order": 15,
       "book_id": "",
       "source_map": [
@@ -19195,7 +19195,7 @@
       "id": "node-c03738033cf2ffe7",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Gandhi’s Helplessness",
+      "title": "Gandhi's Helplessness",
       "order": 24,
       "book_id": "",
       "source_map": [
@@ -19602,7 +19602,7 @@
       "id": "node-ec4e85e465cd8c81",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Swarajists’ Arguments",
+      "title": "Swarajists' Arguments",
       "order": 35,
       "book_id": "",
       "source_map": [
@@ -19640,7 +19640,7 @@
       "id": "node-51ed5086168e607d",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "No-Changers’ Arguments",
+      "title": "No-Changers' Arguments",
       "order": 36,
       "book_id": "",
       "source_map": [
@@ -20123,7 +20123,7 @@
       "id": "node-990598684b97ca15",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Peasants’ Agitations",
+      "title": "Peasants' Agitations",
       "order": 49,
       "book_id": "",
       "source_map": [
@@ -20883,7 +20883,7 @@
       "id": "node-b732aa66a9080a5f",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Irwin’s Declaration (October 31, 1929)",
+      "title": "Irwin's Declaration (October 31, 1929)",
       "order": 69,
       "book_id": "",
       "source_map": [
@@ -21073,7 +21073,7 @@
       "id": "node-81c00120d8eff59a",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Gandhi’s Eleven Demands",
+      "title": "Gandhi's Eleven Demands",
       "order": 74,
       "book_id": "",
       "source_map": [
@@ -21784,7 +21784,7 @@
       "id": "node-3050f79da8a080df",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Gandhi’s Harijan Campaign and thoughts on Caste",
+      "title": "Gandhi's Harijan Campaign and thoughts on Caste",
       "order": 93,
       "book_id": "",
       "source_map": [
@@ -22023,7 +22023,7 @@
       "id": "node-155be0f61fa836fc",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Nehru’s Vision",
+      "title": "Nehru's Vision",
       "order": 99,
       "book_id": "",
       "source_map": [
@@ -22061,7 +22061,7 @@
       "id": "node-2ea8afe11b4e07bc",
       "parent_id": "node-a632758921894d45",
       "level": 3,
-      "title": "Nehru’s Opposition to Struggle",
+      "title": "Nehru's Opposition to Struggle",
       "order": 100,
       "book_id": "",
       "source_map": [
@@ -22296,7 +22296,7 @@
       "id": "node-8de470db3abaf24a",
       "parent_id": "node-44656d606606b6ca",
       "level": 3,
-      "title": "Congress’ Performance",
+      "title": "Congress' Performance",
       "order": 2,
       "book_id": "",
       "source_map": [
@@ -22372,7 +22372,7 @@
       "id": "node-8e5ddc1864cd3afc",
       "parent_id": "node-44656d606606b6ca",
       "level": 3,
-      "title": "Gandhi’s Advice",
+      "title": "Gandhi's Advice",
       "order": 4,
       "book_id": "",
       "source_map": [
@@ -22997,7 +22997,7 @@
       "id": "node-8406995624719048",
       "parent_id": "node-b09a57423dcc77cb",
       "level": 3,
-      "title": "Bose’s Views: Gandhi and Bose: Ideological Differences",
+      "title": "Bose's Views: Gandhi and Bose: Ideological Differences",
       "order": 4,
       "book_id": "",
       "source_map": [
@@ -23312,7 +23312,7 @@
       "id": "node-64bf66be459357fb",
       "parent_id": "node-b09a57423dcc77cb",
       "level": 3,
-      "title": "Government Attitude and Congress Ministries’",
+      "title": "Government Attitude and Congress Ministries'",
       "order": 12,
       "book_id": "",
       "source_map": [
@@ -23339,7 +23339,7 @@
       "id": "node-cefcbde1990437a2",
       "parent_id": "node-b09a57423dcc77cb",
       "level": 3,
-      "title": "Government’s Hidden Agenda",
+      "title": "Government's Hidden Agenda",
       "order": 13,
       "book_id": "",
       "source_map": [
@@ -23719,7 +23719,7 @@
       "id": "node-15741294ed3debd5",
       "parent_id": "node-b09a57423dcc77cb",
       "level": 3,
-      "title": "The ‘Quit India’ Resolution",
+      "title": "The 'Quit India' Resolution",
       "order": 23,
       "book_id": "",
       "source_map": [
@@ -23757,7 +23757,7 @@
       "id": "node-a543daffe5ec9a48",
       "parent_id": "node-b09a57423dcc77cb",
       "level": 3,
-      "title": "Gandhi’s General Instructions to Different Sections",
+      "title": "Gandhi's General Instructions to Different Sections",
       "order": 24,
       "book_id": "",
       "source_map": [
@@ -23985,7 +23985,7 @@
       "id": "node-cafa437f24ad6346",
       "parent_id": "node-b09a57423dcc77cb",
       "level": 3,
-      "title": "Wavell’s Mistake",
+      "title": "Wavell's Mistake",
       "order": 30,
       "book_id": "",
       "source_map": [
@@ -24365,7 +24365,7 @@
       "id": "node-8ba8aff5c7c4b953",
       "parent_id": "node-b09a57423dcc77cb",
       "level": 3,
-      "title": "Muslim League’s Performance",
+      "title": "Muslim League's Performance",
       "order": 40,
       "book_id": "",
       "source_map": [
@@ -24891,7 +24891,7 @@
       "id": "node-fbf96149a2b57eb0",
       "parent_id": "node-b09a57423dcc77cb",
       "level": 3,
-      "title": "Attlee’s Statement of February 20, 1947",
+      "title": "Attlee's Statement of February 20, 1947",
       "order": 55,
       "book_id": "",
       "source_map": [
@@ -24929,7 +24929,7 @@
       "id": "node-2482f51704d785a1",
       "parent_id": "node-b09a57423dcc77cb",
       "level": 3,
-      "title": "Main Points of Attlee’s Statement",
+      "title": "Main Points of Attlee's Statement",
       "order": 56,
       "book_id": "",
       "source_map": [
@@ -25299,7 +25299,7 @@
       "id": "node-59d4490daa8bc754",
       "parent_id": "node-7fbf1a20fcd72ce9",
       "level": 3,
-      "title": "Pitt’s India Act of 1784",
+      "title": "Pitt's India Act of 1784",
       "order": 2,
       "book_id": "",
       "source_map": [
@@ -25565,7 +25565,7 @@
       "id": "node-3a8ffda5bed84cf4",
       "parent_id": "node-7fbf1a20fcd72ce9",
       "level": 3,
-      "title": "Cornwallis’ Role",
+      "title": "Cornwallis' Role",
       "order": 9,
       "book_id": "",
       "source_map": [
@@ -25603,7 +25603,7 @@
       "id": "node-5fdef59519679a07",
       "parent_id": "node-7fbf1a20fcd72ce9",
       "level": 3,
-      "title": "Wellesley’s Role",
+      "title": "Wellesley's Role",
       "order": 10,
       "book_id": "",
       "source_map": [
@@ -27009,7 +27009,7 @@
       "id": "node-ad5d941619c8f228",
       "parent_id": "node-7fbf1a20fcd72ce9",
       "level": 3,
-      "title": "Lord Macaulay’s Minute (1835)",
+      "title": "Lord Macaulay's Minute (1835)",
       "order": 47,
       "book_id": "",
       "source_map": [
@@ -27759,7 +27759,7 @@
       "id": "node-2b28dc87697edda8",
       "parent_id": null,
       "level": 1,
-      "title": "Chapter 38: Developments under Nehru’s Leadership (1947-64)",
+      "title": "Chapter 38: Developments under Nehru's Leadership (1947-64)",
       "order": 60,
       "book_id": "",
       "source_map": [
@@ -27797,7 +27797,7 @@
       "id": "node-b2a6636d3358416f",
       "parent_id": "node-2b28dc87697edda8",
       "level": 3,
-      "title": "Radcliffe’s Boundary Award and the Communal Riots",
+      "title": "Radcliffe's Boundary Award and the Communal Riots",
       "order": 1,
       "book_id": "",
       "source_map": [
@@ -30182,7 +30182,7 @@
       "id": "node-8d6807f84c9a0ad2",
       "parent_id": "node-2b28dc87697edda8",
       "level": 3,
-      "title": "Vajpayee’s Short-Lived Term as Prime Minister",
+      "title": "Vajpayee's Short-Lived Term as Prime Minister",
       "order": 74,
       "book_id": "",
       "source_map": [
@@ -31012,7 +31012,7 @@
       "id": "node-979a7ef3074ef9f0",
       "parent_id": "node-5287bd090cb1df53",
       "level": 3,
-      "title": "Congress’s Reaction",
+      "title": "Congress's Reaction",
       "order": 5,
       "book_id": "",
       "source_map": [
@@ -31201,7 +31201,7 @@
       "id": "node-7da32304483a56b0",
       "parent_id": "node-1ec2fe5f684607c6",
       "level": 3,
-      "title": "Why a Change in Government’s Attitude",
+      "title": "Why a Change in Government's Attitude",
       "order": 4,
       "book_id": "",
       "source_map": [
@@ -31255,7 +31255,7 @@
       "id": "node-3b2993f456e51378",
       "parent_id": "node-debc428812851735",
       "level": 3,
-      "title": "Nehru’s Opposition to Struggle-: Truce-Struggle Strategy",
+      "title": "Nehru's Opposition to Struggle-: Truce-Struggle Strategy",
       "order": 4,
       "book_id": "",
       "source_map": [
@@ -31309,7 +31309,7 @@
       "id": "node-45bdaa5fdf495478",
       "parent_id": "node-fc421c08f1ee13d5",
       "level": 3,
-      "title": "Ministries’ Resignation: Government’s Hidden Agenda",
+      "title": "Ministries' Resignation: Government's Hidden Agenda",
       "order": 9,
       "book_id": "",
       "source_map": [
@@ -32647,7 +32647,7 @@
       "id": "node-a03af6de0a45e14d",
       "parent_id": "node-ca761901ea4b6e1b",
       "level": 3,
-      "title": "1.1. Aurangzeb’s Responsibility",
+      "title": "1.1. Aurangzeb's Responsibility",
       "order": 1,
       "book_id": "",
       "source_map": [
@@ -34187,7 +34187,7 @@
       "id": "node-cfeccf65c9c88dd3",
       "parent_id": "node-f1ab3dcabf6c0828",
       "level": 3,
-      "title": "7.8. Sources of Company’s Income in India",
+      "title": "7.8. Sources of Company's Income in India",
       "order": 8,
       "book_id": "",
       "source_map": [
@@ -35403,7 +35403,7 @@
       "id": "node-033faafa99189df2",
       "parent_id": "node-e6ad7f9174f43f7c",
       "level": 3,
-      "title": "12.2. Titu Mir’s Movement",
+      "title": "12.2. Titu Mir's Movement",
       "order": 5,
       "book_id": "",
       "source_map": [
@@ -37752,7 +37752,7 @@
       "id": "node-7527d14ddb7b1fab",
       "parent_id": "node-91cd9818f39a2b01",
       "level": 3,
-      "title": "1.16. Lord Lytton’s Reactionary Policies",
+      "title": "1.16. Lord Lytton's Reactionary Policies",
       "order": 13,
       "book_id": "",
       "source_map": [
@@ -39428,7 +39428,7 @@
       "id": "node-c89347d074e47e54",
       "parent_id": null,
       "level": 1,
-      "title": "13. Montagu’s Statement (1917)",
+      "title": "13. Montagu's Statement (1917)",
       "order": 191,
       "book_id": "",
       "source_map": [
@@ -39564,7 +39564,7 @@
       "id": "node-c4b9083bcafe481a",
       "parent_id": "node-189db6fb706ffe3e",
       "level": 3,
-      "title": "13.1. Importance of Montagu’s Statement",
+      "title": "13.1. Importance of Montagu's Statement",
       "order": 4,
       "book_id": "",
       "source_map": [
@@ -39672,7 +39672,7 @@
       "id": "node-01b94cf721e4c3dd",
       "parent_id": "node-189db6fb706ffe3e",
       "level": 3,
-      "title": "14.4. Congress’ Reaction",
+      "title": "14.4. Congress' Reaction",
       "order": 8,
       "book_id": "",
       "source_map": [
@@ -39780,7 +39780,7 @@
       "id": "node-5799c48410d3ba34",
       "parent_id": "node-71d4ff2b112016f4",
       "level": 3,
-      "title": "1.5. Gandhiji’s Arrival in India",
+      "title": "1.5. Gandhiji's Arrival in India",
       "order": 2,
       "book_id": "",
       "source_map": [
@@ -40104,7 +40104,7 @@
       "id": "node-cd3d6ff976bacc31",
       "parent_id": "node-6f6bd2c951da58ea",
       "level": 3,
-      "title": "26.1. Gandhiji’s Stand",
+      "title": "26.1. Gandhiji's Stand",
       "order": 3,
       "book_id": "",
       "source_map": [
@@ -40374,7 +40374,7 @@
       "id": "node-014b0336f1c2f726",
       "parent_id": "node-86c090392a13056f",
       "level": 3,
-      "title": "6.1. Muslim League’s Support to Congress",
+      "title": "6.1. Muslim League's Support to Congress",
       "order": 2,
       "book_id": "",
       "source_map": [
@@ -40834,7 +40834,7 @@
       "id": "node-4d341d1cd0c580f8",
       "parent_id": "node-d14f77a8ac5cff34",
       "level": 3,
-      "title": "22.2. Gandhi’s response",
+      "title": "22.2. Gandhi's response",
       "order": 2,
       "book_id": "",
       "source_map": [
@@ -40969,7 +40969,7 @@
       "id": "node-d44e7dfbe5958f1a",
       "parent_id": "node-2c563d7ec7f11798",
       "level": 3,
-      "title": "7.1. Swarajist’s Ideology",
+      "title": "7.1. Swarajist's Ideology",
       "order": 1,
       "book_id": "",
       "source_map": [
@@ -41321,7 +41321,7 @@
       "id": "node-959e715a69196e33",
       "parent_id": "node-f1729b9b845f68eb",
       "level": 3,
-      "title": "8.3. Peasants’ Agitations",
+      "title": "8.3. Peasants' Agitations",
       "order": 3,
       "book_id": "",
       "source_map": [
@@ -41456,7 +41456,7 @@
       "id": "node-91720970e594a778",
       "parent_id": "topic-directive-principles-of-state-policy",
       "level": 2,
-      "title": "9. State’s Peoples’ Conference Movements (Praja Mandal Movements in Princely States)",
+      "title": "9. State's Peoples' Conference Movements (Praja Mandal Movements in Princely States)",
       "order": 4,
       "book_id": "",
       "source_map": [
@@ -41646,7 +41646,7 @@
       "id": "node-c6a8d5294c269086",
       "parent_id": "node-91720970e594a778",
       "level": 3,
-      "title": "9.3.3. All India Association of the People’s Council",
+      "title": "9.3.3. All India Association of the People's Council",
       "order": 7,
       "book_id": "",
       "source_map": [
@@ -42052,7 +42052,7 @@
       "id": "node-146c22d887fae396",
       "parent_id": "node-7257ea8989fe7d98",
       "level": 3,
-      "title": "12.2. Nehru’s Contribution",
+      "title": "12.2. Nehru's Contribution",
       "order": 5,
       "book_id": "",
       "source_map": [
@@ -42350,7 +42350,7 @@
       "id": "node-3f9330aaa9fa77d8",
       "parent_id": "node-23a0c6375d8bbb68",
       "level": 3,
-      "title": "13.4. Jinnah’s Fourteen Demands",
+      "title": "13.4. Jinnah's Fourteen Demands",
       "order": 3,
       "book_id": "",
       "source_map": [
@@ -42431,7 +42431,7 @@
       "id": "node-e5dc9b1194105634",
       "parent_id": "node-23a0c6375d8bbb68",
       "level": 3,
-      "title": "14.3. Irwin’s Statement (October 31, 1929)",
+      "title": "14.3. Irwin's Statement (October 31, 1929)",
       "order": 6,
       "book_id": "",
       "source_map": [
@@ -42863,7 +42863,7 @@
       "id": "node-9c7441c96af15524",
       "parent_id": null,
       "level": 1,
-      "title": "23. Gandhi’s Harijan Campaign",
+      "title": "23. Gandhi's Harijan Campaign",
       "order": 210,
       "book_id": "",
       "source_map": [
@@ -42917,7 +42917,7 @@
       "id": "node-e48a3844aa842298",
       "parent_id": "node-9c7441c96af15524",
       "level": 3,
-      "title": "25.3. Nationalists’ Response to GOI Act, 1935",
+      "title": "25.3. Nationalists' Response to GOI Act, 1935",
       "order": 2,
       "book_id": "",
       "source_map": [
@@ -42971,7 +42971,7 @@
       "id": "node-733d7c0f395c28d5",
       "parent_id": "node-c7ca357b0a2e743e",
       "level": 3,
-      "title": "26.2. Congress’ Performance",
+      "title": "26.2. Congress' Performance",
       "order": 1,
       "book_id": "",
       "source_map": [
@@ -43619,7 +43619,7 @@
       "id": "node-402ebe0caff81855",
       "parent_id": null,
       "level": 1,
-      "title": "9. Wavell’s Plan",
+      "title": "9. Wavell's Plan",
       "order": 221,
       "book_id": "",
       "source_map": [
@@ -44242,7 +44242,7 @@
       "id": "node-79353b8dc3b9d35c",
       "parent_id": null,
       "level": 1,
-      "title": "6. Attlee’s Statement",
+      "title": "6. Attlee's Statement",
       "order": 225,
       "book_id": "",
       "source_map": [
@@ -44269,7 +44269,7 @@
       "id": "node-7ac333497ca94e3c",
       "parent_id": "node-79353b8dc3b9d35c",
       "level": 3,
-      "title": "6.1. Government’s motive behind Attlee’s statement",
+      "title": "6.1. Government's motive behind Attlee's statement",
       "order": 1,
       "book_id": "",
       "source_map": [
@@ -44296,7 +44296,7 @@
       "id": "node-5b5f886ee47429ca",
       "parent_id": "node-79353b8dc3b9d35c",
       "level": 3,
-      "title": "6.2. Reactions to Attlee’s statement",
+      "title": "6.2. Reactions to Attlee's statement",
       "order": 2,
       "book_id": "",
       "source_map": [
@@ -44566,7 +44566,7 @@
       "id": "node-9bd137047f9faae8",
       "parent_id": null,
       "level": 1,
-      "title": "11. Last Years’ UPSC Mains GS Questions",
+      "title": "11. Last Years' UPSC Mains GS Questions",
       "order": 230,
       "book_id": "",
       "source_map": [
@@ -44782,7 +44782,7 @@
       "id": "node-7c5d7a999954ab92",
       "parent_id": "node-ede115def3326222",
       "level": 3,
-      "title": "1.1.3. The Deccan Peasants’ Uprising (1875)",
+      "title": "1.1.3. The Deccan Peasants' Uprising (1875)",
       "order": 5,
       "book_id": "",
       "source_map": [
@@ -46238,33 +46238,6 @@
       "refinement_status": "PENDING"
     },
     {
-      "id": "node-b3f8195926170d89",
-      "parent_id": null,
-      "level": 1,
-      "title": "Recognition of the True Nature of British Rule",
-      "order": 245,
-      "book_id": "",
-      "source_map": [
-        {
-          "book_id": "79d0176ca08f35975720e177",
-          "sheet_start": 4,
-          "sheet_end": 4,
-          "printed_label": null,
-          "md_rel": "mppsc new nov\\runtime\\step2\\books\\79d0176ca08f35975720e177\\book.md"
-        }
-      ],
-      "status": "COVERED",
-      "source": "contents_block",
-      "kind": "SOURCE_DERIVED",
-      "source_books": [
-        {
-          "book_id": "79d0176ca08f35975720e177",
-          "title": "7.ModeratePhase1858-1905"
-        }
-      ],
-      "refinement_status": "PENDING"
-    },
-    {
       "id": "node-467a7d778ecb1be9",
       "parent_id": "topic-local-self-government",
       "level": 2,
@@ -46908,7 +46881,7 @@
       "id": "node-b0cfc2b15ba662b0",
       "parent_id": null,
       "level": 1,
-      "title": "O FULLLENGTH“FINAL ONE DAY\"UPSCPRELIMS TESTS",
+      "title": "O FULLLENGTH\"FINAL ONE DAY\"UPSCPRELIMS TESTS",
       "order": 276,
       "book_id": "",
       "source_map": [
