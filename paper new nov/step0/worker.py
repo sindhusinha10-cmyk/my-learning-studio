@@ -830,6 +830,39 @@ def _upsert_reconcile_job(storage, jobs, record, book, run_dir):
     return job
 
 
+def _record_step0_meta(target_dir, book_id, subject, md_path, source_sha256, source_path):
+    """Record step0_meta.json only after verified non-empty book.md and zero-dash check."""
+    md_file = Path(md_path)
+    if not md_file.is_file():
+        return False
+    try:
+        if md_file.stat().st_size <= 0:
+            return False
+        md_text = md_file.read_text(encoding='utf-8', errors='replace')
+    except OSError:
+        return False
+    if not md_text.strip():
+        return False
+    if '\u2013' in md_text or '\u2014' in md_text:
+        return False
+    subject_slug = str(subject or 'other').strip() or 'other'
+    src_str = str(source_path or '')
+    archive_name = Path(src_str).name if src_str else f'{book_id}.pdf'
+    archive_path = str(Path(r'E:\learning-studio-archive\done-pdfs') / subject_slug / archive_name)
+    meta = {
+        'book_id': book_id,
+        'subject': subject_slug,
+        'source_sha256': source_sha256,
+        'source_path': src_str,
+        'archive_path': archive_path,
+        'md_sha256': sha(md_file),
+        'zero_dash_verified': True,
+        'verified_at': now(),
+    }
+    atomic_json(Path(target_dir) / 'step0_meta.json', meta)
+    return True
+
+
 def reconcile_book_state(storage, book_id, job_id=None, md_path=None):
     """Record a COMPLETED book status only from verified existing evidence.
 
@@ -1099,6 +1132,16 @@ def reconcile_book_state(storage, book_id, job_id=None, md_path=None):
     _upsert_reconcile_job(storage, jobs, record, book, reconcile_run)
     records[book_id] = record
     _write_json_if_changed(storage / 'reconciliations.json', records)
+    rec_subject = (book.get('subject') if isinstance(book, dict) else None) or evidence_state.get('subject') or 'other'
+    rec_source_path = (book.get('path') if isinstance(book, dict) else None) or evidence_state.get('source_path') or ''
+    _record_step0_meta(
+        reconcile_run,
+        book_id,
+        rec_subject,
+        reconcile_run / 'book.md',
+        expected_source or '',
+        rec_source_path,
+    )
     return 'COMPLETED'
 
 
@@ -1255,6 +1298,14 @@ def execute(config, ocr_runner=None):
                     })
                     update_fields['ocr_pass'] = ocr_pass
                 update(**update_fields)
+                _record_step0_meta(
+                    run,
+                    book_id,
+                    config.get('subject') or 'other',
+                    md_dest,
+                    source_hash,
+                    source,
+                )
                 release_lease(storage, book_id, job_id)
                 _kill_injection_point('response')
                 return
@@ -1484,6 +1535,15 @@ def execute(config, ocr_runner=None):
                phase='Incomplete: inspect page errors and partial output' if errors else 'Markdown generated; review required',
                error='One or more pages remain unresolved; partial output preserved.' if errors else None,
                content_stored=bool(stored_path), content_conflict=conflict, finished_at=now())
+        if not errors:
+            _record_step0_meta(
+                run,
+                book_id,
+                config.get('subject') or 'other',
+                md,
+                source_hash,
+                source,
+            )
         release_lease(storage, book_id, job_id)
         _kill_injection_point('response')
     except Exception as e:

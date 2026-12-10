@@ -316,7 +316,7 @@ def _discover_work_subjects_books(root):
                 continue
             book_id = book_dir.name
             book_md = book_dir / 'book.md'
-            if not book_md.is_file():
+            if not book_md.is_file() or book_md.stat().st_size == 0:
                 continue
             pages_path = book_dir / 'pages.json'
             meta_path = book_dir / 'step0_meta.json'
@@ -324,12 +324,18 @@ def _discover_work_subjects_books(root):
             subject = subject_slug
             total_pages = None
             method = 'extracted'
+            source_sha256 = None
+            source_path = None
+            archive_path = None
             meta = _read_json(meta_path, None)
             if isinstance(meta, dict):
                 title = meta.get('title') or title
                 method = meta.get('method') or method
                 if meta.get('total_pages'):
                     total_pages = meta.get('total_pages')
+                source_sha256 = meta.get('source_sha256') or meta.get('sha256') or None
+                source_path = meta.get('source_path') or None
+                archive_path = meta.get('archive_path') or None
             if title == book_id:
                 try:
                     with book_md.open('r', encoding='utf-8') as handle:
@@ -357,6 +363,9 @@ def _discover_work_subjects_books(root):
                 'pages_done': pages_done,
                 'total_pages': total_pages,
                 'method': method,
+                'source_sha256': source_sha256,
+                'source_path': source_path,
+                'archive_path': archive_path,
                 'discovery': 'work_subjects',
                 'error': None,
             }
@@ -511,6 +520,28 @@ def load_book_md_index():
                 bucket['total'] += 1
                 bucket['linked_md'] += 1
         base['by_subject'] = by_subject
+        # Archived books with verified non-empty book.md + step0_meta.json must not
+        # remain flagged SOURCE_MISSING in non_completed.
+        if isinstance(base.get('non_completed'), list):
+            verified_ids = {
+                str(b.get('book_id')) for b in books
+                if isinstance(b, dict) and b.get('md_ready') and b.get('book_id')
+            }
+            verified_shas = {
+                str(b.get('source_sha256')).strip().lower() for b in books
+                if isinstance(b, dict) and b.get('md_ready') and b.get('source_sha256')
+            }
+            filtered_nc = []
+            for nc in base['non_completed']:
+                if not isinstance(nc, dict):
+                    continue
+                nc_id = str(nc.get('book_id') or '')
+                nc_sha = str(nc.get('source_sha256') or '').strip().lower()
+                if (nc_id and nc_id in verified_ids) or (nc_sha and nc_sha in verified_shas):
+                    continue
+                filtered_nc.append(nc)
+            base['non_completed'] = filtered_nc
+            base['non_completed_count'] = len(filtered_nc)
     # Attach book.md evidence that exists on this host but is missing from the
     # saved index, so Step 0 never reports a built book as unbuilt.
     base, repaired = _apply_runtime_runs(base)
@@ -537,5 +568,25 @@ def get_book_md(book_id):
             return entry
     for entry in index.get('non_completed', []):
         if isinstance(entry, dict) and entry.get('book_id') == book_id:
+            return entry
+    return None
+
+
+def find_book_by_source_sha256(subject, sha256):
+    """Return the completed book entry matching subject and source_sha256, or None."""
+    if not isinstance(sha256, str) or not sha256.strip():
+        return None
+    target_sha = sha256.strip().lower()
+    target_subject = subject.strip().lower() if isinstance(subject, str) and subject.strip() else None
+    index = load_book_md_index()
+    for entry in index.get('books', []):
+        if not isinstance(entry, dict):
+            continue
+        if target_subject is not None:
+            entry_subject = str(entry.get('subject') or '').strip().lower()
+            if entry_subject != target_subject:
+                continue
+        entry_sha = str(entry.get('source_sha256') or '').strip().lower()
+        if entry_sha and entry_sha == target_sha:
             return entry
     return None

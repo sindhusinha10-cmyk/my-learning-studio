@@ -19,6 +19,7 @@ Only ASCII hyphens are used in this file; no en dash (U+2013) or em dash
 """
 
 import hashlib
+import json
 import os
 import re
 import tempfile
@@ -364,6 +365,41 @@ def _looks_like_pdf(path):
     return PDF_MAGIC in head
 
 
+def _find_verified_work_book(root_real, subject, digest):
+    """Return (book_id, book_md_path, meta) if a verified work/subjects entry matches digest."""
+    if not subject or not digest:
+        return None
+    books_dir = root_real / 'work' / 'subjects' / subject / 'books'
+    if not books_dir.is_dir():
+        return None
+    target_sha = str(digest).strip().lower()
+    for book_dir in sorted(books_dir.iterdir()):
+        if not book_dir.is_dir():
+            continue
+        meta_path = book_dir / 'step0_meta.json'
+        book_md = book_dir / 'book.md'
+        if not meta_path.is_file() or not book_md.is_file():
+            continue
+        try:
+            meta = json.loads(meta_path.read_text(encoding='utf-8'))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(meta, dict):
+            continue
+        if str(meta.get('source_sha256') or '').strip().lower() != target_sha:
+            continue
+        try:
+            if book_md.stat().st_size <= 0:
+                continue
+            if not book_md.read_text(encoding='utf-8', errors='replace').strip():
+                continue
+            book_md_real = _ensure_within(root_real, book_md)
+        except (OSError, ValueError):
+            continue
+        return book_dir.name, book_md_real, meta
+    return None
+
+
 def save_stream(stream, filename, subject, project_root, max_bytes=None, allow_custom_subject=False):
     """Stream an uploaded PDF into sources/pdfs/<subject> and hash it.
 
@@ -410,6 +446,21 @@ def save_stream(stream, filename, subject, project_root, max_bytes=None, allow_c
         if not _looks_like_pdf(temp_path):
             return _fail('stream is not a PDF: no %PDF- header in the first 1024 bytes')
         digest = sha256_file(temp_path)
+        existing = _find_verified_work_book(root_real, chosen, digest)
+        if existing is not None:
+            book_id, book_md_real, _meta = existing
+            return {
+                'ok': True,
+                'reused': True,
+                'book_id': book_id,
+                'path': str(book_md_real),
+                'relative_path': book_md_real.relative_to(root_real).as_posix(),
+                'bytes': total,
+                'sha256': digest,
+                'subject': chosen,
+                'filename': name,
+                'kind': 'pdf',
+            }
         dest = _unique_destination(dest_dir, name, digest)
         dest_real = _ensure_within(root_real, dest)
         os.replace(temp_path, dest_real)
@@ -478,6 +529,20 @@ def ingest_text(text, title, subject, project_root, allow_custom_subject=False):
     dest_dir = root_real.joinpath(*(NOTES_ROOT + (chosen,)))
     data = clean.encode('utf-8')
     digest = hashlib.sha256(data).hexdigest()
+    existing = _find_verified_work_book(root_real, chosen, digest)
+    if existing is not None:
+        book_id, book_md_real, _meta = existing
+        return {
+            'ok': True,
+            'reused': True,
+            'book_id': book_id,
+            'path': str(book_md_real),
+            'relative_path': book_md_real.relative_to(root_real).as_posix(),
+            'bytes': len(data),
+            'sha256': digest,
+            'subject': chosen,
+            'kind': 'text',
+        }
     try:
         dest_dir.mkdir(parents=True, exist_ok=True)
         dest = _unique_destination(dest_dir, name, digest)
