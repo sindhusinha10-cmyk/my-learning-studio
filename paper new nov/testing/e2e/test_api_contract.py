@@ -24,7 +24,7 @@ except ModuleNotFoundError:  # allure reporting is optional; the tests must stil
     allure = _AllureStandIn()
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 STEP0_DIR = ROOT / "step0"
 for p in (ROOT, STEP0_DIR):
     if str(p) not in sys.path:
@@ -72,7 +72,7 @@ def test_tc06_step1_and_step2_checklists_defined():
     from step1.service import C1_CRITERIA
     from step2.service import C2_CRITERIA
 
-    assert len(C1_CRITERIA) == 12
+    assert len(C1_CRITERIA) == 13
     assert len(C2_CRITERIA) == 12
 
 
@@ -97,6 +97,51 @@ def test_tc03_live_get_endpoints_positive():
     ):
         with urllib.request.urlopen(f"{base}{path}", timeout=5) as r:
             assert r.status == 200
+
+
+@allure.feature("API Contract - Priority 1 Route Ordering")
+@allure.story("TC-03b Regression: the 5 Priority-1 GET routes return expected payload shapes")
+@pytest.mark.skipif(not _live_server_up(), reason="Live server on 127.0.0.1:8089 is not running")
+def test_tc03b_priority_one_get_route_shapes():
+    base = "http://127.0.0.1:8089"
+
+    def get_json(path):
+        with urllib.request.urlopen(f"{base}{path}", timeout=5) as r:
+            assert r.status == 200
+            return json.loads(r.read().decode("utf-8"))
+
+    # 1. /api/step0/book-index -> object with chapters list
+    book_index = get_json("/api/step0/book-index")
+    assert isinstance(book_index, dict)
+    assert "chapters" in book_index
+    assert isinstance(book_index["chapters"], list)
+
+    # 2. /api/step2/proposals?book_id=... -> {book_id, proposals}
+    proposals = get_json("/api/step2/proposals?book_id=modern")
+    assert isinstance(proposals, dict)
+    assert proposals.get("book_id") == "modern"
+    assert "proposals" in proposals
+    assert isinstance(proposals["proposals"], list)
+
+    # 3. /api/step3/chapter?name=... -> {name, bytes, html} (404 when no chapter exists is acceptable)
+    try:
+        chapter = get_json("/api/step3/chapter?name=nonexistent.html")
+    except urllib.error.HTTPError as exc:
+        assert exc.code == 404
+    else:
+        assert isinstance(chapter, dict)
+        assert "name" in chapter
+        assert "bytes" in chapter
+        assert "html" in chapter
+
+    # 4. /api/step4/visual-options -> object with topics or topic+options
+    visual = get_json("/api/step4/visual-options")
+    assert isinstance(visual, dict)
+    assert ("topics" in visual) or ("topic" in visual and "options" in visual)
+
+    # 5. /api/step4/image-prompts?subject=... -> object (state)
+    prompts = get_json("/api/step4/image-prompts?subject=modern")
+    assert isinstance(prompts, dict)
 
 
 @allure.feature("Security - CSRF & Input Validation")

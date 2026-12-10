@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen, FileText, Layers, PenTool, BookCheck, ShieldCheck, Home,
   Settings, Cpu, Lock, Unlock, RefreshCw, Sun, Moon, FileCheck2, ChevronRight, Eye,
+  GitBranch,
 } from 'lucide-react';
 import HomeView from './views/HomeView.jsx';
 import Step0View from './views/Step0View.jsx';
@@ -11,6 +12,7 @@ import Step2View from './views/Step2View.jsx';
 import Step3View from './views/Step3View.jsx';
 import Step4View from './views/Step4View.jsx';
 import Step5View from './views/Step5View.jsx';
+import LineageView from './views/LineageView.jsx';
 import SettingsDrawer from './components/SettingsDrawer.jsx';
 import PipelineProgressionBar from './components/PipelineProgressionBar.jsx';
 import ActivityConsole from './components/ActivityConsole.jsx';
@@ -27,6 +29,7 @@ const TABS = [
   { id: 'step3', label: 'Step 3: Teach & Check', icon: PenTool },
   { id: 'step4', label: 'Step 4: Book & Proof', icon: BookCheck },
   { id: 'step5', label: 'Step 5: Release Gate', icon: ShieldCheck },
+  { id: 'lineage', label: 'Lineage View', icon: GitBranch },
 ];
 
 const SUBJECT_KEY = 'mppsc_selected_subject';
@@ -271,6 +274,7 @@ export default function App() {
     step3: Step3View,
     step4: Step4View,
     step5: Step5View,
+    lineage: LineageView,
   }[activeTab] || Step0View;
 
   const gate = selectedSubject ? gateForStep(selectedSteps, activeTab) : null;

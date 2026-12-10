@@ -24,16 +24,20 @@ async function readJsonSafe(filePath: string): Promise<any | null> {
   }
 }
 
-export async function GET(request: NextRequest, { params }: { params: { subject: string } }) {
-  const subject =
-    (params.subject || request.nextUrl.searchParams.get('subject') || '').trim();
-  if (!subject) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ subject: string }> },
+) {
+  const { subject } = await params;
+  const subjectValue =
+    (subject || request.nextUrl.searchParams.get('subject') || '').trim();
+  if (!subjectValue) {
     return NextResponse.json(
       { ok: false, error: 'subject is required' },
       { status: 400 },
     );
   }
-  const slug = String(subject)
+  const slug = String(subjectValue)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');

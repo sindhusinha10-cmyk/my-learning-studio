@@ -22,7 +22,7 @@ except ModuleNotFoundError:  # allure reporting is optional; the tests must stil
     allure = _AllureStandIn()
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _live_server_up(base: str = "http://127.0.0.1:8089") -> bool:

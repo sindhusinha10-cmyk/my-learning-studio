@@ -33,7 +33,7 @@ def seed_subject_evidence(root):
     """Amendment 001: Steps 0 to 4 need per subject PASSED validation and testing reports."""
     import sys as _sys
     from pathlib import Path as _Path
-    step0 = _Path(__file__).resolve().parent.parent / 'step0'
+    step0 = _Path(__file__).resolve().parents[2] / 'step0'
     if str(step0) not in _sys.path:
         _sys.path.insert(0, str(step0))
     from subject_reports import write_report
@@ -47,7 +47,7 @@ def seed_subject_evidence(root):
                 'checks': [{'name': 'fixture evidence', 'ok': True}],
             })
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 for p in (str(ROOT), str(ROOT / "step0")):
     if p not in sys.path:
         sys.path.insert(0, p)

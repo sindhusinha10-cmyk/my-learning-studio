@@ -15,7 +15,8 @@ async function fetchSubjects(): Promise<Subject[]> {
   try {
     const res = await fetch('/api/subjects', { cache: 'no-store' });
     if (!res.ok) return [];
-    return await res.json();
+    const data = await res.json();
+    return Array.isArray(data) ? data : (data.subjects || []);
   } catch {
     return [];
   }
@@ -23,9 +24,11 @@ async function fetchSubjects(): Promise<Subject[]> {
 
 async function fetchSubjectChaptersApi(slug: string): Promise<Chapter[]> {
   try {
-    const res = await fetch(`/api/subjects/${slug}/chapters`, { cache: 'no-store' });
+    const apiSlug = slug === 'history' ? 'modern-history' : slug;
+    const res = await fetch(`/api/subjects/${apiSlug}/chapters`, { cache: 'no-store' });
     if (!res.ok) return [];
-    return await res.json();
+    const data = await res.json();
+    return Array.isArray(data) ? data : (data.chapters || []);
   } catch {
     return [];
   }
@@ -109,6 +112,7 @@ export default function Home() {
   const [gateRejectReason, setGateRejectReason] = useState<string>('');
   const [gateLoading, setGateLoading] = useState<boolean>(false);
   const [gateBanner, setGateBanner] = useState<{ type: string; text: string } | null>(null);
+  const [intakeChanges, setIntakeChanges] = useState<Record<string, boolean>>({});
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [chapters, setChapters] = useState<Chapter[]>([]);
@@ -163,7 +167,8 @@ export default function Home() {
       const loadedSubjects = await fetchSubjects();
       if (loadedSubjects.length > 0) {
         setSubjects(loadedSubjects);
-        if (!loadedSubjects.some((s) => s.slug === activeSubject)) {
+        const apiSlug = activeSubject === 'history' ? 'modern-history' : activeSubject;
+        if (!loadedSubjects.some((s) => s.slug === apiSlug)) {
           setActiveSubject(loadedSubjects[0].slug);
         }
       }
@@ -456,7 +461,7 @@ export default function Home() {
                 },
               ],
             }}
-            onChange={() => {}}
+            onChange={(pipeline) => setIntakeChanges((prev) => ({ ...prev, [pipeline.id]: true }))}
           />
         </div>
 

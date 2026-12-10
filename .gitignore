@@ -35,7 +35,7 @@ work/mailboxes/deepai-avd/listener.pid
 work/mailboxes/deepai-avd/NEW-MAIL
 
 # Local embedded Python runtime
-mppsc new nov/Python/
+paper new nov/Python/
 
 # Stray root temp artifacts (agent scratch files, not authored content)
 _tmp_*
