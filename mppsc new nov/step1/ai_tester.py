@@ -385,14 +385,29 @@ def run(root: str, subjects: List[str]) -> Dict[str, Any]:
     """Run the tester across subjects and write one report."""
     self_check = verify_questions()
     per_subject = [test_subject(root, s) for s in subjects]
+    from coverage_completeness import run_coverage_completeness
+    from step2_link_integrity import run_link_integrity
+    from story_readiness import run_story_readiness
+    deep = {
+        "coverage_completeness": run_coverage_completeness(root, subjects),
+        "step2_link_integrity": run_link_integrity(root, subjects),
+        "story_readiness": run_story_readiness(root, subjects),
+    }
     return {
         "schema": SCHEMA,
         "tester_self_check": self_check,
         "subjects": per_subject,
+        "deep_checks": deep,
         "summary": {
             "subjects": len(per_subject),
             "questions": len(QUESTIONS),
             "total_failed": sum(s["failed"] for s in per_subject),
+            "coverage_all_ok": deep["coverage_completeness"]["all_ok"],
+            "step1_links_sound": deep["step2_link_integrity"]["step1_links_sound"],
+            "step2_record": [
+                {"subject": s["subject"], "verdict": s["verdict"]}
+                for s in deep["step2_link_integrity"]["subjects"]
+            ],
         },
     }
 
@@ -418,3 +433,17 @@ if __name__ == "__main__":
         print("=" * 16, s["subject"], "score", s["score_pct"])
         for v in s["verdicts"]:
             print("  %s %-24s %s" % (v["id"], v["kind"], "PASS" if v["ok"] else "FAIL"))
+    print("=" * 16, "deep checks")
+    print("  summary", json.dumps(rep["summary"], sort_keys=True))
+    for cov in rep["deep_checks"]["coverage_completeness"]["subjects"]:
+        print("  %-16s covered %s/%s (%s%%) books %s how %s" % (
+            cov["subject"], cov["covered"], cov["total_units"], cov["covered_pct"],
+            cov["books_touched"], json.dumps(cov["how_covered"], sort_keys=True)))
+    for ev in rep["deep_checks"]["step2_link_integrity"]["step1_link_evidence"]:
+        print("  %-16s links sound %s median word match %s%% min %s%%" % (
+            ev["subject"], ev["links_are_sound"], ev["text_match_pct_median"],
+            ev["text_match_pct_min"]))
+    for st in rep["deep_checks"]["story_readiness"]["subjects"]:
+        print("  %-16s segments %s real %s actual_story %s unplaced %s" % (
+            st["subject"], st["total_segments"], st["real_segments"],
+            st["actual_story_segments"], st["unplaced_units"]))

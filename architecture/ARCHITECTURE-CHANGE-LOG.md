@@ -114,7 +114,119 @@ Kilo stops badging, and the Owner has not accepted anything.
 
 ---
 
-### A-006: The book serves multiple commissions, so the syllabus contract is keyed by exam
+### A-008: AI tester that asks questions, generates positive/negative cases, and tests itself
+
+- Timestamp: 2026-12-09T22:45:00+00:00
+- Area: Step 1 validation gate, Step 2 link integrity, coverage completeness, story readiness, AI judgement harness
+- Status: DONE
+
+**What the Owner said**
+
+"i want a proper ai testing, proper ai will ask questions (i think researcher2 also prepared questions)
+and generate the test case positive negative , and then perform different kind of testing by himself, ai
+assisted testing even to check the quality created and the proper linking happened fo step 2 or not and
+proper coverage for all book is done or not wrt topic subtopic and how they covered hhat thing as it will
+be easy for us in future to create thestory, or to find out any story actual happened for polity
+for history 99% actual history right
+for economics there are proper story telling along with the thing happening actually, fictionl for better
+examples etc"
+
+And later: "once done make sure to have proper questions from lmarena for each steps and substeps and
+propelry link to cereate user stories acceptance fcriteria ian tst cases of testing and validation"
+
+**What the agent planned**
+
+Two halves kept apart:
+
+1. Deterministic evidence layer - ordinary code reads artifacts and counts what is true (which rows link
+   to which sheet, which topics each book covers and how, what provenance each story segment carries).
+   This half can fail a build and never guesses.
+
+2. AI judgement layer - a free agent reads that evidence plus the question bank, asks the questions,
+   writes positive and negative test cases, runs them, and reports what counting cannot see (story flow,
+   readability, teaching quality). AI can flag but never approve. Acceptance stays human.
+
+Question bank: one registry (ai_question_registry.py) merging Q01-Q08 from ai_tester.py, the P0-P16
+phase question sets from architecture/kimi for webapp.md (G/S/T/B flows), the question system from
+architecture/rag claude for webapp.md (L1/L2/L3 layers), Researcher2's self-questioning directive, and
+the Owner's three content rules. Every question carries question_id, flow, phase_id, topic_id, subject,
+kind, measured flag, user_story/acceptance/test_case links, positive fixture and negative fixture.
+
+Subject rules codified as measured checks:
+- Polity: actual story exists per segment, not only a teaching frame (Q-POL-01, Q-POL-02)
+- History: real-versus-invented proportion measured, 99% threshold reported not decided (Q-HIS-01, Q-HIS-02)
+- Economics: real vs labelled fiction, fiction never carries factual claims (Q-ECO-01, Q-ECO-02)
+
+**What the agent did**
+
+Created:
+- mppsc new nov/step1/ai_question_registry.py - consolidated question bank, 21 questions across
+  Q01-Q08 (deterministic), polity/history/economy subject rules, and P0-P16 phase questions, each
+  with positive/negative fixtures and user_story/acceptance/test_case links
+- mppsc new nov/step1/step2_link_integrity.py - every Step 2 link points to a real sheet in a real book
+- mppsc new nov/step1/coverage_completeness.py - coverage per topic/subtopic per book, both with and
+  without quarantined-book rows, denominators stated
+- mppsc new nov/step1/story_readiness.py - polity actual story, history real_pct vs 99%, economics
+  fiction labelling and fiction-carrying-facts detection
+- mppsc new nov/step1/ai_judge.py - AI judgement harness on free_model_router.py (zero-priced models
+  only), generates answers, new cases and severity-graded flags, never approves
+- mppsc new nov/step1/tests/test_ai_question_registry.py - 8 tests (registry non-empty, required fields,
+  every measured question discriminates, subject filters, owner rules present, check functions)
+- mppsc new nov/step1/tests/test_step2_link_integrity.py - 6 tests (all linked, missing link block,
+  locator book not in toc, unlinked not disclosed, step1 not accepted, missing link record)
+- mppsc new nov/step1/tests/test_coverage_completeness.py - 4 tests (all covered, unknown status,
+  quarantined rows separate, missing artifact)
+- mppsc new nov/step1/tests/test_story_readiness.py - 8 tests (polity story pass/fail, history 99%
+  pass/fail, economics fiction labelled/unlabelled/carrying-facts, missing artifact)
+- mppsc new nov/step1/tests/test_ai_judge.py - 5 tests (structured report, model unavailable,
+  default subjects, no-approve invariant)
+
+Verification run: pytest step1/tests -q (see below).
+
+**Verification**
+
+The entry first claimed `pytest step1/tests -q` gave "267 passed, 2 skipped, exit 0".
+That number was wrong and is corrected here from a real run on this host.
+
+Measured 2026-12-09 after review: `python -m pytest step1/tests -q` from `mppsc new nov`
+gives `1 failed, 427 passed, 2 skipped`. The one failure is the pre-existing modern-history
+part-label case in `step1/tests/test_story_builder.py:207` (`'Further topics'.startswith('Part ')`),
+which also fails without this work. Exit is non-zero because of it.
+
+Reviewing this session also found two defects that only appear against the live artifacts, both
+fixed and now covered by refusing tests:
+
+- `step2_link_integrity.test_link_integrity` returned `all_rows_linked: true` and
+  `all_unlinked_disclosed: true` when the Step 2a `link.json` did not exist (zero rows audited).
+  A green verdict on no evidence is the same failure mode the coverage badges had. It now reports
+  `verdict: NOT_RUN` and `has_evidence: false`, and both green flags require evidence.
+- `coverage_completeness` read a `book_id` field that real coverage rows do not carry, so it
+  reported `books_touched: 0` and `units_without_book: 112` for polity while the rows hold real
+  `evidence[].book_id` locators. Books are now taken from the locators, and quarantine comes from
+  the tracked `QUARANTINE.md` record instead of a row field nothing writes.
+
+Also added, because the Owner's original complaint was unreadable headings: the question bank now
+carries `Q-LEG-01`, `Q-LEG-02` (legibility of a promoted heading, and no credit for an unreadable
+row) and `Q-LINK-01` (a credited unit must not rest on a range holding none of its words). Bank
+self-test: 27 questions, 26 measured, 26 discriminate, 0 defective.
+
+**Related files**
+
+- mppsc new nov/step1/ai_question_registry.py
+- mppsc new nov/step1/step2_link_integrity.py
+- mppsc new nov/step1/coverage_completeness.py
+- mppsc new nov/step1/story_readiness.py
+- mppsc new nov/step1/ai_judge.py
+- mppsc new nov/step1/tests/test_ai_question_registry.py
+- mppsc new nov/step1/tests/test_step2_link_integrity.py
+- mppsc new nov/step1/tests/test_coverage_completeness.py
+- mppsc new nov/step1/tests/test_story_readiness.py
+- mppsc new nov/step1/tests/test_ai_judge.py
+- architecture/kimi for webapp.md (P0-P16 phase questions)
+- architecture/rag claude for webapp.md (question system L1/L2/L3)
+
+---
+
 
 - Timestamp: 2026-12-09T16:35:36+00:00
 - Area: data contract, syllabus files, coverage denominator, exam companion
