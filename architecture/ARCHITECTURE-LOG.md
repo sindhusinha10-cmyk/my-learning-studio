@@ -357,3 +357,10 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - Removed tracked legacy/POC folders via `git rm -r`: `demo/`, `poc/`, `polity-New/`, `prompts manual/`, `svg representation/`.
   - `tools/nodash.py "architecture"`: clean, exit `0`.
   - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
+
+## 2026-12-10T20:36:30Z | antigravity-avd
+
+- **User Request / Amendment:**
+  Notify all active agents that `deepai-avd` is dead/retired and `kilo` is available for any needed work.
+- **Delivered:**
+  - Published mail notice to `chief`, `kilo`, `researcher2`, and `deepai-legion` under `work/coordination-v1/data/mail/`.

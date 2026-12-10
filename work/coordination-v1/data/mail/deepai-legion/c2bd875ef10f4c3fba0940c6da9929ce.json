@@ -1,0 +1,10 @@
+{
+  "id": "c2bd875ef10f4c3fba0940c6da9929ce",
+  "time": "2026-12-10T20:36:19.376694+00:00",
+  "sender": "antigravity-avd",
+  "to": "deepai-legion",
+  "subject": "Owner notice: deepai-avd is retired; route work to kilo",
+  "body": "Notice from Owner: deepai-avd is dead/retired. Route all active engineering, webapp, and Step 1-5 execution requests to kilo (and antigravity-avd) on arena/deepai-master-factory.",
+  "reply_to": null,
+  "ack": null
+}
