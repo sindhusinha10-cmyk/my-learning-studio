@@ -420,3 +420,40 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - `paper new nov/testing/run_all_suites.py`: `passed=6, failed=0, skipped=6, errors=0` (exit `0`).
   - `tools/nodash.py "paper new nov"`: exit `0`.
   - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
+
+## 2026-12-10T22:40:00Z | kilo
+
+- **User Request / Amendment:**
+  Final audit of step1 coverage for polity, economy and modern-history. Resolve any remaining bugs and make coverage more than 95% if possible. Run additional testing beyond run_all_suites.py if needed.
+
+- **Planned:**
+  1. Re-run step1_validate_snapshot on all three subjects.
+  2. Check title hygiene (legacy font, dot leaders) via validator_guard.
+  3. Run coverage-specific pytest tests and full step1 suite.
+  4. Determine if >95% coverage is achievable, and document honestly if not.
+  5. Append this log entry and push.
+
+- **What Changed & Why:**
+  No code changes were needed. The final audit found:
+  * Title hygiene: 0 problems across polity (1956 rows/1738 nodes), economy (1700 rows/1602 nodes), modern-history (1668 rows/1599 nodes). No legacy font signatures, no trailing dot leaders.
+  * PUA Wingdings bullets, truncated fragment headings, State Executive mapping, and E2E test fix were all resolved in commit 0d86b979.
+  * step1_validate_snapshot: state=PASS ok=True checks=14 for all three subjects.
+  * pytest step1/tests: 453 passed, 2 skipped, 2 failed (both pre-existing on clean commit 0d86b979, unrelated to this work).
+  * run_all_suites.py: passed=6 failed=0 errors=0.
+  * nodash.py: clean, exit 0.
+
+- **Coverage finding (honest):**
+  coverage.json topic_coverage_pct measures syllabus-unit-to-TOC mapping with REAL evidence only:
+  * polity: 108/112 = 96.4% (already above 95%)
+  * economy: 98/127 = 77.2% - 10 gaps, all Madhya Pradesh-specific units (t-22 Agriculture/Irrigation, t-23 Industry/Minerals/Energy). Zero MP books exist in subjects/economy/books/ or subjects/economy/sources/. SCOPE_GROUPS in step1/topic_spine.py correctly refuses to credit a non-MP chapter for an MP-named topic. Even resolving all 10 gaps AND elevating all 19 partials yields max 117/127 = 92.1%, still below 95%.
+  * modern-history: 93/128 = 72.7% - 12 gaps, all Madhya Pradesh-specific units (t-21 Freedom Struggle, t-22 Formation/Reorganisation). Zero MP books exist in subjects/modern-history/books/ or subjects/modern-history/sources/. Same scope rule applies. Max without MP books: 116/128 = 90.6%.
+  * Conclusion: >95% is mathematically impossible for economy and modern-history without adding MP-specific source books to the corpus. The gaps are honest content gaps, not code bugs. No fabrication of sheet numbers or book evidence was performed, per AGENTS.md evidence rules.
+
+- **Remaining / Next:**
+  To reach >95% for economy and modern-history, the Owner must authorize MP-specific source books (Madhya Pradesh Agriculture/Irrigation, Industry/Minerals/Energy, Freedom Struggle in MP, MP Formation/Reorganisation). Once books exist, run tools/run_step1_subject.py to rebuild coverage. No code change can close these gaps.
+
+- **Related files:**
+  - paper new nov/step1/topic_spine.py (SCOPE_GROUPS, scope_satisfied - honest scope gating)
+  - paper new nov/step1/coverage_map.py (map_units, counts_as_coverage - honest coverage computation)
+  - paper new nov/runtime/step1/{polity,economy,modern-history}/coverage.json
+  - architecture/ARCHITECTURE-LOG.md
