@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/toc.json"
+    }
+  },
+  "book_id": "7f761f46942d588a4e3b4803",
+  "extraction": {
+    "md_path": "",
+    "md_sha256": "",
+    "pages_done": 0,
+    "status": "NOT_EXTRACTED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/ancient-history/books/7f761f46942d588a4e3b4803",
+    "subject_reports": "subjects/ancient-history/reports",
+    "subject_sources": "subjects/ancient-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 0,
+    "present": false,
+    "relative_path": ""
+  },
+  "status": "SOURCE_MISSING",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "ancient-history",
+  "subject_label": "Ancient History",
+  "title": "7f761f46942d588a4e3b4803"
+}

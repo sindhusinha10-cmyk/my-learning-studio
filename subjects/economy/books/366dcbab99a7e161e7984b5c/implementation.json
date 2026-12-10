@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "366dcbab99a7e161e7984b5c",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/366dcbab99a7e161e7984b5c.md",
+    "md_sha256": "b5c13c8bda1e5956cead69e9756819e81cadbf65dc10a16786f7f0a2d06eeb84",
+    "pages_done": 9,
+    "status": "COMPLETED",
+    "total_pages": 9
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/366dcbab99a7e161e7984b5c",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 838044,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/26 Banking and Financial Sector Money.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "26 Banking and Financial Sector Money"
+}

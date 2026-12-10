@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "1307f2201fea6637d62961de",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/1307f2201fea6637d62961de.md",
+    "md_sha256": "2850cf0bf05556f16c66b236c41dfcfddb1f0dc2f7289287a05e329a12bd846b",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/1307f2201fea6637d62961de",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 4462951,
+    "present": true,
+    "relative_path": "polity/resource/JN Pandey - constitution (JN Pandey) (Z-Library).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 84,
+    "toc_rows": 151
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "JN Pandey - constitution (JN Pandey) (Z-Library)"
+}

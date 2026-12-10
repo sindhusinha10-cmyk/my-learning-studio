@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "bdb48a89da9fe529885ac47e",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/bdb48a89da9fe529885ac47e.md",
+    "md_sha256": "c2da52e8fd9ccf5866b3accdc5da77a9f5e63a6d0b022b052f9923d2b5528122",
+    "pages_done": 13,
+    "status": "COMPLETED",
+    "total_pages": 13
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/bdb48a89da9fe529885ac47e",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2174294,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/Human Development (1).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Human Development (1)"
+}

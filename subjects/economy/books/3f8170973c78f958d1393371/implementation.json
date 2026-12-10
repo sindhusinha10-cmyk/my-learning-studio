@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "3f8170973c78f958d1393371",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/3f8170973c78f958d1393371.md",
+    "md_sha256": "7975996e63c5fe48aaf8f9ca7e65f77fc753f55933524a2c3fe103cd0b8de22a",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/3f8170973c78f958d1393371",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 7474027,
+    "present": true,
+    "relative_path": "economy/resource/Economics_NCERT_Class_X__Economics_Understanding_Economic_Development_with_anno.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Economics_NCERT_Class_X__Economics_Understanding_Economic_Development_with_anno"
+}

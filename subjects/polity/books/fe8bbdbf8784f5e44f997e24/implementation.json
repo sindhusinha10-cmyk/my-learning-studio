@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "fe8bbdbf8784f5e44f997e24",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/fe8bbdbf8784f5e44f997e24.md",
+    "md_sha256": "83a44b31d024967e3fc3da8996e80f8ff7f4e07217a7dc43e8f125a736f30fcf",
+    "pages_done": 61,
+    "status": "COMPLETED",
+    "total_pages": 61
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/fe8bbdbf8784f5e44f997e24",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1257819,
+    "present": true,
+    "relative_path": "polity/resource/A Complete Solution to Important Judgements and Their Significance for upsc civil services examination (Only IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 143,
+    "toc_rows": 145
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "A Complete Solution to Important Judgements and Their Significance for upsc civil services examination (Only IAS) (z-library.sk, 1lib.sk, z-lib.sk)"
+}

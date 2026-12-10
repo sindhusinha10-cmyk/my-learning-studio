@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "43ac15cb41fbe0322f2f293e",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/43ac15cb41fbe0322f2f293e.md",
+    "md_sha256": "298c51a4bd9a09f6ff1179e13a277b4b1796045fdd2fd1317e5b058de93c386f",
+    "pages_done": 10,
+    "status": "COMPLETED",
+    "total_pages": 10
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/43ac15cb41fbe0322f2f293e",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1554817,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/53 Measurement of National Income.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "53 Measurement of National Income"
+}

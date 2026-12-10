@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/medieval-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/medieval-history/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/medieval-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/medieval-history/toc.json"
+    }
+  },
+  "book_id": "41236b0b113c9763dec637d9",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/41236b0b113c9763dec637d9.md",
+    "md_sha256": "cc5fa235c2f1ddfbd3d1089268c648d14cb365f4d9512dc84d7f01f17657f544",
+    "pages_done": 37,
+    "status": "COMPLETED",
+    "total_pages": 37
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/medieval-history/books/41236b0b113c9763dec637d9",
+    "subject_reports": "subjects/medieval-history/reports",
+    "subject_sources": "subjects/medieval-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 783968,
+    "present": true,
+    "relative_path": "history/resource/medieval/Medieval_History_Ch20.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "medieval-history",
+  "subject_label": "Medieval History",
+  "title": "Medieval_History_Ch20"
+}

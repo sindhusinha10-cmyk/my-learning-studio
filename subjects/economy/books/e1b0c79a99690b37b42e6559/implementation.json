@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "e1b0c79a99690b37b42e6559",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/e1b0c79a99690b37b42e6559.md",
+    "md_sha256": "53502adb0df8ead82ecf9e70fcfd1fc36418a635eb2b57c25df92d4dd4f39838",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/e1b0c79a99690b37b42e6559",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 3046187,
+    "present": true,
+    "relative_path": "economy/studyiq upsc economics crux/Budget-and-Fiscal-Policy_1694077426.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Budget-and-Fiscal-Policy_1694077426"
+}

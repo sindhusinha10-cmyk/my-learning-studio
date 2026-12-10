@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "6e5a1938f61ed0b4173aa913",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/6e5a1938f61ed0b4173aa913.md",
+    "md_sha256": "74eaae33b17e4a865c3c5ad47a26aa4cf93494d30fff221f78c0467d2270cf8a",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/6e5a1938f61ed0b4173aa913",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 3768066,
+    "present": true,
+    "relative_path": "polity/resource/Indian Polity Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 31,
+    "toc_rows": 31
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "Indian Polity Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk)"
+}

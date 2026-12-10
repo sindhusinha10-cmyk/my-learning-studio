@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "3c51d789691bc5b54f01f1b4",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/3c51d789691bc5b54f01f1b4.md",
+    "md_sha256": "fef28aa99f855e18f3a13e3a66fbbb2f6b0f8a4bf7009a3f6b8a089fa49bebd6",
+    "pages_done": 29,
+    "status": "COMPLETED",
+    "total_pages": 29
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/3c51d789691bc5b54f01f1b4",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 839072,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/Self employment _ Skill development Programs.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Self employment _ Skill development Programs"
+}

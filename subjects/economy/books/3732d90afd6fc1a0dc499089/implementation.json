@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "3732d90afd6fc1a0dc499089",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/3732d90afd6fc1a0dc499089.md",
+    "md_sha256": "0f454b3d88f5f6c9f02688ff9be58047969471c5fcb935302225ceb18f51c108",
+    "pages_done": 20,
+    "status": "COMPLETED",
+    "total_pages": 20
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/3732d90afd6fc1a0dc499089",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1004411,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/Non-Banking Institutions.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Non-Banking Institutions"
+}

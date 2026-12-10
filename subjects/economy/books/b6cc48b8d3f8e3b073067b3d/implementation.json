@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "b6cc48b8d3f8e3b073067b3d",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/b6cc48b8d3f8e3b073067b3d.md",
+    "md_sha256": "0fe5fe07c62a2c6c1c7fd3404ec402d7f2f59f5c6d49e476acacf25b7de2a3d5",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/b6cc48b8d3f8e3b073067b3d",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 5474861,
+    "present": true,
+    "relative_path": "economy/resource/OnlyIAS - PRAHAAR - Economy.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "OnlyIAS - PRAHAAR - Economy"
+}

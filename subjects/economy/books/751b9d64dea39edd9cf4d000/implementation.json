@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "751b9d64dea39edd9cf4d000",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/751b9d64dea39edd9cf4d000.md",
+    "md_sha256": "234cc56a32e443cfe711555560e43b2b3deaa85d939807c4f65f5530ab4499de",
+    "pages_done": 19,
+    "status": "COMPLETED",
+    "total_pages": 19
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/751b9d64dea39edd9cf4d000",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 685390,
+    "present": true,
+    "relative_path": "economy/studyiq upsc economics crux/Money-Final_1694077237.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Money-Final_1694077237"
+}

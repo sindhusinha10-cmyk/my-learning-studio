@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/exam/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/exam/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/exam/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/exam/toc.json"
+    }
+  },
+  "book_id": "6f992a6d98db4c9a74d7452c",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/6f992a6d98db4c9a74d7452c.md",
+    "md_sha256": "f564a5c3d356b71c2819bb4ccd6fc2e631565e93e2f7382098062e138c41c897",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/exam/books/6f992a6d98db4c9a74d7452c",
+    "subject_reports": "subjects/exam/reports",
+    "subject_sources": "subjects/exam/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 19515082,
+    "present": true,
+    "relative_path": "history/resource/exam/Krishna_Reddy_Indian_History_Comprehensive.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "exam",
+  "subject_label": "Exam Preparation",
+  "title": "Krishna_Reddy_Indian_History_Comprehensive"
+}

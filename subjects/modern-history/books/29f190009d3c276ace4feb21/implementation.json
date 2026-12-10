@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/toc.json"
+    }
+  },
+  "book_id": "29f190009d3c276ace4feb21",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/29f190009d3c276ace4feb21.md",
+    "md_sha256": "636e7a35873309c01ef6d574ae2ba154a416634b17bcd1a93bffff6a38234235",
+    "pages_done": 8,
+    "status": "COMPLETED",
+    "total_pages": 8
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/modern-history/books/29f190009d3c276ace4feb21",
+    "subject_reports": "subjects/modern-history/reports",
+    "subject_sources": "subjects/modern-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 323139,
+    "present": true,
+    "relative_path": "history/resource/modern/13.reformers.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "modern-history",
+  "subject_label": "Modern History",
+  "title": "13.reformers"
+}

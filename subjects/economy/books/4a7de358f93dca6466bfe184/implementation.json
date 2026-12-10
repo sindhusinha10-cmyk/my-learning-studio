@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "4a7de358f93dca6466bfe184",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/4a7de358f93dca6466bfe184.md",
+    "md_sha256": "69d2d4567994917faf7398eb44cc1d4ac235b7b174a8b5f2a3b662b79763898c",
+    "pages_done": 8,
+    "status": "COMPLETED",
+    "total_pages": 8
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/4a7de358f93dca6466bfe184",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1476399,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/35 Bank Nationalisation.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "35 Bank Nationalisation"
+}

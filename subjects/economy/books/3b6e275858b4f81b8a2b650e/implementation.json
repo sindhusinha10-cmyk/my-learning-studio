@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "3b6e275858b4f81b8a2b650e",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/3b6e275858b4f81b8a2b650e.md",
+    "md_sha256": "f6b938a9529a7dd4bc75d0a4680daed6f3e53cbdac76579a5fc3c40160d47260",
+    "pages_done": 32,
+    "status": "COMPLETED",
+    "total_pages": 32
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/3b6e275858b4f81b8a2b650e",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2435724,
+    "present": true,
+    "relative_path": "economy/studyiq upsc economics crux/Growth-and-Development--FINAL-Final_1694077628.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Growth-and-Development--FINAL-Final_1694077628"
+}

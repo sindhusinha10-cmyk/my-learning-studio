@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/language/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/language/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/language/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/language/toc.json"
+    }
+  },
+  "book_id": "5c9d1e71efcd772cc00b7e7d",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/5c9d1e71efcd772cc00b7e7d.md",
+    "md_sha256": "69da70c81f7acc8e0d2325575c39b0b1ed136614331f24eaa3706cafd03f770f",
+    "pages_done": 137,
+    "status": "COMPLETED",
+    "total_pages": 137
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/language/books/5c9d1e71efcd772cc00b7e7d",
+    "subject_reports": "subjects/language/reports",
+    "subject_sources": "subjects/language/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1414265,
+    "present": true,
+    "relative_path": "language/english/resource/DISHA SSC ENGLISH .pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "language",
+  "subject_label": "Language",
+  "title": "DISHA SSC ENGLISH "
+}

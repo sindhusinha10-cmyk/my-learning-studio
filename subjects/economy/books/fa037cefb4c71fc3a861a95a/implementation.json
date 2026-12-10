@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "fa037cefb4c71fc3a861a95a",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/fa037cefb4c71fc3a861a95a.md",
+    "md_sha256": "a1924ee7ebbe56af130857a3d2a0de4604b9dda4284970e7ef11570d1797a95b",
+    "pages_done": 28,
+    "status": "COMPLETED",
+    "total_pages": 28
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/fa037cefb4c71fc3a861a95a",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 727335,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/Unemployment.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Unemployment"
+}

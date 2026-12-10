@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "52305784c24542e2fd8a5188",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/52305784c24542e2fd8a5188.md",
+    "md_sha256": "e6c3c527442db54abec39baf3650a5907e3a483e9f6554f0ad56f9bd879b9e75",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/52305784c24542e2fd8a5188",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 5020159,
+    "present": true,
+    "relative_path": "polity/resource/Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 3,
+    "toc_rows": 3
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk)"
+}

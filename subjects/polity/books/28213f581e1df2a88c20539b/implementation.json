@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "28213f581e1df2a88c20539b",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/28213f581e1df2a88c20539b.md",
+    "md_sha256": "c947832c1a3f9d6a2b909073a1a80d041d62314ca621f1184959c9dbe95532e1",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/28213f581e1df2a88c20539b",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 13543676,
+    "present": true,
+    "relative_path": "polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 6,
+    "toc_rows": 6
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk)"
+}

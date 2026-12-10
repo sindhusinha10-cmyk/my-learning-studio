@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "0bf975cc5434c81cb9ac6568",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/0bf975cc5434c81cb9ac6568.md",
+    "md_sha256": "61ae3fd41c23434eb8a81457edaf0938cd07adce43bde2c9d4ee3676f0fcc422",
+    "pages_done": 19,
+    "status": "COMPLETED",
+    "total_pages": 19
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/0bf975cc5434c81cb9ac6568",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 794074,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/NITI Aayog.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "NITI Aayog"
+}

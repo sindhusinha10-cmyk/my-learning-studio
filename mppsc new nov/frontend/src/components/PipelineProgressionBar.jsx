@@ -1,104 +1,100 @@
 import React from 'react';
-import { Check, Circle, Lock } from 'lucide-react';
+import { Check, Circle, Lock, AlertTriangle } from 'lucide-react';
+import { STEPS, REPORT_KINDS, gateForStep, subjectLabel } from '../lib/subjects.js';
 
-const STEP_LABELS = {
-  step0: 'Step 0',
-  step1: 'Step 1',
-  step2: 'Step 2',
-  step3: 'Step 3',
-  step4: 'Step 4',
-  step5: 'Step 5',
-};
+/**
+ * The Step 0 to 5 progression strip.
+ *
+ * It reads one subject's own step list, passed in from App.jsx as
+ * `subjects[selectedSubject].steps` (the per-subject gate from
+ * GET /api/pipeline/subject-status). It never builds a global aggregate: a step
+ * that another subject passed is not shown as passed here.
+ *
+ * A step is open only when the previous step of THIS subject is accepted and
+ * its three reports are PASSED. The Owner gates (Step 1 accept_toc and Step 5
+ * sign-off) are named as such and are never pressed from this bar.
+ */
 
-function Chip({ label, ok, status }) {
-  const color = ok ? 'var(--success)' : status === 'FAILED' ? 'var(--danger)' : 'var(--muted)';
-  return (
-    <span className="flex items-center gap-1" style={{ fontSize: 10, color }} title={label + ': ' + (status || 'NOT_RUN')}>
-      {ok ? <Check size={10} /> : <Circle size={10} />}
-      <span>{label}</span>
-    </span>
-  );
+function dot(tone) {
+  if (tone === 'passed') return { color: 'var(--success)', Icon: Check };
+  if (tone === 'failed') return { color: 'var(--danger)', Icon: AlertTriangle };
+  if (tone === 'locked') return { color: 'var(--muted)', Icon: Lock };
+  return { color: 'var(--muted)', Icon: Circle };
 }
 
-export default function PipelineProgressionBar({
-  subjects, selectedSlug, onSelectSubject, activeTab, onNavigate,
-}) {
-  const list = Array.isArray(subjects) ? subjects : [];
-  const current = list.find((s) => s.subject_slug === selectedSlug) || list[0];
-  if (!current) return null;
-  const gates = current.step_gates || {};
-  const steps = ['step0', 'step1', 'step2', 'step3', 'step4'];
+export default function PipelineProgressionBar({ steps, activeTab, onNavigate, subjectId, source }) {
+  const list = Array.isArray(steps) ? steps : [];
+  if (!subjectId || list.length === 0) {
+    return (
+      <section
+        aria-label="Pipeline progression"
+        className="flex items-center gap-3 flex-wrap px-6 py-2 border-b"
+        style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}
+      >
+        <span className="text-xs muted">Progression</span>
+        <span className="text-xs muted">
+          Pick a subject on Home to see its own Step 0 to 5 progression.
+        </span>
+      </section>
+    );
+  }
 
   return (
     <section
       aria-label="Pipeline progression"
-      className="flex items-center gap-3 flex-wrap px-6 py-2 border-b"
+      className="flex items-center gap-2 flex-wrap px-6 py-2 border-b"
       style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}
     >
       <span className="text-xs muted">Progression</span>
-      {list.length > 1 && (
-        <select
-          aria-label="Subject"
-          className="input"
-          style={{ fontSize: 12, padding: '4px 8px' }}
-          value={current.subject_slug}
-          onChange={(e) => onSelectSubject && onSelectSubject(e.target.value)}
-        >
-          {list.map((s) => (
-            <option key={s.subject_slug} value={s.subject_slug}>{s.subject}</option>
-          ))}
-        </select>
-      )}
-      <div className="flex items-center gap-2 flex-wrap">
-        {steps.map((step, index) => {
-          const gate = gates[step] || {};
-          const previous = index === 0 ? { ok: true } : (gates[steps[index - 1]] || {});
-          const locked = !previous.ok;
-          return (
-            <button
-              key={step}
-              type="button"
-              disabled={locked}
-              onClick={() => onNavigate && onNavigate(step)}
-              title={locked
-                ? 'Waiting for ' + STEP_LABELS[steps[index - 1]] + ' validation and testing to PASS'
-                : STEP_LABELS[step] + ': validation ' + (gate.validation || 'NOT_RUN') + ', testing ' + (gate.testing || 'NOT_RUN')}
-              className="flex items-center gap-2 px-2 py-1 rounded"
-              style={{
-                border: '1px solid ' + (activeTab === step ? 'var(--accent)' : 'var(--border)'),
-                background: activeTab === step ? 'rgba(99,102,241,0.16)' : 'transparent',
-                color: locked ? 'var(--muted)' : 'var(--text)',
-                cursor: locked ? 'not-allowed' : 'pointer',
-                opacity: locked ? 0.6 : 1,
-              }}
-            >
-              {locked ? <Lock size={11} /> : <span style={{ fontSize: 11, fontWeight: 600 }}>{STEP_LABELS[step]}</span>}
-              {!locked && (
-                <span className="flex items-center gap-2">
-                  <Chip label="Val" ok={gate.validation === 'PASSED'} status={gate.validation} />
-                  <Chip label="Test" ok={gate.testing === 'PASSED'} status={gate.testing} />
-                </span>
-              )}
-            </button>
-          );
-        })}
-        <button
-          type="button"
-          onClick={() => onNavigate && onNavigate('step5')}
-          title={'Step 5 acceptance gate: ' + (current.gate_ok ? 'subject reports passed' : 'blocked until Step 4 reports pass')}
-          className="flex items-center gap-2 px-2 py-1 rounded"
-          style={{
-            border: '1px solid ' + (activeTab === 'step5' ? 'var(--accent)' : 'var(--border)'),
-            background: activeTab === 'step5' ? 'rgba(99,102,241,0.16)' : 'transparent',
-            cursor: 'pointer',
-          }}
-        >
-          <span style={{ fontSize: 11, fontWeight: 600 }}>Step 5</span>
-          <Chip label="Gate" ok={Boolean(current.gate_ok)} status={current.gate_ok ? 'PASSED' : 'BLOCKED'} />
-        </button>
-      </div>
+      <span className="text-xs" style={{ fontWeight: 600 }}>{subjectLabel(subjectId)}</span>
+
+      {STEPS.map((definition) => {
+        const view = list[definition.n] || {};
+        const gate = gateForStep(list, definition.id);
+        const locked = gate.locked;
+        const status = String(view.status || 'NOT_TRACKED');
+        const tone = status === 'PASSED' || status === 'ACCEPTED'
+          ? 'passed'
+          : status === 'FAILED'
+            ? 'failed'
+            : locked
+              ? 'locked'
+              : 'ready';
+        const { color, Icon } = dot(tone);
+        const passed = REPORT_KINDS.filter((kind) => (view.reports?.[kind.id]?.status || '') === 'PASSED').length;
+        const isActive = activeTab === definition.id;
+        return (
+          <button
+            key={definition.id}
+            type="button"
+            onClick={() => onNavigate && onNavigate(definition.id)}
+            aria-current={isActive ? 'step' : undefined}
+            title={
+              definition.short + ' ' + definition.title + ': ' + status
+              + ' (' + passed + ' of ' + REPORT_KINDS.length + ' reports passed)'
+              + (locked ? '. ' + gate.reason : '')
+            }
+            className="flex items-center gap-1.5 px-2 py-1 rounded"
+            style={{
+              border: '1px solid ' + (isActive ? 'var(--accent)' : 'var(--border)'),
+              background: isActive ? 'rgba(99,102,241,0.16)' : 'transparent',
+              color: locked ? 'var(--muted)' : 'var(--text)',
+              cursor: 'pointer',
+              fontSize: 11,
+              opacity: locked ? 0.7 : 1,
+            }}
+          >
+            <Icon size={11} color={color} />
+            <span style={{ fontWeight: 600 }}>{definition.short}</span>
+            <span style={{ color, fontSize: 10 }}>{status === 'NOT_TRACKED' ? 'not tracked' : status.toLowerCase()}</span>
+          </button>
+        );
+      })}
+
       <span className="text-xs muted" style={{ marginLeft: 'auto' }}>
-        {current.gate_ok ? 'All subject reports passed' : 'Next: ' + (current.next_blocking_step || 'step0')}
+        {source === 'pipeline'
+          ? 'Per subject gate from /api/pipeline/subject-status'
+          : 'No per-subject step status from the backend, so steps 1 to 5 are not tracked'}
       </span>
     </section>
   );

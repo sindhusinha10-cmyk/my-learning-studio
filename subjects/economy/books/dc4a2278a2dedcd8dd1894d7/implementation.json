@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "dc4a2278a2dedcd8dd1894d7",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/dc4a2278a2dedcd8dd1894d7.md",
+    "md_sha256": "291acce08adb72334d4918773a2d87e82569561fd6f02326ea0a2b92bc0b46e3",
+    "pages_done": 6,
+    "status": "COMPLETED",
+    "total_pages": 6
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/dc4a2278a2dedcd8dd1894d7",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 856138,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/29 Commodity and Forex Market.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "29 Commodity and Forex Market"
+}

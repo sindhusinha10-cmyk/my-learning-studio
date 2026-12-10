@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/toc.json"
+    }
+  },
+  "book_id": "aa5c43076c7ba55b2a42ff17",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/aa5c43076c7ba55b2a42ff17.md",
+    "md_sha256": "1671b2705ee8d627c2f41e327ed969ff7662207ef724df94c89d5811af5a0a47",
+    "pages_done": 57,
+    "status": "COMPLETED",
+    "total_pages": 57
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/ancient-history/books/aa5c43076c7ba55b2a42ff17",
+    "subject_reports": "subjects/ancient-history/reports",
+    "subject_sources": "subjects/ancient-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 9972424,
+    "present": true,
+    "relative_path": "history/resource/ancient/OnlyIAS_Udaan_Ancient_History.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "ancient-history",
+  "subject_label": "Ancient History",
+  "title": "OnlyIAS_Udaan_Ancient_History"
+}

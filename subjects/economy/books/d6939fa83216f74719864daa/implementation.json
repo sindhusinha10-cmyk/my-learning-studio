@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "d6939fa83216f74719864daa",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/d6939fa83216f74719864daa.md",
+    "md_sha256": "9e2c8195c1c6d7b71b57dcd0ff69b246dcd336ccdd21eb968ba8a11a190387f3",
+    "pages_done": 16,
+    "status": "COMPLETED",
+    "total_pages": 16
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/d6939fa83216f74719864daa",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1179677,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/Basic Understanding Of Economics.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Basic Understanding Of Economics"
+}

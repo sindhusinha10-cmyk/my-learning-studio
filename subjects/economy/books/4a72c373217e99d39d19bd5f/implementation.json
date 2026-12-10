@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "4a72c373217e99d39d19bd5f",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/4a72c373217e99d39d19bd5f.md",
+    "md_sha256": "16ec97ef135e1e099d2cdf24e729f5073cac3439ac2867b38417706453f9f6ae",
+    "pages_done": 6,
+    "status": "COMPLETED",
+    "total_pages": 6
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/4a72c373217e99d39d19bd5f",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1155924,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/2.Central Problems Of Economy.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "2.Central Problems Of Economy"
+}

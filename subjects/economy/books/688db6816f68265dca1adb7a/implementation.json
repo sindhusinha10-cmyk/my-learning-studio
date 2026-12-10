@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "688db6816f68265dca1adb7a",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/688db6816f68265dca1adb7a.md",
+    "md_sha256": "4aa7c3c0455d38a4b6e45e69790fe4827d5e4780e91cd664cbbfeb32cda86bfe",
+    "pages_done": 12,
+    "status": "COMPLETED",
+    "total_pages": 12
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/688db6816f68265dca1adb7a",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1432002,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/INFLATION (1).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "INFLATION (1)"
+}

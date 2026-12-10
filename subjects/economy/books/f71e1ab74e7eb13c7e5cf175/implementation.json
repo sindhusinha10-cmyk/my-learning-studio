@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "f71e1ab74e7eb13c7e5cf175",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/f71e1ab74e7eb13c7e5cf175.md",
+    "md_sha256": "51f33a12f52d45170b08f829026bee8712449221a46e65dbb56216ddc1d46034",
+    "pages_done": 7,
+    "status": "COMPLETED",
+    "total_pages": 7
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/f71e1ab74e7eb13c7e5cf175",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 929965,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/12.Structure Of Indian Economy (Skill Development).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "12.Structure Of Indian Economy (Skill Development)"
+}

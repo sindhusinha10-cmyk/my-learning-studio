@@ -20,6 +20,51 @@ const STEP_TONE = {
   LOCKED: { bg: 'transparent', fg: 'var(--muted)' },
 };
 
+/**
+ * The Home intake sub pipeline, drawn as four stages:
+ *
+ *   Drop or paste source -> AI suggests subject -> Owner confirms target -> Store and index
+ *
+ * A stage is green only when the work behind it actually happened. The Owner
+ * stage is green only when the Owner chose a target, because the app never
+ * stores a source under a subject the Owner did not confirm.
+ */
+const INTAKE_TONE = {
+  done: { border: 'var(--success)', color: 'var(--success)' },
+  active: { border: 'var(--accent)', color: 'var(--accent-2)' },
+  idle: { border: 'var(--border)', color: 'var(--muted)' },
+};
+
+function IntakeStages({ stages }) {
+  return (
+    <div role="list" aria-label="Home intake sub pipeline" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
+      {stages.map((stage, index) => {
+        const tone = INTAKE_TONE[stage.state] || INTAKE_TONE.idle;
+        return (
+          <React.Fragment key={stage.id}>
+            {index > 0 && (
+              <span aria-hidden="true" style={{ display: 'flex', alignItems: 'center', color: 'var(--muted)' }}>
+                <ArrowRight size={14} />
+              </span>
+            )}
+            <div
+              role="listitem"
+              className="card-2"
+              title={stage.label + ': ' + stage.detail}
+              style={{ flex: '1 1 170px', minWidth: 160, padding: '7px 10px', borderLeft: '3px solid ' + tone.border }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700 }}>
+                {index + 1}. {stage.label}
+              </div>
+              <div style={{ fontSize: 11, color: tone.color, marginTop: 2 }}>{stage.detail}</div>
+            </div>
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+}
+
 function StepStrip({ steps, source }) {
   return (
     <div style={{ display: 'flex', gap: 4 }} role="list" aria-label="Per subject step status">
@@ -366,6 +411,40 @@ export default function HomeView() {
     ? ' (' + totals.encrypted + ' encrypted source(s) excluded from the denominator)'
     : '';
 
+  const confirmedTarget = Boolean(result) || (decision === 'existing' && Boolean(chosenId));
+  const intakeStages = [
+    {
+      id: 'source',
+      label: 'Drop or paste source',
+      state: hasInput ? 'done' : 'active',
+      detail: hasInput
+        ? (file ? file.name : text.trim().slice(0, 34) + (text.trim().length > 34 ? '...' : ''))
+        : 'Waiting for a PDF or notes',
+    },
+    {
+      id: 'suggest',
+      label: 'AI suggests subject',
+      state: suggestedId ? 'done' : (hasInput ? 'active' : 'idle'),
+      detail: suggestedId ? suggestion.label : 'Not suggested yet',
+    },
+    {
+      id: 'confirm',
+      label: 'Owner confirms target',
+      state: confirmedTarget ? 'done' : (suggestedId ? 'active' : 'idle'),
+      detail: confirmedTarget
+        ? 'Target: ' + (result ? result.label : subjectLabel(chosenId))
+        : 'You choose the subject. A suggestion is never stored on its own.',
+    },
+    {
+      id: 'store',
+      label: 'Store and index',
+      state: result ? 'done' : (confirmedTarget ? 'active' : 'idle'),
+      detail: result
+        ? (result.sha256 ? 'Stored, sha256 ' + String(result.sha256).slice(0, 12) : 'Stored under ' + result.label)
+        : 'Not stored yet',
+    },
+  ];
+
 
   return (
     <section>
@@ -380,6 +459,7 @@ export default function HomeView() {
       </div>
 
       <div className="card" style={{ marginBottom: 18, padding: 16 }}>
+        <IntakeStages stages={intakeStages} />
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 12, flexWrap: 'wrap' }}>
           <Sparkles size={16} color="var(--accent-2)" />
           <strong style={{ fontSize: 14 }}>Smart intake</strong>

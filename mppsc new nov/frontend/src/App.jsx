@@ -12,6 +12,7 @@ import Step3View from './views/Step3View.jsx';
 import Step4View from './views/Step4View.jsx';
 import Step5View from './views/Step5View.jsx';
 import SettingsDrawer from './components/SettingsDrawer.jsx';
+import PipelineProgressionBar from './components/PipelineProgressionBar.jsx';
 import ActivityConsole from './components/ActivityConsole.jsx';
 import ReportsModal from './components/ReportsModal.jsx';
 import { api, ApiContext } from './lib/api.js';
@@ -472,6 +473,22 @@ export default function App() {
             );
           })}
         </nav>
+
+        {/*
+          The progression strip reads the selected subject only. It is fed
+          selectedSteps, which is subjects[selectedSubject].steps from
+          /api/pipeline/subject-status, so no step status is shared between
+          subjects and no aggregate stands in for a subject gate.
+        */}
+        {!showHome && (
+          <PipelineProgressionBar
+            steps={selectedSteps}
+            activeTab={activeTab}
+            onNavigate={openStep}
+            subjectId={selectedSubject}
+            source={selectedSource}
+          />
+        )}
 
         <main className="flex-1 p-6 overflow-auto">
           <div style={{ maxWidth: 1320, margin: '0 auto' }}>

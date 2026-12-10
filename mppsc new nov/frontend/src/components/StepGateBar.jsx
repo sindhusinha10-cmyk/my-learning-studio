@@ -4,6 +4,7 @@ import { ApiContext } from '../lib/api.js';
 import { stepReportHref } from '../lib/reports.js';
 import { REPORT_KINDS, STEPS, gateForStep, subjectLabel, stepIndex } from '../lib/subjects.js';
 import { statusWord } from '../lib/checkPlainEnglish.js';
+import StepSubPipeline from './StepSubPipeline.jsx';
 
 const KIND_ICON = {
   implementation: ClipboardList,
@@ -191,6 +192,9 @@ export default function StepGateBar({ step }) {
             : 'Scoped to ' + subjectLabel(subjectId) + '. The backend returned no per-subject step status, so only Step 0 is derived from this subject own books and steps 1 to 5 stay NOT TRACKED instead of borrowing another subject.'}
         </span>
       </div>
+
+      {/* The nested stages of this step, so every view shows the same order. */}
+      <StepSubPipeline step={step} />
     </div>
   );
 }

@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "058e211a44e013c064e64ede",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/058e211a44e013c064e64ede.md",
+    "md_sha256": "4f3b2e545c9e64eba47fcb63897e7209b72e4a9da1a9052a46a4a5c15086cfcc",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/058e211a44e013c064e64ede",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 96227439,
+    "present": true,
+    "relative_path": "polity/resource/Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 1,
+    "toc_rows": 1
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk)"
+}

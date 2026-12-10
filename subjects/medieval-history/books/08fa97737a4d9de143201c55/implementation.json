@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/medieval-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/medieval-history/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/medieval-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/medieval-history/toc.json"
+    }
+  },
+  "book_id": "08fa97737a4d9de143201c55",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/08fa97737a4d9de143201c55.md",
+    "md_sha256": "82ba69a38ed9c04a0b38855569aa3fd6fc66ec3cd40e0b5cf84e6806d02e1556",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/medieval-history/books/08fa97737a4d9de143201c55",
+    "subject_reports": "subjects/medieval-history/reports",
+    "subject_sources": "subjects/medieval-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 4372208,
+    "present": true,
+    "relative_path": "history/resource/medieval/Satish_Chandra_History_of_Medieval_India.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "medieval-history",
+  "subject_label": "Medieval History",
+  "title": "Satish_Chandra_History_of_Medieval_India"
+}

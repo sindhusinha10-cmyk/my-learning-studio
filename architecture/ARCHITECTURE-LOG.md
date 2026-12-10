@@ -107,3 +107,33 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 - **Remaining / Next:**
   - A top level chapter title that appears in several books is still one entry per book (for example 15 `Introduction` rows in Polity). Merging those needs an Owner decision, because it contradicts the pinned two-book rule.
   - Acceptance gates untouched: `accept_toc` stays `PENDING_M4_REVIEW`.
+
+## 2026-12-10T12:44:33Z | freebuff
+
+- **User Request / Amendment:**
+  "Execute Lane 1 and Lane 3 from `architecture/FOLDER-AND-TEST-STRUCTURE-PLAN.md`": build `tools/scaffold_subjects.py` so every subject gets `sources/`, `pipeline/step0..step5/`, `books/<book-id>/` with `implementation.json`, `user-stories.md`, `acceptance-criteria.md`, and `reports/`, without breaking the existing `polity/`, `economy/`, `history/` or `runtime/` paths. In the studio: a 4 stage Home Intake sub pipeline (Drop or paste source, AI suggests subject, Owner confirms target, Store and index), a Step 0 to 5 top bar bound strictly to `subjects[selectedSubject].steps` from `/api/pipeline/subject-status`, and nested per step sub pipelines (Implementation, Validation, Testing and Allure, Owner Gate for Step 1 and Step 5 only). Never auto-accept `Step 1 accept_toc` or `Step 5 sign-off`. Zero U+2013 and U+2014. Build the frontend, run nodash and pytest, log, commit and push.
+- **Planned:**
+  1. One scaffold tool that reads the scanned catalog and the Markdown index, classifies each book to one subject with `subject_pipeline.subject_for_book`, and writes deterministic per book files. A second run must change no byte.
+  2. One shared sub pipeline component, rendered inside `StepGateBar`, so every Step view shows the same stage order without editing each view.
+  3. The top progression bar reads only the selected subject's step list, passed down from App. The Owner gate stage reads the step's own accepted flag and says the Owner decides.
+- **What Changed & Why:**
+  - `tools/scaffold_subjects.py` added. It is additive: it creates folders and the three per book files, and never deletes or rewrites an existing subject, runtime or `work/subjects` path. A file is written only when its bytes would change, so a rerun leaves every mtime alone. `--check` reports drift and writes nothing.
+  - The book status is measured, not assumed: `MD_READY` when the Markdown exists, `SOURCE_ONLY` when only the source exists, `SOURCE_MISSING` otherwise. Step 1 rows and nodes are counted from the subject `toc.json` and `skeleton.json` for that book id. Step verdicts come from the tracked `work/subjects/<slug>/pipeline-state.json` and are printed as they are, including FAILED.
+  - A subject is one the backend registry knows or one a catalog book declares. Legacy work folders whose name is not a subject (`english`, `maths`, `programming`, `mp-gk`) are left as they are and get no scaffold.
+  - `lib/subjects.js` gained `SUB_PIPELINE_STAGES`, `subPipelineStages`, `ownerGateLabel` and `subPipelineView`. A stage with no report is idle, never green. A report marked failed with all its checks passed reads "Marked failed", so the badge and the words agree.
+  - `components/StepSubPipeline.jsx` added and rendered by `StepGateBar`, so Step 0 to Step 5 show it. Step 1 and Step 5 add the Owner Gate stage; the other four steps state that they have no Owner gate. Step 1 `Accept TOC` shows "Held for the Owner" and the sentence that no agent may press it.
+  - `PipelineProgressionBar.jsx` rewritten from a `subject_slug` list to the selected subject's `steps`, and now rendered by `App.jsx` under the step tabs. It shows the step status of this subject only, names the per subject gate as its source, and states plainly when the backend returns no per subject status.
+  - `HomeView.jsx` gained the 4 stage intake strip. The Owner stage turns green only when the Owner chose the target, so a suggestion alone never completes it.
+  - `Step1View.jsx` was not edited (Kilo lane). It shows the new sub pipeline through the shared `StepGateBar` it already renders.
+- **Delivered:**
+  - new: `tools/scaffold_subjects.py`, `tools/tests/test_scaffold_subjects.py` (6 tests), `mppsc new nov/frontend/src/components/StepSubPipeline.jsx`
+  - changed: `mppsc new nov/frontend/src/lib/subjects.js`, `components/StepGateBar.jsx`, `components/PipelineProgressionBar.jsx`, `App.jsx`, `views/HomeView.jsx`, `frontend/dist/` (rebuilt)
+  - scaffold run: 10 subjects, 392 book folders, 1176 per book files, 80 `.gitkeep`; `--check` drift 0; second run wrote 0 files
+  - tests: `tools/tests/test_scaffold_subjects.py` 6 passed; `mppsc new nov/step1/tests` 435 passed, 2 skipped, 1 pre-existing failure (`test_story_builder` modern history part label, unchanged from the baseline)
+  - `npm run build`: exit 0 (585.93 kB bundle, chunk size warning only)
+  - `python tools/nodash.py "mppsc new nov"`: no dashes on the served surfaces; a targeted scan of the 8 changed source files found 0 U+2013 and 0 U+2014
+  - browser check against the running studio: Home shows the 4 stage intake strip; Step 0 of Polity shows the 3 report stages with 2 of 3, 41 of 41, 41 of 41 and no Owner stage; Step 1 adds the Owner Gate held for the Owner; Step 5 adds the Owner Gate sign-off held, with Step 5 still locked behind Step 4; no console errors
+- **Remaining / Next:**
+  - Collection of the whole tree with bare `pytest` stops on two files outside this work: `mppsc new nov/test_full.py` and `test_full_workflow.py` raise `NotADirectoryError` at collection. `tools/tests/test_h17_staging_verification.py` has 2 failing content invariants and `tools/tests/test_free_model_router.py` fails only when run next to other suites (9 pass alone). All three are pre-existing and untouched here.
+  - The scaffold writes only the per book deliverables the plan names. Moving the live Step 0 to Step 5 readers to the new `subjects/<slug>/pipeline/` paths is the path resolver work, which this lane did not include.
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 sign-off stay PENDING.

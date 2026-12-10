@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "02c5f602c7e030ee7a1f27bc",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/02c5f602c7e030ee7a1f27bc.md",
+    "md_sha256": "7688eee4ed2e2743960e9a81a147723f2cd2dd69d1ba96bc490e978f1ef22c1b",
+    "pages_done": 103,
+    "status": "COMPLETED",
+    "total_pages": 103
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/02c5f602c7e030ee7a1f27bc",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1958715,
+    "present": true,
+    "relative_path": "polity/resource/INDIAN POLITY SHORT NOTES BY IAS NETWORK.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 5,
+    "toc_rows": 5
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "INDIAN POLITY SHORT NOTES BY IAS NETWORK"
+}

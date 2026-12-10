@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "60ff3a2b3ef2eeeb44b1d4ce",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/60ff3a2b3ef2eeeb44b1d4ce.md",
+    "md_sha256": "f021bf23a90d98daf57b5982b8eb40c68b31ff9417cf3d0ffa4c3f23ccfdbb93",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/60ff3a2b3ef2eeeb44b1d4ce",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2720478,
+    "present": true,
+    "relative_path": "polity/resource/vision/Vision Polity 2021 (3).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 97,
+    "toc_rows": 97
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "Vision Polity 2021 (3)"
+}

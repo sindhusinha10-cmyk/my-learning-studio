@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "054d5bee03a129878f337a3f",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/054d5bee03a129878f337a3f.md",
+    "md_sha256": "694b81251c7fe8cc2ae122dbc3cf45d407dbb1efb67246813571ed78ec2aec61",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/054d5bee03a129878f337a3f",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 10710346,
+    "present": true,
+    "relative_path": "polity/resource/VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 47,
+    "toc_rows": 53
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1"
+}

@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "96c0d2bb997afbaf8f391af1",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/96c0d2bb997afbaf8f391af1.md",
+    "md_sha256": "65d147e3ba5094552075b15ba8a918aa641f2998ab9a30c4222219ce1dd1a51a",
+    "pages_done": 37,
+    "status": "COMPLETED",
+    "total_pages": 37
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/96c0d2bb997afbaf8f391af1",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2182439,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/Financial Inclusion.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Financial Inclusion"
+}

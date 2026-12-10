@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/toc.json"
+    }
+  },
+  "book_id": "028d85e9a4fbb43d39452718",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/028d85e9a4fbb43d39452718.md",
+    "md_sha256": "b160bc524fd977a7e2b7b6c02ad13888e3bb280a0662e4361f7bc4c4f48e424d",
+    "pages_done": 156,
+    "status": "COMPLETED",
+    "total_pages": 156
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/modern-history/books/028d85e9a4fbb43d39452718",
+    "subject_reports": "subjects/modern-history/reports",
+    "subject_sources": "subjects/modern-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2283076,
+    "present": true,
+    "relative_path": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "modern-history",
+  "subject_label": "Modern History",
+  "title": "Spectrum_Revision_Notes_Ch1_to_Ch38"
+}

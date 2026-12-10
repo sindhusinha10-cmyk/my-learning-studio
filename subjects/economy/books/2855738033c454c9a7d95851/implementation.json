@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "2855738033c454c9a7d95851",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/2855738033c454c9a7d95851.md",
+    "md_sha256": "077da20bb488ac66e900d1f12a013dbefe4b788c70c5cc3bcf347f4bc9d1a6a7",
+    "pages_done": 7,
+    "status": "COMPLETED",
+    "total_pages": 7
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/2855738033c454c9a7d95851",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 943108,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/11 Structure Of Indian Economy Unemployment Part 2.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "11 Structure Of Indian Economy Unemployment Part 2"
+}

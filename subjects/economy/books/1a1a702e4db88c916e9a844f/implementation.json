@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "1a1a702e4db88c916e9a844f",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/1a1a702e4db88c916e9a844f.md",
+    "md_sha256": "d319102ed98af178093fbd9e2ee217dc2c8cf3342c3e60bd483515cb7b248867",
+    "pages_done": 21,
+    "status": "COMPLETED",
+    "total_pages": 21
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/1a1a702e4db88c916e9a844f",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1331328,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/Types of Economy.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Types of Economy"
+}

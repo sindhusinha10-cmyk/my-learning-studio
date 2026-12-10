@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "45c647ad8fd1b4c50be0bad8",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/45c647ad8fd1b4c50be0bad8.md",
+    "md_sha256": "f8e1bd4301bb8d029a65fa6a02ed0f23a335453e4a130694d743e9a544c6a43d",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/45c647ad8fd1b4c50be0bad8",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 34273363,
+    "present": true,
+    "relative_path": "polity/resource/M.Laxmikant Polity Notes By Raj holkar.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 1,
+    "toc_rows": 1
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "M.Laxmikant Polity Notes By Raj holkar"
+}

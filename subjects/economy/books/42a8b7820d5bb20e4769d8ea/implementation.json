@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "42a8b7820d5bb20e4769d8ea",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/42a8b7820d5bb20e4769d8ea.md",
+    "md_sha256": "1723ea09492de14538e18ffbfe35d0762a37f68debff781f402eafc7559bff71",
+    "pages_done": 29,
+    "status": "COMPLETED",
+    "total_pages": 29
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/42a8b7820d5bb20e4769d8ea",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2828794,
+    "present": true,
+    "relative_path": "economy/resource/EF7_HDT_MicroEconomics_PCB9.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "EF7_HDT_MicroEconomics_PCB9"
+}

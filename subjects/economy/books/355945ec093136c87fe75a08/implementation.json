@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "355945ec093136c87fe75a08",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/355945ec093136c87fe75a08.md",
+    "md_sha256": "0c3dc33c189ff077a1c88487b1d54625ad24aff705581b252eb90d550cf2f533",
+    "pages_done": 8,
+    "status": "COMPLETED",
+    "total_pages": 8
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/355945ec093136c87fe75a08",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 720360,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/21 liberalisation and privatisation.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "21 liberalisation and privatisation"
+}

@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/toc.json"
+    }
+  },
+  "book_id": "4869021cc53cabc14737a3b8",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/4869021cc53cabc14737a3b8.md",
+    "md_sha256": "a62ba01854a3fb9b3edad462660e34de5c2413a8d12ad06976040b31f560d8ae",
+    "pages_done": 117,
+    "status": "COMPLETED",
+    "total_pages": 117
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/ancient-history/books/4869021cc53cabc14737a3b8",
+    "subject_reports": "subjects/ancient-history/reports",
+    "subject_sources": "subjects/ancient-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2076623,
+    "present": true,
+    "relative_path": "history/resource/ancient/IAS_Network_Ancient_Medieval_Notes.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "ancient-history",
+  "subject_label": "Ancient History",
+  "title": "IAS_Network_Ancient_Medieval_Notes"
+}

@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "b5d0aca767e860e3914aa8e3",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/b5d0aca767e860e3914aa8e3.md",
+    "md_sha256": "598770aaa308e08299c8b9cdad6fdac96efc0e451fa8aa159e8da3c4bba441cb",
+    "pages_done": 9,
+    "status": "COMPLETED",
+    "total_pages": 9
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/b5d0aca767e860e3914aa8e3",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1289348,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/inequality and its measurement.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "inequality and its measurement"
+}

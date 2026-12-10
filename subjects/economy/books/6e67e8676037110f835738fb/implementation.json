@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "6e67e8676037110f835738fb",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/6e67e8676037110f835738fb.md",
+    "md_sha256": "e71c268b287995f95a6d752500117e3323294858a56c44801f6c29213ad2de65",
+    "pages_done": 6,
+    "status": "COMPLETED",
+    "total_pages": 6
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/6e67e8676037110f835738fb",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1583084,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/37 Priority Sector Lending.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "37 Priority Sector Lending"
+}

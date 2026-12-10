@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "6a0c5e2855cfee7402e9a002",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/6a0c5e2855cfee7402e9a002.md",
+    "md_sha256": "55bb49f5ca65bab36bd84313b7d4d169d66d5842937c58b6d3721dcba4b0971a",
+    "pages_done": 17,
+    "status": "COMPLETED",
+    "total_pages": 17
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/6a0c5e2855cfee7402e9a002",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 1448714,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/Globalization.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Globalization"
+}

@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/toc.json"
+    }
+  },
+  "book_id": "a4f2053660454b98c7fc0bce",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/a4f2053660454b98c7fc0bce.md",
+    "md_sha256": "49f39c216a6701b5a74dae7834df21be80ec1d530059343c1e6973c5054362ba",
+    "pages_done": 86,
+    "status": "COMPLETED",
+    "total_pages": 86
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/ancient-history/books/a4f2053660454b98c7fc0bce",
+    "subject_reports": "subjects/ancient-history/reports",
+    "subject_sources": "subjects/ancient-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 20599450,
+    "present": true,
+    "relative_path": "history/resource/ancient/PW_Udaan_Ancient_India.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "ancient-history",
+  "subject_label": "Ancient History",
+  "title": "PW_Udaan_Ancient_India"
+}

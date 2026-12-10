@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/modern-history/toc.json"
+    }
+  },
+  "book_id": "504e89bd1cf90a5f8e861d5a",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/504e89bd1cf90a5f8e861d5a.md",
+    "md_sha256": "6fdc72b1033777d9f1af931be5d35da0470d54f9668cb8f1a67f98b5fb415c03",
+    "pages_done": 2,
+    "status": "COMPLETED",
+    "total_pages": 2
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/modern-history/books/504e89bd1cf90a5f8e861d5a",
+    "subject_reports": "subjects/modern-history/reports",
+    "subject_sources": "subjects/modern-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2403948,
+    "present": true,
+    "relative_path": "history/resource/modern/12.NewspapersandJournals.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "modern-history",
+  "subject_label": "Modern History",
+  "title": "12.NewspapersandJournals"
+}

@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "72ba2ad8e1a75625bf89ed9d",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/72ba2ad8e1a75625bf89ed9d.md",
+    "md_sha256": "8a7af5d7d0df0734b4072a908ea3b1fdea5a3fd35386455adc2838f88c91ec26",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/72ba2ad8e1a75625bf89ed9d",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 10835860,
+    "present": true,
+    "relative_path": "polity/resource/Khan sir_Polity.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 1,
+    "toc_rows": 1
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "Khan sir_Polity"
+}

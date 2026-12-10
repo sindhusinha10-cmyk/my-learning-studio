@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "cb1ea93a7ffecc4d0541d37c",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/cb1ea93a7ffecc4d0541d37c.md",
+    "md_sha256": "6ea0e6daf3078fe68f9442d31709972a1d4846c47c2d1fac830d2c70ffbc107c",
+    "pages_done": 658,
+    "status": "COMPLETED",
+    "total_pages": 658
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/cb1ea93a7ffecc4d0541d37c",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2730181,
+    "present": true,
+    "relative_path": "polity/resource/Polity (Ufaber, UPSC Pathshala) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 51,
+    "toc_rows": 56
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "Polity (Ufaber, UPSC Pathshala) (z-library.sk, 1lib.sk, z-lib.sk)"
+}

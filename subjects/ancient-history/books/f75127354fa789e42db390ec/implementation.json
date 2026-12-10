@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/toc.json"
+    }
+  },
+  "book_id": "f75127354fa789e42db390ec",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/f75127354fa789e42db390ec.md",
+    "md_sha256": "7aaef467c2a048abaf7f256effabb1524418cbd1df9df990b1e62ad5308e30ae",
+    "pages_done": 45,
+    "status": "COMPLETED",
+    "total_pages": 45
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/ancient-history/books/f75127354fa789e42db390ec",
+    "subject_reports": "subjects/ancient-history/reports",
+    "subject_sources": "subjects/ancient-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 2572981,
+    "present": true,
+    "relative_path": "history/resource/exam/Prayas_Ancient_Medieval_Question_Booklet.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "ancient-history",
+  "subject_label": "Ancient History",
+  "title": "Prayas_Ancient_Medieval_Question_Booklet"
+}

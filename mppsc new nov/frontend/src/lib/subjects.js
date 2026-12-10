@@ -38,6 +38,85 @@ export function stepById(id) {
   return STEPS.find((s) => s.id === id) || null;
 }
 
+/**
+ * The four stages every step runs inside, in order.
+ *
+ * The Owner gate is a real stage only where the Owner has something to accept:
+ * Step 1 (accept_toc) and Step 5 (sign-off). The other steps show the three
+ * report stages only, because they have no Owner gate to wait for.
+ */
+export const SUB_PIPELINE_STAGES = [
+  { id: 'implementation', label: 'Implementation', hint: 'The step writes its artifacts' },
+  { id: 'validation', label: 'Validation', hint: 'Checks read those artifacts on disk' },
+  { id: 'testing', label: 'Testing and Allure', hint: 'The suite runs and writes the Allure report' },
+  { id: 'owner_gate', label: 'Owner Gate', hint: 'The Owner reads the result and accepts it', ownerOnly: true },
+];
+
+export const OWNER_GATE_STEPS = ['step1', 'step5'];
+
+export function ownerGateLabel(stepId) {
+  if (stepId === 'step1') return 'Accept TOC';
+  if (stepId === 'step5') return 'Sign off';
+  return '';
+}
+
+export function subPipelineStages(stepId) {
+  return SUB_PIPELINE_STAGES.filter((stage) => !stage.ownerOnly || OWNER_GATE_STEPS.includes(stepId));
+}
+
+function stageTone(status) {
+  if (status === 'PASSED' || status === 'ACCEPTED') return 'done';
+  if (status === 'FAILED') return 'failed';
+  if (status === 'READY') return 'waiting';
+  return 'idle';
+}
+
+/**
+ * The nested stages of one step, read from that subject's own step view.
+ * A stage without a report is idle, never green. The Owner gate is never shown
+ * as accepted unless the step view says the Owner accepted it.
+ */
+export function subPipelineView(steps, stepId) {
+  const current = (steps || [])[stepIndex(stepId)] || null;
+  const reports = (current && current.reports) || {};
+  return subPipelineStages(stepId).map((stage) => {
+    if (stage.id === 'owner_gate') {
+      const accepted = current ? current.accepted === true : false;
+      return {
+        ...stage,
+        title: stage.label + ': ' + ownerGateLabel(stepId),
+        status: accepted ? 'ACCEPTED' : 'HELD_FOR_OWNER',
+        tone: accepted ? 'done' : 'waiting',
+        detail: accepted
+          ? 'Accepted by the Owner'
+          : 'Waiting for the Owner. No agent can accept this gate.',
+        counts: null,
+      };
+    }
+    const report = reports[stage.id] || {};
+    const status = String(report.status || 'NOT_TRACKED').toUpperCase();
+    const counts = report.counts || null;
+    // A report can be marked failed while every one of its checks passed, for
+    // example when a staleness check moved it. The words must not read as a pass.
+    let detail = 'No report yet';
+    if (counts && counts.total) {
+      detail = counts.passed + ' of ' + counts.total + ' checks passed';
+      if (counts.failed > 0) detail += ', ' + counts.failed + ' failed';
+      else if (status === 'FAILED') detail = 'Marked failed (' + counts.passed + ' of ' + counts.total + ' checks passed)';
+    } else if (report.detail) {
+      detail = String(report.detail);
+    }
+    return {
+      ...stage,
+      title: stage.label + ': ' + status,
+      status,
+      tone: stageTone(status),
+      detail,
+      counts,
+    };
+  });
+}
+
 export function stepIndex(id) {
   return STEPS.findIndex((s) => s.id === id);
 }
@@ -294,6 +373,8 @@ export function subjectSteps(summary, pipelinePayload) {
  * per-subject PASSED report keeps the next step locked.
  */
 export function gateForStep(steps, stepId) {
+  // The four nested stages of this step are built by subPipelineView above, so
+  // the gate bar and the top bar read one subject's step view and nothing else.
   const index = stepIndex(stepId);
   const current = steps[index];
   if (!current) return { locked: true, reason: 'No per-subject status for this step.', missing: [], step: current };

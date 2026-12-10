@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "a37c9ab129cd1bce07067772",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/a37c9ab129cd1bce07067772.md",
+    "md_sha256": "b3bc9aa5925ea696850ab2629ef894b6d07ac397c95eb8641ff2cdce73346d8e",
+    "pages_done": 21,
+    "status": "COMPLETED",
+    "total_pages": 21
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/a37c9ab129cd1bce07067772",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 699943,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/Planning Before Independence.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "Planning Before Independence"
+}

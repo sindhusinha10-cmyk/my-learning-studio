@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/ancient-history/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/ancient-history/toc.json"
+    }
+  },
+  "book_id": "3c2e00c66e6835d8dd3601f6",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/3c2e00c66e6835d8dd3601f6.md",
+    "md_sha256": "6a4d2628ce978deb6e7c96df07bb12a42622009fad1b9511ff497a29953931d8",
+    "pages_done": 117,
+    "status": "COMPLETED",
+    "total_pages": 117
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/ancient-history/books/3c2e00c66e6835d8dd3601f6",
+    "subject_reports": "subjects/ancient-history/reports",
+    "subject_sources": "subjects/ancient-history/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 6415547,
+    "present": true,
+    "relative_path": "history/resource/ancient/NCERT_Class_12_History_Part1_Ancient.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "ancient-history",
+  "subject_label": "Ancient History",
+  "title": "NCERT_Class_12_History_Part1_Ancient"
+}

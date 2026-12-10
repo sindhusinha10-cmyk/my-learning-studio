@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/exam/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/exam/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/exam/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/exam/toc.json"
+    }
+  },
+  "book_id": "40e930d925de9b147089bd03",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/40e930d925de9b147089bd03.md",
+    "md_sha256": "86037141855fb861e7ec4c1c54258ca94b13d7691d40914ffe7bfcf4a6369e62",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/exam/books/40e930d925de9b147089bd03",
+    "subject_reports": "subjects/exam/reports",
+    "subject_sources": "subjects/exam/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 14020980,
+    "present": true,
+    "relative_path": "history/resource/exam/MCQs_Based_on_History_NCERTs.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "exam",
+  "subject_label": "Exam Preparation",
+  "title": "MCQs_Based_on_History_NCERTs"
+}

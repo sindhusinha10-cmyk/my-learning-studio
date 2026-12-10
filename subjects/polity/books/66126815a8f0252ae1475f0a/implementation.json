@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "66126815a8f0252ae1475f0a",
+  "extraction": {
+    "md_path": "",
+    "md_sha256": "",
+    "pages_done": 0,
+    "status": "NOT_EXTRACTED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/66126815a8f0252ae1475f0a",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 10835860,
+    "present": true,
+    "relative_path": "mppsc new nov/sources/pdfs/polity/7._Polity_complete_Hand_Written.pdf"
+  },
+  "status": "SOURCE_ONLY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "7._Polity_complete_Hand_Written"
+}

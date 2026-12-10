@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/language/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/language/skeleton.json"
+    },
+    "story": {
+      "exists": false,
+      "path": "mppsc new nov/runtime/step1/language/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/language/toc.json"
+    }
+  },
+  "book_id": "29dd95f108629f0d143e5e7a",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/29dd95f108629f0d143e5e7a.md",
+    "md_sha256": "eadcce5f164650df1ddfff373668fecf3bc18f370381266b574d4f17b7e2f14b",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/language/books/29dd95f108629f0d143e5e7a",
+    "subject_reports": "subjects/language/reports",
+    "subject_sources": "subjects/language/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 16128203,
+    "present": true,
+    "relative_path": "language/english/resource/Kiran's_SSC_English_Language_.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "language",
+  "subject_label": "Language",
+  "title": "Kiran's_SSC_English_Language_"
+}

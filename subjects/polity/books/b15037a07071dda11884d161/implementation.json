@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+    }
+  },
+  "book_id": "b15037a07071dda11884d161",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/b15037a07071dda11884d161.md",
+    "md_sha256": "4325772d01e1b1815e92473bb0a5bc35ed5785194b2df4aa06ff65f60100ef0f",
+    "pages_done": 0,
+    "status": "COMPLETED",
+    "total_pages": 0
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/polity/books/b15037a07071dda11884d161",
+    "subject_reports": "subjects/polity/reports",
+    "subject_sources": "subjects/polity/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 71751270,
+    "present": true,
+    "relative_path": "polity/resource/SAMPOORNA INDIAN POLITY AND CONSTITUTION 1 (onlyIAS) (Z-Library).pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 3,
+    "toc_rows": 3
+  },
+  "subject_id": "polity",
+  "subject_label": "Polity",
+  "title": "SAMPOORNA INDIAN POLITY AND CONSTITUTION 1 (onlyIAS) (Z-Library)"
+}

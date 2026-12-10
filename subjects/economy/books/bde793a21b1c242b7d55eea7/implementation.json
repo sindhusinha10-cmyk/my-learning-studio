@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "coverage": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+    },
+    "skeleton": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+    },
+    "story": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/story.json"
+    },
+    "toc": {
+      "exists": true,
+      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+    }
+  },
+  "book_id": "bde793a21b1c242b7d55eea7",
+  "extraction": {
+    "md_path": "mppsc new nov/book_md/bde793a21b1c242b7d55eea7.md",
+    "md_sha256": "cc4f0587da460830e3af93351cbcc60222d606d859bd3a961d56eecc126d2960",
+    "pages_done": 6,
+    "status": "COMPLETED",
+    "total_pages": 6
+  },
+  "gates": "No gate is accepted here. Step 1 accept_toc and Step 5 sign-off stay with the Owner.",
+  "paths": {
+    "book_dir": "subjects/economy/books/bde793a21b1c242b7d55eea7",
+    "subject_reports": "subjects/economy/reports",
+    "subject_sources": "subjects/economy/sources"
+  },
+  "schema": "factory.subject-book-implementation.v1",
+  "source": {
+    "bytes": 726290,
+    "present": true,
+    "relative_path": "economy/ankit agrawal old static notes part1/25 Banking and Financial Sector Intro.pdf"
+  },
+  "status": "MD_READY",
+  "step1": {
+    "skeleton_nodes": 0,
+    "toc_rows": 0
+  },
+  "subject_id": "economy",
+  "subject_label": "Economy",
+  "title": "25 Banking and Financial Sector Intro"
+}
