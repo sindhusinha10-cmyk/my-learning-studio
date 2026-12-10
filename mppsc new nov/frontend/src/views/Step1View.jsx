@@ -50,6 +50,10 @@ function humanizeToken(value) {
   return joined ? joined.charAt(0).toUpperCase() + joined.slice(1) : '';
 }
 
+function plainUnderscores(value) {
+  return String(value || '').replace(/_+/g, ' ');
+}
+
 const C1_CRITERIA = [
   { id: 'C1-01', question: 'Does each mapped source have an identity tuple?', evidence_required: 'Source ID, file name, bytes, SHA-256, repository path' },
   { id: 'C1-02', question: 'Is the edition or version recorded?', evidence_required: 'Title page or metadata observation, not an assumed reprint' },
@@ -1616,7 +1620,7 @@ export default function Step1View() {
                       <div><strong>Skeleton Nodes Inspected:</strong> {researchReport.skeleton_nodes || 0}</div>
                       <div><strong>Research domains:</strong> {(researchReport.research_domains || []).map(humanizeToken).filter(Boolean).join(', ') || 'N/A'}</div>
                       <div><strong>Generated:</strong> {researchReport.generated_at || 'N/A'}</div>
-                      <div><strong>Status:</strong> {researchReport.ok ? 'COMPLETED' : 'FAILED'}</div>
+                      <div><strong>Status:</strong> {statusWord(researchReport.ok ? 'PASSED' : 'FAILED')}</div>
                     </div>
                   </div>
                   {currentAffairsSlots.length > 0 && (
@@ -1629,7 +1633,7 @@ export default function Step1View() {
                           <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--success)', fontSize: 12 }}>
                             <div style={{ fontWeight: 600, marginBottom: 6 }}>{slot.topic}</div>
                             <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 6 }}>
-                              Domain: {slot.domain} - Source: {slot.source_type} - Date: {slot.date_identified} - Relevance: {slot.exam_relevance}
+                              Domain: {humanizeToken(slot.domain)} - Source: {humanizeToken(slot.source_type)} - Date: {slot.date_identified} - Relevance: {slot.exam_relevance}
                             </div>
                             <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11 }}>
                               {slot.subtopics?.map((st, si) => <li key={si} style={{ marginBottom: 2 }}>{st}</li>)}
@@ -1649,7 +1653,7 @@ export default function Step1View() {
                           <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--info)', fontSize: 12 }}>
                             <div style={{ fontWeight: 600, marginBottom: 6 }}>{slot.topic}</div>
                             <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 6 }}>
-                              Domain: {slot.domain} - Source: {slot.source_type} - Date: {slot.date_identified} - Relevance: {slot.exam_relevance}
+                              Domain: {humanizeToken(slot.domain)} - Source: {humanizeToken(slot.source_type)} - Date: {slot.date_identified} - Relevance: {slot.exam_relevance}
                             </div>
                             <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11 }}>
                               {slot.subtopics?.map((st, si) => <li key={si} style={{ marginBottom: 2 }}>{st}</li>)}
@@ -1735,7 +1739,7 @@ export default function Step1View() {
                             <div style={{ color: 'var(--muted)', fontSize: 11, lineHeight: 1.5 }}>{item.detail || item.reason || item.evidence}</div>
                           )}
                           {item.evidence_required && (
-                            <div style={{ color: 'var(--muted)', fontSize: 10, fontStyle: 'italic' }}>Required: {item.evidence_required}</div>
+                            <div style={{ color: 'var(--muted)', fontSize: 10, fontStyle: 'italic' }}>Required: {plainUnderscores(item.evidence_required)}</div>
                           )}
                         </div>
                       );
