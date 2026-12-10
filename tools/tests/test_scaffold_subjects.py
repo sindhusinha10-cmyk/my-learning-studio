@@ -16,7 +16,7 @@ import scaffold_subjects  # noqa: E402
 
 
 def _project(tmp_path):
-    nov = tmp_path / 'mppsc new nov'
+    nov = tmp_path / 'paper new nov'
     step0 = nov / 'runtime' / 'step0'
     step0.mkdir(parents=True)
     catalog = {

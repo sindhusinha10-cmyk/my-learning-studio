@@ -2,24 +2,24 @@
   "artifacts": {
     "coverage": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/modern-history/coverage.json"
+      "path": "paper new nov/runtime/step1/modern-history/coverage.json"
     },
     "skeleton": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/modern-history/skeleton.json"
+      "path": "paper new nov/runtime/step1/modern-history/skeleton.json"
     },
     "story": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/modern-history/story.json"
+      "path": "paper new nov/runtime/step1/modern-history/story.json"
     },
     "toc": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/modern-history/toc.json"
+      "path": "paper new nov/runtime/step1/modern-history/toc.json"
     }
   },
   "book_id": "f607ef7169b2ad33e4f8aaed",
   "extraction": {
-    "md_path": "mppsc new nov/book_md/f607ef7169b2ad33e4f8aaed.md",
+    "md_path": "paper new nov/book_md/f607ef7169b2ad33e4f8aaed.md",
     "md_sha256": "6729efde21084db0c0949f0684759a187ded0dd7158b79478e36c2cfd31a74c7",
     "pages_done": 203,
     "status": "COMPLETED",

@@ -1,5 +1,5 @@
 import re
-with open('C:/Users/AkshatSinha/Documents/avd/mppsc avd/mppsc new nov/step0/server.py', 'r', encoding='utf-8') as f:
+with open('C:/Users/AkshatSinha/Documents/avd/mppsc avd/paper new nov/step0/server.py', 'r', encoding='utf-8') as f:
     content = f.read()
 
 ai_routes = re.findall(r"url\.path == '(/api/[^']+)'", content)

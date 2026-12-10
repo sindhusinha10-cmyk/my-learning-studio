@@ -2,19 +2,19 @@
   "artifacts": {
     "coverage": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+      "path": "paper new nov/runtime/step1/polity/coverage.json"
     },
     "skeleton": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+      "path": "paper new nov/runtime/step1/polity/skeleton.json"
     },
     "story": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/polity/story.json"
+      "path": "paper new nov/runtime/step1/polity/story.json"
     },
     "toc": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+      "path": "paper new nov/runtime/step1/polity/toc.json"
     }
   },
   "book_id": "c18681e7b93931010fc8e5d2",

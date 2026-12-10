@@ -16,9 +16,9 @@ and it writes a file only when its content would change, so a second run leaves
 every byte and every mtime alone.
 
 Where the facts come from:
-  catalog        mppsc new nov/runtime/step0/catalog.json, the scanned sources
-  index          mppsc new nov/runtime/step0/book_md_index.json, the extracted Markdown
-  classification mppsc new nov/step0/subject_pipeline.py when it imports, else the
+  catalog        paper new nov/runtime/step0/catalog.json, the scanned sources
+  index          paper new nov/runtime/step0/book_md_index.json, the extracted Markdown
+  classification paper new nov/step0/subject_pipeline.py when it imports, else the
                  small path keyword table in this file that mirrors it
   gate state     work/subjects/<slug>/pipeline-state.json, the tracked ledger
 
@@ -43,7 +43,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
-NOV = PROJECT / 'mppsc new nov'
+NOV = PROJECT / 'paper new nov'
 STEPS = ('step0', 'step1', 'step2', 'step3', 'step4', 'step5')
 STEP_LABELS = {
     'step0': 'Intake and extraction',
@@ -55,7 +55,7 @@ STEP_LABELS = {
 }
 REPORT_KINDS = ('implementation', 'validation', 'testing')
 
-# Mirrors DEFAULT_SUBJECTS in mppsc new nov/step0/subject_pipeline.py. It is a
+# Mirrors DEFAULT_SUBJECTS in paper new nov/step0/subject_pipeline.py. It is a
 # fallback only: the real registry is read from that module when it imports.
 FALLBACK_SUBJECTS = (
     ('modern-history', 'Modern History'),
@@ -109,7 +109,7 @@ def _sha256(path):
 
 def _registry(project):
     """Subject list from the real registry, with the fallback when it is absent."""
-    nov = Path(project) / 'mppsc new nov'
+    nov = Path(project) / 'paper new nov'
     step0 = nov / 'step0'
     if step0.is_dir() and str(step0) not in sys.path:
         sys.path.insert(0, str(step0))
@@ -384,7 +384,7 @@ def _ensure_dirs(root, check, drift):
 def scaffold(project=PROJECT, nov=None, subjects=None, check=False):
     """Create or refresh the scaffold. Returns a summary dict; writes nothing on --check."""
     project = Path(project)
-    nov = Path(nov) if nov else project / 'mppsc new nov'
+    nov = Path(nov) if nov else project / 'paper new nov'
     registry, registry_module = _registry(project)
     allowed = {item['subject_id'] for item in registry}
     catalog = _catalog_books(nov)
@@ -472,7 +472,7 @@ def scaffold(project=PROJECT, nov=None, subjects=None, check=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Create the standardized subject scaffold.')
     parser.add_argument('--project', default=str(PROJECT))
-    parser.add_argument('--nov', default=None, help='path to the "mppsc new nov" folder')
+    parser.add_argument('--nov', default=None, help='path to the "paper new nov" folder')
     parser.add_argument('--subjects', default='', help='comma separated subject slugs')
     parser.add_argument('--check', action='store_true', help='report drift and write nothing')
     parser.add_argument('--json', action='store_true')

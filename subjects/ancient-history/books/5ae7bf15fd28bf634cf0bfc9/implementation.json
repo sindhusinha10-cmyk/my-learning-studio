@@ -2,24 +2,24 @@
   "artifacts": {
     "coverage": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/ancient-history/coverage.json"
+      "path": "paper new nov/runtime/step1/ancient-history/coverage.json"
     },
     "skeleton": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/ancient-history/skeleton.json"
+      "path": "paper new nov/runtime/step1/ancient-history/skeleton.json"
     },
     "story": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/ancient-history/story.json"
+      "path": "paper new nov/runtime/step1/ancient-history/story.json"
     },
     "toc": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/ancient-history/toc.json"
+      "path": "paper new nov/runtime/step1/ancient-history/toc.json"
     }
   },
   "book_id": "5ae7bf15fd28bf634cf0bfc9",
   "extraction": {
-    "md_path": "mppsc new nov/book_md/5ae7bf15fd28bf634cf0bfc9.md",
+    "md_path": "paper new nov/book_md/5ae7bf15fd28bf634cf0bfc9.md",
     "md_sha256": "992e0b99ae3544ed6a30143b3209a67fdc8b583649a06f93c6ae442a9f58804f",
     "pages_done": 284,
     "status": "COMPLETED",

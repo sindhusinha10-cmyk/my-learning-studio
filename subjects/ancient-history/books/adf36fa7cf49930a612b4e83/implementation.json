@@ -2,19 +2,19 @@
   "artifacts": {
     "coverage": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/ancient-history/coverage.json"
+      "path": "paper new nov/runtime/step1/ancient-history/coverage.json"
     },
     "skeleton": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/ancient-history/skeleton.json"
+      "path": "paper new nov/runtime/step1/ancient-history/skeleton.json"
     },
     "story": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/ancient-history/story.json"
+      "path": "paper new nov/runtime/step1/ancient-history/story.json"
     },
     "toc": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/ancient-history/toc.json"
+      "path": "paper new nov/runtime/step1/ancient-history/toc.json"
     }
   },
   "book_id": "adf36fa7cf49930a612b4e83",

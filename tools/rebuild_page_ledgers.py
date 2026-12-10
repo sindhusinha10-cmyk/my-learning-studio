@@ -7,7 +7,7 @@ recovered from them. The PDF that a book was extracted from is still on this hos
 so this script reads it with pypdf and writes a new ledger beside the Step 1
 artifacts, never over the Step 0 evidence:
 
-    mppsc new nov/runtime/step1/<subject>/rebuilt_ledgers/<book_id>.pages.json
+    paper new nov/runtime/step1/<subject>/rebuilt_ledgers/<book_id>.pages.json
 
 What the rebuilt ledger holds, and what it does not:
 
@@ -20,7 +20,7 @@ What the rebuilt ledger holds, and what it does not:
 A page whose PDF text layer is empty is recorded as route EMPTY, not as a page
 with no content. Nothing here guesses a page number or an OCR result.
 
-    "mppsc new nov/step0/.venv/Scripts/python.exe" tools/rebuild_page_ledgers.py --subject polity
+    "paper new nov/step0/.venv/Scripts/python.exe" tools/rebuild_page_ledgers.py --subject polity
 """
 import argparse
 import hashlib
@@ -31,7 +31,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
-NOV = PROJECT / 'mppsc new nov'
+NOV = PROJECT / 'paper new nov'
 
 LABEL_RE = re.compile(r'^[\[\(]?([0-9]{1,4})[\]\)]?$')
 DASHES = (chr(8211), chr(8212))

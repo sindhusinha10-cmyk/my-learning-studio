@@ -2,11 +2,11 @@ import sys
 from pathlib import Path
 
 files = [
-    "mppsc new nov/step0/server.py",
-    "mppsc new nov/step3/explanation_scorer.py",
-    "mppsc new nov/step3/tests/test_explanation_scorer.py",
-    "mppsc new nov/prompts/master-ide-step0-to-step5-prompt.md",
-    "mppsc new nov/prompts/explanation-quality-scorer-prompt.md",
+    "paper new nov/step0/server.py",
+    "paper new nov/step3/explanation_scorer.py",
+    "paper new nov/step3/tests/test_explanation_scorer.py",
+    "paper new nov/prompts/master-ide-step0-to-step5-prompt.md",
+    "paper new nov/prompts/explanation-quality-scorer-prompt.md",
 ]
 
 em_dash = "\u2014"
@@ -35,7 +35,7 @@ for f in files:
     if em_dash not in content and en_dash not in content:
         print(f"OK: {f}")
 
-if not Path("mppsc new nov/step0/server.py").exists():
+if not Path("paper new nov/step0/server.py").exists():
     print("Note: Files have spaces in path, using glob")
     
 print("Done")

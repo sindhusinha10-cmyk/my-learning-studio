@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-APP = ROOT / 'mppsc new nov'
+APP = ROOT / 'paper new nov'
 INDEX = APP / 'runtime' / 'step0' / 'book_md_index.json'
 SNAPSHOT = ROOT / 'work' / 'state' / 'book_md_index.json'
 

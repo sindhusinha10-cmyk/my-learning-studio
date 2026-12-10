@@ -2,19 +2,19 @@
   "artifacts": {
     "coverage": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/science/coverage.json"
+      "path": "paper new nov/runtime/step1/science/coverage.json"
     },
     "skeleton": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/science/skeleton.json"
+      "path": "paper new nov/runtime/step1/science/skeleton.json"
     },
     "story": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/science/story.json"
+      "path": "paper new nov/runtime/step1/science/story.json"
     },
     "toc": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/science/toc.json"
+      "path": "paper new nov/runtime/step1/science/toc.json"
     }
   },
   "book_id": "1edf578b1cb9965054f250dd",

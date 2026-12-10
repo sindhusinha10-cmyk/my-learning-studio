@@ -6,7 +6,7 @@ the book identity and the section path separate it, and says what the leftover
 genuinely cannot resolve. It reads `runtime/step1/<subject>/toc.json` and writes a
 markdown report beside the subject artifacts. It changes no gate and no artifact.
 
-    "mppsc new nov/step0/.venv/Scripts/python.exe" tools/explain_ambiguous_rows.py --subject polity
+    "paper new nov/step0/.venv/Scripts/python.exe" tools/explain_ambiguous_rows.py --subject polity
 
 Four causes are separated, and each is decided from the row's own recorded evidence:
 
@@ -29,7 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
-NOV = PROJECT / 'mppsc new nov'
+NOV = PROJECT / 'paper new nov'
 DASHES = (chr(8211), chr(8212))
 
 ASCII_WORD = re.compile(r"^[A-Za-z0-9 ,.;:'()&/\-]+$")

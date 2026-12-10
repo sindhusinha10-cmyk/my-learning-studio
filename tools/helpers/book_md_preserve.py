@@ -1,5 +1,5 @@
 """One-off migration: copy md_ready book.md files from gitignored runtime into
-the tracked directory 'mppsc new nov/book_md/', write MANIFEST.json, back up and
+the tracked directory 'paper new nov/book_md/', write MANIFEST.json, back up and
 re-point book_md_index.json. Run from workspace root."""
 import json
 import hashlib
@@ -8,10 +8,10 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
-INDEX_PATH = ROOT / "mppsc new nov" / "runtime" / "step0" / "book_md_index.json"
-BACKUP_PATH = ROOT / "mppsc new nov" / "runtime" / "step0" / "book_md_index.backup.json"
-CATALOG_PATH = ROOT / "mppsc new nov" / "runtime" / "step0" / "catalog.json"
-DEST_DIR = ROOT / "mppsc new nov" / "book_md"
+INDEX_PATH = ROOT / "paper new nov" / "runtime" / "step0" / "book_md_index.json"
+BACKUP_PATH = ROOT / "paper new nov" / "runtime" / "step0" / "book_md_index.backup.json"
+CATALOG_PATH = ROOT / "paper new nov" / "runtime" / "step0" / "catalog.json"
+DEST_DIR = ROOT / "paper new nov" / "book_md"
 
 def sha256_file(p):
     h = hashlib.sha256()
@@ -53,7 +53,7 @@ def main():
         size = dest.stat().st_size
         total_bytes += size
         copied += 1
-        rel = "mppsc new nov/book_md/" + book_id + ".md"
+        rel = "paper new nov/book_md/" + book_id + ".md"
         title = catalog.get(book_id, {}).get("title") or b.get("title")
         manifest_books.append({
             "book_id": book_id,

@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-STEP1 = ROOT / 'mppsc new nov' / 'step1'
+STEP1 = ROOT / 'paper new nov' / 'step1'
 sys.path.insert(0, str(STEP1))
 
 import topic_dedup  # noqa: E402
@@ -43,7 +43,7 @@ def _save(path, payload):
 
 
 def dedupe_subject(subject):
-    root = ROOT / 'mppsc new nov' / 'runtime' / 'step1' / subject
+    root = ROOT / 'paper new nov' / 'runtime' / 'step1' / subject
     report = dict(subject=subject, toc=None, skeleton=None)
     toc_path = root / 'toc.json'
     if toc_path.is_file():

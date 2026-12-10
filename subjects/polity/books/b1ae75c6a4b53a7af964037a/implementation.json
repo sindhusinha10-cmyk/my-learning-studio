@@ -2,24 +2,24 @@
   "artifacts": {
     "coverage": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/polity/coverage.json"
+      "path": "paper new nov/runtime/step1/polity/coverage.json"
     },
     "skeleton": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/polity/skeleton.json"
+      "path": "paper new nov/runtime/step1/polity/skeleton.json"
     },
     "story": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/polity/story.json"
+      "path": "paper new nov/runtime/step1/polity/story.json"
     },
     "toc": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/polity/toc.json"
+      "path": "paper new nov/runtime/step1/polity/toc.json"
     }
   },
   "book_id": "b1ae75c6a4b53a7af964037a",
   "extraction": {
-    "md_path": "mppsc new nov/book_md/b1ae75c6a4b53a7af964037a.md",
+    "md_path": "paper new nov/book_md/b1ae75c6a4b53a7af964037a.md",
     "md_sha256": "130fff422a100b6eb4ece0ed705741fe65ebbaa7709147d794dd2c75dc350f1c",
     "pages_done": 0,
     "status": "COMPLETED",

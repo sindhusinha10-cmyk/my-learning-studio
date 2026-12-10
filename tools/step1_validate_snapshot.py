@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-NOV = REPO / 'mppsc new nov'
+NOV = REPO / 'paper new nov'
 
 
 class _EmptyStore:

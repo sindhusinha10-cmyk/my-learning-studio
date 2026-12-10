@@ -6,11 +6,11 @@ import re
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent
-PIPELINE_RUNNER = PROJECT / "mppsc new nov" / "pipeline_runner.py"
-SERVER_PY = PROJECT / "mppsc new nov" / "step0" / "server.py"
-GATE_POLICY = PROJECT / "mppsc new nov" / "step0" / "gate_policy.py"
-GATE_POLICY_TEST = PROJECT / "mppsc new nov" / "step0" / "tests" / "test_gate_policy.py"
-VALIDATOR_GUARD_TEST = PROJECT / "mppsc new nov" / "step1" / "tests" / "test_validator_guard.py"
+PIPELINE_RUNNER = PROJECT / "paper new nov" / "pipeline_runner.py"
+SERVER_PY = PROJECT / "paper new nov" / "step0" / "server.py"
+GATE_POLICY = PROJECT / "paper new nov" / "step0" / "gate_policy.py"
+GATE_POLICY_TEST = PROJECT / "paper new nov" / "step0" / "tests" / "test_gate_policy.py"
+VALIDATOR_GUARD_TEST = PROJECT / "paper new nov" / "step1" / "tests" / "test_validator_guard.py"
 COORDINATION_DIR = PROJECT / "work" / "coordination-v1" / "data" / "mail"
 
 

@@ -1,5 +1,5 @@
 import json
-with open('mppsc new nov/runtime/step0/catalog.json') as f:
+with open('paper new nov/runtime/step0/catalog.json') as f:
     catalog = json.load(f)
 
 # Check specific economy book IDs

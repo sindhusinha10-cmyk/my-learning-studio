@@ -2,24 +2,24 @@
   "artifacts": {
     "coverage": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/economy/coverage.json"
+      "path": "paper new nov/runtime/step1/economy/coverage.json"
     },
     "skeleton": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/economy/skeleton.json"
+      "path": "paper new nov/runtime/step1/economy/skeleton.json"
     },
     "story": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/economy/story.json"
+      "path": "paper new nov/runtime/step1/economy/story.json"
     },
     "toc": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/economy/toc.json"
+      "path": "paper new nov/runtime/step1/economy/toc.json"
     }
   },
   "book_id": "987d71c5bf97248ab52e284b",
   "extraction": {
-    "md_path": "mppsc new nov/book_md/987d71c5bf97248ab52e284b.md",
+    "md_path": "paper new nov/book_md/987d71c5bf97248ab52e284b.md",
     "md_sha256": "9c67866dc007dc22502f137968f90b1f350caf2dfc48cb0722a5541ae981592d",
     "pages_done": 0,
     "status": "COMPLETED",

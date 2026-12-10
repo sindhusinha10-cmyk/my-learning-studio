@@ -1,7 +1,7 @@
 import json
-with open('mppsc new nov/runtime/step0/catalog.json') as f:
+with open('paper new nov/runtime/step0/catalog.json') as f:
     catalog = json.load(f)
-with open('mppsc new nov/runtime/step0/jobs.json') as f:
+with open('paper new nov/runtime/step0/jobs.json') as f:
     jobs = json.load(f)
 
 book_status = {}

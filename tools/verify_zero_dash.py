@@ -2,16 +2,16 @@ import sys
 from pathlib import Path
 
 files_to_check = [
-    "mppsc new nov/step2/passage_collector.py",
-    "mppsc new nov/step2/ourdata_builder.py",
-    "mppsc new nov/step2/service.py",
-    "mppsc new nov/step2/tests/test_passage_collector.py",
-    "mppsc new nov/step2/tests/test_ourdata_builder.py",
-    "mppsc new nov/step2/tests/test_service.py",
+    "paper new nov/step2/passage_collector.py",
+    "paper new nov/step2/ourdata_builder.py",
+    "paper new nov/step2/service.py",
+    "paper new nov/step2/tests/test_passage_collector.py",
+    "paper new nov/step2/tests/test_ourdata_builder.py",
+    "paper new nov/step2/tests/test_service.py",
     ".planning/phases/09-step3-teacher-writing/09-SPEC.md",
     ".planning/phases/09-step3-teacher-writing/09-PLAN.md",
-    "mppsc new nov/prompts/step3-writing-prompt.md",
-    "mppsc new nov/step0/server.py",
+    "paper new nov/prompts/step3-writing-prompt.md",
+    "paper new nov/step0/server.py",
 ]
 
 em_dash = "\u2014"

@@ -2,24 +2,24 @@
   "artifacts": {
     "coverage": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/exam/coverage.json"
+      "path": "paper new nov/runtime/step1/exam/coverage.json"
     },
     "skeleton": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/exam/skeleton.json"
+      "path": "paper new nov/runtime/step1/exam/skeleton.json"
     },
     "story": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/exam/story.json"
+      "path": "paper new nov/runtime/step1/exam/story.json"
     },
     "toc": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/exam/toc.json"
+      "path": "paper new nov/runtime/step1/exam/toc.json"
     }
   },
   "book_id": "6f992a6d98db4c9a74d7452c",
   "extraction": {
-    "md_path": "mppsc new nov/book_md/6f992a6d98db4c9a74d7452c.md",
+    "md_path": "paper new nov/book_md/6f992a6d98db4c9a74d7452c.md",
     "md_sha256": "f564a5c3d356b71c2819bb4ccd6fc2e631565e93e2f7382098062e138c41c897",
     "pages_done": 0,
     "status": "COMPLETED",

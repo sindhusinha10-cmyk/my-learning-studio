@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
-NOV = PROJECT / 'mppsc new nov'
+NOV = PROJECT / 'paper new nov'
 
 
 def _read(path):

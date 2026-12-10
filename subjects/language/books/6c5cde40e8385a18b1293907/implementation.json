@@ -2,24 +2,24 @@
   "artifacts": {
     "coverage": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/language/coverage.json"
+      "path": "paper new nov/runtime/step1/language/coverage.json"
     },
     "skeleton": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/language/skeleton.json"
+      "path": "paper new nov/runtime/step1/language/skeleton.json"
     },
     "story": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/language/story.json"
+      "path": "paper new nov/runtime/step1/language/story.json"
     },
     "toc": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/language/toc.json"
+      "path": "paper new nov/runtime/step1/language/toc.json"
     }
   },
   "book_id": "6c5cde40e8385a18b1293907",
   "extraction": {
-    "md_path": "mppsc new nov/book_md/6c5cde40e8385a18b1293907.md",
+    "md_path": "paper new nov/book_md/6c5cde40e8385a18b1293907.md",
     "md_sha256": "d479ef5081fee59e3dffb7dd45b011665f7f1a295609e815d55739cc0cbcab22",
     "pages_done": 0,
     "status": "COMPLETED",

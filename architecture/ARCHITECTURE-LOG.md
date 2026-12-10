@@ -170,3 +170,19 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - Economy G-COV-1 is below the 90% floor at 72.4% (92 of 127 units). It was 72.4% before this change, so it is a separate coverage task, not a title task.
   - The 281 refused polity headings come from one quarantined Hindi book (`1307f2201fea6637d62961de`). They are counted, not converted. An English replacement book for that subject area is the only way to recover them.
   - Same (parent, title) pairs across books are kept on purpose. Merging them would need an Owner decision, because it would collapse two different chapters into one.
+
+## 2026-12-10T15:40:30Z | antigravity-avd
+
+- **User Request / Amendment:**
+  1. Rename remaining `mppsc` folders (`mppsc new nov`, `mppsc important`) to `paper new nov` and `paper important`, and update all path/import references.
+  2. Fix Priority 1 from Researcher2's audit: move the 5 specific GET routes (`/api/step0/book-index`, `/api/step2/proposals`, `/api/step3/chapter`, `/api/step4/image-prompts`, `/api/step4/visual-options`) above the generic `/api/stepN/...` handlers in `step0/server.py`.
+  3. Verify with `pytest` and `tools/nodash.py`, commit, and push to `origin/arena/deepai-master-factory`.
+- **What Changed & Why:**
+  - Renamed `mppsc new nov/` to `paper new nov/` and `mppsc important/` to `paper important/`.
+  - Updated 410 code, config, and per-book `implementation.json` files to reference `paper new nov` and `paper important`.
+  - Moved `/api/step0/book-index`, `/api/step2/proposals`, `/api/step3/chapter`, `/api/step4/visual-options`, and `/api/step4/image-prompts` above their respective generic `/api/stepN/` prefix handlers in `paper new nov/step0/server.py` (`py_compile` passed).
+- **Delivered:**
+  - `paper new nov/`, `paper important/`, updated references across 410 files, `paper new nov/step0/server.py`.
+  - `pytest "paper new nov/step1/tests" "tools/tests/test_scaffold_subjects.py"`: 454 passed, 2 skipped, 1 pre-existing failure (`test_story_builder.py::test_real_modern_history_skeleton_builds_one_segment_per_supported_topic`).
+  - `tools/nodash.py "paper new nov"`: exit 0 (`no dashes on the served surfaces`).
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.

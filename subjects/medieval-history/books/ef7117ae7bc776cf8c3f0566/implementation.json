@@ -2,24 +2,24 @@
   "artifacts": {
     "coverage": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/medieval-history/coverage.json"
+      "path": "paper new nov/runtime/step1/medieval-history/coverage.json"
     },
     "skeleton": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/medieval-history/skeleton.json"
+      "path": "paper new nov/runtime/step1/medieval-history/skeleton.json"
     },
     "story": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/medieval-history/story.json"
+      "path": "paper new nov/runtime/step1/medieval-history/story.json"
     },
     "toc": {
       "exists": true,
-      "path": "mppsc new nov/runtime/step1/medieval-history/toc.json"
+      "path": "paper new nov/runtime/step1/medieval-history/toc.json"
     }
   },
   "book_id": "ef7117ae7bc776cf8c3f0566",
   "extraction": {
-    "md_path": "mppsc new nov/book_md/ef7117ae7bc776cf8c3f0566.md",
+    "md_path": "paper new nov/book_md/ef7117ae7bc776cf8c3f0566.md",
     "md_sha256": "b51a1f480e137e086d5e461c8f1a6f2c5e4dec61c9ad8175238e91aabb53b8be",
     "pages_done": 62,
     "status": "COMPLETED",

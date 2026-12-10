@@ -2,19 +2,19 @@
   "artifacts": {
     "coverage": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/geography/coverage.json"
+      "path": "paper new nov/runtime/step1/geography/coverage.json"
     },
     "skeleton": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/geography/skeleton.json"
+      "path": "paper new nov/runtime/step1/geography/skeleton.json"
     },
     "story": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/geography/story.json"
+      "path": "paper new nov/runtime/step1/geography/story.json"
     },
     "toc": {
       "exists": false,
-      "path": "mppsc new nov/runtime/step1/geography/toc.json"
+      "path": "paper new nov/runtime/step1/geography/toc.json"
     }
   },
   "book_id": "8e770af73192d438940ab83b",

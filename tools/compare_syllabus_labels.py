@@ -7,7 +7,7 @@ answer both questions. This tool loads both trees, keeps the TOC rows fixed, and
 measures every combination, so the Owner can choose from numbers instead of
 arguments.
 
-    "mppsc new nov/step0/.venv/Scripts/python.exe" tools/compare_syllabus_labels.py --subject polity
+    "paper new nov/step0/.venv/Scripts/python.exe" tools/compare_syllabus_labels.py --subject polity
 
 What is held fixed across every column: the TOC rows, the tokenizer, the two-token
 floor, the ambiguous and unconfirmed refusals, and the linked-sheet reading. What
@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
-NOV = PROJECT / 'mppsc new nov'
+NOV = PROJECT / 'paper new nov'
 STEP1 = NOV / 'step1'
 DASHES = (chr(8211), chr(8212))
 
