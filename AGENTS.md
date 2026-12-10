@@ -207,3 +207,14 @@ Owner decision (2026-12-09): every change to the shape of the pipeline, to how a
 - Zero U+2013 and zero U+2014 in the log, per section 2.
 
 
+
+## 10. Architecture and amendment log
+
+- Every AI session must read `architecture/ARCHITECTURE-LOG.md` at startup to see the latest user amendments, architectural decisions, and remaining work.
+- Before finishing or committing any substantive change, append a timestamped (`UTC ISO-8601`) entry to `architecture/ARCHITECTURE-LOG.md` recording:
+  1. `User Request / Amendment`
+  2. `Planned`
+  3. `What Changed & Why`
+  4. `Delivered` (exact files, commit hash, and test/nodash results)
+  5. `Remaining / Next`
+- Strictly zero U+2013 and U+2014 dashes in all entries.
