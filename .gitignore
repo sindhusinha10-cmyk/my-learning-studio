@@ -64,3 +64,5 @@ step0-modernhistory-status.md
 secrets/
 *.tsbuildinfo
 work/*_before.json
+
+.tmp.driveupload/
