@@ -26,8 +26,8 @@ The tool names one of four states, so an empty subject is never read as a pass:
 | language | NO_EVIDENCE | 0 | 0 | 0 | placeholder TOC and skeleton from 2026-12-07 |
 | exam | NO_EVIDENCE | 0 | 0 | 0 | placeholder TOC and skeleton from 2026-12-07 |
 | other | NO_EVIDENCE | 0 | 0 | 0 | placeholder TOC and skeleton from 2026-12-07 |
-| geography | NOT_RUN | none | none | 0 | no runtime artifact and no `subjects/geography/sources/` file |
-| science | NOT_RUN | none | none | 0 | no runtime artifact and no `subjects/science/sources/` file |
+| geography | NOT_RUN | none | none | 36 | no runtime artifact and no `subjects/geography/sources/` file; book `49c9ee2a3463df28520d6eed` quarantined (NOT_USABLE), 35 remaining books all `SOURCE_MISSING` |
+| science | NOT_RUN | none | none | 3 | no runtime artifact and no `subjects/science/sources/` file; all 3 books `SOURCE_MISSING` |
 
 PASS is a technical measurement of the 14 deterministic checks. It is not the
 Owner gate. Step 1 `accept_toc` stays PENDING for all three subjects.
@@ -56,3 +56,19 @@ G-COV-1 asks for 90 percent real topic coverage.
 
 The floor is not raised or lowered by an edit. Both short subjects stay below it
 until the corpus holds the chapters that teach those units.
+
+## Quarantined non-subject books (audit B-006)
+
+The following non-subject files were excluded from Step 1 intake and recorded as
+`NOT_USABLE` in their per-book `implementation.json` (no runtime artifact was
+touched; none of the three is present in any `runtime/step1/<subject>/toc.json`):
+
+- `49c9ee2a3463df28520d6eed` — `_OceanofPDF.com_Web_Development_Toolkit_for_Java_Developers_-_Nirali_Dabhi.pdf` in `geography` (Web Development toolkit, not geography).
+- `7d0dc8deb224664642330ae6` — `Modern nursing resume.docx` in `modern-history` (resume, not modern history).
+- `371b694d8fd27689b4d17588` — `Welcome to HDFC Bank NetBanking.pdf` in `economy` (banking net-banking PDF, not economy).
+
+`tools/run_step1_subject.py --subject geography` and `--subject science` both report
+"no recorded books in .../toc.json" (no runtime toc exists), and
+`tools/step1_validate_snapshot.py --subject geography|science` returns `state=NOT_RUN`.
+Neither subject can produce real Step 1 artifacts until source markdown and page
+ledgers exist for their books; all geography and science books are `SOURCE_MISSING`.

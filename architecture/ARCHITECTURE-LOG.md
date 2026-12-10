@@ -406,3 +406,17 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 - **Related files:**
   - `paper new nov/step3/writer.py`
   - `architecture/ARCHITECTURE-LOG.md`
+
+## 2026-12-10T22:26:00Z | antigravity-avd
+
+- **User Request / Amendment:**
+  Verify `run_all_suites.py` on `0d86b979`, commit Kilo's quarantine/readiness/bug-ledger updates, and push to `origin/arena/deepai-master-factory`.
+- **Delivered:**
+  - `paper new nov/testing/reports/BUGS-AND-FIXES.md`
+  - `subjects/economy/books/371b694d8fd27689b4d17588/implementation.json` (quarantined)
+  - `subjects/geography/books/49c9ee2a3463df28520d6eed/implementation.json` (quarantined)
+  - `subjects/modern-history/books/7d0dc8deb224664642330ae6/implementation.json` (quarantined)
+  - `work/reports/STEP1-SUBJECT-READINESS-2026-12-10.md`
+  - `paper new nov/testing/run_all_suites.py`: `passed=6, failed=0, skipped=6, errors=0` (exit `0`).
+  - `tools/nodash.py "paper new nov"`: exit `0`.
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.

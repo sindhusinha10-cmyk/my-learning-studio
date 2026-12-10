@@ -37,7 +37,11 @@
     "present": false,
     "relative_path": ""
   },
-  "status": "SOURCE_MISSING",
+  "status": "NOT_USABLE",
+  "quarantine": {
+    "decision": "NOT_USABLE",
+    "reason": "Non-subject book _OceanofPDF.com_Web_Development_Toolkit_for_Java_Developers_-_Nirali_Dabhi.pdf does not belong to geography; excluded from Step 1 intake per audit B-006."
+  },
   "step1": {
     "skeleton_nodes": 0,
     "toc_rows": 0

@@ -37,7 +37,11 @@
     "present": false,
     "relative_path": ""
   },
-  "status": "SOURCE_MISSING",
+  "status": "NOT_USABLE",
+  "quarantine": {
+    "decision": "NOT_USABLE",
+    "reason": "Non-subject book Modern nursing resume.docx does not belong to modern-history; excluded from Step 1 intake per audit B-006."
+  },
   "step1": {
     "skeleton_nodes": 0,
     "toc_rows": 0
