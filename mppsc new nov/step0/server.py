@@ -595,6 +595,201 @@ def report_not_run_page(step, subject):
     )
 
 
+def _load_json_file(path):
+    try:
+        return json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+
+
+def _normalize_report(report, key):
+    if not isinstance(report, dict):
+        return None
+    inner = report.get('report')
+    data = dict(inner) if isinstance(inner, dict) else dict(report)
+    data['report_id'] = data.get('report_id') or key
+    checks = data.get('checks')
+    if not isinstance(checks, list):
+        checks = []
+    counts = data.get('counts')
+    if not isinstance(counts, dict):
+        counts = {}
+    return {
+        'report_id': str(data.get('report_id') or ''),
+        'kind': str(data.get('kind') or ''),
+        'step': str(data.get('step') or ''),
+        'subject': str(data.get('subject') or ''),
+        'status': str(data.get('status') or ''),
+        'ok': bool(data.get('ok')),
+        'generated_at': str(data.get('generated_at') or ''),
+        'duration_ms': data.get('duration_ms'),
+        'mode': str(data.get('mode') or ''),
+        'checks': checks,
+        'counts': counts,
+        'defects': data.get('defects') if isinstance(data.get('defects'), list) else [],
+        'suggestions': data.get('suggestions') if isinstance(data.get('suggestions'), list) else [],
+    }
+
+
+def _collect_step_reports(root, slug, step):
+    step_dir = root / 'runtime' / 'reports' / 'subjects' / slug / step
+    entries = []
+    seen = set()
+    if step_dir.is_dir():
+        for name in ('testing.json', 'validation.json', 'implementation.json'):
+            path = step_dir / name
+            if path.is_file():
+                report = _load_json_file(path)
+                entry = _normalize_report(report, path.stem)
+                if entry and entry['report_id'] and entry['report_id'] not in seen:
+                    seen.add(entry['report_id'])
+                    entries.append(entry)
+        for sub in sorted(step_dir.iterdir()):
+            if not sub.is_dir():
+                continue
+            for path in sorted(sub.glob('*.json')):
+                report = _load_json_file(path)
+                entry = _normalize_report(report, path.stem)
+                if entry and entry['report_id'] and entry['report_id'] not in seen:
+                    seen.add(entry['report_id'])
+                    entries.append(entry)
+    return entries
+
+
+def _load_ai_tester_for_subject(root, subject):
+    path = root / 'runtime' / 'reports' / 'ai_tester_report.json'
+    data = _load_json_file(path)
+    if not isinstance(data, dict):
+        return None
+    for item in data.get('subjects') or []:
+        if isinstance(item, dict) and str(item.get('subject') or '').lower() == str(subject).lower():
+            return item
+    return None
+
+
+def _render_reports_html(subject, step, entries, ai_tester):
+    total = 0
+    passed = 0
+    failed = 0
+    bugs = []
+    fixes = []
+    by_kind = {}
+    for ent in entries:
+        kind = ent['kind'] or 'unknown'
+        by_kind.setdefault(kind, []).append(ent)
+        counts = ent.get('counts') or {}
+        total += int(counts.get('total') or 0)
+        passed += int(counts.get('passed') or 0)
+        failed += int(counts.get('failed') or 0)
+        for ch in ent.get('checks') or []:
+            if not ch.get('ok'):
+                bugs.append({'kind': kind, 'entry': ent, 'check': ch})
+        for item in ent.get('defects') or []:
+            fixes.append({'kind': kind, 'entry': ent, 'item': item})
+        for item in ent.get('suggestions') or []:
+            fixes.append({'kind': kind, 'entry': ent, 'item': item})
+    rate = (passed / total * 100.0) if total else 0.0
+    kind_order = ['testing', 'validation', 'implementation']
+    kinds = [k for k in kind_order if k in by_kind] + [k for k in sorted(by_kind) if k not in kind_order]
+    esc = lambda t: html.escape(str(t or ''), quote=False)
+    out = []
+    out.append('<!doctype html><html lang="en"><head><meta charset="utf-8">')
+    out.append('<title>Aggregate Report: {0} / {1}</title>'.format(esc(subject), esc(step)))
+    out.append('<style>body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px;}.wrap{max-width:1180px;margin:0 auto;}h1{font-size:1.5rem;margin:0 0 8px 0;}.meta{color:#94a3b8;font-size:0.9rem;margin-bottom:18px;}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px;}.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px;}.card .label{color:#94a3b8;font-size:0.8rem;text-transform:uppercase;letter-spacing:.05em;}.card .value{font-size:1.75rem;font-weight:700;margin-top:4px;}.card.pass .value{color:#4ade80;}.card.fail .value{color:#f87171;}h2{font-size:1.1rem;margin:22px 0 10px 0;color:#cbd5e1;}table{width:100%;border-collapse:collapse;background:#1e293b;border:1px solid #334155;border-radius:10px;overflow:hidden;margin-bottom:14px;}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #334155;font-size:12.5px;vertical-align:top;}th{background:#0f172a;color:#94a3b8;font-size:10px;text-transform:uppercase;}.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:700;}.badge.pass{background:rgba(34,197,94,0.18);color:#4ade80;border:1px solid rgba(34,197,94,0.35);}.badge.fail{background:rgba(239,68,68,0.18);color:#f87171;border:1px solid rgba(239,68,68,0.35);}.detail{color:#94a3b8;font-size:11.5px;max-width:520px;word-break:break-word;}.muted{color:#94a3b8;font-size:0.85rem;margin-top:4px;}details{border:1px solid #334155;border-radius:8px;margin-bottom:10px;background:#111827;overflow:hidden;}summary{padding:10px 14px;cursor:pointer;font-weight:600;color:#cbd5e1;}summary::-webkit-details-marker{display:none;}.kindhead{font-size:0.8rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}.bugs li,.fixes li{margin-bottom:6px;font-size:12.5px;color:#e2e8f0;}.bugs .kind,.fixes .kind{color:#94a3b8;font-size:0.8rem;text-transform:uppercase;}</style>')
+    out.append('</head><body><div class="wrap">')
+    out.append('<h1>Aggregate Test Report</h1>')
+    out.append('<div class="meta">Subject: {0} - Step: {1} - Generated: {2}</div>'.format(esc(subject), esc(step), esc(datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))))
+    out.append('<div class="summary">')
+    out.append('<div class="card"><div class="label">Total Checks</div><div class="value">{0}</div></div>'.format(total))
+    out.append('<div class="card pass"><div class="label">Passed</div><div class="value">{0}</div></div>'.format(passed))
+    out.append('<div class="card fail"><div class="label">Failed</div><div class="value">{0}</div></div>'.format(failed))
+    out.append('<div class="card"><div class="label">Pass Rate</div><div class="value">{0:.1f}%</div></div>'.format(rate))
+    out.append('<div class="card"><div class="label">Report Entries</div><div class="value">{0}</div></div>'.format(len(entries)))
+    out.append('</div>')
+    if ai_tester:
+        out.append('<h2>AI Tester Quality Verdicts</h2>')
+        verdicts = ai_tester.get('verdicts') or []
+        evidence = ai_tester.get('evidence') or {}
+        apassed = int(ai_tester.get('passed') or 0)
+        afailed = int(ai_tester.get('failed') or 0)
+        ascore = ai_tester.get('score_pct')
+        out.append('<div class="summary">')
+        out.append('<div class="card"><div class="label">Questions</div><div class="value">{0}</div></div>'.format(len(verdicts)))
+        out.append('<div class="card"><div class="label">Passed</div><div class="value pass">{0}</div></div>'.format(apassed))
+        out.append('<div class="card"><div class="label">Failed</div><div class="value fail">{0}</div></div>'.format(afailed))
+        out.append('<div class="card"><div class="label">Score</div><div class="value">{0}%</div></div>'.format(ascore if ascore is not None else '-'))
+        out.append('</div>')
+        out.append('<table><thead><tr><th>#</th><th>Kind</th><th>Question</th><th>Result</th><th>Error</th></tr></thead><tbody>')
+        for i, v in enumerate(verdicts, 1):
+            vok = bool(v.get('ok'))
+            vcls = 'pass' if vok else 'fail'
+            vstatus = 'PASS' if vok else 'FAIL'
+            out.append("<tr><td>{0}</td><td>{1}</td><td>{2}</td><td><span class='badge {3}'>{4}</span></td><td class='detail'>{5}</td></tr>".format(i, esc(v.get('kind') or ''), esc(v.get('question') or ''), vcls, vstatus, esc(v.get('error') or '')))
+        out.append('</tbody></table>')
+        cov = evidence.get('coverage') or {}
+        link = evidence.get('link') or {}
+        prov = evidence.get('provenance') or {}
+        place = evidence.get('placement') or {}
+        out.append('<table><thead><tr><th>Evidence Area</th><th>Measure</th><th>Value</th></tr></thead><tbody>')
+        for area, measure, value in (
+            ('coverage', 'units', cov.get('units', '-')),
+            ('coverage', 'covered', cov.get('covered', '-')),
+            ('coverage', 'partial', cov.get('partial', '-')),
+            ('coverage', 'gap', cov.get('gap', '-')),
+            ('coverage', 'covered_pct', cov.get('covered_pct', '-')),
+            ('link', 'rows', link.get('rows', '-')),
+            ('link', 'missing_link_block', link.get('missing_link_block', '-')),
+            ('link', 'missing_locator', link.get('missing_locator', '-')),
+            ('provenance', 'segments', prov.get('segments', '-')),
+            ('provenance', 'real', prov.get('real', '-')),
+            ('provenance', 'fictional', prov.get('fictional', '-')),
+            ('provenance', 'real_pct', prov.get('real_pct', '-')),
+            ('placement', 'units', place.get('units', '-')),
+            ('placement', 'unplaced_units', place.get('unplaced_units', '-')),
+            ('placement', 'unframed_topics', place.get('unframed_topics', '-')),
+        ):
+            out.append('<tr><td>{0}</td><td>{1}</td><td class="detail">{2}</td></tr>'.format(esc(area), esc(measure), esc(value)))
+        out.append('</tbody></table>')
+    out.append('<h2>Test Results by Kind</h2>')
+    for kind in kinds:
+        out.append('<div class="kindhead">{0}</div>'.format(esc(kind)))
+        for ent in by_kind[kind]:
+            counts = ent.get('counts') or {}
+            checks_html = ''
+            for ch in ent.get('checks') or []:
+                chok = bool(ch.get('ok'))
+                chcls = 'pass' if chok else 'fail'
+                chstatus = 'PASSED' if chok else 'FAILED'
+                chname = esc(ch.get('check') or ch.get('name') or 'check')
+                chdetail = esc(ch.get('detail') or '')
+                checks_html += "<tr class='case-row {0}'><td><span class='badge {1}'>{2}</span></td><td>{3}</td><td class='detail'>{4}</td></tr>".format(chcls, chcls, chstatus, chname, chdetail)
+            out.append('<details><summary>{0} - {1} ({2}/{3})</summary>'.format(esc(ent['report_id']), esc(ent.get('status') or ''), int(counts.get('passed') or 0), int(counts.get('total') or 0)))
+            out.append('<table><thead><tr><th>Status</th><th>Check</th><th>Details</th></tr></thead><tbody>{0}</tbody></table>'.format(checks_html))
+            out.append('<div class="muted">generated {0} - mode {1} - duration {2} ms</div>'.format(esc(ent['generated_at']), esc(ent['mode']), ent['duration_ms'] if ent['duration_ms'] is not None else '-'))
+            out.append('</details>')
+    out.append('<h2>Bugs Found ({0})</h2>'.format(len(bugs)))
+    if bugs:
+        out.append('<ul class="bugs">')
+        for b in bugs:
+            ent = b['entry']
+            ch = b['check']
+            out.append('<li><div class="kind">{0} - {1}</div><div>{2}</div><div class="detail">{3}</div></li>'.format(esc(ent['kind']), esc(ent['report_id']), esc(ch.get('check') or ch.get('name') or 'check'), esc(ch.get('detail') or '')))
+        out.append('</ul>')
+    else:
+        out.append('<p class="muted">No failed checks.</p>')
+    out.append('<h2>Applied Fixes ({0})</h2>'.format(len(fixes)))
+    if fixes:
+        out.append('<ul class="fixes">')
+        for f in fixes:
+            ent = f['entry']
+            out.append('<li><div class="kind">{0} - {1}</div><div class="detail">{2}</div></li>'.format(esc(ent['kind']), esc(ent['report_id']), esc(f['item'])))
+        out.append('</ul>')
+    else:
+        out.append('<p class="muted">No defects or suggestions recorded.</p>')
+    out.append('</div></body></html>')
+    return ''.join(out)
+
+
 def write_pillar(step, kind, subject, report):
     """Persist one subject pillar through the single canonical writer. Never raises into a request."""
     try:
@@ -2899,7 +3094,6 @@ def build_handler(store):
                 rid = (args.get('id') or [''])[0]
                 step_q = (args.get('step') or [''])[0]
                 subj_q = (args.get('subject') or [''])[0].strip()
-                html_path = None
                 if subj_q and step_q:
                     try:
                         from subject_reports import sanitize_slug
@@ -2907,10 +3101,12 @@ def build_handler(store):
                     except Exception:
                         slug = None
                     if slug:
-                        candidate = PROJECT / 'runtime' / 'reports' / 'subjects' / slug / step_q / 'latest.html'
-                        if candidate.is_file():
-                            html_path = candidate
-                if html_path is None:
+                        entries = _collect_step_reports(PROJECT, slug, step_q)
+                        ai_tester = _load_ai_tester_for_subject(PROJECT, subj_q)
+                        html_body = _render_reports_html(subj_q, step_q, entries, ai_tester)
+                        return self.output(200, html_body.encode('utf-8'), 'text/html; charset=utf-8')
+                html_path = None
+                if rid or step_q:
                     html_path = resolve_report_html(RUNTIME / 'reports', rid, step_q)
                 if html_path is None or not html_path.is_file():
                     return self.output(200, report_not_run_page(step_q, subj_q), 'text/html; charset=utf-8')
