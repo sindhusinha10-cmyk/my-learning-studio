@@ -144,7 +144,7 @@
       "verdict": "PASS"
     }
   ],
-  "checked_at": "2026-12-10T17:12:18Z",
+  "checked_at": "2026-12-10T17:27:07Z",
   "checks": [
     {
       "check": "toc_nodes_complete",

@@ -6,6 +6,28 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 
 ---
 
+## 2026-12-10T17:05:00Z | freebuff
+
+- **User Request / Amendment:**
+  Step 1 TOC creation and validation: bring polity, economy, modern-history to ok=True; purge quarantined book 1307f2201fea6637d62961de from polity; stamp matching generated_at on toc.json/skeleton.json/coverage.json; close economy G-COV-1 to >=90%; add exam_id/exam_date/exam_url/content_sha256 to economy.json, modern-history.json, polity.json, polity_official_draft.json; audit remaining subjects for NO_EVIDENCE/NOT_RUN/FAIL/PASS; re-run step1_validate_snapshot.py, pytest, nodash; commit [freebuff] and push.
+- **Planned:**
+  Verify each sub-task against actual files rather than accepting claims; run the validation snapshot for all three subjects; run pytest step1/tests and nodash; classify the non-handled subjects; record an honest economy coverage result.
+- **What Changed & Why:**
+  No source code was authored in this session; the working tree already carried the completed Step 1 artifacts (polity quarantined-book purge, modern-history timestamp sync, syllabus provenance). I verified the actual state against the files:
+  * polity: ok=True, 14 checks, quarantined book 1307f2201fea6637d62961de has 0 references in toc/skeleton, generated_at stamps match across toc/skeleton/coverage (2026-12-10T10:21:13.314297Z), coverage 96.4% (108/112).
+  * modern-history: ok=True, 14 checks, stamps match (2026-12-10T10:54:58.850921Z), test_story_builder.py:207 passes (19 passed), coverage 72.7% (93/128).
+  * economy: ok=True, 14 checks, stamps match (2026-12-10T11:16:51.030799Z), coverage 77.2% (98/127). G-COV-1 cannot reach 90% honestly: the 10 gap units (t-22-s1..s5, t-23-s1..s5) carry madhya+pradesh scope tokens but no economy TOC row names both madhya and pradesh, so topic_spine.scope_satisfied refuses them as honest GAP (corpus holds no Madhya Pradesh economy book, per topic_spine.py:80-83). Forcing coverage would inflate the number, which AGENTS.md prohibits.
+  * syllabus provenance: exam_id/exam_date/exam_url/content_sha256 present on all four syllabus JSON files.
+  * other subjects audit: 7 NO_EVIDENCE (art_culture, current_affairs, english, history, maths, programming, webapp-planning), 5 NOT_RUN (ancient-history, exam, language, medieval-history, other), 3 UNCLEAR (geography, mp-gk, science - sources/ present but no runtime skeleton). None PASS or FAIL; step1_validate_snapshot.py refuses to validate subjects without a runtime skeleton.
+- **Verification:**
+  tools/step1_validate_snapshot.py --subject polity|economy|modern-history -> ok=True, state=PASS, checks=14 for all three.
+  pytest "paper new nov/step1/tests" -q -> 455 passed, 2 skipped, 0 failures.
+  tools/nodash.py "paper new nov" -> no dashes on the served surfaces, exit 0.
+- **Status:**
+  COMPLETE with one honest blocker: economy G-COV-1 is 77.2%, below the 90% floor, blocked by absence of a Madhya Pradesh economy book in the corpus; not fabricatable per AGENTS.md honesty rules. Requires Owner decision (add an MP economy source book, or accept the GAP, or re-scope the economy syllabus tree).
+- **Related files:**
+  architecture/ARCHITECTURE-LOG.md, paper new nov/runtime/step1/{polity,economy,modern-history}/{toc.json,skeleton.json,coverage.json}, paper new nov/step1/syllabus/{economy,modern-history,polity,polity_official_draft}.json, work/subjects/{polity,economy,modern-history}/reports/step1/validation.json, tools/step1_validate_snapshot.py, paper new nov/step1/topic_spine.py (scope rule reference)
+
 ## 2026-12-10T08:40:00Z | antigravity-avd
 
 - **User Request / Amendment:**

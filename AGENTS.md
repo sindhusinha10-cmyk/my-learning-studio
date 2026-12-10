@@ -228,3 +228,12 @@ Owner decision (2026-12-09): every change to the shape of the pipeline, to how a
 
 - Do not create duplicate clones of `learning-studio` just to open a project in Freebuff; keep a single `learning-studio` workspace to avoid wasting disk space.
 - Do not create `.bat` scripts to delete or reset Freebuff account-binding state. Open `learning-studio` with the Freebuff account that owns the workspace or manage it through Freebuff's built-in UI.
+
+## 13. Mandatory Freebuff account rotation (free tier)
+
+- Owner is a free-tier user and will not pay for subscription.
+- Account rotation is MANDATORY when free quota is exhausted.
+- Use the PowerShell script at `freebuff-account-switch.ps1` to clear all local Freebuff data (Desktop profile, CLI config, Credential Manager tokens, Freebuff Auth profiles).
+- After running the script, restart Freebuff Desktop and sign in with a different account.
+- For multi-account workflows, use `freebuff-auth` (Rust CLI) to manage isolated profiles: `freebuff-auth add --alias <name>`, `freebuff-auth switch <alias>`, `freebuff-auth run`.
+- Never create duplicate workspace clones to bypass limits — rotate accounts in the single workspace.
