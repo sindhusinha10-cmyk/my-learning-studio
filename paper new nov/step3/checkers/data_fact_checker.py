@@ -324,9 +324,26 @@ def check_all_books_coverage(
     # resolves when step0 itself is on sys.path. The project root alone is not
     # enough, so this checker crashed with "No module named 'worker'" and
     # reported the crash as a coverage failure.
-    for extra in (str(root), str(root / 'step0')):
-        if extra not in sys.path:
-            sys.path.insert(0, extra)
+    # Find step0/ by walking up from root (CWD may be repo root, not paper new nov/).
+    step0_candidates = [root / 'step0']
+    p = root
+    for _ in range(6):
+        p = p.parent
+        step0_candidates.append(p / 'step0')
+        step0_candidates.append(p / 'paper new nov' / 'step0')
+    seen = set()
+    for cand in step0_candidates:
+        cs = str(cand)
+        if cs not in seen and cand.is_dir():
+            seen.add(cs)
+            if cs not in sys.path:
+                sys.path.insert(0, cs)
+    # Also ensure the parent of step0 (paper new nov/) is on sys.path for `import step0.server`
+    for cand in step0_candidates:
+        parent = str(cand.parent)
+        if parent not in seen and Path(parent).is_dir():
+            if parent not in sys.path:
+                sys.path.insert(0, parent)
     from step0.server import Store
     from step0.subject_pipeline import SubjectRegistry, subject_for_book
 

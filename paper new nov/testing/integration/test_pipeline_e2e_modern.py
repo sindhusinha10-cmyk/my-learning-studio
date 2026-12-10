@@ -179,8 +179,8 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
             "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>"
             + ch["title"] + "</title></head><body>"
             "<p style='font-style:italic'>Why did the revolt spread so fast in Malwa?</p>"
-            "<div class='exam-companion-boundary' data-boundary='exam-companion'>"
-            "<h3>Exam Companion</h3><p>Quick revision notes for this chapter.</p></div>"
+            "<section class='exam-companion-boundary' data-boundary='exam-companion'>"
+            "<h3>Exam Companion</h3><p>Quick revision notes for this chapter.</p></section>"
             + "".join(
                 f"<div class='chapter-section'><h3>{s.get('title','Section')}</h3><p>{s.get('content','')}</p></div>"
                 for s in ch["sections"]
