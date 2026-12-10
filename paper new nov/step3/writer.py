@@ -631,9 +631,10 @@ def _wrap_svg_with_story(svg_html: str, story_text: str, title: str = "Visual St
 def _ensure_svg_accessibility(svg_html: str, title: str = "Diagram", desc: str = "Explains the concept visually.") -> str:
     """Ensure svg has viewBox, title, and desc as direct children of the <svg> root.
 
-    title/desc must never be injected inside a nested element such as <circle>
-    (timeline circles carry their own <title>), so insertion is anchored to the
-    root <svg ...> tag and the root-level <title> only.
+    title/desc are inserted right after the <svg ...> tag and right after the
+    root-level <title>, never inside a nested element such as <circle> (timeline
+    circles carry their own <title>). The function is idempotent: re-running it
+    on an already-accessible svg adds nothing.
     """
     if "<svg" not in svg_html.lower():
         return svg_html
@@ -649,14 +650,23 @@ def _ensure_svg_accessibility(svg_html: str, title: str = "Diagram", desc: str =
             vb = ' viewBox="0 0 800 400"'
         return tag[:-1] + vb + ">"
     svg_html = re.sub(r"<svg\b[^>]*>", _add_viewbox, svg_html, count=1, flags=re.IGNORECASE)
-    # Root-level title as first child of <svg>, never inside a nested element.
-    if not re.search(r"<svg\b[^>]*>\s*<title\b", svg_html, re.IGNORECASE):
-        safe_t = html.escape(str(title or "Diagram"))
-        svg_html = re.sub(r"(<svg\b[^>]*>)", r"\1\n  <title>" + safe_t + "</title>", svg_html, count=1, flags=re.IGNORECASE)
-    # Root-level desc right after the root-level title (or after the opening tag).
-    if not re.search(r"<svg\b[^>]*>(?:[^<]|\n)*<desc\b", svg_html, re.IGNORECASE):
+    m = re.search(r"<svg\b[^>]*>", svg_html, flags=re.IGNORECASE)
+    if not m:
+        return svg_html
+    pos = m.end()  # insertion cursor: right after the <svg ...> opening tag
+    safe_t = html.escape(str(title or "Diagram"))
+    # Root-level title as first child of <svg>.
+    if not re.match(r"\s*<title\b", svg_html[pos:], re.IGNORECASE):
+        svg_html = svg_html[:pos] + "\n  <title>" + safe_t + "</title>" + svg_html[pos:]
+        end = svg_html.find("</title>", pos)
+        pos = end + len("</title>")
+    else:
+        tm = re.match(r"\s*(<title>[^<]*</title>)", svg_html[pos:], re.IGNORECASE)
+        pos = pos + tm.end()
+    # Root-level desc as direct child right after the root-level title.
+    if not re.match(r"\s*<desc\b", svg_html[pos:], re.IGNORECASE):
         safe_d = html.escape(str(desc or "Explains the concept visually."))
-        svg_html = re.sub(r"(<title>[^<]*</title>)", r"\1\n  <desc>" + safe_d + "</desc>", svg_html, count=1, flags=re.IGNORECASE)
+        svg_html = svg_html[:pos] + "\n  <desc>" + safe_d + "</desc>" + svg_html[pos:]
     return svg_html
 
 
@@ -1145,13 +1155,10 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
     body_parts = ['<section class="chapter-section">' + render_section(sec) + '</section>'
                   for sec in teaching_sections]
 
-    # Exam companion sections are rendered as a separated boundary block
-    # after the teaching body (never mixed inline with teaching flow, B-003).
-    exam_sections = [s for s in sections if isinstance(s, dict)
-                     and (str(s.get("type", "")).lower() == "exam_companion"
-                          or str(s.get("section_role", "")).lower() == "exam_companion"
-                          or "exam companion" in str(s.get("title", s.get("heading", ""))).lower())]
-    exam_html_parts = [render_section(sec) for sec in exam_sections]
+    # Exam companion sections are rendered as a separated boundary block after
+    # the teaching body (never mixed inline with teaching flow, per B-003).
+    exam_sections = chapter.get("exam_companion_sections") or []
+    exam_html_parts = [render_section(sec) for sec in exam_sections if isinstance(sec, dict)]
     exam_block = ""
     if exam_html_parts:
         exam_block = (
@@ -1159,6 +1166,9 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
             + "\n".join(exam_html_parts)
             + "\n</section>\n"
         )
+
+    # Exam companion is rendered strictly in {safe_id}.exam_companion.html,
+    # never inline in the teaching chapter HTML (see B-003).
 
     return """<!DOCTYPE html>
 <html lang="en">
@@ -1258,7 +1268,6 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
   .svg-story {{ margin-top: 0.5rem; background: #f4f8ff; padding: 0.75rem 1rem; border-left: 4px solid #1a73e8; }}
   .svg-story-title {{ margin: 0 0 0.25rem; }}
   .svg-story-text {{ margin: 0; }}
-  .exam-companion-boundary {{ margin-top: 2rem; padding-top: 1rem; border-top: 3px solid #b71c1c; }}
   .exam-companion {{ background: #fff8e1; border: 1px solid #e0c36a; padding: 1rem; border-radius: 8px; }}
   .score-panel, .self-check {{
     margin-top: 2rem;
@@ -1300,7 +1309,6 @@ def _chapter_html(chapter: Dict[str, Any]) -> str:
 </details>
 {exam_block}
 </article>
-</main>
 </body>
 </html>
 """.format(
