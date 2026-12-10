@@ -1,6 +1,7 @@
 """StudyForge-inspired Topic Discovery, Multi-Prompt Drafting, Text Classification, and Local PDF Path Intake."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -391,13 +392,46 @@ def draft_topic_material(
     }
 
 
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _find_verified_book_by_sha(root: Path, subject: str, source_sha256: str) -> dict[str, Any] | None:
+    repo_root = root.parent if root.name in ("paper new nov", "mppsc new nov") else root
+    books_dir = repo_root / "work" / "subjects" / subject / "books"
+    if not books_dir.is_dir():
+        return None
+    for meta_path in books_dir.glob("*/step0_meta.json"):
+        book_dir = meta_path.parent
+        md_path = book_dir / "book.md"
+        if not md_path.is_file() or md_path.stat().st_size == 0:
+            continue
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        recorded_sha = str(meta.get("source_sha256") or meta.get("sha256") or "").strip().lower()
+        if recorded_sha and recorded_sha == source_sha256.lower():
+            return {
+                "book_id": book_dir.name,
+                "book_md": str(md_path),
+                "archive_path": meta.get("archive_path") or "",
+                "source_path": meta.get("source_path") or "",
+            }
+    return None
+
+
 def add_pdf_by_path(
     file_path: str,
     subject: str | None = None,
     store: Any = None,
     project_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Validate a local PDF/MD/TXT path, copy it into sources/<pdfs|notes>/<subject>/, and rescan Step 0."""
+    """Validate a local PDF/MD/TXT path, deduplicate by SHA-256, copy if new, and rescan Step 0."""
     raw_path = str(file_path or "").strip().strip('"').strip("'")
     if not raw_path:
         return {"ok": False, "error": "File path is required"}
@@ -417,12 +451,30 @@ def add_pdf_by_path(
     if not subject or subject == "auto":
         subject = classify_text_subject(real_src.stem.replace("_", " ").replace("-", " "), title=real_src.stem)["subject"]
     clean_subj = sanitize_name(subject) or "other"
-    safe_name = sanitize_name(real_src.stem) + ext
+    source_sha256 = _sha256_file(real_src)
 
     root = Path(project_root) if project_root is not None else Path.cwd()
+    existing = _find_verified_book_by_sha(root, clean_subj, source_sha256)
+    if existing is not None:
+        return {
+            "ok": True,
+            "reused": True,
+            "subject": clean_subj,
+            "book_id": existing["book_id"],
+            "source_sha256": source_sha256,
+            "archive_path": existing["archive_path"],
+            "filename": real_src.name,
+            "bytes": real_src.stat().st_size,
+            "scanned": False,
+        }
+
+    safe_name = sanitize_name(real_src.stem) + ext
     dest_dir = root / "sources" / ("pdfs" if ext == ".pdf" else "notes") / clean_subj
     dest_dir.mkdir(parents=True, exist_ok=True)
     dest = dest_dir / safe_name
+    if dest.exists() and dest.resolve() != real_src and _sha256_file(dest) != source_sha256:
+        safe_name = f"{sanitize_name(real_src.stem)}_{source_sha256[:8]}{ext}"
+        dest = dest_dir / safe_name
 
     if real_src != dest.resolve():
         shutil.copy2(real_src, dest)
@@ -430,7 +482,9 @@ def add_pdf_by_path(
     scan_result = store.scan() if store is not None and hasattr(store, "scan") else None
     return {
         "ok": True,
+        "reused": False,
         "subject": clean_subj,
+        "source_sha256": source_sha256,
         "filename": safe_name,
         "relative_path": str(dest.relative_to(root)).replace("\\", "/"),
         "bytes": dest.stat().st_size,
