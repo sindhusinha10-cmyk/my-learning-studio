@@ -291,3 +291,12 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - `tools/nodash.py "paper new nov"`: exit `0`.
   - Noted: `test_tc01_book_md_index_positive` still fails with `KeyError: 'total_books'` because `tools/rebuild_book_md_index.py` omits `total_books` in `runtime/step0/book_md_index.json`.
   - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
+
+## 2026-12-10T18:43:00Z | antigravity-avd
+
+- **User Request / Amendment:**
+  Create a detailed Markdown prompt file containing full project context, folder layout, researcher branch links, commit history, current verified status/issues, and the Google Drive + Neon + `secrets.env` goal for external Google Gemini review.
+- **Delivered:**
+  - `architecture/GEMINI-MASTER-REVIEW-PROMPT.md`
+  - `tools/nodash.py "architecture"`: clean, exit `0`.
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
