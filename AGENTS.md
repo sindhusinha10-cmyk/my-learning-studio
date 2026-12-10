@@ -223,3 +223,8 @@ Owner decision (2026-12-09): every change to the shape of the pipeline, to how a
 
 - Never write `.bat`, `.ps1`, or `.py` files into `C:\tmp\` (or `%TEMP%`) via `powershell.exe` or `echo` to launch servers or run checks; this triggers endpoint security alerts.
 - Do not run repetitive `powershell.exe` / `python` polling loops to check whether `127.0.0.1:8089` is live. Start `server.py` directly once if needed, or run unit/integration tests via `pytest` without a live server.
+
+## 12. Single workspace & Freebuff account-binding rule
+
+- Do not create duplicate clones of `learning-studio` just to open a project in Freebuff; keep a single `learning-studio` workspace to avoid wasting disk space.
+- Do not create `.bat` scripts to delete or reset Freebuff account-binding state. Open `learning-studio` with the Freebuff account that owns the workspace or manage it through Freebuff's built-in UI.
