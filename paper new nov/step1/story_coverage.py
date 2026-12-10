@@ -318,8 +318,12 @@ def run(root, subject):
 
     translated = _coverage_segments(story, _row_index(nodes, rows))
     prepared_rows = coverage_map.normalise_toc_rows(rows)
+    # The coverage record describes this build of the TOC and skeleton, so it
+    # carries the same stamp as those two artifacts. Artifact freshness compares
+    # the three stamps, and a missing stamp on coverage.json is a real defect.
     coverage = coverage_map.map_units(units, prepared_rows, segments=translated,
-                                      subject=subject, syllabus_file=syllabus_file)
+                                      subject=subject, syllabus_file=syllabus_file,
+                                      generated_at=str(skeleton.get('generated_at') or ''))
     # Read the linked sheets before the artifact is written, so a row that is credited
     # to a chapter states whether that chapter's own pages carry the unit words. The
     # audit cannot raise the coverage percentage and does not try to.

@@ -13,35 +13,86 @@
           "id": "t-1",
           "title": "Historical Background and Making of the Constitution",
           "subtopics": [
-            {"id": "t-1-s1", "title": "Regulating Act and Early Constitutional Development"},
-            {"id": "t-1-s2", "title": "Government of India Acts of 1919 and 1935"},
-            {"id": "t-1-s3", "title": "Cabinet Mission Plan and Formation of the Constituent Assembly"},
-            {"id": "t-1-s4", "title": "Objectives Resolution and Constituent Assembly Debates"},
-            {"id": "t-1-s5", "title": "Committees of the Constituent Assembly and the Drafting Process"},
-            {"id": "t-1-s6", "title": "Enactment and Commencement of the Constitution"}
+            {
+              "id": "t-1-s1",
+              "title": "Regulating Act and Early Constitutional Development"
+            },
+            {
+              "id": "t-1-s2",
+              "title": "Government of India Acts of 1919 and 1935"
+            },
+            {
+              "id": "t-1-s3",
+              "title": "Cabinet Mission Plan and Formation of the Constituent Assembly"
+            },
+            {
+              "id": "t-1-s4",
+              "title": "Objectives Resolution and Constituent Assembly Debates"
+            },
+            {
+              "id": "t-1-s5",
+              "title": "Committees of the Constituent Assembly and the Drafting Process"
+            },
+            {
+              "id": "t-1-s6",
+              "title": "Enactment and Commencement of the Constitution"
+            }
           ]
         },
         {
           "id": "t-2",
           "title": "Preamble",
           "subtopics": [
-            {"id": "t-2-s1", "title": "Text and Components of the Preamble"},
-            {"id": "t-2-s2", "title": "Sovereign, Socialist, Secular, Democratic Republic"},
-            {"id": "t-2-s3", "title": "Ideals of Justice, Liberty, Equality and Fraternity"},
-            {"id": "t-2-s4", "title": "Preamble as Part of the Constitution"},
-            {"id": "t-2-s5", "title": "Amendability of the Preamble"}
+            {
+              "id": "t-2-s1",
+              "title": "Text and Components of the Preamble"
+            },
+            {
+              "id": "t-2-s2",
+              "title": "Sovereign, Socialist, Secular, Democratic Republic"
+            },
+            {
+              "id": "t-2-s3",
+              "title": "Ideals of Justice, Liberty, Equality and Fraternity"
+            },
+            {
+              "id": "t-2-s4",
+              "title": "Preamble as Part of the Constitution"
+            },
+            {
+              "id": "t-2-s5",
+              "title": "Amendability of the Preamble"
+            }
           ]
         },
         {
           "id": "t-3",
           "title": "Salient Features of the Constitution",
           "subtopics": [
-            {"id": "t-3-s1", "title": "Written Constitution and Its Length"},
-            {"id": "t-3-s2", "title": "Parliamentary System of Government"},
-            {"id": "t-3-s3", "title": "Federal Structure with Unitary Features"},
-            {"id": "t-3-s4", "title": "Limited Government and Judicial Review"},
-            {"id": "t-3-s5", "title": "Single Citizenship and Integrated Judiciary"},
-            {"id": "t-3-s6", "title": "Emergency Provisions and Flexibility of Amendment"}
+            {
+              "id": "t-3-s1",
+              "title": "Written Constitution and Its Length"
+            },
+            {
+              "id": "t-3-s2",
+              "title": "Parliamentary System of Government"
+            },
+            {
+              "id": "t-3-s3",
+              "title": "Federal Structure with Unitary Features"
+            },
+            {
+              "id": "t-3-s4",
+              "title": "Limited Government and Judicial Review"
+            },
+            {
+              "id": "t-3-s5",
+              "title": "Single Citizenship and Integrated Judiciary"
+            },
+            {
+              "id": "t-3-s6",
+              "title": "Emergency Provisions and Flexibility of Amendment"
+            }
           ]
         }
       ]
@@ -54,35 +105,86 @@
           "id": "t-4",
           "title": "Fundamental Rights",
           "subtopics": [
-            {"id": "t-4-s1", "title": "Right to Equality"},
-            {"id": "t-4-s2", "title": "Right to Freedom"},
-            {"id": "t-4-s3", "title": "Right against Exploitation"},
-            {"id": "t-4-s4", "title": "Right to Freedom of Religion"},
-            {"id": "t-4-s5", "title": "Cultural and Educational Rights"},
-            {"id": "t-4-s6", "title": "Right to Constitutional Remedies"}
+            {
+              "id": "t-4-s1",
+              "title": "Right to Equality"
+            },
+            {
+              "id": "t-4-s2",
+              "title": "Right to Freedom"
+            },
+            {
+              "id": "t-4-s3",
+              "title": "Right against Exploitation"
+            },
+            {
+              "id": "t-4-s4",
+              "title": "Right to Freedom of Religion"
+            },
+            {
+              "id": "t-4-s5",
+              "title": "Cultural and Educational Rights"
+            },
+            {
+              "id": "t-4-s6",
+              "title": "Right to Constitutional Remedies"
+            }
           ]
         },
         {
           "id": "t-5",
           "title": "Directive Principles of State Policy",
           "subtopics": [
-            {"id": "t-5-s1", "title": "Features and Classification of Directive Principles"},
-            {"id": "t-5-s2", "title": "Socialistic Principles"},
-            {"id": "t-5-s3", "title": "Gandhian Principles"},
-            {"id": "t-5-s4", "title": "Liberal and Intellectual Principles"},
-            {"id": "t-5-s5", "title": "Relationship between Fundamental Rights and Directive Principles"},
-            {"id": "t-5-s6", "title": "Implementation of Directive Principles"}
+            {
+              "id": "t-5-s1",
+              "title": "Features and Classification of Directive Principles"
+            },
+            {
+              "id": "t-5-s2",
+              "title": "Socialistic Principles"
+            },
+            {
+              "id": "t-5-s3",
+              "title": "Gandhian Principles"
+            },
+            {
+              "id": "t-5-s4",
+              "title": "Liberal and Intellectual Principles"
+            },
+            {
+              "id": "t-5-s5",
+              "title": "Relationship between Fundamental Rights and Directive Principles"
+            },
+            {
+              "id": "t-5-s6",
+              "title": "Implementation of Directive Principles"
+            }
           ]
         },
         {
           "id": "t-6",
           "title": "Fundamental Duties",
           "subtopics": [
-            {"id": "t-6-s1", "title": "Origin and Insertion of Fundamental Duties"},
-            {"id": "t-6-s2", "title": "List of Fundamental Duties"},
-            {"id": "t-6-s3", "title": "Nature and Scope of Fundamental Duties"},
-            {"id": "t-6-s4", "title": "Enforcement of Fundamental Duties"},
-            {"id": "t-6-s5", "title": "Significance of Fundamental Duties"}
+            {
+              "id": "t-6-s1",
+              "title": "Origin and Insertion of Fundamental Duties"
+            },
+            {
+              "id": "t-6-s2",
+              "title": "List of Fundamental Duties"
+            },
+            {
+              "id": "t-6-s3",
+              "title": "Nature and Scope of Fundamental Duties"
+            },
+            {
+              "id": "t-6-s4",
+              "title": "Enforcement of Fundamental Duties"
+            },
+            {
+              "id": "t-6-s5",
+              "title": "Significance of Fundamental Duties"
+            }
           ]
         }
       ]
@@ -95,22 +197,52 @@
           "id": "t-7",
           "title": "Amendment of the Constitution",
           "subtopics": [
-            {"id": "t-7-s1", "title": "Procedure for Amendment of the Constitution"},
-            {"id": "t-7-s2", "title": "Amendment by Simple Majority"},
-            {"id": "t-7-s3", "title": "Amendment by Special Majority"},
-            {"id": "t-7-s4", "title": "Ratification by State Legislatures"},
-            {"id": "t-7-s5", "title": "Scope and Limits of the Amending Power"}
+            {
+              "id": "t-7-s1",
+              "title": "Procedure for Amendment of the Constitution"
+            },
+            {
+              "id": "t-7-s2",
+              "title": "Amendment by Simple Majority"
+            },
+            {
+              "id": "t-7-s3",
+              "title": "Amendment by Special Majority"
+            },
+            {
+              "id": "t-7-s4",
+              "title": "Ratification by State Legislatures"
+            },
+            {
+              "id": "t-7-s5",
+              "title": "Scope and Limits of the Amending Power"
+            }
           ]
         },
         {
           "id": "t-8",
           "title": "Basic Structure Doctrine",
           "subtopics": [
-            {"id": "t-8-s1", "title": "Origins of the Basic Structure Doctrine"},
-            {"id": "t-8-s2", "title": "Judicial Pronouncements on the Basic Structure"},
-            {"id": "t-8-s3", "title": "Elements of the Basic Structure"},
-            {"id": "t-8-s4", "title": "Judicial Review and the Basic Structure"},
-            {"id": "t-8-s5", "title": "Basic Structure and Constitutional Amendments"}
+            {
+              "id": "t-8-s1",
+              "title": "Origins of the Basic Structure Doctrine"
+            },
+            {
+              "id": "t-8-s2",
+              "title": "Judicial Pronouncements on the Basic Structure"
+            },
+            {
+              "id": "t-8-s3",
+              "title": "Elements of the Basic Structure"
+            },
+            {
+              "id": "t-8-s4",
+              "title": "Judicial Review and the Basic Structure"
+            },
+            {
+              "id": "t-8-s5",
+              "title": "Basic Structure and Constitutional Amendments"
+            }
           ]
         }
       ]
@@ -123,46 +255,112 @@
           "id": "t-9",
           "title": "Union Executive",
           "subtopics": [
-            {"id": "t-9-s1", "title": "Election and Qualifications of the President"},
-            {"id": "t-9-s2", "title": "Powers and Functions of the President"},
-            {"id": "t-9-s3", "title": "Vice-President of India"},
-            {"id": "t-9-s4", "title": "Prime Minister and Council of Ministers"},
-            {"id": "t-9-s5", "title": "Cabinet Committees and the Cabinet Secretariat"},
-            {"id": "t-9-s6", "title": "Attorney General of India"}
+            {
+              "id": "t-9-s1",
+              "title": "Election and Qualifications of the President"
+            },
+            {
+              "id": "t-9-s2",
+              "title": "Powers and Functions of the President"
+            },
+            {
+              "id": "t-9-s3",
+              "title": "Vice-President of India"
+            },
+            {
+              "id": "t-9-s4",
+              "title": "Prime Minister and Council of Ministers"
+            },
+            {
+              "id": "t-9-s5",
+              "title": "Cabinet Committees and the Cabinet Secretariat"
+            },
+            {
+              "id": "t-9-s6",
+              "title": "Attorney General of India"
+            }
           ]
         },
         {
           "id": "t-10",
           "title": "State Executive",
           "subtopics": [
-            {"id": "t-10-s1", "title": "Appointment and Powers of the Governor"},
-            {"id": "t-10-s2", "title": "Discretionary Powers of the Governor"},
-            {"id": "t-10-s3", "title": "Chief Minister and Council of Ministers"},
-            {"id": "t-10-s4", "title": "State Cabinet and Its Functions"},
-            {"id": "t-10-s5", "title": "Advocate General of the State"}
+            {
+              "id": "t-10-s1",
+              "title": "Appointment and Powers of the Governor"
+            },
+            {
+              "id": "t-10-s2",
+              "title": "Discretionary Powers of the Governor"
+            },
+            {
+              "id": "t-10-s3",
+              "title": "Chief Minister and Council of Ministers"
+            },
+            {
+              "id": "t-10-s4",
+              "title": "State Cabinet and Its Functions"
+            },
+            {
+              "id": "t-10-s5",
+              "title": "Advocate General of the State"
+            }
           ]
         },
         {
           "id": "t-11",
           "title": "Parliament",
           "subtopics": [
-            {"id": "t-11-s1", "title": "Composition of the Rajya Sabha"},
-            {"id": "t-11-s2", "title": "Composition of the Lok Sabha"},
-            {"id": "t-11-s3", "title": "Sessions and Legislative Procedure"},
-            {"id": "t-11-s4", "title": "Budgetary and Financial Procedure"},
-            {"id": "t-11-s5", "title": "Parliamentary Committees"},
-            {"id": "t-11-s6", "title": "Privileges of Parliament and Its Members"}
+            {
+              "id": "t-11-s1",
+              "title": "Composition of the Rajya Sabha"
+            },
+            {
+              "id": "t-11-s2",
+              "title": "Composition of the Lok Sabha"
+            },
+            {
+              "id": "t-11-s3",
+              "title": "Sessions and Legislative Procedure"
+            },
+            {
+              "id": "t-11-s4",
+              "title": "Budgetary and Financial Procedure"
+            },
+            {
+              "id": "t-11-s5",
+              "title": "Parliamentary Committees"
+            },
+            {
+              "id": "t-11-s6",
+              "title": "Privileges of Parliament and Its Members"
+            }
           ]
         },
         {
           "id": "t-12",
           "title": "State Legislature",
           "subtopics": [
-            {"id": "t-12-s1", "title": "Composition of the Legislative Assembly"},
-            {"id": "t-12-s2", "title": "Composition of the Legislative Council"},
-            {"id": "t-12-s3", "title": "Legislative Procedure in the State Legislature"},
-            {"id": "t-12-s4", "title": "Presiding Officers of the State Legislature"},
-            {"id": "t-12-s5", "title": "Committees of the State Legislature"}
+            {
+              "id": "t-12-s1",
+              "title": "Composition of the Legislative Assembly"
+            },
+            {
+              "id": "t-12-s2",
+              "title": "Composition of the Legislative Council"
+            },
+            {
+              "id": "t-12-s3",
+              "title": "Legislative Procedure in the State Legislature"
+            },
+            {
+              "id": "t-12-s4",
+              "title": "Presiding Officers of the State Legislature"
+            },
+            {
+              "id": "t-12-s5",
+              "title": "Committees of the State Legislature"
+            }
           ]
         }
       ]
@@ -175,35 +373,86 @@
           "id": "t-13",
           "title": "Supreme Court and Judiciary",
           "subtopics": [
-            {"id": "t-13-s1", "title": "Composition of the Supreme Court"},
-            {"id": "t-13-s2", "title": "Original, Appellate and Advisory Jurisdiction"},
-            {"id": "t-13-s3", "title": "Judicial Review and Writ Jurisdiction"},
-            {"id": "t-13-s4", "title": "High Courts in the States"},
-            {"id": "t-13-s5", "title": "Subordinate Courts and the District Judiciary"},
-            {"id": "t-13-s6", "title": "Independence of the Judiciary"}
+            {
+              "id": "t-13-s1",
+              "title": "Composition of the Supreme Court"
+            },
+            {
+              "id": "t-13-s2",
+              "title": "Original, Appellate and Advisory Jurisdiction"
+            },
+            {
+              "id": "t-13-s3",
+              "title": "Judicial Review and Writ Jurisdiction"
+            },
+            {
+              "id": "t-13-s4",
+              "title": "High Courts in the States"
+            },
+            {
+              "id": "t-13-s5",
+              "title": "Subordinate Courts and the District Judiciary"
+            },
+            {
+              "id": "t-13-s6",
+              "title": "Independence of the Judiciary"
+            }
           ]
         },
         {
           "id": "t-14",
           "title": "Centre-State Relations",
           "subtopics": [
-            {"id": "t-14-s1", "title": "Legislative Relations between Centre and States"},
-            {"id": "t-14-s2", "title": "Administrative Relations between Centre and States"},
-            {"id": "t-14-s3", "title": "Financial Relations and Distribution of Revenue"},
-            {"id": "t-14-s4", "title": "Inter-State Council and Cooperative Federalism"},
-            {"id": "t-14-s5", "title": "Inter-State Trade, Commerce and Water Disputes"},
-            {"id": "t-14-s6", "title": "Sarkaria and Punchhi Commission Recommendations"}
+            {
+              "id": "t-14-s1",
+              "title": "Legislative Relations between Centre and States"
+            },
+            {
+              "id": "t-14-s2",
+              "title": "Administrative Relations between Centre and States"
+            },
+            {
+              "id": "t-14-s3",
+              "title": "Financial Relations and Distribution of Revenue"
+            },
+            {
+              "id": "t-14-s4",
+              "title": "Inter-State Council and Cooperative Federalism"
+            },
+            {
+              "id": "t-14-s5",
+              "title": "Inter-State Trade, Commerce and Water Disputes"
+            },
+            {
+              "id": "t-14-s6",
+              "title": "Sarkaria and Punchhi Commission Recommendations"
+            }
           ]
         },
         {
           "id": "t-15",
           "title": "Emergency Provisions",
           "subtopics": [
-            {"id": "t-15-s1", "title": "National Emergency"},
-            {"id": "t-15-s2", "title": "President's Rule and State Emergency"},
-            {"id": "t-15-s3", "title": "Financial Emergency"},
-            {"id": "t-15-s4", "title": "Grounds and Procedure for Proclamation"},
-            {"id": "t-15-s5", "title": "Effect of Emergency on Fundamental Rights"}
+            {
+              "id": "t-15-s1",
+              "title": "National Emergency"
+            },
+            {
+              "id": "t-15-s2",
+              "title": "President's Rule and State Emergency"
+            },
+            {
+              "id": "t-15-s3",
+              "title": "Financial Emergency"
+            },
+            {
+              "id": "t-15-s4",
+              "title": "Grounds and Procedure for Proclamation"
+            },
+            {
+              "id": "t-15-s5",
+              "title": "Effect of Emergency on Fundamental Rights"
+            }
           ]
         }
       ]
@@ -216,62 +465,156 @@
           "id": "t-16",
           "title": "Local Self-Government",
           "subtopics": [
-            {"id": "t-16-s1", "title": "Evolution of Panchayati Raj in India"},
-            {"id": "t-16-s2", "title": "Constitutional Provisions on Panchayats"},
-            {"id": "t-16-s3", "title": "Urban Local Bodies and Municipalities"},
-            {"id": "t-16-s4", "title": "District Planning and Rural Development"},
-            {"id": "t-16-s5", "title": "Finance Commission for Panchayats"},
-            {"id": "t-16-s6", "title": "Reservation of Seats in Local Bodies"}
+            {
+              "id": "t-16-s1",
+              "title": "Evolution of Panchayati Raj in India"
+            },
+            {
+              "id": "t-16-s2",
+              "title": "Constitutional Provisions on Panchayats"
+            },
+            {
+              "id": "t-16-s3",
+              "title": "Urban Local Bodies and Municipalities"
+            },
+            {
+              "id": "t-16-s4",
+              "title": "District Planning and Rural Development"
+            },
+            {
+              "id": "t-16-s5",
+              "title": "Finance Commission for Panchayats"
+            },
+            {
+              "id": "t-16-s6",
+              "title": "Reservation of Seats in Local Bodies"
+            }
           ]
         },
         {
           "id": "t-17",
           "title": "Constitutional Bodies",
           "subtopics": [
-            {"id": "t-17-s1", "title": "Election Commission of India"},
-            {"id": "t-17-s2", "title": "Union Public Service Commission"},
-            {"id": "t-17-s3", "title": "State Public Service Commission"},
-            {"id": "t-17-s4", "title": "Comptroller and Auditor General of India"},
-            {"id": "t-17-s5", "title": "Finance Commission"},
-            {"id": "t-17-s6", "title": "National Commission for Scheduled Castes and Scheduled Tribes"}
+            {
+              "id": "t-17-s1",
+              "title": "Election Commission of India"
+            },
+            {
+              "id": "t-17-s2",
+              "title": "Union Public Service Commission"
+            },
+            {
+              "id": "t-17-s3",
+              "title": "State Public Service Commission"
+            },
+            {
+              "id": "t-17-s4",
+              "title": "Comptroller and Auditor General of India"
+            },
+            {
+              "id": "t-17-s5",
+              "title": "Finance Commission"
+            },
+            {
+              "id": "t-17-s6",
+              "title": "National Commission for Scheduled Castes and Scheduled Tribes"
+            }
           ]
         },
         {
           "id": "t-18",
           "title": "Elections and Political Parties",
           "subtopics": [
-            {"id": "t-18-s1", "title": "Election Machinery and Conduct of Elections"},
-            {"id": "t-18-s2", "title": "Electoral Reforms and Representation of the People Acts"},
-            {"id": "t-18-s3", "title": "Election Disputes and Corrupt Practices"},
-            {"id": "t-18-s4", "title": "Registration and Recognition of Political Parties"},
-            {"id": "t-18-s5", "title": "Anti-Defection Provisions"},
-            {"id": "t-18-s6", "title": "Party System and Coalition Politics"}
+            {
+              "id": "t-18-s1",
+              "title": "Election Machinery and Conduct of Elections"
+            },
+            {
+              "id": "t-18-s2",
+              "title": "Electoral Reforms and Representation of the People Acts"
+            },
+            {
+              "id": "t-18-s3",
+              "title": "Election Disputes and Corrupt Practices"
+            },
+            {
+              "id": "t-18-s4",
+              "title": "Registration and Recognition of Political Parties"
+            },
+            {
+              "id": "t-18-s5",
+              "title": "Anti-Defection Provisions"
+            },
+            {
+              "id": "t-18-s6",
+              "title": "Party System and Coalition Politics"
+            }
           ]
         },
         {
           "id": "t-19",
           "title": "Special Provisions and Scheduled Areas",
           "subtopics": [
-            {"id": "t-19-s1", "title": "Provisions for Scheduled Castes and Scheduled Tribes"},
-            {"id": "t-19-s2", "title": "Scheduled Areas and Tribal Areas"},
-            {"id": "t-19-s3", "title": "Special Provisions for Certain States and Union Territories"},
-            {"id": "t-19-s4", "title": "Fifth Schedule and Sixth Schedule Areas"},
-            {"id": "t-19-s5", "title": "Protection of Linguistic and Religious Minorities"}
+            {
+              "id": "t-19-s1",
+              "title": "Provisions for Scheduled Castes and Scheduled Tribes"
+            },
+            {
+              "id": "t-19-s2",
+              "title": "Scheduled Areas and Tribal Areas"
+            },
+            {
+              "id": "t-19-s3",
+              "title": "Special Provisions for Certain States and Union Territories"
+            },
+            {
+              "id": "t-19-s4",
+              "title": "Fifth Schedule and Sixth Schedule Areas"
+            },
+            {
+              "id": "t-19-s5",
+              "title": "Protection of Linguistic and Religious Minorities"
+            }
           ]
         },
         {
           "id": "t-20",
           "title": "Official Language and Constitutional Schedules",
           "subtopics": [
-            {"id": "t-20-s1", "title": "Language Provisions of the Constitution"},
-            {"id": "t-20-s2", "title": "Official Language and the Language Commission"},
-            {"id": "t-20-s3", "title": "Protection of Regional Languages"},
-            {"id": "t-20-s4", "title": "First and Second Schedules"},
-            {"id": "t-20-s5", "title": "Third, Fourth and Fifth Schedules"},
-            {"id": "t-20-s6", "title": "Sixth to Twelfth Schedules"}
+            {
+              "id": "t-20-s1",
+              "title": "Language Provisions of the Constitution"
+            },
+            {
+              "id": "t-20-s2",
+              "title": "Official Language and the Language Commission"
+            },
+            {
+              "id": "t-20-s3",
+              "title": "Protection of Regional Languages"
+            },
+            {
+              "id": "t-20-s4",
+              "title": "First and Second Schedules"
+            },
+            {
+              "id": "t-20-s5",
+              "title": "Third, Fourth and Fifth Schedules"
+            },
+            {
+              "id": "t-20-s6",
+              "title": "Sixth to Twelfth Schedules"
+            }
           ]
         }
       ]
     }
-  ]
+  ],
+  "exam_id": "mppsc-2026",
+  "exam_title": "State Service Examination 2026",
+  "exam_date": "2026-01-05",
+  "exam_url": "https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf",
+  "content_sha256": "dd7ff27fb30c7709fe4f31438dfd99ea96448f617f970437b5795c7b6b07f4c0",
+  "content_sha256_scope": "canonical_tree_body",
+  "provenance_scope": "authored_tree_scoped_to_exam"
 }

@@ -104,9 +104,18 @@ def _book_paths(book, subject=''):
     return md, pages
 
 
-def _legacy():
-    for path in (PROJECT / 'step1' / 'canonical_topics.json',
-                 NOV / 'step1' / 'canonical_topics.json'):
+def _legacy(subject=''):
+    """The canonical scaffold of this subject only.
+
+    A single global scaffold was read for every subject, which put the polity
+    topics into the economy and modern-history skeletons.
+    """
+    names = {'polity': 'canonical_topics.json',
+             'modern-history': 'canonical_topics.modern-history.json',
+             'economy': 'canonical_topics.economy.json'}
+    name = names.get(str(subject or '').strip().casefold())
+    paths = [] if not name else [PROJECT / 'step1' / name, NOV / 'step1' / name]
+    for path in paths:
         payload = _read(path)
         if not isinstance(payload, dict):
             continue
@@ -254,11 +263,11 @@ def main(argv=None):
             and int(item.get('level') or 0) == 1 and not item.get('whole_book')]
     spine = None
     try:
-        spine = topic_spine.derive_topic_spine(rows, root=PROJECT)
+        spine = topic_spine.derive_topic_spine(rows, root=nov, subject=args.subject)
     except Exception as error:  # a spine is optional; the skeleton still builds
         print('topic spine not derived: %s' % error)
-    skeleton = skeleton_builder.build_skeleton(toc, legacy=_legacy(), generated_at=generated_at,
-                                               spine=spine)
+    skeleton = skeleton_builder.build_skeleton(toc, legacy=_legacy(args.subject),
+                                               generated_at=generated_at, spine=spine)
     skeleton['acceptance_status'] = 'PENDING_M4_REVIEW'
     skeleton['is_accepted_toc'] = False
     skeleton['step2_status'] = 'HELD'

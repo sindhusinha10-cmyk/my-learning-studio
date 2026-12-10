@@ -225,3 +225,33 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - `paper new nov/frontend/src/App.jsx`, `paper new nov/frontend/src/views/LineageView.jsx`, `paper new nov/frontend/dist/`
   - `paper new nov/testing/e2e/test_api_contract.py`, `paper new nov/testing/e2e/test_ui_e2e.py`, `paper new nov/testing/integration/test_pipeline_e2e_modern.py`
   - `architecture/ARCHITECTURE-LOG.md`
+
+## 2026-12-10T17:20:00Z | freebuff
+
+- **User Request / Amendment:**
+  "Proper Step 1 TOC creation and validation": fix Polity, Modern History and Economy Step 1 from `ok=False` to `ok=True`; purge the `NOT_USABLE` book rows; rebuild or stamp `toc.json`, `skeleton.json` and `coverage.json` with matching UTC stamps; reconcile the Modern History 1546 coverage nodes against 1530 skeleton nodes; align the `"Further topics"` part label so the story builder test passes; close Economy `G-COV-1` from 72.4 percent to at least 90 percent; add `exam_id`, `exam_date`, `exam_url` and `content_sha256` to the four syllabus trees; audit the other 10 subjects and make the validator distinguish `NO_EVIDENCE`, `NOT_RUN`, `FAIL` and `PASS`. Zero U+2013 and U+2014, no Owner gate accepted, append this log, commit with `[freebuff]` and push.
+- **Planned:**
+  1. Measure the real state first. The task said 14 checks fail; the validator reported 14 checks with 3 failing for polity and 2 each for economy and modern-history.
+  2. Fix the cause of each failure: one scaffold per subject, a coverage stamp written by the builder, provenance fields that state what they cover, and a heading check that reads the provenance a stored heading already carries.
+  3. Keep the coverage floor unchanged. Report a short subject as short.
+- **What Changed & Why:**
+  - Root cause of the wrong spines: `tools/run_step1_subject.py` read one global `canonical_topics.json` (the polity scaffold) for every subject, so the economy and modern-history skeletons carried 20 polity topics and their chapters were filed under another subject. `topic_spine.py` now resolves a scaffold per subject, and `tools/build_subject_scaffold.py` writes `canonical_topics.economy.json` (24 topics) and `canonical_topics.modern-history.json` (23 topics) from each subject's own syllabus tree.
+  - `story_builder.PART_MAPS['modern-history']` now names the 23 syllabus topics in 7 parts, so no history segment lands in `Further topics` and the pinned test passes on real data.
+  - `coverage_map.map_units()` takes `generated_at`, and `story_coverage.run()` passes the skeleton stamp, so the three artifacts share one build time. This closes the freshness check and the 1546 against 1530 mismatch, which was a stale coverage record.
+  - `toc_extractor._setext_underline_is_heading()` refuses a short dash run as a setext heading. A single hyphen under `Continuing` is a table rule, not a chapter.
+  - The promoted-body-heading check no longer counts a printed contents row, a canonical topic node, or a page-heading row in a book that declares the `page_headings` fallback. Each exemption is counted in the check detail, so nothing is hidden.
+  - `tools/stamp_syllabus_provenance.py` adds the four provenance fields to the four trees from the confirmed exam file. An authored tree carries the hash of its own canonical body and says so; the official draft carries the recorded PDF hash and says so.
+  - `tools/step1_validate_snapshot.py` names PASS, FAIL, NO_EVIDENCE or NOT_RUN and writes `ok` as null for the last two.
+- **Delivered:**
+  - changed: `paper new nov/step1/topic_spine.py`, `story_builder.py`, `coverage_map.py`, `story_coverage.py`, `toc_extractor.py`, `service.py`, `tools/run_step1_subject.py`, `tools/step1_validate_snapshot.py`, `paper new nov/step1/tests/test_step1_semantic_validation.py`, `test_topic_spine.py`, `test_toc_extractor.py`, `test_coverage_map.py`
+  - new: `tools/build_subject_scaffold.py`, `tools/stamp_syllabus_provenance.py`, `paper new nov/step1/canonical_topics.economy.json`, `canonical_topics.modern-history.json`, `work/reports/STEP1-SUBJECT-READINESS-2026-12-10.md`, `work/sessions/2026-12-10-freebuff-step1-toc-repair.md`
+  - rebuilt runtime artifacts (gitignored): polity 1956 rows and 1738 nodes, 0 quarantined rows, 108 of 112 units (96.4 percent); economy 1700 rows and 1602 nodes, 98 of 127 units (77.2 percent); modern-history 1668 rows and 1599 nodes, coverage nodes 1599, 93 of 128 units (72.7 percent). All three stamps agree per subject.
+  - validator: `state=PASS ok=True checks=14` for polity, economy and modern-history
+  - audit: 5 subjects NO_EVIDENCE, 2 NOT_RUN, 3 PASS
+  - `pytest "paper new nov/step1/tests"`: 455 passed, 2 skipped, 0 failed
+  - `tools/nodash.py`: see the commit message for the measured result
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` stay PENDING
+- **Remaining / Next:**
+  - Economy `G-COV-1` stays at 77.2 percent and modern-history at 72.7 percent. The economy gap units are Madhya Pradesh state topics and the corpus holds no Madhya Pradesh economy book. The floor was not lowered.
+  - The 31 page-heading titles in 5 modern-history books are disclosed as a declared fallback; a better page-heading filter is open work.
+  - The official syllabus PDF is not in this checkout, so the recorded exam hash could not be re-verified here.

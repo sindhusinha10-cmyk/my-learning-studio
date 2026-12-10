@@ -1,0 +1,100 @@
+{
+  "schema_version": "step1.canonical_topics.v1",
+  "subject": "modern-history",
+  "status": "DRAFT_ORGANIZATIONAL_SCAFFOLD_PENDING_OWNER_CONFIRMATION",
+  "note": "Topic labels for this subject, copied from step1/syllabus/modern-history.json. They are design text for the skeleton spine and are not source evidence. No Owner gate is accepted by this file.",
+  "topics": [
+    {
+      "title": "Arrival of the European Powers and the East India Company",
+      "part": "Company Rule: Origins and Expansion"
+    },
+    {
+      "title": "From Commerce to Territorial Power",
+      "part": "Company Rule: Origins and Expansion"
+    },
+    {
+      "title": "Wars, Treaties, Alliances and Annexations",
+      "part": "Company Rule: Origins and Expansion"
+    },
+    {
+      "title": "Land Revenue Systems and the Countryside",
+      "part": "The Colonial Economy"
+    },
+    {
+      "title": "Trade, Industry and the Drain of Wealth",
+      "part": "The Colonial Economy"
+    },
+    {
+      "title": "Famines and Rural Crisis",
+      "part": "The Colonial Economy"
+    },
+    {
+      "title": "Caste, Women and Social Legislation",
+      "part": "The Colonial Economy"
+    },
+    {
+      "title": "Religious, Social and Educational Reform",
+      "part": "Reform Movements, the Revolt and the Raj"
+    },
+    {
+      "title": "The Revolt of 1857",
+      "part": "Reform Movements, the Revolt and the Raj"
+    },
+    {
+      "title": "The British Raj after 1858",
+      "part": "Reform Movements, the Revolt and the Raj"
+    },
+    {
+      "title": "The Rise of Indian Nationalism",
+      "part": "Nationalism, Revolution and the Constitution"
+    },
+    {
+      "title": "Constitutional Development from the Regulating Act to 1935",
+      "part": "Nationalism, Revolution and the Constitution"
+    },
+    {
+      "title": "Revolutionary Nationalism",
+      "part": "Nationalism, Revolution and the Constitution"
+    },
+    {
+      "title": "Communalism, Separate Electorates and the Demand for Pakistan",
+      "part": "Nationalism, Revolution and the Constitution"
+    },
+    {
+      "title": "Gandhi, Non-Cooperation and Civil Disobedience",
+      "part": "The Gandean Era and the Ending of Colonial Rule"
+    },
+    {
+      "title": "The 1930s: Provinces, Parties and Politics",
+      "part": "The Gandean Era and the Ending of Colonial Rule"
+    },
+    {
+      "title": "The Second World War and Quit India",
+      "part": "The Gandean Era and the Ending of Colonial Rule"
+    },
+    {
+      "title": "Independence and Partition",
+      "part": "The Gandean Era and the Ending of Colonial Rule"
+    },
+    {
+      "title": "Central India under Colonial Rule",
+      "part": "Madhya Pradesh and the Region"
+    },
+    {
+      "title": "Tribal and Peasant Movements in the Region",
+      "part": "Madhya Pradesh and the Region"
+    },
+    {
+      "title": "Madhya Pradesh in the Freedom Struggle",
+      "part": "Madhya Pradesh and the Region"
+    },
+    {
+      "title": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
+      "part": "Madhya Pradesh and the Region"
+    },
+    {
+      "title": "Nation Building after Independence",
+      "part": "After 1947: Consolidation and the Recent Period"
+    }
+  ]
+}

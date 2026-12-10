@@ -13,35 +13,86 @@
           "id": "t-1",
           "title": "Arrival of the European Powers and the East India Company",
           "subtopics": [
-            {"id": "t-1-s1", "title": "The Portuguese and the Dutch in the Indian Ocean Trade"},
-            {"id": "t-1-s2", "title": "The English East India Company: Charter, Directors and Factories"},
-            {"id": "t-1-s3", "title": "The French East India Company and Its Indian Settlements"},
-            {"id": "t-1-s4", "title": "Chief Ports and Presidency Towns: Surat, Madras, Bombay and Calcutta"},
-            {"id": "t-1-s5", "title": "Mughal Sanads and the Company's Dealings with Indian Rulers"}
+            {
+              "id": "t-1-s1",
+              "title": "The Portuguese and the Dutch in the Indian Ocean Trade"
+            },
+            {
+              "id": "t-1-s2",
+              "title": "The English East India Company: Charter, Directors and Factories"
+            },
+            {
+              "id": "t-1-s3",
+              "title": "The French East India Company and Its Indian Settlements"
+            },
+            {
+              "id": "t-1-s4",
+              "title": "Chief Ports and Presidency Towns: Surat, Madras, Bombay and Calcutta"
+            },
+            {
+              "id": "t-1-s5",
+              "title": "Mughal Sanads and the Company's Dealings with Indian Rulers"
+            }
           ]
         },
         {
           "id": "t-2",
           "title": "From Commerce to Territorial Power",
           "subtopics": [
-            {"id": "t-2-s1", "title": "The Decline of the Mughal Empire and the Rise of Regional States"},
-            {"id": "t-2-s2", "title": "The Carnatic Wars and the Check on French Power"},
-            {"id": "t-2-s3", "title": "The Battle of Plassey of 1757 and Its Consequences"},
-            {"id": "t-2-s4", "title": "The Battle of Buxar of 1764 and the Treaty of Allahabad"},
-            {"id": "t-2-s5", "title": "The Diwani of Bengal and the Dual Government"},
-            {"id": "t-2-s6", "title": "Warren Hastings and the Reconstruction of Company Administration"}
+            {
+              "id": "t-2-s1",
+              "title": "The Decline of the Mughal Empire and the Rise of Regional States"
+            },
+            {
+              "id": "t-2-s2",
+              "title": "The Carnatic Wars and the Check on French Power"
+            },
+            {
+              "id": "t-2-s3",
+              "title": "The Battle of Plassey of 1757 and Its Consequences"
+            },
+            {
+              "id": "t-2-s4",
+              "title": "The Battle of Buxar of 1764 and the Treaty of Allahabad"
+            },
+            {
+              "id": "t-2-s5",
+              "title": "The Diwani of Bengal and the Dual Government"
+            },
+            {
+              "id": "t-2-s6",
+              "title": "Warren Hastings and the Reconstruction of Company Administration"
+            }
           ]
         },
         {
           "id": "t-3",
           "title": "Wars, Treaties, Alliances and Annexations",
           "subtopics": [
-            {"id": "t-3-s1", "title": "The Anglo-Mysore Wars, Haidar Ali and Tipu Sultan"},
-            {"id": "t-3-s2", "title": "The Anglo-Maratha Wars and the Breakup of Maratha Power"},
-            {"id": "t-3-s3", "title": "The Subsidiary Alliance and the Practice of Paramountcy"},
-            {"id": "t-3-s4", "title": "The Doctrine of Lapse and the Annexation of Satara, Jhansi and Nagpur"},
-            {"id": "t-3-s5", "title": "The Annexation of Awadh and of Punjab and Sindh"},
-            {"id": "t-3-s6", "title": "The Grounds and Language Used to Justify Annexation"}
+            {
+              "id": "t-3-s1",
+              "title": "The Anglo-Mysore Wars, Haidar Ali and Tipu Sultan"
+            },
+            {
+              "id": "t-3-s2",
+              "title": "The Anglo-Maratha Wars and the Breakup of Maratha Power"
+            },
+            {
+              "id": "t-3-s3",
+              "title": "The Subsidiary Alliance and the Practice of Paramountcy"
+            },
+            {
+              "id": "t-3-s4",
+              "title": "The Doctrine of Lapse and the Annexation of Satara, Jhansi and Nagpur"
+            },
+            {
+              "id": "t-3-s5",
+              "title": "The Annexation of Awadh and of Punjab and Sindh"
+            },
+            {
+              "id": "t-3-s6",
+              "title": "The Grounds and Language Used to Justify Annexation"
+            }
           ]
         }
       ]
@@ -54,44 +105,104 @@
           "id": "t-4",
           "title": "Land Revenue Systems and the Countryside",
           "subtopics": [
-            {"id": "t-4-s1", "title": "The Permanent Settlement and Zamindari in Bengal"},
-            {"id": "t-4-s2", "title": "The Ryotwari Settlement in the Southern Districts"},
-            {"id": "t-4-s3", "title": "The Mahalwari Settlement in the North-Western Provinces and Central Provinces"},
-            {"id": "t-4-s4", "title": "Commercialisation of Agriculture, Cash Crops and Indigo Planting"},
-            {"id": "t-4-s5", "title": "Landlords, Tenants and Occupancy Rights"},
-            {"id": "t-4-s6", "title": "Forest Laws, Shifting Cultivation and Tribal Displacement"}
+            {
+              "id": "t-4-s1",
+              "title": "The Permanent Settlement and Zamindari in Bengal"
+            },
+            {
+              "id": "t-4-s2",
+              "title": "The Ryotwari Settlement in the Southern Districts"
+            },
+            {
+              "id": "t-4-s3",
+              "title": "The Mahalwari Settlement in the North-Western Provinces and Central Provinces"
+            },
+            {
+              "id": "t-4-s4",
+              "title": "Commercialisation of Agriculture, Cash Crops and Indigo Planting"
+            },
+            {
+              "id": "t-4-s5",
+              "title": "Landlords, Tenants and Occupancy Rights"
+            },
+            {
+              "id": "t-4-s6",
+              "title": "Forest Laws, Shifting Cultivation and Tribal Displacement"
+            }
           ]
         },
         {
           "id": "t-5",
           "title": "Trade, Industry and the Drain of Wealth",
           "subtopics": [
-            {"id": "t-5-s1", "title": "The Deindustrialisation Debate and the Handicraft Sector"},
-            {"id": "t-5-s2", "title": "Raw Materials, Imported Manufactures and the Terms of Trade"},
-            {"id": "t-5-s3", "title": "Railways, Telegraph and Ports: Aims and Consequences"},
-            {"id": "t-5-s4", "title": "Currency, Exchange and the Tariff Debate"},
-            {"id": "t-5-s5", "title": "Dadabhai Naoroji and the Drain of Wealth Argument"}
+            {
+              "id": "t-5-s1",
+              "title": "The Deindustrialisation Debate and the Handicraft Sector"
+            },
+            {
+              "id": "t-5-s2",
+              "title": "Raw Materials, Imported Manufactures and the Terms of Trade"
+            },
+            {
+              "id": "t-5-s3",
+              "title": "Railways, Telegraph and Ports: Aims and Consequences"
+            },
+            {
+              "id": "t-5-s4",
+              "title": "Currency, Exchange and the Tariff Debate"
+            },
+            {
+              "id": "t-5-s5",
+              "title": "Dadabhai Naoroji and the Drain of Wealth Argument"
+            }
           ]
         },
         {
           "id": "t-6",
           "title": "Famines and Rural Crisis",
           "subtopics": [
-            {"id": "t-6-s1", "title": "The Sequence of Famines under Company and Crown Rule"},
-            {"id": "t-6-s2", "title": "Revenue Demand, Export and the Making of Famine"},
-            {"id": "t-6-s3", "title": "Famine Codes and Relief Policy"},
-            {"id": "t-6-s4", "title": "Debt, Moneylenders and Land Alienation"}
+            {
+              "id": "t-6-s1",
+              "title": "The Sequence of Famines under Company and Crown Rule"
+            },
+            {
+              "id": "t-6-s2",
+              "title": "Revenue Demand, Export and the Making of Famine"
+            },
+            {
+              "id": "t-6-s3",
+              "title": "Famine Codes and Relief Policy"
+            },
+            {
+              "id": "t-6-s4",
+              "title": "Debt, Moneylenders and Land Alienation"
+            }
           ]
         },
         {
           "id": "t-7",
           "title": "Caste, Women and Social Legislation",
           "subtopics": [
-            {"id": "t-7-s1", "title": "Caste, Hierarchy and Untouchability in the Colonial Record"},
-            {"id": "t-7-s2", "title": "The Condition of Women: Marriage, Education and Work"},
-            {"id": "t-7-s3", "title": "Sati, Its Prohibition and the Controversy around It"},
-            {"id": "t-7-s4", "title": "Widow Remarriage and the Age of Consent Questions"},
-            {"id": "t-7-s5", "title": "Reform Organisations, Petitions and the Limits of Legislation"}
+            {
+              "id": "t-7-s1",
+              "title": "Caste, Hierarchy and Untouchability in the Colonial Record"
+            },
+            {
+              "id": "t-7-s2",
+              "title": "The Condition of Women: Marriage, Education and Work"
+            },
+            {
+              "id": "t-7-s3",
+              "title": "Sati, Its Prohibition and the Controversy around It"
+            },
+            {
+              "id": "t-7-s4",
+              "title": "Widow Remarriage and the Age of Consent Questions"
+            },
+            {
+              "id": "t-7-s5",
+              "title": "Reform Organisations, Petitions and the Limits of Legislation"
+            }
           ]
         }
       ]
@@ -104,35 +215,86 @@
           "id": "t-8",
           "title": "Religious, Social and Educational Reform",
           "subtopics": [
-            {"id": "t-8-s1", "title": "Brahmo Samaj and Raja Rammohan Roy"},
-            {"id": "t-8-s2", "title": "Ramakrishna Mission and Vivekananda"},
-            {"id": "t-8-s3", "title": "Arya Samaj, Dayanand Saraswati and Shuddhi"},
-            {"id": "t-8-s4", "title": "Prarthana Samaj, the Aligarh Movement and Reform in Other Communities"},
-            {"id": "t-8-s5", "title": "The Orientalist and Anglicist Controversy and the University System"},
-            {"id": "t-8-s6", "title": "The Vernacular Press, Newspapers and the Growth of Public Opinion"}
+            {
+              "id": "t-8-s1",
+              "title": "Brahmo Samaj and Raja Rammohan Roy"
+            },
+            {
+              "id": "t-8-s2",
+              "title": "Ramakrishna Mission and Vivekananda"
+            },
+            {
+              "id": "t-8-s3",
+              "title": "Arya Samaj, Dayanand Saraswati and Shuddhi"
+            },
+            {
+              "id": "t-8-s4",
+              "title": "Prarthana Samaj, the Aligarh Movement and Reform in Other Communities"
+            },
+            {
+              "id": "t-8-s5",
+              "title": "The Orientalist and Anglicist Controversy and the University System"
+            },
+            {
+              "id": "t-8-s6",
+              "title": "The Vernacular Press, Newspapers and the Growth of Public Opinion"
+            }
           ]
         },
         {
           "id": "t-9",
           "title": "The Revolt of 1857",
           "subtopics": [
-            {"id": "t-9-s1", "title": "Military Grievances, the Rifle Cartridge Episode and the Outbreak"},
-            {"id": "t-9-s2", "title": "Civil Causes: Annexation, Revenue and Rumour"},
-            {"id": "t-9-s3", "title": "Delhi, Kanpur, Lucknow and Jhansi: The Course of the Revolt"},
-            {"id": "t-9-s4", "title": "Leaders, Aims and the Debate over the Nature of the Revolt"},
-            {"id": "t-9-s5", "title": "Regions Outside the Revolt and Support for the Government"},
-            {"id": "t-9-s6", "title": "Suppression, Atrocities and How the Revolt Is Remembered"}
+            {
+              "id": "t-9-s1",
+              "title": "Military Grievances, the Rifle Cartridge Episode and the Outbreak"
+            },
+            {
+              "id": "t-9-s2",
+              "title": "Civil Causes: Annexation, Revenue and Rumour"
+            },
+            {
+              "id": "t-9-s3",
+              "title": "Delhi, Kanpur, Lucknow and Jhansi: The Course of the Revolt"
+            },
+            {
+              "id": "t-9-s4",
+              "title": "Leaders, Aims and the Debate over the Nature of the Revolt"
+            },
+            {
+              "id": "t-9-s5",
+              "title": "Regions Outside the Revolt and Support for the Government"
+            },
+            {
+              "id": "t-9-s6",
+              "title": "Suppression, Atrocities and How the Revolt Is Remembered"
+            }
           ]
         },
         {
           "id": "t-10",
           "title": "The British Raj after 1858",
           "subtopics": [
-            {"id": "t-10-s1", "title": "The Queen's Proclamation and the Transfer of Authority"},
-            {"id": "t-10-s2", "title": "The Indian Councils Act of 1861 and the Portfolio System"},
-            {"id": "t-10-s3", "title": "Reorganisation of the Army after 1857"},
-            {"id": "t-10-s4", "title": "Princely States, Paramountcy and the Political Departments"},
-            {"id": "t-10-s5", "title": "The Ilbert Bill Debate and Racial Politics in Administration"}
+            {
+              "id": "t-10-s1",
+              "title": "The Queen's Proclamation and the Transfer of Authority"
+            },
+            {
+              "id": "t-10-s2",
+              "title": "The Indian Councils Act of 1861 and the Portfolio System"
+            },
+            {
+              "id": "t-10-s3",
+              "title": "Reorganisation of the Army after 1857"
+            },
+            {
+              "id": "t-10-s4",
+              "title": "Princely States, Paramountcy and the Political Departments"
+            },
+            {
+              "id": "t-10-s5",
+              "title": "The Ilbert Bill Debate and Racial Politics in Administration"
+            }
           ]
         }
       ]
@@ -145,48 +307,120 @@
           "id": "t-11",
           "title": "The Rise of Indian Nationalism",
           "subtopics": [
-            {"id": "t-11-s1", "title": "Early Political Associations and Public Agitation"},
-            {"id": "t-11-s2", "title": "The Founding of the Indian National Congress in 1885"},
-            {"id": "t-11-s3", "title": "The Moderate Phase: Economic Critique and Constitutional Methods"},
-            {"id": "t-11-s4", "title": "The Extremist Phase and the Programme of Lal Bal Pal"},
-            {"id": "t-11-s5", "title": "The Partition of Bengal in 1905 and the Swadeshi Movement"},
-            {"id": "t-11-s6", "title": "The Surat Split, the Home Rule Leagues and the Reunion of the Congress"}
+            {
+              "id": "t-11-s1",
+              "title": "Early Political Associations and Public Agitation"
+            },
+            {
+              "id": "t-11-s2",
+              "title": "The Founding of the Indian National Congress in 1885"
+            },
+            {
+              "id": "t-11-s3",
+              "title": "The Moderate Phase: Economic Critique and Constitutional Methods"
+            },
+            {
+              "id": "t-11-s4",
+              "title": "The Extremist Phase and the Programme of Lal Bal Pal"
+            },
+            {
+              "id": "t-11-s5",
+              "title": "The Partition of Bengal in 1905 and the Swadeshi Movement"
+            },
+            {
+              "id": "t-11-s6",
+              "title": "The Surat Split, the Home Rule Leagues and the Reunion of the Congress"
+            }
           ]
         },
         {
           "id": "t-12",
           "title": "Constitutional Development from the Regulating Act to 1935",
           "subtopics": [
-            {"id": "t-12-s1", "title": "The Regulating Act of 1773 and the Supreme Court at Calcutta"},
-            {"id": "t-12-s2", "title": "Pitt's India Act of 1784 and Double Government"},
-            {"id": "t-12-s3", "title": "The Charter Acts of 1793, 1813, 1833 and 1853"},
-            {"id": "t-12-s4", "title": "The Indian Councils Acts of 1861, 1892 and 1909"},
-            {"id": "t-12-s5", "title": "The Montagu-Chelmsford Reforms and Dyarchy in the Provinces"},
-            {"id": "t-12-s6", "title": "The Franchise, the Electorates and the Communal Award"},
-            {"id": "t-12-s7", "title": "The Government of India Act 1935: Provincial Autonomy and the Proposed Federation"}
+            {
+              "id": "t-12-s1",
+              "title": "The Regulating Act of 1773 and the Supreme Court at Calcutta"
+            },
+            {
+              "id": "t-12-s2",
+              "title": "Pitt's India Act of 1784 and Double Government"
+            },
+            {
+              "id": "t-12-s3",
+              "title": "The Charter Acts of 1793, 1813, 1833 and 1853"
+            },
+            {
+              "id": "t-12-s4",
+              "title": "The Indian Councils Acts of 1861, 1892 and 1909"
+            },
+            {
+              "id": "t-12-s5",
+              "title": "The Montagu-Chelmsford Reforms and Dyarchy in the Provinces"
+            },
+            {
+              "id": "t-12-s6",
+              "title": "The Franchise, the Electorates and the Communal Award"
+            },
+            {
+              "id": "t-12-s7",
+              "title": "The Government of India Act 1935: Provincial Autonomy and the Proposed Federation"
+            }
           ]
         },
         {
           "id": "t-13",
           "title": "Revolutionary Nationalism",
           "subtopics": [
-            {"id": "t-13-s1", "title": "Anushilan Samiti, Jugantar and Early Revolutionary Networks"},
-            {"id": "t-13-s2", "title": "The Ghadar Movement and Overseas Connections"},
-            {"id": "t-13-s3", "title": "The Hindustan Republican Association and the Hindustan Socialist Republican Association"},
-            {"id": "t-13-s4", "title": "Bhagat Singh, Chandrashekhar Azad and the Assembly Case"},
-            {"id": "t-13-s5", "title": "The Chittagong Armoury Raid and Surya Sen"},
-            {"id": "t-13-s6", "title": "Subhas Chandra Bose, the Indian National Army and the Red Fort Trials"}
+            {
+              "id": "t-13-s1",
+              "title": "Anushilan Samiti, Jugantar and Early Revolutionary Networks"
+            },
+            {
+              "id": "t-13-s2",
+              "title": "The Ghadar Movement and Overseas Connections"
+            },
+            {
+              "id": "t-13-s3",
+              "title": "The Hindustan Republican Association and the Hindustan Socialist Republican Association"
+            },
+            {
+              "id": "t-13-s4",
+              "title": "Bhagat Singh, Chandrashekhar Azad and the Assembly Case"
+            },
+            {
+              "id": "t-13-s5",
+              "title": "The Chittagong Armoury Raid and Surya Sen"
+            },
+            {
+              "id": "t-13-s6",
+              "title": "Subhas Chandra Bose, the Indian National Army and the Red Fort Trials"
+            }
           ]
         },
         {
           "id": "t-14",
           "title": "Communalism, Separate Electorates and the Demand for Pakistan",
           "subtopics": [
-            {"id": "t-14-s1", "title": "The Origins and Working of Separate Electorates"},
-            {"id": "t-14-s2", "title": "Communal Organisations and the Politics of Community"},
-            {"id": "t-14-s3", "title": "The Two-Nation Theory and the Lahore Resolution of 1940"},
-            {"id": "t-14-s4", "title": "Congress-League Negotiations and the Failure of Power Sharing"},
-            {"id": "t-14-s5", "title": "League Campaigns, Direct Action and Communal Violence"}
+            {
+              "id": "t-14-s1",
+              "title": "The Origins and Working of Separate Electorates"
+            },
+            {
+              "id": "t-14-s2",
+              "title": "Communal Organisations and the Politics of Community"
+            },
+            {
+              "id": "t-14-s3",
+              "title": "The Two-Nation Theory and the Lahore Resolution of 1940"
+            },
+            {
+              "id": "t-14-s4",
+              "title": "Congress-League Negotiations and the Failure of Power Sharing"
+            },
+            {
+              "id": "t-14-s5",
+              "title": "League Campaigns, Direct Action and Communal Violence"
+            }
           ]
         }
       ]
@@ -199,46 +433,112 @@
           "id": "t-15",
           "title": "Gandhi, Non-Cooperation and Civil Disobedience",
           "subtopics": [
-            {"id": "t-15-s1", "title": "Early Experiments: Champaran, Kheda and Ahmedabad"},
-            {"id": "t-15-s2", "title": "The Rowlatt Act, Punjab Repression and the Jallianwala Bagh Massacre"},
-            {"id": "t-15-s3", "title": "The Khilafat Question and the Adoption of Non-Cooperation"},
-            {"id": "t-15-s4", "title": "Chauri Chaura, the Swaraj Party and Council Entry"},
-            {"id": "t-15-s5", "title": "The Salt March and the Launch of Civil Disobedience"},
-            {"id": "t-15-s6", "title": "The Gandhi-Irwin Pact and the Round Table Conferences"}
+            {
+              "id": "t-15-s1",
+              "title": "Early Experiments: Champaran, Kheda and Ahmedabad"
+            },
+            {
+              "id": "t-15-s2",
+              "title": "The Rowlatt Act, Punjab Repression and the Jallianwala Bagh Massacre"
+            },
+            {
+              "id": "t-15-s3",
+              "title": "The Khilafat Question and the Adoption of Non-Cooperation"
+            },
+            {
+              "id": "t-15-s4",
+              "title": "Chauri Chaura, the Swaraj Party and Council Entry"
+            },
+            {
+              "id": "t-15-s5",
+              "title": "The Salt March and the Launch of Civil Disobedience"
+            },
+            {
+              "id": "t-15-s6",
+              "title": "The Gandhi-Irwin Pact and the Round Table Conferences"
+            }
           ]
         },
         {
           "id": "t-16",
           "title": "The 1930s: Provinces, Parties and Politics",
           "subtopics": [
-            {"id": "t-16-s1", "title": "Civil Disobedience Resumed, Repression and Its Limits"},
-            {"id": "t-16-s2", "title": "The Poona Pact and Depressed Class Politics"},
-            {"id": "t-16-s3", "title": "The Elections of 1937 under the Government of India Act"},
-            {"id": "t-16-s4", "title": "The Congress Ministries and the Resignation of 1939"},
-            {"id": "t-16-s5", "title": "Peasant, Labour and Student Agitations in the 1930s"}
+            {
+              "id": "t-16-s1",
+              "title": "Civil Disobedience Resumed, Repression and Its Limits"
+            },
+            {
+              "id": "t-16-s2",
+              "title": "The Poona Pact and Depressed Class Politics"
+            },
+            {
+              "id": "t-16-s3",
+              "title": "The Elections of 1937 under the Government of India Act"
+            },
+            {
+              "id": "t-16-s4",
+              "title": "The Congress Ministries and the Resignation of 1939"
+            },
+            {
+              "id": "t-16-s5",
+              "title": "Peasant, Labour and Student Agitations in the 1930s"
+            }
           ]
         },
         {
           "id": "t-17",
           "title": "The Second World War and Quit India",
           "subtopics": [
-            {"id": "t-17-s1", "title": "India's Entry into the War and the War Effort"},
-            {"id": "t-17-s2", "title": "The August Offer and the Cripps Mission"},
-            {"id": "t-17-s3", "title": "The Quit India Movement of 1942 and Its Regional Forms"},
-            {"id": "t-17-s4", "title": "Parallel Governments and Underground Activity"},
-            {"id": "t-17-s5", "title": "Wartime Scarcity and the Bengal Famine of 1943"}
+            {
+              "id": "t-17-s1",
+              "title": "India's Entry into the War and the War Effort"
+            },
+            {
+              "id": "t-17-s2",
+              "title": "The August Offer and the Cripps Mission"
+            },
+            {
+              "id": "t-17-s3",
+              "title": "The Quit India Movement of 1942 and Its Regional Forms"
+            },
+            {
+              "id": "t-17-s4",
+              "title": "Parallel Governments and Underground Activity"
+            },
+            {
+              "id": "t-17-s5",
+              "title": "Wartime Scarcity and the Bengal Famine of 1943"
+            }
           ]
         },
         {
           "id": "t-18",
           "title": "Independence and Partition",
           "subtopics": [
-            {"id": "t-18-s1", "title": "The Wavell Plan and the Simla Conference"},
-            {"id": "t-18-s2", "title": "The Elections of 1945-46 and the Demand for a Constituent Assembly"},
-            {"id": "t-18-s3", "title": "The Cabinet Mission Plan and the Interim Government"},
-            {"id": "t-18-s4", "title": "The 3 June Plan, Mountbatten and the Transfer of Power"},
-            {"id": "t-18-s5", "title": "The Boundary Award, Partition and Mass Migration"},
-            {"id": "t-18-s6", "title": "The Integration of the Princely States into the Union"}
+            {
+              "id": "t-18-s1",
+              "title": "The Wavell Plan and the Simla Conference"
+            },
+            {
+              "id": "t-18-s2",
+              "title": "The Elections of 1945-46 and the Demand for a Constituent Assembly"
+            },
+            {
+              "id": "t-18-s3",
+              "title": "The Cabinet Mission Plan and the Interim Government"
+            },
+            {
+              "id": "t-18-s4",
+              "title": "The 3 June Plan, Mountbatten and the Transfer of Power"
+            },
+            {
+              "id": "t-18-s5",
+              "title": "The Boundary Award, Partition and Mass Migration"
+            },
+            {
+              "id": "t-18-s6",
+              "title": "The Integration of the Princely States into the Union"
+            }
           ]
         }
       ]
@@ -251,47 +551,116 @@
           "id": "t-19",
           "title": "Central India under Colonial Rule",
           "subtopics": [
-            {"id": "t-19-s1", "title": "The Central Provinces and Berar: Formation and Administration"},
-            {"id": "t-19-s2", "title": "The Central India Agency, Residencies and Political Control"},
-            {"id": "t-19-s3", "title": "Gwalior, Indore, Bhopal, Rewa and the Neighbouring Princely Houses"},
-            {"id": "t-19-s4", "title": "Land Revenue and Agrarian Change in the Central Provinces"},
-            {"id": "t-19-s5", "title": "Railways, Coal and the Commercial Opening of the Region"}
+            {
+              "id": "t-19-s1",
+              "title": "The Central Provinces and Berar: Formation and Administration"
+            },
+            {
+              "id": "t-19-s2",
+              "title": "The Central India Agency, Residencies and Political Control"
+            },
+            {
+              "id": "t-19-s3",
+              "title": "Gwalior, Indore, Bhopal, Rewa and the Neighbouring Princely Houses"
+            },
+            {
+              "id": "t-19-s4",
+              "title": "Land Revenue and Agrarian Change in the Central Provinces"
+            },
+            {
+              "id": "t-19-s5",
+              "title": "Railways, Coal and the Commercial Opening of the Region"
+            }
           ]
         },
         {
           "id": "t-20",
           "title": "Tribal and Peasant Movements in the Region",
           "subtopics": [
-            {"id": "t-20-s1", "title": "Gond, Bhil, Baiga, Sahariya and Bhilala Communities under Colonial Policy"},
-            {"id": "t-20-s2", "title": "The Halba Rebellion and Early Resistance in Bastar"},
-            {"id": "t-20-s3", "title": "The Muria and Maria Uprisings and Gunda Dhur"},
-            {"id": "t-20-s4", "title": "Bhil Uprisings against Moneylenders and Officials"},
-            {"id": "t-20-s5", "title": "Peasant and Tenants' Agitations in Malwa, Bundelkhand and Chhattisgarh"},
-            {"id": "t-20-s6", "title": "How Regional Movements Are Placed in the National Narrative"}
+            {
+              "id": "t-20-s1",
+              "title": "Gond, Bhil, Baiga, Sahariya and Bhilala Communities under Colonial Policy"
+            },
+            {
+              "id": "t-20-s2",
+              "title": "The Halba Rebellion and Early Resistance in Bastar"
+            },
+            {
+              "id": "t-20-s3",
+              "title": "The Muria and Maria Uprisings and Gunda Dhur"
+            },
+            {
+              "id": "t-20-s4",
+              "title": "Bhil Uprisings against Moneylenders and Officials"
+            },
+            {
+              "id": "t-20-s5",
+              "title": "Peasant and Tenants' Agitations in Malwa, Bundelkhand and Chhattisgarh"
+            },
+            {
+              "id": "t-20-s6",
+              "title": "How Regional Movements Are Placed in the National Narrative"
+            }
           ]
         },
         {
           "id": "t-21",
           "title": "Madhya Pradesh in the Freedom Struggle",
           "subtopics": [
-            {"id": "t-21-s1", "title": "Congress Organisation in the Central Provinces and Berar"},
-            {"id": "t-21-s2", "title": "The Nagpur Congress Session of 1920 and the Region"},
-            {"id": "t-21-s3", "title": "Non-Cooperation and Civil Disobedience in the Region"},
-            {"id": "t-21-s4", "title": "Flag Satyagraha, Salt Agitations and Local Repression"},
-            {"id": "t-21-s5", "title": "The Tripuri Congress Session of 1939"},
-            {"id": "t-21-s6", "title": "Quit India in the Region and Movements in the Princely States"}
+            {
+              "id": "t-21-s1",
+              "title": "Congress Organisation in the Central Provinces and Berar"
+            },
+            {
+              "id": "t-21-s2",
+              "title": "The Nagpur Congress Session of 1920 and the Region"
+            },
+            {
+              "id": "t-21-s3",
+              "title": "Non-Cooperation and Civil Disobedience in the Region"
+            },
+            {
+              "id": "t-21-s4",
+              "title": "Flag Satyagraha, Salt Agitations and Local Repression"
+            },
+            {
+              "id": "t-21-s5",
+              "title": "The Tripuri Congress Session of 1939"
+            },
+            {
+              "id": "t-21-s6",
+              "title": "Quit India in the Region and Movements in the Princely States"
+            }
           ]
         },
         {
           "id": "t-22",
           "title": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
           "subtopics": [
-            {"id": "t-22-s1", "title": "Madhya Pradesh in 1950: Naming, Boundaries and the Part C Arrangement"},
-            {"id": "t-22-s2", "title": "Madhya Bharat, Vindhya Pradesh and Bhopal before the Merger"},
-            {"id": "t-22-s3", "title": "States Reorganisation and the Addition of Vidarbha in 1956"},
-            {"id": "t-22-s4", "title": "The Demand for a Separate Chhattisgarh and Its Creation in 2000"},
-            {"id": "t-22-s5", "title": "Languages, Fairs, Sects and Living Cultural Traditions"},
-            {"id": "t-22-s6", "title": "Monuments, Sites and Archives of the Region"}
+            {
+              "id": "t-22-s1",
+              "title": "Madhya Pradesh in 1950: Naming, Boundaries and the Part C Arrangement"
+            },
+            {
+              "id": "t-22-s2",
+              "title": "Madhya Bharat, Vindhya Pradesh and Bhopal before the Merger"
+            },
+            {
+              "id": "t-22-s3",
+              "title": "States Reorganisation and the Addition of Vidarbha in 1956"
+            },
+            {
+              "id": "t-22-s4",
+              "title": "The Demand for a Separate Chhattisgarh and Its Creation in 2000"
+            },
+            {
+              "id": "t-22-s5",
+              "title": "Languages, Fairs, Sects and Living Cultural Traditions"
+            },
+            {
+              "id": "t-22-s6",
+              "title": "Monuments, Sites and Archives of the Region"
+            }
           ]
         }
       ]
@@ -304,14 +673,36 @@
           "id": "t-23",
           "title": "Nation Building after Independence",
           "subtopics": [
-            {"id": "t-23-s1", "title": "Consolidation of the Union: Refugees, Order and the Joining of Territories"},
-            {"id": "t-23-s2", "title": "The States Reorganisation Commission and Linguistic Reorganisation"},
-            {"id": "t-23-s3", "title": "Language, Identity and the Reorganisation Debate"},
-            {"id": "t-23-s4", "title": "One Party Dominance, Opposition and the Recent Party System"},
-            {"id": "t-23-s5", "title": "The Recent Period: Emergency, Coalition Politics and Later Change"}
+            {
+              "id": "t-23-s1",
+              "title": "Consolidation of the Union: Refugees, Order and the Joining of Territories"
+            },
+            {
+              "id": "t-23-s2",
+              "title": "The States Reorganisation Commission and Linguistic Reorganisation"
+            },
+            {
+              "id": "t-23-s3",
+              "title": "Language, Identity and the Reorganisation Debate"
+            },
+            {
+              "id": "t-23-s4",
+              "title": "One Party Dominance, Opposition and the Recent Party System"
+            },
+            {
+              "id": "t-23-s5",
+              "title": "The Recent Period: Emergency, Coalition Politics and Later Change"
+            }
           ]
         }
       ]
     }
-  ]
+  ],
+  "exam_id": "mppsc-2026",
+  "exam_title": "State Service Examination 2026",
+  "exam_date": "2026-01-05",
+  "exam_url": "https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf",
+  "content_sha256": "d07818fca006cc6a742378827fedabbdca24d01ce07607b2ed2e65edb8c4086c",
+  "content_sha256_scope": "canonical_tree_body",
+  "provenance_scope": "authored_tree_scoped_to_exam"
 }

@@ -330,7 +330,7 @@ def part_labels(tree):
 
 
 def map_units(units, toc_rows, segments=None, overrides=None, subject='',
-              syllabus_file='', part_rule=True):
+              syllabus_file='', part_rule=True, generated_at=''):
     """Join syllabus units to Step 1 rows and return the coverage record.
 
     units: syllabus units from step1/syllabus.py iter_units, each with unit_id,
@@ -477,6 +477,11 @@ def map_units(units, toc_rows, segments=None, overrides=None, subject='',
                       paper_title=_clean(last_syllabus_meta.get('paper_title'))),
         rows=rows,
         totals=compute_totals(rows, segments),
+        # The stamp is the build time of the TOC and skeleton this record
+        # describes. Artifact freshness compares all three, so a coverage record
+        # without a stamp is a real defect. It sits last so the pinned shape of
+        # the earlier fields is unchanged.
+        generated_at=str(generated_at or '').strip(),
     )
 
 

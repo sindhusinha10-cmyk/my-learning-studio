@@ -67,6 +67,13 @@ FOREIGN_FAMILIES = (
 )
 MODULE_DIR = Path(__file__).resolve().parent
 SCAFFOLD = MODULE_DIR / 'canonical_topics.json'
+# One scaffold per subject. Using the polity scaffold for every subject put 20
+# polity topics at the head of the economy and modern-history skeletons, so their
+# chapters were rolled up under topics from another subject. A subject without a
+# scaffold file of its own gets no scaffold, and its chapters stay top level.
+SCAFFOLD_FILES = {'polity': 'canonical_topics.json',
+                  'modern-history': 'canonical_topics.modern-history.json',
+                  'economy': 'canonical_topics.economy.json'}
 PIN_FILE = Path('design') / 'ai_toc_approval.json'
 MIN_SHARED_TOKENS = 1
 # A topic that names a geographic scope can only be evidenced by a chapter that
@@ -114,13 +121,34 @@ def _read_json(path):
         return None
 
 
-def load_design_topics(root):
+def scaffold_path(subject=None, root=None):
+    """The scaffold file for one subject, or None when it declares none.
+
+    Only the subject's own file is read. Falling back to another subject's
+    scaffold is what put polity topics into the economy and history spines.
+    """
+    key = str(subject or '').strip().casefold()
+    # No subject given keeps the original default: the polity scaffold file that
+    # load_design_topics has always read from this directory.
+    name = SCAFFOLD_FILES.get(key) if key else SCAFFOLD.name
+    if not name:
+        return None
+    base = Path(root) if root is not None else MODULE_DIR
+    for candidate in (base / 'step1' / name, base / name):
+        if candidate.is_file():
+            return candidate
+    return base / 'step1' / name if (base / 'step1').is_dir() else base / name
+
+
+def load_design_topics(root, subject=None):
     """Every declared topic label visible on this host, scaffold first."""
     root = Path(root)
     declared = []
     seen = set()
 
-    scaffold = _read_json(root / SCAFFOLD) or {}
+    path = scaffold_path(subject, root)
+    scaffold = _read_json(path) if path is not None else {}
+    scaffold = scaffold if isinstance(scaffold, dict) else {}
     scaffold_status = str(scaffold.get('status') or '')
     for row in scaffold.get('topics') or []:
         if not isinstance(row, dict):
@@ -131,7 +159,8 @@ def load_design_topics(root):
         seen.add(_norm(title))
         declared.append(dict(title=title, kind=_clean(row.get('kind'), 60),
                              family=_clean(row.get('family'), 40),
-                             approval=scaffold_status, evidence_file=SCAFFOLD.as_posix(),
+                             approval=scaffold_status,
+                             evidence_file=path.as_posix() if path is not None else '',
                              proposal_id='', origin='scaffold'))
 
     pins = _read_json(root / PIN_FILE) or _read_json(MODULE_DIR.parent / PIN_FILE) or {}
@@ -242,7 +271,7 @@ def _design_request(topic):
                 requested='Find or build a source chapter for this topic.')
 
 
-def derive_topic_spine(chapters, declared=None, root=None):
+def derive_topic_spine(chapters, declared=None, root=None, subject=None):
     """Roll extracted chapters up under declared topic labels.
 
     Every declared topic of this subject becomes a level 1 node. It starts as GAP
@@ -255,7 +284,7 @@ def derive_topic_spine(chapters, declared=None, root=None):
     parent_id and level.
     """
     if declared is None:
-        declared = load_design_topics(root or Path('.'))
+        declared = load_design_topics(root or Path('.'), subject=subject)
     here, foreign, admin = split_design_topics(declared)
     chapters = [chapter for chapter in chapters if isinstance(chapter, dict)]
     # A-007: a chapter whose heading a reader cannot read is not a chapter. It is

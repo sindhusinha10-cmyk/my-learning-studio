@@ -222,7 +222,24 @@ def test_real_scaffold_keeps_unmapped_topics_as_gap_without_invented_locators():
             assert item['book_id'] and item['sheet_start'] <= item['sheet_end']
 
 
+def test_each_subject_reads_its_own_scaffold():
+    polity = spine.load_design_topics(STEP1, subject='polity')
+    economy = spine.load_design_topics(STEP1, subject='economy')
+    history = spine.load_design_topics(STEP1, subject='modern-history')
+    polity_titles = [row['title'] for row in polity]
+    economy_titles = [row['title'] for row in economy]
+    history_titles = [row['title'] for row in history]
+    assert 'Fundamental Rights' in polity_titles
+    assert 'Fundamental Rights' not in economy_titles
+    assert 'Fundamental Rights' not in history_titles
+    assert 'Taxation and Fiscal Federalism' in economy_titles
+    assert 'The Revolt of 1857' in history_titles
+    assert spine.scaffold_path('economy', STEP1).name == 'canonical_topics.economy.json'
+    assert spine.scaffold_path('unknown-subject', STEP1) is None
+
+
 def test_whole_scaffold_derivation_is_deterministic():
+
     declared = spine.load_design_topics(STEP1)
     rows = [dict(title='The Revolt of 1857', book_id='book-a', sheet_start=212, sheet_end=236),
             dict(title='Independence with Partition', book_id='book-b')]

@@ -68,25 +68,45 @@ PART_MAPS = {
             'Official Language and Constitutional Schedules',
         ]},
     ],
+    # The labels are the topic titles of step1/syllabus/modern-history.json, in
+    # the same order, so a segment's part is always one named part of this story.
     'modern-history': [
-        {'title': 'Part I The company takes India', 'topics': [
-            'Advent of Europeans and British Expansion',
-            'British Policies and Administrative Structure',
+        {'title': 'Part I Company rule: origins and expansion', 'topics': [
+            'Arrival of the European Powers and the East India Company',
+            'From Commerce to Territorial Power',
+            'Wars, Treaties, Alliances and Annexations',
         ]},
-        {'title': 'Part II Reform and revolt', 'topics': [
-            'Socio-Religious Reform Movements',
-            'Revolt of 1857 and Its Aftermath',
+        {'title': 'Part II The colonial economy', 'topics': [
+            'Land Revenue Systems and the Countryside',
+            'Trade, Industry and the Drain of Wealth',
+            'Famines and Rural Crisis',
+            'Caste, Women and Social Legislation',
         ]},
-        {'title': 'Part III The nation organizes', 'topics': [
-            'Growth of Nationalism and Early Congress',
-            'Extremist Phase and Swadeshi Movement',
-            'Gandhian Phase: Non-Cooperation Movement',
-            'Gandhian Phase: Civil Disobedience Movement',
-            'Revolutionary Movements',
+        {'title': 'Part III Reform movements, the revolt and the Raj', 'topics': [
+            'Religious, Social and Educational Reform',
+            'The Revolt of 1857',
+            'The British Raj after 1858',
         ]},
-        {'title': 'Part IV The last empire years', 'topics': [
-            'World War II and Quit India Movement',
-            'Partition and Independence',
+        {'title': 'Part IV Nationalism, revolution and the constitution', 'topics': [
+            'The Rise of Indian Nationalism',
+            'Constitutional Development from the Regulating Act to 1935',
+            'Revolutionary Nationalism',
+            'Communalism, Separate Electorates and the Demand for Pakistan',
+        ]},
+        {'title': 'Part V The Gandhian era and the ending of colonial rule', 'topics': [
+            'Gandhi, Non-Cooperation and Civil Disobedience',
+            'The 1930s: Provinces, Parties and Politics',
+            'The Second World War and Quit India',
+            'Independence and Partition',
+        ]},
+        {'title': 'Part VI Madhya Pradesh and the region', 'topics': [
+            'Central India under Colonial Rule',
+            'Tribal and Peasant Movements in the Region',
+            'Madhya Pradesh in the Freedom Struggle',
+            'Formation, Reorganisation and Cultural Heritage of Madhya Pradesh',
+        ]},
+        {'title': 'Part VII After 1947: consolidation and the recent period', 'topics': [
+            'Nation Building after Independence',
         ]},
     ],
     'economy': [],

@@ -1,0 +1,104 @@
+{
+  "schema_version": "step1.canonical_topics.v1",
+  "subject": "economy",
+  "status": "DRAFT_ORGANIZATIONAL_SCAFFOLD_PENDING_OWNER_CONFIRMATION",
+  "note": "Topic labels for this subject, copied from step1/syllabus/economy.json. They are design text for the skeleton spine and are not source evidence. No Owner gate is accepted by this file.",
+  "topics": [
+    {
+      "title": "National Income Accounting",
+      "part": "Foundations, Development Strategy and Current Affairs"
+    },
+    {
+      "title": "Poverty, Inequality and Human Development",
+      "part": "Foundations, Development Strategy and Current Affairs"
+    },
+    {
+      "title": "Planning, Development Strategy and Sustainability",
+      "part": "Foundations, Development Strategy and Current Affairs"
+    },
+    {
+      "title": "Current Economic Affairs",
+      "part": "Foundations, Development Strategy and Current Affairs"
+    },
+    {
+      "title": "Population and Demography",
+      "part": "Population, Labour and Employment"
+    },
+    {
+      "title": "Labour Force, Employment and Unemployment",
+      "part": "Population, Labour and Employment"
+    },
+    {
+      "title": "Wages, Labour Legislation and Social Security",
+      "part": "Population, Labour and Employment"
+    },
+    {
+      "title": "Land Reforms and Agricultural Structure",
+      "part": "Agriculture and the Rural Economy"
+    },
+    {
+      "title": "Cropping Patterns, Irrigation and the Green Revolution",
+      "part": "Agriculture and the Rural Economy"
+    },
+    {
+      "title": "Farm Credit, Prices and Marketing",
+      "part": "Agriculture and the Rural Economy"
+    },
+    {
+      "title": "Food Security, Animal Husbandry and Fisheries",
+      "part": "Agriculture and the Rural Economy"
+    },
+    {
+      "title": "Industrial Policy, Public Sector and Liberalisation",
+      "part": "Industry, Minerals and Infrastructure"
+    },
+    {
+      "title": "Small Industry, Minerals and Energy",
+      "part": "Industry, Minerals and Infrastructure"
+    },
+    {
+      "title": "Transport, Ports, Digital and Urban Infrastructure",
+      "part": "Industry, Minerals and Infrastructure"
+    },
+    {
+      "title": "Money, Inflation and Monetary Policy",
+      "part": "Money, Banking and Financial Markets"
+    },
+    {
+      "title": "Banking, Bad Loans and Financial Inclusion",
+      "part": "Money, Banking and Financial Markets"
+    },
+    {
+      "title": "Capital Markets, Insurance and Digital Payments",
+      "part": "Money, Banking and Financial Markets"
+    },
+    {
+      "title": "Government Budget, Deficits and Public Debt",
+      "part": "Public Finance and the External Sector"
+    },
+    {
+      "title": "Taxation and Fiscal Federalism",
+      "part": "Public Finance and the External Sector"
+    },
+    {
+      "title": "Balance of Payments, Trade and the Exchange Rate",
+      "part": "Public Finance and the External Sector"
+    },
+    {
+      "title": "Foreign Investment, Aid and International Institutions",
+      "part": "Public Finance and the External Sector"
+    },
+    {
+      "title": "Agriculture and Irrigation in Madhya Pradesh",
+      "part": "Madhya Pradesh Economy and Development"
+    },
+    {
+      "title": "Industry, Minerals and Energy in Madhya Pradesh",
+      "part": "Madhya Pradesh Economy and Development"
+    },
+    {
+      "title": "Infrastructure, Social Indicators and the State Budget",
+      "part": "Madhya Pradesh Economy and Development"
+    }
+  ]
+}

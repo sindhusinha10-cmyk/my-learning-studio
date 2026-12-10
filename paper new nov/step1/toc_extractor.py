@@ -289,6 +289,22 @@ def _enrich_generic_chapters(items):
             break
     return items
 
+def _setext_underline_is_heading(text, underline):
+    """True when a setext underline is long enough to mark a heading.
+
+    A PDF to Markdown converter also writes a short run of dashes under a cell or a
+    label that it has no heading for. Those runs are separator rules: "Continuing"
+    over a single hyphen is a table rule, not a chapter. A real setext underline is
+    at least three characters and at least half as long as the text above it, which
+    is the shape a converter writes for a heading.
+    """
+    run = str(underline or '').strip()
+    body = str(text or '').strip()
+    if len(run) < 3 or not body:
+        return False
+    return len(run) * 2 >= len(body)
+
+
 def _parse_markdown(text, pages):
     lines = text.splitlines()
     items = []
@@ -322,7 +338,8 @@ def _parse_markdown(text, pages):
             current_comment = None
             index += 1
             continue
-        if index + 1 < len(lines) and SETEXT_RE.match(lines[index + 1]) and line.strip():
+        if (index + 1 < len(lines) and SETEXT_RE.match(lines[index + 1]) and line.strip()
+                and _setext_underline_is_heading(line, lines[index + 1])):
             previous = items[-1] if items else None
             if not (previous and previous['line'] == index and previous['source'] == 'setext'):
                 title = _title(line)

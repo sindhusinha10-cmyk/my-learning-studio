@@ -434,3 +434,12 @@ def test_single_letter_nodes_are_dropped(tmp_path):
     assert 'A' not in titles
     assert 'J' not in titles
     assert 'Real Chapter' in titles
+
+
+def test_short_dash_run_is_a_separator_not_a_setext_heading():
+    # A converter writes a single hyphen under a label it has no heading for.
+    assert tx._setext_underline_is_heading('Continuing', '-') is False
+    assert tx._setext_underline_is_heading('Fourth', '--') is False
+    assert tx._setext_underline_is_heading('the 44th Amendment Act, 1978)', '-') is False
+    assert tx._setext_underline_is_heading('Chapter One', '===========') is True
+    assert tx._setext_underline_is_heading('Independence and Partition', '-------------------------') is True

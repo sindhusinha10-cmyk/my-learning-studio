@@ -415,3 +415,61 @@ def test_the_existing_named_checks_still_run_first_and_unchanged(service):
     assert _check(empty, 'toc_nodes_exist')['ok'] is False
     for name in NEW_CHECKS:
         assert name in names[len(present):]
+
+
+# ---------- promoted body headings: what is not body text -------------------
+
+def _headingless_book(tmp_path, origin=None):
+    md = _book_md(tmp_path, '# Test Book\n'
+                            '## Page 1\n'
+                            'Table of Contents\n'
+                            '1. Issues Related to the Constitution 3\n')
+    book = dict(book_id=BOOK, title='Test Book', md_path=str(md))
+    if origin:
+        book['toc_origin'] = origin
+    return book
+
+
+def test_printed_contents_row_is_not_a_promoted_body_heading(service, tmp_path):
+    books = [_headingless_book(tmp_path, origin='printed_contents')]
+    row = _row('r1', 'Issues Related to the Constitution')
+    row['source'] = 'printed_contents'
+    toc = _toc([row], books=books)
+    skeleton = _skeleton([_node('n1', 'Test Book')])
+    check = _check(service._validate_deterministic(toc, skeleton), 'promoted_body_headings')
+    assert check['ok'] is True
+    assert 'printed contents rows' in check['detail']
+
+
+def test_canonical_topic_node_is_not_a_promoted_body_heading(service, tmp_path):
+    books = [_headingless_book(tmp_path)]
+    node = _node('topic-preamble', 'Preamble')
+    node['source'] = 'derived_topic'
+    node['kind'] = 'CANONICAL_TOPIC'
+    toc = _toc([], books=books)
+    check = _check(service._validate_deterministic(toc, _skeleton([node])),
+                   'promoted_body_headings')
+    assert check['ok'] is True
+    assert 'design topic nodes' in check['detail']
+
+
+def test_page_heading_fallback_is_declared_in_the_book_record(service, tmp_path):
+    books = [_headingless_book(tmp_path, origin='page_headings')]
+    row = _row('r1', 'Issues Related to the Constitution')
+    row['source'] = 'page_heading'
+    toc = _toc([row], books=books)
+    check = _check(service._validate_deterministic(toc, _skeleton([_node('n1', 'Test Book')])),
+                   'promoted_body_headings')
+    assert check['ok'] is True
+    assert 'page_heading (declared fallback)' in check['detail']
+
+
+def test_an_undeclared_row_in_a_headingless_book_still_fails(service, tmp_path):
+    books = [_headingless_book(tmp_path)]
+    row = _row('r1', 'Issues Related to the Constitution')
+    row['source'] = 'setext'
+    toc = _toc([row], books=books)
+    check = _check(service._validate_deterministic(toc, _skeleton([_node('n1', 'Test Book')])),
+                   'promoted_body_headings')
+    assert check['ok'] is False
+    assert BOOK in check['detail']

@@ -1,1 +1,231 @@
-{}
+{
+  "c1_checklist": [
+    {
+      "detail": "Identity tuple (id, title, path, sha256) present for 448/450 TOC books in scope: all linked books (no TOC books yet).",
+      "evidence": "Identity tuple (id, title, path, sha256) present for 448/450 TOC books in scope: all linked books (no TOC books yet).",
+      "evidence_required": "Source ID, file name, bytes, SHA-256, repository path",
+      "id": "C1-01",
+      "label": "Does each mapped source have an identity tuple?",
+      "question": "Does each mapped source have an identity tuple?",
+      "reason": "Identity tuple (id, title, path, sha256) present for 448/450 TOC books in scope: all linked books (no TOC books yet).",
+      "status": "FAIL",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "No TOC book carries an edition record or inspection status; the title or copyright pages were not inspected for this scope.",
+      "evidence": "No TOC book carries an edition record or inspection status; the title or copyright pages were not inspected for this scope.",
+      "evidence_required": "Title page or metadata observation, not an assumed reprint",
+      "id": "C1-02",
+      "label": "Is the edition or version recorded?",
+      "question": "Is the edition or version recorded?",
+      "reason": "No TOC book carries an edition record or inspection status; the title or copyright pages were not inspected for this scope.",
+      "status": "NOT_RUN",
+      "verdict": "NOT_RUN"
+    },
+    {
+      "detail": "No readable extraction for 3/450 books in scope, so whether a reader could read the region cannot be observed. Scope: all linked books (no TOC books yet).",
+      "evidence": "No readable extraction for 3/450 books in scope, so whether a reader could read the region cannot be observed. Scope: all linked books (no TOC books yet).",
+      "evidence_required": "Legibility detector result per heading in scope, with counts and book ids",
+      "id": "C1-03",
+      "label": "Was the region actually readable?",
+      "question": "Was the region actually readable?",
+      "reason": "No readable extraction for 3/450 books in scope, so whether a reader could read the region cannot be observed. Scope: all linked books (no TOC books yet).",
+      "status": "BLOCKED",
+      "verdict": "BLOCKED"
+    },
+    {
+      "detail": "No books in scope; pages.json ledgers were not inspected.",
+      "evidence": "No books in scope; pages.json ledgers were not inspected.",
+      "evidence_required": "Both locator values for every mapped region",
+      "id": "C1-04",
+      "label": "Are printed page and PDF sheet separate, observed fields?",
+      "question": "Are printed page and PDF sheet separate, observed fields?",
+      "reason": "No books in scope; pages.json ledgers were not inspected.",
+      "status": "NOT_RUN",
+      "verdict": "NOT_RUN"
+    },
+    {
+      "detail": "No TOC books; region coverage was not inspected.",
+      "evidence": "No TOC books; region coverage was not inspected.",
+      "evidence_required": "Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN",
+      "id": "C1-05",
+      "label": "Is region coverage complete for the assigned chapter?",
+      "question": "Is region coverage complete for the assigned chapter?",
+      "reason": "No TOC books; region coverage was not inspected.",
+      "status": "NOT_RUN",
+      "verdict": "NOT_RUN"
+    },
+    {
+      "detail": "Skeleton carries no nodes; an explicit kind could not be checked.",
+      "evidence": "Skeleton carries no nodes; an explicit kind could not be checked.",
+      "evidence_required": "Explicit kind on every topic",
+      "id": "C1-06",
+      "label": "Are source-derived topics separated from gap candidates?",
+      "question": "Are source-derived topics separated from gap candidates?",
+      "reason": "Skeleton carries no nodes; an explicit kind could not be checked.",
+      "status": "NOT_RUN",
+      "verdict": "NOT_RUN"
+    },
+    {
+      "detail": "Classified blockers with status and reason: 2 in scope (ERROR, FAILED). Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence": "Classified blockers with status and reason: 2 in scope (ERROR, FAILED). Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence_required": "BLOCKED_ENCRYPTED, BLOCKED_MISSING_CORPUS, OCR_PENDING with paths or attempts",
+      "id": "C1-07",
+      "label": "Are blockers classified with evidence?",
+      "question": "Are blockers classified with evidence?",
+      "reason": "Classified blockers with status and reason: 2 in scope (ERROR, FAILED). Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Unread regions disclosed: 2 non-completed books named with reasons.",
+      "evidence": "Unread regions disclosed: 2 non-completed books named with reasons.",
+      "evidence_required": "Named regions and reason, not an empty list by default",
+      "id": "C1-08",
+      "label": "Are unread regions disclosed?",
+      "question": "Are unread regions disclosed?",
+      "reason": "Unread regions disclosed: 2 non-completed books named with reasons.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence_required": "Diff or explicit proposal to Chief1",
+      "id": "C1-09",
+      "label": "Does the chapter agree with the candidate skeleton?",
+      "question": "Does the chapter agree with the candidate skeleton?",
+      "reason": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "status": "PENDING",
+      "verdict": "PENDING"
+    },
+    {
+      "detail": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence_required": "legacy_id_crosswalk_v2 join status and missing file names",
+      "id": "C1-10",
+      "label": "Do legacy references join to real files?",
+      "question": "Do legacy references join to real files?",
+      "reason": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence_required": "HELD_STEP2 and HELD_STEP3 markers",
+      "id": "C1-11",
+      "label": "Are Step 2 and Step 3 held?",
+      "question": "Are Step 2 and Step 3 held?",
+      "reason": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence_required": "Zero U+2013 and U+2014 in authored text; claims traced to a region",
+      "id": "C1-12",
+      "label": "Is the return free of invented facts and forbidden dashes?",
+      "question": "Is the return free of invented facts and forbidden dashes?",
+      "reason": "Zero U+2013/U+2014 in skeleton output: True.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Readable extraction (md_ready) for 447 books.",
+      "evidence": "Readable extraction (md_ready) for 447 books.",
+      "evidence_required": "md_ready and md_path present per book in scope",
+      "id": "C1-13",
+      "label": "Does a readable extraction exist for every book in scope?",
+      "question": "Does a readable extraction exist for every book in scope?",
+      "reason": "Readable extraction (md_ready) for 447 books.",
+      "status": "PASS",
+      "verdict": "PASS"
+    }
+  ],
+  "checked_at": "2026-12-10T17:08:28Z",
+  "checks": [
+    {
+      "check": "toc_nodes_exist",
+      "detail": "No TOC nodes found in any book",
+      "ok": false
+    },
+    {
+      "check": "skeleton_nodes_exist",
+      "detail": "No skeleton nodes generated",
+      "ok": false
+    },
+    {
+      "check": "duplicate_node_ids",
+      "detail": "No duplicate node IDs",
+      "ok": true
+    },
+    {
+      "check": "p0_blockers",
+      "detail": "No P0 encrypted blockers",
+      "ok": true
+    },
+    {
+      "check": "gap_coverage",
+      "detail": "0 skeleton gaps documented (0.0% of 0)",
+      "ok": true
+    },
+    {
+      "check": "coverage_map",
+      "detail": "Coverage map not populated",
+      "ok": false
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "No forbidden dashes (U+2013/U+2014) in skeleton",
+      "ok": true
+    },
+    {
+      "check": "unreadable_headings",
+      "detail": "0 unreadable headings of 0 heading(s) in scope (0 TOC row(s), 0 skeleton node(s))",
+      "ok": true
+    },
+    {
+      "check": "title_hygiene",
+      "detail": "0 of 0 stored heading(s) carry a legacy font signature or a trailing dot leader",
+      "ok": true
+    },
+    {
+      "check": "not_usable_book_rows",
+      "detail": "0 rows or nodes sourced from a NOT_USABLE book; no book in scope is quarantined",
+      "ok": true
+    },
+    {
+      "check": "promoted_body_headings",
+      "detail": "0 titles promoted from body text across 0 book(s) inspected",
+      "ok": true
+    },
+    {
+      "check": "artifact_freshness",
+      "detail": "Artifact freshness failed: coverage.json is absent or unreadable, so it carries no stamp. Stamps: toc.json=2026-12-07T21:04:57Z, skeleton.json=2026-12-07T21:04:57Z, coverage.json=absent; no committed report cites these artifacts",
+      "ok": false
+    },
+    {
+      "check": "syllabus_provenance",
+      "detail": "All 7 syllabus file(s) carry exam id, document title, date, URL and content hash",
+      "ok": true
+    },
+    {
+      "check": "duplicate_titles",
+      "detail": "Duplicate titles: 0 title(s) appear more than once across 0 heading(s) in scope, 0 extra heading(s); worst offenders: none. Reported as a warning because the same printed heading legitimately recurs across different books.",
+      "ok": true,
+      "severity": "warn"
+    }
+  ],
+  "detail": "skeleton and TOC hold no node (0 book record(s)), so there is no source evidence to validate",
+  "evidence_root": "C:\\Users\\AkshatSinha\\Documents\\avd\\learning-studio\\paper new nov\\runtime\\step1\\ancient-history",
+  "limitations": [
+    "Every built book carries a pages.json ledger on this host.",
+    "Owner Accept TOC stays PENDING_M4_REVIEW by instruction; nothing in this build is accepted."
+  ],
+  "ok": null,
+  "schema_version": "step1.validation.v1",
+  "state": "NO_EVIDENCE",
+  "subject": "ancient-history"
+}

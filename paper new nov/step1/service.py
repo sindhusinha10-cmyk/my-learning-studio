@@ -60,6 +60,12 @@ NOT_USABLE_STATUS = 'NOT_USABLE'
 
 # A syllabus file must be traceable to the document it was read from.
 SYLLABUS_PROVENANCE_KEYS = ('exam_id', 'title', 'exam_date', 'exam_url', 'content_sha256')
+# Provenance a stored heading can carry instead of a Markdown heading line. A
+# printed contents row names it in its own `source`. The page-heading fallback
+# names it only on the book record (`toc_origin`), because its rows are the first
+# line of a page, so the check reads `PAGE_HEADING_ORIGINS` with the book.
+PRINTED_HEADING_SOURCES = frozenset(('printed_contents', 'contents_block'))
+PAGE_HEADING_ORIGINS = frozenset(('page_headings',))
 
 # Timestamps that make a committed report's own age observable.
 REPORT_ISO_STAMP = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})')
@@ -1222,6 +1228,27 @@ class Step1Service:
     # ---- shared semantic validation helpers ----------------------------------
 
     @staticmethod
+    def _heading_has_other_provenance(item, page_fallback=False):
+        """True when a stored heading did not come from a line of body text.
+
+        A row read from a publisher's printed contents list carries that source,
+        so its title is a printed heading even when the Markdown carries no `#`
+        line for it. A canonical topic node is design text, so its label is
+        subscribed from the Owner-visible scaffold and was never a book line. A
+        page-heading row is the first line of a page in a book with no contents
+        page; the book record declares that origin and carries a blocker, so the
+        fallback is disclosed, not a silent promotion. Any other title in such a
+        book still fails.
+        """
+        source = str(item.get('source') or '').strip().casefold()
+        if source in PRINTED_HEADING_SOURCES:
+            return True
+        if page_fallback and source == 'page_heading':
+            return True
+        return (str(item.get('kind') or '').strip().upper() == 'CANONICAL_TOPIC'
+                or source == 'derived_topic')
+
+    @staticmethod
     def _normalise_title(text):
         """Case and whitespace folded form of one heading, for equality only."""
         return re.sub(r'\s+', ' ', str(text or '')).strip().lower()
@@ -1960,6 +1987,7 @@ class Step1Service:
         uninspected = 0
         promoted_total = 0
         promoted_sources = Counter()
+        exempted = Counter()
         for book in book_records:
             md_path = self._book_markdown_path(book)
             if md_path is None:
@@ -1974,10 +2002,21 @@ class Step1Service:
             book_id = str(book.get('book_id'))
             items = ([r for r in rows if book_id in source_book_ids(r)]
                      + [n for n in nodes if book_id in source_book_ids(n)])
-            promoted = [item for item in items
-                        if self._normalise_title(item.get('title'))
-                        and not any(self._normalise_title(item.get('title')) in heading
-                                    for heading in report['all_heading_texts'])]
+            unpromoted = [item for item in items
+                          if self._normalise_title(item.get('title'))
+                          and not any(self._normalise_title(item.get('title')) in heading
+                                      for heading in report['all_heading_texts'])]
+            # Two kinds of stored heading are not body text, and neither is a
+            # promotion. A printed contents row names its own provenance, and a
+            # canonical topic node is design, so its label was never in a book.
+            # Both are counted and reported, never hidden.
+            page_fallback = str(book.get('toc_origin') or '').strip().casefold() in PAGE_HEADING_ORIGINS
+            promoted = [item for item in unpromoted
+                        if not self._heading_has_other_provenance(item, page_fallback)]
+            for item in unpromoted:
+                if self._heading_has_other_provenance(item, page_fallback):
+                    name = str(item.get('source') or item.get('kind') or '')
+                    exempted[name if name != 'page_heading' else 'page_heading (declared fallback)'] += 1
             if not promoted:
                 continue
             promoted_total += len(promoted)
@@ -1991,6 +2030,12 @@ class Step1Service:
                        + ', '.join(name + ' ' + str(count) for name, count
                                    in sorted(promoted_sources.items(), key=lambda kv: (-kv[1], kv[0])))
                        if promoted_sources else '')
+        exempt_note = ('; ' + str(sum(exempted.values()))
+                       + ' title(s) in these books are not body text (printed contents rows and'
+                       ' design topic nodes): '
+                       + ', '.join(name + ' ' + str(count) for name, count
+                                   in sorted(exempted.items(), key=lambda kv: (-kv[1], kv[0])))
+                       if exempted else '')
         if promoted_total > 0:
             ok = False
             checks.append({'check': 'promoted_body_headings', 'ok': False,
@@ -1999,12 +2044,14 @@ class Step1Service:
                                       + ' book(s) whose markdown carries no heading a reader wrote; '
                                       + '; '.join(offenders[:4])
                                       + source_note
+                                      + exempt_note
                                       + ('; ' + str(uninspected) + ' book(s) had no readable markdown'
                                          if uninspected else ''))})
         else:
             checks.append({'check': 'promoted_body_headings', 'ok': True,
                            'detail': ('0 titles promoted from body text across ' + str(len(book_records))
                                       + ' book(s) inspected'
+                                      + exempt_note
                                       + ('; ' + str(uninspected) + ' book(s) had no readable markdown'
                                          if uninspected else ''))})
 

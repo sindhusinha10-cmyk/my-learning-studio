@@ -270,7 +270,7 @@ def test_write_coverage_writes_both_files_with_matching_table_rows(tmp_path):
     assert json_path == tmp_path / 'coverage.json'
     assert md_path == tmp_path / 'coverage.md'
     assert json.loads(json_path.read_text(encoding='utf-8')) == result
-    assert list(result) == ['schema', 'subject', 'syllabus', 'rows', 'totals']
+    assert list(result) == ['schema', 'subject', 'syllabus', 'rows', 'totals', 'generated_at']
     assert result['totals']['units'] == 2
     assert result['totals']['covered_real'] == 1
     assert result['totals']['partial'] == 1
