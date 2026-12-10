@@ -2403,6 +2403,40 @@ def build_handler(store):
                     })
                     summary['jobs'] = [j for j in summary.get('jobs', []) if j.get('book_id') in book_ids]
                 return self.output(200, summary)
+            if url.path == '/api/step0/subject' or (url.path.startswith('/api/step0/') and url.path.count('/') == 3):
+                # GET /api/step0/subject?subject=... or /api/step0/{subject} - Per-subject Step 0 state
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or '').strip()
+                if not subject and url.path.startswith('/api/step0/') and url.path.count('/') == 3:
+                    subject = url.path.split('/api/step0/')[-1]
+                summary = store.summary()
+                pipe = _pipeline()
+                books = pipe.annotate_books(store.snapshot().get('books') or [])
+                try:
+                    status = pipeline_status(RUNTIME, books, subject or None)
+                except ValueError as error:
+                    return self.output(404, {'ok': False, 'error': str(error)})
+                summary['subjects'] = status['subjects']
+                summary['subject_order'] = status['subject_order']
+                summary['pipeline'] = status
+                summary['steps'] = status['steps']
+                summary['resume_step'] = status['resume_step']
+                summary['resume_reason'] = status['resume_reason']
+                summary['selected_subject_id'] = status.get('selected_subject_id')
+                selected = status.get('selected_subject_id') or subject
+                if selected:
+                    entry = status['subjects'].get(selected) or {}
+                    book_ids = set(entry.get('book_ids') or [])
+                    summary.update({
+                        'total_books': entry.get('books_total', 0),
+                        'books_with_md_count': entry.get('books_with_md', 0),
+                        'queued_count': entry.get('queued_count', 0),
+                        'running_count': entry.get('running_count', 0),
+                        'subject': entry,
+                        'scoped': True,
+                    })
+                    summary['jobs'] = [j for j in summary.get('jobs', []) if j.get('book_id') in book_ids]
+                return self.output(200, summary)
             if url.path == '/api/catalog':
                 snap = store.snapshot()
                 pipe = _pipeline()
@@ -2532,9 +2566,12 @@ def build_handler(store):
                 except OSError:
                     return self.output(404, {'error': 'Unknown pre-converted MD'})
                 return self.output(200, dict(text=data.decode('utf-8', errors='replace'), truncated=truncated, bytes=size, path=str(path)))
-            if url.path == '/api/step1/state':
+            if url.path == '/api/step1/state' or (url.path.startswith('/api/step1/state') and url.path.count('/') == 3):
+                # Support both /api/step1/state?subject=... and /api/step1/state/{subject}
                 args = parse_qs(url.query)
                 subject = (args.get('subject', [''])[0] or '').strip()
+                if not subject and url.path.startswith('/api/step1/state/') and url.path.count('/') == 4:
+                    subject = url.path.split('/api/step1/state/')[-1]
                 Step1Service, _ = _get_step1_service()
                 if Step1Service is None:
                     return self.output(503, {'error': 'Step 1 service unavailable'})
@@ -2594,20 +2631,27 @@ def build_handler(store):
                     return self.output(200, consolidated)
                 except Exception as e:
                     return self.output(500, {'error': str(e)})
-            if url.path == '/api/step1/acceptance-status':
-                # GET /api/step1/acceptance-status - Check if Step 1 is accepted (gate for Step 2)
+            if url.path == '/api/step1/acceptance-status' or (url.path.startswith('/api/step1/acceptance-status/') and url.path.count('/') == 4):
+                # GET /api/step1/acceptance-status?subject=... or /api/step1/acceptance-status/{subject}
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or '').strip()
+                if not subject and url.path.startswith('/api/step1/acceptance-status/') and url.path.count('/') == 4:
+                    subject = url.path.split('/api/step1/acceptance-status/')[-1]
                 Step1Service, _ = _get_step1_service()
                 if Step1Service is None:
                     return self.output(503, {'error': 'Step 1 service unavailable'})
-                svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query({}, url.query)))
+                svc = Step1Service(store, root=_step1_root(subject))
                 try:
                     status = svc.get_acceptance_status()
                     return self.output(200, status)
                 except Exception as e:
                     return self.output(500, {'error': str(e)})
-            if url.path == '/api/step1/prepared-toc':
-                # GET /api/step1/prepared-toc?subject=... - Review the rebuilt subject TOC before acceptance
-                subject = _subject_from_body_or_query({}, url.query)
+            if url.path == '/api/step1/prepared-toc' or (url.path.startswith('/api/step1/prepared-toc/') and url.path.count('/') == 4 and not url.path.endswith('/accept') and not url.path.endswith('/reject')):
+                # GET /api/step1/prepared-toc?subject=... or /api/step1/prepared-toc/{subject}
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or '').strip()
+                if not subject and url.path.startswith('/api/step1/prepared-toc/') and url.path.count('/') == 4:
+                    subject = url.path.split('/api/step1/prepared-toc/')[-1]
                 if not subject:
                     return self.output(400, {'error': 'subject is required'})
                 Step1Service, _ = _get_step1_service()
@@ -2632,9 +2676,6 @@ def build_handler(store):
                     c1 = [{'id': 'C1', 'verdict': 'NOT_RUN', 'detail': str(e)}]
                 accepted = None
                 stale_reason = None
-                # A handoff only proves acceptance of the bytes it was signed
-                # against. An acceptance written for another prepared TOC (or
-                # another subject) must not keep this rebuild looking accepted.
                 for path in sorted((svc.root / 'accepted').glob('*/acceptance.json')):
                     try:
                         candidate = json.loads(path.read_text(encoding='utf-8'))
@@ -2684,13 +2725,18 @@ def build_handler(store):
                     'acceptance_stale': bool(accepted is None and stale_reason),
                     'acceptance_stale_reason': (stale_reason if accepted is None else None),
                 })
-            if url.path == '/api/step2/state':
+            if url.path == '/api/step2/state' or (url.path.startswith('/api/step2/') and url.path.count('/') == 3):
+                # GET /api/step2/state?book_id=... or /api/step2/{subject}
                 args = parse_qs(url.query)
+                book_id = (args.get('book_id', [''])[0] or '').strip()
+                subject = (args.get('subject', [''])[0] or '').strip()
+                if not book_id and not subject and url.path.startswith('/api/step2/') and url.path.count('/') == 3:
+                    subject = url.path.split('/api/step2/')[-1]
                 try:
                     svc = _get_step2_service_instance()
                     if svc is None:
                         return self.output(503, {'error': 'Step 2 service unavailable'})
-                    return self.output(200, _pipeline_payload(svc.get_state(args.get('book_id', [''])[0]), store, url))
+                    return self.output(200, _pipeline_payload(svc.get_state(book_id or subject), store, url))
                 except ValueError as e:
                     return self.output(400, {'error': str(e)})
             if url.path in ('/api/step2/tree', '/api/step2/model-options', '/api/step2/file') or url.path.startswith('/api/step2/node'):
@@ -2735,8 +2781,15 @@ def build_handler(store):
                     return self.output(200, {'book_id': book_id, 'omissions': svc.get_omissions(book_id)})
                 except (GateError, ValueError) as e:
                     return self.output(400, {'error': str(e)})
-            if url.path == '/api/step3/state':
+            if url.path == '/api/step3/state' or (url.path.startswith('/api/step3/') and url.path.count('/') == 3):
+                # GET /api/step3/state?subject=... or /api/step3/{subject}
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or '').strip()
+                if not subject and url.path.startswith('/api/step3/') and url.path.count('/') == 3:
+                    subject = url.path.split('/api/step3/')[-1]
                 chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                if subject:
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'subjects' / subject / 'chapters'
                 checker_path = PROJECT / 'runtime' / 'step3' / 'checker_results.json'
                 step2_books_dir = PROJECT / 'runtime' / 'step2' / 'books'
                 chapters = []
@@ -2768,6 +2821,7 @@ def build_handler(store):
                     'checker_results': checkers,
                     'step2_ready_books': step2_books,
                     'acceptance': False,
+                    'subject': subject,
                 }, store, url))
             if url.path == '/api/step3/chapter':
                 args = parse_qs(url.query)
@@ -2789,13 +2843,23 @@ def build_handler(store):
                     'bytes': len(raw_bytes),
                     'html': raw_bytes.decode('utf-8', errors='replace'),
                 })
-            if url.path == '/api/step4/state':
-                chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+            if url.path == '/api/step4/state' or (url.path.startswith('/api/step4/') and url.path.count('/') == 3):
+                # GET /api/step4/state?subject=... or /api/step4/{subject}
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or '').strip()
+                if not subject and url.path.startswith('/api/step4/') and url.path.count('/') == 3:
+                    subject = url.path.split('/api/step4/')[-1]
+                if subject:
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'subjects' / subject / 'chapters'
+                    book_path = PROJECT / 'runtime' / 'step4' / 'subjects' / subject / 'book.html'
+                    pdf_path = PROJECT / 'runtime' / 'step4' / 'subjects' / subject / 'book_proof.pdf'
+                else:
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    book_path = PROJECT / 'runtime' / 'step4' / 'book.html'
+                    pdf_path = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
                 chapter_count = 0
                 if chapters_dir.is_dir():
                     chapter_count = sum(1 for cp in chapters_dir.glob('*.html') if not cp.name.endswith('.exam_companion.html'))
-                book_path = PROJECT / 'runtime' / 'step4' / 'book.html'
-                pdf_path = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
                 book_info = {'exists': False, 'bytes': 0, 'sha256': None, 'updated_at': None, 'dashes_ok': True}
                 if book_path.is_file() and not book_path.is_symlink():
                     raw = book_path.read_bytes()
@@ -2813,7 +2877,7 @@ def build_handler(store):
                     'updated_at': datetime.fromtimestamp(pdf_path.stat().st_mtime, tz=timezone.utc).isoformat().replace('+00:00', 'Z') if pdf_path.is_file() else None,
                     'engine_available': importlib.util.find_spec('weasyprint') is not None,
                 }
-                return self.output(200, _pipeline_payload({'chapter_count': chapter_count, 'book': book_info, 'pdf': pdf_info}, store, url))
+                return self.output(200, _pipeline_payload({'chapter_count': chapter_count, 'book': book_info, 'pdf': pdf_info, 'subject': subject}, store, url))
             if url.path == '/api/step4/book':
                 args = parse_qs(url.query)
                 book_path = PROJECT / 'runtime' / 'step4' / 'book.html'
@@ -2969,11 +3033,19 @@ def build_handler(store):
                 except ImportError:
                     return self.output(503, {'error': 'pipeline runner unavailable'})
                 return self.output(200, pipeline_runner.latest_run() or {'status': 'NO_RUNS'})
-            if url.path == '/api/step5/state':
+            if url.path == '/api/step5/state' or (url.path.startswith('/api/step5/') and url.path.count('/') == 3):
+                # GET /api/step5/state?subject=... or /api/step5/{subject}
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or '').strip()
+                if not subject and url.path.startswith('/api/step5/') and url.path.count('/') == 3:
+                    subject = url.path.split('/api/step5/')[-1]
                 gate = _get_step5_module()
                 if gate is None:
                     return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})
-                book_path = PROJECT / gate.BOOK_REL
+                if subject:
+                    book_path = PROJECT / 'runtime' / 'step4' / 'subjects' / subject / 'book.html'
+                else:
+                    book_path = PROJECT / gate.BOOK_REL
                 book_sha = gate._sha256_file(book_path) if book_path.is_file() else None
                 manifest_results, manifest_reasons = gate._check_manifest(PROJECT)
                 checker_detail, checker_reasons = gate._check_checkers(PROJECT)
@@ -2985,11 +3057,12 @@ def build_handler(store):
                 return self.output(200, _pipeline_payload({
                     'verdict': verdict,
                     'reasons': reasons,
-                    'book': {'path': gate.BOOK_REL, 'sha256': book_sha, 'exists': book_path.is_file()},
+                    'book': {'path': str(book_path.relative_to(PROJECT)) if book_path.is_relative_to(PROJECT) else gate.BOOK_REL, 'sha256': book_sha, 'exists': book_path.is_file()},
                     'manifest': {'path': gate.MANIFEST_REL, 'artifacts': manifest_results, 'exists': (PROJECT / gate.MANIFEST_REL).is_file()},
                     'checkers': checker_detail,
                     'owner': owner_detail,
                     'persisted_verdict': store.read(PROJECT / gate.VERDICT_REL, None),
+                    'subject': subject,
                 }, store, url))
             if url.path == '/api/ai/status':
                 vault_info = store.vault_info() if hasattr(store, 'vault_info') else vault_status()
