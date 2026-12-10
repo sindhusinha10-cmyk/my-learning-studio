@@ -210,7 +210,11 @@ export default function App() {
       const route = readRoute();
       setShowHome(route.home);
       setActiveTab(route.tab);
-      setSelectedSubjectState(route.subject || null);
+      // A subject is always resolved, so a hash without one still lands on the
+      // remembered subject instead of an unscoped view.
+      const resolved = route.subject || readStoredSubject() || 'polity';
+      setSelectedSubjectState(resolved);
+      try { localStorage.setItem(SUBJECT_KEY, resolved); } catch {}
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -279,11 +283,12 @@ export default function App() {
 
   const gate = selectedSubject ? gateForStep(selectedSteps, activeTab) : null;
   const stepLocked = Boolean(!showHome && selectedSubject && gate && gate.locked && !inspectLocked[activeTab]);
-  const headerReady = selectedSummary ? selectedSummary.ready : (state?.books_with_md_count || 0);
-  const headerEligible = selectedSummary ? selectedSummary.eligible : (state?.total_books || 0);
-  const headerJobs = selectedSummary
-    ? selectedSummary.running + selectedSummary.queued
-    : (state?.running_count || 0) + (state?.queued_count || 0);
+  // Header numbers come from the selected subject only. There is deliberately
+  // no fallback to the global /api/state counts, so the header can never show
+  // an all-subjects total again.
+  const headerReady = selectedSummary ? selectedSummary.ready : null;
+  const headerEligible = selectedSummary ? selectedSummary.eligible : null;
+  const headerJobs = selectedSummary ? selectedSummary.running + selectedSummary.queued : 0;
   const activeStepIndex = STEPS.findIndex((s) => s.id === activeTab);
 
   return (
@@ -337,9 +342,11 @@ export default function App() {
             </select>
 
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="badge badge-ok">
-                {headerReady}/{headerEligible} MDs
-              </span>
+              {headerReady !== null && (
+                <span className="badge badge-ok">
+                  {headerReady}/{headerEligible} MDs
+                </span>
+              )}
               {headerJobs > 0 && (
                 <span className="badge badge-accent">{headerJobs} active</span>
               )}

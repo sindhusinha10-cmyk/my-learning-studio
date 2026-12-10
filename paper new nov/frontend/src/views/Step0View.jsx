@@ -347,7 +347,7 @@ export default function Step0View() {
         return `[${l.ts}] [${l.status}] [${l.category}] ${l.action}${ms}${det}`;
       });
       setModal({
-        title: 'Factory Studio Audit Logs',
+        title: 'Learning Studio Audit Logs',
         subtitle: `${res.count || 0} recent entries from ${res.log_file || 'runtime/logs/factory_audit.jsonl'}`,
         kind: 'text',
         text: lines.length ? lines.join('\n') : '(No audit log entries recorded yet.)',

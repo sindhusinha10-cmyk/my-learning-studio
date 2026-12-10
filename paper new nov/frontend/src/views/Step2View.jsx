@@ -162,9 +162,10 @@ export default function Step2View() {
   const loadBootstrap = async () => {
     setLoading(true);
     try {
+      const subjectParam = subjectScope ? `?subject=${encodeURIComponent(subjectScope)}` : '';
       const [s1, acc, ide, mods] = await Promise.all([
-        api.get('/api/step1/state').catch(() => ({ books: [] })),
-        api.get('/api/step1/acceptance-status').catch(() => null),
+        api.get(`/api/step1/state${subjectParam}`).catch(() => ({ books: [] })),
+        api.get(`/api/step1/acceptance-status${subjectParam}`).catch(() => null),
         api.get('/api/ide/targets').catch(() => ({ tool_available: false, targets: [] })),
         api.get('/api/ai-review/models').catch(() => ({ models: [] })),
       ]);

@@ -179,8 +179,9 @@ def _step1_root(subject=None):
     in the repository instead of the subject's own books. Each subject now gets
     its own directory under runtime/step1/<slug>/.
 
-    A missing subject falls back to the legacy shared root so an unscoped read
-    still resolves, but every write path is expected to pass a subject.
+    A missing subject falls back to the legacy shared root for internal callers
+    that resolve a subject on their own; the /api/step1/state read route
+    requires a subject and never serves the legacy shared root.
     """
     legacy = PROJECT / 'runtime' / 'step1'
     if not subject:
@@ -1834,12 +1835,27 @@ class Store:
                 'summary': True,
             }
 
+    @staticmethod
+    def _resolve_legacy_path(raw_path, relative_path=None):
+        p = Path(raw_path)
+        if p.exists():
+            return p
+        migrated = str(raw_path).replace('mppsc avd', 'learning-studio').replace('mppsc new nov', 'paper new nov').replace('mppsc important', 'paper important')
+        mp = Path(migrated)
+        if mp.exists():
+            return mp
+        if relative_path:
+            rp = PROJECT.parent / relative_path
+            if rp.exists():
+                return rp
+        return p
+
     def _source_signature(self):
         """Cheap per-book source stat plus generated MD stat, used to invalidate the snapshot cache."""
         sig = {}
         for book in self.catalog.values():
             try:
-                st = Path(book['path']).stat()
+                st = self._resolve_legacy_path(book['path'], book.get('relative_path')).stat()
                 sig[book['id']] = [st.st_size, st.st_mtime_ns]
             except OSError:
                 sig[book['id']] = None
@@ -1849,7 +1865,8 @@ class Store:
             if bid not in sig or not job.get('run_dir'):
                 continue
             try:
-                st = (Path(job['run_dir']) / (job.get('md_file') or 'book.md')).stat()
+                rdir = self._resolve_legacy_path(job['run_dir'])
+                st = (rdir / (job.get('md_file') or 'book.md')).stat()
                 md_sig[bid] = [st.st_size, st.st_mtime_ns]
             except OSError:
                 continue
@@ -2615,6 +2632,11 @@ def build_handler(store):
                 subject = (args.get('subject', [''])[0] or '').strip()
                 if not subject and url.path.startswith('/api/step1/state/') and url.path.count('/') == 4:
                     subject = url.path.split('/api/step1/state/')[-1]
+                if not subject:
+                    # There is no unscoped Step 1 read. The legacy shared
+                    # runtime/step1/ root holds a stale skeleton built from
+                    # mixed subjects, so a subjectless request is refused.
+                    return self.output(400, {'error': 'subject is required: Step 1 state is scoped to one subject'})
                 Step1Service, _ = _get_step1_service()
                 if Step1Service is None:
                     return self.output(503, {'error': 'Step 1 service unavailable'})

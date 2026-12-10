@@ -300,3 +300,16 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - `architecture/GEMINI-MASTER-REVIEW-PROMPT.md`
   - `tools/nodash.py "architecture"`: clean, exit `0`.
   - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
+
+## 2026-12-10T18:46:00Z | antigravity-avd + glm
+
+- **User Request / Amendment:**
+  Finish GLM's in-progress scoped-subject UI/API fixes and resolve the `0/230 MDs` root cause in `paper new nov/step0/server.py`, then verify, commit, and push.
+- **What Changed & Why:**
+  - Included GLM's scoped-subject fixes across `paper new nov/frontend/index.html`, `src/App.jsx`, `src/views/HomeView.jsx`, `src/views/Step0View.jsx`, `src/views/Step2View.jsx`, `dist/`, `paper new nov/step0/server.py` (unscoped `/api/step1/state` `400` guard), `tools/rebuild_book_md_index.py`, and `work/state/book_md_index.json`.
+  - Added `_resolve_legacy_path` in `paper new nov/step0/server.py` (`_source_signature`) so `book['path']` and `job['run_dir']` with legacy `mppsc avd` / `mppsc new nov` prefixes resolve to `learning-studio` / `paper new nov` instead of forcing `source_changed = True` and `md = None` (`0/230 MDs`).
+- **Delivered:**
+  - `py_compile` on `paper new nov/step0/server.py`: exit `0`.
+  - `tools/nodash.py "paper new nov"`: exit `0`.
+  - `pytest paper new nov/testing/e2e/test_api_contract.py::test_tc01_book_md_index_positive`: `1 passed in 8.12s`.
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.

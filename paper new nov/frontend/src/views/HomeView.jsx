@@ -255,6 +255,10 @@ export default function HomeView() {
   const [legacyOnly, setLegacyOnly] = useState(false);
 
   const totals = useMemo(() => totalsFrom(summaries), [summaries]);
+  // The headline states one subject's numbers, never an all-subjects total.
+  const selected = ctx?.selectedSubject
+    ? summaries.find((s) => s.id === ctx.selectedSubject) || null
+    : null;
   const populated = summaries.filter((s) => s.total > 0);
   const unpopulated = summaries.filter((s) => s.total === 0);
   const suggestedId = suggestion?.subjectId || '';
@@ -407,8 +411,8 @@ export default function HomeView() {
     );
   };
 
-  const encryptedNote = totals.encrypted > 0
-    ? ' (' + totals.encrypted + ' encrypted source(s) excluded from the denominator)'
+  const encryptedNote = (selected || totals).encrypted > 0
+    ? ' (' + (selected || totals).encrypted + ' encrypted source(s) excluded from the denominator)'
     : '';
 
   const confirmedTarget = Boolean(result) || (decision === 'existing' && Boolean(chosenId));
@@ -453,7 +457,9 @@ export default function HomeView() {
           <div className="eyebrow">Home / Smart Intake and Subject Hub</div>
           <h2 style={{ margin: '6px 0 4px', fontSize: 24, fontWeight: 700 }}>Add a source, then open its subject pipeline</h2>
           <p className="muted" style={{ margin: 0 }}>
-            {totals.ready} of {totals.eligible} eligible sources have Markdown across all subjects{encryptedNote}. Every card below is scoped to one subject.
+            {selected
+              ? selected.ready + ' of ' + selected.eligible + ' eligible sources have Markdown for ' + subjectLabel(selected.id) + encryptedNote + '. Every card below is scoped to one subject.'
+              : 'Every card below is scoped to one subject. Open a subject card to run its Step 0 to Step 5 pipeline.'}
           </p>
         </div>
       </div>
