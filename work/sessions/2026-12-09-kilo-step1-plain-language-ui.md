@@ -88,9 +88,10 @@ These live totals differ from the plan snapshot for polity word-complete count. 
 
 - npm run build in mppsc new nov/frontend after editor changes: succeeded in 5.79s with a JSX warning for raw -> text and the existing chunk-size warning.
 - After main-session integration fixes, npm run build again: succeeded; vite built in 4.28s with only the chunk-size warning.
+- After the final research-slot plain-token fixes, npm run build again: succeeded in 17.77s with only the chunk-size warning.
 - Targeted dash scan over Step1View.jsx and StepGateBar.jsx: zero U+2013, zero U+2014, zero backslash-u2013, zero backslash-u2014, zero backslash-u00B7, and zero backslash-U00B7.
 - Live API fetch script: returned totals and example rows for polity, modern-history, and economy listed above.
-- Browser screenshots: polity recaptured after the StepGateBar fix; modern-history and economy captures prove the Step1View link sentences and banners, and the shared gate bar was verified in the final polity capture.
+- Browser screenshots: all three subjects were recaptured after the final build and copied over the session assets. The final Polity capture also verifies the shared StepGateBar wording.
 
 ### Follow-on story-first restructure on 2026-12-09
 
@@ -100,11 +101,12 @@ These live totals differ from the plan snapshot for polity word-complete count. 
 - Book-heading badges now show From book, Syllabus topic, or No source yet; Pass is reserved for actual check badges.
 - The exam selector defaults to MPPSC and handles UPSC, UPPSC, MPSC, and Other commissions. The live payload has no exam or paper breakdown fields, so non-MPPSC selections show the exact sentence "No official syllabus loaded for this exam yet." and paper selection remains All papers with a note that no papers are tagged in the loaded coverage yet.
 - The denominators panel shows the loaded syllabus denominator and the draft-tree denominator side by side when both exist. The draft-tree box is labelled "Coverage of the draft tree we authored" and states that it is not official syllabus coverage.
-- Final browser screenshots were recaptured for all three subjects after this restructure and copied over the session assets.
+- Final browser screenshots were recaptured for all three subjects after the final build and copied over the session assets.
 - Final Polity screenshot shows the story tree first, exam selector, dual denominators, plain link sentences, and the corrected unplaced count.
 - Final Modern History screenshot shows the story tree first, exam selector, dual denominators, and properly linked 7 of 128 with link not readable 25.
 - Final Economy screenshot shows the story tree first and coverage rows, but it exposes a backend payload defect outside Lane B: the Economy story segments shown by the API use Polity segment titles such as Historical Background and Making of the Constitution and Fundamental Rights. Kilo did not edit backend step1 files to repair that payload.
-- No gate was accepted during the follow-on restructure. No push was made for the follow-on commit, per the follow-on instruction.
+- Remaining research-result slot lines now humanize domain and source tokens, research status uses StatusWord, and evidence-required text replaces underscores with spaces.
+- No gate was accepted during the follow-on restructure.
 - git diff --check: no whitespace errors reported; only Git line-ending warnings.
 
 ### Gates after this work
@@ -117,6 +119,7 @@ These live totals differ from the plan snapshot for polity word-complete count. 
 
 - The Owner routed Qoder's Lane B handoff to Kilo and asked for parallel free-subagent execution.
 - The Owner asked Kilo to open the webapp for review.
+- The Owner asked Kilo to commit and push the completed Lane B work and prepare a detailed Arena validation prompt for Step 1 testing and validation gaps.
 - The Owner did not accept any TOC in this session.
 - The Owner did not reject any TOC in this session.
 - Statements in this record about passing builds or coverage are measured results, not Owner acceptance.
