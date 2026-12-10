@@ -24,6 +24,29 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - Fix the 2 remaining test failures (`test_failure_state_ocr_unavailable` and `test_step2_ai_place_and_step3_to_step5_routes` `sign-off` -> `REJECTED`).
   - Re-run AI-D verification (`0` failures), restart `mppsc new nov/step0/server.py` on `8089`, and run Modern History (then Polity & Economy) through Steps 1-5 with manual Owner gates (`Step 1 accept_toc`, `Step 5 sign-off`).
 
+## 2026-12-10T11:54:00Z | kilo (Lane B)
+
+- **User Request / Amendment:**
+  Organize the `mppsc new nov/testing/` directory per `architecture/FOLDER-AND-TEST-STRUCTURE-PLAN.md` Lane 2: create kind-separated subdirectories (`unit/`, `integration/`, `e2e/`, `ui/`, `reports/`, `allure-results/`, `allure-report/`), move existing test files by type, and add `testing/reports/BUGS-AND-FIXES.md`.
+- **Planned:**
+  1. Create the seven testing subdirectories.
+  2. Move existing `test_*.py` files into `unit/`, `integration/`, `e2e/`, `ui/` by type.
+  3. Create `testing/reports/BUGS-AND-FIXES.md` with at least one bug/fixed entry.
+  4. Append this architecture-log entry; commit with `[lane-b]` prefix and push to `origin/arena/deepai-master-factory`.
+- **What Changed & Why:**
+  - Created `testing/unit/`, `testing/integration/`, `testing/e2e/`, `testing/ui/`, `testing/reports/`, `testing/allure-results/`, `testing/allure-report/`.
+  - `testing/integration/test_pipeline_e2e_modern.py` and `testing/integration/test_webapp_content_quality.py` moved from root (integration between components).
+  - `testing/e2e/test_ui_e2e.py` and `testing/e2e/test_api_contract.py` moved from root (end-to-end API/HTTP tests).
+  - `testing/reports/BUGS-AND-FIXES.md` created with Bug B-001 (test files co-located with runtime artifacts at root).
+  - The listed unit files (`test_server_routes.py`, `test_toc_structure.py`, `test_validator_guard.py`) do not exist in the repo; `testing/unit/` is created empty per the required structure.
+  - No production code under `step0/`, `step1/`, `step2/` was modified.
+- **Delivered:**
+  - `testing/unit/`, `testing/integration/`, `testing/e2e/`, `testing/ui/`, `testing/reports/`, `testing/allure-results/`, `testing/allure-report/`
+  - `testing/reports/BUGS-AND-FIXES.md`
+  - Relocated `testing/e2e/test_api_contract.py`, `testing/e2e/test_ui_e2e.py`, `testing/integration/test_pipeline_e2e_modern.py`, `testing/integration/test_webapp_content_quality.py`
+- **Remaining / Next:**
+  - Commit and push to `origin/arena/deepai-master-factory`.
+
 ## 2026-12-10T08:50:00Z | antigravity-avd
 
 - **User Request / Amendment:**
