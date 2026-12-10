@@ -139,7 +139,10 @@ def test_write_chapter_preserves_exam_companion_boundary(tmp_path):
     assert (tmp_path / "ch_comp.html").is_file()
     assert (tmp_path / "ch_comp.exam_companion.html").is_file()
     html = (tmp_path / "ch_comp.html").read_text(encoding="utf-8")
-    assert "exam-companion-boundary" in html
+    # B-003: exam companion boundary lives strictly in the separate .exam_companion.html,
+    # never inline in the teaching chapter HTML.
+    assert "exam-companion-boundary" not in html
+    assert "exam-companion" in (tmp_path / "ch_comp.exam_companion.html").read_text(encoding="utf-8")
     assert "score-panel" in html
 
 
