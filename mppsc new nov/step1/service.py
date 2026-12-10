@@ -2130,6 +2130,15 @@ class Step1Service:
             'step1/tests/test_skeleton_builder.py',
             'step1/tests/test_service.py',
             'step1/tests/test_toc_handoff.py',
+            'step1/tests/test_ai_tester.py',
+            'step1/tests/test_ai_question_registry.py',
+            'step1/tests/test_ai_judge.py',
+            'step1/tests/test_coverage_completeness.py',
+            'step1/tests/test_step2_link_integrity.py',
+            'step1/tests/test_story_readiness.py',
+            'step1/tests/test_topic_dedup.py',
+            'step1/tests/test_heading_recovery.py',
+            'step1/tests/test_validator_guard.py',
         ]
         results = []
         all_ok = True
