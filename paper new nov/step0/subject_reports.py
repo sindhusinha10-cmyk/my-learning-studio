@@ -4,7 +4,7 @@ A report instance is identified by exactly one triple (subject, step, pillar),
 and its path is a pure function of that triple. This module is the only code
 that writes current state into runtime/reports/subjects.
 
-Canonical layout (root is the "mppsc new nov" directory):
+Canonical layout (root is the "paper new nov" directory):
   runtime/reports/subjects/<subject_slug>/<step>/<pillar>.json   current state, last run wins
   runtime/reports/subjects/<subject_slug>/<step>/latest.html    latest rendered report
   runtime/reports/latest_<step>.html                            run wide mirror
@@ -23,8 +23,8 @@ All checks here are deterministic. An optional advisory block may be attached
 by the AI orchestrator, but status and ok are never taken from model output.
 
 CLI:
-  python subject_reports.py --root "mppsc new nov" backfill --subject modern-history
-  python subject_reports.py --root "mppsc new nov" status
+  python subject_reports.py --root "paper new nov" backfill --subject modern-history
+  python subject_reports.py --root "paper new nov" status
 """
 
 from __future__ import annotations
@@ -941,9 +941,16 @@ def run_testing(root: Path, step: str, subject_slug: str) -> dict:
         tests.append(_check("encrypted_disclosed", True,
                             "%d book(s) without md are disclosed, not counted ready" % len(encrypted)))
     elif step == "step1":
-        state = read_json(Path(root) / "runtime" / "step1" / "state.json", {})
-        toc_file = Path(root) / "runtime" / "step1" / "toc.json"
-        skeleton_file = Path(root) / "runtime" / "step1" / "skeleton.json"
+        # Each subject keeps its own Step 1 artifacts at runtime/step1/<slug>/.
+        # Reading the shared root here hashed another subject's toc/skeleton
+        # against this subject's state, so the per-subject directory wins when
+        # it exists (same rule load_toc already applies).
+        base = Path(root) / "runtime" / "step1"
+        own_dir = base / slug
+        step1_dir = own_dir if own_dir.is_dir() else base
+        state = read_json(step1_dir / "state.json", {})
+        toc_file = step1_dir / "toc.json"
+        skeleton_file = step1_dir / "skeleton.json"
         expected = str((state or {}).get("toc_sha256") or "")
         actual = _sha256_file(toc_file) if toc_file.is_file() else ""
         tests.append(_check("toc_hash", bool(expected) and expected == actual,
@@ -1289,7 +1296,7 @@ def backfill(root: Path, subject_slug: str, steps: Iterable[str] = STEPS) -> dic
 def _main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Subject-scoped validation/testing reports")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent),
-                        help='directory containing runtime/ (default: "mppsc new nov")')
+                        help='directory containing runtime/ (default: "paper new nov")')
     sub = parser.add_subparsers(dest="command", required=True)
     bf = sub.add_parser("backfill", help="regenerate deterministic reports for a subject")
     bf.add_argument("--subject", required=True)

@@ -51,6 +51,35 @@ gets one entry here, written when the change is decided and completed when the w
 
 ---
 
+### A-009: The tracked step report mirror must read the real runtime root, and a subject scoped test hashes its own artifacts
+
+- Timestamp: 2026-12-11T02:53:10+08:00
+- Area: Step 1 reports, subject scoped report writer, report mirror
+- Status: DONE
+
+**What the Owner said**
+"modern history testing validation report is very less fix the bugs and also see the quality of toc and topic coverage and there proper mapping"
+
+**What the agent planned**
+Find why the tracked `work/subjects/modern-history/reports/step1/testing.json` looked thin before changing any content. Compare the tracked tree (`work/subjects/<slug>/reports/stepN/`) against the live canonical tree (`paper new nov/runtime/reports/subjects/<slug>/stepN/`). Fix the writer, regenerate, then confirm both trees agree. Judge TOC, coverage and mapping from measured artifact fields, and report the disagreement between the two validation readings instead of picking the flattering one. Never accept a gate.
+
+**What the agent did**
+Two real bugs were found and fixed:
+1. `paper new nov/tools/mirror_reports.py` read its source from `REPO / "mppsc new nov" / "runtime" / "reports" / "subjects"`, a directory that does not exist in this checkout, so the mirror could never refresh the tracked tree and the old `2026-12-07` five file report stayed in place. The source is now `REPO / "paper new nov" / "runtime" / "reports" / "subjects"`.
+2. `paper new nov/step0/subject_reports.py` in `run_testing` for `step == "step1"` read the unscoped shared root `runtime/step1/{state,toc,skeleton}.json` instead of the per subject `runtime/step1/<slug>/`. The branch now uses `own_dir = base / slug` and `step1_dir = own_dir if own_dir.is_dir() else base`, the same rule `load_toc` already applied. Docstring and CLI help strings that said `"mppsc new nov"` were corrected to `"paper new nov"`.
+The canonical reports were regenerated with `Step1Service.validate()` and `Step1Service.test()` and written with `subject_reports.write_report`. The mirror was run. Out of scope step0 and step2 mirrored changes were reverted with `git checkout --` so only the step1 testing and validation refresh remained.
+Measured after the repair: tracked `testing.json` `status=PASSED`, `generated_at=2026-12-10T18:48:51Z`, report id `20261210T184851Z_step1_testing_d5f6dceb`, 14 test files all ok (was 5 with two `Error: timeout` entries). Tracked `validation.json` `status=PASSED`, `generated_at=2026-12-10T18:47:45Z`, report id `20261210T184745Z_step1_validation_8fb9bae2`, 14 checks all true plus a 13 item C1 checklist.
+Assessment the Owner asked for: skeleton coverage is 1562 of 1599 nodes (97.7 percent). Syllabus mapping is 93 of 128 units COVERED (72.7 percent), 23 PARTIAL, 12 GAP. The 12 gaps are exactly the two MPPSC state specific topics t-21 "Madhya Pradesh in the Freedom Struggle" and t-22 "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh" (six subtopics each), all `link.locator = MISSING`, because the corpus holds no Madhya Pradesh regional history book. TOC quality: all 1668 rows carry id and title, 0 unreadable headings of 3267, 0 quarantined book rows, 715 of 2383 raw rows merged by dedupe; but the tree is top heavy (level 3 = 1226, level 2 = 31) and 491 of 1668 rows are not cleanly located (276 UNCONFIRMED_LOCATOR, 215 AMBIGUOUS_HEADING, 31 unlocated), with 26 TOC gaps (13 whole volumes bound as one region, 13 headings with no page range).
+
+**Verification**
+`py -3.14 tools/step1_validate_snapshot.py --subject modern-history --out work/state/.tmp-mh-validation-fresh.json` returned `state=PASS subject=modern-history ok=True checks=14`.
+`py -3.14 -c "<regenerate validate and test then write_report>"` printed `VALIDATION PASSED checks 14` and `TESTING PASSED tests 14`.
+`py -3.14 "paper new nov/tools/mirror_reports.py" modern-history` printed `mirrored 10 report files into work/subjects/`.
+The temporary snapshot file was deleted. Gates: `Step 1 accept_toc` stays `PENDING_M4_REVIEW`, `HELD_STEP2` and `HELD_STEP3` remain set. No gate was accepted.
+
+**Related files**
+paper new nov/tools/mirror_reports.py, paper new nov/step0/subject_reports.py, work/subjects/modern-history/reports/step1/testing.json, work/subjects/modern-history/reports/step1/validation.json, work/sessions/2026-12-11-trae-modern-history-step1-report-repair.md
+
 ### A-007: A heading the reader cannot read is a measured failure, not a Pass
 
 - Timestamp: 2026-12-09T18:40:19+00:00

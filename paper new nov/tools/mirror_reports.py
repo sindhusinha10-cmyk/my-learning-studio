@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SRC = REPO / "mppsc new nov" / "runtime" / "reports" / "subjects"
+SRC = REPO / "paper new nov" / "runtime" / "reports" / "subjects"
 DST = REPO / "work" / "subjects"
 KINDS = ("implementation", "validation", "testing")
 SUBJECTS = sys.argv[1:] or ["economy", "polity", "modern-history"]

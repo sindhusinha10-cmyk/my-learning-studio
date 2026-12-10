@@ -6,6 +6,29 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 
 ---
 
+## 2026-12-10T18:53:10Z | trae
+
+- **User Request / Amendment:**
+  "modern history testing validation report is very less fix the bugs and also see the quality of toc and topic coverage and there proper mapping". Fix the thin Modern History testing and validation report, fix the bugs, and judge the TOC quality, the topic coverage and the mapping.
+- **Planned:**
+  Read the live Step 1 artifacts before trusting either report. Compare the tracked report tree against the live canonical runtime tree. Fix the writer, regenerate both reports, confirm both trees agree, and judge TOC, coverage and mapping from measured fields only. Never accept a gate.
+- **What Changed & Why:**
+  The tracked `work/subjects/modern-history/reports/step1/testing.json` was a stale copy from `2026-12-07` carrying only 5 test files and two `Error: timeout` entries. Two real bugs kept it stale:
+  * `paper new nov/tools/mirror_reports.py` read its source from `REPO / "mppsc new nov" / "runtime" / ...`, a directory that does not exist here, so it could never refresh the tracked tree. The source is now `paper new nov`.
+  * `paper new nov/step0/subject_reports.py` `run_testing` for `step1` hashed the unscoped shared `runtime/step1/{state,toc,skeleton}.json` instead of the per subject `runtime/step1/<slug>/`. The branch now prefers the per subject directory, the rule `load_toc` already used. Docstring and CLI help strings were corrected from `"mppsc new nov"` to `"paper new nov"`.
+  After regeneration and mirroring, the tracked `testing.json` is `PASSED` (2026-12-10T18:48:51Z, 14 test files all ok) and `validation.json` is `PASSED` (2026-12-10T18:47:45Z, 14 checks all true plus the 13 item C1 checklist). Out of scope step0 and step2 mirrored changes were reverted with `git checkout --`.
+  Assessment: skeleton coverage 1562/1599 nodes (97.7 percent); syllabus mapping 93/128 units COVERED (72.7 percent), 23 PARTIAL, 12 GAP, and the 12 gaps are exactly the two MPPSC state specific topics t-21 and t-22 (Madhya Pradesh in the Freedom Struggle and the formation and cultural heritage of Madhya Pradesh), all `link.locator = MISSING`, because the corpus holds no Madhya Pradesh regional history book. TOC is complete on identity but top heavy (level 3 = 1226, level 2 = 31) and 491/1668 rows are not cleanly located (276 UNCONFIRMED_LOCATOR, 215 AMBIGUOUS_HEADING, 31 unlocated), with 26 TOC gaps.
+- **Delivered:**
+  * `paper new nov/tools/mirror_reports.py` (source path fix)
+  * `paper new nov/step0/subject_reports.py` (per subject step1 read fix plus doc/help corrections)
+  * `work/subjects/modern-history/reports/step1/testing.json` (PASSED, 14 tests)
+  * `work/subjects/modern-history/reports/step1/validation.json` (PASSED, 14 checks)
+  * `work/sessions/2026-12-11-trae-modern-history-step1-report-repair.md`
+  * `architecture/ARCHITECTURE-CHANGE-LOG.md` (A-009), `architecture/ARCHITECTURE-LOG.md` (this entry)
+  Verified: `tools/step1_validate_snapshot.py --subject modern-history` -> `state=PASS ok=True checks=14`; regeneration printed `VALIDATION PASSED checks 14` and `TESTING PASSED tests 14`; `mirror_reports.py modern-history` printed `mirrored 10 report files`.
+- **Remaining / Next:**
+  `Step 1 accept_toc` for modern-history stays `PENDING_M4_REVIEW`; `HELD_STEP2` and `HELD_STEP3` remain. The 12 syllabus GAP units need an Owner decision (add a Madhya Pradesh regional history source, accept the gap, or re-scope the tree). 491/1668 TOC rows need locator confirmation and the page heading fallback needs a better filter.
+
 ## 2026-12-10T17:05:00Z | freebuff
 
 - **User Request / Amendment:**
