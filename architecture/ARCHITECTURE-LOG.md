@@ -277,3 +277,17 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - Economy `G-COV-1` stays at 77.2 percent and modern-history at 72.7 percent. The economy gap units are Madhya Pradesh state topics and the corpus holds no Madhya Pradesh economy book. The floor was not lowered.
   - The 31 page-heading titles in 5 modern-history books are disclosed as a declared fallback; a better page-heading filter is open work.
   - The official syllabus PDF is not in this checkout, so the recorded exam hash could not be re-verified here.
+
+## 2026-12-10T18:33:30Z | antigravity-avd
+
+- **User Request / Amendment:**
+  Remove `All subjects (unscoped)` from the Factory Studio UI so every step is always scoped to a single subject, update header branding to `Learning Studio`, rebuild `book_md_index.json`, and verify.
+- **What Changed & Why:**
+  - `paper new nov/frontend/src/App.jsx`: removed `<option value="">All subjects (unscoped)</option>` and the `unscoped total` badge, defaulted `selectedSubject` to `'polity'` (or stored subject), and renamed `MPPSC Factory Studio` to `Learning Studio`.
+  - Rebuilt `paper new nov/frontend/dist/` (`npm run build` exited `0`).
+  - Ran `tools/rebuild_book_md_index.py` (`books: 450, md_ready: 447`).
+- **Delivered:**
+  - `paper new nov/frontend/src/App.jsx`, `paper new nov/frontend/dist/`, `work/state/book_md_index.json`.
+  - `tools/nodash.py "paper new nov"`: exit `0`.
+  - Noted: `test_tc01_book_md_index_positive` still fails with `KeyError: 'total_books'` because `tools/rebuild_book_md_index.py` omits `total_books` in `runtime/step0/book_md_index.json`.
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.

@@ -63,7 +63,7 @@ export default function App() {
   const initialRoute = useMemo(readRoute, []);
   const [showHome, setShowHome] = useState(initialRoute.home);
   const [activeTab, setActiveTab] = useState(initialRoute.tab);
-  const [selectedSubject, setSelectedSubjectState] = useState(initialRoute.subject || readStoredSubject());
+  const [selectedSubject, setSelectedSubjectState] = useState(initialRoute.subject || readStoredSubject() || 'polity');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState('ai');
   const [theme, setTheme] = useState(() => {
@@ -301,7 +301,7 @@ export default function App() {
             >
               <Cpu size={18} color="white" />
             </button>
-            <h1 className="text-lg font-semibold tracking-tight m-0">MPPSC Factory Studio</h1>
+            <h1 className="text-lg font-semibold tracking-tight m-0">Learning Studio</h1>
 
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5" style={{ fontSize: 12, color: 'var(--muted)' }}>
               <button
@@ -325,27 +325,23 @@ export default function App() {
           <div className="flex items-center gap-3 flex-wrap">
             <select
               className="field"
-              value={selectedSubject || ''}
-              onChange={(e) => setSelectedSubject(e.target.value || null)}
+              value={selectedSubject || 'polity'}
+              onChange={(e) => setSelectedSubject(e.target.value || 'polity')}
               aria-label="Switch subject"
               title="Every step view reads only the selected subject"
               style={{ maxWidth: 190, padding: '5px 8px', fontSize: 12 }}
             >
-              <option value="">All subjects (unscoped)</option>
               {subjects.map((s) => (
                 <option key={s.id} value={s.id}>{s.label}</option>
               ))}
             </select>
 
             <div className="flex items-center gap-2 flex-wrap">
-              <span className={"badge " + (selectedSubject ? 'badge-ok' : '')}>
+              <span className="badge badge-ok">
                 {headerReady}/{headerEligible} MDs
               </span>
               {headerJobs > 0 && (
                 <span className="badge badge-accent">{headerJobs} active</span>
-              )}
-              {!selectedSubject && (
-                <span className="badge badge-warn">unscoped total</span>
               )}
             </div>
 
