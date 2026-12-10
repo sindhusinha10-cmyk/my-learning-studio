@@ -218,3 +218,8 @@ Owner decision (2026-12-09): every change to the shape of the pipeline, to how a
   4. `Delivered` (exact files, commit hash, and test/nodash results)
   5. `Remaining / Next`
 - Strictly zero U+2013 and U+2014 dashes in all entries.
+
+## 11. No temp-folder script droppers or repetitive port-8089 polling
+
+- Never write `.bat`, `.ps1`, or `.py` files into `C:\tmp\` (or `%TEMP%`) via `powershell.exe` or `echo` to launch servers or run checks; this triggers endpoint security alerts.
+- Do not run repetitive `powershell.exe` / `python` polling loops to check whether `127.0.0.1:8089` is live. Start `server.py` directly once if needed, or run unit/integration tests via `pytest` without a live server.
