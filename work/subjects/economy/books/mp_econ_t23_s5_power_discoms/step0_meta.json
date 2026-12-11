@@ -1,0 +1,15 @@
+{
+  "book_id": "mp_econ_t23_s5_power_discoms",
+  "subject": "economy",
+  "unit_id": "t-23-s5",
+  "title": "Industry, Minerals and Energy in Madhya Pradesh: Power Generation, Transmission and DISCOM Performance",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://d1jmc0u14z2tmp.cloudfront.net/uploads/download_audit_report/2025/MP_CA-Commercial-Report-No-4-of-2025-in-English-06932ad13728417.36969035.pdf",
+    "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/GSSNAD000290.pdf",
+    "https://www.powermin.gov.in/static/uploads/2026/05/df68bc7bf21a7e46d1b01529930c137d.pdf"
+  ],
+  "source_sha256": "bfe02c7f03214114c734a0ff0b0089556ac21ceac7eec080473d77e5d25bcaa1",
+  "page_count": 2,
+  "generated_at": "2026-12-11T12:08:00Z"
+}

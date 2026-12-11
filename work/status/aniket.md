@@ -1,27 +1,26 @@
 # Status: aniket
 
-**Last Updated (UTC):** 2026-12-11T09:21:00Z
+**Last Updated (UTC):** 2026-12-11T12:08:00Z
 **Branch:** `arena/deepai-master-factory`
 
 ## Completed Work
-- **P0 Fixes Applied & Verified:**
-  - `paper new nov/step3/writer.py`: Restored `B-002` (`_simple_replace` in `_render_fact_burster`), `B-003` (removed inline `.exam-companion-boundary` and CSS rule from `_chapter_html`, updated `_render_exam_companion_file` to render all `exam_sections`), `B-004` (removed literal `(placeholder)` text), `B-005` (no `<svg><svg>` nesting, anchored `<desc>` after root `<svg>` `<title>`), `--print-palette-bg: #FAF8F5` / `--print-palette-text: #1E293B`, `storytelling_teaching_style` as 6th checker (`B-007`), and `<title>`/`<desc>` preservation in `_render_timeline` and `_render_infographic` (`B-008`).
-  - `paper new nov/step3/tests/test_writer.py`: Aligned `test_write_chapter_preserves_exam_companion_boundary` with separate `.exam_companion.html` boundary.
-  - `paper new nov/testing/integration/test_pipeline_e2e_modern.py`: Removed inline `.exam-companion-boundary` from chapter HTML fixture and emitted separate `.exam_companion.html` file.
-- **P1 Fixes Applied & Verified:**
-  - `tools/rebuild_book_md_index.py` (`B-012`): Added `_has_real_pages_json()` and `_is_real_md_book()` so pointer-stub `book.md` files and `2`-byte `[]` `pages.json` files (e.g., `geography` 36, `science` 3) are marked `md_ready: false` (`STUB_OR_EMPTY_PAGES`).
-  - `paper new nov/step1/canonical_topics.economy.json`: Added aliases/keywords for `Current Economic Affairs`, `Population and Demography`, `Wages, Labour Legislation and Social Security`, `Cropping Patterns, Irrigation and the Green Revolution`, `Farm Credit, Prices and Marketing`, `Small Industry, Minerals and Energy`, `Transport, Ports, Digital and Urban Infrastructure`, `Capital Markets, Insurance and Digital Payments`, and `Taxation and Fiscal Federalism` to resolve the `25` `PARTIAL` syllabus units while keeping the `10` MP units (`t-22-s1`..`t-23-s5`) as honest `GAP`s.
-- **P2 Fixes Applied & Verified:**
-  - `paper new nov/frontend/src/views/LineageView.jsx` (`B-009`..`B-011`): Removed `selectedBookId` from fetch `useEffect` deps, wired `latest.*` fields into Stage B-E `artifact`/`detail`, added `typeof st.artifact === 'string'` and `typeof refresh === 'function'` guards, fixed `min-w-[260px]`, and added subject filter dropdown.
-  - `paper new nov/testing/reports/BUGS-AND-FIXES.md`: Updated `B-007`, `B-008`, `B-009`, `B-010`, `B-012` to `FIXED` and `B-011` to `PARTIALLY_FIXED`.
-- **Untouched Mak Files:** Did not overwrite `paper new nov/step0/server.py` or `paper new nov/step1/legibility.py`.
-- **Backup & Hygiene:** Moved all replaced originals to `mppsc/_gemini_backup/can be delete/` (https://drive.google.com/drive/folders/1qAAnggehreMq58OvGGnNC9Dc7EhEEiQl).
+- **P0-P2 Fixes (Uploaded to Google Drive earlier today):**
+  - `paper new nov/step3/writer.py` (`B-007`, `B-008`), `paper new nov/step3/tests/test_writer.py`, `paper new nov/testing/integration/test_pipeline_e2e_modern.py`, `tools/rebuild_book_md_index.py` (`B-012`), `paper new nov/frontend/src/views/LineageView.jsx` (`B-009`..`B-011`).
+- **Part 1 - `economy` Gap Audit & Matcher Aliases:**
+  - Audited `economy` `coverage.json` (`127` units: `92` covered, `25` `PARTIAL` matcher/alias misses, `10` MP `GAP`s `t-22-s1`..`t-23-s5`) and `validation.json` (`0` promoted body headings across `136` books).
+  - Updated `paper new nov/step1/canonical_topics.economy.json` with exact MP unit aliases for `t-22` and `t-23` alongside the `25` `PARTIAL` unit aliases.
+- **Part 2 - 10 Sourced Madhya Pradesh Economy `.md` Books (`work/subjects/economy/books/`):**
+  - `mp_econ_t22_s1_land_use_cropping`, `mp_econ_t22_s2_major_crops`, `mp_econ_t22_s3_irrigation_cad_groundwater`, `mp_econ_t22_s4_msp_procurement_food_security`, `mp_econ_t22_s5_livestock_dairy_fisheries_mfp`, `mp_econ_t23_s1_mineral_deposits`, `mp_econ_t23_s2_mining_environment`, `mp_econ_t23_s3_industrial_regions_parks`, `mp_econ_t23_s4_msme_self_employment`, `mp_econ_t23_s5_power_discoms`.
+  - Every book directory includes `book.md` (`#`/`##` headings, `<!-- page: N -->` markers, official URLs + dates), non-empty `pages.json` (`2` pages each), and `step0_meta.json` with exact `source_sha256`.
+- **Part 3 - Webapp Research Pipeline Wiring (`B-013`):**
+  - Added `paper new nov/step1/independent_research.py` (`run_independent_research`).
+  - Wired `POST /api/step1/independent-research` (plus `/api/step1/research`) in `paper new nov/step0/server.py` (preserving Mak's Port `8089` and existing routes).
+  - Updated `paper new nov/frontend/src/views/Step1View.jsx` to call `POST /api/step1/independent-research` with `{ subject }` and display researched `.md` files, source URLs, and coverage before/after percentages.
 - **Verified Counts:**
-  - `8/8` patched files verified with `0` U+2013/U+2014 dashes; all `.py` files pass `py_compile`; `canonical_topics.economy.json` parses cleanly; isolated behavioral tests pass for `writer.py` (`B-002..B-008`) and `rebuild_book_md_index.py` (`B-012`).
+  - `37/37` files verified with `0` U+2013/U+2014 dashes; `py_compile` clean on `independent_research.py` and `server.py`; `json.loads` clean on all `21` JSON files; isolated `run_independent_research()` test verified all `10` books discovered with valid SHA-256 and non-empty `pages.json`.
 
 ## Remaining / Next
-- **Local Rebuild & Push:** Sync Drive changes to local `arena/deepai-master-factory`, rebuild frontend `dist/` (`npm run build`), run `tools/rebuild_book_md_index.py`, `tools/run_step1_subject.py` (`economy`), `pytest`, and `tools/nodash.py`, then `git add`, `git commit`, and `git push`.
-- **Remaining Pipeline & Corpus Items:** Fix `step3` `modern-history` `exam_companions_present` (`sample_chapter.html`, `test-001.html`) and `non_author_critique`, fix `step4` `book_proof.pdf` (`0` page objects), extract real `book.md`/`pages.json` for `geography` and `science`, and ingest MP-specific economy PDFs (`10` `GAP` units).
+- Extract `aniket_economy_research_and_pipeline.zip` into local `arena/deepai-master-factory`, rebuild frontend `dist/` (`npm run build`), run `tools/rebuild_book_md_index.py`, `tools/run_step1_subject.py --subject economy`, `tools/step1_validate_snapshot.py --subject economy`, `pytest`, and `tools/nodash.py` to confirm `economy` `G-COV-1 >= 90.0%` and `fiction_segments == 0`, then `git commit` and `git push`.
 
 ## Owner Gates
 - `Step 1 accept_toc`: `PENDING`

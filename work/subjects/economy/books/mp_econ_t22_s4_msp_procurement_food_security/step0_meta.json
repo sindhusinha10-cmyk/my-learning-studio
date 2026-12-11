@@ -1,0 +1,14 @@
+{
+  "book_id": "mp_econ_t22_s4_msp_procurement_food_security",
+  "subject": "economy",
+  "unit_id": "t-22-s4",
+  "title": "Agriculture and Irrigation in Madhya Pradesh: Procurement, MSP Operations and Food Security",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://www.phdcci.in/wp-content/uploads/2025/11/Warehouse-Market-in-India-2025.pdf",
+    "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/RSSNAM000207.pdf"
+  ],
+  "source_sha256": "c751498d8284ade5a400cdaa66c142454a114873c5fa2348023259f5abe5b7f7",
+  "page_count": 2,
+  "generated_at": "2026-12-11T12:08:00Z"
+}

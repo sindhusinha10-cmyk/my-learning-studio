@@ -1,0 +1,14 @@
+{
+  "book_id": "mp_econ_t23_s3_industrial_regions_parks",
+  "subject": "economy",
+  "unit_id": "t-23-s3",
+  "title": "Industry, Minerals and Energy in Madhya Pradesh: Industrial Regions, Centres, Parks and Investment Zones",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://sws.invest.mp.gov.in/about-us/mpidc",
+    "https://invest.mp.gov.in/old_portal/wp-content/uploads/2023/01/Landbank.pdf"
+  ],
+  "source_sha256": "d69b7825be72f0e2cf75fbc2fb959c675fdd5ccfd9dd5481c84c0149780f0b69",
+  "page_count": 2,
+  "generated_at": "2026-12-11T12:08:00Z"
+}
