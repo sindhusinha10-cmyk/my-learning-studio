@@ -95,3 +95,6 @@ REVIEW_REQUEST_QWEN_FREEBUFF.md
 .clinerules/
 .kilorules/
 *.bat
+* (1).*
+* (2).*
+_gemini_backup/
