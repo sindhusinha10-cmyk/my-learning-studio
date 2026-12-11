@@ -147,6 +147,12 @@ def _build_toc_nodes(rows):
         nodes = []
         stack = []
         for row in book_rows:
+            if legibility.is_truncated_or_prose_heading(row['title']):
+                # A truncated sentence fragment ending on 'the', 'of', 'and', etc.
+                # is the first line of a body sentence cut off by the page, not
+                # a chapter heading. Dropping it here keeps it out of the skeleton
+                # so it can never be mistaken for coverage.
+                continue
             while stack and stack[-1]['level'] >= row['level']:
                 stack.pop()
             parent = stack[-1] if stack else None
@@ -418,6 +424,27 @@ def _apply_topic_spine(nodes, spine):
     return ordered
 
 
+def _recompute_levels(nodes):
+    """Recompute every node's level from its parent_id chain.
+
+    When _apply_topic_spine promotes a child under a topic (level 1 -> 2), the
+    child's own descendants must shift down one level as well. Walking each
+    node's parent_id chain to the root gives the correct depth regardless of
+    re-parenting order.
+    """
+    by_id = {n['id']: n for n in nodes if isinstance(n.get('id'), str)}
+    for node in nodes:
+        level = 1
+        cursor = node.get('parent_id')
+        while cursor:
+            parent = by_id.get(cursor)
+            if not parent:
+                break
+            level += 1
+            cursor = parent.get('parent_id')
+        node['level'] = level
+
+
 _STOP_TOKENS = frozenset((
     'the', 'and', 'for', 'with', 'from', 'into', 'onto', 'upon', 'that', 'this',
     'these', 'those', 'were', 'been', 'being', 'over', 'under', 'after', 'before',
@@ -513,6 +540,9 @@ def build_skeleton(toc, legacy=None, generated_at=None, include_ai=False, router
     spine_nodes = []
     if spine and spine.get('topics'):
         spine_nodes = _apply_topic_spine(nodes, spine)
+        # Promoting a child under a topic shifts its level down; recompute all
+        # levels from the parent_id chain so descendants shift too.
+        _recompute_levels(spine_nodes + nodes)
     elif legacy_nodes:
         nodes = _map_subtopics_to_topics(nodes, legacy_nodes)
     ai_gap = None

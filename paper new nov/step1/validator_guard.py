@@ -721,3 +721,18 @@ def canonical_slugs_row(nodes: Any) -> Dict[str, Any]:
         "ok": True,
         "detail": "0 of %d canonical slug(s) appear truncated" % canon_count,
     }
+
+
+def step1_legibility_gates(rows: Any, nodes: Any) -> List[Dict[str, Any]]:
+    """Combined Step 1 legibility/TOC-quality gate rows.
+
+    Returns check rows for G-LEG-PUA-NFKC, G-LEG-TRUNC, G-CANON-SLUG and
+    title_hygiene so the snapshot validator can append them to the service
+    report. An empty list means nothing to check.
+    """
+    return [
+        pua_nfkc_row(rows, nodes),
+        truncated_headings_row(rows, nodes),
+        canonical_slugs_row(nodes),
+        title_hygiene_row(rows, nodes),
+    ]
