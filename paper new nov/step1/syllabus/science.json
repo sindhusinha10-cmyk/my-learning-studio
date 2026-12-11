@@ -1,0 +1,122 @@
+{
+  "schema": "step1.syllabus.v1",
+  "subject": "science",
+  "title": "General Science and Technology syllabus tree",
+  "source": "Standard General Science (Physics, Chemistry, Biology) and Emerging Science and Technology reading tree authored as a draft organizational denominator; subject to Owner confirmation or replacement.",
+  "status": "DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION",
+  "parts": [
+    {
+      "id": "part-1",
+      "title": "Physics",
+      "topics": [
+        {
+          "id": "s-1",
+          "title": "Mechanics, Laws of Motion, Work, Energy and Gravitation",
+          "subtopics": [
+            {"id": "s-1-s1", "title": "Units, Measurements, Kinematics and Newtons Laws of Motion"},
+            {"id": "s-1-s2", "title": "Work, Energy, Power and Conservation Principles"},
+            {"id": "s-1-s3", "title": "Gravitation, Satellites, Fluid Mechanics and Surface Tension"}
+          ]
+        },
+        {
+          "id": "s-2",
+          "title": "Heat, Thermodynamics, Waves, Sound and Optics",
+          "subtopics": [
+            {"id": "s-2-s1", "title": "Temperature, Heat Transfer and Laws of Thermodynamics"},
+            {"id": "s-2-s2", "title": "Mechanical Waves, Sound Propagation and Doppler Effect"},
+            {"id": "s-2-s3", "title": "Reflection, Refraction, Lenses, Mirrors, Dispersion and Optical Instruments"}
+          ]
+        },
+        {
+          "id": "s-3",
+          "title": "Electricity, Magnetism, Semiconductors and Modern Physics",
+          "subtopics": [
+            {"id": "s-3-s1", "title": "Electrostatics, Current Electricity, Circuits and Electromagnetism"},
+            {"id": "s-3-s2", "title": "Semiconductors, Diodes, Transistors and Electronics"},
+            {"id": "s-3-s3", "title": "Atomic Models, Radioactivity, Nuclear Fission and Fusion"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "title": "Chemistry",
+      "topics": [
+        {
+          "id": "s-4",
+          "title": "Matter, Atomic Structure, Chemical Bonding and Periodic Table",
+          "subtopics": [
+            {"id": "s-4-s1", "title": "States of Matter, Mixtures, Solutions and Separation Techniques"},
+            {"id": "s-4-s2", "title": "Atomic Structure, Isotopes, Chemical Bonding and Periodic Classification"}
+          ]
+        },
+        {
+          "id": "s-5",
+          "title": "Acids, Bases, Metals, Non-Metals and Everyday Chemistry",
+          "subtopics": [
+            {"id": "s-5-s1", "title": "Acids, Bases, Salts, pH Scale and Oxidation-Reduction Reactions"},
+            {"id": "s-5-s2", "title": "Metals, Non-Metals, Metallurgy, Alloys and Corrosion"},
+            {"id": "s-5-s3", "title": "Carbon Compounds, Polymers, Fuels, Fertilizers and Chemistry in Daily Life"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "title": "Biology",
+      "topics": [
+        {
+          "id": "s-6",
+          "title": "Cell Biology, Genetics, Biotechnology and Evolution",
+          "subtopics": [
+            {"id": "s-6-s1", "title": "Cell Structure, Organelles, Mitosis, Meiosis and Tissues"},
+            {"id": "s-6-s2", "title": "DNA, RNA, Mendelian Genetics, Mutations and Evolution"},
+            {"id": "s-6-s3", "title": "Biotechnology, Genetic Engineering, CRISPR and Stem Cells"}
+          ]
+        },
+        {
+          "id": "s-7",
+          "title": "Human Physiology, Nutrition, Diseases and Immunology",
+          "subtopics": [
+            {"id": "s-7-s1", "title": "Digestive, Respiratory, Circulatory and Excretory Systems"},
+            {"id": "s-7-s2", "title": "Nervous, Endocrine, Skeletal and Reproductive Systems"},
+            {"id": "s-7-s3", "title": "Nutrients, Vitamins, Deficiency Diseases and Balanced Diet"},
+            {"id": "s-7-s4", "title": "Communicable and Non-Communicable Diseases, Vaccines and Immunity"}
+          ]
+        },
+        {
+          "id": "s-8",
+          "title": "Plant Physiology, Ecosystems and Environmental Science",
+          "subtopics": [
+            {"id": "s-8-s1", "title": "Photosynthesis, Plant Hormones, Reproduction and Classification"},
+            {"id": "s-8-s2", "title": "Ecosystems, Food Webs, Biogeochemical Cycles and Conservation"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "title": "Science and Technology",
+      "topics": [
+        {
+          "id": "s-9",
+          "title": "Space Technology, Defence Systems and Nuclear Programme",
+          "subtopics": [
+            {"id": "s-9-s1", "title": "Orbits, Launch Vehicles (PSLV, GSLV, LVM3) and Satellite Applications"},
+            {"id": "s-9-s2", "title": "ISRO Missions: Chandrayaan, Aditya-L1, Gaganyaan and Deep Space"},
+            {"id": "s-9-s3", "title": "Defence Missiles, Radar, Naval Systems and Indias Three-Stage Nuclear Programme"}
+          ]
+        },
+        {
+          "id": "s-10",
+          "title": "Information Technology, Artificial Intelligence, Robotics and Cyber Security",
+          "subtopics": [
+            {"id": "s-10-s1", "title": "Computing Fundamentals, Networks, 5G/6G and Digital Public Infrastructure"},
+            {"id": "s-10-s2", "title": "Artificial Intelligence, Machine Learning, Quantum Computing and Robotics"},
+            {"id": "s-10-s3", "title": "Cyber Security, Cryptography, Blockchain and Emerging Materials"}
+          ]
+        }
+      ]
+    }
+  ]
+}

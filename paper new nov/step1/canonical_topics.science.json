@@ -1,0 +1,68 @@
+{
+  "schema_version": "step1.canonical_topics.v1",
+  "subject": "science",
+  "status": "DRAFT_ORGANIZATIONAL_SCAFFOLD_PENDING_OWNER_CONFIRMATION",
+  "note": "Organizational scaffold for General Science and Technology. Design text for the skeleton spine only; not source evidence. No Owner gate is accepted by this file.",
+  "topics": [
+    {
+      "id": "topic-physics-mechanics-motion-gravitation",
+      "title": "Mechanics, Laws of Motion, Work, Energy and Gravitation",
+      "part": "Physics",
+      "keywords": ["mechanics", "newton", "motion", "force", "energy", "gravitation", "pressure", "fluid"]
+    },
+    {
+      "id": "topic-physics-optics-waves-heat",
+      "title": "Heat, Thermodynamics, Waves, Sound and Optics",
+      "part": "Physics",
+      "keywords": ["heat", "thermodynamics", "waves", "sound", "light", "optics", "lens", "mirror", "refraction"]
+    },
+    {
+      "id": "topic-physics-electricity-magnetism-modern",
+      "title": "Electricity, Magnetism, Semiconductors and Modern Physics",
+      "part": "Physics",
+      "keywords": ["electricity", "magnetism", "circuit", "semiconductor", "nuclear", "radioactivity", "quantum"]
+    },
+    {
+      "id": "topic-chemistry-matter-atomic-periodic",
+      "title": "Matter, Atomic Structure, Chemical Bonding and Periodic Table",
+      "part": "Chemistry",
+      "keywords": ["atom", "element", "periodic table", "bonding", "molecule", "isotope", "valency"]
+    },
+    {
+      "id": "topic-chemistry-acids-metals-organic-everyday",
+      "title": "Acids, Bases, Metals, Non-Metals and Everyday Chemistry",
+      "part": "Chemistry",
+      "keywords": ["acid", "base", "salt", "metals", "alloys", "carbon", "polymer", "fertilizer", "pharmaceutical"]
+    },
+    {
+      "id": "topic-biology-cell-genetics-evolution",
+      "title": "Cell Biology, Genetics, Biotechnology and Evolution",
+      "part": "Biology",
+      "keywords": ["cell", "dna", "rna", "genetics", "crispr", "biotechnology", "evolution", "taxonomy"]
+    },
+    {
+      "id": "topic-biology-human-physiology-nutrition-health",
+      "title": "Human Physiology, Nutrition, Diseases and Immunology",
+      "part": "Biology",
+      "keywords": ["digestion", "respiration", "circulation", "nervous", "endocrine", "vitamins", "vaccine", "immunity", "disease"]
+    },
+    {
+      "id": "topic-biology-plant-physiology-ecology",
+      "title": "Plant Physiology, Ecosystems and Environmental Science",
+      "part": "Biology",
+      "keywords": ["photosynthesis", "plant", "ecology", "pollution", "conservation", "biodiversity"]
+    },
+    {
+      "id": "topic-tech-space-defence-nuclear",
+      "title": "Space Technology, Defence Systems and Nuclear Programme",
+      "part": "Science and Technology",
+      "keywords": ["isro", "satellite", "gaganyaan", "chandrayaan", "aditya", "drdo", "missile", "nuclear"]
+    },
+    {
+      "id": "topic-tech-it-ai-cyber-emerging",
+      "title": "Information Technology, Artificial Intelligence, Robotics and Cyber Security",
+      "part": "Science and Technology",
+      "keywords": ["artificial intelligence", "machine learning", "quantum computing", "cyber", "5g", "robotics", "blockchain"]
+    }
+  ]
+}

@@ -596,3 +596,18 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 - **Owner Gates:**
   - `Step 1 accept_toc`: `PENDING`
   - `Step 5 sign-off`: `PENDING`
+
+## 2026-12-11T14:40:00Z | aniket
+
+- **User Request / Amendment:**
+  Create the local Geo Asset Catalog (`runtime/assets/geo/catalog.json`) and Master Webapp Quality & Scaling Plan (`architecture/WEBAPP-QUALITY-AND-SCALING-PLAN.md`) without Drive uploads.
+- **What Changed & Why:**
+  - Created `paper new nov/runtime/assets/geo/catalog.json` registering Mak Neon's verified `mp_55_districts` assets (`mp_55_districts.topojson` + `mp_district_lineage_1956_2024.json`, all 9 milestones from 1956: 43 to 2023: 55 across 5 subjects) alongside 4 planned verified geo slots (`india_states_1947_2026`, `india_river_basins`, `mp_physiographic_divisions`, `world_trade_chokepoints`) for clean `step3/writer.py` discovery.
+  - Created `architecture/WEBAPP-QUALITY-AND-SCALING-PLAN.md` specifying the Step 0-5 Technical vs. Non-Technical Quality Matrix (Freedom in Form, Rigor in Outcomes), subject-scoped runtime isolation and `linked_subjects` Current Affairs bridging, `server.py` (`5,579` lines) modularization into `routes_step0.py`..`routes_step5.py` on Port `8089`, `scan_duplicate_filenames` pre-sync safety + `GET /api/system/frontend-freshness`, and `POST /api/subjects/onboard` for Geography (36 books), Science (3 books), and future subjects.
+- **Delivered:**
+  - `paper new nov/runtime/assets/geo/catalog.json` (valid JSON, `0` forbidden dashes)
+  - `architecture/WEBAPP-QUALITY-AND-SCALING-PLAN.md` (`0` forbidden dashes)
+  - `architecture/ARCHITECTURE-LOG.md` (appended entry preserving all prior history, `0` forbidden dashes)
+- **Owner Gates:**
+  - `Step 1 accept_toc`: `PENDING`
+  - `Step 5 sign-off`: `PENDING`

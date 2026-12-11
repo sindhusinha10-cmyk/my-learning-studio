@@ -1,0 +1,80 @@
+{
+  "schema_version": "step1.canonical_topics.v1",
+  "subject": "geography",
+  "status": "DRAFT_ORGANIZATIONAL_SCAFFOLD_PENDING_OWNER_CONFIRMATION",
+  "note": "Organizational scaffold for Geography (Physical, World, Indian, and Regional). Design text for the skeleton spine only; not source evidence. No Owner gate is accepted by this file.",
+  "topics": [
+    {
+      "id": "topic-geomorphology-earth-interior",
+      "title": "Earth Interior, Plate Tectonics and Geomorphology",
+      "part": "Physical Geography",
+      "keywords": ["geomorphology", "tectonics", "volcano", "earthquake", "landforms", "rocks", "weathering", "erosion"]
+    },
+    {
+      "id": "topic-climatology-atmosphere-monsoon",
+      "title": "Climatology, Atmosphere, Winds and Weather Systems",
+      "part": "Physical Geography",
+      "keywords": ["climatology", "atmosphere", "insolation", "pressure", "winds", "cyclone", "precipitation", "koppen"]
+    },
+    {
+      "id": "topic-oceanography-currents-tides",
+      "title": "Oceanography, Ocean Currents, Salinity and Tides",
+      "part": "Physical Geography",
+      "keywords": ["oceanography", "ocean", "currents", "salinity", "tides", "coral", "continental shelf"]
+    },
+    {
+      "id": "topic-biogeography-soils-ecosystems",
+      "title": "Biogeography, World Soils and Natural Vegetation",
+      "part": "Physical Geography",
+      "keywords": ["biogeography", "biomes", "soils", "vegetation", "ecosystem", "biodiversity"]
+    },
+    {
+      "id": "topic-world-continents-resources",
+      "title": "World Physical Regions, Resources and Human Geography",
+      "part": "World Geography",
+      "keywords": ["continents", "world", "minerals", "agriculture", "population", "migration", "urbanization"]
+    },
+    {
+      "id": "topic-india-physiography-drainage",
+      "title": "Physiography of India and Drainage Systems",
+      "part": "Indian Geography",
+      "keywords": ["himalayas", "peninsular", "plains", "ghats", "rivers", "drainage", "ganga", "brahmaputra", "narmada", "godavari"]
+    },
+    {
+      "id": "topic-india-climate-monsoon-soils",
+      "title": "Indian Monsoon, Climate, Soils and Natural Vegetation",
+      "part": "Indian Geography",
+      "keywords": ["monsoon", "el nino", "alluvial", "black soil", "laterite", "forests", "mangroves"]
+    },
+    {
+      "id": "topic-india-agriculture-irrigation-minerals",
+      "title": "Indian Agriculture, Irrigation, Minerals and Energy Resources",
+      "part": "Indian Geography",
+      "keywords": ["cropping", "irrigation", "minerals", "coal", "iron ore", "petroleum", "renewable", "solar"]
+    },
+    {
+      "id": "topic-india-industries-transport-population",
+      "title": "Industries, Transport Corridors and Population of India",
+      "part": "Indian Geography",
+      "keywords": ["industrial", "railways", "highways", "ports", "census", "demography", "urban"]
+    },
+    {
+      "id": "topic-disaster-management-environment",
+      "title": "Natural Hazards, Disaster Management and Climate Change",
+      "part": "Environment and Disasters",
+      "keywords": ["disaster", "flood", "drought", "landslide", "tsunami", "climate change", "ndma"]
+    },
+    {
+      "id": "topic-mp-physiography-rivers-climate",
+      "title": "Physiography, Rivers, Climate and Soils of Madhya Pradesh",
+      "part": "Regional Geography: Madhya Pradesh",
+      "keywords": ["madhya pradesh", "malwa", "vindhya", "satpura", "narmada", "chambal", "betwa", "son", "tapti"]
+    },
+    {
+      "id": "topic-mp-forests-wildlife-minerals-agriculture",
+      "title": "Forests, Wildlife, Minerals and Agro-Climatic Zones of Madhya Pradesh",
+      "part": "Regional Geography: Madhya Pradesh",
+      "keywords": ["madhya pradesh", "kanha", "bandhavgarh", "kuno", "panna", "singrauli", "malanjkhand", "agro-climatic"]
+    }
+  ]
+}

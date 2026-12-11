@@ -1,6 +1,6 @@
 # Status: aniket
 
-**Last Updated (UTC):** 2026-12-11T14:05:00Z
+**Last Updated (UTC):** 2026-12-11T14:42:00Z
 **Branch:** `arena/deepai-master-factory`
 
 ## Completed Work
@@ -14,23 +14,28 @@
 - **Part 3 - Webapp Research Pipeline Wiring (`B-013`, Live in Google Drive):**
   - Added `paper new nov/step1/independent_research.py` (`run_independent_research`) and wired `POST /api/step1/independent-research` (plus `/api/step1/research`) in `server.py` and `Step1View.jsx`.
 - **Part 4 - Architecture Decision Log & Economy Current Affairs 25-File Suite (Live in Google Drive):**
-  - Updated `architecture/ARCHITECTURE-LOG.md` (`497` lines, raw `.md`, `0` forbidden dashes) with the Monotonic Forward-Only Hybrid Pipeline Contract (Faults 1-6) and the Unbounded AI Visual & Storytelling Autonomy Principle.
+  - Updated `architecture/ARCHITECTURE-LOG.md` (raw `.md`, `0` forbidden dashes) with the Monotonic Forward-Only Hybrid Pipeline Contract (Faults 1-6) and the Unbounded AI Visual & Storytelling Autonomy Principle.
   - Created `work/subjects/economy/current/CURRENT-AFFAIRS-PLAN.md` and uploaded all **25 comprehensive Economy Current Affairs `.md` files** (`ca_01` through `ca_25`, `46,982` total words, `1,879` words/file avg, `5-6` pages each, `6-12` official 2024-2026 URLs per file, `0` forbidden dashes) plus `work/subjects/economy/current_index.json` (`146` total pages).
 - **Part 5 - Monotonic Forward-Only Hybrid Pipeline Hooks (Live in Google Drive):**
   - Created `paper new nov/step0/pipeline_state.py` (`build_current_index`, `compute_dirty_units`, monotonic `read_pipeline_state`/`update_pipeline_state`, `get_subject_scoped_paths`, `compute_chapter_freshness`, per-chapter `update_chapter_signoff`).
-  - Updated `paper new nov/step0/server.py` (preserving Port `8089`, `independent-research`, and manual Owner gates): added `GET /api/step0/current-index`, `POST /api/step0/current-index/rebuild`, `GET /api/pipeline/state`, `GET /api/step1/dirty-units`, `GET /api/step5/signoff-manifest`, `mode="delta"` on Step 1 matching, subject-scoped Step 3/4/5 paths, and removed global `step3_status='HELD'` resets from Step 2.
+  - Updated `paper new nov/step0/server.py` (preserving Port `8089`, `independent-research`, Mak Neon's Step 4 `select-visuals` curation params, and manual Owner gates).
   - Updated `paper new nov/frontend/src/views/Step1View.jsx` with Current Affairs index count, Dirty Units badge, frozen TOC indicator, and **Run Delta Match (Keep Frozen TOC)** button.
-  - Did NOT touch Mak Neon's owned files (`step3/writer.py`, `step4/step_critic.py`, `step1/legibility.py`).
-  - All replaced Drive originals moved to `mppsc/_gemini_backup/can be delete/`.
+- **Part 6 - Webapp Scaling Fixes, Multi-Layered Non-Limiting Quality Evaluator & Spec-Kit/GSD Artifacts (Staged Locally, Ready for Single-Batch Drive Upload):**
+  - `paper new nov/step0/pipeline_state.py`: Added `linked_subjects` bridge in `build_current_index()`, `step2_register` subject-scoped path + legacy fallback in `get_subject_scoped_paths()`, `check_frontend_dist_freshness()`, and `scan_duplicate_filenames()`.
+  - `paper new nov/step0/server.py`: Scoped `_step2_register_path()` and `POST /api/step4/assemble` by subject (with legacy fallback), added `GET /api/system/frontend-freshness`, `POST /api/subjects/onboard`, and `POST /api/step4/quality-evaluate`.
+  - `paper new nov/step0/routers/__init__.py` & `paper new nov/step0/routers/system_health.py`: Modular stdlib-only router helpers for future `server.py` slim-down.
+  - `paper new nov/step4/quality_evaluator.py` & `paper new nov/step4/tests/test_quality_evaluator.py`: Outcome-based, non-limiting storytelling judge (`CRIT-STAKES`, `CRIT-FLOW`, `CRIT-FRAME`, `CRIT-DATE`, `CRIT-MP`, 8 Comprehensive Depth Dimensions with verbatim excerpts), blind 3-probe learner-transfer test, visual-to-fact & monochrome print audit, cross-source contradiction guard (e.g., MP 52 vs 55 districts, GDP base year), and Step 5 Owner Review Scorecard (`auto_signed: False`, `advisory_only: True`). `14/14` unit tests passing.
+  - `paper new nov/testing/test_scaling_and_quality_e2e.py`: `10/10` E2E & invariant tests passing (`24/24` total tests passing; `0` U+2013/U+2014 across `78` authored files).
+  - `paper new nov/runtime/assets/geo/catalog.json`, `architecture/WEBAPP-QUALITY-AND-SCALING-PLAN.md`, updated `architecture/ARCHITECTURE-LOG.md`.
+  - Spec-Kit & GSD governance files: `.specify/memory/constitution.md`, `.specify/specs/001-webapp-scaling-and-quality/{spec,plan,tasks}.md`, `.planning/{ROADMAP,STATE}.md`.
+  - Did NOT touch Mak Neon's or Claude's owned files (`step3/writer.py`, `step4/step_critic.py`, `step1/legibility.py`, `Step3View.jsx..Step5View.jsx`).
 
 ## Remaining / Next
+- Awaiting Owner approval to upload the staged Part 6 batch to Google Drive in one go (moving replaced originals to `mppsc/_gemini_backup/can be delete/`).
 - After Drive-to-GitHub sync pulls these files locally, run:
   - `cd "paper new nov/frontend" && npm run build && cd ../..`
-  - `python tools/rebuild_book_md_index.py`
-  - `python "paper new nov/step1/run_step1_subject.py" --subject economy`
-  - `python "paper new nov/step1/step1_validate_snapshot.py" --subject economy`
+  - `python -m unittest "paper new nov/step4/tests/test_quality_evaluator.py" "paper new nov/testing/test_scaling_and_quality_e2e.py" -v`
   - `python tools/nodash.py`
-- Coordinate with Mak Neon (Step 3/4 `visual_showcase` & `ca_04` map prototypes), Claude (Step 3-5 frontend views), Antigravity (`ca_04` 8-milestone enrichment & Polity current affairs), and Kilo (`testing/` contract suite).
 
 ## Owner Gates
 - `Step 1 accept_toc`: `PENDING`

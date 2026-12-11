@@ -1,0 +1,152 @@
+{
+  "schema": "step1.syllabus.v1",
+  "subject": "geography",
+  "title": "Physical, World, Indian and Regional Geography syllabus tree",
+  "source": "Standard Physical, World, Indian, and Regional (Madhya Pradesh) Geography reading tree authored as a draft organizational denominator; subject to Owner confirmation or replacement.",
+  "status": "DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION",
+  "parts": [
+    {
+      "id": "part-1",
+      "title": "Physical Geography",
+      "topics": [
+        {
+          "id": "g-1",
+          "title": "Earth Interior, Plate Tectonics and Geomorphology",
+          "subtopics": [
+            {"id": "g-1-s1", "title": "Origin of the Earth, Geological Time Scale and Earth Interior"},
+            {"id": "g-1-s2", "title": "Continental Drift, Seafloor Spreading and Plate Tectonics"},
+            {"id": "g-1-s3", "title": "Earthquakes, Volcanism and Mountain Building"},
+            {"id": "g-1-s4", "title": "Rocks, Weathering, Mass Movements and Landform Evolution"}
+          ]
+        },
+        {
+          "id": "g-2",
+          "title": "Climatology, Atmosphere, Winds and Weather Systems",
+          "subtopics": [
+            {"id": "g-2-s1", "title": "Composition and Structure of the Atmosphere and Insolation"},
+            {"id": "g-2-s2", "title": "Pressure Belts, Planetary Winds, Jet Streams and Local Winds"},
+            {"id": "g-2-s3", "title": "Humidity, Condensation, Clouds and Precipitation Types"},
+            {"id": "g-2-s4", "title": "Air Masses, Fronts, Tropical and Temperate Cyclones and Climatic Classification"}
+          ]
+        },
+        {
+          "id": "g-3",
+          "title": "Oceanography, Ocean Currents, Salinity and Tides",
+          "subtopics": [
+            {"id": "g-3-s1", "title": "Ocean Floor Relief, Continental Shelf and Trenches"},
+            {"id": "g-3-s2", "title": "Temperature and Salinity Distribution in Oceans"},
+            {"id": "g-3-s3", "title": "Ocean Currents, Tides, Waves and Coral Reefs"}
+          ]
+        },
+        {
+          "id": "g-4",
+          "title": "Biogeography, World Soils and Natural Vegetation",
+          "subtopics": [
+            {"id": "g-4-s1", "title": "Soil Formation, Soil Profiles and World Soil Types"},
+            {"id": "g-4-s2", "title": "Major Terrestrial and Aquatic Biomes and Biodiversity Hotspots"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "title": "World Geography",
+      "topics": [
+        {
+          "id": "g-5",
+          "title": "World Physical Regions, Resources and Human Geography",
+          "subtopics": [
+            {"id": "g-5-s1", "title": "Major Mountain Ranges, Plateaus, Plains, Rivers and Deserts of the World"},
+            {"id": "g-5-s2", "title": "Distribution of Key Natural Resources, Minerals and Energy Globally"},
+            {"id": "g-5-s3", "title": "World Agricultural Regions, Industrial Belts and Shipping Lanes"},
+            {"id": "g-5-s4", "title": "World Population Distribution, Migration and Urbanization Patterns"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "title": "Indian Geography",
+      "topics": [
+        {
+          "id": "g-6",
+          "title": "Physiography of India and Drainage Systems",
+          "subtopics": [
+            {"id": "g-6-s1", "title": "Himalayan Mountain System, Northern Plains and Peninsular Plateau"},
+            {"id": "g-6-s2", "title": "Coastal Plains, Islands, Western and Eastern Ghats"},
+            {"id": "g-6-s3", "title": "Himalayan Drainage: Indus, Ganga and Brahmaputra River Systems"},
+            {"id": "g-6-s4", "title": "Peninsular Drainage: Narmada, Tapi, Godavari, Krishna, Mahanadi and Kaveri"}
+          ]
+        },
+        {
+          "id": "g-7",
+          "title": "Indian Monsoon, Climate, Soils and Natural Vegetation",
+          "subtopics": [
+            {"id": "g-7-s1", "title": "Mechanism of Indian Monsoon, El Nino, La Nina and Indian Ocean Dipole"},
+            {"id": "g-7-s2", "title": "Seasons, Rainfall Distribution and Climatic Regions of India"},
+            {"id": "g-7-s3", "title": "Major Soil Types of India, Soil Erosion and Conservation"},
+            {"id": "g-7-s4", "title": "Natural Vegetation, Forest Types, Mangroves and Protected Areas"}
+          ]
+        },
+        {
+          "id": "g-8",
+          "title": "Indian Agriculture, Irrigation, Minerals and Energy Resources",
+          "subtopics": [
+            {"id": "g-8-s1", "title": "Cropping Seasons, Agro-Climatic Zones and Major Crops of India"},
+            {"id": "g-8-s2", "title": "Irrigation Sources, Multipurpose River Valley Projects and Interlinking"},
+            {"id": "g-8-s3", "title": "Metallic and Non-Metallic Mineral Belts of India"},
+            {"id": "g-8-s4", "title": "Conventional and Renewable Energy Resources in India"}
+          ]
+        },
+        {
+          "id": "g-9",
+          "title": "Industries, Transport Corridors and Population of India",
+          "subtopics": [
+            {"id": "g-9-s1", "title": "Location Factors and Major Industrial Regions of India"},
+            {"id": "g-9-s2", "title": "Roadways, Railways, Inland Waterways, Ports and Aviation Network"},
+            {"id": "g-9-s3", "title": "Population Distribution, Density, Growth, Literacy and Urbanization"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "title": "Environment and Disaster Management",
+      "topics": [
+        {
+          "id": "g-10",
+          "title": "Natural Hazards, Disaster Management and Climate Change",
+          "subtopics": [
+            {"id": "g-10-s1", "title": "Earthquakes, Floods, Droughts, Cyclones and Landslides in India"},
+            {"id": "g-10-s2", "title": "Disaster Management Framework, NDMA and Sendai Framework"},
+            {"id": "g-10-s3", "title": "Climate Change Impacts, Environmental Pollution and Conservation"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part-5",
+      "title": "Regional Geography: Madhya Pradesh",
+      "topics": [
+        {
+          "id": "g-11",
+          "title": "Physiography, Rivers, Climate and Soils of Madhya Pradesh",
+          "subtopics": [
+            {"id": "g-11-s1", "title": "Physiographic Divisions of Madhya Pradesh: Malwa, Vindhya, Satpura and Bundelkhand"},
+            {"id": "g-11-s2", "title": "Major Rivers and Watersheds of Madhya Pradesh: Narmada, Chambal, Betwa, Son and Tapi"},
+            {"id": "g-11-s3", "title": "Climate, Rainfall Zones and Soil Distribution in Madhya Pradesh"}
+          ]
+        },
+        {
+          "id": "g-12",
+          "title": "Forests, Wildlife, Minerals and Agro-Climatic Zones of Madhya Pradesh",
+          "subtopics": [
+            {"id": "g-12-s1", "title": "Forest Types, National Parks, Tiger Reserves and Biosphere Reserves of Madhya Pradesh"},
+            {"id": "g-12-s2", "title": "Mineral and Energy Belts of Madhya Pradesh"},
+            {"id": "g-12-s3", "title": "Agro-Climatic Zones, Crops, Irrigation and Population of Madhya Pradesh"}
+          ]
+        }
+      ]
+    }
+  ]
+}
