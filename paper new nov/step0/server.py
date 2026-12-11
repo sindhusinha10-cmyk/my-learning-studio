@@ -54,6 +54,23 @@ from step0_status_store import (
     load_all as load_per_book_status,
     update_entries as update_per_book_status,
 )
+from pipeline_state import (
+    build_current_index,
+    compute_dirty_units,
+    read_pipeline_state,
+    update_pipeline_state,
+    get_subject_scoped_paths,
+    compute_chapter_freshness,
+    update_chapter_signoff,
+    sanitize_subject_slug,
+    check_frontend_dist_freshness,
+    scan_duplicate_filenames,
+    STAGE_ORDER,
+)
+from material_linker import (
+    link_or_create_material,
+    list_linked_materials,
+)
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -64,6 +81,21 @@ REPO = PROJECT.parent
 _EXCLUDED_DIRS = frozenset({'.git', '.kilo', 'node_modules', '.cache', 'work'})
 
 RUNTIME = PROJECT / 'runtime'
+
+
+def _subject_work_dir(subject=None):
+    slug = sanitize_subject_slug(subject or 'economy')
+    return REPO / 'work' / 'subjects' / slug
+
+
+def _read_json_safe(path, default=None):
+    if not path.is_file() or path.is_symlink():
+        return default
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError):
+        return default
+
 PRECONVERTED_RESEARCH = REPO / 'economy' / 'research'
 PRECONVERTED_MAINS = REPO / 'polity' / 'resource' / 'mains365-2025'
 PRECONVERTED_MIN_BYTES = 25 * 1024
@@ -154,275 +186,6 @@ def _get_step2_service():
         return None, None, None
 
 
-
-def _sanitize_no_dash(text):
-    """Replace forbidden U+2013/U+2014 dashes with ASCII hyphen."""
-    return str(text or '').replace('\u2013', '-').replace('\u2014', '-')
-
-
-def _extract_urls_from_markdown(text):
-    """Return deduplicated http/https URLs referenced in generated Markdown."""
-    found = re.findall(r'https?://[^\s\)\]>,"\'`]+', str(text or ''))
-    seen = []
-    for u in found:
-        cleaned = u.rstrip('.,;:')
-        if cleaned and cleaned not in seen:
-            seen.append(cleaned)
-    return seen
-
-
-def _split_markdown_pages(md_text):
-    """Split Markdown by <!-- page: N --> markers into non-empty pages.json rows."""
-    marker_re = re.compile(r'^[ \t]*<!--[ \t]*page[ \t]*:?[ \t]*([0-9]{1,6})[ \t]*-->[ \t]*$', re.M | re.I)
-    matches = list(marker_re.finditer(md_text))
-    pages = []
-    if not matches:
-        cleaned = md_text.strip()
-        if cleaned:
-            pages.append({'page': 1, 'text': cleaned})
-        return pages
-    for idx, m in enumerate(matches):
-        pnum = int(m.group(1))
-        start = m.end()
-        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(md_text)
-        body = md_text[start:end].strip()
-        if body:
-            pages.append({'page': pnum, 'text': body})
-    if not pages and md_text.strip():
-        pages.append({'page': 1, 'text': md_text.strip()})
-    return pages
-
-
-def _run_step0_amend_subject(subject, run_step1=True, validate=True):
-    """Incrementally amend Step 0 book_md_index.json for one subject and optionally rebuild Step 1."""
-    subj = str(subject or '').strip().lower()
-    if not subj:
-        return {'ok': False, 'error': 'subject is required'}
-    tools_dir = str(REPO / 'tools')
-    if tools_dir not in sys.path:
-        sys.path.insert(0, tools_dir)
-    import amend_step0_and_step1
-    return amend_step0_and_step1.amend_step0_and_step1(
-        subj,
-        repo_root=REPO,
-        nov_root=PROJECT,
-        run_step1=bool(run_step1),
-        validate=bool(validate),
-    )
-
-
-def _run_step1_independent_research(subject, store, max_topics=6, preferred_model=None):
-    """Read Step 1 coverage.json GAP/PARTIAL units, generate sourced .md books via free router,
-    update book_md_index.json, and trigger a Step 1 rebuild without ever auto-accepting Owner gates.
-    """
-    subj = str(subject or 'modern-history').strip().lower()
-    s1_root = _step1_root(subj)
-    cov_path = s1_root / 'coverage.json'
-    if not cov_path.exists():
-        alt_cov = REPO / 'work' / 'subjects' / subj / 'step1' / 'coverage.json'
-        if alt_cov.exists():
-            cov_path = alt_cov
-
-    cov_data = {}
-    if cov_path.exists():
-        try:
-            cov_data = json.loads(cov_path.read_text(encoding='utf-8'))
-        except Exception:
-            cov_data = {}
-
-    rows = cov_data.get('rows') if isinstance(cov_data.get('rows'), list) else []
-    totals_before = cov_data.get('totals') if isinstance(cov_data.get('totals'), dict) else {}
-    coverage_before_pct = totals_before.get('topic_coverage_pct')
-
-    gap_rows = [r for r in rows if str(r.get('status') or '').upper() == 'GAP']
-    partial_rows = [r for r in rows if str(r.get('status') or '').upper() == 'PARTIAL']
-    target_rows = gap_rows + partial_rows
-
-    # Group uncovered rows by topic
-    grouped = {}
-    for r in target_rows:
-        tkey = str(r.get('topic_id') or r.get('topic') or 'general').strip()
-        grouped.setdefault(tkey, {'topic': str(r.get('topic') or tkey), 'units': []})
-        grouped[tkey]['units'].append(r)
-
-    books_root = REPO / 'work' / 'subjects' / subj / 'books'
-    books_root.mkdir(parents=True, exist_ok=True)
-    now_iso = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-
-    created_books = []
-    all_citations = []
-    missing_slots = []
-    errors = []
-
-    try:
-        from free_model_router import route_free_completion
-    except Exception:
-        route_free_completion = None
-
-    for tkey, grp in list(grouped.items())[:max_topics]:
-        topic_title = _sanitize_no_dash(grp['topic'])
-        units = grp['units']
-        subtopic_list = [str(u.get('subtopic') or u.get('title') or '').strip() for u in units if u.get('subtopic') or u.get('title')]
-        for u in units:
-            missing_slots.append({
-                'canonical_topic': _sanitize_no_dash(u.get('subtopic') or topic_title),
-                'canonical_id': str(u.get('unit_id') or tkey),
-                'canonical_level': 2,
-                'reason': str(u.get('status') or 'GAP'),
-                'date_identified': now_iso[:10],
-            })
-
-        slug_part = re.sub(r'[^a-z0-9]+', '_', topic_title.lower()).strip('_')[:36] or 'topic'
-        book_id = f"{subj.replace('-', '_')}_res_{slug_part}"
-        bdir = books_root / book_id
-        bdir.mkdir(parents=True, exist_ok=True)
-
-        md_text = ''
-        provider = 'free_router'
-        model_used = 'deterministic_scaffold'
-        if route_free_completion is not None:
-            unit_bullets = '\n'.join(f'- {s}' for s in subtopic_list)
-            prompt = (
-                f"Write an authoritative, exam-grade historical reference chapter in Markdown for subject '{subj}', "
-                f"topic '{topic_title}'.\n"
-                f"Requirements:\n"
-                f"1. Start with `<!-- page: 1 -->` and a Level 1 heading `# {topic_title}`.\n"
-                f"2. Include a Level 2 heading (`## <exact subtopic>`) for EVERY subtopic below:\n{unit_bullets}\n"
-                f"3. Use `<!-- page: N -->` markers every 2 subtopics.\n"
-                f"4. Cite real, authoritative primary/official sources (NCERT, India Code, National Archives, District Gazetteers, UNESCO, PIB) with dates and URLs.\n"
-                f"5. Strictly ZERO U+2013 (en-dash) or U+2014 (em-dash) characters. Use ASCII hyphens only."
-            )
-            try:
-                res = route_free_completion(
-                    prompt,
-                    system='You are an academic research author. Output clean Markdown only. Never invent citations or use en-dashes/em-dashes.',
-                    preferred=preferred_model,
-                )
-                if isinstance(res, dict) and res.get('status') == 'ok' and (res.get('text') or '').strip():
-                    md_text = _sanitize_no_dash(res.get('text', '').strip())
-                    provider = str(res.get('provider') or 'free_router')
-                    model_used = str(res.get('model_used') or 'free_model')
-                else:
-                    errors.append(f"{book_id}: free router returned {res.get('status') if isinstance(res, dict) else 'error'}")
-            except Exception as exc:
-                errors.append(f"{book_id}: {exc}")
-
-        if not md_text:
-            # Check if an existing sourced book.md already lives on disk for this topic
-            existing_md = bdir / 'book.md'
-            if existing_md.exists() and existing_md.stat().st_size > 100:
-                md_text = _sanitize_no_dash(existing_md.read_text(encoding='utf-8'))
-                provider = 'local_verified_corpus'
-                model_used = 'existing_sourced_md'
-            else:
-                # Deterministic research outline fallback so pipeline never crashes without keys
-                lines = ['<!-- page: 1 -->', '', f'# {topic_title}', '']
-                for s in subtopic_list:
-                    lines.append(f'## {_sanitize_no_dash(s)}')
-                    lines.append('')
-                    lines.append(f'Pending free-model web research synthesis for { _sanitize_no_dash(s) } under {topic_title}.')
-                    lines.append('')
-                md_text = '\n'.join(lines)
-                provider = 'deterministic_fallback'
-                model_used = 'none'
-
-        if '<!-- page:' not in md_text.lower() and '<!-- page ' not in md_text.lower():
-            md_text = '<!-- page: 1 -->\n\n' + md_text
-
-        md_bytes = md_text.encode('utf-8')
-        sha256 = hashlib.sha256(md_bytes).hexdigest()
-        pages_arr = _split_markdown_pages(md_text)
-        source_urls = _extract_urls_from_markdown(md_text)
-        for u in source_urls:
-            if u not in all_citations:
-                all_citations.append(u)
-
-        (bdir / 'book.md').write_bytes(md_bytes)
-        (bdir / 'pages.json').write_text(json.dumps(pages_arr, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-        meta = {
-            'book_id': book_id,
-            'subject': subj,
-            'title': topic_title,
-            'source_type': 'independent_research',
-            'source_urls': source_urls,
-            'source_sha256': sha256,
-            'pages_count': len(pages_arr),
-            'provider': provider,
-            'model_used': model_used,
-            'generated_at': now_iso,
-        }
-        (bdir / 'step0_meta.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-
-        created_books.append({
-            'book_id': book_id,
-            'title': topic_title,
-            'book_md_path': str((bdir / 'book.md').relative_to(REPO)).replace('\\', '/'),
-            'pages_count': len(pages_arr),
-            'source_urls': source_urls,
-            'source_sha256': sha256,
-            'provider': provider,
-            'model_used': model_used,
-        })
-
-    # Update book_md_index.json so Step 1 immediately discovers all new research books
-    idx_file = store.storage / 'book_md_index.json'
-    try:
-        idx_data = json.loads(idx_file.read_text(encoding='utf-8')) if idx_file.exists() else {}
-    except Exception:
-        idx_data = {}
-    if isinstance(idx_data, dict):
-        books_map = idx_data.setdefault('books', {}) if isinstance(idx_data.get('books'), dict) else idx_data
-        for cb in created_books:
-            books_map[cb['book_id']] = {
-                'book_id': cb['book_id'],
-                'subject': subj,
-                'title': cb['title'],
-                'md_rel': cb['book_md_path'],
-                'source_type': 'independent_research',
-                'md_sha256': cb['source_sha256'],
-                'pages_total': cb['pages_count'],
-                'md_status': 'COMPLETED',
-                'updated_at': now_iso,
-            }
-        idx_file.parent.mkdir(parents=True, exist_ok=True)
-        idx_file.write_text(json.dumps(idx_data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-
-    # Trigger Step 1 rebuild (never auto-accepts Owner gates)
-    rebuild_status = 'SKIPPED'
-    coverage_after_pct = coverage_before_pct
-    Step1Service, Step1Busy = _get_step1_service()
-    if Step1Service is not None:
-        try:
-            svc = Step1Service(store, root=s1_root)
-            svc.build(None, False, None)
-            rebuild_status = 'COMPLETED'
-            if cov_path.exists():
-                cov_after = json.loads(cov_path.read_text(encoding='utf-8'))
-                coverage_after_pct = (cov_after.get('totals') or {}).get('topic_coverage_pct', coverage_before_pct)
-        except Exception as exc:
-            rebuild_status = f'WARN: {exc}'
-
-    return {
-        'ok': True,
-        'subject': subj,
-        'generated_at': now_iso,
-        'coverage_before_pct': coverage_before_pct,
-        'coverage_after_pct': coverage_after_pct,
-        'gap_units_found': len(gap_rows),
-        'partial_units_found': len(partial_rows),
-        'created_books': created_books,
-        'source_citations': all_citations,
-        'rebuild_status': rebuild_status,
-        'total_slots_added': len(created_books) or len(missing_slots),
-        'missing_subtopic_slots': missing_slots,
-        'current_affairs_slots': [],
-        'exam_trend_slots': [],
-        'research_domains': [subj],
-        'errors': errors,
-        'owner_gate_note': 'Owner gates preserved: Step 1 accept_toc and Step 5 sign-off remain PENDING.',
-    }
-
-
 def _get_step1_service():
     """Lazy import of Step 1 service to avoid import cycles and missing module errors."""
     try:
@@ -438,6 +201,20 @@ def _get_step1_service():
         return Step1Service, Step1Busy
     except ImportError:
         return None, None
+
+
+def _get_step1_repair():
+    """Lazy import of Step 1 TOC repair helper."""
+    try:
+        if str(PROJECT) not in sys.path:
+            sys.path.insert(0, str(PROJECT))
+        STEP1_DIR = PROJECT / 'step1'
+        if str(STEP1_DIR) not in sys.path:
+            sys.path.insert(0, str(STEP1_DIR))
+        from step1.fix_toc_validation import repair_subject_step1_artifacts
+        return repair_subject_step1_artifacts
+    except ImportError:
+        return None
 
 
 def _step1_root(subject=None):
@@ -627,11 +404,99 @@ def _pipeline_payload(payload, store, url):
     return body
 
 
-def _step2_register_path(book_id):
-    """Step 2 register for one book, or for the merged subject when asked."""
+def _step2_register_path(book_id, subject=None):
+    """Step 2 register for one book, or for the merged subject when asked.
+
+    When book_id == 'subject' and subject is provided, uses
+    get_subject_scoped_paths(RUNTIME, subject)['step2_register'], falling back
+    to legacy runtime/step2/subject/our_data.json for reads when the scoped
+    file does not exist yet.
+    """
     if str(book_id) == 'subject':
+        if subject:
+            scoped = get_subject_scoped_paths(RUNTIME, subject)
+            primary = scoped['step2_register']
+            if primary.is_file():
+                return primary
+            fallback = scoped.get('step2_register_fallback')
+            if fallback is not None and fallback.is_file():
+                return fallback
+            return primary
         return PROJECT / 'runtime' / 'step2' / 'subject' / 'our_data.json'
     return PROJECT / 'runtime' / 'step2' / 'books' / str(book_id) / 'our_data.json'
+
+
+def _record_step1_acceptance_state(subject, accepted_by='Owner', accepted_toc_sha256=''):
+    """B-014: Monotonic lock handoff into work/subjects/<subject>/pipeline-state.json."""
+    if not subject:
+        return None
+    try:
+        sdir = _subject_work_dir(subject)
+        pstate = read_pipeline_state(sdir)
+        next_stage = 'STEP1_ACCEPTED' if pstate.get('stage_rank', 0) <= 2 else pstate.get('stage', 'STEP1_ACCEPTED')
+        return update_pipeline_state(sdir, {
+            'stage': next_stage,
+            'toc_frozen': True,
+            'step2_ready': True,
+            'accepted_by': str(accepted_by or 'Owner'),
+            'accepted_toc_sha256': str(accepted_toc_sha256 or ''),
+            'owner_gates': {'step1_accept_toc': 'ACCEPTED'},
+        })
+    except Exception:
+        return None
+
+
+def _check_subject_step1_gate(subject, store_ref):
+    """B-015: Verify Step 1 TOC acceptance gate for a specific subject."""
+    if not subject:
+        return True, ''
+    try:
+        sdir = _subject_work_dir(subject)
+        pstate = read_pipeline_state(sdir)
+        if (
+            pstate.get('toc_frozen') is True
+            or pstate.get('step2_ready') is True
+            or int(pstate.get('stage_rank') or 0) >= 2
+            or (pstate.get('owner_gates') or {}).get('step1_accept_toc') == 'ACCEPTED'
+        ):
+            return True, ''
+    except Exception:
+        pass
+    try:
+        Step1Service, _ = _get_step1_service()
+        if Step1Service is not None:
+            s1_svc = Step1Service(store_ref, root=_step1_root(subject))
+            if hasattr(s1_svc, 'get_acceptance_status'):
+                acc_status = s1_svc.get_acceptance_status() or {}
+                if acc_status.get('is_accepted') is True:
+                    return True, ''
+    except Exception:
+        pass
+    try:
+        s1_root = _step1_root(subject)
+        for acc_file in sorted((s1_root / 'accepted').glob('*/acceptance.json')):
+            cand = _read_json_safe(acc_file, None)
+            if isinstance(cand, dict) and cand.get('is_accepted_toc') is True:
+                return True, ''
+    except Exception:
+        pass
+    return False, f'STEP1_NOT_ACCEPTED for subject {subject}: Owner must accept Step 1 TOC first'
+
+
+def _invoke_step2_method(method, *args, extra_kwargs=None, **kwargs):
+    """Pass optional subject/register_path kwargs only when the Step 2 method accepts them."""
+    if extra_kwargs:
+        try:
+            import inspect
+            sig = inspect.signature(method)
+            params = sig.parameters
+            has_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+            for k, v in extra_kwargs.items():
+                if v is not None and (has_var_kw or k in params):
+                    kwargs[k] = v
+        except Exception:
+            pass
+    return method(*args, **kwargs)
 
 
 def _subject_chapters(our_data, chapters, book_id='subject'):
@@ -2609,6 +2474,9 @@ def build_handler(store):
                 if url.path == '/':
                     body = (HERE / 'index.html').read_text(encoding='utf-8').replace('__CSRF_TOKEN__', csrf)
                     return self.output(200, body.encode(), 'text/html; charset=utf-8')
+            if url.path == '/api/system/frontend-freshness':
+                info = check_frontend_dist_freshness(PROJECT / 'frontend')
+                return self.output(200, dict(info, ok=True))
             if url.path == '/api/subjects':
                 pipe = _pipeline()
                 books = pipe.annotate_books(store.snapshot().get('books') or [])
@@ -2732,6 +2600,12 @@ def build_handler(store):
                     'step0_books': step0_idx.get('books', []),
                     'updated_at': now(),
                 })
+            if url.path == '/api/step0/linked-materials':
+                subject_lm = _subject_from_body_or_query({}, url.query) or ''
+                if not subject_lm:
+                    return self.output(400, {'ok': False, 'error': 'subject query parameter is required'})
+                res_lm = list_linked_materials(REPO / 'work', subject_lm)
+                return self.output(200 if res_lm.get('ok') else 400, res_lm)
             if url.path == '/api/step0/subject' or (url.path.startswith('/api/step0/') and url.path.count('/') == 3):
                 # GET /api/step0/subject?subject=... or /api/step0/{subject} - Per-subject Step 0 state
                 args = parse_qs(url.query)
@@ -2895,6 +2769,54 @@ def build_handler(store):
                 except OSError:
                     return self.output(404, {'error': 'Unknown pre-converted MD'})
                 return self.output(200, dict(text=data.decode('utf-8', errors='replace'), truncated=truncated, bytes=size, path=str(path)))
+            if url.path == '/api/step0/current-index':
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or 'economy').strip()
+                try:
+                    sdir = _subject_work_dir(subject)
+                except ValueError as e:
+                    return self.output(400, {'error': str(e)})
+                idx_path = sdir / 'current_index.json'
+                idx = _read_json_safe(idx_path, None)
+                if idx is None:
+                    idx = build_current_index(sdir)
+                return self.output(200, {'ok': True, 'subject': sdir.name, 'current_index': idx})
+            if url.path == '/api/pipeline/state':
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or 'economy').strip()
+                try:
+                    sdir = _subject_work_dir(subject)
+                except ValueError as e:
+                    return self.output(400, {'error': str(e)})
+                pstate = read_pipeline_state(sdir)
+                dirty = _read_json_safe(sdir / 'dirty_units.json', None)
+                cur_idx = _read_json_safe(sdir / 'current_index.json', None)
+                return self.output(200, {
+                    'ok': True,
+                    'subject': sdir.name,
+                    'pipeline_state': pstate,
+                    'dirty_units': dirty,
+                    'current_index_count': (cur_idx or {}).get('count', 0),
+                    'current_sha256': (cur_idx or {}).get('current_sha256'),
+                })
+            if url.path == '/api/step1/dirty-units':
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or 'economy').strip()
+                try:
+                    sdir = _subject_work_dir(subject)
+                except ValueError as e:
+                    return self.output(400, {'error': str(e)})
+                pstate = read_pipeline_state(sdir)
+                dirty = _read_json_safe(sdir / 'dirty_units.json', None)
+                if dirty is None:
+                    cur_idx = _read_json_safe(sdir / 'current_index.json', None) or build_current_index(sdir)
+                    dirty = compute_dirty_units(sdir, cur_idx, cur_idx)
+                return self.output(200, {
+                    'ok': True,
+                    'subject': sdir.name,
+                    'pipeline_state': pstate,
+                    'dirty_units': dirty,
+                })
             if url.path == '/api/step1/state' or (url.path.startswith('/api/step1/state') and url.path.count('/') == 3):
                 # Support both /api/step1/state?subject=... and /api/step1/state/{subject}
                 args = parse_qs(url.query)
@@ -2913,13 +2835,6 @@ def build_handler(store):
                 try:
                     if hasattr(svc, 'state'):
                         state_data = svc.state(subject=subject) if subject else svc.state()
-                        if isinstance(state_data, dict):
-                            gn_path = _step1_root(subject) / 'gap_notification.json'
-                            if gn_path.is_file():
-                                try:
-                                    state_data['gap_notification'] = json.loads(gn_path.read_text(encoding='utf-8'))
-                                except Exception:
-                                    pass
                         return self.output(200, _pipeline_payload(state_data, store, url))
                     acc = svc.get_acceptance_status() if hasattr(svc, 'get_acceptance_status') else {}
                     inv = svc.inventory() if hasattr(svc, 'inventory') else []
@@ -2930,31 +2845,6 @@ def build_handler(store):
                     return self.output(200, _pipeline_payload(payload, store, url))
                 except ValueError as e:
                     return self.output(400, {'error': str(e)})
-            if url.path == '/api/step1/gap-notification':
-                args = parse_qs(url.query)
-                subject = (args.get('subject', [''])[0] or '').strip()
-                if not subject:
-                    return self.output(400, {'error': 'subject is required'})
-                s1_root = _step1_root(subject)
-                gn_path = s1_root / 'gap_notification.json'
-                if gn_path.is_file():
-                    try:
-                        return self.output(200, json.loads(gn_path.read_text(encoding='utf-8')))
-                    except Exception as e:
-                        return self.output(500, {'error': str(e)})
-                # Fallback: build on the fly from coverage.json if present
-                cov_path = s1_root / 'coverage.json'
-                cov = {}
-                if cov_path.is_file():
-                    try:
-                        cov = json.loads(cov_path.read_text(encoding='utf-8'))
-                    except Exception:
-                        cov = {}
-                step1_dir = str(PROJECT / 'step1')
-                if step1_dir not in sys.path:
-                    sys.path.insert(0, step1_dir)
-                import gap_notifications
-                return self.output(200, gap_notifications.build_gap_notification(subject, cov))
             if url.path == '/api/step1/export/file':
                 args = parse_qs(url.query)
                 Step1Service, _ = _get_step1_service()
@@ -3152,7 +3042,11 @@ def build_handler(store):
                 name = args.get('name', [''])[0]
                 if not re.fullmatch(r'[A-Za-z0-9_.-]+\.html', name):
                     return self.output(400, {'error': 'Invalid chapter file name'})
-                chapters_dir = (PROJECT / 'runtime' / 'step3' / 'chapters').resolve()
+                subject_q = (args.get('subject', [''])[0] or '').strip()
+                if subject_q:
+                    chapters_dir = get_subject_scoped_paths(RUNTIME, subject_q)['read_step3_chapters_dir'].resolve()
+                else:
+                    chapters_dir = (PROJECT / 'runtime' / 'step3' / 'chapters').resolve()
                 target = (chapters_dir / name).resolve()
                 if not target.is_relative_to(chapters_dir) or target.is_symlink() or not target.is_file():
                     return self.output(404, {'error': 'Chapter not found'})
@@ -3173,11 +3067,27 @@ def build_handler(store):
                 subject = (args.get('subject', [''])[0] or '').strip()
                 if not subject and url.path.startswith('/api/step3/') and url.path.count('/') == 3:
                     subject = url.path.split('/api/step3/')[-1]
-                chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                scoped_paths = None
                 if subject:
-                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'subjects' / subject / 'chapters'
+                    scoped_paths = get_subject_scoped_paths(RUNTIME, subject)
+                    chapters_dir = scoped_paths['read_step3_chapters_dir']
+                else:
+                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
                 checker_path = PROJECT / 'runtime' / 'step3' / 'checker_results.json'
                 step2_books_dir = PROJECT / 'runtime' / 'step2' / 'books'
+                latest_current_sha = None
+                latest_evidence_sha = None
+                if subject:
+                    try:
+                        sdir = _subject_work_dir(subject)
+                        cur_idx = _read_json_safe(sdir / 'current_index.json', None)
+                        if isinstance(cur_idx, dict):
+                            latest_current_sha = cur_idx.get('current_sha256')
+                        ev_path = PROJECT / 'runtime' / 'step2' / 'subject' / sanitize_subject_slug(subject) / 'our_data.json'
+                        if ev_path.is_file() and not ev_path.is_symlink():
+                            latest_evidence_sha = hashlib.sha256(ev_path.read_bytes()).hexdigest()
+                    except ValueError:
+                        pass
                 chapters = []
                 exam_companions = set()
                 if chapters_dir.is_dir():
@@ -3188,6 +3098,9 @@ def build_handler(store):
                             continue
                         stem = cp.stem
                         st = cp.stat()
+                        meta_path = cp.with_suffix('.meta.json')
+                        chapter_meta = _read_json_safe(meta_path, {})
+                        freshness = compute_chapter_freshness(chapter_meta, latest_evidence_sha, latest_current_sha)
                         chapters.append({
                             'name': cp.name,
                             'chapter_id': stem,
@@ -3195,6 +3108,8 @@ def build_handler(store):
                             'updated_at': datetime.fromtimestamp(st.st_mtime, tz=timezone.utc).isoformat().replace('+00:00', 'Z'),
                             'has_exam_companion': stem in exam_companions,
                             'exam_companion_name': (stem + '.exam_companion.html') if stem in exam_companions else None,
+                            'freshness': freshness,
+                            'freshness_badge': freshness['badge'],
                         })
                 step2_books = []
                 if step2_books_dir.is_dir():
@@ -3241,9 +3156,10 @@ def build_handler(store):
                 if not subject and url.path.startswith('/api/step4/') and url.path.count('/') == 3:
                     subject = url.path.split('/api/step4/')[-1]
                 if subject:
-                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'subjects' / subject / 'chapters'
-                    book_path = PROJECT / 'runtime' / 'step4' / 'subjects' / subject / 'book.html'
-                    pdf_path = PROJECT / 'runtime' / 'step4' / 'subjects' / subject / 'book_proof.pdf'
+                    scoped4 = get_subject_scoped_paths(RUNTIME, subject)
+                    chapters_dir = scoped4['read_step3_chapters_dir']
+                    book_path = scoped4['read_step4_book_html']
+                    pdf_path = scoped4['read_step4_book_pdf']
                 else:
                     chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
                     book_path = PROJECT / 'runtime' / 'step4' / 'book.html'
@@ -3271,7 +3187,8 @@ def build_handler(store):
                 return self.output(200, _pipeline_payload({'chapter_count': chapter_count, 'book': book_info, 'pdf': pdf_info, 'subject': subject}, store, url))
             if url.path == '/api/step4/book':
                 args = parse_qs(url.query)
-                book_path = PROJECT / 'runtime' / 'step4' / 'book.html'
+                subject_q = (args.get('subject', [''])[0] or '').strip()
+                book_path = get_subject_scoped_paths(RUNTIME, subject_q)['read_step4_book_html'] if subject_q else (PROJECT / 'runtime' / 'step4' / 'book.html')
                 if not book_path.is_file() or book_path.is_symlink():
                     return self.output(404, {'error': 'Assembled book.html not found. Run Assemble first.'})
                 raw = book_path.read_bytes()
@@ -3288,7 +3205,8 @@ def build_handler(store):
                 })
             if url.path == '/api/step4/pdf':
                 args = parse_qs(url.query)
-                pdf_path = PROJECT / 'runtime' / 'step4' / 'book_proof.pdf'
+                subject_q = (args.get('subject', [''])[0] or '').strip()
+                pdf_path = get_subject_scoped_paths(RUNTIME, subject_q)['read_step4_book_pdf'] if subject_q else (PROJECT / 'runtime' / 'step4' / 'book_proof.pdf')
                 if not pdf_path.is_file() or pdf_path.is_symlink():
                     return self.output(404, {'error': 'Proof PDF not found.'})
                 attachment = 'book_proof.pdf' if args.get('download') == ['1'] else None
@@ -3356,6 +3274,35 @@ def build_handler(store):
                 except ImportError:
                     return self.output(503, {'error': 'pipeline runner unavailable'})
                 return self.output(200, pipeline_runner.latest_run() or {'status': 'NO_RUNS'})
+            if url.path == '/api/step5/signoff-manifest':
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or 'economy').strip()
+                try:
+                    scoped5 = get_subject_scoped_paths(RUNTIME, subject)
+                except ValueError as e:
+                    return self.output(400, {'error': str(e)})
+                signoff_read_path = scoped5['read_step5_owner_signoff']
+                manifest_data = _read_json_safe(signoff_read_path, {
+                    'schema_version': 'step5.owner_signoff.v2',
+                    'chapters': {},
+                    'auto_signed': False,
+                    'summary': {
+                        'total_chapters': 0,
+                        'signed': 0,
+                        'pending_re_signoff': 0,
+                        'pending': 0,
+                        'rejected': 0,
+                        'all_signed': False,
+                    },
+                })
+                return self.output(200, {
+                    'ok': True,
+                    'subject': scoped5['subject'],
+                    'signoff_path': str(scoped5['step5_owner_signoff']),
+                    'using_legacy_fallback': scoped5['using_legacy_fallback']['step5_owner_signoff'],
+                    'auto_signed': False,
+                    'manifest': manifest_data,
+                })
             if url.path == '/api/step5/state' or (url.path.startswith('/api/step5/') and url.path.count('/') == 3):
                 # GET /api/step5/state?subject=... or /api/step5/{subject}
                 args = parse_qs(url.query)
@@ -3365,8 +3312,10 @@ def build_handler(store):
                 gate = _get_step5_module()
                 if gate is None:
                     return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})
+                scoped5_state = None
                 if subject:
-                    book_path = PROJECT / 'runtime' / 'step4' / 'subjects' / subject / 'book.html'
+                    scoped5_state = get_subject_scoped_paths(RUNTIME, subject)
+                    book_path = scoped5_state['read_step4_book_html']
                 else:
                     book_path = PROJECT / gate.BOOK_REL
                 book_sha = gate._sha256_file(book_path) if book_path.is_file() else None
@@ -3385,6 +3334,7 @@ def build_handler(store):
                     'checkers': checker_detail,
                     'owner': owner_detail,
                     'persisted_verdict': store.read(PROJECT / gate.VERDICT_REL, None),
+                    'signoff_manifest': _read_json_safe(scoped5_state['read_step5_owner_signoff'], None) if scoped5_state else None,
                     'subject': subject,
                 }, store, url))
             if url.path == '/api/ai/status':
@@ -3622,7 +3572,7 @@ def build_handler(store):
                 if post_url.path == '/api/step0/reconcile-leases':
                     recovered = store._reconcile_stale_leases()
                     return self.output(200, {'ok': True, 'recovered': recovered})
-                if self.path in ('/api/intake/suggest-subject', '/api/intake/assign'):
+                if self.path in ('/api/intake/suggest-subject', '/api/intake/assign', '/api/step0/link-material'):
                     json_limit = 16777216
                 elif self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports', '/api/step1/prepared-toc/accept', '/api/step1/prepared-toc/reject'):
                     json_limit = 524288
@@ -3633,6 +3583,81 @@ def build_handler(store):
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
                     raise ValueError('Expected object')
+                if self.path == '/api/step0/link-material':
+                    subject_lm = _subject_from_body_or_query(data, getattr(self, '_query', '')) or ''
+                    res_lm = link_or_create_material(
+                        work_root=REPO / 'work',
+                        subject=subject_lm,
+                        mode=str(data.get('mode') or '').strip(),
+                        title=str(data.get('title') or '').strip(),
+                        content=str(data.get('content') or ''),
+                        source_path=str(data.get('source_path') or ''),
+                        target_book_id=str(data.get('target_book_id') or '').strip(),
+                        material_type=str(data.get('material_type') or 'notes').strip(),
+                        book_md_index_path=store.storage / 'book_md_index.json',
+                    )
+                    if not res_lm.get('ok'):
+                        err_msg = str(res_lm.get('error') or '')
+                        status_code = 404 if 'not found' in err_msg.lower() else 400
+                        return self.output(status_code, res_lm)
+                    if res_lm.get('ok') and hasattr(store, 'scan'):
+                        try:
+                            store.scan()
+                        except Exception:
+                            pass
+                    try:
+                        sdir_lm = _subject_work_dir(subject_lm)
+                        pstate_lm = read_pipeline_state(sdir_lm)
+                        pstate_lm = update_pipeline_state(sdir_lm, {
+                            'stage': pstate_lm.get('stage', 'STEP0_INDEXED'),
+                            'last_linked_material': {
+                                'mode': res_lm.get('mode'),
+                                'title': str(data.get('title') or '').strip(),
+                                'target_book_id': res_lm.get('target_book_id', ''),
+                                'book_slug': res_lm.get('book_slug', ''),
+                                'material_type': str(data.get('material_type') or 'notes').strip(),
+                                'sha256': res_lm.get('sha256', ''),
+                                'linked_at': now(),
+                            },
+                            'requires_delta_match': True,
+                        })
+                        res_lm['pipeline_state'] = pstate_lm
+                    except Exception:
+                        pass
+                    log_event(RUNTIME, 'step0_link', f"link_material:{subject_lm}:{res_lm.get('mode')}", 'PASS', {
+                        'step': 'step0',
+                        'subject': subject_lm,
+                        'mode': res_lm.get('mode'),
+                        'target_book_id': res_lm.get('target_book_id', ''),
+                        'book_slug': res_lm.get('book_slug', ''),
+                    })
+                    return self.output(200, res_lm)
+                if self.path == '/api/step0/current-index/rebuild':
+                    subject_ci = _subject_from_body_or_query(data, getattr(self, '_query', '')) or 'economy'
+                    try:
+                        sdir = _subject_work_dir(subject_ci)
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                    prev_idx = _read_json_safe(sdir / 'current_index.json', None)
+                    new_idx = build_current_index(sdir)
+                    dirty = compute_dirty_units(sdir, prev_idx, new_idx)
+                    pstate = read_pipeline_state(sdir)
+                    pstate = update_pipeline_state(sdir, {
+                        'stage': pstate.get('stage', 'STEP0_INDEXED'),
+                        'current_sha256': new_idx.get('current_sha256'),
+                        'current_index_count': new_idx.get('count', 0),
+                    })
+                    log_event(RUNTIME, 'step0_index', f'current_index_rebuild:{sdir.name}', 'PASS', {
+                        'step': 'step0', 'subject': sdir.name, 'count': new_idx.get('count', 0),
+                        'dirty_count': dirty.get('dirty_count', 0),
+                    })
+                    return self.output(200, {
+                        'ok': True,
+                        'subject': sdir.name,
+                        'current_index': new_idx,
+                        'dirty_units': dirty,
+                        'pipeline_state': pstate,
+                    })
                 if self.path == '/api/subjects':
                     pipe = _pipeline()
                     try:
@@ -3646,6 +3671,89 @@ def build_handler(store):
                         return self.output(code, {'ok': False, 'error': str(error), 'subjects': pipe.registry.all()})
                     log_event(RUNTIME, 'intake', 'subject_created:' + created['subject_id'], 'PASS', {'label': created['label']})
                     return self.output(201, {'ok': True, 'subject': created, 'subjects': pipe.registry.all()})
+                if self.path == '/api/subjects/onboard':
+                    raw_subject = str(data.get('subject') or data.get('subject_id') or '').strip()
+                    if not raw_subject:
+                        return self.output(400, {'ok': False, 'error': 'subject is required'})
+                    try:
+                        slug = sanitize_subject_slug(raw_subject)
+                    except ValueError as error:
+                        return self.output(400, {'ok': False, 'error': str(error)})
+                    sdir = _subject_work_dir(slug)
+                    books_dir = sdir / 'books'
+                    current_dir = sdir / 'current'
+                    current_dir.mkdir(parents=True, exist_ok=True)
+                    book_files = (
+                        sorted(f.name for f in books_dir.iterdir() if f.is_file() and not f.is_symlink())
+                        if books_dir.is_dir() else []
+                    )
+                    cs_tokens = ('computer', 'cs', 'coding', 'programming', 'software', 'ict', 'information-technology')
+                    is_cs_subject = slug in ('cs', 'it') or any(tok in slug for tok in cs_tokens)
+                    off_subject_rules = (
+                        ('java', re.compile(r'(?<![a-z0-9])java(?![a-z0-9])', re.IGNORECASE)),
+                        ('python', re.compile(r'(?<![a-z0-9])python(?![a-z0-9])', re.IGNORECASE)),
+                        ('c++', re.compile(r'c\+\+', re.IGNORECASE)),
+                        ('cpp', re.compile(r'(?<![a-z0-9])cpp(?![a-z0-9])', re.IGNORECASE)),
+                        ('javascript', re.compile(r'(?<![a-z0-9])javascript(?![a-z0-9])', re.IGNORECASE)),
+                        ('typescript', re.compile(r'(?<![a-z0-9])typescript(?![a-z0-9])', re.IGNORECASE)),
+                        ('golang', re.compile(r'(?<![a-z0-9])golang(?![a-z0-9])', re.IGNORECASE)),
+                        ('kubernetes', re.compile(r'(?<![a-z0-9])kubernetes(?![a-z0-9])', re.IGNORECASE)),
+                        ('docker', re.compile(r'(?<![a-z0-9])docker(?![a-z0-9])', re.IGNORECASE)),
+                    )
+                    flagged_books = []
+                    if not is_cs_subject:
+                        for fname in book_files:
+                            for kw, pat in off_subject_rules:
+                                if pat.search(fname):
+                                    flagged_books.append({
+                                        'file': fname,
+                                        'matched_keyword': kw,
+                                        'reason': f'Possible off-subject book ({kw}) inside non-CS subject {slug}',
+                                    })
+                                    break
+                    state_path = sdir / 'pipeline-state.json'
+                    if not state_path.is_file():
+                        pstate = update_pipeline_state(sdir, {
+                            'stage': 'STEP0_INDEXED',
+                            'toc_frozen': False,
+                            'owner_gates': {
+                                'step1_accept_toc': 'PENDING',
+                                'step5_signoff': 'PENDING',
+                            },
+                        })
+                        state_initialized = True
+                    else:
+                        pstate = read_pipeline_state(sdir)
+                        state_initialized = False
+                    dup_scan = scan_duplicate_filenames(sdir)
+                    log_event(
+                        RUNTIME,
+                        'intake',
+                        'subject_onboard:' + slug,
+                        'PASS' if not flagged_books else 'WARN',
+                        {
+                            'subject': slug,
+                            'books_count': len(book_files),
+                            'flagged_count': len(flagged_books),
+                            'state_initialized': state_initialized,
+                        },
+                    )
+                    return self.output(200, {
+                        'ok': True,
+                        'subject': slug,
+                        'subject_dir': str(sdir),
+                        'books_dir_exists': books_dir.is_dir(),
+                        'books_count': len(book_files),
+                        'books': book_files,
+                        'flagged_books': flagged_books,
+                        'has_off_subject_warnings': bool(flagged_books),
+                        'current_dir_ready': current_dir.is_dir(),
+                        'pipeline_state_initialized': state_initialized,
+                        'pipeline_state': pstate,
+                        'duplicate_scan': dup_scan,
+                        'owner_gates_auto_accepted': False,
+                        'auto_signed': False,
+                    })
                 if self.path == '/api/pipeline/reports':
                     pipe = _pipeline()
                     subject_ref = str(data.get('subject_id') or data.get('subject') or '').strip()
@@ -4140,56 +4248,64 @@ def build_handler(store):
                         return self.output(200, store.cancel(job_id))
                     except KeyError:
                         return self.output(404, {'error': 'Unknown job'})
-                if self.path == '/api/step0/amend-subject':
-                    subj = _subject_from_body_or_query(data, getattr(self, '_query', ''))
-                    if not subj:
-                        return self.output(400, {'ok': False, 'error': 'subject is required'})
-                    run_s1 = data.get('run_step1', True)
-                    run_val = data.get('validate', True)
-                    log_event(RUNTIME, 'step0_amend', f"step0_amend_start:{subj}", 'RUNNING', {
-                        'step': 'step0', 'subject': subj, 'run_step1': bool(run_s1),
-                    })
+                if self.path in ('/api/step1/build', '/api/step1/match'):
+                    s1_mode = str(data.get('mode') or 'full').strip().lower()
+                    s1_bid = data.get('book_id')
+                    s1_bids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else None
+                    s1_subject = (
+                        _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                        or _subject_for_book_ids(s1_bids)
+                        or subject_for_book(s1_bid)
+                        or 'economy'
+                    )
+                    if s1_mode == 'delta':
+                        try:
+                            sdir = _subject_work_dir(s1_subject)
+                        except ValueError as e:
+                            return self.output(400, {'error': str(e)})
+                        pstate = read_pipeline_state(sdir)
+                        prev_idx = _read_json_safe(sdir / 'current_index.json', None)
+                        new_idx = build_current_index(sdir)
+                        dirty = compute_dirty_units(sdir, prev_idx, new_idx)
+                        toc_frozen = bool(pstate.get('toc_frozen'))
+                        next_stage = pstate.get('stage', 'STEP0_INDEXED')
+                        if pstate.get('stage_rank', 0) < 1:
+                            next_stage = 'STEP1_MATCHED'
+                        pstate = update_pipeline_state(sdir, {
+                            'stage': next_stage,
+                            'toc_frozen': toc_frozen,
+                            'last_delta_match_at': now(),
+                            'dirty_units_count': dirty.get('dirty_count', 0),
+                        })
+                        log_event(RUNTIME, 'step1_build', f'step1_delta_match:{sdir.name}', 'PASS', {
+                            'step': 'step1', 'mode': 'delta', 'subject': sdir.name,
+                            'toc_frozen': toc_frozen, 'dirty_count': dirty.get('dirty_count', 0),
+                        })
+                        return self.output(200, {
+                            'ok': True,
+                            'mode': 'delta',
+                            'subject': sdir.name,
+                            'toc_frozen': toc_frozen,
+                            'owner_gate_auto_accepted': False,
+                            'dirty_units': dirty,
+                            'current_index_count': new_idx.get('count', 0),
+                            'pipeline_state': pstate,
+                        })
                     try:
-                        report = _run_step0_amend_subject(subj, run_step1=bool(run_s1), validate=bool(run_val))
-                        log_event(RUNTIME, 'step0_amend', f"step0_amend_done:{subj}", 'PASS', {
-                            'step': 'step0', 'subject': subj,
-                            'added': len((report.get('step0') or {}).get('added') or []),
-                            'updated': len((report.get('step0') or {}).get('updated') or []),
-                            'unchanged': len((report.get('step0') or {}).get('unchanged') or []),
+                        sdir = _subject_work_dir(s1_subject)
+                        pstate = read_pipeline_state(sdir)
+                    except Exception:
+                        pstate = {}
+                    if pstate.get('toc_frozen') is True and not bool(data.get('force_unfreeze', False)):
+                        return self.output(409, {
+                            'ok': False,
+                            'error': 'TOC is locked/frozen for this subject. Run mode="delta" to incorporate new material without breaking locked nodes, or pass force_unfreeze=true.',
+                            'toc_frozen': True,
+                            'subject': s1_subject,
                         })
-                        return self.output(200, report)
-                    except Exception as e:
-                        log_event(RUNTIME, 'step0_amend', f"step0_amend_fail:{subj}", 'FAIL', {
-                            'step': 'step0', 'subject': subj, 'reason': str(e),
-                        })
-                        return self.output(500, {'ok': False, 'error': str(e)})
-                if self.path in ('/api/step1/independent-research', '/api/step1/research'):
-                    subj = _subject_from_body_or_query(data, getattr(self, '_query', '')) or 'modern-history'
-                    max_topics = int(data.get('max_topics') or 6)
-                    preferred_model = data.get('model')
-                    log_event(RUNTIME, 'step1_research', f"step1_independent_research_start:{subj}", 'RUNNING', {
-                        'step': 'step1', 'subject': subj, 'max_topics': max_topics,
-                    })
-                    try:
-                        report = _run_step1_independent_research(subj, store, max_topics=max_topics, preferred_model=preferred_model)
-                        log_event(RUNTIME, 'step1_research', f"step1_independent_research_done:{subj}", 'PASS', {
-                            'step': 'step1', 'subject': subj,
-                            'created_books': len(report.get('created_books') or []),
-                            'coverage_before_pct': report.get('coverage_before_pct'),
-                            'coverage_after_pct': report.get('coverage_after_pct'),
-                        })
-                        return self.output(200, report)
-                    except Exception as e:
-                        log_event(RUNTIME, 'step1_research', f"step1_independent_research_fail:{subj}", 'FAIL', {
-                            'step': 'step1', 'subject': subj, 'reason': str(e),
-                        })
-                        return self.output(500, {'ok': False, 'error': str(e)})
-                if self.path == '/api/step1/build':
                     Step1Service, Step1Busy = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    s1_bid = data.get('book_id')
-                    s1_bids = data.get('book_ids') if isinstance(data.get('book_ids'), list) else None
                     s1_ai = bool(data.get('include_ai', False))
                     s1_model = data.get('model')
                     svc = Step1Service(store, root=_step1_root(_subject_for_book_ids(s1_bids) or subject_for_book(s1_bid)))
@@ -4221,6 +4337,43 @@ def build_handler(store):
                         return self.output(409, {'error': str(e)})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/repair':
+                    repair_fn = _get_step1_repair()
+                    if repair_fn is None:
+                        return self.output(503, {
+                            'ok': False,
+                            'error': 'Step 1 repair tool unavailable',
+                            'owner_gate_status': 'PENDING',
+                            'auto_signed': False,
+                        })
+                    subject_rp = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if not subject_rp:
+                        return self.output(400, {
+                            'ok': False,
+                            'error': 'subject is required',
+                            'owner_gate_status': 'PENDING',
+                            'auto_signed': False,
+                        })
+                    dry_run_rp = bool(data.get('dry_run', False))
+                    try:
+                        res_rp = repair_fn(_step1_root(subject_rp), dry_run=dry_run_rp)
+                    except Exception as e:
+                        return self.output(500, {
+                            'ok': False,
+                            'error': str(e),
+                            'subject': subject_rp,
+                            'owner_gate_status': 'PENDING',
+                            'auto_signed': False,
+                        })
+                    if isinstance(res_rp, dict):
+                        res_rp['owner_gate_status'] = 'PENDING'
+                        res_rp['auto_signed'] = False
+                    log_event(RUNTIME, 'step1_repair', f'step1_repair:{subject_rp}', 'PASS' if (isinstance(res_rp, dict) and res_rp.get('ok')) else 'WARN', {
+                        'step': 'step1', 'subject': subject_rp, 'dry_run': dry_run_rp,
+                        'c1_06_stamped': res_rp.get('c1_06_stamped', 0) if isinstance(res_rp, dict) else 0,
+                        'promoted_quarantined': res_rp.get('promoted_quarantined', 0) if isinstance(res_rp, dict) else 0,
+                    })
+                    return self.output(200, res_rp)
                 if self.path == '/api/step1/toc/merge':
                     # POST /api/step1/toc/merge - merge per-book TOC nodes into a consolidated TOC (never accepts)
                     Step1Service, _ = _get_step1_service()
@@ -4250,6 +4403,9 @@ def build_handler(store):
                         handoff = svc.accept_toc(accepted_by=data.get('accepted_by', 'Owner'),
                                                  consolidated_id=int(consolidated_id) if consolidated_id is not None else None,
                                                  acknowledge_blockers=data.get('acknowledge_blockers') or data.get('acknowledgment'))
+                        acc_subj = _subject_from_body_or_query(data, getattr(self, '_query', '')) or (handoff.get('subject') if isinstance(handoff, dict) else None)
+                        acc_sha = str((handoff or {}).get('toc_sha256') or (handoff or {}).get('sha256') or '') if isinstance(handoff, dict) else ''
+                        _record_step1_acceptance_state(acc_subj, accepted_by=data.get('accepted_by', 'Owner'), accepted_toc_sha256=acc_sha)
                         return self.output(200, {'status': 'accepted', 'acceptance': handoff})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
@@ -4267,6 +4423,8 @@ def build_handler(store):
                             accepted_by=data.get('accepted_by', 'Owner'),
                             acknowledge_blockers=data.get('acknowledge_blockers') or data.get('acknowledgment'),
                         )
+                        acc_sha = str((handoff or {}).get('toc_sha256') or (handoff or {}).get('prepared_toc_sha256') or (handoff or {}).get('sha256') or '') if isinstance(handoff, dict) else ''
+                        _record_step1_acceptance_state(subject, accepted_by=data.get('accepted_by', 'Owner'), accepted_toc_sha256=acc_sha)
                         log_event(RUNTIME, 'step1_build', 'step1_prepared_toc_accepted', 'PASS', {
                             'step': 'step1', 'subject': subject,
                             'consolidated_id': handoff.get('consolidated_id'),
@@ -4318,6 +4476,8 @@ def build_handler(store):
                             manifest_sha256=data['manifest_sha256'],
                             toc_evidence_sha256=data['toc_evidence_sha256'],
                         )
+                        acc_subj = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                        _record_step1_acceptance_state(acc_subj, accepted_by=data['accepted_by'], accepted_toc_sha256=data['toc_sha256'])
                         return self.output(200, {'status': 'accepted', 'consolidated_id': data['consolidated_id']})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
@@ -4327,21 +4487,45 @@ def build_handler(store):
                     Step1Service, _ = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query(data, getattr(self, '_query', ''))))
-                    log_event(RUNTIME, 'step1_validation', 'step1_validate', 'RUNNING', {'step': 'step1'})
+                    subject_val = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    svc = Step1Service(store, root=_step1_root(subject_val))
+                    log_event(RUNTIME, 'step1_validation', 'step1_validate', 'RUNNING', {'step': 'step1', 'subject': subject_val or ''})
                     try:
                         report = svc.validate()
-                        subject_q = (parse_qs(getattr(self, '_query', '') or '').get('subject') or [''])[0].strip()
-                        if subject_q:
-                            report['subject'] = subject_q
+                        if subject_val:
+                            report['subject'] = subject_val
                         save_report(RUNTIME, 'step1', 'validate', report)
+                        if subject_val:
+                            save_report(RUNTIME, 'step1', f'validate_{subject_val}', report)
                         write_step1_pillar(svc, 'validation', report)
                         log_event(RUNTIME, 'step1_validation', 'step1_validate', 'PASS' if report.get('ok') else 'WARN', {
-                            'step': 'step1', 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
+                            'step': 'step1', 'subject': subject_val or '', 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
                         })
                         return self.output(200, report)
                     except Exception as e:
-                        log_event(RUNTIME, 'step1_validation', 'step1_validate', 'FAIL', {'step': 'step1', 'error': str(e)})
+                        log_event(RUNTIME, 'step1_validation', 'step1_validate', 'FAIL', {'step': 'step1', 'subject': subject_val or '', 'error': str(e)})
+                        return self.output(500, {'error': str(e)})
+                if self.path in ('/api/step1/independent-research', '/api/step1/research'):
+                    subject_ir = _subject_from_body_or_query(data, getattr(self, '_query', '')) or 'economy'
+                    log_event(RUNTIME, 'step1_research', 'independent_research', 'RUNNING', {'step': 'step1', 'subject': subject_ir})
+                    try:
+                        from step1.independent_research import run_independent_research
+                        report = run_independent_research(
+                            Path(__file__).resolve().parents[2],
+                            subject_ir,
+                            max_units=int(data.get('max_units') or 10) if isinstance(data, dict) else 10,
+                            run_rebuild=bool(data.get('run_rebuild', True)) if isinstance(data, dict) else True,
+                        )
+                        save_report(RUNTIME, 'step1', 'independent_research', report)
+                        log_event(RUNTIME, 'step1_research', 'independent_research', 'PASS' if report.get('ok') else 'WARN', {
+                            'step': 'step1',
+                            'subject': subject_ir,
+                            'books': len(report.get('researched_books') or []),
+                            'coverage_after_pct': report.get('coverage_after_pct'),
+                        })
+                        return self.output(200, report)
+                    except Exception as e:
+                        log_event(RUNTIME, 'step1_research', 'independent_research', 'FAIL', {'step': 'step1', 'error': str(e)})
                         return self.output(500, {'error': str(e)})
                 if self.path == '/api/step1/test':
                     Step1Service, _ = _get_step1_service()
@@ -4369,7 +4553,30 @@ def build_handler(store):
                         return self.output(503, {'error': 'Step 2 service unavailable'})
                     try:
                         build_id = svc.start_build(data.get('book_id'))
-                        return self.output(202, {'build_id': build_id, 'acceptance': False, 'step3_status': 'HELD'})
+                        s2_subject = _subject_from_body_or_query(data, getattr(self, '_query', '')) or subject_for_book(data.get('book_id')) or 'economy'
+                        sdir = _subject_work_dir(s2_subject)
+                        cur_idx = _read_json_safe(sdir / 'current_index.json', None) or build_current_index(sdir)
+                        dirty = _read_json_safe(sdir / 'dirty_units.json', None) or compute_dirty_units(sdir, cur_idx, cur_idx)
+                        pstate = read_pipeline_state(sdir)
+                        next_stage = pstate.get('stage', 'STEP2_EVIDENCE_BUILT')
+                        if pstate.get('stage_rank', 0) < 3:
+                            next_stage = 'STEP2_EVIDENCE_BUILT'
+                        update_pipeline_state(sdir, {
+                            'stage': next_stage,
+                            'last_step2_refresh_at': now(),
+                            'current_sha256': cur_idx.get('current_sha256'),
+                        })
+                        return self.output(202, {
+                            'build_id': build_id,
+                            'acceptance': False,
+                            'mode': 'incremental_dirty_unit',
+                            'subject': sdir.name,
+                            'dirty_units': dirty,
+                            'current_index_overlay': {
+                                'count': cur_idx.get('count', 0),
+                                'current_sha256': cur_idx.get('current_sha256'),
+                            },
+                        })
                     except GateError as e:
                         return self.output(400, {'error': str(e)})
                     except BusyError:
@@ -4381,14 +4588,27 @@ def build_handler(store):
                     if svc is None:
                         return self.output(503, {'error': 'Step 2 service unavailable'})
                     book_id = data.get('book_id')
+                    subject = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if subject:
+                        gate_ok, gate_err = _check_subject_step1_gate(subject, store)
+                        if not gate_ok:
+                            return self.output(400, {'error': gate_err, 'subject': subject, 'code': 'STEP1_NOT_ACCEPTED'})
+                    register_path = _step2_register_path('subject', subject=subject) if str(book_id) == 'subject' else None
                     try:
-                        if hasattr(store, 'stage_step2_book') and isinstance(book_id, str) and book_id:
+                        if hasattr(store, 'stage_step2_book') and isinstance(book_id, str) and book_id and book_id != 'subject':
                             store.stage_step2_book(book_id)
-                        result = svc.run_build(
+                        result = _invoke_step2_method(
+                            svc.run_build,
                             book_id,
+                            extra_kwargs={'subject': subject, 'register_path': register_path},
                             node_ids=data.get('node_ids') if isinstance(data.get('node_ids'), list) else None,
                             book_ids=data.get('book_ids') if isinstance(data.get('book_ids'), list) else None,
                         )
+                        if isinstance(result, dict):
+                            if subject:
+                                result.setdefault('subject', subject)
+                            if register_path is not None:
+                                result.setdefault('register_path', str(register_path))
                         return self.output(200, result)
                     except GateError as e:
                         return self.output(400, {'error': str(e)})
@@ -4403,14 +4623,22 @@ def build_handler(store):
                     LaneAError, LaneBError = _get_step2_errors()
                     s2_bid = data.get('book_id')
                     s2_lane = data.get('lane')
+                    subject = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if subject:
+                        gate_ok, gate_err = _check_subject_step1_gate(subject, store)
+                        if not gate_ok:
+                            return self.output(400, {'error': gate_err, 'subject': subject, 'code': 'STEP1_NOT_ACCEPTED'})
+                    register_path = _step2_register_path('subject', subject=subject) if str(s2_bid) == 'subject' else None
                     log_event(RUNTIME, 'ai_activity', f'step2_ai_place_start:{s2_bid}', 'RUNNING', {
-                        'step': 'step2', 'book_id': s2_bid, 'lane': s2_lane, 'model': data.get('preferred_model') or 'auto',
+                        'step': 'step2', 'book_id': s2_bid, 'subject': subject or '', 'lane': s2_lane, 'model': data.get('preferred_model') or 'auto',
                     })
                     try:
-                        proposal = svc.run_ai_map(
+                        proposal = _invoke_step2_method(
+                            svc.run_ai_map,
                             s2_bid,
                             s2_lane,
                             data.get('prompt_text') or data.get('prompt') or '',
+                            extra_kwargs={'subject': subject, 'register_path': register_path},
                             node_excerpts=data.get('node_excerpts') if isinstance(data.get('node_excerpts'), list) else [],
                             disclosure_approved=bool(data.get('disclosure_approved')),
                             preferred_model=data.get('preferred_model'),
@@ -4420,15 +4648,20 @@ def build_handler(store):
                             prompt_kind=str(data.get('prompt_kind') or 'step2-placement'),
                             note=str(data.get('note') or ''),
                         )
+                        if isinstance(proposal, dict):
+                            if subject:
+                                proposal.setdefault('subject', subject)
+                            if register_path is not None:
+                                proposal.setdefault('register_path', str(register_path))
                         log_event(RUNTIME, 'ai_activity', f'step2_ai_place_done:{s2_bid}', 'PASS', {
-                            'step': 'step2', 'book_id': s2_bid, 'lane': s2_lane,
+                            'step': 'step2', 'book_id': s2_bid, 'subject': subject or '', 'lane': s2_lane,
                             'provider': proposal.get('provider') if isinstance(proposal, dict) else '',
                             'model': proposal.get('model_used') if isinstance(proposal, dict) else '',
                         })
                         return self.output(200, proposal)
                     except (GateError, LaneAError, LaneBError, ValueError) as e:
                         log_event(RUNTIME, 'ai_activity', f'step2_ai_place_fail:{s2_bid}', 'FAIL', {
-                            'step': 'step2', 'book_id': s2_bid, 'reason': str(e)[:220],
+                            'step': 'step2', 'book_id': s2_bid, 'subject': subject or '', 'reason': str(e)[:220],
                         })
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/step2/apply-ai':
@@ -4438,8 +4671,25 @@ def build_handler(store):
                     proposal_ids = data.get('proposal_ids')
                     if not isinstance(proposal_ids, list):
                         return self.output(400, {'error': 'proposal_ids must be a list'})
+                    s2_bid = data.get('book_id')
+                    subject = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if subject:
+                        gate_ok, gate_err = _check_subject_step1_gate(subject, store)
+                        if not gate_ok:
+                            return self.output(400, {'error': gate_err, 'subject': subject, 'code': 'STEP1_NOT_ACCEPTED'})
+                    register_path = _step2_register_path('subject', subject=subject) if str(s2_bid) == 'subject' else None
                     try:
-                        res = svc.apply_ai_maps(data.get('book_id'), [str(x) for x in proposal_ids])
+                        res = _invoke_step2_method(
+                            svc.apply_ai_maps,
+                            s2_bid,
+                            [str(x) for x in proposal_ids],
+                            extra_kwargs={'subject': subject, 'register_path': register_path},
+                        )
+                        if isinstance(res, dict):
+                            if subject:
+                                res.setdefault('subject', subject)
+                            if register_path is not None:
+                                res.setdefault('register_path', str(register_path))
                         return self.output(200, res)
                     except (GateError, ValueError) as e:
                         return self.output(400, {'error': str(e)})
@@ -4591,13 +4841,21 @@ def build_handler(store):
                     except _subject_runner.SubjectRunnerError as exc:
                         return self.output(409, {'error': str(exc)[:300], 'subject': slug})
                     reports = _run_subject_both(PROJECT, 'step2', slug)
+                    sdir_s2 = _subject_work_dir(slug)
+                    cur_idx_s2 = _read_json_safe(sdir_s2 / 'current_index.json', None) or build_current_index(sdir_s2)
+                    dirty_s2 = _read_json_safe(sdir_s2 / 'dirty_units.json', None) or compute_dirty_units(sdir_s2, cur_idx_s2, cur_idx_s2)
                     return self.output(200, {
                         'ok': True,
                         'subject': slug,
                         'relink': outcome.get('relink'),
                         'register': outcome.get('register'),
                         'acceptance': False,
-                        'step3_status': 'HELD_STEP3',
+                        'mode': 'incremental_dirty_unit',
+                        'dirty_units': dirty_s2,
+                        'current_index_overlay': {
+                            'count': cur_idx_s2.get('count', 0),
+                            'current_sha256': cur_idx_s2.get('current_sha256'),
+                        },
                         'reports': {
                             'validation': reports['validation'].get('status'),
                             'testing': reports['testing'].get('status'),
@@ -4624,7 +4882,8 @@ def build_handler(store):
                     gap_chapter = _gap_register_chapter(our_data, slug)
                     if gap_chapter:
                         chapter_data = list(chapter_data) + [gap_chapter]
-                    out_dir = PROJECT / 'runtime' / 'step3' / 'subjects' / slug / 'chapters'
+                    scoped3 = get_subject_scoped_paths(RUNTIME, slug)
+                    out_dir = scoped3['step3_chapters_dir']
                     out_dir.mkdir(parents=True, exist_ok=True)
                     written = writer_mod.write_chapters(chapter_data, out_dir=str(out_dir), include_ai=False)
                     critique = data.get('critique')
@@ -4678,10 +4937,11 @@ def build_handler(store):
                         slug = _subject_slug(str(data.get('subject') or ''))
                     except Exception:
                         return self.output(400, {'error': 'subject must be a lowercase slug such as economy'})
-                    chapters_dir = PROJECT / 'runtime' / 'step3' / 'subjects' / slug / 'chapters'
+                    scoped4_post = get_subject_scoped_paths(RUNTIME, slug)
+                    chapters_dir = scoped4_post['read_step3_chapters_dir']
                     if not chapters_dir.is_dir():
                         return self.output(400, {'error': 'Run /api/step3/teach for this subject first; no chapters exist.'})
-                    out_path = PROJECT / 'runtime' / 'step4' / 'subjects' / slug / 'book.html'
+                    out_path = scoped4_post['step4_book_html']
                     book_title = str(data.get('book_title') or ('MPPSC ' + slug.replace('-', ' ').title()))[:160]
                     if '\u2014' in book_title or '\u2013' in book_title:
                         return self.output(400, {'error': 'book_title must not contain em-dash or en-dash'})
@@ -4750,7 +5010,7 @@ def build_handler(store):
                     if chapter_data is None and book_id:
                         if not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', str(book_id)):
                             return self.output(400, {'error': 'Invalid book_id'})
-                        our_path = _step2_register_path(str(book_id))
+                        our_path = _step2_register_path(str(book_id), subject=data.get('subject') or data.get('subject_slug'))
                         if not our_path.is_file():
                             return self.output(400, {'error': 'Run Step 2 deterministic build first (our_data.json not found).'})
                         our_data = json.loads(our_path.read_text(encoding='utf-8'))
@@ -5053,7 +5313,7 @@ def build_handler(store):
                     if chapter_data is None and book_id:
                         if not re.fullmatch(r'[A-Za-z0-9._-]{1,120}', str(book_id)):
                             return self.output(400, {'error': 'Invalid book_id'})
-                        our_path = _step2_register_path(str(book_id))
+                        our_path = _step2_register_path(str(book_id), subject=data.get('subject') or data.get('subject_slug'))
                         if not our_path.is_file():
                             return self.output(400, {'error': 'Run Step 2 deterministic build first (our_data.json not found).'})
                         our_data = json.loads(our_path.read_text(encoding='utf-8'))
@@ -5125,10 +5385,26 @@ def build_handler(store):
                     book_title = str(data.get('book_title') or 'MPPSC Book').strip()[:160] or 'MPPSC Book'
                     if '\u2014' in book_title or '\u2013' in book_title:
                         return self.output(400, {'error': 'book_title must not contain em-dash or en-dash'})
+                    subject_s4 = str(data.get('subject') or data.get('subject_slug') or '').strip()
+                    if subject_s4:
+                        try:
+                            scoped_s4 = get_subject_scoped_paths(RUNTIME, subject_s4)
+                        except ValueError as e:
+                            return self.output(400, {'error': str(e)})
+                        in_dir = scoped_s4['read_step3_chapters_dir']
+                        if not in_dir.is_dir():
+                            legacy_in_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                            if legacy_in_dir.is_dir():
+                                in_dir = legacy_in_dir
+                        out_html = scoped_s4['step4_book_html']
+                        out_html.parent.mkdir(parents=True, exist_ok=True)
+                    else:
+                        in_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                        out_html = PROJECT / 'runtime' / 'step4' / 'book.html'
                     try:
                         out_path = assemble_mod.build_book(
-                            input_dir=PROJECT / 'runtime' / 'step3' / 'chapters',
-                            output_path=PROJECT / 'runtime' / 'step4' / 'book.html',
+                            input_dir=in_dir,
+                            output_path=out_html,
                             book_title=book_title,
                             include_samples=bool(data.get('include_samples', False)),
                         )
@@ -5143,15 +5419,82 @@ def build_handler(store):
                                 {'name': 'book_html', 'ok': len(raw) > 0, 'detail': '%d bytes assembled' % len(raw)},
                             ],
                             'counts': {'total': 1, 'passed': 1 if raw else 0, 'failed': 0 if raw else 1},
-                        })
-                        return self.output(200, {
+                        }, None, subject_s4 or None)
+                        resp_payload = {
                             'ok': True,
                             'book_title': book_title,
                             'bytes': len(raw),
                             'sha256': hashlib.sha256(raw).hexdigest(),
-                        })
+                            'output_path': str(out_path),
+                        }
+                        if subject_s4:
+                            resp_payload['subject'] = sanitize_subject_slug(subject_s4)
+                        return self.output(200, resp_payload)
                     except (FileNotFoundError, ValueError) as e:
                         return self.output(400, {'error': str(e)})
+                if self.path == '/api/step4/quality-evaluate':
+                    try:
+                        if str(PROJECT) not in sys.path:
+                            sys.path.insert(0, str(PROJECT))
+                        from step4 import quality_evaluator as step4_quality_evaluator
+                    except ImportError:
+                        return self.output(503, {'ok': False, 'error': 'Step 4 quality evaluator module unavailable'})
+                    gen_fn = getattr(step4_quality_evaluator, 'generate_owner_scorecard', None)
+                    if not callable(gen_fn):
+                        return self.output(503, {'ok': False, 'error': 'Step 4 quality_evaluator.generate_owner_scorecard unavailable'})
+                    subject_qe = str(data.get('subject') or data.get('subject_slug') or '').strip() or None
+                    scoped_qe = None
+                    if subject_qe:
+                        try:
+                            scoped_qe = get_subject_scoped_paths(RUNTIME, subject_qe)
+                        except ValueError as e:
+                            return self.output(400, {'ok': False, 'error': str(e)})
+                    book_html_arg = data.get('book_html_path') or data.get('book_path')
+                    if book_html_arg:
+                        book_html_path = Path(str(book_html_arg))
+                    elif scoped_qe is not None:
+                        book_html_path = scoped_qe['read_step4_book_html']
+                    else:
+                        book_html_path = PROJECT / 'runtime' / 'step4' / 'book.html'
+                    chapters_dir_arg = data.get('chapters_dir') or data.get('input_dir')
+                    if chapters_dir_arg:
+                        chapters_dir = Path(str(chapters_dir_arg))
+                    elif scoped_qe is not None:
+                        chapters_dir = scoped_qe['read_step3_chapters_dir']
+                    else:
+                        chapters_dir = PROJECT / 'runtime' / 'step3' / 'chapters'
+                    try:
+                        import inspect
+                        sig = inspect.signature(gen_fn)
+                        params = sig.parameters
+                        accepts_var_kw = any(param.kind == inspect.Parameter.VAR_KEYWORD for param in params.values())
+                        candidate_kwargs = {
+                            'subject': sanitize_subject_slug(subject_qe) if subject_qe else None,
+                            'runtime_dir': RUNTIME,
+                            'runtime_root': RUNTIME,
+                            'project_dir': PROJECT,
+                            'book_html_path': book_html_path,
+                            'book_path': book_html_path,
+                            'chapters_dir': chapters_dir,
+                            'input_dir': chapters_dir,
+                        }
+                        if isinstance(data.get('options'), dict):
+                            candidate_kwargs.update(data['options'])
+                        if accepts_var_kw:
+                            call_kwargs = {k: v for k, v in candidate_kwargs.items() if v is not None}
+                        else:
+                            call_kwargs = {k: v for k, v in candidate_kwargs.items() if k in params and v is not None}
+                        scorecard = gen_fn(**call_kwargs)
+                    except (FileNotFoundError, ValueError, TypeError) as e:
+                        return self.output(400, {'ok': False, 'error': str(e)})
+                    except Exception as e:
+                        return self.output(500, {'ok': False, 'error': str(e)})
+                    return self.output(200, {
+                        'ok': True,
+                        'subject': sanitize_subject_slug(subject_qe) if subject_qe else None,
+                        'scorecard': scorecard,
+                        'auto_signed': False,
+                    })
                 if self.path == '/api/step4/pdf-proof':
                     _, pdf_mod = _get_step4_modules()
                     if pdf_mod is None:
@@ -5407,6 +5750,34 @@ def build_handler(store):
                     atomic_json(PROJECT / gate.MANIFEST_REL, manifest)
                     return self.output(200, gate.evaluate(PROJECT))
                 if self.path == '/api/step5/sign-off':
+                    if data.get('chapter_id'):
+                        subject_s5 = _subject_from_body_or_query(data, getattr(self, '_query', '')) or 'economy'
+                        try:
+                            scoped5_post = get_subject_scoped_paths(RUNTIME, subject_s5)
+                        except ValueError as e:
+                            return self.output(400, {'error': str(e)})
+                        cid = str(data.get('chapter_id') or '').strip()
+                        csha = str(data.get('chapter_sha256') or '').strip()
+                        cstatus = str(data.get('status') or 'PENDING_RE_SIGNOFF').strip().upper()
+                        signed_by = str(data.get('signed_by') or '').strip() or None
+                        if cstatus == 'SIGNED' and not signed_by:
+                            return self.output(400, {'error': 'signed_by is required for explicit owner chapter sign-off'})
+                        try:
+                            manifest = update_chapter_signoff(
+                                scoped5_post['step5_owner_signoff'],
+                                cid,
+                                csha,
+                                cstatus,
+                                signed_by=signed_by,
+                            )
+                        except ValueError as e:
+                            return self.output(400, {'error': str(e)})
+                        return self.output(200, {
+                            'ok': True,
+                            'subject': scoped5_post['subject'],
+                            'signoff_path': str(scoped5_post['step5_owner_signoff']),
+                            'manifest': manifest,
+                        })
                     gate = _get_step5_module()
                     if gate is None:
                         return self.output(503, {'error': 'Step 5 acceptance gate unavailable'})

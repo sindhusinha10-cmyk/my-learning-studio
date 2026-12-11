@@ -298,6 +298,7 @@ export default function Step1View() {
   const selectedSubject = ctx?.selectedSubject || null;
 
   const [data, setData] = useState(null);
+  const state = data;
   const [acceptance, setAcceptance] = useState(null);
   const [prepared, setPrepared] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -327,6 +328,12 @@ export default function Step1View() {
   };
   const [researching, setResearching] = useState(false);
   const [amending, setAmending] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(null);
+  const [dirtyUnitsInfo, setDirtyUnitsInfo] = useState(null);
+  const [pipelineStateInfo, setPipelineStateInfo] = useState(null);
+  const [linkedMaterials, setLinkedMaterials] = useState(null);
+  const [deltaRunning, setDeltaRunning] = useState(false);
+  const [repairing, setRepairing] = useState(false);
   const [validating, setValidating] = useState(false);
   const [testingStep1, setTestingStep1] = useState(false);
   const [nodeSearch, setNodeSearch] = useState('');
@@ -347,16 +354,25 @@ export default function Step1View() {
     setLoading(true);
     try {
       const subjectParam = selectedSubject ? `?subject=${selectedSubject}` : '';
-      const [st, acc, prep] = await Promise.all([
+      const [st, acc, prep, curIdxRes, dirtyRes, linkedRes] = await Promise.all([
         api.get(`/api/step1/state${subjectParam}`),
         api.get(`/api/step1/acceptance-status${subjectParam}`).catch(() => null),
         selectedSubject
           ? api.get(`/api/step1/prepared-toc${subjectParam}`).catch(() => null)
           : Promise.resolve(null),
+        api.get(`/api/step0/current-index${subjectParam}`).catch(() => null),
+        api.get(`/api/step1/dirty-units${subjectParam}`).catch(() => null),
+        selectedSubject
+          ? api.get(`/api/step0/linked-materials?subject=${encodeURIComponent(selectedSubject)}`).catch(() => null)
+          : Promise.resolve(null),
       ]);
       setData(st);
       setAcceptance(acc);
       setPrepared(prep);
+      setCurrentIndex(curIdxRes?.current_index || null);
+      setDirtyUnitsInfo(dirtyRes?.dirty_units || null);
+      setPipelineStateInfo(dirtyRes?.pipeline_state || null);
+      setLinkedMaterials(linkedRes || null);
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
@@ -668,6 +684,66 @@ export default function Step1View() {
     }
   };
 
+  const runDeltaMatch = async () => {
+    if (!selectedSubject) {
+      setBanner({
+        type: 'warn',
+        text: 'Select a subject first before running Delta Match / Independent Research.',
+      });
+      return;
+    }
+    setDeltaRunning(true);
+    setBanner(null);
+    try {
+      const targetSubj = selectedSubject;
+      const res = await api.post('/api/step1/build', {
+        mode: 'delta',
+        subject: targetSubj,
+      });
+      if (res?.dirty_units) setDirtyUnitsInfo(res.dirty_units);
+      if (res?.pipeline_state) setPipelineStateInfo(res.pipeline_state);
+      const dirtyCount = res?.dirty_units?.dirty_count ?? 0;
+      const frozenLabel = res?.toc_frozen ? 'Frozen TOC preserved' : 'TOC stays manual (Owner Gate untouched)';
+      setBanner({
+        type: 'ok',
+        text: `Delta match completed (${dirtyCount} dirty unit(s)). ${frozenLabel}.`,
+      });
+      await load();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setDeltaRunning(false);
+    }
+  };
+
+  const runRepairToc = async () => {
+    if (!selectedSubject) {
+      setBanner({
+        type: 'warn',
+        text: 'Select a subject first before running Repair TOC (C1-06).',
+      });
+      return;
+    }
+    setRepairing(true);
+    setBanner(null);
+    try {
+      const res = await api.post('/api/step1/repair', {
+        subject: selectedSubject,
+      });
+      const stamped = res?.c1_06_stamped ?? 0;
+      const quarantined = res?.promoted_quarantined ?? 0;
+      setBanner({
+        type: res?.ok === false ? 'warn' : 'ok',
+        text: `Repair TOC (C1-06) completed for ${selectedSubject}: ${stamped} c1_06_stamped, ${quarantined} promoted_quarantined. Owner Accept TOC stays manual (PENDING).`,
+      });
+      await load();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setRepairing(false);
+    }
+  };
+
   const merge = async () => {
     setLoading(true);
     setBanner(null);
@@ -683,6 +759,13 @@ export default function Step1View() {
   };
 
   const runResearch = async () => {
+    if (!selectedSubject) {
+      setBanner({
+        type: 'warn',
+        text: 'Select a subject first before running Delta Match / Independent Research.',
+      });
+      return;
+    }
     setResearching(true);
     setBanner(null);
     if (ctx?.setAiStatus) {
@@ -961,6 +1044,95 @@ export default function Step1View() {
           <button type="button" className="btn" onClick={() => setShowOptions(!showOptions)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
             <ChevronDown size={14} /> Options
           </button>
+        </div>
+        <div
+          style={{
+            display: 'flex',
+            gap: 10,
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            marginTop: 10,
+            padding: '8px 12px',
+            background: 'var(--surface-2)',
+            border: '1px solid var(--border)',
+            borderRadius: 8,
+            fontSize: 12,
+          }}
+        >
+          <span className="badge" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <FileText size={12} /> Current Affairs Index: {currentIndex?.count ?? 0}
+          </span>
+          <span
+            className={`badge ${(dirtyUnitsInfo?.dirty_count ?? 0) > 0 ? 'badge-warn' : 'badge-ok'}`}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+          >
+            <Layers size={12} /> Dirty Units: {dirtyUnitsInfo?.dirty_count ?? 0}
+          </span>
+          {linkedMaterials && (() => {
+            const lm = linkedMaterials;
+            const rawItems = Array.isArray(lm.items) ? lm.items : (Array.isArray(lm.materials) ? lm.materials : null);
+            const booksCount = Array.isArray(lm.books)
+              ? lm.books.length
+              : Array.isArray(lm.newly_linked_books)
+                ? lm.newly_linked_books.length
+                : typeof lm.books_count === 'number'
+                  ? lm.books_count
+                  : rawItems
+                    ? rawItems.filter((it) => String(it?.kind || it?.type || it?.material_type || '').toLowerCase() === 'book').length
+                    : 0;
+            const notesCount = Array.isArray(lm.notes)
+              ? lm.notes.length
+              : Array.isArray(lm.newly_linked_notes)
+                ? lm.newly_linked_notes.length
+                : typeof lm.notes_count === 'number'
+                  ? lm.notes_count
+                  : rawItems
+                    ? rawItems.filter((it) => String(it?.kind || it?.type || it?.material_type || '').toLowerCase() === 'note').length
+                    : 0;
+            const totalCount = typeof lm.count === 'number'
+              ? lm.count
+              : typeof lm.linked_count === 'number'
+                ? lm.linked_count
+                : (rawItems ? rawItems.length : booksCount + notesCount);
+            const label = (booksCount > 0 || notesCount > 0 || !rawItems)
+              ? `Step 0 Linked: ${booksCount} book(s), ${notesCount} note(s)`
+              : `Step 0 Linked: ${totalCount} item(s)`;
+            return (
+              <span
+                className={`badge ${totalCount > 0 ? 'badge-ok' : ''}`}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                title="Read-only Step 0 newly linked books and notes"
+              >
+                <BookOpen size={12} /> {label}
+              </span>
+            );
+          })()}
+          {pipelineStateInfo?.stage && (
+            <span className="muted" style={{ fontSize: 11 }}>
+              Stage: {pipelineStateInfo.stage}{pipelineStateInfo.toc_frozen ? ' (TOC Frozen)' : ''}
+            </span>
+          )}
+          <div style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap', marginLeft: 'auto' }}>
+            <button
+              type="button"
+              className="btn"
+              onClick={runRepairToc}
+              disabled={repairing || loading}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12 }}
+              title="Run deterministic C1-06 TOC repair without auto-accepting Owner gate"
+            >
+              <ShieldCheck size={13} /> {repairing ? 'Repairing TOC...' : 'Repair TOC (C1-06)'}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={runDeltaMatch}
+              disabled={deltaRunning || loading}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12 }}
+            >
+              <RefreshCw size={13} /> {deltaRunning ? 'Running Delta Match...' : 'Run Delta Match (Keep Frozen TOC)'}
+            </button>
+          </div>
         </div>
         {showOptions && (
           <div className="card" style={{ padding: 12, marginTop: 12, background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8 }}>

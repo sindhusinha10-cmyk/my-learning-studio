@@ -36,6 +36,7 @@ _STAGE_ALIASES: Dict[str, int] = {
     'STEP1_MATCHED': 1,
     'STEP1_DELTA_MATCHED': 1,
     'STEP1_TOC_FROZEN': 2,
+    'STEP1_ACCEPTED': 2,
     'STEP2': 3,
     'STEP2_EVIDENCE_BUILT': 3,
     'STEP3': 4,
