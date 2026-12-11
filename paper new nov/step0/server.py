@@ -5167,9 +5167,20 @@ def build_handler(store):
                     selected_ids = data.get('selected_ids')
                     comment = data.get('comment', '')
                     mode = data.get('mode', 'pick')
+                    proposal_id = data.get('proposal_id')
+                    edited_spec = data.get('edited_spec')
+                    reideate_prompt = data.get('reideate_prompt')
+                    tier = data.get('tier')
                     try:
                         decision = step4_visual_options.select_visual_options(
-                            str(topic_id), selected_ids, str(comment or ''), mode=str(mode or 'pick')
+                            str(topic_id),
+                            selected_ids,
+                            str(comment or ''),
+                            mode=str(mode or 'pick'),
+                            proposal_id=proposal_id,
+                            edited_spec=edited_spec if isinstance(edited_spec, dict) else None,
+                            reideate_prompt=str(reideate_prompt or '') if reideate_prompt is not None else None,
+                            tier=str(tier or '') if tier is not None else None,
                         )
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})

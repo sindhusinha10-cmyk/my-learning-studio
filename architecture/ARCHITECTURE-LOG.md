@@ -547,3 +547,52 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - `tools/nodash.py` exit `0` across all 13 new/modified files (zero `U+2013`/`U+2014` dashes).
   - Owner gates untouched: `Step 1 accept_toc` and `Step 5 sign-off` remain `PENDING`.
 - **Next:** Single-batch Drive upload upon Owner confirmation, followed by full Step 0-5 Port `8089` integration test after team sync of `pipeline_state.py`, `server.py`, and `Step1View.jsx`.
+
+## 2026-12-11T12:15:00Z | aniket
+
+- **User Request / Amendment:**
+  Complete `economy` gap audit, create authoritative sourced `.md` books for all 10 Madhya Pradesh economy `GAP` units (`t-22-s1`..`t-22-s5`, `t-23-s1`..`t-23-s5`), and wire `POST /api/step1/independent-research` end-to-end across `server.py` and `Step1View.jsx`.
+- **What Changed & Why:**
+  - Created 10 sourced MP economy books (`mp_econ_t22_s1_land_use_cropping` .. `mp_econ_t23_s5_power_discoms`) under `work/subjects/economy/books/` (each with `book.md` using `#`/`##` headings and `<!-- page: N -->` markers, non-empty `pages.json`, and `step0_meta.json` with exact `source_sha256` and official URLs).
+  - Added `paper new nov/step1/independent_research.py` and wired `POST /api/step1/independent-research` (plus `/api/step1/research`) in `paper new nov/step0/server.py` (preserving Port `8089`).
+  - Updated `paper new nov/frontend/src/views/Step1View.jsx` to call `POST /api/step1/independent-research` and display researched `.md` books, source URLs, and coverage before/after percentages.
+  - Updated `paper new nov/step1/canonical_topics.economy.json` with exact MP unit aliases for `t-22` and `t-23`, and logged `B-013` as `FIXED` in `paper new nov/testing/reports/BUGS-AND-FIXES.md`.
+- **Delivered:**
+  - `independent_research.py`, `server.py`, `Step1View.jsx`, `canonical_topics.economy.json`, `BUGS-AND-FIXES.md`, `ARCHITECTURE-LOG.md`, `work/status/aniket.md`, plus 10 MP economy books (`30` files).
+  - Verification: `0` U+2013/U+2014 dashes across all files; `py_compile` clean; isolated `run_independent_research()` test passed (`10` books verified).
+  - Owner gates untouched: `Step 1 accept_toc` and `Step 5 sign-off` remain `PENDING`.
+
+## 2026-12-11T13:15:00Z | architecture-decision
+
+- **User Request / Amendment:**
+  Record the Monotonic Forward-Only Hybrid Pipeline Contract (Option 3 + Faults 1-6) and the Unbounded AI Visual & Storytelling Autonomy Principle in `ARCHITECTURE-LOG.md` locally (staged for review alongside Drive Folder Auditor findings prior to Drive upload).
+- **Architectural Decision 1: Monotonic Forward-Only Hybrid Pipeline Contract (Option 3 + Faults 1-6):**
+  - **Step 0 (Shared Indexing):** Maintain a shared `current_index.json` for `work/subjects/<subject>/current/` alongside `book_md_index.json` for `books/`.
+  - **Step 1 (Frozen TOC & Delta Matching):** Freeze the approved TOC after manual Owner Gate `accept_toc`; run `--mode delta` to match only hash-changed books; emit `dirty_units.json`; maintain a unified acceptance ledger.
+  - **Step 2 (Incremental Dirty-Unit Evidence Refresh):** Perform incremental dirty-unit evidence refresh merging static books with the `current_index.json` overlay without putting Step 3 globally into `HELD`.
+  - **Step 3 & Step 4 (Subject-Scoped Paths & Non-Destructive Refresh):** Enforce subject-scoped paths (`runtime/step3/<subject>/chapters/` and `runtime/step4/<subject>/book.html`), track per-chapter `evidence_sha256` and `current_sha256`, and surface UI `'Update Available'` badges without overwriting approved chapters until an explicit user refresh is triggered.
+  - **Step 5 (Subject-Scoped Per-Chapter Owner Sign-Off):** Maintain a subject-scoped per-chapter owner sign-off manifest (`owner_signoff.<subject>.json`) so untouched chapters remain `SIGNED` (monotonic forward-only) while only regenerated chapters queue as `PENDING_RE_SIGNOFF`.
+  - **Common CLI + Webapp Pipeline:** Enforce a single shared Python service contract reading and writing `work/subjects/<subject>/pipeline-state.json`, with zero backward transitions unless explicitly triggered by a user rollback command.
+- **Architectural Decision 2: Unbounded AI Visual & Storytelling Autonomy Principle:**
+  - Across Step 2, Step 3 (`storytelling_teaching_style`), and Step 4 (`visual-options` / `image-prompts`), do NOT restrict the AI to a closed list of rigid templates.
+  - Require an open-ended `'Visual Opportunity Discovery'` pass in which the AI proactively proposes the highest-clarity visual representation for each concept (for example: chronological district-evolution progression maps such as MP 1956 -> 55 districts, thematic cartograms, process flows, comparative infographics, and animated/multi-frame timelines), while strictly enforcing factual/citation grounding and zero U+2013/U+2014 dashes.
+- **Governance & Guardrails:**
+  - Strict zero U+2013 (en-dash) and zero U+2014 (em-dash) policy across all pipeline artifacts and logs.
+  - Owner gates (`Step 1 accept_toc` and `Step 5 sign-off`) are never auto-accepted and remain strictly manual (`PENDING`).
+  - Local amendment only; Google Drive upload held pending review with Drive Folder Auditor findings.
+
+## 2026-12-11T14:20:00Z | aniket (unified merge & Drive deduplication)
+
+- **User Request / Amendment:**
+  Audit all parallel agent deliverables across Google Drive (Aniket, Mak Neon, Claude, Kilo, Antigravity), resolve duplicate file collisions before Drive-to-GitHub sync, and ensure zero regressions across Step 0-5.
+- **What Changed & Why:**
+  - Merged Mak Neon's Step 4 visual curation parameters (`proposal_id`, `edited_spec`, `reideate_prompt`, `tier` on `POST /api/step4/select-visuals`) into Aniket's monotonic forward-only `paper new nov/step0/server.py` (preserving Port `8089`, `/api/step1/independent-research`, `pipeline_state.py` integration, and manual Owner gates).
+  - Merged Mak Neon's and Aniket's `architecture/ARCHITECTURE-LOG.md` entries into one single canonical log file.
+  - Archived duplicate/superseded Drive copies (`server.py`, `server (1).py`, `ARCHITECTURE-LOG.md`, `ARCHITECTURE-LOG (1).md`) into `mppsc/_gemini_backup/can be delete/`.
+- **Delivered:**
+  - Unified `paper new nov/step0/server.py` (`py_compile` clean, `0` forbidden dashes)
+  - Unified `architecture/ARCHITECTURE-LOG.md` (`0` forbidden dashes)
+  - All 25 comprehensive Economy Current Affairs files (`work/subjects/economy/current/ca_01`..`ca_25`, `46,982` words, `0` forbidden dashes) + `work/subjects/economy/current_index.json` + `paper new nov/step0/pipeline_state.py` + `paper new nov/frontend/src/views/Step1View.jsx` live in Google Drive.
+- **Owner Gates:**
+  - `Step 1 accept_toc`: `PENDING`
+  - `Step 5 sign-off`: `PENDING`
