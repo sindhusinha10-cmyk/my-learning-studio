@@ -504,7 +504,7 @@ export function WorkspaceSources() {
                 {files.map((f, index) => {
                   const stagger = fileStagger[index];
                   return (
-                    <tr key={f.id} style={stagger?.style} className={stagger?.className}>
+                    <tr key={f.id} style={stagger?.style} className="stagger-item">
                       <td className="py-2 pr-3 font-mono font-medium text-[var(--text)]">
                         {f.name}
                       </td>
@@ -932,7 +932,7 @@ export function WorkspaceClaimsPilot() {
                     type="button"
                     onClick={() => assignOrphan(o.id)}
                     className={`btn text-[11px] transition-colors duration-200 ${
-                      o.status === 'assigned' ? 'btn-ok' : 'btn-primary'
+                      o.status === 'assigned' ? 'btn-success' : 'btn-primary'
                     }`}
                   >
                     {o.status === 'assigned' ? 'Assigned' : `Bind to ${o.suggestedChapter}`}
@@ -1226,7 +1226,7 @@ export function WorkspaceEditorialVisual({
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`badge transition-colors duration-200 ${statusFilter === st ? 'badge-primary' : ''}`}
+              className={`badge transition-colors duration-200 ${statusFilter === st ? 'badge-accent' : ''}`}
             >
               {st}
             </button>
@@ -1238,7 +1238,7 @@ export function WorkspaceEditorialVisual({
             const isActive = ch.id === activeChapter?.id;
             const stagger = chapterStagger[idx];
             return (
-              <li key={ch.id} style={stagger?.style} className={stagger?.className}>
+              <li key={ch.id} style={stagger?.style} className="stagger-item">
                 <button
                   type="button"
                   onClick={() => onSelectIndex && onSelectIndex(idx)}
@@ -1798,7 +1798,7 @@ export function WorkspaceRelease({
                   {MANIFEST_ITEMS.map((item, index) => {
                     const stagger = manifestStagger[index];
                     return (
-                      <tr key={item.file} style={stagger?.style} className={stagger?.className}>
+                      <tr key={item.file} style={stagger?.style} className="stagger-item">
                         <td className="py-1.5 pr-3 font-semibold text-[var(--text)]">
                           {item.file}
                         </td>
