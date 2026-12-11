@@ -40,6 +40,7 @@ export default function LineageView() {
   const [loading, setLoading] = useState(false);
   const [banner, setBanner] = useState(null);
   const [search, setSearch] = useState('');
+  const [subjectFilter, setSubjectFilter] = useState('all');
 
   useEffect(() => {
     let mounted = true;
@@ -73,7 +74,7 @@ export default function LineageView() {
       }
     })();
     return () => { mounted = false; };
-  }, [refresh, selectedBookId]);
+  }, [refresh]);
 
   useEffect(() => {
     if (!selectedBookId) { setBookDetail(null); return; }
@@ -81,15 +82,26 @@ export default function LineageView() {
     setBookDetail(book);
   }, [selectedBookId, books]);
 
+  const subjects = useMemo(() => {
+    const s = new Set();
+    for (const b of books) {
+      const subj = b.subject || subjectFromPath(b.relative_path || b.path || b.id);
+      if (subj) s.add(subj);
+    }
+    return Array.from(s).sort();
+  }, [books]);
+
   const filtered = useMemo(() => {
     const q = String(search || '').toLowerCase();
     return books.filter((b) => {
+      const subj = b.subject || subjectFromPath(b.relative_path || b.path || b.id) || '';
+      if (subjectFilter !== 'all' && subj !== subjectFilter) return false;
       const haystack = [
-        b.id, b.title, b.relative_path, b.path, b.subject,
+        b.id, b.title, b.relative_path, b.path, subj,
       ].filter(Boolean).join(' | ').toLowerCase();
       return !q || haystack.includes(q);
     });
-  }, [books, search]);
+  }, [books, search, subjectFilter]);
 
   const lineage = useMemo(() => {
     if (!bookDetail) return null;
@@ -121,8 +133,8 @@ export default function LineageView() {
           short: STAGE_SHORT.b,
           color: STAGE_COLORS.b,
           available: Boolean(bookDetail.toc || bookDetail.skeleton || latest.toc_json || latest.skeleton_json),
-          artifact: bookDetail.toc || bookDetail.skeleton || 'Not arranged yet',
-          detail: bookDetail.toc || bookDetail.skeleton ? 'TOC / skeleton present at step 1-2.' : 'Awaiting Step 1-2 arrangement.',
+          artifact: bookDetail.toc || bookDetail.skeleton || latest.toc_json || latest.skeleton_json || 'Not arranged yet',
+          detail: (bookDetail.toc || bookDetail.skeleton || latest.toc_json || latest.skeleton_json) ? 'TOC / skeleton present at step 1-2.' : 'Awaiting Step 1-2 arrangement.',
           icon: Layers,
         },
         c: {
@@ -130,8 +142,8 @@ export default function LineageView() {
           short: STAGE_SHORT.c,
           color: STAGE_COLORS.c,
           available: Boolean(bookDetail.chapter || bookDetail.chapters || latest.written),
-          artifact: bookDetail.chapter || bookDetail.chapters || 'Not written yet',
-          detail: bookDetail.chapter || bookDetail.chapters ? 'Teacher prose present at step 3.' : 'Awaiting Step 3 writing.',
+          artifact: bookDetail.chapter || bookDetail.chapters || (latest.written ? String(latest.written) : 'Not written yet'),
+          detail: (bookDetail.chapter || bookDetail.chapters || latest.written) ? 'Teacher prose present at step 3.' : 'Awaiting Step 3 writing.',
           icon: PenTool,
         },
         d: {
@@ -139,8 +151,8 @@ export default function LineageView() {
           short: STAGE_SHORT.d,
           color: STAGE_COLORS.d,
           available: Boolean(bookDetail.svg || bookDetail.assembly || bookDetail.book_html || latest.assembled),
-          artifact: bookDetail.svg || bookDetail.assembly || bookDetail.book_html || 'Not implemented yet',
-          detail: bookDetail.svg || bookDetail.assembly || bookDetail.book_html ? 'Visual / assembled output at step 4.' : 'Awaiting Step 4 implementation.',
+          artifact: bookDetail.svg || bookDetail.assembly || bookDetail.book_html || (latest.assembled ? String(latest.assembled) : 'Not implemented yet'),
+          detail: (bookDetail.svg || bookDetail.assembly || bookDetail.book_html || latest.assembled) ? 'Visual / assembled output at step 4.' : 'Awaiting Step 4 implementation.',
           icon: ImageIcon,
         },
         e: {
@@ -148,8 +160,8 @@ export default function LineageView() {
           short: STAGE_SHORT.e,
           color: STAGE_COLORS.e,
           available: Boolean(bookDetail.validation || bookDetail.testing || latest.validated || latest.tested),
-          artifact: bookDetail.validation || bookDetail.testing || 'Not validated yet',
-          detail: bookDetail.validation || bookDetail.testing ? 'Validation / testing reports present at step 5.' : 'Awaiting Step 5 release gate.',
+          artifact: bookDetail.validation || bookDetail.testing || latest.validated || latest.tested || 'Not validated yet',
+          detail: (bookDetail.validation || bookDetail.testing || latest.validated || latest.tested) ? 'Validation / testing reports present at step 5.' : 'Awaiting Step 5 release gate.',
           icon: ShieldCheck,
         },
       },
@@ -159,7 +171,7 @@ export default function LineageView() {
   const handleRefresh = async () => {
     setLoading(true);
     try {
-      await refresh();
+      if (typeof refresh === 'function') await refresh();
       setBanner(null);
     } catch (e) {
       setBanner({ type: 'error', text: 'Refresh failed: ' + (e && e.message ? e.message : String(e)) });
@@ -207,9 +219,22 @@ export default function LineageView() {
 
       <div className="flex flex-col lg:flex-row gap-4">
         {/* LEFT: source block selector */}
-        <div className="flex-1 min-w-[260]">
+        <div className="flex-1 min-w-[260px]">
           <div className="card p-3 space-y-3">
-            <label className="text-xs font-semibold text-ink-700 uppercase tracking-wider">Source block</label>
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs font-semibold text-ink-700 uppercase tracking-wider">Source block</label>
+              <select
+                value={subjectFilter}
+                onChange={(e) => setSubjectFilter(e.target.value)}
+                aria-label="Filter by subject"
+                className="text-xs rounded border border-parchment-300 bg-white px-2 py-1 text-ink-700"
+              >
+                <option value="all">All subjects</option>
+                {subjects.map((subj) => (
+                  <option key={subj} value={subj}>{subjectLabel(subj) || subj}</option>
+                ))}
+              </select>
+            </div>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink-400" />
               <input
@@ -307,10 +332,11 @@ export default function LineageView() {
                           type="button"
                           disabled={!st.available}
                           onClick={() => {
-                            if (st.artifact && st.artifact.startsWith('http')) {
-                              window.open(st.artifact, '_blank');
-                            } else if (st.available && st.artifact && st.artifact !== 'Not extracted yet' && st.artifact !== 'Not arranged yet' && st.artifact !== 'Not written yet' && st.artifact !== 'Not implemented yet' && st.artifact !== 'Not validated yet') {
-                              setBanner({ type: 'ok', text: st.label + ': ' + st.artifact });
+                            const art = typeof st.artifact === 'string' ? st.artifact : JSON.stringify(st.artifact || '');
+                            if (art.startsWith('http')) {
+                              window.open(art, '_blank');
+                            } else if (st.available && art && art !== 'Not extracted yet' && art !== 'Not arranged yet' && art !== 'Not written yet' && art !== 'Not implemented yet' && art !== 'Not validated yet') {
+                              setBanner({ type: 'info', text: st.label + ': ' + art });
                             }
                           }}
                           className={`w-full text-xs px-2 py-1.5 rounded border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${st.available

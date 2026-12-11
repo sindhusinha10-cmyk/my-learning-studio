@@ -1,0 +1,360 @@
+{
+  "schema_version": "step1.canonical_topics.v1",
+  "subject": "economy",
+  "status": "DRAFT_ORGANIZATIONAL_SCAFFOLD_PENDING_OWNER_CONFIRMATION",
+  "note": "Topic labels for this subject, copied from step1/syllabus/economy.json. They are design text for the skeleton spine and are not source evidence. No Owner gate is accepted by this file.",
+  "topics": [
+    {
+      "title": "National Income Accounting",
+      "part": "Foundations, Development Strategy and Current Affairs",
+      "id": "topic-national-income-accounting",
+      "aliases": [
+        "GDP",
+        "GNP",
+        "National Income",
+        "CSO",
+        "NSO"
+      ],
+      "keywords": [
+        "gdp",
+        "national income",
+        "gross domestic product"
+      ]
+    },
+    {
+      "title": "Poverty, Inequality and Human Development",
+      "part": "Foundations, Development Strategy and Current Affairs",
+      "id": "topic-poverty-inequality-and-human-development",
+      "aliases": [
+        "Poverty Alleviation",
+        "Human Development Index",
+        "HDI",
+        "Multidimensional Poverty",
+        "Gini Coefficient"
+      ],
+      "keywords": [
+        "poverty",
+        "inequality",
+        "human development"
+      ]
+    },
+    {
+      "title": "Planning, Development Strategy and Sustainability",
+      "part": "Foundations, Development Strategy and Current Affairs"
+    },
+    {
+      "title": "Current Economic Affairs",
+      "part": "Foundations, Development Strategy and Current Affairs",
+      "id": "topic-current-economic-affairs",
+      "aliases": [
+        "Union Budget Proposals",
+        "Economic Survey",
+        "Tax Reform",
+        "Labour Rules",
+        "Banking Reforms",
+        "India Foreign Trade"
+      ],
+      "keywords": [
+        "union budget",
+        "economic survey",
+        "current economic"
+      ]
+    },
+    {
+      "title": "Population and Demography",
+      "part": "Population, Labour and Employment",
+      "id": "topic-population-and-demography",
+      "aliases": [
+        "Fertility Rate",
+        "Mortality Rate",
+        "Migration",
+        "Census of India",
+        "Demographic Dividend",
+        "Population Growth"
+      ],
+      "keywords": [
+        "population",
+        "demography",
+        "census",
+        "fertility"
+      ]
+    },
+    {
+      "title": "Labour Force, Employment and Unemployment",
+      "part": "Population, Labour and Employment"
+    },
+    {
+      "title": "Wages, Labour Legislation and Social Security",
+      "part": "Population, Labour and Employment",
+      "id": "topic-wages-labour-legislation-and-social-security",
+      "aliases": [
+        "Minimum Wages",
+        "Living Wage",
+        "Trade Unions",
+        "Industrial Disputes",
+        "Labour Codes",
+        "Social Security",
+        "Pension Scheme",
+        "Health Cover"
+      ],
+      "keywords": [
+        "wage",
+        "labour code",
+        "trade union",
+        "social security"
+      ]
+    },
+    {
+      "title": "Land Reforms and Agricultural Structure",
+      "part": "Agriculture and the Rural Economy"
+    },
+    {
+      "title": "Cropping Patterns, Irrigation and the Green Revolution",
+      "part": "Agriculture and the Rural Economy",
+      "id": "topic-cropping-patterns-irrigation-and-the-green-revolution",
+      "aliases": [
+        "Kharif",
+        "Rabi",
+        "Zaid",
+        "Cropping Pattern",
+        "Food Grain",
+        "Cash Crop",
+        "Sources of Irrigation",
+        "Surface Irrigation",
+        "Groundwater Irrigation",
+        "Green Revolution"
+      ],
+      "keywords": [
+        "cropping pattern",
+        "irrigation",
+        "green revolution",
+        "kharif",
+        "rabi"
+      ]
+    },
+    {
+      "title": "Farm Credit, Prices and Marketing",
+      "part": "Agriculture and the Rural Economy",
+      "id": "topic-farm-credit-prices-and-marketing",
+      "aliases": [
+        "Rural Credit",
+        "Institutional Credit",
+        "NABARD",
+        "Agricultural Cooperatives",
+        "Minimum Support Price",
+        "MSP",
+        "Agricultural Marketing"
+      ],
+      "keywords": [
+        "rural credit",
+        "nabard",
+        "farm credit",
+        "agricultural marketing"
+      ]
+    },
+    {
+      "title": "Food Security, Animal Husbandry and Fisheries",
+      "part": "Agriculture and the Rural Economy"
+    },
+    {
+      "title": "Industrial Policy, Public Sector and Liberalisation",
+      "part": "Industry, Minerals and Infrastructure"
+    },
+    {
+      "title": "Small Industry, Minerals and Energy",
+      "part": "Industry, Minerals and Infrastructure",
+      "id": "topic-small-industry-minerals-and-energy",
+      "aliases": [
+        "MSME",
+        "Small Scale Industry",
+        "Major Minerals",
+        "Mining Activity",
+        "Mining Regulation",
+        "Mineral Royalty",
+        "Renewable Energy",
+        "Power Sector"
+      ],
+      "keywords": [
+        "msme",
+        "minerals",
+        "mining",
+        "energy"
+      ]
+    },
+    {
+      "title": "Transport, Ports, Digital and Urban Infrastructure",
+      "part": "Industry, Minerals and Infrastructure",
+      "id": "topic-transport-ports-digital-and-urban-infrastructure",
+      "aliases": [
+        "Indian Railways",
+        "Freight Traffic",
+        "Ports and Shipping",
+        "Inland Waterways",
+        "Civil Aviation",
+        "Air Connectivity",
+        "Digital Infrastructure",
+        "Urban Infrastructure"
+      ],
+      "keywords": [
+        "railways",
+        "ports",
+        "waterways",
+        "civil aviation",
+        "infrastructure"
+      ]
+    },
+    {
+      "title": "Money, Inflation and Monetary Policy",
+      "part": "Money, Banking and Financial Markets",
+      "id": "topic-money-inflation-and-monetary-policy",
+      "aliases": [
+        "RBI",
+        "Reserve Bank of India",
+        "CPI",
+        "WPI",
+        "Repo Rate",
+        "Inflation"
+      ],
+      "keywords": [
+        "monetary policy",
+        "inflation",
+        "rbi"
+      ]
+    },
+    {
+      "title": "Banking, Bad Loans and Financial Inclusion",
+      "part": "Money, Banking and Financial Markets",
+      "id": "topic-banking-bad-loans-and-financial-inclusion",
+      "aliases": [
+        "Non-Performing Assets",
+        "NPA",
+        "Commercial Banks",
+        "Jan Dhan",
+        "Scheduled Banks"
+      ],
+      "keywords": [
+        "banking",
+        "npa",
+        "financial inclusion"
+      ]
+    },
+    {
+      "title": "Capital Markets, Insurance and Digital Payments",
+      "part": "Money, Banking and Financial Markets",
+      "id": "topic-capital-markets-insurance-and-digital-payments",
+      "aliases": [
+        "Primary Market",
+        "Secondary Market",
+        "Stock Exchange",
+        "SEBI",
+        "Securities Regulation",
+        "Investor Protection",
+        "IRDAI",
+        "Insurance Regulation",
+        "PFRDA",
+        "Pension Regulation",
+        "UPI",
+        "Digital Payments"
+      ],
+      "keywords": [
+        "capital market",
+        "sebi",
+        "insurance",
+        "pension",
+        "digital payments"
+      ]
+    },
+    {
+      "title": "Government Budget, Deficits and Public Debt",
+      "part": "Public Finance and the External Sector",
+      "id": "topic-government-budget-deficits-and-public-debt",
+      "aliases": [
+        "Union Budget",
+        "Fiscal Deficit",
+        "Revenue Deficit",
+        "FRBM Act",
+        "Fiscal Policy"
+      ],
+      "keywords": [
+        "budget",
+        "fiscal deficit",
+        "public debt"
+      ]
+    },
+    {
+      "title": "Taxation and Fiscal Federalism",
+      "part": "Public Finance and the External Sector",
+      "id": "topic-taxation-and-fiscal-federalism",
+      "aliases": [
+        "GST",
+        "Goods and Services Tax",
+        "Finance Commission",
+        "Direct Tax",
+        "Indirect Tax",
+        "Income Tax",
+        "Corporate Tax",
+        "Customs Duty",
+        "Cess and Surcharge"
+      ],
+      "keywords": [
+        "taxation",
+        "gst",
+        "finance commission"
+      ]
+    },
+    {
+      "title": "Balance of Payments, Trade and the Exchange Rate",
+      "part": "Public Finance and the External Sector",
+      "id": "topic-balance-of-payments-trade-and-exchange-rate",
+      "aliases": [
+        "Foreign Trade",
+        "BOP",
+        "Current Account Deficit",
+        "Forex Reserves",
+        "Export Import"
+      ],
+      "keywords": [
+        "balance of payments",
+        "foreign trade",
+        "exchange rate"
+      ]
+    },
+    {
+      "title": "Foreign Investment, Aid and International Institutions",
+      "part": "Public Finance and the External Sector"
+    },
+    {
+      "title": "Agriculture and Irrigation in Madhya Pradesh",
+      "part": "Madhya Pradesh Economy and Development",
+      "id": "topic-agriculture-and-irrigation-in-madhya-pradesh",
+      "aliases": [
+        "MP Agriculture",
+        "Madhya Pradesh Irrigation",
+        "Cropping Pattern in MP"
+      ],
+      "keywords": [
+        "madhya pradesh agriculture",
+        "mp irrigation"
+      ]
+    },
+    {
+      "title": "Industry, Minerals and Energy in Madhya Pradesh",
+      "part": "Madhya Pradesh Economy and Development",
+      "id": "topic-industry-minerals-and-energy-in-madhya-pradesh",
+      "aliases": [
+        "MP Industry",
+        "Minerals of Madhya Pradesh",
+        "Energy in MP"
+      ],
+      "keywords": [
+        "madhya pradesh industry",
+        "mp minerals",
+        "mp energy"
+      ]
+    },
+    {
+      "title": "Infrastructure, Social Indicators and the State Budget",
+      "part": "Madhya Pradesh Economy and Development"
+    }
+  ]
+}
