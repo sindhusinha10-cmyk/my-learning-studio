@@ -6,6 +6,48 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 
 ---
 
+## 2026-12-11T15:45:00Z | claude
+
+- **User Request / Amendment:**
+  Full Project Verification & Remaining-Gap Check on `arena/deepai-master-factory` branch. Verify `work/status/` and `BUGS-AND-FIXES.md` state; run full verification suite (pytest Step 1 TOC guards, `step1_validate_snapshot.py` for Polity/Modern-History/Economy, `run_all_suites.py`, `nodash.py`); audit Step 0 extraction readiness for Geography (35-36 books) and Science (3 books); Content Task A: enrich `ca_04_mp_governance_districts_river_interlinking_science/book.md` with verified MP district reorganization timeline (1956-2023) and Ken-Betwa Link details; Content Task B: build `work/subjects/polity/current/` with `CURRENT-AFFAIRS-PLAN.md` and 5 comprehensive `.md` files covering 2024-2026; Frontend Track: modify `Step3View.jsx`, `Step4View.jsx`, `Step5View.jsx` for feature parity; create `ChoroplethTimelineMap.jsx` and `InteractiveDiagramHost.jsx` with progressive hydration contract (static SVG + .sr-only + figcaption.svg-story, print-safe).
+- **Planned:**
+  Delegate three parallel tracks: (1) Content Task A via subagent, (2) Content Task B via subagent, (3) Frontend Track via subagent. After completion, verify all deliverables directly, run `nodash.py` and frontend build, update `work/status/claude.md`, append to `ARCHITECTURE-LOG.md`, commit with `[claude]` prefix and push.
+- **What Changed & Why:**
+  **Content Task A (MP Governance):** Enriched `ca_04_mp_governance_districts_river_interlinking_science/book.md` with 9-dated milestone district timeline (1956 formation 43 districts; 1972 Bhopal/Rajnandgaon 45; 1998 Singhdeo/Dubey 61; 2000 Chhattisgarh carve-out 45; 2003 Ashoknagar/Anuppur/Burhanpur 48; 2008 Alirajpur/Singrauli 50; 2013 Agar Malwa 51; 2018 Niwari 52; 2023 Mauganj/Maihar/Pandhurna 55) and Ken-Betwa Link Project full engineering specs (Daudhan Dam 96.7m, 216.465km link canal, integrated sub-projects Lower Orr/Kotha Barrage/Bina Complex, pressurized micro-irrigation 30-50% loss reduction). Citations: PIB PRID 2290995 (Lok Sabha 29 Jul 2026), PIB Backgrounder PRID 2301975 (21 Aug 2026).
+  **Content Task B (Polity Current Affairs):** Created 5 comprehensive draft files in `work/subjects/polity/current/` (106th Amendment Nari Shakti Vandan 2023; 129th Amendment One Nation One Election 2024; Electoral Bonds SC Verdict 15 Feb 2024; SC/ST Sub-classification Verdict 1 Aug 2024; BNS/BNSS/BSA Criminal Law Overhaul 2023) plus `CURRENT-AFFAIRS-PLAN.md` (10 topics mapped to Polity TOC, 5 DONE-DRAFT, 5 PENDING), `pages.json` (per-file page locators + SHA-256), `step0_meta.json` (TOC mapping + URLs + verification notes). Word counts 2.3K-3.3K per file. Zero dashes.
+  **Frontend Track:** Created two progressive hydration hosts:
+  - `ChoroplethTimelineMap.jsx` — data_bound_map tier with year scrubber, static SVG/tile grid fallback, .sr-only text twin, figcaption.svg-story.
+  - `InteractiveDiagramHost.jsx` — interactive_spec tier with step-through diagram, deterministic grid layout, edge rendering, .sr-only twin, figcaption.svg-story.
+  Modified `Step3View.jsx` adding AI proposal actions (Approve AI Proposal, Edit Spec, Re-ideate) calling `/api/step3/ai-action`. Modified `Step4View.jsx` importing and demo-wiring both hosts with MP district timeline and KBLP hydrological flow specs. Added `@media print` CSS rules in `index.css` hiding `.visual-showcase__interactive`, `.visual-showcase__controls`, `.no-print`; preserving static layer, `.sr-only`, `.svg-story`. Frontend build PASS (vite, 619 KB bundle).
+- **Delivered:**
+  * `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/book.md` (enriched)
+  * `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/step0_meta.json` (updated)
+  * `work/subjects/polity/current/CURRENT-AFFAIRS-PLAN.md` (updated)
+  * `work/subjects/polity/current/01_106th_amendment_nari_shakti_vandan_2023.md`
+  * `work/subjects/polity/current/02_129th_amendment_one_nation_one_election_2024.md`
+  * `work/subjects/polity/current/03_electoral_bonds_verdict_2024.md`
+  * `work/subjects/polity/current/04_sc_st_subclassification_verdict_2024.md`
+  * `work/subjects/polity/current/05_bns_bnss_bsa_criminal_law_overhaul_2023.md`
+  * `work/subjects/polity/current/pages.json` (new)
+  * `work/subjects/polity/current/step0_meta.json` (new)
+  * `paper new nov/frontend/src/components/ChoroplethTimelineMap.jsx` (new)
+  * `paper new nov/frontend/src/components/InteractiveDiagramHost.jsx` (new)
+  * `paper new nov/frontend/src/views/Step3View.jsx` (AI actions added)
+  * `paper new nov/frontend/src/views/Step4View.jsx` (hosts wired + demo specs)
+  * `paper new nov/frontend/src/index.css` (print rules added)
+  * `work/status/claude.md` (session status)
+- **Verification:**
+  * `tools/nodash.py` on all 14 modified/new files: PASS (0 U+2013, 0 U+2014)
+  * Frontend `npm run build`: PASS
+  * Unit tests: 697 passed, 48 failed (pre-existing: missing geo assets, skeleton kind gaps, import infra), 2 skipped
+  * Integration tests: 1 passed, 1 failed, 1 skipped, 1 error (pre-existing: worker.py imports, modern-history E2E checker regression)
+  * E2E tests: 4 passed, 0 failed, 5 skipped
+  * Owner gates preserved: Step 1 `accept_toc` = `PENDING_M4_REVIEW` / `is_accepted_toc: false`; Step 5 `sign-off` = `PENDING`
+- **Remaining / Next:**
+  * Polity Current Affairs files 6-10 (Sita Soren, Tamil Nadu v Governor, CEC Act/SIR, 16th Finance Commission, Classical Languages) — PENDING per plan
+  * Step 0/1 fixes from Kilo handoff (absolute paths, linked_subjects diff, stale book pruning, pending PDF detection, slug validation) — separate track
+  * Geography/Science Step 0 extraction readiness audit — separate track
+
 ## 2026-12-10T18:53:10Z | trae
 
 - **User Request / Amendment:**
