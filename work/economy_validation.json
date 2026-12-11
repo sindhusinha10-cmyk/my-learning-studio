@@ -1,0 +1,245 @@
+{
+  "c1_checklist": [
+    {
+      "detail": "Identity tuple (id, title, path, sha256) present for 136/136 TOC books in scope: economy.",
+      "evidence": "Identity tuple (id, title, path, sha256) present for 136/136 TOC books in scope: economy.",
+      "evidence_required": "Source ID, file name, bytes, SHA-256, repository path",
+      "id": "C1-01",
+      "label": "Does each mapped source have an identity tuple?",
+      "question": "Does each mapped source have an identity tuple?",
+      "reason": "Identity tuple (id, title, path, sha256) present for 136/136 TOC books in scope: economy.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Edition or version recorded from inspected title or copyright pages for 6/136 TOC books; the remaining 130 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: economy; sample: updated edition.",
+      "evidence": "Edition or version recorded from inspected title or copyright pages for 6/136 TOC books; the remaining 130 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: economy; sample: updated edition.",
+      "evidence_required": "Title page or metadata observation, not an assumed reprint",
+      "id": "C1-02",
+      "label": "Is the edition or version recorded?",
+      "question": "Is the edition or version recorded?",
+      "reason": "Edition or version recorded from inspected title or copyright pages for 6/136 TOC books; the remaining 130 carry an explicit documented inspection result, and no edition was assumed from a filename. Scope: economy; sample: updated edition.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Every heading in scope reads: 0 unreadable of 3671 heading(s) inspected (1625 TOC row(s), 2046 skeleton node(s)); books: none.",
+      "evidence": "Every heading in scope reads: 0 unreadable of 3671 heading(s) inspected (1625 TOC row(s), 2046 skeleton node(s)); books: none.",
+      "evidence_required": "Legibility detector result per heading in scope, with counts and book ids",
+      "id": "C1-03",
+      "label": "Was the region actually readable?",
+      "question": "Was the region actually readable?",
+      "reason": "Every heading in scope reads: 0 unreadable of 3671 heading(s) inspected (1625 TOC row(s), 2046 skeleton node(s)); books: none.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Separate locator fields observed on 460 located rows from the printed contents reader (integer PDF sheet plus printed page label); 719 located rows from the contents-block reader carry a sheet but no printed page number, across 34 books (that reader does not parse labels); 426 located rows come from other readers that print no page numbers (page_heading 364, front_matter 47, book_binding 9, heading 6); 20 unlocated rows remain GAP with their printed label kept where printed.",
+      "evidence": "Separate locator fields observed on 460 located rows from the printed contents reader (integer PDF sheet plus printed page label); 719 located rows from the contents-block reader carry a sheet but no printed page number, across 34 books (that reader does not parse labels); 426 located rows come from other readers that print no page numbers (page_heading 364, front_matter 47, book_binding 9, heading 6); 20 unlocated rows remain GAP with their printed label kept where printed.",
+      "evidence_required": "Both locator values for every mapped region",
+      "id": "C1-04",
+      "label": "Are printed page and PDF sheet separate, observed fields?",
+      "question": "Are printed page and PDF sheet separate, observed fields?",
+      "reason": "Separate locator fields observed on 460 located rows from the printed contents reader (integer PDF sheet plus printed page label); 719 located rows from the contents-block reader carry a sheet but no printed page number, across 34 books (that reader does not parse labels); 426 located rows come from other readers that print no page numbers (page_heading 364, front_matter 47, book_binding 9, heading 6); 20 unlocated rows remain GAP with their printed label kept where printed.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "All 136 TOC books mapped with headings; 79 books carry only disclosed structure or ledger limits (ledger-absent 0, bound-no-structure 9, page-heading-fallback 70), no unread-region blocker.",
+      "evidence": "All 136 TOC books mapped with headings; 79 books carry only disclosed structure or ledger limits (ledger-absent 0, bound-no-structure 9, page-heading-fallback 70), no unread-region blocker.",
+      "evidence_required": "Region list with MAPPED, PARTIAL, BLOCKED, NOT_RUN",
+      "id": "C1-05",
+      "label": "Is region coverage complete for the assigned chapter?",
+      "question": "Is region coverage complete for the assigned chapter?",
+      "reason": "All 136 TOC books mapped with headings; 79 books carry only disclosed structure or ledger limits (ledger-absent 0, bound-no-structure 9, page-heading-fallback 70), no unread-region blocker.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Explicit kind missing on 2022/2046 nodes; a status value does not substitute for kind: node-national-aluminium-company-limited, node-national-buildings-construction-corporation-limi, node-part-a-domestic-economy-1-output-of-an-economy, node-1-3-gdp-as-a-measure-of-growth, node-1-5-gross-happiness-index-ghi, node-importance-of-national-income.",
+      "evidence": "Explicit kind missing on 2022/2046 nodes; a status value does not substitute for kind: node-national-aluminium-company-limited, node-national-buildings-construction-corporation-limi, node-part-a-domestic-economy-1-output-of-an-economy, node-1-3-gdp-as-a-measure-of-growth, node-1-5-gross-happiness-index-ghi, node-importance-of-national-income.",
+      "evidence_required": "Explicit kind on every topic",
+      "id": "C1-06",
+      "label": "Are source-derived topics separated from gap candidates?",
+      "question": "Are source-derived topics separated from gap candidates?",
+      "reason": "Explicit kind missing on 2022/2046 nodes; a status value does not substitute for kind: node-national-aluminium-company-limited, node-national-buildings-construction-corporation-limi, node-part-a-domestic-economy-1-output-of-an-economy, node-1-3-gdp-as-a-measure-of-growth, node-1-5-gross-happiness-index-ghi, node-importance-of-national-income.",
+      "status": "FAIL",
+      "verdict": "FAIL"
+    },
+    {
+      "detail": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "evidence_required": "BLOCKED_ENCRYPTED, BLOCKED_MISSING_CORPUS, OCR_PENDING with paths or attempts",
+      "id": "C1-07",
+      "label": "Are blockers classified with evidence?",
+      "question": "Are blockers classified with evidence?",
+      "reason": "Classified blockers with status and reason: 0 in scope. Excluded from this TOC; the P0 freeze gate still refuses any acceptance that includes them.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "No non-completed regions to disclose.",
+      "evidence": "No non-completed regions to disclose.",
+      "evidence_required": "Named regions and reason, not an empty list by default",
+      "id": "C1-08",
+      "label": "Are unread regions disclosed?",
+      "question": "Are unread regions disclosed?",
+      "reason": "No non-completed regions to disclose.",
+      "status": "NOT_RUN",
+      "verdict": "NOT_RUN"
+    },
+    {
+      "detail": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "evidence_required": "Diff or explicit proposal to Chief1",
+      "id": "C1-09",
+      "label": "Does the chapter agree with the candidate skeleton?",
+      "question": "Does the chapter agree with the candidate skeleton?",
+      "reason": "Candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step.",
+      "status": "PENDING",
+      "verdict": "PENDING"
+    },
+    {
+      "detail": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "evidence_required": "legacy_id_crosswalk_v2 join status and missing file names",
+      "id": "C1-10",
+      "label": "Do legacy references join to real files?",
+      "question": "Do legacy references join to real files?",
+      "reason": "Legacy reference join: all 1 declared source files resolve on disk for 20 candidate legacy entries.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "evidence_required": "HELD_STEP2 and HELD_STEP3 markers",
+      "id": "C1-11",
+      "label": "Are Step 2 and Step 3 held?",
+      "question": "Are Step 2 and Step 3 held?",
+      "reason": "HELD_STEP2 and HELD_STEP3 markers are present in the artifact and step3_status is HELD_STEP3.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence": "Zero U+2013/U+2014 in skeleton output: True.",
+      "evidence_required": "Zero U+2013 and U+2014 in authored text; claims traced to a region",
+      "id": "C1-12",
+      "label": "Is the return free of invented facts and forbidden dashes?",
+      "question": "Is the return free of invented facts and forbidden dashes?",
+      "reason": "Zero U+2013/U+2014 in skeleton output: True.",
+      "status": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "detail": "Readable extraction (md_ready) for 112 books.",
+      "evidence": "Readable extraction (md_ready) for 112 books.",
+      "evidence_required": "md_ready and md_path present per book in scope",
+      "id": "C1-13",
+      "label": "Does a readable extraction exist for every book in scope?",
+      "question": "Does a readable extraction exist for every book in scope?",
+      "reason": "Readable extraction (md_ready) for 112 books.",
+      "status": "PASS",
+      "verdict": "PASS"
+    }
+  ],
+  "checked_at": "2026-12-11T12:27:37Z",
+  "checks": [
+    {
+      "check": "toc_nodes_complete",
+      "detail": "All 1625 TOC nodes have id and title",
+      "ok": true
+    },
+    {
+      "check": "skeleton_nodes_complete",
+      "detail": "All 2046 skeleton nodes have id, title, and level",
+      "ok": true
+    },
+    {
+      "check": "duplicate_node_ids",
+      "detail": "No duplicate node IDs",
+      "ok": true
+    },
+    {
+      "check": "p0_blockers",
+      "detail": "No P0 encrypted blockers",
+      "ok": true
+    },
+    {
+      "check": "gap_coverage",
+      "detail": "0 skeleton gaps documented (0.0% of 2046)",
+      "ok": true
+    },
+    {
+      "check": "coverage_map",
+      "detail": "Coverage: 2017/2046 nodes (98.6%)",
+      "ok": true
+    },
+    {
+      "check": "forbidden_dashes",
+      "detail": "No forbidden dashes (U+2013/U+2014) in skeleton",
+      "ok": true
+    },
+    {
+      "check": "unreadable_headings",
+      "detail": "0 unreadable headings of 3671 heading(s) in scope (1625 TOC row(s), 2046 skeleton node(s))",
+      "ok": true
+    },
+    {
+      "check": "title_hygiene",
+      "detail": "0 of 3671 stored heading(s) carry a legacy font signature or a trailing dot leader",
+      "ok": true
+    },
+    {
+      "check": "G-LEG-PUA-NFKC",
+      "detail": "0 of 3671 heading(s) contain PUA bullets or NFKC ligatures",
+      "ok": true
+    },
+    {
+      "check": "G-LEG-TRUNC",
+      "detail": "0 of 3671 heading(s) are truncated or incomplete prose fragments",
+      "ok": true
+    },
+    {
+      "check": "G-CANON-SLUG",
+      "detail": "0 of 24 canonical slug(s) appear truncated",
+      "ok": true
+    },
+    {
+      "check": "not_usable_book_rows",
+      "detail": "0 rows or nodes sourced from a NOT_USABLE book; no book in scope is quarantined",
+      "ok": true
+    },
+    {
+      "check": "promoted_body_headings",
+      "detail": "Headings that are not headings: 8 title(s) promoted from body text in 1 book(s) whose markdown carries no heading a reader wrote; 08a9dfab4f0148d5262ac7bd (38 heading line(s), 37 page marker(s), 1 generated, 0 real heading(s), 8 title(s) promoted from body text); promoted title source(s): toc_row 8; 4 title(s) in these books are not body text (printed contents rows and design topic nodes): contents_block 4",
+      "ok": false
+    },
+    {
+      "check": "artifact_freshness",
+      "detail": "Artifact stamps agree and are current: toc.json=2026-12-10T11:16:51.030799Z, skeleton.json=2026-12-10T11:16:51.030799Z, coverage.json=2026-12-10T11:16:51.030799Z; no committed report cites these artifacts",
+      "ok": true
+    },
+    {
+      "check": "syllabus_provenance",
+      "detail": "All 7 syllabus file(s) carry exam id, document title, date, URL and content hash",
+      "ok": true
+    },
+    {
+      "check": "duplicate_titles",
+      "detail": "Duplicate titles: 1418 title(s) appear more than once across 3671 heading(s) in scope, 2110 extra heading(s); worst offenders: \"of indian\" (18), \"introduction to economics\" (17), \"structure of indian economy\" (14), \"economic planning\" (10), \"categorization of nbfcs\" (9). Reported as a warning because the same printed heading legitimately recurs across different books.",
+      "ok": true,
+      "severity": "warn"
+    }
+  ],
+  "evidence_root": "C:\\Users\\AkshatSinha\\Documents\\avd\\learning-studio\\paper new nov\\runtime\\step1\\economy",
+  "limitations": [
+    "pages.json is missing for 136/136 built books; their sheet locators come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md (verified against the source PDFs on 3 books, see inline_page_marker_verification.json) and their printed page labels are unobserved: 01564532453a5ff6a28c1171, 0301e48d53b6ddabc2d35813, 03cdc4978774f52d123f0785, 04cfe465038e0fc13c5b1d27, 0605cb41cfd3ebd18a305334, 07e7d6815deae3c81b9874db.",
+    "Owner Accept TOC stays PENDING_M4_REVIEW by instruction; nothing in this build is accepted."
+  ],
+  "ok": false,
+  "schema_version": "step1.validation.v1",
+  "state": "FAIL",
+  "subject": "economy"
+}

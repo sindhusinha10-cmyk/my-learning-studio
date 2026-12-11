@@ -1,0 +1,136 @@
+=== polity: 1860 rows ===
+ [front_matter] It ratified India's membership of the Commonwealth in May 1949
+ [front_matter] It adopted the national flag on July 22, 1947
+ [front_matter] It adopted the national anthem on January 24, 1950
+ [front_matter] It adopted the national song on January 24, 1950
+ [front_matter] It elected Dr. Rajendra Prasad as the first President of India on January 24, 1950
+ [book_binding] Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk)
+ [book_binding] Indian Polity 8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk)
+ [book_binding] UPSC 2026 Udaan 500+ Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk)
+ [book_binding] M.Laxmikant Polity Notes By Raj holkar
+ [book_binding] Polity Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library)
+ [book_binding] SAMPOORNA INDIAN POLITY AND CONSTITUTION 2 (onlyIAS) (Z-Library)
+ [book_binding] INDIAN POLITY HINDI NOTES BY IAS NETWORK
+ [front_matter] 3, 2015, 2017 Parliamentary Democracy
+ [front_matter] 5, 2017 Federal Constitution
+ [front_matter] 5 Merits of and Reason behind India adopting Parliamentary Form
+ [front_matter] 3 Constitution with Many Sources
+ [front_matter] 5 Conventions under the Constitution
+ [book_binding] Introduction to the Constitution of India by D D Basu (z-lib.org)
+ [page_heading] No Block
+ [page_heading] Hc S.C
+ [book_binding] Khan sir_Polity
+ [book_binding] UPSC Udaan 2026 Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk)
+ [book_binding] Indian Polity (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk)
+ [book_binding] SAMPOORNA INDIAN POLITY AND CONSTITUTION 1 (onlyIAS) (Z-Library)
+ [book_binding] Polity Notes Manuj Jindal AIR
+ [book_binding] UPSC Mindmap Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk)
+ [book_binding] The Polity Governance Compendium for IAS Prelims General Studies CSAT Paper 1, UPSC State PSC (Disha Experts) (z-library.sk, 1lib.sk, z-lib.sk)
+ [book_binding] Polity Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library)
+ [book_binding] Laxmikant 8th edition (M. Laxmikant) (z-library.sk, 1lib.sk, z-lib.sk)
+ [heading] Lakh bales of 170 kgs. each
+ [heading] Lakh bales of 180 kgs. each
+
+=== modern-history: 1590 rows ===
+ [book_binding] Spectrum_Revision_Notes_Ch1_to_Ch38
+ [book_binding] 9.ModernHistory-1918-27supM
+ [book_binding] 13.reformers
+ [book_binding] 3.Governors1773-1828infographic
+ [book_binding] 4.GGofIndia1833-1856infographics
+ [front_matter] Class 8th NCERT (selective reading)
+ [front_matter] Themes in Indian History Part 3( Selective reading)
+ [book_binding] 12.NewspapersandJournals
+ [page_heading] The Partition of Bengal
+ [front_matter] The Decline of Mughals
+ [front_matter] India states and society in 18th centuary part 1
+ [front_matter] Indian states and society in 18th centuary part 2
+ [front_matter] European penetration and british conquest in India part 1
+ [front_matter] European penetration and british conquest in India part 2
+ [front_matter] Structure of government and economic policies of Britishers,1757-1857
+ [front_matter] Administrative organisation ,social and cultural policy
+ [front_matter] First half of 19th centuary,Raja Rammohan Roy to Vidyasagar
+ [front_matter] The revolt of 1857
+ [front_matter] Administrative changes after 1858
+ [book_binding] B_L_Grover_A_New_Look_at_Modern_Indian_History
+ [page_heading] Dandi March
+ [page_heading] Swarajists and No-Changers
+ [page_heading] Arguments of Swarajists or Pro-Changers
+ [page_heading] The Simon Commission Recommendations
+ [page_heading] Gandhi And Ambedkar: Difference in Approach
+ [page_heading] Debates on the Future Strategy after Civil Disobedience Movement
+ [page_heading] The Second Stage Debate
+ [front_matter] Extent of the Mughal Empire, 1504-1556
+ [front_matter] Extent of the Mughal Empire, 1556-1587
+ [front_matter] India in 1765
+ [front_matter] Stages in the Expansion of British Power to 1819
+ [front_matter] Stages in the Expansion of British Power, 1819-1857
+ [front_matter] The Indian Subcontinent, 1857
+ [front_matter] The Revolt of 1857-1859
+ [front_matter] T erritorial and Administrative Changes, 1857-1904
+ [front_matter] Political Events of the Nationalist Period, 1879-1947
+ [front_matter] The Bengal Partition and Related T erritorial and Administrative Changes, 1905 and 1912
+ [front_matter] T erritorial and Administrative Changes, 1913-1947
+ [front_matter] The French in the Indian Subcontinent
+ [front_matter] Major Administrative Divisions, 1947
+ [front_matter] Proposals for the Partition of India, 1930-1946
+ [page_heading] Viceroys of India
+ [page_heading] National Movement
+ [page_heading] Territorial Contiguity
+ [page_heading] Second World War and Nationalistic Response
+ [page_heading] Government Attitude and Congress Ministries' Resignation
+ [page_heading] August Offer
+ [page_heading] Gandhi Designates Nehru as his Successor
+ [page_heading] The Battle of Plassey
+ [page_heading] Relations of British India with Neighbouring Countries
+
+=== economy: 1625 rows ===
+ [heading] Country 2000 Population
+ [heading] Dependents
+ [front_matter] Reforms in Direct Tax in India
+ [front_matter] Budget 2023-24: Reforms Proposed in Direct Taxes
+ [front_matter] Indirect Taxes
+ [page_heading] Economic Planning
+ [page_heading] Failures of Economic Planning
+ [page_heading] NITI Aayog- Introduction
+ [page_heading] Aims and Objectives Of NITI Aayog
+ [page_heading] Initiatives Taken By NITI Aayog
+ [page_heading] Key Differences Between NITI Aayog & PC
+ [page_heading] Banking Institutions
+ [page_heading] Banking Structure
+ [page_heading] SCHEDULED BANKS
+ [page_heading] INDIAN BANKS
+ [page_heading] PUBLIC SECTOR BANKS
+ [page_heading] PRIVATE BANKS
+ [page_heading] NON-SCHEDULED BANKS
+ [page_heading] List of Non-Scheduled State Co-operative Banks (11)
+ [page_heading] REGIONAL RURAL BANKS
+ [page_heading] Features of RRB
+ [page_heading] FUNCTIONS OF BANKING
+ [page_heading] Savings Account
+ [page_heading] Current Account
+ [page_heading] Fixed Deposit Account
+ [page_heading] Recurring Deposits
+ [page_heading] Bulk Deposits
+ [book_binding] Class-24-Unemployment-and-Labour-Reforms-final-File_1694077689
+ [page_heading] INTRODUCTION TO ECONOMICS
+ [page_heading] Father of Macro-economics
+ [page_heading] Of Indian
+ [page_heading] Demographic Transition Theory
+ [page_heading] Second Stage / Stage of High Birth Rate and Low
+ [page_heading] Demographic Dividend For India
+ [page_heading] Introduction To Economics
+ [page_heading] Traditional Economy
+ [page_heading] Command/Socialist Economy
+ [page_heading] Advantages of Command Economic Systems
+ [page_heading] Market/Capitalist Economy
+ [page_heading] Supply and Demand
+ [page_heading] Mixed Economy
+ [page_heading] Advantages of Mixed Economies
+ [page_heading] MONTH REDUCTION IN REPO
+ [page_heading] Relation B/w Rates & Growth
+ [page_heading] RBI Policy Rates Chart
+ [page_heading] Ultimate Question
+ [page_heading] STRUCTURE OF INDIAN ECONOMY
+ [page_heading] Unique Case of Indian Economy
+ [page_heading] भारतीय अर्थव्यवस्र्ा की संरचना
+ [page_heading] ECONOMIC PLANNING

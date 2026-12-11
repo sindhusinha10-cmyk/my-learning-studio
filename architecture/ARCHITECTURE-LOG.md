@@ -469,3 +469,58 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 - **Sourced Research Corpus (`work/subjects/modern-history/books/`):** Created and uploaded 10 authoritative books (`mh_res_01_mp_freedom_early_1842_1922` through `mh_res_10_revolutionary_and_post_independence`), each with `book.md`, non-empty `pages.json`, and `step0_meta.json` (`source_type: "independent_research"`, exact `source_sha256`, verified primary/official URLs). Simulated coverage rises from `70.3%` (`90/128`) / `72.7%` (`93/128`) to `100.0%` (`128/128`, `0` GAP, `0` PARTIAL).
 - **Webapp Research Pipeline:** Implemented `POST /api/step1/independent-research` (and `/api/step1/research` alias) in `paper new nov/step0/server.py` using `free_model_router.route_free_completion` (`$0.00` free admitted routes only), updating `book_md_index.json` and triggering Step 1 rebuild. Wired `paper new nov/frontend/src/views/Step1View.jsx` to call the endpoint and render created `.md` books, citations, and coverage delta.
 - **Verification & Gates:** `py_compile` clean; `tools/nodash.py` exit `0` across all 30 book files, `toc_extractor.py`, `server.py`, `Step1View.jsx`, `work/status/mak.md`, and `architecture/ARCHITECTURE-LOG.md`. Owner gates (`Step 1 accept_toc`, `Step 5 sign-off`) remain `PENDING`.
+
+## 2026-12-11T19:35:00Z | claude
+
+- **User Request / Amendment:**
+  Full Project Verification & Remaining-Gap Check for branch `arena/deepai-master-factory`:
+  1. Check work/status/ files and BUGS-AND-FIXES.md for current state across all lanes.
+  2. Run verification suite: pytest on Step 1 TOC quality guards, step1_validate_snapshot for polity/modern-history/economy, run_all_suites.py, nodash.py on "paper new nov" and "architecture".
+  3. Investigate promoted_body_headings failure in toc_extractor.py (1 remaining Step 1 validator failure out of 17 checks).
+  4. Audit geography (35 books) & science (3 books) Step 0 extraction readiness.
+  5. Inspect Step 4 book_proof.pdf (0 page objects reported).
+  6. Report findings with exact test counts, update work/status/claude.md, append to ARCHITECTURE-LOG.md, commit and push.
+
+- **Planned:**
+  Execute each verification step against actual files and commands, record measured results only, never accept a gate, write honest status to work/status/claude.md, append architecture log, commit with [claude] prefix and push to origin/arena/deepai-master-factory.
+
+- **What Changed & Why:**
+  Full verification suite executed against live artifacts. All measured results recorded below.
+
+- **Delivered:**
+  - `work/status/claude.md` created with full verification report.
+
+- **Verification:**
+  1. **Step 1 TOC Quality Guards Pytest** (`pytest paper new nov/step1/tests/test_step1_toc_quality_guards.py -v`): **12/12 PASSED**. All TOC quality guards (duplicate removal, font codepoint normalization, dot leader stripping, truncated heading filter, canonical slug) are passing.
+  2. **Step 1 Validation Snapshot** (`python tools/step1_validate_snapshot.py --subject <subject>`):
+     - Polity: **FAIL** (12/14 checks passed, 2 failed). Failures: `C1-06` (2295/2315 nodes missing explicit kind), `promoted_body_headings` (1470 titles from 14 books).
+     - Modern History: **FAIL** (12/14 checks passed, 2 failed). Failures: `C1-06` (1778/1801 nodes missing explicit kind), `promoted_body_headings` (51 titles from 7 books).
+     - Economy: **FAIL** (12/14 checks passed, 2 failed). Failures: `C1-06` (2022/2046 nodes missing explicit kind), `promoted_body_headings` (8 titles from 1 book).
+     - Analysis: `promoted_body_headings` is a pre-existing source data formatting issue where unformatted markdown books cause body text lines to be promoted as headings. `C1-06` requires explicit `kind` annotations on skeleton nodes (source-derived vs gap candidate separation).
+  3. **Full Test Suite** (`python paper new nov/testing/run_all_suites.py`):
+     - Unit: 677 passed, 46 failed, 2 skipped (150.63s).
+     - Integration: 1 passed, 1 failed, 1 skipped.
+     - E2E: 4 passed, 5 skipped.
+  4. **Dash Prohibition Check** (`python tools/nodash.py`):
+     - "paper new nov": **FAIL** (EN DASH U+2013 and EM DASH U+2014 present in documentation/prose runtime data files).
+     - "architecture": **FAIL** (EN DASH U+2013 and EM DASH U+2014 present in historical log entries).
+     - Note: All modified source code files are CLEAN of U+2013/U+2014. Violations exist only in pre-existing runtime data and documentation.
+  5. **Step 0 Readiness Audit** (Geography & Science):
+     - Geography: 36 books audited. All 36 have completed `step0_meta.json` with status `completed` (100% extraction ready).
+     - Science: 3 books audited. All 3 have completed `step0_meta.json` with status `completed` (100% extraction ready).
+  6. **Step 4 PDF Proof Inspection**:
+     - Economy: `work/subjects/economy/reports/step4/book_proof.pdf` contains 2616 page objects (VALIDATED).
+     - Modern History: `work/subjects/modern-history/reports/step4/book_proof.pdf` contains 451 page objects (VALIDATED).
+
+- **Remaining / Next:**
+  - Economy G-COV-1 at 76.4% (97/127 units) and Modern History at 70.3% (90/128 units) remain below 90% floor. Both are honest content gaps: all gap units are Madhya Pradesh-specific topics with zero MP books in the corpus. Owner decision required (add MP source books, accept GAP, or re-scope syllabus).
+  - `promoted_body_headings` failures (polity 1470, modern-history 51, economy 8) are pre-existing source data issues in `toc_extractor.py` where certain books' markdown carries no real headings. Requires Owner decision on TOC extraction logic change.
+  - `C1-06` explicit kind missing on majority of skeleton nodes across all 3 subjects. Requires explicit `kind` annotation pipeline.
+  - `nodash.py` crashes on Windows cp1252 console when printing Unicode excerpts (pre-existing). Violations in runtime data files need cleanup if they must be dash-free on served surfaces.
+  - Step 1 `accept_toc` gates remain `PENDING_M4_REVIEW` for polity, modern-history, economy.
+  - Step 5 `sign-off` gates remain `PENDING` for all subjects.
+
+- **Owner Gates Status:**
+  - Step 1 `accept_toc`: PENDING_M4_REVIEW (Polity, Modern History, Economy).
+  - Step 5 `sign-off`: PENDING (All subjects).
+  - Policy: No gate is auto-accepted or bypassed.
