@@ -319,6 +319,15 @@ def _subject_book_dirs(subject_dir):
     return dirs
 
 
+def _repo_relative(path, root):
+    """Convert an absolute path to a repo-relative POSIX path."""
+    try:
+        rel = Path(path).resolve().relative_to(Path(root).resolve())
+        return str(rel).replace('\\', '/')
+    except ValueError:
+        return str(path).replace('\\', '/')
+
+
 def _discover_work_subjects_books(root, target_subject=None):
     """Discover books from work/subjects/<subject>/books/<book_id>/book.md.
 
@@ -388,14 +397,14 @@ def _discover_work_subjects_books(root, target_subject=None):
                 'pdf_path': '',
                 'status': 'COMPLETED',
                 'md_ready': True,
-                'md_path': str(book_md),
+                'md_path': _repo_relative(book_md, root),
                 'md_sha256': _sha256_file(book_md),
                 'pages_done': pages_done,
                 'total_pages': total_pages,
                 'method': method,
                 'source_sha256': source_sha256,
-                'source_path': source_path,
-                'archive_path': archive_path,
+                'source_path': _repo_relative(source_path, root) if source_path else None,
+                'archive_path': _repo_relative(archive_path, root) if archive_path else None,
                 'linked_subjects': list(meta.get('linked_subjects') or []) if isinstance(meta, dict) and meta.get('linked_subjects') else [],
                 'discovery': 'work_subjects',
                 'error': None,
