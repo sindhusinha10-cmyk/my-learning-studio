@@ -680,9 +680,18 @@ export default function Step1View() {
     }
     try {
       const subjectParam = selectedSubject ? `?subject=${selectedSubject}` : '';
-      const report = await api.post(`/api/step1/research${subjectParam}`, {});
+      const report = await api.post(`/api/step1/independent-research${subjectParam}`, {
+        subject: selectedSubject || undefined,
+      });
       setResearch(report);
-      setBanner({ type: report.ok ? 'ok' : 'warn', text: `Independent Research ${report.ok ? 'completed' : 'failed'} (${report.total_slots_added || 0} slots added).` });
+      const createdCount = (report.created_books || []).length;
+      const covDelta = (report.coverage_before_pct != null && report.coverage_after_pct != null)
+        ? ` | Coverage: ${report.coverage_before_pct}% -> ${report.coverage_after_pct}%`
+        : '';
+      setBanner({
+        type: report.ok ? 'ok' : 'warn',
+        text: `Independent Research ${report.ok ? 'completed' : 'failed'}: ${createdCount} sourced .md book(s) written (${report.total_slots_added || 0} slots)${covDelta}.`,
+      });
       await load();
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
@@ -887,7 +896,7 @@ export default function Step1View() {
           <button type="button" className={`btn ${currentStageIndex === 1 ? 'btn-primary' : ''}`} onClick={merge} disabled={loading || nodes.length === 0} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <GitMerge size={14} /> Merge TOC
           </button>
-            <button type="button" className={`btn ${currentStageIndex === 2 ? 'btn-primary' : ''}`} onClick={runResearch} disabled={researching || !data?.toc?.consolidated_id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <button type="button" className={`btn ${currentStageIndex === 2 ? 'btn-primary' : ''}`} onClick={runResearch} disabled={researching} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               <Brain size={14} /> Independent research
             </button>
           <button type="button" className="btn" onClick={() => setShowOptions(!showOptions)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
@@ -1606,7 +1615,7 @@ export default function Step1View() {
           {/* Tab 3: Independent Research Details */}
           {activeTab === 'research' && (
             <div>
-              {researchReport && totalResearchSlots > 0 ? (
+              {researchReport && (totalResearchSlots > 0 || (researchReport.created_books || []).length > 0) ? (
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
                     <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Independent Researcher Pass Details</h3>
@@ -1621,8 +1630,38 @@ export default function Step1View() {
                       <div><strong>Research domains:</strong> {(researchReport.research_domains || []).map(humanizeToken).filter(Boolean).join(', ') || 'N/A'}</div>
                       <div><strong>Generated:</strong> {researchReport.generated_at || 'N/A'}</div>
                       <div><strong>Status:</strong> {statusWord(researchReport.ok ? 'PASSED' : 'FAILED')}</div>
+                      {researchReport.coverage_before_pct != null && (
+                        <div><strong>Coverage:</strong> {researchReport.coverage_before_pct}% -&gt; {researchReport.coverage_after_pct ?? researchReport.coverage_before_pct}%</div>
+                      )}
+                      {researchReport.rebuild_status && (
+                        <div><strong>Step 1 Rebuild:</strong> {researchReport.rebuild_status}</div>
+                      )}
                     </div>
                   </div>
+                  {(researchReport.created_books || []).length > 0 && (
+                    <div style={{ marginBottom: 16 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--success)' }}>
+                        <BookOpen size={14} /> Created Sourced Markdown Books ({researchReport.created_books.length})
+                      </div>
+                      <div style={{ display: 'grid', gap: 8 }}>
+                        {researchReport.created_books.map((bk, i) => (
+                          <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--success)', fontSize: 12 }}>
+                            <div style={{ fontWeight: 600, marginBottom: 4 }}>{bk.title || bk.book_id}</div>
+                            <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>
+                              Book ID: <code>{bk.book_id}</code> | Path: <code>{bk.book_md_path}</code> | Pages: {bk.pages_count || 1} | Route: {bk.provider || 'free_router'} ({bk.model_used || 'auto'})
+                            </div>
+                            {(bk.source_urls || []).length > 0 && (
+                              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11 }}>
+                                {bk.source_urls.map((u, ui) => (
+                                  <li key={ui}><a href={u} target="_blank" rel="noreferrer">{u}</a></li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   {currentAffairsSlots.length > 0 && (
                     <div style={{ marginBottom: 16 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--success)' }}>
@@ -1691,7 +1730,7 @@ export default function Step1View() {
                   <Brain size={48} style={{ marginBottom: 12, color: 'var(--accent)' }} />
                   <div style={{ fontWeight: 600, marginBottom: 4 }}>No Independent Research Run Yet</div>
                   <div style={{ fontSize: 12, marginBottom: 16 }}>Click "Independent Research" in the workflow to scan for current affairs, exam trends, and missing subtopics.</div>
-                  <button type="button" className="btn btn-primary" onClick={runResearch} disabled={researching || !data?.toc?.consolidated_id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <button type="button" className="btn btn-primary" onClick={runResearch} disabled={researching} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                     <Brain size={14} /> Run Independent Research
                   </button>
                 </div>

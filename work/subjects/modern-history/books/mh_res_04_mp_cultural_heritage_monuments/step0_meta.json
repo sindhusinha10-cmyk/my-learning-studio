@@ -1,0 +1,13 @@
+{
+  "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+  "subject": "modern-history",
+  "title": "Cultural Heritage, Languages, Living Traditions, Monuments and Archives of Madhya Pradesh",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://hornbillclasses.com/wp-content/uploads/2026/10/Tribology-2026-English.pdf"
+  ],
+  "source_sha256": "989c31605b36377eeb1910621c12ca511068a81a021437d300b7c0ccb3ae5095",
+  "pages_count": 2,
+  "generated_at": "2026-12-11T12:09:03Z"
+}

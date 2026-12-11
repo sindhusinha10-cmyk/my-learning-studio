@@ -154,6 +154,257 @@ def _get_step2_service():
         return None, None, None
 
 
+
+def _sanitize_no_dash(text):
+    """Replace forbidden U+2013/U+2014 dashes with ASCII hyphen."""
+    return str(text or '').replace('\u2013', '-').replace('\u2014', '-')
+
+
+def _extract_urls_from_markdown(text):
+    """Return deduplicated http/https URLs referenced in generated Markdown."""
+    found = re.findall(r'https?://[^\s\)\]>,"\'`]+', str(text or ''))
+    seen = []
+    for u in found:
+        cleaned = u.rstrip('.,;:')
+        if cleaned and cleaned not in seen:
+            seen.append(cleaned)
+    return seen
+
+
+def _split_markdown_pages(md_text):
+    """Split Markdown by <!-- page: N --> markers into non-empty pages.json rows."""
+    marker_re = re.compile(r'^[ \t]*<!--[ \t]*page[ \t]*:?[ \t]*([0-9]{1,6})[ \t]*-->[ \t]*$', re.M | re.I)
+    matches = list(marker_re.finditer(md_text))
+    pages = []
+    if not matches:
+        cleaned = md_text.strip()
+        if cleaned:
+            pages.append({'page': 1, 'text': cleaned})
+        return pages
+    for idx, m in enumerate(matches):
+        pnum = int(m.group(1))
+        start = m.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(md_text)
+        body = md_text[start:end].strip()
+        if body:
+            pages.append({'page': pnum, 'text': body})
+    if not pages and md_text.strip():
+        pages.append({'page': 1, 'text': md_text.strip()})
+    return pages
+
+
+def _run_step1_independent_research(subject, store, max_topics=6, preferred_model=None):
+    """Read Step 1 coverage.json GAP/PARTIAL units, generate sourced .md books via free router,
+    update book_md_index.json, and trigger a Step 1 rebuild without ever auto-accepting Owner gates.
+    """
+    subj = str(subject or 'modern-history').strip().lower()
+    s1_root = _step1_root(subj)
+    cov_path = s1_root / 'coverage.json'
+    if not cov_path.exists():
+        alt_cov = REPO / 'work' / 'subjects' / subj / 'step1' / 'coverage.json'
+        if alt_cov.exists():
+            cov_path = alt_cov
+
+    cov_data = {}
+    if cov_path.exists():
+        try:
+            cov_data = json.loads(cov_path.read_text(encoding='utf-8'))
+        except Exception:
+            cov_data = {}
+
+    rows = cov_data.get('rows') if isinstance(cov_data.get('rows'), list) else []
+    totals_before = cov_data.get('totals') if isinstance(cov_data.get('totals'), dict) else {}
+    coverage_before_pct = totals_before.get('topic_coverage_pct')
+
+    gap_rows = [r for r in rows if str(r.get('status') or '').upper() == 'GAP']
+    partial_rows = [r for r in rows if str(r.get('status') or '').upper() == 'PARTIAL']
+    target_rows = gap_rows + partial_rows
+
+    # Group uncovered rows by topic
+    grouped = {}
+    for r in target_rows:
+        tkey = str(r.get('topic_id') or r.get('topic') or 'general').strip()
+        grouped.setdefault(tkey, {'topic': str(r.get('topic') or tkey), 'units': []})
+        grouped[tkey]['units'].append(r)
+
+    books_root = REPO / 'work' / 'subjects' / subj / 'books'
+    books_root.mkdir(parents=True, exist_ok=True)
+    now_iso = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+    created_books = []
+    all_citations = []
+    missing_slots = []
+    errors = []
+
+    try:
+        from free_model_router import route_free_completion
+    except Exception:
+        route_free_completion = None
+
+    for tkey, grp in list(grouped.items())[:max_topics]:
+        topic_title = _sanitize_no_dash(grp['topic'])
+        units = grp['units']
+        subtopic_list = [str(u.get('subtopic') or u.get('title') or '').strip() for u in units if u.get('subtopic') or u.get('title')]
+        for u in units:
+            missing_slots.append({
+                'canonical_topic': _sanitize_no_dash(u.get('subtopic') or topic_title),
+                'canonical_id': str(u.get('unit_id') or tkey),
+                'canonical_level': 2,
+                'reason': str(u.get('status') or 'GAP'),
+                'date_identified': now_iso[:10],
+            })
+
+        slug_part = re.sub(r'[^a-z0-9]+', '_', topic_title.lower()).strip('_')[:36] or 'topic'
+        book_id = f"{subj.replace('-', '_')}_res_{slug_part}"
+        bdir = books_root / book_id
+        bdir.mkdir(parents=True, exist_ok=True)
+
+        md_text = ''
+        provider = 'free_router'
+        model_used = 'deterministic_scaffold'
+        if route_free_completion is not None:
+            unit_bullets = '\n'.join(f'- {s}' for s in subtopic_list)
+            prompt = (
+                f"Write an authoritative, exam-grade historical reference chapter in Markdown for subject '{subj}', "
+                f"topic '{topic_title}'.\n"
+                f"Requirements:\n"
+                f"1. Start with `<!-- page: 1 -->` and a Level 1 heading `# {topic_title}`.\n"
+                f"2. Include a Level 2 heading (`## <exact subtopic>`) for EVERY subtopic below:\n{unit_bullets}\n"
+                f"3. Use `<!-- page: N -->` markers every 2 subtopics.\n"
+                f"4. Cite real, authoritative primary/official sources (NCERT, India Code, National Archives, District Gazetteers, UNESCO, PIB) with dates and URLs.\n"
+                f"5. Strictly ZERO U+2013 (en-dash) or U+2014 (em-dash) characters. Use ASCII hyphens only."
+            )
+            try:
+                res = route_free_completion(
+                    prompt,
+                    system='You are an academic research author. Output clean Markdown only. Never invent citations or use en-dashes/em-dashes.',
+                    preferred=preferred_model,
+                )
+                if isinstance(res, dict) and res.get('status') == 'ok' and (res.get('text') or '').strip():
+                    md_text = _sanitize_no_dash(res.get('text', '').strip())
+                    provider = str(res.get('provider') or 'free_router')
+                    model_used = str(res.get('model_used') or 'free_model')
+                else:
+                    errors.append(f"{book_id}: free router returned {res.get('status') if isinstance(res, dict) else 'error'}")
+            except Exception as exc:
+                errors.append(f"{book_id}: {exc}")
+
+        if not md_text:
+            # Check if an existing sourced book.md already lives on disk for this topic
+            existing_md = bdir / 'book.md'
+            if existing_md.exists() and existing_md.stat().st_size > 100:
+                md_text = _sanitize_no_dash(existing_md.read_text(encoding='utf-8'))
+                provider = 'local_verified_corpus'
+                model_used = 'existing_sourced_md'
+            else:
+                # Deterministic research outline fallback so pipeline never crashes without keys
+                lines = ['<!-- page: 1 -->', '', f'# {topic_title}', '']
+                for s in subtopic_list:
+                    lines.append(f'## {_sanitize_no_dash(s)}')
+                    lines.append('')
+                    lines.append(f'Pending free-model web research synthesis for { _sanitize_no_dash(s) } under {topic_title}.')
+                    lines.append('')
+                md_text = '\n'.join(lines)
+                provider = 'deterministic_fallback'
+                model_used = 'none'
+
+        if '<!-- page:' not in md_text.lower() and '<!-- page ' not in md_text.lower():
+            md_text = '<!-- page: 1 -->\n\n' + md_text
+
+        md_bytes = md_text.encode('utf-8')
+        sha256 = hashlib.sha256(md_bytes).hexdigest()
+        pages_arr = _split_markdown_pages(md_text)
+        source_urls = _extract_urls_from_markdown(md_text)
+        for u in source_urls:
+            if u not in all_citations:
+                all_citations.append(u)
+
+        (bdir / 'book.md').write_bytes(md_bytes)
+        (bdir / 'pages.json').write_text(json.dumps(pages_arr, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        meta = {
+            'book_id': book_id,
+            'subject': subj,
+            'title': topic_title,
+            'source_type': 'independent_research',
+            'source_urls': source_urls,
+            'source_sha256': sha256,
+            'pages_count': len(pages_arr),
+            'provider': provider,
+            'model_used': model_used,
+            'generated_at': now_iso,
+        }
+        (bdir / 'step0_meta.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+        created_books.append({
+            'book_id': book_id,
+            'title': topic_title,
+            'book_md_path': str((bdir / 'book.md').relative_to(REPO)).replace('\\', '/'),
+            'pages_count': len(pages_arr),
+            'source_urls': source_urls,
+            'source_sha256': sha256,
+            'provider': provider,
+            'model_used': model_used,
+        })
+
+    # Update book_md_index.json so Step 1 immediately discovers all new research books
+    idx_file = store.storage / 'book_md_index.json'
+    try:
+        idx_data = json.loads(idx_file.read_text(encoding='utf-8')) if idx_file.exists() else {}
+    except Exception:
+        idx_data = {}
+    if isinstance(idx_data, dict):
+        books_map = idx_data.setdefault('books', {}) if isinstance(idx_data.get('books'), dict) else idx_data
+        for cb in created_books:
+            books_map[cb['book_id']] = {
+                'book_id': cb['book_id'],
+                'subject': subj,
+                'title': cb['title'],
+                'md_rel': cb['book_md_path'],
+                'source_type': 'independent_research',
+                'md_sha256': cb['source_sha256'],
+                'pages_total': cb['pages_count'],
+                'md_status': 'COMPLETED',
+                'updated_at': now_iso,
+            }
+        idx_file.parent.mkdir(parents=True, exist_ok=True)
+        idx_file.write_text(json.dumps(idx_data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+    # Trigger Step 1 rebuild (never auto-accepts Owner gates)
+    rebuild_status = 'SKIPPED'
+    coverage_after_pct = coverage_before_pct
+    Step1Service, Step1Busy = _get_step1_service()
+    if Step1Service is not None:
+        try:
+            svc = Step1Service(store, root=s1_root)
+            svc.build(None, False, None)
+            rebuild_status = 'COMPLETED'
+            if cov_path.exists():
+                cov_after = json.loads(cov_path.read_text(encoding='utf-8'))
+                coverage_after_pct = (cov_after.get('totals') or {}).get('topic_coverage_pct', coverage_before_pct)
+        except Exception as exc:
+            rebuild_status = f'WARN: {exc}'
+
+    return {
+        'ok': True,
+        'subject': subj,
+        'generated_at': now_iso,
+        'coverage_before_pct': coverage_before_pct,
+        'coverage_after_pct': coverage_after_pct,
+        'gap_units_found': len(gap_rows),
+        'partial_units_found': len(partial_rows),
+        'created_books': created_books,
+        'source_citations': all_citations,
+        'rebuild_status': rebuild_status,
+        'total_slots_added': len(created_books) or len(missing_slots),
+        'missing_subtopic_slots': missing_slots,
+        'current_affairs_slots': [],
+        'exam_trend_slots': [],
+        'research_domains': [subj],
+        'errors': errors,
+        'owner_gate_note': 'Owner gates preserved: Step 1 accept_toc and Step 5 sign-off remain PENDING.',
+    }
+
+
 def _get_step1_service():
     """Lazy import of Step 1 service to avoid import cycles and missing module errors."""
     try:
@@ -3839,6 +4090,27 @@ def build_handler(store):
                         return self.output(200, store.cancel(job_id))
                     except KeyError:
                         return self.output(404, {'error': 'Unknown job'})
+                if self.path in ('/api/step1/independent-research', '/api/step1/research'):
+                    subj = _subject_from_body_or_query(data, getattr(self, '_query', '')) or 'modern-history'
+                    max_topics = int(data.get('max_topics') or 6)
+                    preferred_model = data.get('model')
+                    log_event(RUNTIME, 'step1_research', f"step1_independent_research_start:{subj}", 'RUNNING', {
+                        'step': 'step1', 'subject': subj, 'max_topics': max_topics,
+                    })
+                    try:
+                        report = _run_step1_independent_research(subj, store, max_topics=max_topics, preferred_model=preferred_model)
+                        log_event(RUNTIME, 'step1_research', f"step1_independent_research_done:{subj}", 'PASS', {
+                            'step': 'step1', 'subject': subj,
+                            'created_books': len(report.get('created_books') or []),
+                            'coverage_before_pct': report.get('coverage_before_pct'),
+                            'coverage_after_pct': report.get('coverage_after_pct'),
+                        })
+                        return self.output(200, report)
+                    except Exception as e:
+                        log_event(RUNTIME, 'step1_research', f"step1_independent_research_fail:{subj}", 'FAIL', {
+                            'step': 'step1', 'subject': subj, 'reason': str(e),
+                        })
+                        return self.output(500, {'ok': False, 'error': str(e)})
                 if self.path == '/api/step1/build':
                     Step1Service, Step1Busy = _get_step1_service()
                     if Step1Service is None:

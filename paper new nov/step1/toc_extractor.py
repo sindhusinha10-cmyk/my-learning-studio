@@ -34,8 +34,8 @@ SCHEMA_VERSION = 'step1.toc.v1'
 # map could be built. All three spellings name the same thing: the integer PDF
 # sheet the following text came from.
 SHEET_RE = re.compile(
-    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page)[ \t]+([0-9]{1,6})'
-    r'[ \t]*(?:-->)?[ \t]*$', re.M | re.I)
+    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)[ \t]+|<!--[ \t]*page[ \t]*:?[ \t]*|\[[ \t]*Page[ \t]+)'
+    r'([0-9]{1,6})[ \t]*(?:-->|\])?[ \t]*$', re.M | re.I)
 ATX_RE = re.compile(r'^[ \t]{0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$')
 SETEXT_RE = re.compile(r'^[ \t]{0,3}(=+|-+)[ \t]*$')
 SOURCE_RE = re.compile(r'<!--\s*(?:source|sheet)\s*:\s*(.*?)\s*-->', re.I)

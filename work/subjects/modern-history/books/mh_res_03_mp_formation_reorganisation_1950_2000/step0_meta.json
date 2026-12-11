@@ -1,0 +1,14 @@
+{
+  "book_id": "mh_res_03_mp_formation_reorganisation_1950_2000",
+  "subject": "modern-history",
+  "title": "Formation and Reorganisation of Madhya Pradesh (1950 to 2000)",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://indiankanoon.org/doc/1211891/",
+    "https://en.wikipedia.org/wiki/States_Reorganisation_Act,_1956",
+    "https://www.indiacode.nic.in/handle/123456789/2180/simple-search?query=&filter_field_1=actyear&filter_type_1=equals&filter_value_1=%5B2000+TO+2025%5D&filter_field_2=actyear&filter_type_2=equals&filter_value_2=%5B2000+TO+2009%5D&filter_field_3=location&filter_type_3=equals&filter_value_3=Chhattisgarh&sort_by=score&order=desc&rpp=10&etal=0&start=0"
+  ],
+  "source_sha256": "da5a8993b783a1aed4c4f30818a75cd2264b9ee028ff179fbee93cdade912091",
+  "pages_count": 3,
+  "generated_at": "2026-12-11T12:09:03Z"
+}
