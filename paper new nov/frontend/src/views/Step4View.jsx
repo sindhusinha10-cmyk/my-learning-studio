@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   RefreshCw, BookCheck, FileText, Download, ArrowRight,
   AlertTriangle, CheckCircle, X, Layers, Images, Copy, Lock, Unlock, Sparkles, ThumbsUp,
-  Sparkle, ShieldAlert
+  Sparkle, ShieldAlert, Map, LayoutDashboard
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
