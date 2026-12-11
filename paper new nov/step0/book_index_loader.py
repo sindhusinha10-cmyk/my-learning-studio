@@ -467,7 +467,7 @@ def _apply_runtime_runs(base):
             'pdf_path': entry_book.get('path') or (stale or {}).get('pdf_path'),
             'status': 'COMPLETED',
             'md_ready': True,
-            'md_path': str(book_md),
+            'md_path': _repo_relative(book_md, REPO_ROOT),
             'md_sha256': _sha256_file(book_md),
             'pages_done': len(pages.get('pages') or []) if isinstance(pages, dict) else None,
             'total_pages': pages.get('page_count') if isinstance(pages, dict) else None,
