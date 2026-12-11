@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef, useContext, useMemo } from 'react';
 import {
   Upload, FileText, ShieldAlert, CheckCircle, AlertTriangle, X,
-  RefreshCw, Search, Play, Eye, Image as ImageIcon, Cpu, ArrowRight, Square
+  RefreshCw, Search, Play, Eye, Image as ImageIcon, Cpu, ArrowRight, Square,
+  BookOpen, Layers
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
@@ -85,6 +86,18 @@ export default function Step0View() {
   const [noteText, setNoteText] = useState('');
   const [savingNote, setSavingNote] = useState(false);
   const [textAnalysis, setTextAnalysis] = useState(null);
+
+  // Step 0 Link Material (Existing Book vs. New Book / Notes / Current Affairs)
+  const [linkedMaterialsData, setLinkedMaterialsData] = useState(null);
+  const [loadingLinkedMaterials, setLoadingLinkedMaterials] = useState(false);
+  const [linkMode, setLinkMode] = useState('link_existing'); // 'link_existing' | 'new_book'
+  const [linkTargetBookId, setLinkTargetBookId] = useState('');
+  const [linkMaterialType, setLinkMaterialType] = useState('notes'); // 'book' | 'notes' | 'current_affairs'
+  const [linkTitle, setLinkTitle] = useState('');
+  const [linkContent, setLinkContent] = useState('');
+  const [linkSourcePath, setLinkSourcePath] = useState('');
+  const [linkingMaterial, setLinkingMaterial] = useState(false);
+  const [linkResult, setLinkResult] = useState(null);
 
   // StudyForge Topic -> Subtopics -> Multi-Prompt Draft
   const [topicName, setTopicName] = useState('');
@@ -619,6 +632,116 @@ export default function Step0View() {
       if (mode in { ai: 1, both: 1 } && openSettings) openSettings();
     } finally {
       setSavingNote(false);
+    }
+  };
+
+  const activeLinkSubject = subjectFilter !== 'all' ? subjectFilter : subject;
+
+  const loadLinkedMaterials = async (targetSubject) => {
+    const subj = String(targetSubject || '').trim();
+    if (!subj || subj === 'all') {
+      setLinkedMaterialsData(null);
+      return;
+    }
+    setLoadingLinkedMaterials(true);
+    try {
+      const res = await api
+        .get(`/api/step0/linked-materials?subject=${encodeURIComponent(subj)}`)
+        .catch(() => null);
+      setLinkedMaterialsData(res || null);
+    } finally {
+      setLoadingLinkedMaterials(false);
+    }
+  };
+
+  useEffect(() => {
+    loadLinkedMaterials(activeLinkSubject);
+  }, [activeLinkSubject]);
+
+  const linkableBooks = useMemo(() => {
+    const seen = new Set();
+    const out = [];
+    const fromApi = Array.isArray(linkedMaterialsData?.books) ? linkedMaterialsData.books : [];
+    for (const b of fromApi) {
+      const bid = String(b?.book_id || '').trim();
+      if (!bid || seen.has(bid)) continue;
+      seen.add(bid);
+      out.push({
+        book_id: bid,
+        title: String(b?.title || bid),
+        linked_count: Number(b?.linked_count || 0),
+        material_type: String(b?.material_type || 'book'),
+      });
+    }
+    const fromCatalog = books.filter((b) => getBookSubject(b) === activeLinkSubject);
+    for (const b of fromCatalog) {
+      const bid = String(b?.book_id || b?.id || '').trim();
+      if (!bid || seen.has(bid)) continue;
+      seen.add(bid);
+      out.push({
+        book_id: bid,
+        title: String(b?.title || bid),
+        linked_count: 0,
+        material_type: 'book',
+      });
+    }
+    return out;
+  }, [linkedMaterialsData, books, activeLinkSubject]);
+
+  const submitLinkMaterial = async () => {
+    const subj = String(activeLinkSubject || '').trim();
+    if (!subj || subj === 'all') {
+      setBanner({ type: 'warn', text: 'Select a subject first before linking material.' });
+      return;
+    }
+    if (!linkTitle.trim()) {
+      setBanner({ type: 'warn', text: 'Enter a material title before submitting.' });
+      return;
+    }
+    if (linkMode === 'link_existing' && !linkTargetBookId.trim()) {
+      setBanner({ type: 'warn', text: 'Select or enter a target_book_id when linking to an existing book.' });
+      return;
+    }
+    if (!linkContent.trim() && !linkSourcePath.trim()) {
+      setBanner({ type: 'warn', text: 'Provide material content or an optional source_path.' });
+      return;
+    }
+    setLinkingMaterial(true);
+    setBanner(null);
+    setLinkResult(null);
+    try {
+      const payload = {
+        subject: subj,
+        mode: linkMode,
+        title: linkTitle.trim(),
+        content: linkContent,
+        source_path: linkSourcePath.trim(),
+        target_book_id: linkMode === 'link_existing' ? linkTargetBookId.trim() : '',
+        material_type: linkMode === 'new_book' ? linkMaterialType : 'notes',
+      };
+      const res = await api.post('/api/step0/link-material', payload);
+      if (res?.ok === false) {
+        setBanner({ type: 'error', text: res.error || 'Failed to link material.' });
+        return;
+      }
+      setLinkResult(res);
+      const destPath = res?.supplement_path || res?.book_dir || '';
+      setBanner({
+        type: 'ok',
+        text: `Material linked (${res?.mode || linkMode}) at ${destPath || subj}. Requires Delta Match (Frozen TOC stays locked).`,
+      });
+      setLinkTitle('');
+      setLinkContent('');
+      setLinkSourcePath('');
+      await Promise.all([
+        loadLinkedMaterials(subj),
+        loadBooks(true),
+      ]);
+      refreshGlobal?.();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setLinkingMaterial(false);
     }
   };
 
@@ -1494,6 +1617,214 @@ export default function Step0View() {
               </button>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Link Material (Existing Book vs. New Book) */}
+      <div className="card" style={{ padding: 18, marginTop: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10, marginBottom: 10 }}>
+          <div>
+            <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <BookOpen size={16} /> Link Material (Existing Book vs. New Book)
+            </h3>
+            <p className="muted" style={{ fontSize: 12, margin: '4px 0 0' }}>
+              Attach supplementary notes to an existing canonical book or register a new Book / Notes / Current Affairs source for <strong>{subjectLabel(activeLinkSubject)}</strong> without unlocking any frozen Step 1 TOC.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+            <span className="badge">Subject: {activeLinkSubject}</span>
+            {linkedMaterialsData && (
+              <>
+                <span className="badge badge-ok">
+                  Books: {Array.isArray(linkedMaterialsData.books) ? linkedMaterialsData.books.length : 0}
+                </span>
+                <span className="badge">
+                  Linked Supplements: {linkedMaterialsData.linked_count ?? 0}
+                </span>
+                <span className="badge">
+                  Current Affairs: {linkedMaterialsData.current_count ?? 0}
+                </span>
+              </>
+            )}
+            <button
+              type="button"
+              className="btn"
+              style={{ padding: '4px 9px', fontSize: 11 }}
+              onClick={() => loadLinkedMaterials(activeLinkSubject)}
+              disabled={loadingLinkedMaterials}
+            >
+              <RefreshCw size={12} /> {loadingLinkedMaterials ? 'Loading...' : 'Refresh'}
+            </button>
+          </div>
+        </div>
+
+        {/* Mode Toggle */}
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setLinkMode('link_existing')}
+            style={{
+              fontSize: 12,
+              background: linkMode === 'link_existing' ? 'var(--accent)' : 'var(--surface-2)',
+              color: linkMode === 'link_existing' ? '#fff' : 'var(--text)',
+              borderColor: linkMode === 'link_existing' ? 'var(--accent)' : 'var(--border)',
+            }}
+          >
+            Link to Existing Book
+          </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setLinkMode('new_book')}
+            style={{
+              fontSize: 12,
+              background: linkMode === 'new_book' ? 'var(--accent)' : 'var(--surface-2)',
+              color: linkMode === 'new_book' ? '#fff' : 'var(--text)',
+              borderColor: linkMode === 'new_book' ? 'var(--accent)' : 'var(--border)',
+            }}
+          >
+            Create New Book / Notes / Current Affairs
+          </button>
+        </div>
+
+        <div style={{ display: 'grid', gap: 10 }}>
+          {linkMode === 'link_existing' ? (
+            <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+              <label style={{ fontSize: 12 }}>
+                Existing Book (from Step 0 subject books)
+                <select
+                  className="field"
+                  value={linkableBooks.some((b) => b.book_id === linkTargetBookId) ? linkTargetBookId : ''}
+                  onChange={(e) => setLinkTargetBookId(e.target.value)}
+                  style={{ width: '100%', marginTop: 4 }}
+                >
+                  <option value="">-- Select existing book --</option>
+                  {linkableBooks.map((b) => (
+                    <option key={b.book_id} value={b.book_id}>
+                      {b.title} ({b.book_id}){b.linked_count > 0 ? ` [${b.linked_count} linked]` : ''}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label style={{ fontSize: 12 }}>
+                Target Book ID (or type canonical slug)
+                <input
+                  type="text"
+                  className="field"
+                  value={linkTargetBookId}
+                  onChange={(e) => setLinkTargetBookId(e.target.value)}
+                  placeholder="e.g., ramesh_singh_indian_economy"
+                  style={{ width: '100%', marginTop: 4 }}
+                />
+              </label>
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+              <label style={{ fontSize: 12 }}>
+                Material Type
+                <select
+                  className="field"
+                  value={linkMaterialType}
+                  onChange={(e) => setLinkMaterialType(e.target.value)}
+                  style={{ width: '100%', marginTop: 4 }}
+                >
+                  <option value="book">Book (canonical books/&lt;slug&gt;/)</option>
+                  <option value="notes">Notes (canonical books/&lt;slug&gt;/)</option>
+                  <option value="current_affairs">Current Affairs (current/&lt;slug&gt;.md)</option>
+                </select>
+              </label>
+            </div>
+          )}
+
+          <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+            <label style={{ fontSize: 12 }}>
+              Title
+              <input
+                type="text"
+                className="field"
+                value={linkTitle}
+                onChange={(e) => setLinkTitle(e.target.value)}
+                placeholder={linkMode === 'link_existing' ? 'e.g., Budget 2026 Supplement' : 'e.g., MP Economic Survey 2025-26'}
+                style={{ width: '100%', marginTop: 4 }}
+              />
+            </label>
+            <label style={{ fontSize: 12 }}>
+              Optional Source Path
+              <input
+                type="text"
+                className="field"
+                value={linkSourcePath}
+                onChange={(e) => setLinkSourcePath(e.target.value)}
+                placeholder="Optional provenance path (e.g., sources/economy/survey.pdf)"
+                style={{ width: '100%', marginTop: 4 }}
+              />
+            </label>
+          </div>
+
+          <label style={{ fontSize: 12 }}>
+            Content (Markdown or plain text)
+            <textarea
+              className="field"
+              rows={4}
+              value={linkContent}
+              onChange={(e) => setLinkContent(e.target.value)}
+              placeholder="Paste Markdown or study notes content to link..."
+              style={{ width: '100%', marginTop: 4, resize: 'vertical' }}
+            />
+          </label>
+
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={submitLinkMaterial}
+              disabled={linkingMaterial || !linkTitle.trim()}
+            >
+              <Layers size={14} />{' '}
+              {linkingMaterial
+                ? 'Linking...'
+                : linkMode === 'link_existing'
+                  ? 'Link Supplement to Existing Book'
+                  : 'Create New Material Entry'}
+            </button>
+            <span className="muted" style={{ fontSize: 11 }}>
+              Writes canonical Step 0 artifacts and keeps any frozen Step 1 TOC locked.
+            </span>
+          </div>
+
+          {linkResult && (
+            <div
+              className="card-2"
+              style={{
+                padding: 12,
+                borderLeft: '4px solid var(--success)',
+                display: 'grid',
+                gap: 6,
+                fontSize: 12,
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                <strong>
+                  {linkResult.mode === 'link_existing'
+                    ? `Linked Supplement -> ${linkResult.target_book_id}`
+                    : `Created ${linkResult.material_type || 'material'} -> ${linkResult.book_slug}`}
+                </strong>
+                <span className="badge badge-warn" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <AlertTriangle size={11} /> Requires Delta Match (Frozen TOC stays locked)
+                </span>
+              </div>
+              <div>
+                <strong>Canonical Path:</strong>{' '}
+                <code>{linkResult.supplement_path || linkResult.book_dir || 'N/A'}</code>
+              </div>
+              {linkResult.sha256 && (
+                <div className="muted" style={{ fontSize: 11 }}>
+                  SHA-256: <code>{String(linkResult.sha256).slice(0, 16)}</code> | TOC Unlocked: <code>{String(Boolean(linkResult.toc_unlocked))}</code>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

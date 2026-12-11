@@ -67,6 +67,10 @@ from pipeline_state import (
     scan_duplicate_filenames,
     STAGE_ORDER,
 )
+from material_linker import (
+    link_or_create_material,
+    list_linked_materials,
+)
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -197,6 +201,20 @@ def _get_step1_service():
         return Step1Service, Step1Busy
     except ImportError:
         return None, None
+
+
+def _get_step1_repair():
+    """Lazy import of Step 1 TOC repair helper."""
+    try:
+        if str(PROJECT) not in sys.path:
+            sys.path.insert(0, str(PROJECT))
+        STEP1_DIR = PROJECT / 'step1'
+        if str(STEP1_DIR) not in sys.path:
+            sys.path.insert(0, str(STEP1_DIR))
+        from step1.fix_toc_validation import repair_subject_step1_artifacts
+        return repair_subject_step1_artifacts
+    except ImportError:
+        return None
 
 
 def _step1_root(subject=None):
@@ -406,6 +424,79 @@ def _step2_register_path(book_id, subject=None):
             return primary
         return PROJECT / 'runtime' / 'step2' / 'subject' / 'our_data.json'
     return PROJECT / 'runtime' / 'step2' / 'books' / str(book_id) / 'our_data.json'
+
+
+def _record_step1_acceptance_state(subject, accepted_by='Owner', accepted_toc_sha256=''):
+    """B-014: Monotonic lock handoff into work/subjects/<subject>/pipeline-state.json."""
+    if not subject:
+        return None
+    try:
+        sdir = _subject_work_dir(subject)
+        pstate = read_pipeline_state(sdir)
+        next_stage = 'STEP1_ACCEPTED' if pstate.get('stage_rank', 0) <= 2 else pstate.get('stage', 'STEP1_ACCEPTED')
+        return update_pipeline_state(sdir, {
+            'stage': next_stage,
+            'toc_frozen': True,
+            'step2_ready': True,
+            'accepted_by': str(accepted_by or 'Owner'),
+            'accepted_toc_sha256': str(accepted_toc_sha256 or ''),
+            'owner_gates': {'step1_accept_toc': 'ACCEPTED'},
+        })
+    except Exception:
+        return None
+
+
+def _check_subject_step1_gate(subject, store_ref):
+    """B-015: Verify Step 1 TOC acceptance gate for a specific subject."""
+    if not subject:
+        return True, ''
+    try:
+        sdir = _subject_work_dir(subject)
+        pstate = read_pipeline_state(sdir)
+        if (
+            pstate.get('toc_frozen') is True
+            or pstate.get('step2_ready') is True
+            or int(pstate.get('stage_rank') or 0) >= 2
+            or (pstate.get('owner_gates') or {}).get('step1_accept_toc') == 'ACCEPTED'
+        ):
+            return True, ''
+    except Exception:
+        pass
+    try:
+        Step1Service, _ = _get_step1_service()
+        if Step1Service is not None:
+            s1_svc = Step1Service(store_ref, root=_step1_root(subject))
+            if hasattr(s1_svc, 'get_acceptance_status'):
+                acc_status = s1_svc.get_acceptance_status() or {}
+                if acc_status.get('is_accepted') is True:
+                    return True, ''
+    except Exception:
+        pass
+    try:
+        s1_root = _step1_root(subject)
+        for acc_file in sorted((s1_root / 'accepted').glob('*/acceptance.json')):
+            cand = _read_json_safe(acc_file, None)
+            if isinstance(cand, dict) and cand.get('is_accepted_toc') is True:
+                return True, ''
+    except Exception:
+        pass
+    return False, f'STEP1_NOT_ACCEPTED for subject {subject}: Owner must accept Step 1 TOC first'
+
+
+def _invoke_step2_method(method, *args, extra_kwargs=None, **kwargs):
+    """Pass optional subject/register_path kwargs only when the Step 2 method accepts them."""
+    if extra_kwargs:
+        try:
+            import inspect
+            sig = inspect.signature(method)
+            params = sig.parameters
+            has_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+            for k, v in extra_kwargs.items():
+                if v is not None and (has_var_kw or k in params):
+                    kwargs[k] = v
+        except Exception:
+            pass
+    return method(*args, **kwargs)
 
 
 def _subject_chapters(our_data, chapters, book_id='subject'):
@@ -2509,6 +2600,12 @@ def build_handler(store):
                     'step0_books': step0_idx.get('books', []),
                     'updated_at': now(),
                 })
+            if url.path == '/api/step0/linked-materials':
+                subject_lm = _subject_from_body_or_query({}, url.query) or ''
+                if not subject_lm:
+                    return self.output(400, {'ok': False, 'error': 'subject query parameter is required'})
+                res_lm = list_linked_materials(REPO / 'work', subject_lm)
+                return self.output(200 if res_lm.get('ok') else 400, res_lm)
             if url.path == '/api/step0/subject' or (url.path.startswith('/api/step0/') and url.path.count('/') == 3):
                 # GET /api/step0/subject?subject=... or /api/step0/{subject} - Per-subject Step 0 state
                 args = parse_qs(url.query)
@@ -3475,7 +3572,7 @@ def build_handler(store):
                 if post_url.path == '/api/step0/reconcile-leases':
                     recovered = store._reconcile_stale_leases()
                     return self.output(200, {'ok': True, 'recovered': recovered})
-                if self.path in ('/api/intake/suggest-subject', '/api/intake/assign'):
+                if self.path in ('/api/intake/suggest-subject', '/api/intake/assign', '/api/step0/link-material'):
                     json_limit = 16777216
                 elif self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports', '/api/step1/prepared-toc/accept', '/api/step1/prepared-toc/reject'):
                     json_limit = 524288
@@ -3486,6 +3583,55 @@ def build_handler(store):
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
                     raise ValueError('Expected object')
+                if self.path == '/api/step0/link-material':
+                    subject_lm = _subject_from_body_or_query(data, getattr(self, '_query', '')) or ''
+                    res_lm = link_or_create_material(
+                        work_root=REPO / 'work',
+                        subject=subject_lm,
+                        mode=str(data.get('mode') or '').strip(),
+                        title=str(data.get('title') or '').strip(),
+                        content=str(data.get('content') or ''),
+                        source_path=str(data.get('source_path') or ''),
+                        target_book_id=str(data.get('target_book_id') or '').strip(),
+                        material_type=str(data.get('material_type') or 'notes').strip(),
+                        book_md_index_path=store.storage / 'book_md_index.json',
+                    )
+                    if not res_lm.get('ok'):
+                        err_msg = str(res_lm.get('error') or '')
+                        status_code = 404 if 'not found' in err_msg.lower() else 400
+                        return self.output(status_code, res_lm)
+                    if res_lm.get('ok') and hasattr(store, 'scan'):
+                        try:
+                            store.scan()
+                        except Exception:
+                            pass
+                    try:
+                        sdir_lm = _subject_work_dir(subject_lm)
+                        pstate_lm = read_pipeline_state(sdir_lm)
+                        pstate_lm = update_pipeline_state(sdir_lm, {
+                            'stage': pstate_lm.get('stage', 'STEP0_INDEXED'),
+                            'last_linked_material': {
+                                'mode': res_lm.get('mode'),
+                                'title': str(data.get('title') or '').strip(),
+                                'target_book_id': res_lm.get('target_book_id', ''),
+                                'book_slug': res_lm.get('book_slug', ''),
+                                'material_type': str(data.get('material_type') or 'notes').strip(),
+                                'sha256': res_lm.get('sha256', ''),
+                                'linked_at': now(),
+                            },
+                            'requires_delta_match': True,
+                        })
+                        res_lm['pipeline_state'] = pstate_lm
+                    except Exception:
+                        pass
+                    log_event(RUNTIME, 'step0_link', f"link_material:{subject_lm}:{res_lm.get('mode')}", 'PASS', {
+                        'step': 'step0',
+                        'subject': subject_lm,
+                        'mode': res_lm.get('mode'),
+                        'target_book_id': res_lm.get('target_book_id', ''),
+                        'book_slug': res_lm.get('book_slug', ''),
+                    })
+                    return self.output(200, res_lm)
                 if self.path == '/api/step0/current-index/rebuild':
                     subject_ci = _subject_from_body_or_query(data, getattr(self, '_query', '')) or 'economy'
                     try:
@@ -4145,6 +4291,18 @@ def build_handler(store):
                             'current_index_count': new_idx.get('count', 0),
                             'pipeline_state': pstate,
                         })
+                    try:
+                        sdir = _subject_work_dir(s1_subject)
+                        pstate = read_pipeline_state(sdir)
+                    except Exception:
+                        pstate = {}
+                    if pstate.get('toc_frozen') is True and not bool(data.get('force_unfreeze', False)):
+                        return self.output(409, {
+                            'ok': False,
+                            'error': 'TOC is locked/frozen for this subject. Run mode="delta" to incorporate new material without breaking locked nodes, or pass force_unfreeze=true.',
+                            'toc_frozen': True,
+                            'subject': s1_subject,
+                        })
                     Step1Service, Step1Busy = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
@@ -4179,6 +4337,43 @@ def build_handler(store):
                         return self.output(409, {'error': str(e)})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/repair':
+                    repair_fn = _get_step1_repair()
+                    if repair_fn is None:
+                        return self.output(503, {
+                            'ok': False,
+                            'error': 'Step 1 repair tool unavailable',
+                            'owner_gate_status': 'PENDING',
+                            'auto_signed': False,
+                        })
+                    subject_rp = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if not subject_rp:
+                        return self.output(400, {
+                            'ok': False,
+                            'error': 'subject is required',
+                            'owner_gate_status': 'PENDING',
+                            'auto_signed': False,
+                        })
+                    dry_run_rp = bool(data.get('dry_run', False))
+                    try:
+                        res_rp = repair_fn(_step1_root(subject_rp), dry_run=dry_run_rp)
+                    except Exception as e:
+                        return self.output(500, {
+                            'ok': False,
+                            'error': str(e),
+                            'subject': subject_rp,
+                            'owner_gate_status': 'PENDING',
+                            'auto_signed': False,
+                        })
+                    if isinstance(res_rp, dict):
+                        res_rp['owner_gate_status'] = 'PENDING'
+                        res_rp['auto_signed'] = False
+                    log_event(RUNTIME, 'step1_repair', f'step1_repair:{subject_rp}', 'PASS' if (isinstance(res_rp, dict) and res_rp.get('ok')) else 'WARN', {
+                        'step': 'step1', 'subject': subject_rp, 'dry_run': dry_run_rp,
+                        'c1_06_stamped': res_rp.get('c1_06_stamped', 0) if isinstance(res_rp, dict) else 0,
+                        'promoted_quarantined': res_rp.get('promoted_quarantined', 0) if isinstance(res_rp, dict) else 0,
+                    })
+                    return self.output(200, res_rp)
                 if self.path == '/api/step1/toc/merge':
                     # POST /api/step1/toc/merge - merge per-book TOC nodes into a consolidated TOC (never accepts)
                     Step1Service, _ = _get_step1_service()
@@ -4208,6 +4403,9 @@ def build_handler(store):
                         handoff = svc.accept_toc(accepted_by=data.get('accepted_by', 'Owner'),
                                                  consolidated_id=int(consolidated_id) if consolidated_id is not None else None,
                                                  acknowledge_blockers=data.get('acknowledge_blockers') or data.get('acknowledgment'))
+                        acc_subj = _subject_from_body_or_query(data, getattr(self, '_query', '')) or (handoff.get('subject') if isinstance(handoff, dict) else None)
+                        acc_sha = str((handoff or {}).get('toc_sha256') or (handoff or {}).get('sha256') or '') if isinstance(handoff, dict) else ''
+                        _record_step1_acceptance_state(acc_subj, accepted_by=data.get('accepted_by', 'Owner'), accepted_toc_sha256=acc_sha)
                         return self.output(200, {'status': 'accepted', 'acceptance': handoff})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
@@ -4225,6 +4423,8 @@ def build_handler(store):
                             accepted_by=data.get('accepted_by', 'Owner'),
                             acknowledge_blockers=data.get('acknowledge_blockers') or data.get('acknowledgment'),
                         )
+                        acc_sha = str((handoff or {}).get('toc_sha256') or (handoff or {}).get('prepared_toc_sha256') or (handoff or {}).get('sha256') or '') if isinstance(handoff, dict) else ''
+                        _record_step1_acceptance_state(subject, accepted_by=data.get('accepted_by', 'Owner'), accepted_toc_sha256=acc_sha)
                         log_event(RUNTIME, 'step1_build', 'step1_prepared_toc_accepted', 'PASS', {
                             'step': 'step1', 'subject': subject,
                             'consolidated_id': handoff.get('consolidated_id'),
@@ -4276,6 +4476,8 @@ def build_handler(store):
                             manifest_sha256=data['manifest_sha256'],
                             toc_evidence_sha256=data['toc_evidence_sha256'],
                         )
+                        acc_subj = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                        _record_step1_acceptance_state(acc_subj, accepted_by=data['accepted_by'], accepted_toc_sha256=data['toc_sha256'])
                         return self.output(200, {'status': 'accepted', 'consolidated_id': data['consolidated_id']})
                     except ValueError as e:
                         return self.output(400, {'error': str(e)})
@@ -4285,21 +4487,23 @@ def build_handler(store):
                     Step1Service, _ = _get_step1_service()
                     if Step1Service is None:
                         return self.output(503, {'error': 'Step 1 service unavailable'})
-                    svc = Step1Service(store, root=_step1_root(_subject_from_body_or_query(data, getattr(self, '_query', ''))))
-                    log_event(RUNTIME, 'step1_validation', 'step1_validate', 'RUNNING', {'step': 'step1'})
+                    subject_val = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    svc = Step1Service(store, root=_step1_root(subject_val))
+                    log_event(RUNTIME, 'step1_validation', 'step1_validate', 'RUNNING', {'step': 'step1', 'subject': subject_val or ''})
                     try:
                         report = svc.validate()
-                        subject_q = (parse_qs(getattr(self, '_query', '') or '').get('subject') or [''])[0].strip()
-                        if subject_q:
-                            report['subject'] = subject_q
+                        if subject_val:
+                            report['subject'] = subject_val
                         save_report(RUNTIME, 'step1', 'validate', report)
+                        if subject_val:
+                            save_report(RUNTIME, 'step1', f'validate_{subject_val}', report)
                         write_step1_pillar(svc, 'validation', report)
                         log_event(RUNTIME, 'step1_validation', 'step1_validate', 'PASS' if report.get('ok') else 'WARN', {
-                            'step': 'step1', 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
+                            'step': 'step1', 'subject': subject_val or '', 'ok': report.get('ok'), 'checks': len(report.get('checks', [])),
                         })
                         return self.output(200, report)
                     except Exception as e:
-                        log_event(RUNTIME, 'step1_validation', 'step1_validate', 'FAIL', {'step': 'step1', 'error': str(e)})
+                        log_event(RUNTIME, 'step1_validation', 'step1_validate', 'FAIL', {'step': 'step1', 'subject': subject_val or '', 'error': str(e)})
                         return self.output(500, {'error': str(e)})
                 if self.path in ('/api/step1/independent-research', '/api/step1/research'):
                     subject_ir = _subject_from_body_or_query(data, getattr(self, '_query', '')) or 'economy'
@@ -4384,14 +4588,27 @@ def build_handler(store):
                     if svc is None:
                         return self.output(503, {'error': 'Step 2 service unavailable'})
                     book_id = data.get('book_id')
+                    subject = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if subject:
+                        gate_ok, gate_err = _check_subject_step1_gate(subject, store)
+                        if not gate_ok:
+                            return self.output(400, {'error': gate_err, 'subject': subject, 'code': 'STEP1_NOT_ACCEPTED'})
+                    register_path = _step2_register_path('subject', subject=subject) if str(book_id) == 'subject' else None
                     try:
-                        if hasattr(store, 'stage_step2_book') and isinstance(book_id, str) and book_id:
+                        if hasattr(store, 'stage_step2_book') and isinstance(book_id, str) and book_id and book_id != 'subject':
                             store.stage_step2_book(book_id)
-                        result = svc.run_build(
+                        result = _invoke_step2_method(
+                            svc.run_build,
                             book_id,
+                            extra_kwargs={'subject': subject, 'register_path': register_path},
                             node_ids=data.get('node_ids') if isinstance(data.get('node_ids'), list) else None,
                             book_ids=data.get('book_ids') if isinstance(data.get('book_ids'), list) else None,
                         )
+                        if isinstance(result, dict):
+                            if subject:
+                                result.setdefault('subject', subject)
+                            if register_path is not None:
+                                result.setdefault('register_path', str(register_path))
                         return self.output(200, result)
                     except GateError as e:
                         return self.output(400, {'error': str(e)})
@@ -4406,14 +4623,22 @@ def build_handler(store):
                     LaneAError, LaneBError = _get_step2_errors()
                     s2_bid = data.get('book_id')
                     s2_lane = data.get('lane')
+                    subject = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if subject:
+                        gate_ok, gate_err = _check_subject_step1_gate(subject, store)
+                        if not gate_ok:
+                            return self.output(400, {'error': gate_err, 'subject': subject, 'code': 'STEP1_NOT_ACCEPTED'})
+                    register_path = _step2_register_path('subject', subject=subject) if str(s2_bid) == 'subject' else None
                     log_event(RUNTIME, 'ai_activity', f'step2_ai_place_start:{s2_bid}', 'RUNNING', {
-                        'step': 'step2', 'book_id': s2_bid, 'lane': s2_lane, 'model': data.get('preferred_model') or 'auto',
+                        'step': 'step2', 'book_id': s2_bid, 'subject': subject or '', 'lane': s2_lane, 'model': data.get('preferred_model') or 'auto',
                     })
                     try:
-                        proposal = svc.run_ai_map(
+                        proposal = _invoke_step2_method(
+                            svc.run_ai_map,
                             s2_bid,
                             s2_lane,
                             data.get('prompt_text') or data.get('prompt') or '',
+                            extra_kwargs={'subject': subject, 'register_path': register_path},
                             node_excerpts=data.get('node_excerpts') if isinstance(data.get('node_excerpts'), list) else [],
                             disclosure_approved=bool(data.get('disclosure_approved')),
                             preferred_model=data.get('preferred_model'),
@@ -4423,15 +4648,20 @@ def build_handler(store):
                             prompt_kind=str(data.get('prompt_kind') or 'step2-placement'),
                             note=str(data.get('note') or ''),
                         )
+                        if isinstance(proposal, dict):
+                            if subject:
+                                proposal.setdefault('subject', subject)
+                            if register_path is not None:
+                                proposal.setdefault('register_path', str(register_path))
                         log_event(RUNTIME, 'ai_activity', f'step2_ai_place_done:{s2_bid}', 'PASS', {
-                            'step': 'step2', 'book_id': s2_bid, 'lane': s2_lane,
+                            'step': 'step2', 'book_id': s2_bid, 'subject': subject or '', 'lane': s2_lane,
                             'provider': proposal.get('provider') if isinstance(proposal, dict) else '',
                             'model': proposal.get('model_used') if isinstance(proposal, dict) else '',
                         })
                         return self.output(200, proposal)
                     except (GateError, LaneAError, LaneBError, ValueError) as e:
                         log_event(RUNTIME, 'ai_activity', f'step2_ai_place_fail:{s2_bid}', 'FAIL', {
-                            'step': 'step2', 'book_id': s2_bid, 'reason': str(e)[:220],
+                            'step': 'step2', 'book_id': s2_bid, 'subject': subject or '', 'reason': str(e)[:220],
                         })
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/step2/apply-ai':
@@ -4441,8 +4671,25 @@ def build_handler(store):
                     proposal_ids = data.get('proposal_ids')
                     if not isinstance(proposal_ids, list):
                         return self.output(400, {'error': 'proposal_ids must be a list'})
+                    s2_bid = data.get('book_id')
+                    subject = _subject_from_body_or_query(data, getattr(self, '_query', ''))
+                    if subject:
+                        gate_ok, gate_err = _check_subject_step1_gate(subject, store)
+                        if not gate_ok:
+                            return self.output(400, {'error': gate_err, 'subject': subject, 'code': 'STEP1_NOT_ACCEPTED'})
+                    register_path = _step2_register_path('subject', subject=subject) if str(s2_bid) == 'subject' else None
                     try:
-                        res = svc.apply_ai_maps(data.get('book_id'), [str(x) for x in proposal_ids])
+                        res = _invoke_step2_method(
+                            svc.apply_ai_maps,
+                            s2_bid,
+                            [str(x) for x in proposal_ids],
+                            extra_kwargs={'subject': subject, 'register_path': register_path},
+                        )
+                        if isinstance(res, dict):
+                            if subject:
+                                res.setdefault('subject', subject)
+                            if register_path is not None:
+                                res.setdefault('register_path', str(register_path))
                         return self.output(200, res)
                     except (GateError, ValueError) as e:
                         return self.output(400, {'error': str(e)})
