@@ -476,3 +476,22 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - `independent_research.py`, `server.py`, `Step1View.jsx`, `canonical_topics.economy.json`, `BUGS-AND-FIXES.md`, `ARCHITECTURE-LOG.md`, `work/status/aniket.md`, plus 10 MP economy books (`30` files).
   - Verification: `0` U+2013/U+2014 dashes across all files; `py_compile` clean; isolated `run_independent_research()` test passed (`10` books verified).
   - Owner gates untouched: `Step 1 accept_toc` and `Step 5 sign-off` remain `PENDING`.
+
+## 2026-12-11T13:15:00Z | architecture-decision
+
+- **User Request / Amendment:**
+  Record the Monotonic Forward-Only Hybrid Pipeline Contract (Option 3 + Faults 1-6) and the Unbounded AI Visual & Storytelling Autonomy Principle in `ARCHITECTURE-LOG.md` locally (staged for review alongside Drive Folder Auditor findings prior to Drive upload).
+- **Architectural Decision 1: Monotonic Forward-Only Hybrid Pipeline Contract (Option 3 + Faults 1-6):**
+  - **Step 0 (Shared Indexing):** Maintain a shared `current_index.json` for `work/subjects/<subject>/current/` alongside `book_md_index.json` for `books/`.
+  - **Step 1 (Frozen TOC & Delta Matching):** Freeze the approved TOC after manual Owner Gate `accept_toc`; run `--mode delta` to match only hash-changed books; emit `dirty_units.json`; maintain a unified acceptance ledger.
+  - **Step 2 (Incremental Dirty-Unit Evidence Refresh):** Perform incremental dirty-unit evidence refresh merging static books with the `current_index.json` overlay without putting Step 3 globally into `HELD`.
+  - **Step 3 & Step 4 (Subject-Scoped Paths & Non-Destructive Refresh):** Enforce subject-scoped paths (`runtime/step3/<subject>/chapters/` and `runtime/step4/<subject>/book.html`), track per-chapter `evidence_sha256` and `current_sha256`, and surface UI `'Update Available'` badges without overwriting approved chapters until an explicit user refresh is triggered.
+  - **Step 5 (Subject-Scoped Per-Chapter Owner Sign-Off):** Maintain a subject-scoped per-chapter owner sign-off manifest (`owner_signoff.<subject>.json`) so untouched chapters remain `SIGNED` (monotonic forward-only) while only regenerated chapters queue as `PENDING_RE_SIGNOFF`.
+  - **Common CLI + Webapp Pipeline:** Enforce a single shared Python service contract reading and writing `work/subjects/<subject>/pipeline-state.json`, with zero backward transitions unless explicitly triggered by a user rollback command.
+- **Architectural Decision 2: Unbounded AI Visual & Storytelling Autonomy Principle:**
+  - Across Step 2, Step 3 (`storytelling_teaching_style`), and Step 4 (`visual-options` / `image-prompts`), do NOT restrict the AI to a closed list of rigid templates.
+  - Require an open-ended `'Visual Opportunity Discovery'` pass in which the AI proactively proposes the highest-clarity visual representation for each concept (for example: chronological district-evolution progression maps such as MP 1956 -> 55 districts, thematic cartograms, process flows, comparative infographics, and animated/multi-frame timelines), while strictly enforcing factual/citation grounding and zero U+2013/U+2014 dashes.
+- **Governance & Guardrails:**
+  - Strict zero U+2013 (en-dash) and zero U+2014 (em-dash) policy across all pipeline artifacts and logs.
+  - Owner gates (`Step 1 accept_toc` and `Step 5 sign-off`) are never auto-accepted and remain strictly manual (`PENDING`).
+  - Local amendment only; Google Drive upload held pending review with Drive Folder Auditor findings.
