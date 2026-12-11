@@ -9,11 +9,11 @@
 
 | File # | Current Affairs Topic | Primary Polity TOC Links | Word Target | Status |
 |--------|----------------------|--------------------------|-------------|--------|
-| 1 | 106th Amendment Act (Nari Shakti Vandan) - 2023 | t-7 Amendment, t-8 Basic Structure, t-11 Parliament | 1,500-2,000 | TODO |
-| 2 | 129th Amendment Bill 2024 (One Nation One Election / Kovind Committee) | t-7 Amendment, t-11 Parliament, t-18 Elections | 1,500-2,000 | TODO |
-| 3 | Electoral Bonds SC Verdict (15 Feb 2024) | t-4 Fundamental Rights, t-11 Parliament, t-18 Elections | 1,500-2,000 | TODO |
-| 4 | SC/ST Sub-Classification 7-Judge Verdict (1 Aug 2024) | t-10 State Executive/Governor, t-19 Scheduled Areas | 1,500-2,000 | TODO |
-| 5 | BNS/BNSS/BSA 2023 Criminal Law Overhaul | t-13 Supreme Court, t-4 Fundamental Rights, t-10 State Executive | 1,500-2,000 | TODO |
+| 1 | 106th Amendment Act (Nari Shakti Vandan) - 2023 | t-7 Amendment, t-8 Basic Structure, t-11 Parliament | 1,500-2,000 | DONE-DRAFT |
+| 2 | 129th Amendment Bill 2024 (One Nation One Election / Kovind Committee) | t-7 Amendment, t-11 Parliament, t-18 Elections | 1,500-2,000 | DONE-DRAFT |
+| 3 | Electoral Bonds SC Verdict (15 Feb 2024) | t-4 Fundamental Rights, t-11 Parliament, t-18 Elections | 1,500-2,000 | DONE-DRAFT |
+| 4 | SC/ST Sub-Classification 7-Judge Verdict (1 Aug 2024) | t-10 State Executive/Governor, t-19 Scheduled Areas | 1,500-2,000 | DONE-DRAFT |
+| 5 | BNS/BNSS/BSA 2023 Criminal Law Overhaul | t-13 Supreme Court, t-4 Fundamental Rights, t-10 State Executive | 1,500-2,000 | DONE-DRAFT |
 | 6 | Sita Soren Verdict (2024) | t-13 Supreme Court, t-11 Parliament | 1,500-2,000 | PENDING |
 | 7 | State of Tamil Nadu v. Governor (Apr 2025) & Special Reference No. 1 of 2025 (20 Nov 2025) | t-10 State Executive/Governor, t-11 Parliament | 1,500-2,000 | PENDING |
 | 8 | CEC Act 2023 & ECI SIR 2026 | t-18 Elections | 1,500-2,000 | PENDING |
