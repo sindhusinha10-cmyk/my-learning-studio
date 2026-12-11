@@ -66,3 +66,17 @@ secrets/
 work/*_before.json
 
 .tmp.driveupload/
+
+# Freebuff local data (account binding, project DBs, auth profiles)
+.freebuff/
+.config/freebuff-desktop/
+.config/manicode/
+.config/freebuff-auth/
+APPDATA/Freebuff/
+freebuff-account-switch.ps1
+freebuff-account-switch.ps1.md
+prompt-freebuff-agent.md
+REVIEW_REQUEST_QWEN_FREEBUFF.md
+
+# Kilo local cache
+.kilo-cache/
