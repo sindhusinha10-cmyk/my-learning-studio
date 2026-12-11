@@ -1,14 +1,17 @@
 {
   "book_id": "mp_econ_t22_s4_msp_procurement_food_security",
   "subject": "economy",
-  "unit_id": "t-22-s4",
   "title": "Agriculture and Irrigation in Madhya Pradesh: Procurement, MSP Operations and Food Security",
   "source_type": "independent_research",
   "source_urls": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260618",
+    "https://desagri.gov.in/wp-content/uploads/2025/06/MSP-Notification-KMS-2025-26-English.pdf",
+    "https://www.global-agriculture.com/india-region/madhya-pradesh-announces-%E2%82%B92600-per-quintal-wheat-procurement-price-for-rabi-2026-27/",
+    "https://www.igrain.in/posts/rabi-2026-wheat-procurement-442-lakh-farmers-registered",
+    "https://www.bighaat.com/kisan-vedika/blogs/wheat-msp-2027-28-rate-increase-procurement-season",
     "https://www.phdcci.in/wp-content/uploads/2025/11/Warehouse-Market-in-India-2025.pdf",
     "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/RSSNAM000207.pdf"
   ],
-  "source_sha256": "c751498d8284ade5a400cdaa66c142454a114873c5fa2348023259f5abe5b7f7",
-  "page_count": 2,
-  "generated_at": "2026-12-11T12:08:00Z"
+  "source_sha256": "4891dfa4f715aa648600039d7556cae27c16ed5f6345d26a9526851cbb3a1807",
+  "generated_at": "2026-12-11T12:28:33Z"
 }
