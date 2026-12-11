@@ -29,6 +29,7 @@ except ImportError:  # flat import when only step1 is on sys.path
 SCHEMA_VERSION = 'step1.skeleton.v1'
 LEVEL_1 = 1
 LEVEL_2 = 2
+LEVEL_3 = 3
 
 
 def _node_id(title, used):
@@ -78,15 +79,22 @@ def _toc_evidence_sha256(toc):
     return hashlib.sha256(canonical.encode('utf-8')).hexdigest()
 
 
-def _chapter_node(row, order, used_ids):
-    """Build one level-2 chapter node from one TOC row."""
-    node_id = _node_id(str(row.get('title') or ''), used_ids)
+def _chapter_node_from_row(row, level, parent_id, order, used_ids):
+    """Build one chapter node from one TOC row at the given level.
+
+    Returns None when the cleaned title is empty (a row that is nothing but
+    PUA bullets or symbols), so the caller can skip it.
+    """
+    title = _clean_title(str(row.get('title') or ''))
+    if not title:
+        return None
+    node_id = _node_id(title, used_ids)
     source_map = _source_map_items(row)
     status = 'COVERED' if source_map else 'GAP'
     return dict(id=node_id,
-                parent_id=None,
-                level=LEVEL_2,
-                title=str(row.get('title') or ''),
+                parent_id=parent_id,
+                level=level,
+                title=title,
                 order=order,
                 book_id=str(row.get('book_id') or ''),
                 source_map=source_map,
@@ -121,6 +129,30 @@ def _topic_node(topic, order):
                 design_pins=topic.get('design_pins') or [])
 
 
+def _clean_title(title):
+    """Strip leading PUA bullets/symbols and NFKC ligatures from a heading."""
+    text = str(title or '')
+    import unicodedata
+    text = unicodedata.normalize('NFKC', text)
+    # Strip leading non-alphanumeric runes (PUA bullets, Wingdings, dots, etc.)
+    text = re.sub(r'^[^a-zA-Z0-9]+', '', text)
+    return text.strip()
+
+
+def _row_key(row):
+    """Key for matching a TOC row to a spine child: book_id + sheet range + title."""
+    return (str(row.get('book_id') or '').strip(),
+            row.get('sheet_start'), row.get('sheet_end'),
+            _clean_title(row.get('title')).casefold())
+
+
+def _child_key(child):
+    """Key for matching a spine child to a TOC row."""
+    return (str(child.get('book_id') or '').strip(),
+            child.get('sheet_start'), child.get('sheet_end'),
+            _clean_title(child.get('title')).casefold())
+
+
 def build_skeleton(toc, legacy=None, generated_at=None, spine=None):
     """Build one subject's skeleton.json payload.
 
@@ -151,6 +183,8 @@ def build_skeleton(toc, legacy=None, generated_at=None, spine=None):
 
     used_ids = set()
     nodes = []
+    # toc_row_id -> skeleton node id, so deeper TOC rows can find their parent.
+    row_to_node = {}
 
     # Legacy scaffold nodes are carried through unchanged, first so their ids
     # are reserved and no rebuilt node collides with them. A legacy node must
@@ -188,39 +222,72 @@ def build_skeleton(toc, legacy=None, generated_at=None, spine=None):
                 continue
             child['parent_id'] = topic_id
             child['level'] = LEVEL_2
-            child_node = _chapter_node(child, len(nodes), used_ids)
-            child_node['parent_id'] = topic_id
+            # Match the spine child to its TOC row by book_id + sheet range + title.
+            key = _child_key(child)
+            source_row = None
+            for row in rows:
+                if isinstance(row, dict) and _row_key(row) == key:
+                    source_row = row
+                    break
+            child_node = _chapter_node_from_row(child, LEVEL_2, topic_id,
+                                                len(nodes), used_ids)
+            if child_node is None:
+                continue
+            if source_row is not None:
+                child_node['source_map'] = _source_map_items(source_row)
+                child_node['status'] = 'COVERED' if child_node['source_map'] else 'GAP'
+                row_to_node[str(source_row.get('id') or '')] = child_node['id']
             nodes.append(child_node)
 
     # Unassigned chapters stay level 1 with no parent.
     unassigned = spine.get('unassigned') if isinstance(spine.get('unassigned'), list) else []
-    for order, chapter in enumerate(unassigned):
+    for chapter in unassigned:
         if not isinstance(chapter, dict):
             continue
-        title = str(chapter.get('title') or '')
+        title = _clean_title(str(chapter.get('title') or ''))
+        if not title:
+            continue
         if legibility.is_truncated_or_prose_heading(title):
             continue
-        node = _chapter_node(chapter, len(nodes), used_ids)
+        node = _chapter_node_from_row(chapter, LEVEL_1, None,
+                                      len(nodes), used_ids)
+        if node is None:
+            continue
         nodes.append(node)
 
-    # All remaining TOC rows that the spine did not claim become level-2 nodes
-    # under no topic, preserving every extracted chapter as evidence.
+    # Remaining TOC rows: drop truncated fragments, then attach deeper rows to
+    # their parent (matched by parent_id -> source row -> skeleton node id).
     claimed_titles = set()
     for node in nodes:
         if node.get('level') == LEVEL_2:
             claimed_titles.add(str(node.get('title') or ''))
-    for order, row in enumerate(rows):
+    for row in rows:
         if not isinstance(row, dict):
             continue
-        title = str(row.get('title') or '')
+        title = _clean_title(str(row.get('title') or ''))
         if not title:
             continue
         if legibility.is_truncated_or_prose_heading(title):
             continue
         if title in claimed_titles:
             continue
-        node = _chapter_node(row, len(nodes), used_ids)
+        row_id = str(row.get('id') or '')
+        row_level = int(row.get('level') or 1)
+        row_parent_id = str(row.get('parent_id') or '')
+        # If this row's parent is a source row we already turned into a node,
+        # attach this row as a child of that node (one level deeper).
+        parent_node_id = row_to_node.get(row_parent_id) if row_parent_id else None
+        if parent_node_id:
+            node_level = LEVEL_3
+        else:
+            node_level = row_level if row_level in (LEVEL_1, LEVEL_2) else LEVEL_2
+        node = _chapter_node_from_row(row, node_level, parent_node_id,
+                                      len(nodes), used_ids)
+        if node is None:
+            continue
         nodes.append(node)
+        if row_id:
+            row_to_node[row_id] = node['id']
 
     covered = sum(1 for node in nodes if str(node.get('status') or '') == 'COVERED')
     gap = sum(1 for node in nodes if str(node.get('status') or '') == 'GAP')

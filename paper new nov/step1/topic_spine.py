@@ -317,7 +317,7 @@ def chapter_source_map(chapter):
     return [dict(book_id=_clean(chapter.get('book_id'), 120), sheet_start=start, sheet_end=end)]
 
 
-def _topic_id(topic, used):
+def _topic_id(topic, used=None):
     """Stable identifier for one declared topic.
 
     `topic` may be a bare title string (backward compatibility) or a full topic
@@ -327,6 +327,8 @@ def _topic_id(topic, used):
     instead of a truncated 48-character slug. Otherwise the title is slugged,
     deduplicated against `used`, and truncated to 48 characters.
     """
+    if used is None:
+        used = set()
     if isinstance(topic, str):
         explicit_id = ''
         title = topic

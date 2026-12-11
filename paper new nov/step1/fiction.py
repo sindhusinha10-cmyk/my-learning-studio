@@ -3,7 +3,7 @@
 A topic whose chapters carry no real book and sheet range is not silently
 promoted into a REAL segment. It is framed as FICTION instead: the segment
 exists in the story so the reader sees the topic, but its provenance is
-'FICTION' and it carries no source_map, so it contributes nothing to coverage.
+'FICTIONAL' and it carries no source_map, so it contributes nothing to coverage.
 
     proposals = fiction.propose_fictions(unframed, nodes, subject,
                                          start_order=len(segments) + 1)
@@ -12,8 +12,16 @@ exists in the story so the reader sees the topic, but its provenance is
 """
 from __future__ import annotations
 
+try:
+    from . import topic_spine
+except ImportError:  # flat import when only step1 is on sys.path
+    import topic_spine
+
 FURTHER_TOPICS = 'Further topics'
 FICTION_NOTE = 'No real book and sheet range supports this topic.'
+
+# Expose topic_spine._topic_id so callers can compute stable topic ids.
+_topic_id = topic_spine._topic_id
 
 
 def propose_fictions(unframed, nodes, subject, start_order=1):
