@@ -1,0 +1,86 @@
+{
+  "subject": "polity",
+  "folder": "work/subjects/polity/current",
+  "source_type": "independent_research",
+  "generated_at": "2026-12-11T00:00:00Z",
+  "plan_file": "CURRENT-AFFAIRS-PLAN.md",
+  "plan_sha256": "b2ea0a66fcd0bbcc2c8fc0f83cb3f0520c6412dde5ea6f54bb03cd543e35c3eb",
+  "files": [
+    {
+      "file": "01_106th_amendment_nari_shakti_vandan_2023.md",
+      "title": "106th Constitutional Amendment Act, 2023 (Nari Shakti Vandan Adhiniyam)",
+      "toc_mapping": ["t-7 Amendment", "t-8 Basic Structure", "t-11 Parliament"],
+      "pages_count": 5,
+      "word_count_wc": 3107,
+      "source_sha256": "a7ba13726f97322da88a875514552f13607c08ec01a42b22a468766da1a2cffb",
+      "source_urls": [
+        "https://www.pib.gov.in/FactsheetDetails.aspx?id=150905&ModuleId=16&reg=3&lang=1",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2189915&reg=3&lang=1",
+        "http://www.egazette.nic.in/WriteReadData/2023/250382.pdf",
+        "https://prsindia.org/billtrack/the-constitution-one-hundred-and-twenty-eighth-amendment-bill-2023",
+        "http://vidhansabha.mp.gov.in/"
+      ]
+    },
+    {
+      "file": "02_129th_amendment_one_nation_one_election_2024.md",
+      "title": "Constitution (129th Amendment) Bill, 2024: One Nation One Election",
+      "toc_mapping": ["t-7 Amendment", "t-11 Parliament", "t-18 Elections"],
+      "pages_count": 5,
+      "word_count_wc": 3280,
+      "source_sha256": "e40a09035e475d3be4ae5c2a055bb8a7c333e817af2f3a421e104480108726cb",
+      "source_urls": [
+        "https://prsindia.org/billtrack/the-constitution-one-hundred-and-twenty-ninth-amendment-bill-2024",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2013807",
+        "http://www.lawcommissionofindia.nic.in/170/170%20Report.pdf",
+        "https://www.niti.gov.in/sites/default/files/2019-01/Analysis%20of%20Simultaneous%20Elections.pdf"
+      ]
+    },
+    {
+      "file": "03_electoral_bonds_verdict_2024.md",
+      "title": "Electoral Bonds SC Verdict (15 February 2024)",
+      "toc_mapping": ["t-4 Fundamental Rights", "t-11 Parliament", "t-18 Elections"],
+      "pages_count": 5,
+      "word_count_wc": 2622,
+      "source_sha256": "e44f6a3eaac489442182b76f68d11beae6b89f7da2768deb331929446087e76d",
+      "source_urls": [
+        "https://api.sci.gov.in/supremecourt/2017/27935/27935_2017_1_1501_50573_Judgement_15-Feb-2024.pdf",
+        "https://www.eci.gov.in/electoral-bonds-data/",
+        "https://adrindia.org/"
+      ]
+    },
+    {
+      "file": "04_sc_st_subclassification_verdict_2024.md",
+      "title": "SC/ST Sub-Classification 7-Judge Verdict (1 August 2024)",
+      "toc_mapping": ["t-10 State Executive/Governor", "t-19 Scheduled Areas"],
+      "pages_count": 5,
+      "word_count_wc": 2377,
+      "source_sha256": "ad34bc80995fc989e3643b09b2de916339632e34622de7caa550b0d186ac3c6c",
+      "source_urls": [
+        "https://api.sci.gov.in/supremecourt/2024/39157/39157_2024_1_1501_66169_Judgement_01-Aug-2024.pdf",
+        "http://ncsc.nic.in/",
+        "http://ncst.nic.in/",
+        "https://tribal.mp.gov.in/"
+      ]
+    },
+    {
+      "file": "05_bns_bnss_bsa_criminal_law_overhaul_2023.md",
+      "title": "BNS/BNSS/BSA 2023 Criminal Law Overhaul",
+      "toc_mapping": ["t-13 Supreme Court", "t-4 Fundamental Rights", "t-10 State Executive/Governor"],
+      "pages_count": 5,
+      "word_count_wc": 2904,
+      "source_sha256": "e00777724e1662aecb5d18ce00636f9a6687bac965549b85b5ad5266bf4928ad",
+      "source_urls": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2039055",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287679&reg=3&lang=1",
+        "http://www.egazette.nic.in/WriteReadData/2023/248100.pdf",
+        "https://bprd.nic.in/",
+        "https://www.mppolice.gov.in/"
+      ]
+    }
+  ],
+  "verification": {
+    "dash_check": "grep for UTF-8 en-dash and em-dash sequences returned 0 in all 6 .md files on 2026-12-11",
+    "word_count_note": "wc -w totals (2377 to 3280) exceed the 1500-2000 target band in the brief; headings, tables and source lists are included in wc -w. Flagged for batch review, not silently trimmed.",
+    "pages_check": "each of files 01-05 contains page locators 1, 2, 3, 4, 5 exactly once"
+  }
+}

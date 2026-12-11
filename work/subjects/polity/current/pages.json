@@ -1,0 +1,45 @@
+{
+  "subject": "polity",
+  "folder": "work/subjects/polity/current",
+  "generated_at": "2026-12-11T00:00:00Z",
+  "note": "Per-file page counts are in each step0_meta below. Full text lives in the .md files with page locators 1 to 5. This file is non-empty by design for batch review.",
+  "files": [
+    {
+      "file": "01_106th_amendment_nari_shakti_vandan_2023.md",
+      "toc": ["t-7 Amendment", "t-8 Basic Structure", "t-11 Parliament"],
+      "pages": [1, 2, 3, 4, 5],
+      "source_sha256": "a7ba13726f97322da88a875514552f13607c08ec01a42b22a468766da1a2cffb"
+    },
+    {
+      "file": "02_129th_amendment_one_nation_one_election_2024.md",
+      "toc": ["t-7 Amendment", "t-11 Parliament", "t-18 Elections"],
+      "pages": [1, 2, 3, 4, 5],
+      "source_sha256": "e40a09035e475d3be4ae5c2a055bb8a7c333e817af2f3a421e104480108726cb"
+    },
+    {
+      "file": "03_electoral_bonds_verdict_2024.md",
+      "toc": ["t-4 Fundamental Rights", "t-11 Parliament", "t-18 Elections"],
+      "pages": [1, 2, 3, 4, 5],
+      "source_sha256": "e44f6a3eaac489442182b76f68d11beae6b89f7da2768deb331929446087e76d"
+    },
+    {
+      "file": "04_sc_st_subclassification_verdict_2024.md",
+      "toc": ["t-10 State Executive/Governor", "t-19 Scheduled Areas"],
+      "pages": [1, 2, 3, 4, 5],
+      "source_sha256": "ad34bc80995fc989e3643b09b2de916339632e34622de7caa550b0d186ac3c6c"
+    },
+    {
+      "file": "05_bns_bnss_bsa_criminal_law_overhaul_2023.md",
+      "toc": ["t-13 Supreme Court", "t-4 Fundamental Rights", "t-10 State Executive/Governor"],
+      "pages": [1, 2, 3, 4, 5],
+      "source_sha256": "e00777724e1662aecb5d18ce00636f9a6687bac965549b85b5ad5266bf4928ad"
+    }
+  ],
+  "pending_files": [
+    "06_sita_soren_verdict_2024.md",
+    "07_tamil_nadu_governor_2025_special_reference.md",
+    "08_cec_act_2023_sir_2026.md",
+    "09_16th_finance_commission_2025.md",
+    "10_classical_languages_expansion_2024.md"
+  ]
+}
