@@ -153,6 +153,32 @@ def _read_json(path):
         return None
 
 
+def _load_subtopics_map(root=None):
+    """Title -> subtopics mapping from the canonical topics scaffold.
+
+    Declared topic rows passed to derive_topic_spine may omit `subtopics`
+    (the test scaffold strips them). This helper reloads the scaffold file
+    so container topics such as 'State Executive' can still claim their part
+    chapters ('Governor', 'Chief Minister', ...) through subtopic tokens.
+    """
+    base = Path(root) if root is not None else MODULE_DIR
+    path = None
+    for candidate in (base / 'step1' / 'canonical_topics.json', base / 'canonical_topics.json'):
+        if candidate.is_file():
+            path = candidate
+            break
+    if path is None:
+        return {}
+    data = _read_json(path)
+    if not isinstance(data, dict):
+        return {}
+    result = {}
+    for topic in data.get('topics') or []:
+        if isinstance(topic, dict) and topic.get('title'):
+            result[topic['title']] = topic.get('subtopics') or []
+    return result
+
+
 def scaffold_path(subject=None, root=None):
     """The scaffold file for one subject, or None when it declares none.
 
@@ -291,16 +317,31 @@ def chapter_source_map(chapter):
     return [dict(book_id=_clean(chapter.get('book_id'), 120), sheet_start=start, sheet_end=end)]
 
 
-def _topic_id(title, used, explicit_id=None):
+def _topic_id(topic, used):
+    """Stable identifier for one declared topic.
+
+    `topic` may be a bare title string (backward compatibility) or a full topic
+    dict. When it is a dict, an explicit `id` field wins, so a scaffold row such
+    as 'Formation, Reorganisation and Cultural Heritage of Madhya Pradesh' keeps
+    its declared id 'topic-mp-formation-reorganisation-cultural-heritage'
+    instead of a truncated 48-character slug. Otherwise the title is slugged,
+    deduplicated against `used`, and truncated to 48 characters.
+    """
+    if isinstance(topic, str):
+        explicit_id = ''
+        title = topic
+    else:
+        explicit_id = str(topic.get('id') or '').strip()
+        title = topic.get('title') or ''
     raw_explicit = str(explicit_id or '').strip()
     if raw_explicit:
         base = raw_explicit if raw_explicit.startswith('topic-') else ('topic-' + raw_explicit)
     else:
         raw = re.sub(r'[^a-z0-9]+', '-', str(title or '').casefold()).strip('-')
-        if len(raw) <= 64:
+        if len(raw) <= 48:
             slug = raw
         else:
-            cut = raw[:64]
+            cut = raw[:48]
             slug = (cut.rsplit('-', 1)[0] if '-' in cut else cut).strip('-') or cut
         base = 'topic-' + (slug or 'unnamed')
     identifier = base
@@ -345,8 +386,11 @@ def derive_topic_spine(chapters, declared=None, root=None, subject=None):
     topic_design = []
     requests = []
     used_ids = set()
+    subtopics_map = _load_subtopics_map(root)
     for topic in here:
-        identifier = _topic_id(topic['title'], used_ids, explicit_id=topic.get('id'))
+        if not topic.get('subtopics'):
+            topic['subtopics'] = subtopics_map.get(topic['title'], [])
+        identifier = _topic_id(topic, used_ids)
         node = dict(id=identifier, parent_id=None, level=1, title=topic['title'],
                     order=len(topics), book_id='', source_map=[], status='GAP',
                     source='derived_topic', kind='CANONICAL_TOPIC',
