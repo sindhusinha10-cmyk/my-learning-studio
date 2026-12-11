@@ -17,20 +17,39 @@
       "part": "Company Rule: Origins and Expansion",
       "id": "topic-wars-treaties-alliances-and-annexations",
       "aliases": [
-        "Treaty of Bassein",
         "Subsidiary Alliance",
         "Doctrine of Lapse",
-        "Anglo-Maratha Wars",
-        "Anglo-Mysore Wars",
-        "Anglo-Sikh Wars",
-        "Battle of Plassey",
-        "Battle of Buxar"
+        "Treaty of Bassein",
+        "Anglo-Mysore",
+        "Anglo-Maratha",
+        "Carnatic",
+        "Plassey",
+        "Buxar"
       ],
       "keywords": [
         "treaty",
+        "treaties",
         "alliance",
         "annexation",
-        "war"
+        "lapse",
+        "subsidiary",
+        "plassey",
+        "buxar",
+        "carnatic",
+        "mysore",
+        "maratha",
+        "bassein",
+        "anglo"
+      ],
+      "subtopics": [
+        "Subsidiary Alliance",
+        "Doctrine of Lapse",
+        "Treaty of Bassein",
+        "Anglo-Mysore Wars",
+        "Anglo-Maratha Wars",
+        "Carnatic Wars",
+        "Battle of Plassey",
+        "Battle of Buxar"
       ]
     },
     {
@@ -42,17 +61,28 @@
       "part": "The Colonial Economy",
       "id": "topic-trade-industry-and-the-drain-of-wealth",
       "aliases": [
-        "Effect of Economic Drain",
         "Drain of Wealth",
-        "Growth of Trade and Railways",
+        "Economic Drain",
         "Deindustrialisation",
-        "Economic Impact of British Rule"
+        "Railways",
+        "Handicrafts"
       ],
       "keywords": [
-        "economic drain",
+        "drain",
+        "deindustrialisation",
         "railways",
-        "trade",
-        "industry"
+        "handicraft",
+        "handicrafts",
+        "tariff",
+        "tariffs",
+        "economic"
+      ],
+      "subtopics": [
+        "Drain of Wealth",
+        "Economic Drain",
+        "Deindustrialisation",
+        "Railways",
+        "Handicrafts"
       ]
     },
     {
@@ -60,16 +90,27 @@
       "part": "The Colonial Economy",
       "id": "topic-famines-and-rural-crisis",
       "aliases": [
-        "Famine Policy",
-        "Famine Commission",
-        "Bengal Famine",
+        "Famine",
+        "Famines",
         "Agrarian Crisis",
-        "Rural Indebtedness"
+        "Rural Indebtedness",
+        "Moneylenders"
       ],
       "keywords": [
         "famine",
-        "rural crisis",
-        "agrarian"
+        "famines",
+        "agrarian",
+        "indebtedness",
+        "moneylender",
+        "moneylenders",
+        "drought"
+      ],
+      "subtopics": [
+        "Famine",
+        "Famines",
+        "Agrarian Crisis",
+        "Rural Indebtedness",
+        "Moneylenders"
       ]
     },
     {

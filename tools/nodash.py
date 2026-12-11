@@ -83,7 +83,18 @@ def _iter_target_files(targets):
             yield raw, None
 
 
+def _configure_stdio():
+    """Ensure UTF-8 output with replacement on Windows cp1252 consoles."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            try:
+                stream.reconfigure(encoding='utf-8', errors='replace')
+            except Exception:
+                pass
+
+
 def main(argv):
+    _configure_stdio()
     args = [a for a in argv[1:] if a != '--fix']
     if args:
         items = list(_iter_target_files(args))

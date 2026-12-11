@@ -73,7 +73,9 @@ SCAFFOLD = MODULE_DIR / 'canonical_topics.json'
 # scaffold file of its own gets no scaffold, and its chapters stay top level.
 SCAFFOLD_FILES = {'polity': 'canonical_topics.json',
                   'modern-history': 'canonical_topics.modern-history.json',
-                  'economy': 'canonical_topics.economy.json'}
+                  'economy': 'canonical_topics.economy.json',
+                  'geography': 'canonical_topics.geography.json',
+                  'science': 'canonical_topics.science.json'}
 PIN_FILE = Path('design') / 'ai_toc_approval.json'
 MIN_SHARED_TOKENS = 1
 # A topic that names a geographic scope can only be evidenced by a chapter that
