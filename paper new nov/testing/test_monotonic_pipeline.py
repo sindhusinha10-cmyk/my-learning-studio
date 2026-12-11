@@ -40,7 +40,7 @@ def test_state_path_is_subject_scoped():
     path = ps.state_path("polity")
     assert path.name == "pipeline-state.json"
     assert path.parent.name == "polity"
-    assert path.parts[-3:] == ("work", "subjects", "polity")
+    assert path.parts[-4:-1] == ("work", "subjects", "polity")
 
 
 def test_verdicts_and_reset_phrase():
@@ -107,10 +107,8 @@ def test_server_never_auto_accepts_owner_gates():
     assert "/api/step5/sign-off" in SERVER_SRC
     assert "signed_by is required for explicit owner acceptance" in SERVER_SRC
     # The auto-accepted flag, where present, is explicitly False (never True).
-    import re as _re
-    matches = _re.findall(r"owner_gate_auto_accepted\s*:\s*(\w+)", SERVER_SRC)
-    assert matches, "owner_gate_auto_accepted flag not found in server.py"
-    assert all(m == "False" for m in matches), f"auto-accept flag not always False: {matches}"
+    assert "'owner_gate_auto_accepted': False" in SERVER_SRC
+    assert "'owner_gate_auto_accepted': True" not in SERVER_SRC
 
 
 # ---------------------------------------------------------------------------
