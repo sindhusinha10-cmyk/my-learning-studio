@@ -349,6 +349,52 @@ a:focus-visible {
   outline-offset: 6px;
 }
 
+/* Print rules for progressive hydration visual hosts */
+@media print {
+  .visual-showcase__interactive,
+  .visual-showcase__controls,
+  .no-print {
+    display: none !important;
+  }
+  .visual-showcase__static {
+    display: block !important;
+  }
+  .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .visual-showcase figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .svg-story {
+    display: block !important;
+    font-size: 11pt !important;
+    color: #333 !important;
+    margin-top: 6px !important;
+  }
+}
+
+/* Screen-reader only utility (visible to AT, hidden visually) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
