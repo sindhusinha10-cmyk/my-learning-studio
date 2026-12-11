@@ -1,14 +1,14 @@
 {
   "book_id": "mp_econ_t22_s1_land_use_cropping",
   "subject": "economy",
-  "unit_id": "t-22-s1",
   "title": "Agriculture and Irrigation in Madhya Pradesh: Land Use, Rainfed Farming and Cropping Pattern",
   "source_type": "independent_research",
   "source_urls": [
     "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/RSSNAM000207.pdf",
-    "https://www.cwc.gov.in/sites/default/files/7-sprinkler-irrigation-india.pdf"
+    "https://www.drishtiias.com/state-pcs-current-affairs/economic-survey-of-madhya-pradesh-2025-26",
+    "https://www.cwc.gov.in/sites/default/files/7-sprinkler-irrigation-india.pdf",
+    "https://www.indiabudget.gov.in/budget2025-26/economicsurvey/doc/eschapter/echap09.pdf"
   ],
-  "source_sha256": "46ccb26a0ff0d9c913d238da12eb2bea9593012e5acf8dd33e9b25f6484956f6",
-  "page_count": 2,
-  "generated_at": "2026-12-11T12:08:00Z"
+  "source_sha256": "0d54c6e289050225539b67ed5a856c261dfa6a30413a8008e4a03e984bcce993",
+  "generated_at": "2026-12-11T12:28:33Z"
 }

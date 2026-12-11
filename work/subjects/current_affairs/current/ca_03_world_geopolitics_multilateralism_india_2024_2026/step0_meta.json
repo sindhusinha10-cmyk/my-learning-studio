@@ -1,0 +1,19 @@
+{
+  "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+  "subject": "current_affairs",
+  "linked_subjects": [
+    "polity",
+    "modern-history"
+  ],
+  "title": "World Current Affairs: BRICS-11 Expansion, India's 2026 BRICS Chairship, Global South Diplomacy and UNESCO Heritage",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://www.pib.gov.in/PressNoteDetails.aspx?id=159946&NoteId=159946&ModuleId=3&reg=21&lang=1",
+    "https://www.mea.gov.in/Portal/ForeignRelation/BRICS-2025.pdf",
+    "https://whc.unesco.org/en/statesparties/in/",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2152148"
+  ],
+  "source_sha256": "3d2409dc86a9b27347877f7ea702552494ae891eec0ba93d43afa5d094d89059",
+  "pages_count": 1,
+  "generated_at": "2026-12-11T12:47:48Z"
+}

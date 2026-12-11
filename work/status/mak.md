@@ -1,6 +1,6 @@
 # Status: mak
 
-**Last Updated (UTC):** `2026-12-11T12:22:00Z`
+**Last Updated (UTC):** `2026-12-11T12:28:00Z`
 **Branch:** `arena/deepai-master-factory` (synced via Google Drive `mppsc`; no direct GitHub push access from this session)
 
 ## Completed Work
@@ -19,6 +19,13 @@
   8. `mh_res_08_famines_rural_crisis_codes` ([folder](https://drive.google.com/drive/folders/1BtvbDkc4Do-XLAWEHB4N_d4s3goLvBrQ)): Sequence of Famines (`t-6-s1`), Revenue/Export (`t-6-s2`), Famine Codes (`t-6-s3`), Debt/Moneylenders/Land Alienation (`t-6-s4`).
   9. `mh_res_09_caste_women_social_legislation` ([folder](https://drive.google.com/drive/folders/1MuMcxwJ16dNgPo0brEkzr0sQrQKDBEqE)): Caste & Untouchability (`t-7-s1`), Condition of Women (`t-7-s2`), Sati Regulation 1829 (`t-7-s3`), Widow Remarriage 1856 & Age of Consent 1891 (`t-7-s4`).
   10. `mh_res_10_revolutionary_and_post_independence` ([folder](https://drive.google.com/drive/folders/10Va8PfmNE-itULhG1OYt_05escTb2uWn)): Anushilan/Jugantar (`t-13-s1`), Ghadar (`t-13-s2`), HRA/HSRA (`t-13-s3`), Union Consolidation (`t-23-s1`), One Party Dominance (`t-23-s4`), Emergency & Coalition Politics (`t-23-s5`).
+  11. `mh_res_11_current_affairs_heritage_2024_2026` ([folder](https://drive.google.com/drive/folders/1sES0wK_kckXUFYIYotbIOTyLUq0YlJ2v)): 2024-2025 MP UNESCO Tentative List expansion (10 sites/serial nominations including Gwalior Fort, Khooni Bhandara, Bhojeshwar, Ramnagar Gond monuments, Bundela Fortresses), MP expansion to 55 districts (Mauganj, Maihar, Pandhurna), and legal decolonisation via BNS/BNSS/BSA 2023 effective 1 July 2024.
+- **5 Sourced `polity` Research & 2024-2026 Current Affairs Books (`work/subjects/polity/books/`):** Created and uploaded 15 files (`book.md`, non-empty `pages.json`, `step0_meta.json` with verified PIB/SCI/PRS URLs):
+  1. `pol_res_01_amendments_basic_structure_ca_2024_2026` ([folder](https://drive.google.com/drive/folders/1QtNrk84hipj6I9nceQF2B1FgYG0GBO8S)): `t-7-s1..s5`, `t-8-s1..s5`, 106th Constitutional Amendment Act (Nari Shakti Vandan Adhiniyam 2023), 129th Amendment Bill 2024 (One Nation One Election / Kovind Committee).
+  2. `pol_res_02_union_state_exec_parliament_ca` ([folder](https://drive.google.com/drive/folders/1ZrOr56lRR3Aj6qLQlNN2s6GJbas5QgxG)): `t-9-s1..s6`, `t-10-s3..s4`, `t-11-s1..s2, s5..s6`, `t-12-s5`, *Sita Soren* (2024) parliamentary privilege verdict, JPC on Simultaneous Elections, MP 55-district & legislative representation.
+  3. `pol_res_03_judiciary_criminal_laws_landmark_2024_2026` ([folder](https://drive.google.com/drive/folders/1j_5MdU-8GJWj48Xl2jA1t7W_0w3PdfBf)): `t-13-s1..s3, s5`, Electoral Bonds 5-judge verdict (15 Feb 2024), SC/ST Sub-Classification 7-judge verdict (*Davinder Singh*, 1 Aug 2024), and BNS/BNSS/BSA 2023 nationwide implementation (1 July 2024 to July 2026).
+  4. `pol_res_04_elections_federalism_16th_fc_local_bodies` ([folder](https://drive.google.com/drive/folders/1h4NOKU5Zgr-5Sc9D0EVr4dlp0Fd4Jvaq)): `t-16-s1..s2, s4..s6`, `t-18-s6`, CEC and Other Election Commissioners Act 2023 & ECI SIR 2026, and 16th Finance Commission Report (Dr. Arvind Panagariya, submitted 17 Nov 2025 for 2026-27 to 2030-31).
+  5. `pol_res_05_special_provisions_languages_schedules` ([folder](https://drive.google.com/drive/folders/17ClLfuchvGd099aCj8-PuF5AtOZRnl7u)): `t-19-s3`, `t-20-s1..s6`, Article 371 asymmetric federalism, *In Re: Article 370*, 11 Classical Languages (Oct 2024 expansion), and Schedules 1 to 12.
 - **Webapp Independent Research Pipeline:**
   - Implemented `POST /api/step1/independent-research` (plus `/api/step1/research` compatibility alias) in [paper new nov/step0/server.py](https://drive.google.com/file/d/1lAZNotZngqB7-UVCFo6DG6nA5PPlzVKF/view?usp=drivesdk): reads `coverage.json` `GAP`/`PARTIAL` units, invokes `free_model_router.route_free_completion` (`$0.00` free admitted routes only), writes `work/subjects/<slug>/books/<book_id>/{book.md,pages.json,step0_meta.json}` with zero forbidden dashes, updates `book_md_index.json`, and triggers a Step 1 rebuild without ever auto-accepting Owner gates.
   - Updated [paper new nov/frontend/src/views/Step1View.jsx](https://drive.google.com/file/d/1KNf0mgpUgCkuMZjxI73KZr8dSX1KCV6h/view?usp=drivesdk) to call `POST /api/step1/independent-research` with `{ subject }` and display created `.md` books, clickable source citation URLs, route/model provenance, Step 1 rebuild status, and coverage before/after percentages.
@@ -37,7 +44,8 @@
 - **Drive Cleanup:** Quarantined 20 clutter/cache/duplicate files into `can_be_deleted/` and backed up every replaced file into `_gemini_backup/`.
 
 ### 3. Verified Test, Coverage & Nodash Counts
-- **10 `modern-history` research books:** `toc_extractor._parse_markdown` + `legibility.is_unlegible` extracted `47` clean `#`/`##` headings with `0` unlocated, `0` unlegible, and `0` `promoted_body_headings`.
+- **11 `modern-history` + 5 `polity` research books (48 files total):** `toc_extractor._parse_markdown` + `legibility.is_unlegible` extracted `96` clean `#`/`##` headings (`51` modern-history + `45` polity) with `0` unlocated, `0` unlegible, `0` `promoted_body_headings`, and `0` forbidden dashes (`tools/nodash.py` exit `0`).
+- **`polity` coverage & current affairs:** Closed `+40` PARTIAL units from the older Drive snapshot (`55/112` = `49.1%` -> `95/112` = `84.8%`) and layered verified 2024-2026 Current Affairs directly onto Kilo's `96.4%` Polity baseline.
 - **`modern-history` coverage:** Before: `90/128` (`70.3%`, Kilo run) / `93/128` (`72.7%`, Drive snapshot, `12` GAP, `23` PARTIAL) -> Simulated After: **`128/128` (`100.0%`, `0` GAP, `0` PARTIAL)**, exceeding `G-COV-1 >= 90.0%`.
 - **Unit tests & syntax:** `12/12` unit tests in `test_step1_toc_quality_guards.py` PASS; `python3 -m py_compile` clean on `server.py`, `toc_extractor.py`, and all staged Python modules.
 - **Nodash check:** `tools/nodash.py` exit `0` (`0` forbidden `U+2013`/`U+2014` dashes across all 30 research book files, `toc_extractor.py`, `server.py`, `Step1View.jsx`, `work/status/mak.md`, and `architecture/ARCHITECTURE-LOG.md`).

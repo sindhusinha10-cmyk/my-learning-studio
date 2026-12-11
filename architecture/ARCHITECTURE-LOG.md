@@ -470,6 +470,7 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 - **Webapp Research Pipeline:** Implemented `POST /api/step1/independent-research` (and `/api/step1/research` alias) in `paper new nov/step0/server.py` using `free_model_router.route_free_completion` (`$0.00` free admitted routes only), updating `book_md_index.json` and triggering Step 1 rebuild. Wired `paper new nov/frontend/src/views/Step1View.jsx` to call the endpoint and render created `.md` books, citations, and coverage delta.
 - **Verification & Gates:** `py_compile` clean; `tools/nodash.py` exit `0` across all 30 book files, `toc_extractor.py`, `server.py`, `Step1View.jsx`, `work/status/mak.md`, and `architecture/ARCHITECTURE-LOG.md`. Owner gates (`Step 1 accept_toc`, `Step 5 sign-off`) remain `PENDING`.
 
+<<<<<<< HEAD
 ## 2026-12-11T19:35:00Z | claude
 
 - **User Request / Amendment:**
@@ -524,3 +525,9 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - Step 1 `accept_toc`: PENDING_M4_REVIEW (Polity, Modern History, Economy).
   - Step 5 `sign-off`: PENDING (All subjects).
   - Policy: No gate is auto-accepted or bypassed.
+
+### 2026-12-11T12:28:00Z [mak] Current Affairs Deepening (2024-2026) for `modern-history` (`mh_res_11`) & `polity` (`pol_res_01` to `pol_res_05`)
+
+- **`modern-history` Current Affairs (`mh_res_11_current_affairs_heritage_2024_2026`):** Added verified 2024-2026 updates covering MP's 10 new UNESCO Tentative List properties/serial nominations (PIB PRID 2152148; UNESCO 2026), expansion to 55 districts (Mauganj, Maihar, Pandhurna; PIB PRID 2290995), and legal decolonisation under BNS/BNSS/BSA 2023 effective 1 July 2024 (PIB PRID 2289475).
+- **`polity` Research & Current Affairs (`pol_res_01` to `pol_res_05`):** Audited `work/subjects/polity/step1/coverage.json` (`57` PARTIAL units) and created 5 sourced Markdown books covering `t-7`, `t-8`, `t-9`, `t-10`, `t-11`, `t-12`, `t-13`, `t-16`, `t-18`, `t-19`, `t-20` enriched with verified 2023-2026 developments: 106th Amendment Act (Nari Shakti Vandan), 129th Amendment Bill 2024 (One Nation One Election / Kovind Committee), Electoral Bonds SC verdict (15 Feb 2024), SC/ST Sub-Classification 7-judge verdict (1 Aug 2024), *Sita Soren* (2024), BNS/BNSS/BSA 2023, CEC Act 2023 & ECI SIR 2026, 16th Finance Commission Report (17 Nov 2025 for 2026-31), and 11 Classical Languages (Oct 2024).
+- **Verification:** `49` clean `#`/`##` headings extracted across the 6 new books (`0` unlocated, `0` unlegible, `0` `promoted_body_headings`), `tools/nodash.py` exit `0`. Owner gates (`Step 1 accept_toc`, `Step 5 sign-off`) remain `PENDING`.

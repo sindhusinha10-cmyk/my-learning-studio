@@ -1,14 +1,17 @@
 {
   "book_id": "mp_econ_t22_s3_irrigation_cad_groundwater",
   "subject": "economy",
-  "unit_id": "t-22-s3",
   "title": "Agriculture and Irrigation in Madhya Pradesh: Irrigation Potential, Command Area Development and Groundwater",
   "source_type": "independent_research",
   "source_urls": [
-    "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/RSSNAM000207.pdf",
-    "https://www.cwc.gov.in/sites/default/files/7-sprinkler-irrigation-india.pdf"
+    "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2301975&reg=3&lang=1",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2223845",
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2000254",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206073&reg=3&lang=1",
+    "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2327340",
+    "https://www.cwc.gov.in/sites/default/files/7-sprinkler-irrigation-india.pdf",
+    "https://www.nitiforstates.gov.in/public-assets/Policy/policy_files/RSSNAM000207.pdf"
   ],
-  "source_sha256": "3e253a283f71d503e2abb95eb690e06c5995989a6475a1d05e89c0da9a22396a",
-  "page_count": 2,
-  "generated_at": "2026-12-11T12:08:00Z"
+  "source_sha256": "976b6fc3a457c4a854264b4f19ea91574344274dce2b0a9b6eb363bdd861d94f",
+  "generated_at": "2026-12-11T12:28:33Z"
 }

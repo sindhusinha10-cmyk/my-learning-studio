@@ -1,17 +1,17 @@
 {
   "book_id": "mp_econ_t22_s5_livestock_dairy_fisheries_mfp",
   "subject": "economy",
-  "unit_id": "t-22-s5",
   "title": "Agriculture and Irrigation in Madhya Pradesh: Livestock, Dairy, Fisheries and Minor Forest Produce",
   "source_type": "independent_research",
   "source_urls": [
     "https://www.dahd.gov.in/static/uploads/2026/06/9ae804b82e59e283443396dbb5a245e0.pdf",
     "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2195049&reg=3&lang=1",
+    "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2327340",
+    "https://www.nddb.coop/sites/default/files/pdfs/NDDB_AR_2024_25_Eng.pdf",
     "https://trifed.tribal.gov.in/en/non/timber/msp-mfp",
     "https://ies.gov.in/arthapedia/concept/minor-forest-produce-mfp",
     "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1632397"
   ],
-  "source_sha256": "bf16f2eb79fbc0ed0c5a8082e7a1c40467c334fb8672a0395f7a58d0baaf44a0",
-  "page_count": 2,
-  "generated_at": "2026-12-11T12:08:00Z"
+  "source_sha256": "a8d12b074d436160e3ec63bc88822fb2bab8d58dc410779872b27ff29d72b40a",
+  "generated_at": "2026-12-11T12:28:33Z"
 }
