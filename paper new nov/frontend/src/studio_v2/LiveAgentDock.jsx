@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const AGENT_COLORS = {
-  Kilo: 'bg-indigo-100 text-indigo-900 border-indigo-300',
-  Aniket: 'bg-teal-100 text-teal-900 border-teal-300',
-  Qoder: 'bg-amber-100 text-amber-950 border-amber-300',
-  'Researcher 2': 'bg-sky-100 text-sky-900 border-sky-300',
-  Worker: 'bg-stone-200 text-stone-900 border-stone-300',
+  Kilo: 'badge',
+  Aniket: 'badge-ok',
+  Qoder: 'badge-warn',
+  'Researcher 2': 'badge',
+  Worker: 'badge',
 };
 
 const SEED_EVENTS = {
@@ -198,29 +198,49 @@ export default function LiveAgentDock({
     });
   }
 
+  // ESC key to collapse dock
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape' && !collapsed) {
+        setCollapsed(true);
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [collapsed]);
+
   const activeEvents = eventsByMode[mode] || [];
   const badgeClass = AGENT_COLORS[currentAgent] || AGENT_COLORS.Worker;
+
+  // Connection state styles
+  const connectionDotClass = {
+    live: 'bg-[var(--success)]',
+    reconnecting: 'bg-[var(--accent)]',
+    offline: 'bg-[var(--muted-foreground)]',
+    connecting: 'bg-[var(--muted-foreground)]',
+  }[connectionState];
+
+  const connectionPulse = connectionState === 'live' && !reducedMotion ? 'animate-pulse' : '';
 
   return (
     <aside
       aria-label="Live Agent SSE Dock"
-      className="fixed bottom-4 right-4 z-40 w-[23rem] max-w-[94vw] rounded-2xl border border-[#D8CFC0] bg-[#FAF8F5]/95 text-[#1E293B] shadow-xl backdrop-blur"
+      className={`fixed bottom-4 right-4 z-40 w-[23rem] max-w-[94vw] rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 text-[var(--text)] shadow-xl backdrop-blur supports-[backdrop-filter]:bg-[var(--surface)]/80 panel-animate ${
+        collapsed ? 'w-auto' : ''
+      }`}
+      style={{
+        transition: 'width 250ms cubic-bezier(0.16, 1, 0.3, 1), transform 250ms cubic-bezier(0.16, 1, 0.3, 1)',
+      }}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-[#E6DFD2] px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
           <span
-            className={`h-2.5 w-2.5 rounded-full ${
-              connectionState === 'live'
-                ? 'bg-emerald-600'
-                : connectionState === 'reconnecting'
-                ? 'bg-amber-500'
-                : 'bg-slate-400'
-            } ${connectionState === 'live' && !reducedMotion ? 'animate-pulse' : ''}`}
+            className={`h-2.5 w-2.5 rounded-full ${connectionDotClass} ${connectionPulse}`}
           />
-          <span className="text-xs font-bold tracking-wide text-[#1E293B]">
+          <span className="text-xs font-bold tracking-wide text-[var(--text)]">
             Live Agent Dock
           </span>
-          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${badgeClass}`}>
+          <span className={`badge ${badgeClass}`}>
             {currentAgent}
           </span>
         </div>
@@ -230,9 +250,7 @@ export default function LiveAgentDock({
             <button
               type="button"
               onClick={() => onReviewAndDecide && onReviewAndDecide()}
-              className={`rounded-lg border border-amber-500 bg-amber-400/90 px-2 py-1 text-[11px] font-bold text-amber-950 shadow-sm hover:bg-amber-400 ${
-                reducedMotion ? '' : 'animate-pulse'
-              }`}
+              className={`btn btn-warn text-[11px] ${reducedMotion ? '' : 'animate-pulse'}`}
             >
               Review &amp; Decide
             </button>
@@ -240,7 +258,8 @@ export default function LiveAgentDock({
           <button
             type="button"
             onClick={() => setCollapsed((v) => !v)}
-            className="rounded-md border border-[#D8CFC0] bg-white px-2 py-1 text-[11px] font-semibold text-[#334155] hover:bg-[#F3EFE6]"
+            className="btn text-[11px]"
+            aria-label={collapsed ? 'Expand dock' : 'Collapse dock'}
           >
             {collapsed ? 'Expand' : 'Hide'}
           </button>
@@ -248,28 +267,20 @@ export default function LiveAgentDock({
       </div>
 
       {!collapsed && (
-        <div className="p-3">
+        <div className="p-3 panel-animate" style={{ animationDelay: '50ms' }}>
           <div className="mb-2.5 flex items-center justify-between gap-2">
-            <div className="inline-flex rounded-lg border border-[#DDD6C7] bg-[#F3EFE6] p-0.5 text-[11px] font-semibold">
+            <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-0.5 text-[11px] font-semibold">
               <button
                 type="button"
                 onClick={() => setMode('book')}
-                className={`rounded-md px-2.5 py-1 transition ${
-                  mode === 'book'
-                    ? 'bg-[#1E293B] text-[#FAF8F5]'
-                    : 'text-[#475569] hover:text-[#1E293B]'
-                }`}
+                className={`btn text-[11px] ${mode === 'book' ? 'btn-primary' : ''}`}
               >
                 Book Pipeline
               </button>
               <button
                 type="button"
                 onClick={() => setMode('webapp')}
-                className={`rounded-md px-2.5 py-1 transition ${
-                  mode === 'webapp'
-                    ? 'bg-[#1E293B] text-[#FAF8F5]'
-                    : 'text-[#475569] hover:text-[#1E293B]'
-                }`}
+                className={`btn text-[11px] ${mode === 'webapp' ? 'btn-primary' : ''}`}
               >
                 Webapp
               </button>
@@ -279,7 +290,7 @@ export default function LiveAgentDock({
               type="button"
               onClick={handleCancelJob}
               disabled={cancelState === 'cancelling'}
-              className="rounded-lg border border-red-300 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-800 transition hover:bg-red-100 disabled:opacity-50"
+              className={`btn btn-danger text-[11px] ${cancelState === 'cancelling' ? 'opacity-50' : ''}`}
             >
               {cancelState === 'cancelling'
                 ? 'Stopping...'
@@ -289,7 +300,7 @@ export default function LiveAgentDock({
             </button>
           </div>
 
-          <div className="mb-2 flex items-center justify-between text-[10px] text-[#64748B]">
+          <div className="mb-2 flex items-center justify-between text-[10px] text-[var(--muted-foreground)]">
             <span className="font-mono">
               {mode === 'book'
                 ? `/api/v2/jobs/${activeJobId}/stream`
@@ -298,30 +309,32 @@ export default function LiveAgentDock({
             <span>&lt;= 4 Hz | {reducedMotion ? 'Reduced Motion' : 'Live Motion'}</span>
           </div>
 
-          <ul className="max-h-48 space-y-1.5 overflow-y-auto pr-1">
-            {activeEvents.map((ev) => (
-              <li
-                key={ev.id}
-                className={`rounded-lg border px-2.5 py-1.5 text-xs ${
-                  ev.level === 'gate'
-                    ? 'border-amber-300 bg-amber-50 text-amber-950'
-                    : ev.level === 'warn'
-                    ? 'border-red-200 bg-red-50/70 text-red-900'
-                    : 'border-[#E6DFD2] bg-white text-[#1E293B]'
-                }`}
-              >
-                <div className="mb-0.5 flex items-center justify-between text-[10px]">
-                  <span className="font-bold text-[#334155]">{ev.agent}</span>
-                  <span className="font-mono text-[#64748B]">{ev.ts}</span>
-                </div>
-                <p className="leading-snug">{ev.msg}</p>
-              </li>
-            ))}
+          <ul className="max-h-48 space-y-1.5 overflow-y-auto pr-1 stagger-in">
+            {activeEvents.map((ev, index) => {
+              const levelStyles = {
+                gate: 'border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--warn)]',
+                warn: 'border-[var(--danger)] bg-[var(--danger)]/10 text-[var(--danger)]',
+                info: 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)]',
+              };
+              return (
+                <li
+                  key={ev.id}
+                  className={`rounded-lg border px-2.5 py-1.5 text-xs panel-animate ${levelStyles[ev.level] || levelStyles.info}`}
+                  style={{ animationDelay: `${Math.min(index * 30, 300)}ms` }}
+                >
+                  <div className="mb-0.5 flex items-center justify-between text-[10px]">
+                    <span className="font-bold text-[var(--muted-foreground)]">{ev.agent}</span>
+                    <span className="font-mono text-[var(--muted-foreground)]">{ev.ts}</span>
+                  </div>
+                  <p className="leading-snug">{ev.msg}</p>
+                </li>
+              );
+            })}
           </ul>
 
-          <div className="mt-2 flex items-center justify-between border-t border-[#E6DFD2] pt-2 text-[10px] text-[#64748B]">
+          <div className="mt-2 flex items-center justify-between border-t border-[var(--border)] pt-2 text-[10px] text-[var(--muted-foreground)]">
             <span>Agents: Kilo, Aniket, Qoder, Researcher 2, Local Worker</span>
-            <span className="font-mono uppercase">{connectionState}</span>
+            <span className="font-mono uppercase text-[var(--text)]">{connectionState}</span>
           </div>
         </div>
       )}

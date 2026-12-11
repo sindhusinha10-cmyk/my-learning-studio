@@ -79,3 +79,21 @@
 - tools/nodash.py: exit 0.
 - Live server on 127.0.0.1:8089: GET / -> 200; POST /api/step0/amend-subject without same-origin token -> 403 (CSRF guard active; slug validation covered by unit tests).
 - Owner gates unchanged: accept_toc PENDING_M4_REVIEW, sign-off PENDING, auto_signed false.
+
+## Update 2026-12-11 (Studio v2 UI Design System - Post-Compaction)
+
+### Studio v2 Visual Polish
+- **Design System:** Applied Data-Dense Dashboard pattern with Fira Code/Fira Sans typography, blue primary (#1E40AF) and amber accent (#D97706), density 7/10.
+- **Animations:** Added smooth CSS transitions (`panel-animate`, `drawerSlideIn`, `staggerFadeUp`) across all components, with staggered journal entries for book cards, chapter rails, and pipeline steps.
+- **State Animations:** Pipeline stepper now has pulsing amber dots for active steps, glowing green dots for complete steps, and muted dots for idle steps. Substep track nodes animate state changes (active = pulsing, complete = green fill, failed = red highlight).
+- **ESC Handling:** Implemented universal ESC key dismissals for all interactive overlays: quick-jump modal, router health popover, gap drawer, live agent dock (collapses), step detail cards, and suggestion expanded views.
+- **Accessibility:** All animations respect `prefers-reduced-motion: reduce` via global CSS media queries; 4.5:1 contrast maintained across light/dark themes.
+- **Components Updated:**
+  - `paper new nov/frontend/src/index.css` (design tokens, animations, @media print protection for visual hosts)
+  - `paper new nov/frontend/src/studio_v2/StudioShell.jsx` (header, 7-stop stepper with state dot animations, quick-jump modal with panel-animate)
+  - `paper new nov/frontend/src/studio_v2/Workspaces.jsx` (6 workspaces with card-grid stagger animations, wizard panel-animate)
+  - `paper new nov/frontend/src/studio_v2/SubstepPipelineTrack.jsx` (staggered rail, active node pulse, ESC close detail)
+  - `paper new nov/frontend/src/studio_v2/LiveAgentDock.jsx` (panel slide-in, staggered events, ESC collapse)
+  - `paper new nov/frontend/src/studio_v2/StepReportBar.jsx` (status pill animations, detail panel-animate)
+  - `paper new nov/frontend/src/studio_v2/SuggestionCards.jsx` (card stagger-in, status transitions)
+- **Verification:** Browser screenshot confirms new Fira typography, blue/amber palette, pulsing active stepper states, smooth card transitions, and dock slide-in animations.

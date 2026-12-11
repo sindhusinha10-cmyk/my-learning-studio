@@ -1,4 +1,11 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, {
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import LiveAgentDock from './LiveAgentDock.jsx';
 import SubstepPipelineTrack from './SubstepPipelineTrack.jsx';
 import StepReportBar from './StepReportBar.jsx';
@@ -49,10 +56,10 @@ const STEPPER_STOPS = [
 ];
 
 function statusDotClass(status) {
-  if (status === 'complete') return 'bg-emerald-600';
-  if (status === 'active') return 'bg-amber-500';
-  if (status === 'failed') return 'bg-red-600';
-  return 'bg-slate-400';
+  if (status === 'complete') return 'status-dot status-dot--complete';
+  if (status === 'active') return 'status-dot status-dot--active';
+  if (status === 'failed') return 'status-dot status-dot--failed';
+  return 'status-dot status-dot--idle';
 }
 
 export default function StudioShell({
@@ -69,11 +76,22 @@ export default function StudioShell({
   const [selectedChapterIdx, setSelectedChapterIdx] = useState(1);
   const [lastTriageAction, setLastTriageAction] = useState('');
   const [selectedSubstep, setSelectedSubstep] = useState(null);
+  const [mounted, setMounted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   const activeBook = useMemo(
     () => books.find((b) => b.slug === activeBookSlug) || books[0],
     [books, activeBookSlug]
   );
+
+  useEffect(() => {
+    setMounted(true);
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mediaQuery.matches);
+    const handler = (e) => setReducedMotion(e.matches);
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, []);
 
   // Ctrl+K Quick-Jump & Keyboard Triage Shortcuts (J/K/A/E/R)
   useEffect(() => {
@@ -210,28 +228,64 @@ export default function StudioShell({
             </span>
           </div>
 
-          {/* 7-Stop Stepper */}
+          {/* 7-Stop Stepper with state-specific animations & staggered entrance */}
           <nav aria-label="7-Stop Pipeline Stepper" className="flex flex-wrap items-center gap-1">
             {STEPPER_STOPS.map((stop, idx) => {
               const isCurrent = activeStop === stop.id;
+              const prevStop = STEPPER_STOPS[idx - 1];
+              const isPrevComplete = prevStop && prevStop.status === 'complete';
               return (
                 <React.Fragment key={stop.id}>
                   <button
                     type="button"
                     onClick={() => setActiveStop(stop.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition focus-ring ${
-                      isCurrent
-                        ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]'
-                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:bg-[var(--muted-bg)]'
-                    }`}
+                    disabled={!isPrevComplete && idx > 0 && stop.status !== 'active'}
+                    className={`stepper-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all duration-300 ease-out focus-ring relative overflow-hidden ${isCurrent
+                        ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)] shadow-[0_0_0_2px_var(--primary)]'
+                        : stop.status === 'complete'
+                        ? 'border-[var(--success)] bg-[var(--success)]/10 text-[var(--success)] hover:bg-[var(--success)]/20'
+                        : stop.status === 'active'
+                        ? 'border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)]/20'
+                        : stop.status === 'failed'
+                        ? 'border-[var(--danger)] bg-[var(--danger)]/10 text-[var(--danger)] hover:bg-[var(--danger)]/20'
+                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:bg-[var(--muted-bg)]'}`}
+                    style={{
+                      animationDelay: reducedMotion || !mounted ? '0ms' : `${idx * 60}ms`,
+                      opacity: (!isPrevComplete && idx > 0 && stop.status !== 'active') ? 0.5 : 1,
+                      pointerEvents: (!isPrevComplete && idx > 0 && stop.status !== 'active') ? 'none' : 'auto',
+                    }}
                   >
-                    <span className={`h-2 w-2 rounded-full ${statusDotClass(stop.status)}`} />
+                    {/* Progress ring for active step */}
+                    {isCurrent && (
+                      <span className="stepper-progress-ring absolute inset-0 -m-1 rounded-lg border-2 border-[var(--primary)]/30" aria-hidden="true" />
+                    )}
+
+                    {/* Status dot with state-specific animations */}
+                    <span className={`status-dot h-2 w-2 rounded-full relative flex-shrink-0 ${statusDotClass(stop.status)} flex-shrink-0`}>
+                      {/* Complete: checkmark appears */}
+                      {stop.status === 'complete' && (
+                        <span className="status-dot__check absolute -top-[2px] -left-[2px] text-[8px] leading-none text-[var(--on-primary)]" aria-hidden="true">✓</span>
+                      )}
+                      {/* Active: pulsing ring */}
+                      {stop.status === 'active' && (
+                        <span className="status-dot__pulse absolute inset-[-4px] rounded-full border-2 border-[var(--accent)] animate-pulse-ring" aria-hidden="true" />
+                      )}
+                      {/* Failed: shake on mount */}
+                      {stop.status === 'failed' && (
+                        <span className="status-dot__shake absolute inset-[-2px] rounded-full border border-[var(--danger)] animate-shake" aria-hidden="true" />
+                      )}
+                    </span>
                     <span>
                       {stop.id === 'home' ? stop.label : `${stop.short} ${stop.label}`}
                     </span>
+
+                    {/* Locked indicator for future steps */}
+                    {!isPrevComplete && idx > 0 && stop.status !== 'active' && (
+                      <span className="ml-1 font-mono text-[9px] text-[var(--muted-foreground)]" aria-label="Complete previous step to unlock">🔒</span>
+                    )}
                   </button>
                   {idx < STEPPER_STOPS.length - 1 && (
-                    <span aria-hidden="true" className="text-[10px] text-[var(--muted-foreground)]">
+                    <span aria-hidden="true" className="text-[10px] text-[var(--muted-foreground)] stepper-arrow" style={{ animationDelay: reducedMotion || !mounted ? '0ms' : `${(idx + 0.5) * 60}ms` }}>
                       &rarr;
                     </span>
                   )}
@@ -245,7 +299,7 @@ export default function StudioShell({
             <button
               type="button"
               onClick={() => setRouterPopoverOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900 hover:bg-emerald-100 focus-ring"
+              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-600" />
               <span>Free-Model Router: Healthy</span>
@@ -299,26 +353,29 @@ export default function StudioShell({
         <SuggestionCards apiBase={apiBase} />
 
         {/* Keyboard Triage Shortcuts Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--muted-bg)]/70 px-3 py-1.5 text-[11px] text-[var(--muted-foreground)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E6DFD2] bg-[#F3EFE6]/70 px-3 py-1.5 text-[11px] text-[#475569]">
           <div className="flex flex-wrap items-center gap-3 font-mono">
             <span>
-              <strong className="text-[var(--text)]">J/K</strong> Next/Prev
+              <strong className="text-[#1E293B]">J</strong> Next
             </span>
             <span>
-              <strong className="text-[var(--text)]">A</strong> Approve
+              <strong className="text-[#1E293B]">K</strong> Prev
             </span>
             <span>
-              <strong className="text-[var(--text)]">E</strong> Inline Edit + Lock
+              <strong className="text-[#1E293B]">A</strong> Approve
             </span>
             <span>
-              <strong className="text-[var(--text)]">R</strong> Return to 4D
+              <strong className="text-[#1E293B]">E</strong> Inline Edit + Lock
             </span>
             <span>
-              <strong className="text-[var(--text)]">Ctrl+K</strong> Quick-Jump
+              <strong className="text-[#1E293B]">R</strong> Return to 4D
+            </span>
+            <span>
+              <strong className="text-[#1E293B]">Ctrl+K</strong> Quick-Jump
             </span>
           </div>
           {lastTriageAction && (
-            <span className="font-mono font-semibold text-[var(--text)]">
+            <span className="font-mono font-semibold text-[#1E293B]">
               {lastTriageAction}
             </span>
           )}
@@ -327,7 +384,7 @@ export default function StudioShell({
         {/* React.lazy Workspace Switcher */}
         <Suspense
           fallback={
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center text-xs font-semibold text-[var(--muted-foreground)]">
+            <div className="rounded-xl border border-[#E2DACB] bg-white p-8 text-center text-xs font-semibold text-[#64748B]">
               Loading Editorial Desk workspace...
             </div>
           }
@@ -351,21 +408,21 @@ export default function StudioShell({
           role="dialog"
           aria-modal="true"
           aria-label="Quick-Jump Modal"
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--text)]/40 p-4 pt-24 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--bg)]/40 p-4 pt-24 backdrop-blur-xs"
           onClick={() => setQuickJumpOpen(false)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 shadow-2xl panel-animate"
+            className="w-full max-w-lg rounded-2xl border border-[#D8CFC0] bg-[#FAF8F5] p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                 Quick-Jump (Ctrl+K)
               </span>
               <button
                 type="button"
                 onClick={() => setQuickJumpOpen(false)}
-                className="font-mono text-xs text-[var(--muted-foreground)] hover:text-[var(--text)]"
+                className="font-mono text-xs text-[#64748B] hover:text-[#1E293B]"
               >
                 ESC
               </button>
@@ -376,7 +433,7 @@ export default function StudioShell({
               value={quickJumpQuery}
               onChange={(e) => setQuickJumpQuery(e.target.value)}
               placeholder="Jump to workspace, step, or book..."
-              className="mb-3 w-full rounded-lg border border-[var(--ring)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:ring-2 focus:ring-[var(--ring)]"
+              className="mb-3 w-full rounded-lg border border-[#1E293B] bg-white px-3 py-2 text-sm text-[#1E293B] focus:outline-none"
             />
             <ul className="max-h-64 space-y-1 overflow-y-auto">
               {quickJumpTargets.map((item) => (
@@ -388,10 +445,10 @@ export default function StudioShell({
                       setQuickJumpOpen(false);
                       setQuickJumpQuery('');
                     }}
-                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-[var(--text)] hover:bg-[var(--muted-bg)] focus-ring"
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-[#1E293B] hover:bg-[#EFECE4]"
                   >
                     <span className="font-semibold">{item.label}</span>
-                    <span className="badge">
+                    <span className="rounded bg-white px-2 py-0.5 font-mono text-[10px] text-[#64748B]">
                       {item.group}
                     </span>
                   </button>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export const DEFAULT_SUGGESTIONS = [
   {
@@ -27,6 +27,12 @@ export const DEFAULT_SUGGESTIONS = [
   },
 ];
 
+const IMPACT_STYLES = {
+  High: 'badge-danger',
+  Medium: 'badge-warn',
+  Low: 'badge-ok',
+};
+
 export default function SuggestionCards({
   suggestions = DEFAULT_SUGGESTIONS,
   apiBase = '',
@@ -36,6 +42,25 @@ export default function SuggestionCards({
   const [items, setItems] = useState(suggestions);
   const [busyId, setBusyId] = useState(null);
   const [statusMap, setStatusMap] = useState({});
+  const [entranceDone, setEntranceDone] = useState(false);
+
+  // Trigger entrance animation
+  useEffect(() => {
+    if (items.length > 0) {
+      requestAnimationFrame(() => setEntranceDone(true));
+    }
+  }, [items.length]);
+
+  // ESC key to dismiss any busy state
+  useEffect(() => {
+    function handleEscape(e) {
+      if (e.key === 'Escape' && busyId) {
+        setBusyId(null);
+      }
+    }
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [busyId]);
 
   async function handleAction(id, action) {
     setBusyId(id);
@@ -76,8 +101,10 @@ export default function SuggestionCards({
 
   if (!items.length) {
     return (
-      <div className="rounded-xl border border-dashed border-[#D8CFC0] bg-[#FAF8F5] px-4 py-3 text-xs text-[#64748B]">
-        No pending proactive suggestions. Kilo, Aniket, Qoder, Researcher 2, and local workers are standing by.
+      <div className="card panel-animate">
+        <div className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--muted-bg)] px-4 py-3 text-xs text-[var(--muted-foreground)]">
+          No pending proactive suggestions. Kilo, Aniket, Qoder, Researcher 2, and local workers are standing by.
+        </div>
       </div>
     );
   }
@@ -85,16 +112,16 @@ export default function SuggestionCards({
   return (
     <section aria-label="Proactive Suggestions" className="space-y-2">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
           Proactive 1-Click Suggestions ({items.length})
         </h3>
-        <span className="text-[11px] text-[#64748B]">
+        <span className="text-[11px] text-[var(--muted-foreground)]">
           POST /api/v2/suggestions/&#123;id&#125;/apply &amp; /dismiss
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
-        {items.map((item) => {
+      <div className={`card-grid stagger-in ${entranceDone ? '' : 'opacity-0'}`}>
+        {items.map((item, idx) => {
           const st = statusMap[item.id];
           const isBusy = busyId === item.id;
           const isApplied = st?.state === 'applied';
@@ -102,28 +129,29 @@ export default function SuggestionCards({
           return (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-xl border border-[#E2DACB] bg-white p-3.5 text-[#1E293B] shadow-sm"
+              className="card flex flex-col justify-between panel-animate hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+              style={{ animationDelay: `${idx * 80}ms` }}
             >
               <div>
                 <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <span className="rounded bg-[#F3EFE6] px-2 py-0.5 text-[10px] font-semibold text-[#334155]">
+                  <span className="badge">
                     {item.step}
                   </span>
-                  <span className="rounded border border-[#DDD6C7] bg-[#FAF8F5] px-1.5 py-0.5 font-mono text-[10px] text-[#475569]">
+                  <span className="badge">
                     {item.agent}
                   </span>
                 </div>
-                <h4 className="text-sm font-semibold leading-snug text-[#1E293B]">
+                <h4 className="text-sm font-semibold leading-snug text-[var(--text)]">
                   {item.title}
                 </h4>
-                <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                <p className="mt-1 text-xs leading-relaxed text-[var(--muted-foreground)]">
                   {item.rationale}
                 </p>
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#F0EAE0] pt-2.5">
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
                 {isApplied ? (
-                  <span className="text-xs font-semibold text-emerald-700">
+                  <span className="text-xs font-semibold text-[var(--success)] panel-animate">
                     Applied ({st.note})
                   </span>
                 ) : (
@@ -132,7 +160,7 @@ export default function SuggestionCards({
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleAction(item.id, 'apply')}
-                      className="rounded-lg bg-[#1E293B] px-2.5 py-1 text-xs font-semibold text-[#FAF8F5] transition hover:bg-[#334155] disabled:opacity-50"
+                      className="btn btn-primary text-xs disabled:opacity-50"
                     >
                       {isBusy ? 'Working...' : 'Apply'}
                     </button>
@@ -140,13 +168,13 @@ export default function SuggestionCards({
                       type="button"
                       disabled={isBusy}
                       onClick={() => handleAction(item.id, 'dismiss')}
-                      className="rounded-lg border border-[#D8CFC0] bg-[#FAF8F5] px-2.5 py-1 text-xs font-medium text-[#475569] transition hover:bg-[#EFECE4] disabled:opacity-50"
+                      className="btn text-xs disabled:opacity-50"
                     >
                       Dismiss
                     </button>
                   </div>
                 )}
-                <span className="text-[10px] font-medium uppercase tracking-wide text-[#64748B]">
+                <span className={`badge text-[10px] font-medium uppercase tracking-wide ${IMPACT_STYLES[item.impact] || 'badge'}`}>
                   {item.impact}
                 </span>
               </div>

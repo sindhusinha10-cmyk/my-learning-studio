@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 const PROFILE_BADGE_MAP = {
   exam_psc: 'badge-accent',
@@ -59,6 +59,35 @@ const INITIAL_BOOKS = [
 ];
 
 /* ============================================================================
+ * Shared: ESC key handler hook
+ * ============================================================================ */
+function useEscapeKey(openFlags, onClose) {
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        const anyOpen = Object.values(openFlags).some(Boolean);
+        if (anyOpen) {
+          e.preventDefault();
+          onClose();
+        }
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [openFlags, onClose]);
+}
+
+function useStaggeredItems(count, enabled = true) {
+  return useMemo(() => {
+    if (!enabled) return Array(count).fill('');
+    return Array.from({ length: count }, (_, i) => ({
+      style: { animationDelay: `${i * 60}ms` },
+      className: 'stagger-item',
+    }));
+  }, [count, enabled]);
+}
+
+/* ============================================================================
  * 1. WorkspaceHome
  * ============================================================================ */
 export function WorkspaceHome({
@@ -77,6 +106,8 @@ export function WorkspaceHome({
   const [codeRepoLinks, setCodeRepoLinks] = useState([
     'https://github.com/org/book-scripts',
   ]);
+
+  useEscapeKey({ wizardOpen }, () => setWizardOpen(false));
 
   const yamlPreview = useMemo(() => {
     const safeSlug = slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'untitled-book';
@@ -139,9 +170,11 @@ export function WorkspaceHome({
     setSlug('');
   }
 
+  const staggerItems = useStaggeredItems(localBooks.length);
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 panel-animate">
         <div>
           <h2 className="text-lg font-bold tracking-tight text-[var(--text)]">
             Editorial Desk Library
@@ -162,7 +195,7 @@ export function WorkspaceHome({
       {wizardOpen && (
         <form
           onSubmit={handleWizardSubmit}
-          className="card grid grid-cols-1 gap-4 lg:grid-cols-2"
+          className="card grid grid-cols-1 gap-4 lg:grid-cols-2 panel-animate"
         >
           <div className="space-y-3">
             <h3 className="text-sm font-bold text-[var(--text)]">
@@ -245,11 +278,11 @@ export function WorkspaceHome({
                   Add
                 </button>
               </div>
-              <ul className="mt-2 space-y-1">
+              <ul className="mt-2 space-y-1 stagger-in">
                 {codeRepoLinks.map((link, idx) => (
                   <li
                     key={`${link}-${idx}`}
-                    className="flex items-center justify-between rounded bg-[var(--muted-bg)] px-2 py-1 font-mono text-[11px] text-[var(--muted-foreground)]"
+                    className="flex items-center justify-between rounded bg-[var(--muted-bg)] px-2 py-1 font-mono text-[11px] text-[var(--muted-foreground)] stagger-item"
                   >
                     <span className="truncate">{link}</span>
                     <button
@@ -285,9 +318,10 @@ export function WorkspaceHome({
         </form>
       )}
 
-      <div className="card-grid">
-        {localBooks.map((book) => {
+      <div className="card-grid stagger-in">
+        {localBooks.map((book, index) => {
           const isCurrent = book.slug === activeBookSlug;
+          const stagger = staggerItems[index];
           return (
             <article
               key={book.slug}
@@ -297,6 +331,7 @@ export function WorkspaceHome({
                   ? 'ring-2 ring-[var(--ring)]'
                   : 'hover:border-[var(--accent-2)] hover:shadow-md'
               }`}
+              style={stagger?.style}
             >
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className={`badge ${PROFILE_BADGE_MAP[book.profile] || PROFILE_BADGE_MAP.general}`}>
@@ -314,19 +349,19 @@ export function WorkspaceHome({
                 {book.slug} | {book.series_id}
               </p>
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
+              <div className="mt-3 flex flex-wrap gap-1.5 stagger-in">
                 {book.stale && (
-                  <span className="badge badge-warn">
+                  <span className="badge badge-warn stagger-item">
                     Stale Sources
                   </span>
                 )}
                 {book.locked && (
-                  <span className="badge badge-ok">
+                  <span className="badge badge-ok stagger-item">
                     human_locked
                   </span>
                 )}
                 {book.quarantined > 0 && (
-                  <span className="badge badge-danger">
+                  <span className="badge badge-danger stagger-item">
                     Quarantine: {book.quarantined}
                   </span>
                 )}
@@ -370,6 +405,9 @@ export function WorkspaceSources() {
     { id: 'q_1', name: 'scanned_gazette_1973_blur.pdf', ocrScore: 41.3, reason: 'Low OCR confidence (< 65%) and skewed scan lines' },
     { id: 'q_2', name: 'encrypted_annexure_b.pdf', ocrScore: 0, reason: 'Password-protected PDF; requires clean export' },
   ]);
+
+  const fileStagger = useStaggeredItems(files.length);
+  const quarantineStagger = useStaggeredItems(quarantine.length);
 
   function ingestFileList(fileList) {
     if (!fileList || !fileList.length) return;
@@ -419,9 +457,9 @@ export function WorkspaceSources() {
           }}
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}
-          className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition ${
+          className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition duration-200 ${
             dragging
-              ? 'border-[var(--primary)] bg-[var(--muted-bg)]'
+              ? 'border-[var(--primary)] bg-[var(--muted-bg)] scale-[1.01]'
               : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--muted-foreground)]'
           }`}
         >
@@ -442,7 +480,7 @@ export function WorkspaceSources() {
           </label>
         </div>
 
-        <div className="card">
+        <div className="card panel-animate">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[var(--text)]">
               Ingested Corpus &amp; OCR Quality Scores ({files.length})
@@ -452,7 +490,7 @@ export function WorkspaceSources() {
             </span>
           </div>
           <div className="table-wrapper">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-xs stagger-in">
               <thead>
                 <tr className="border-b border-[var(--border)] text-[11px] uppercase text-[var(--muted-foreground)]">
                   <th className="py-2 pr-3">Source File</th>
@@ -463,46 +501,49 @@ export function WorkspaceSources() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
-                {files.map((f) => (
-                  <tr key={f.id}>
-                    <td className="py-2 pr-3 font-mono font-medium text-[var(--text)]">
-                      {f.name}
-                    </td>
-                    <td className="py-2 pr-3 font-mono text-[var(--muted-foreground)]">{f.pages}</td>
-                    <td className="py-2 pr-3">
-                      <div className="flex items-center gap-2">
-                        <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted-bg)]">
-                          <div
-                            className={`h-full rounded-full ${
-                              f.ocrScore >= 90
-                                ? 'bg-[var(--success)]'
-                                : f.ocrScore >= 80
-                                ? 'bg-[var(--accent)]'
-                                : 'bg-[var(--danger)]'
-                            }`}
-                            style={{ width: `${f.ocrScore}%` }}
-                          />
+                {files.map((f, index) => {
+                  const stagger = fileStagger[index];
+                  return (
+                    <tr key={f.id} style={stagger?.style} className={stagger?.className}>
+                      <td className="py-2 pr-3 font-mono font-medium text-[var(--text)]">
+                        {f.name}
+                      </td>
+                      <td className="py-2 pr-3 font-mono text-[var(--muted-foreground)]">{f.pages}</td>
+                      <td className="py-2 pr-3">
+                        <div className="flex items-center gap-2">
+                          <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted-bg)]">
+                            <div
+                              className={`h-full rounded-full transition-all duration-300 ${
+                                f.ocrScore >= 90
+                                  ? 'bg-[var(--success)]'
+                                  : f.ocrScore >= 80
+                                  ? 'bg-[var(--accent)]'
+                                  : 'bg-[var(--danger)]'
+                              }`}
+                              style={{ width: `${f.ocrScore}%` }}
+                            />
+                          </div>
+                          <span className="font-mono font-semibold text-[var(--text)]">
+                            {f.ocrScore.toFixed(1)}%
+                          </span>
                         </div>
-                        <span className="font-mono font-semibold text-[var(--text)]">
-                          {f.ocrScore.toFixed(1)}%
+                      </td>
+                      <td className="py-2 pr-3">
+                        <span className="badge">
+                          {f.status}
                         </span>
-                      </div>
-                    </td>
-                    <td className="py-2 pr-3">
-                      <span className="badge">
-                        {f.status}
-                      </span>
-                    </td>
-                    <td className="py-2 text-[var(--muted-foreground)]">{f.worker}</td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className="py-2 text-[var(--muted-foreground)]">{f.worker}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <aside className="card" style={{ borderColor: 'var(--danger)', backgroundColor: 'color-mix(in srgb, var(--danger) 5%, var(--surface))' }}>
+      <aside className="card panel-animate" style={{ borderColor: 'var(--danger)', backgroundColor: 'color-mix(in srgb, var(--danger) 5%, var(--surface))' }}>
         <div className="mb-3 flex items-center justify-between">
           <h3 className="text-sm font-bold" style={{ color: 'var(--danger)' }}>
             Quarantine Inbox ({quarantine.length})
@@ -517,37 +558,40 @@ export function WorkspaceSources() {
             Quarantine Inbox is clear. All ingested documents passed OCR checks.
           </p>
         ) : (
-          <ul className="space-y-2.5">
-            {quarantine.map((item) => (
-              <li
-                key={item.id}
-                className="rounded-lg border bg-[var(--surface)] p-3 text-xs"
-                style={{ borderColor: 'var(--danger)' }}
-              >
-                <div className="font-mono font-semibold text-[var(--text)]">
-                  {item.name}
-                </div>
-                <div className="mt-1 text-[11px]" style={{ color: 'var(--danger)' }}>
-                  OCR: {item.ocrScore}% - {item.reason}
-                </div>
-                <div className="mt-2.5 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => releaseFromQuarantine(item)}
-                    className="btn btn-primary text-[11px]"
-                  >
-                    Retry OCR &amp; Release
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => discardQuarantine(item.id)}
-                    className="btn btn-danger text-[11px]"
-                  >
-                    Discard
-                  </button>
-                </div>
-              </li>
-            ))}
+          <ul className="space-y-2.5 stagger-in">
+            {quarantine.map((item, index) => {
+              const stagger = quarantineStagger[index];
+              return (
+                <li
+                  key={item.id}
+                  className="rounded-lg border bg-[var(--surface)] p-3 text-xs transition hover:shadow-sm"
+                  style={{ borderColor: 'var(--danger)', ...stagger?.style }}
+                >
+                  <div className="font-mono font-semibold text-[var(--text)]">
+                    {item.name}
+                  </div>
+                  <div className="mt-1 text-[11px]" style={{ color: 'var(--danger)' }}>
+                    OCR: {item.ocrScore}% - {item.reason}
+                  </div>
+                  <div className="mt-2.5 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => releaseFromQuarantine(item)}
+                      className="btn btn-primary text-[11px]"
+                    >
+                      Retry OCR &amp; Release
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => discardQuarantine(item.id)}
+                      className="btn btn-danger text-[11px]"
+                    >
+                      Discard
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </aside>
@@ -600,6 +644,11 @@ export function WorkspaceStoryToc() {
   const [tocFrozen, setTocFrozen] = useState(false);
   const [resolvedGaps, setResolvedGaps] = useState({});
 
+  useEscapeKey({ gapDrawerOpen }, () => setGapDrawerOpen(false));
+
+  const gapStagger = useStaggeredItems(GAPS_1E_SEED.length);
+  const narrativeStagger = useStaggeredItems(STORY_JSON_SEED.narrative_arc.length);
+
   function openSkeletonTab() {
     setActiveTab('skeleton');
     if (!skeletonLoaded) {
@@ -609,12 +658,12 @@ export function WorkspaceStoryToc() {
 
   return (
     <div className="space-y-4">
-      <div className="card flex flex-wrap items-center justify-between gap-2">
+      <div className="card flex flex-wrap items-center justify-between gap-2 panel-animate">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setActiveTab('story')}
-            className={`btn ${
+            className={`btn transition-colors duration-200 ${
               activeTab === 'story'
                 ? 'btn-primary'
                 : ''
@@ -625,7 +674,7 @@ export function WorkspaceStoryToc() {
           <button
             type="button"
             onClick={openSkeletonTab}
-            className={`btn ${
+            className={`btn transition-colors duration-200 ${
               activeTab === 'skeleton'
                 ? 'btn-primary'
                 : ''
@@ -638,7 +687,7 @@ export function WorkspaceStoryToc() {
         <button
           type="button"
           onClick={() => setGapDrawerOpen((v) => !v)}
-          className="btn btn-warn"
+          className="btn btn-warn transition-colors duration-200"
         >
           {gapDrawerOpen ? 'Hide 1E Gap Drawer' : `1E Gap Drawer (${GAPS_1E_SEED.length})`}
         </button>
@@ -647,7 +696,7 @@ export function WorkspaceStoryToc() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           {activeTab === 'story' ? (
-            <div className="card">
+            <div className="card panel-animate">
               <div className="mb-2 flex items-center justify-between">
                 <h3 className="text-sm font-bold text-[var(--text)]">
                   story.json - Narrative Architecture
@@ -663,34 +712,38 @@ export function WorkspaceStoryToc() {
                 Target Reader: {STORY_JSON_SEED.target_reader}
               </p>
 
-              <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-3">
-                {STORY_JSON_SEED.narrative_arc.map((part) => (
-                  <div
-                    key={part.act}
-                    className="card-2"
-                  >
-                    <div className="font-mono text-[11px] font-bold text-[var(--accent)]">
-                      {part.act}
+              <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-3 stagger-in">
+                {STORY_JSON_SEED.narrative_arc.map((part, index) => {
+                  const stagger = narrativeStagger[index];
+                  return (
+                    <div
+                      key={part.act}
+                      className="card-2 stagger-item"
+                      style={stagger?.style}
+                    >
+                      <div className="font-mono text-[11px] font-bold text-[var(--accent)]">
+                        {part.act}
+                      </div>
+                      <div className="mt-1 text-xs font-semibold text-[var(--text)]">
+                        {part.beat}
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-1 stagger-in">
+                        {part.chapters.map((ch) => (
+                          <span
+                            key={ch}
+                            className="badge stagger-item"
+                          >
+                            {ch}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="mt-1 text-xs font-semibold text-[var(--text)]">
-                      {part.beat}
-                    </div>
-                    <div className="mt-2 flex flex-wrap gap-1">
-                      {part.chapters.map((ch) => (
-                        <span
-                          key={ch}
-                          className="badge"
-                        >
-                          {ch}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ) : (
-            <div className="card">
+            <div className="card panel-animate">
               <div className="mb-2 flex items-center justify-between">
                 <h3 className="text-sm font-bold text-[var(--text)]">
                   skeleton.json (Lazy-Loaded Structure)
@@ -699,9 +752,9 @@ export function WorkspaceStoryToc() {
                   v{SKELETON_JSON_SEED.schema_version} | {SKELETON_JSON_SEED.generated_by}
                 </span>
               </div>
-              <ul className="divide-y divide-[var(--border)] text-xs">
-                {SKELETON_JSON_SEED.chapters.map((ch) => (
-                  <li key={ch.id} className="flex items-center justify-between py-2">
+              <ul className="divide-y divide-[var(--border)] text-xs stagger-in">
+                {SKELETON_JSON_SEED.chapters.map((ch, index) => (
+                  <li key={ch.id} className="flex items-center justify-between py-2 stagger-item" style={{ animationDelay: `${index * 40}ms` }}>
                     <div>
                       <span className="mr-2 font-mono font-bold text-[var(--muted-foreground)]">
                         {ch.id}
@@ -717,21 +770,16 @@ export function WorkspaceStoryToc() {
             </div>
           )}
 
-          <div className="card">
+          <div className="card panel-animate">
             <h3 className="mb-2 text-sm font-bold text-[var(--text)]">
               Pre-Accept TOC Diff (Step 1D)
             </h3>
-            <div className="space-y-1 font-mono text-xs">
+            <div className="space-y-1 font-mono text-xs stagger-in">
               {TOC_DIFF_SEED.map((row, idx) => (
                 <div
                   key={idx}
-                  className={`rounded px-2.5 py-1 ${
-                    row.op === 'add'
-                      ? 'bg-[var(--success)]/10 text-[var(--success)]'
-                      : row.op === 'remove'
-                      ? 'bg-[var(--danger)]/10 text-[var(--danger)] line-through'
-                      : 'bg-[var(--muted-bg)] text-[var(--muted-foreground)]'
-                  }`}
+                  className={`rounded px-2.5 py-1 stagger-item`}
+                  style={{ animationDelay: `${idx * 40}ms` }}
                 >
                   <span className="mr-2 font-bold">
                     {row.op === 'add' ? '+' : row.op === 'remove' ? '-' : ' '}
@@ -745,43 +793,49 @@ export function WorkspaceStoryToc() {
 
         <aside className="space-y-4">
           {gapDrawerOpen && (
-            <div className="card" style={{ borderColor: 'var(--accent)', backgroundColor: 'color-mix(in srgb, var(--accent) 10%, var(--surface))' }}>
+            <div
+              className="card panel-animate"
+              style={{ borderColor: 'var(--accent)', backgroundColor: 'color-mix(in srgb, var(--accent) 10%, var(--surface))' }}
+            >
               <h3 className="text-sm font-bold" style={{ color: 'var(--warn)' }}>
                 1E Gap Drawer
               </h3>
               <p className="mt-0.5 text-[11px]" style={{ color: 'var(--warn)' }}>
                 Detected syllabus or source gaps before TOC Freeze.
               </p>
-              <ul className="mt-3 space-y-2">
-                {GAPS_1E_SEED.map((gap) => (
-                  <li
-                    key={gap.id}
-                    className="card-2 text-xs"
-                    style={{ borderColor: 'var(--accent)' }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span style={{ color: 'var(--warn)', fontWeight: 600 }}>{gap.severity}</span>
-                      <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
-                        {gap.assignee}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[var(--text)]">{gap.topic}</p>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setResolvedGaps((prev) => ({ ...prev, [gap.id]: true }))
-                      }
-                      className="mt-2 btn btn-primary text-[11px]"
+              <ul className="mt-3 space-y-2 stagger-in">
+                {GAPS_1E_SEED.map((gap, index) => {
+                  const stagger = gapStagger[index];
+                  return (
+                    <li
+                      key={gap.id}
+                      className="card-2 text-xs stagger-item"
+                      style={{ borderColor: 'var(--accent)', ...stagger?.style }}
                     >
-                      {resolvedGaps[gap.id] ? 'Dispatched' : `Dispatch to ${gap.assignee}`}
-                    </button>
-                  </li>
-                ))}
+                      <div className="flex items-center justify-between">
+                        <span style={{ color: 'var(--warn)', fontWeight: 600 }}>{gap.severity}</span>
+                        <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
+                          {gap.assignee}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[var(--text)]">{gap.topic}</p>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setResolvedGaps((prev) => ({ ...prev, [gap.id]: true }))
+                        }
+                        className="mt-2 btn btn-primary text-[11px]"
+                      >
+                        {resolvedGaps[gap.id] ? 'Dispatched' : `Dispatch to ${gap.assignee}`}
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
 
-          <div className="card" style={{ borderColor: 'var(--primary)', backgroundColor: 'color-mix(in srgb, var(--primary) 5%, var(--surface))' }}>
+          <div className="card panel-animate" style={{ borderColor: 'var(--primary)', backgroundColor: 'color-mix(in srgb, var(--primary) 5%, var(--surface))' }}>
             <h3 className="text-sm font-bold text-[var(--text)]">
               Manual Accept &amp; Freeze TOC Bar (Step 1F)
             </h3>
@@ -790,14 +844,14 @@ export function WorkspaceStoryToc() {
             </p>
             <div className="mt-3 flex items-center justify-between gap-2">
               <span
-                className={`badge ${tocFrozen ? 'badge-ok' : 'badge-warn'}`}
+                className={`badge transition-colors duration-200 ${tocFrozen ? 'badge-ok' : 'badge-warn'}`}
               >
                 {tocFrozen ? 'TOC FROZEN' : 'Awaiting Owner Freeze'}
               </span>
               <button
                 type="button"
                 onClick={() => setTocFrozen((v) => !v)}
-                className={`btn ${tocFrozen ? '' : 'btn-success'}`}
+                className={`btn transition-colors duration-200 ${tocFrozen ? '' : 'btn-success'}`}
               >
                 {tocFrozen ? 'Unlock TOC' : 'Accept & Freeze TOC'}
               </button>
@@ -832,6 +886,9 @@ export function WorkspaceClaimsPilot() {
   const [caBindings, setCaBindings] = useState(INITIAL_CA_BINDINGS);
   const [pilotApproved, setPilotApproved] = useState(false);
 
+  const orphanStagger = useStaggeredItems(orphans.length);
+  const caStagger = useStaggeredItems(INITIAL_CA_BINDINGS.length);
+
   function assignOrphan(id) {
     setOrphans((prev) =>
       prev.map((o) => (o.id === id ? { ...o, status: 'assigned' } : o))
@@ -847,7 +904,7 @@ export function WorkspaceClaimsPilot() {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="card">
+        <div className="card panel-animate">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[var(--text)]">
               Step 2 Orphan Cluster Triage
@@ -856,33 +913,37 @@ export function WorkspaceClaimsPilot() {
               Aniket + Researcher 2
             </span>
           </div>
-          <ul className="space-y-2">
-            {orphans.map((o) => (
-              <li
-                key={o.id}
-                className="flex flex-wrap items-center justify-between gap-2 card-2 text-xs"
-              >
-                <div>
-                  <span className="font-semibold text-[var(--text)]">{o.cluster}</span>
-                  <span className="ml-2 font-mono text-[11px] text-[var(--muted-foreground)]">
-                    ({o.count} claims &rarr; {o.suggestedChapter})
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => assignOrphan(o.id)}
-                  className={`btn text-[11px] ${
-                    o.status === 'assigned' ? 'btn-ok' : 'btn-primary'
-                  }`}
+          <ul className="space-y-2 stagger-in">
+            {orphans.map((o, index) => {
+              const stagger = orphanStagger[index];
+              return (
+                <li
+                  key={o.id}
+                  className="flex flex-wrap items-center justify-between gap-2 card-2 text-xs stagger-item"
+                  style={stagger?.style}
                 >
-                  {o.status === 'assigned' ? 'Assigned' : `Bind to ${o.suggestedChapter}`}
-                </button>
-              </li>
-            ))}
+                  <div>
+                    <span className="font-semibold text-[var(--text)]">{o.cluster}</span>
+                    <span className="ml-2 font-mono text-[11px] text-[var(--muted-foreground)]">
+                      ({o.count} claims &rarr; {o.suggestedChapter})
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => assignOrphan(o.id)}
+                    className={`btn text-[11px] transition-colors duration-200 ${
+                      o.status === 'assigned' ? 'btn-ok' : 'btn-primary'
+                    }`}
+                  >
+                    {o.status === 'assigned' ? 'Assigned' : `Bind to ${o.suggestedChapter}`}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
-        <div className="card">
+        <div className="card panel-animate">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-sm font-bold text-[var(--text)]">
               Current-Affairs Bindings (ca_01..06)
@@ -891,35 +952,39 @@ export function WorkspaceClaimsPilot() {
               Step 2C | Qoder
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {caBindings.map((item) => (
-              <div
-                key={item.slot}
-                className="card-2 flex flex-col justify-between text-xs"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono font-bold" style={{ color: 'var(--secondary)' }}>
-                    {item.slot}
-                  </span>
-                  <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
-                    {item.chapter}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">{item.topic}</p>
-                <button
-                  type="button"
-                  onClick={() => toggleCaBinding(item.slot)}
-                  className={`mt-2 self-start badge ${item.bound ? 'badge-ok' : 'badge-warn'}`}
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 stagger-in">
+            {INITIAL_CA_BINDINGS.map((item, index) => {
+              const stagger = caStagger[index];
+              return (
+                <div
+                  key={item.slot}
+                  className="card-2 flex flex-col justify-between text-xs stagger-item"
+                  style={stagger?.style}
                 >
-                  {item.bound ? 'Bound' : 'Bind Slot'}
-                </button>
-              </div>
-            ))}
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono font-bold" style={{ color: 'var(--secondary)' }}>
+                      {item.slot}
+                    </span>
+                    <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
+                      {item.chapter}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">{item.topic}</p>
+                  <button
+                    type="button"
+                    onClick={() => toggleCaBinding(item.slot)}
+                    className={`mt-2 self-start badge transition-colors duration-200 ${caBindings.find(c => c.slot === item.slot)?.bound ? 'badge-ok' : 'badge-warn'}`}
+                  >
+                    {caBindings.find(c => c.slot === item.slot)?.bound ? 'Bound' : 'Bind Slot'}
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      <section className="card" style={{ borderColor: 'var(--border)' }}>
+      <section className="card panel-animate" style={{ borderColor: 'var(--border)' }}>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-bold text-[var(--text)]">
@@ -932,14 +997,14 @@ export function WorkspaceClaimsPilot() {
           <button
             type="button"
             onClick={() => setPilotApproved((v) => !v)}
-            className={`btn ${pilotApproved ? 'btn-success' : 'btn-primary'}`}
+            className={`btn transition-colors duration-200 ${pilotApproved ? 'btn-success' : 'btn-primary'}`}
           >
             {pilotApproved ? 'Pilot Calibration Locked' : 'Approve Pilot Calibration'}
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <div className="card-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 stagger-in">
+          <div className="card-2 stagger-item">
             <div className="mb-1.5 flex items-center justify-between text-xs">
               <span className="font-bold text-[var(--text)]">
                 Pilot A: Ch.01 Constitutional Foundations
@@ -960,7 +1025,7 @@ export function WorkspaceClaimsPilot() {
             </div>
           </div>
 
-          <div className="card-2">
+          <div className="card-2 stagger-item" style={{ animationDelay: '60ms' }}>
             <div className="mb-1.5 flex items-center justify-between text-xs">
               <span className="font-bold text-[var(--text)]">
                 Pilot B: Ch.03 Centre-State Relations
@@ -1056,6 +1121,14 @@ export function WorkspaceEditorialVisual({
   const [mapLayer2, setMapLayer2] = useState('Scheduled V PESA Districts (20)');
   const [attemptVersion, setAttemptVersion] = useState('v2_vs_v1');
 
+  const openFlags = { showStoryboard, editingBlockId: !!editingBlockId };
+  useEscapeKey(openFlags, () => {
+    if (editingBlockId) setEditingBlockId(null);
+    if (showStoryboard) setShowStoryboard(false);
+  });
+
+  const provenanceStagger = useStaggeredItems(PROVENANCE_ASSETS.length);
+
   const filteredChapters = useMemo(() => {
     return chapters.filter((ch) => {
       const matchesText = ch.title.toLowerCase().includes(filterText.toLowerCase());
@@ -1066,6 +1139,9 @@ export function WorkspaceEditorialVisual({
 
   const activeChapter =
     filteredChapters[selectedIndex] || filteredChapters[0] || chapters[0];
+
+  const chapterStagger = useStaggeredItems(filteredChapters.length);
+  const blockStagger = useStaggeredItems(activeChapter?.twinBlocks?.length || 0);
 
   function triggerInlineAction(actionType) {
     if (!activeChapter) return;
@@ -1128,7 +1204,7 @@ export function WorkspaceEditorialVisual({
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
       {/* Left Filterable Chapter Rail */}
-      <aside className="card xl:col-span-3">
+      <aside className="card panel-animate xl:col-span-3">
         <div className="mb-2 flex items-center justify-between">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
             Chapters ({filteredChapters.length})
@@ -1150,24 +1226,25 @@ export function WorkspaceEditorialVisual({
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`badge ${statusFilter === st ? 'badge-primary' : ''}`}
+              className={`badge transition-colors duration-200 ${statusFilter === st ? 'badge-primary' : ''}`}
             >
               {st}
             </button>
           ))}
         </div>
 
-        <ul className="space-y-1.5">
+        <ul className="space-y-1.5 stagger-in">
           {filteredChapters.map((ch, idx) => {
             const isActive = ch.id === activeChapter?.id;
+            const stagger = chapterStagger[idx];
             return (
-              <li key={ch.id}>
+              <li key={ch.id} style={stagger?.style} className={stagger?.className}>
                 <button
                   type="button"
                   onClick={() => onSelectIndex && onSelectIndex(idx)}
-                  className={`w-full text-left rounded-lg border px-2.5 py-2 text-xs transition ${
+                  className={`w-full text-left rounded-lg border px-2.5 py-2 text-xs transition-all duration-200 ${
                     isActive
-                      ? 'border-[var(--primary)] bg-[var(--muted-bg)] font-semibold'
+                      ? 'border-[var(--primary)] bg-[var(--muted-bg)] font-semibold shadow-sm'
                       : 'border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--muted-bg)]'
                   }`}
                 >
@@ -1195,13 +1272,13 @@ export function WorkspaceEditorialVisual({
       </aside>
 
       {/* Center Editorial Desk Canvas */}
-      <main className="space-y-3 card xl:col-span-5">
+      <main className="space-y-3 card panel-animate xl:col-span-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
           <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-0.5 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setViewFile('twin')}
-              className={`rounded-md px-2.5 py-1 ${
+              className={`rounded-md px-2.5 py-1 transition-colors duration-200 ${
                 viewFile === 'twin'
                   ? 'bg-[var(--primary)] text-[var(--on-primary)]'
                   : 'text-[var(--muted-foreground)]'
@@ -1212,7 +1289,7 @@ export function WorkspaceEditorialVisual({
             <button
               type="button"
               onClick={() => setViewFile('exam_companion')}
-              className={`rounded-md px-2.5 py-1 ${
+              className={`rounded-md px-2.5 py-1 transition-colors duration-200 ${
                 viewFile === 'exam_companion'
                   ? 'bg-[var(--primary)] text-[var(--on-primary)]'
                   : 'text-[var(--muted-foreground)]'
@@ -1226,14 +1303,14 @@ export function WorkspaceEditorialVisual({
             <button
               type="button"
               onClick={() => setShowStoryboard((v) => !v)}
-              className={`btn text-[11px] ${showStoryboard ? 'btn-primary' : ''}`}
+              className={`btn text-[11px] transition-colors duration-200 ${showStoryboard ? 'btn-primary' : ''}`}
             >
               Documentary Storyboard Filmstrip
             </button>
             <button
               type="button"
               onClick={() => setXrayLens((v) => !v)}
-              className={`btn text-[11px] ${xrayLens ? 'btn-warn' : ''}`}
+              className={`btn text-[11px] transition-colors duration-200 ${xrayLens ? 'btn-warn' : ''}`}
             >
               X-Ray Grounding Lens {xrayLens ? 'ON' : 'OFF'}
             </button>
@@ -1241,20 +1318,20 @@ export function WorkspaceEditorialVisual({
         </div>
 
         {showStoryboard && (
-          <div className="card-2">
+          <div className="card-2 panel-animate">
             <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
               Documentary Storyboard Filmstrip ({activeChapter?.id})
             </div>
-            <div className="grid grid-cols-3 gap-2 text-[11px]">
-              <div className="card-2">
+            <div className="grid grid-cols-3 gap-2 text-[11px] stagger-in">
+              <div className="card-2 stagger-item">
                 <div className="font-mono text-[10px] text-[var(--muted-foreground)]">Frame 01</div>
                 <div className="font-semibold text-[var(--text)]">Opening Archival Plate</div>
               </div>
-              <div className="card-2">
+              <div className="card-2 stagger-item" style={{ animationDelay: '60ms' }}>
                 <div className="font-mono text-[10px] text-[var(--muted-foreground)]">Frame 02</div>
                 <div className="font-semibold text-[var(--text)]">Article Flow DATA SVG</div>
               </div>
-              <div className="card-2">
+              <div className="card-2 stagger-item" style={{ animationDelay: '120ms' }}>
                 <div className="font-mono text-[10px] text-[var(--muted-foreground)]">Frame 03</div>
                 <div className="font-semibold text-[var(--text)]">2-Layer Regional Map</div>
               </div>
@@ -1271,18 +1348,20 @@ export function WorkspaceEditorialVisual({
           </div>
 
           {viewFile === 'twin' ? (
-            <div className="space-y-3 text-sm leading-relaxed text-[var(--text)]">
-              {activeChapter?.twinBlocks.map((block) => {
+            <div className="space-y-3 text-sm leading-relaxed text-[var(--text)] stagger-in">
+              {activeChapter?.twinBlocks.map((block, bIdx) => {
                 const isUngroundedHighlight = xrayLens && !block.grounded;
                 const isEditing = editingBlockId === block.id;
+                const stagger = blockStagger[bIdx];
                 return (
                   <div
                     key={block.id}
-                    className={`rounded-lg p-2.5 ${
+                    className={`rounded-lg p-2.5 transition-all duration-200 ${
                       isUngroundedHighlight
                         ? 'border border-[var(--accent)] bg-[var(--accent)]/10'
                         : 'bg-[var(--surface)]/80'
                     }`}
+                    style={stagger?.style}
                   >
                     <div className="mb-1 flex items-center justify-between text-[10px]">
                       <span className="font-mono text-[var(--muted-foreground)]">{block.id}</span>
@@ -1304,12 +1383,13 @@ export function WorkspaceEditorialVisual({
                     </div>
 
                     {isEditing ? (
-                      <div className="space-y-2">
+                      <div className="space-y-2 panel-animate">
                         <textarea
                           rows={3}
                           value={draftText}
                           onChange={(e) => setDraftText(e.target.value)}
                           className="field"
+                          autoFocus
                         />
                         <div className="flex gap-2">
                           <button
@@ -1338,7 +1418,7 @@ export function WorkspaceEditorialVisual({
               })}
             </div>
           ) : (
-            <div className="card-2 text-xs leading-relaxed text-[var(--text)]">
+            <div className="card-2 text-xs leading-relaxed text-[var(--text)] panel-animate">
               <div className="mb-1 font-mono text-[10px] font-bold uppercase" style={{ color: 'var(--secondary)' }}>
                 Exam Companion Sidecar (.exam_companion.html)
               </div>
@@ -1380,7 +1460,7 @@ export function WorkspaceEditorialVisual({
             </button>
           </div>
           {(actionToast || lastTriageAction) && (
-            <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
+            <span className="font-mono text-[11px] text-[var(--muted-foreground)] panel-animate">
               {actionToast || lastTriageAction}
             </span>
           )}
@@ -1388,23 +1468,27 @@ export function WorkspaceEditorialVisual({
       </main>
 
       {/* Right Inspector */}
-      <aside className="space-y-3 card xl:col-span-4">
+      <aside className="space-y-3 card panel-animate xl:col-span-4">
         <div>
           <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
             Step 4B Provenance Pills
           </h3>
-          <ul className="space-y-1.5">
-            {PROVENANCE_ASSETS.map((asset) => (
-              <li
-                key={asset.id}
-                className="flex flex-wrap items-center justify-between gap-1.5 card-2 text-xs"
-              >
-                <span className="text-[var(--text)]">{asset.label}</span>
-                <span className={`badge ${asset.tone}`}>
-                  {asset.pill}
-                </span>
-              </li>
-            ))}
+          <ul className="space-y-1.5 stagger-in">
+            {PROVENANCE_ASSETS.map((asset, index) => {
+              const stagger = provenanceStagger[index];
+              return (
+                <li
+                  key={asset.id}
+                  className="flex flex-wrap items-center justify-between gap-1.5 card-2 text-xs stagger-item"
+                  style={stagger?.style}
+                >
+                  <span className="text-[var(--text)]">{asset.label}</span>
+                  <span className={`badge ${asset.tone}`}>
+                    {asset.pill}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
@@ -1452,7 +1536,7 @@ export function WorkspaceEditorialVisual({
               <option value="v3_vs_v2">Attempt v3 (Qoder) vs v2 (Aniket)</option>
             </select>
           </div>
-          <div className="space-y-1 card-2 font-mono text-[11px]">
+          <div className="space-y-1 card-2 font-mono text-[11px] panel-animate">
             <div style={{ color: 'var(--danger)' }}>- Discretionary powers grew broadly in recent years.</div>
             <div style={{ color: 'var(--success)' }}>
               + Discretionary powers under Article 163 cite Nabam Rebia (2016).
@@ -1464,12 +1548,12 @@ export function WorkspaceEditorialVisual({
           <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
             ai_judge &amp; P11 Compliance Flags
           </h3>
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="card-2" style={{ borderColor: 'var(--success)' }}>
+          <div className="grid grid-cols-2 gap-2 text-xs stagger-in">
+            <div className="card-2 stagger-item" style={{ borderColor: 'var(--success)' }}>
               <div className="font-mono text-[10px] text-[var(--success)]">ai_judge</div>
               <div className="text-sm font-bold text-[var(--success)]">9.1 / 10</div>
             </div>
-            <div className="card-2" style={{ borderColor: 'var(--accent)' }}>
+            <div className="card-2 stagger-item" style={{ animationDelay: '60ms', borderColor: 'var(--accent)' }}>
               <div className="font-mono text-[10px] text-[var(--warn)]">P11 Flags</div>
               <div className="text-sm font-bold text-[var(--warn)]">
                 {activeChapter?.flags || 0} Open
@@ -1514,6 +1598,13 @@ export function WorkspaceRelease({
   const [seedExportState, setSeedExportState] = useState('idle');
   const [seedJsonPreview, setSeedJsonPreview] = useState(null);
 
+  const openFlags = { seedJsonPreview: !!seedJsonPreview };
+  useEscapeKey(openFlags, () => setSeedJsonPreview(null));
+
+  const preflightStagger = useStaggeredItems(PREFLIGHT_CHECKS.length);
+  const manifestStagger = useStaggeredItems(MANIFEST_ITEMS.length);
+  const errataStagger = useStaggeredItems(errataLog.length);
+
   function applyErrataPatch(e) {
     e.preventDefault();
     if (!errataNote.trim()) return;
@@ -1551,7 +1642,7 @@ export function WorkspaceRelease({
   return (
     <div className="space-y-4">
       {/* Live Split-Proof View */}
-      <section className="card">
+      <section className="card panel-animate">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-bold text-[var(--text)]">
@@ -1568,7 +1659,7 @@ export function WorkspaceRelease({
                   key={m}
                   type="button"
                   onClick={() => setProofMode(m)}
-                  className={`rounded-md px-2.5 py-1 capitalize ${
+                  className={`rounded-md px-2.5 py-1 capitalize transition-colors duration-200 ${
                     proofMode === m
                       ? 'bg-[var(--primary)] text-[var(--on-primary)]'
                       : 'text-[var(--muted-foreground)]'
@@ -1593,12 +1684,12 @@ export function WorkspaceRelease({
         </div>
 
         <div
-          className={`grid grid-cols-1 gap-3 ${
+          className={`grid grid-cols-1 gap-3 transition-all duration-300 ${
             proofMode === 'split' ? 'md:grid-cols-2' : ''
           }`}
         >
           {(proofMode === 'split' || proofMode === 'digital') && (
-            <div className="card">
+            <div className="card panel-animate">
               <div className="mb-2 flex items-center justify-between text-xs">
                 <span className="font-bold text-[var(--text)]">
                   Digital PDF Preview (RGB / Interactive TOC)
@@ -1619,7 +1710,7 @@ export function WorkspaceRelease({
           )}
 
           {(proofMode === 'split' || proofMode === 'print') && (
-            <div className="card">
+            <div className="card panel-animate" style={{ animationDelay: '60ms' }}>
               <div className="mb-2 flex items-center justify-between text-xs">
                 <span className="font-bold text-[var(--text)]">
                   Print PDF Preview (CMYK / 3mm Bleed + Crop Marks)
@@ -1641,7 +1732,7 @@ export function WorkspaceRelease({
         </div>
 
         {seedJsonPreview && (
-          <div className="mt-3 card" style={{ backgroundColor: 'var(--text)', borderColor: 'var(--border)' }}>
+          <div className="mt-3 card panel-animate" style={{ backgroundColor: 'var(--text)', borderColor: 'var(--border)' }}>
             <div className="mb-1 flex items-center justify-between text-[11px] text-[var(--on-primary)]">
               <span className="font-mono">
                 GET /api/v2/books/{bookSlug}/export-story-seed ({seedExportState})
@@ -1664,35 +1755,38 @@ export function WorkspaceRelease({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* 5B-Preflight Scorecard + SHA-256 Manifest */}
         <div className="space-y-4 lg:col-span-2">
-          <div className="card">
+          <div className="card panel-animate">
             <h3 className="mb-2 text-sm font-bold text-[var(--text)]">
               5B-Preflight Scorecard
             </h3>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {PREFLIGHT_CHECKS.map((chk) => (
-                <div
-                  key={chk.id}
-                  className="flex items-center justify-between card-2 text-xs"
-                  style={{ borderColor: 'var(--success)' }}
-                >
-                  <div>
-                    <div className="font-semibold text-[var(--text)]">{chk.name}</div>
-                    <div className="text-[11px] text-[var(--muted-foreground)]">{chk.detail}</div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 stagger-in">
+              {PREFLIGHT_CHECKS.map((chk, index) => {
+                const stagger = preflightStagger[index];
+                return (
+                  <div
+                    key={chk.id}
+                    className="flex items-center justify-between card-2 text-xs stagger-item"
+                    style={{ borderColor: 'var(--success)', ...stagger?.style }}
+                  >
+                    <div>
+                      <div className="font-semibold text-[var(--text)]">{chk.name}</div>
+                      <div className="text-[11px] text-[var(--muted-foreground)]">{chk.detail}</div>
+                    </div>
+                    <span className="badge badge-ok">
+                      {chk.status}
+                    </span>
                   </div>
-                  <span className="badge badge-ok">
-                    {chk.status}
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
-          <div className="card">
+          <div className="card panel-animate" style={{ animationDelay: '100ms' }}>
             <h3 className="mb-2 text-sm font-bold text-[var(--text)]">
               SHA-256 Release Manifest (Step 5C)
             </h3>
             <div className="table-wrapper">
-              <table className="w-full text-left font-mono text-[11px]">
+              <table className="w-full text-left font-mono text-[11px] stagger-in">
                 <thead>
                   <tr className="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                     <th className="py-1.5 pr-3">File</th>
@@ -1701,15 +1795,18 @@ export function WorkspaceRelease({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
-                  {MANIFEST_ITEMS.map((item) => (
-                    <tr key={item.file}>
-                      <td className="py-1.5 pr-3 font-semibold text-[var(--text)]">
-                        {item.file}
-                      </td>
-                      <td className="py-1.5 pr-3 text-[var(--muted-foreground)]">{item.size}</td>
-                      <td className="py-1.5 text-[var(--muted-foreground)]">{item.sha256}</td>
-                    </tr>
-                  ))}
+                  {MANIFEST_ITEMS.map((item, index) => {
+                    const stagger = manifestStagger[index];
+                    return (
+                      <tr key={item.file} style={stagger?.style} className={stagger?.className}>
+                        <td className="py-1.5 pr-3 font-semibold text-[var(--text)]">
+                          {item.file}
+                        </td>
+                        <td className="py-1.5 pr-3 text-[var(--muted-foreground)]">{item.size}</td>
+                        <td className="py-1.5 text-[var(--muted-foreground)]">{item.sha256}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -1718,11 +1815,11 @@ export function WorkspaceRelease({
 
         {/* Manual Owner Sign-Off + P15 Errata Patcher */}
         <div className="space-y-4">
-          <div className="card" style={{ borderColor: 'var(--primary)', backgroundColor: 'color-mix(in srgb, var(--primary) 5%, var(--surface))' }}>
+          <div className="card panel-animate" style={{ borderColor: 'var(--primary)', backgroundColor: 'color-mix(in srgb, var(--primary) 5%, var(--surface))' }}>
             <h3 className="text-sm font-bold text-[var(--text)]">
               Manual Owner Sign-Off (Step 5D)
             </h3>
-            <div className="mt-2.5 space-y-2 text-xs">
+            <div className="mt-2.5 space-y-2 text-xs stagger-in">
               <input
                 type="text"
                 value={signerName}
@@ -1756,7 +1853,7 @@ export function WorkspaceRelease({
 
           <form
             onSubmit={applyErrataPatch}
-            className="card"
+            className="card panel-animate"
           >
             <div className="mb-2 flex items-center justify-between">
               <h3 className="text-sm font-bold text-[var(--text)]">
@@ -1779,15 +1876,18 @@ export function WorkspaceRelease({
             >
               Apply P15 Patch &amp; Bump Version
             </button>
-            <ul className="mt-2.5 space-y-1 text-[11px] text-[var(--muted-foreground)]">
-              {errataLog.map((entry) => (
-                <li key={entry.id} className="card-2 text-xs">
-                  <span className="mr-1.5 font-mono font-bold text-[var(--text)]">
-                    {entry.version}
-                  </span>
-                  {entry.note}
-                </li>
-              ))}
+            <ul className="mt-2.5 space-y-1 text-[11px] text-[var(--muted-foreground)] stagger-in">
+              {errataLog.map((entry, index) => {
+                const stagger = errataStagger[index];
+                return (
+                  <li key={entry.id} className="card-2 text-xs stagger-item" style={stagger?.style}>
+                    <span className="mr-1.5 font-mono font-bold text-[var(--text)]">
+                      {entry.version}
+                    </span>
+                    {entry.note}
+                  </li>
+                );
+              })}
             </ul>
           </form>
         </div>

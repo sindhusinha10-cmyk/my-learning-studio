@@ -1,19 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 
 const STATUS_STYLES = {
-  pass: 'border-emerald-300 bg-emerald-50 text-emerald-900',
-  warn: 'border-amber-300 bg-amber-50 text-amber-900',
-  fail: 'border-red-300 bg-red-50 text-red-900',
-  pending: 'border-amber-400 bg-amber-100/80 text-amber-950',
-  idle: 'border-[#DDD6C7] bg-[#F3EFE6] text-[#475569]',
+  pass: 'btn-success',
+  warn: 'btn-warn',
+  fail: 'btn-danger',
+  pending: 'btn-accent',
+  idle: 'btn',
 };
 
 const DOT_STYLES = {
-  pass: 'bg-emerald-600',
-  warn: 'bg-amber-500',
-  fail: 'bg-red-600',
-  pending: 'bg-amber-600',
-  idle: 'bg-slate-400',
+  pass: 'bg-[var(--success)]',
+  warn: 'bg-[var(--accent)]',
+  fail: 'bg-[var(--danger)]',
+  pending: 'bg-[var(--accent)]',
+  idle: 'bg-[var(--muted-foreground)]',
 };
 
 export const DEFAULT_REPORT = {
@@ -51,32 +51,43 @@ export default function StepReportBar({
 }) {
   const [expandedKey, setExpandedKey] = useState(null);
 
-  const pillars = [
+  const pillars = useMemo(() => [
     { key: 'implementation', title: 'Implementation', data: report.implementation },
     { key: 'testing', title: 'Testing', data: report.testing },
     { key: 'validation', title: 'Validation', data: report.validation },
     { key: 'ownerGate', title: 'Owner Gate', data: report.ownerGate },
-  ];
+  ], [report]);
 
   const activeDetail = pillars.find((p) => p.key === expandedKey);
+
+  // ESC key to close expanded detail
+  useEffect(() => {
+    function handleEscape(e) {
+      if (e.key === 'Escape' && expandedKey) {
+        setExpandedKey(null);
+      }
+    }
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [expandedKey]);
 
   return (
     <section
       aria-label="Step Report Bar"
-      className="rounded-xl border border-[#E2DACB] bg-[#FAF8F5] px-4 py-3 text-[#1E293B] shadow-sm"
+      className="card stagger-in panel-animate"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
             Unified Step Report
           </span>
-          <span className="rounded bg-[#EFECE4] px-2 py-0.5 text-xs font-medium text-[#1E293B]">
+          <span className="badge">
             {report.stepLabel}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {pillars.map((pillar) => {
+        <div className="flex flex-wrap items-center gap-2 stagger-in" style={{ animationDelay: '100ms' }}>
+          {pillars.map((pillar, idx) => {
             const st = pillar.data?.status || 'idle';
             const isGatePending = pillar.key === 'ownerGate' && st === 'pending';
             return (
@@ -90,11 +101,16 @@ export default function StepReportBar({
                     setExpandedKey(expandedKey === pillar.key ? null : pillar.key);
                   }
                 }}
-                className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                  STATUS_STYLES[st] || STATUS_STYLES.idle
-                } ${isGatePending && !reducedMotion ? 'animate-pulse' : ''}`}
+                className={`btn ${STATUS_STYLES[st] || STATUS_STYLES.idle} stagger-in focus-ring`}
+                style={{ animationDelay: `${150 + idx * 60}ms` }}
               >
-                <span className={`h-2 w-2 rounded-full ${DOT_STYLES[st] || DOT_STYLES.idle}`} />
+                <span
+                  className={`h-2 w-2 rounded-full ${DOT_STYLES[st] || DOT_STYLES.idle} transition-all duration-300 flex-shrink-0`}
+                  style={{
+                    transform: expandedKey === pillar.key ? 'scale(1.2)' : 'scale(1)',
+                    boxShadow: expandedKey === pillar.key ? '0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent)' : 'none',
+                  }}
+                />
                 <span className="font-semibold">{pillar.title}:</span>
                 <span>{pillar.data?.summary || 'Idle'}</span>
               </button>
@@ -104,23 +120,25 @@ export default function StepReportBar({
       </div>
 
       {activeDetail && (
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2DACB] bg-white px-3 py-2 text-xs text-[#334155]">
-          <div>
-            <span className="font-semibold text-[#1E293B]">{activeDetail.title}</span>
-            <span className="mx-1.5 text-[#94A3B8]">-</span>
-            <span>{activeDetail.data?.detail}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="rounded bg-[#F3EFE6] px-2 py-0.5 font-mono text-[11px] text-[#475569]">
-              Owner/Agent: {activeDetail.data?.agent || 'Local Worker'}
-            </span>
-            <button
-              type="button"
-              onClick={() => setExpandedKey(null)}
-              className="rounded border border-[#DDD6C7] px-2 py-0.5 text-[11px] text-[#475569] hover:bg-[#F3EFE6]"
-            >
-              Close
-            </button>
+        <div className="mt-2.5 panel-animate" role="dialog" aria-label={`${activeDetail.title} detail`}>
+          <div className="card-2 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-semibold text-[var(--text)]">{activeDetail.title}</span>
+              <span className="mx-1.5 text-[var(--muted-foreground)]">-</span>
+              <span className="text-[var(--muted-foreground)]">{activeDetail.data?.detail}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="badge">
+                Owner/Agent: {activeDetail.data?.agent || 'Local Worker'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setExpandedKey(null)}
+                className="btn text-[11px]"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
