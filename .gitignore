@@ -98,3 +98,10 @@ REVIEW_REQUEST_QWEN_FREEBUFF.md
 * (1).*
 * (2).*
 _gemini_backup/
+
+# Sync reminder files (Aniket/Mak/Akshat) — must be tracked, never ignored
+!SYNC-COMPLETE-*.md
+!*reapplied_all_changes_by_*.md
+!*by-aniket.md
+!*by-mak.md
+!*by-akshat.md
