@@ -105,3 +105,6 @@ _gemini_backup/
 !*by-aniket.md
 !*by-mak.md
 !*by-akshat.md
+
+# Sync bat — must be tracked so it runs from the repo
+!tools/sync_every_5min.bat
