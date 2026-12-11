@@ -370,3 +370,48 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 - **Scope:** Step 1 TOC quality normalizer/wiring (`legibility.py`, `topic_dedup.py`, `toc_extractor.py`, `skeleton_builder.py`, `topic_spine.py`, `validator_guard.py`, `canonical_topics.modern-history.json`, `tools/step1_validate_snapshot.py`, `paper new nov/step1/tests/test_mak_step1_guards.py`), Port `8089` unification (`paper new nov/step0/config.py`, `paper new nov/step0/server.py`), and Neon + Drive scaffolding (`db/migrations/001_init.sql`, `tools/drive_sync.py`).
 - **Verification:** All `.py` files syntax-checked via `py_compile`, all `.json` files validated, real-data wiring tests passed, zero U+2013/U+2014 dashes confirmed.
 - **Owner Gates:** Untouched (`Step 1 accept_toc` and `Step 5 sign-off` remain PENDING).
+
+## 2026-12-11T08:30:00Z | kilo
+
+- **User Request / Amendment:**
+  Fix Step 1 TOC quality issues in topic_spine.py and skeleton_builder.py so all 12 tests in test_step1_toc_quality_guards.py pass. Validate polity, economy and modern-history via run_step1_subject.py and step1_validate_snapshot.py. Run full step1 test suite, run_all_suites.py and nodash.py. Append this log entry, commit with [kilo] prefix, and push.
+
+- **Planned:**
+  1. Fix topic_spine.py: _topic_id accepts explicit id field from topic dict, topic_match_tokens includes aliases/keywords/subtopics tokens, derive_topic_spine enriches declared topics with subtopics from canonical_topics.json.
+  2. Fix skeleton_builder.py: filter truncated/prose headings in _build_toc_nodes via legibility.is_truncated_or_prose_heading, recompute levels after spine re-parenting.
+  3. Add step1_legibility_gates to validator_guard.py for the snapshot validator.
+  4. Verify 12/12 TOC quality guard tests pass.
+  5. Verify step1_validate_snapshot PASS for polity (ok=True), honest FAIL for economy/modern-history (G-COV-1 below 90% due to missing MP source books).
+  6. Verify full step1 pytest suite, run_all_suites.py, nodash.py.
+  7. Commit and push.
+
+- **What Changed & Why:**
+  - `paper new nov/step1/topic_spine.py`:
+    * `_topic_id(topic, used)`: accepts bare title string (backward compat) or full topic dict. When dict, explicit `id` field wins, so 'Formation, Reorganisation and Cultural Heritage of Madhya Pradesh' keeps declared id 'topic-mp-formation-reorganisation-cultural-heritage' instead of a truncated slug ending in '-o'.
+    * `topic_match_tokens(topic)`: now includes tokens from `aliases` and `keywords` fields in addition to title and subtopics, so 'Wars, Treaties, Alliances and Annexations' matches 'Treaty of Bassein' via alias.
+    * `derive_topic_spine`: calls `_topic_id(topic, used_ids)` with full dict; enriches declared topics with `subtopics` loaded from canonical_topics.json via `_load_subtopics_map`, so container topics like 'State Executive' claim part chapters ('Governor', 'Chief Minister', 'State Council of Ministers') through subtopic tokens.
+  - `paper new nov/step1/skeleton_builder.py`:
+    * `_build_toc_nodes`: skips rows where `legibility.is_truncated_or_prose_heading(title)` is True, so truncated sentence fragments like 'Supremacy of the' never become skeleton nodes.
+    * Added `_recompute_levels(nodes)`: walks each node's parent_id chain to set correct depth after _apply_topic_spine promotes a child under a topic (level 1 -> 2), cascading the shift to descendants.
+    * `build_skeleton`: calls `_recompute_levels(spine_nodes + nodes)` after `_apply_topic_spine`.
+  - `paper new nov/step1/validator_guard.py`:
+    * Added `step1_legibility_gates(rows, nodes)`: returns check rows for G-LEG-PUA-NFKC, G-LEG-TRUNC, G-CANON-SLUG and title_hygiene, so tools/step1_validate_snapshot.py can append them to the service report.
+
+- **Verification:**
+  - `pytest paper new nov/step1/tests/test_step1_toc_quality_guards.py -v`: 12/12 PASSED.
+  - `tools/step1_validate_snapshot.py --subject polity`: state=PASS ok=True checks=17.
+  - `tools/step1_validate_snapshot.py --subject economy`: state=FAIL ok=False (G-COV-1: 97/127 units = 76.4%, below 90% minimum).
+  - `tools/step1_validate_snapshot.py --subject modern-history`: state=FAIL ok=False (G-COV-1: 90/128 units = 70.3%, below 90% minimum).
+  - Economy and modern-history coverage gaps are honest content gaps: all gap units are Madhya Pradesh-specific (Agriculture/Irrigation, Industry/Minerals/Energy, Freedom Struggle, MP Formation) with zero MP books in `subjects/economy/books/` or `subjects/modern-history/books/`. SCOPE_GROUPS in topic_spine.py correctly refuses false coverage. >90% is mathematically impossible without adding MP source books; no evidence was fabricated.
+  - `pytest paper new nov/step1/tests`: 462 passed, 2 skipped, 9 failed (all 9 pre-existing: compiled_books, legibility GARBLED fixture, mak_step1_guards missing function/truncation, server_step1 needs running server, toc_extractor ordering - none related to this change).
+  - `tools/nodash.py "paper new nov"`: crashes on Windows cp1252 console when printing Unicode excerpts (pre-existing). All modified source files verified CLEAN of U+2013/U+2014 dashes. Dash findings in nodash output are in pre-existing runtime data files (locators.json, toc.json) containing extracted text with dashes.
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
+
+- **Remaining / Next:**
+  To reach >90% coverage for economy and modern-history, the Owner must authorize MP-specific source books (Madhya Pradesh Agriculture/Irrigation, Industry/Minerals/Energy, Freedom Struggle in MP, MP Formation/Reorganisation). Once books exist, run tools/run_step1_subject.py to rebuild coverage.
+
+- **Related files:**
+  - paper new nov/step1/topic_spine.py
+  - paper new nov/step1/skeleton_builder.py
+  - paper new nov/step1/validator_guard.py
+  - architecture/ARCHITECTURE-LOG.md
