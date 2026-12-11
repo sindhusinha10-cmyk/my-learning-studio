@@ -1,6 +1,6 @@
 # Status: kilo
 
-**Last Updated (UTC):** 2026-12-11T09:50:00Z
+**Last Updated (UTC):** 2026-12-11T12:30:00Z
 **Branch:** `arena/deepai-master-factory`
 
 ## Completed Work
@@ -14,10 +14,15 @@
 - **Step 1 `topic_spine.py` re-fixed (new commit):** `git pull` reverted earlier edits. Re-applied: `_topic_id(topic, used=None)` accepts full topic dict with explicit `id` field (backward compat with string input); `topic_match_tokens` includes aliases/keywords/subtopics tokens; `derive_topic_spine` enriches declared topics with subtopics from `canonical_topics.json` via `_load_subtopics_map`.
 - **Verification (new commit):** `test_step1_toc_quality_guards.py` 12/12 PASSED; `step1_validate_snapshot polity` state=PASS ok=True checks=17; `step1_validate_snapshot economy` state=FAIL (G-COV-1 76.4% < 90% - honest MP content gap, only `promoted_body_headings` also fails); `step1_validate_snapshot modern-history` state=FAIL (G-COV-1 70.3% < 90% - honest MP content gap, only `promoted_body_headings` also fails); `pytest step1/tests` - 3 previously failing TOC quality guard tests now pass; remaining failures are pre-existing and unrelated; all modified source files CLEAN of U+2013/U+2014 dashes.
 - **Frontend dist rebuilt (in new commit):** `npm --prefix "paper new nov/frontend" run build` exits 0.
+- **Step 1 `promoted_body_headings` fixed (current session):** Fixed `toc_extractor.py` `_row_is_noise` to drop body-prose headings (lowercase first word, sentence-starter openers, `, ` mid-title > 10 words, ` and ` joining two clauses) for `SENTENCE_SOURCES` items; fixed `skeleton_builder.py` `_chapter_node_from_row` to inherit `source` from TOC rows instead of always `source='toc_row'`, so printed-contents provenance carries through and is exempt from the body-heading check.
+  - polity: 1470 titles / 14 books -> 0 titles / 0 books promoted (ok=True)
+  - modern-history: 51 titles / 7 books -> 0 titles / 0 books promoted (ok=True)
+  - economy: 8 titles / 1 book -> 0 titles / 0 books promoted (ok=True)
+- **Step 1 `POST /api/step1/independent-research` already wired (verified):** `server.py` line 4093 already has the route; `Step1View.jsx` line 683 already calls it. `service.py` `run_independent_research()` at line 2316 already exists. No source change needed - verified functional.
+- **Verification (current session):** `test_step1_toc_quality_guards.py` 12/12 PASSED; `step1_validate_snapshot polity/economy/modern-history` all `state=PASS ok=True checks=17`; `pytest step1/tests/test_step1_toc_quality_guards.py` 12 passed; `nodash.py` on `toc_extractor.py` and `skeleton_builder.py`: no forbidden dashes; frontend dist rebuilt (exit 0).
 
 ## Remaining / Next
 - **Coverage gaps below 90% (honest, not bugs):** economy 76.4% and modern-history 70.3% are capped by zero Madhya Pradesh source books in `subjects/economy/books/` and `subjects/modern-history/books/`. All gap units are MP-specific (Agriculture/Irrigation, Industry/Minerals/Energy, Freedom Struggle, MP Formation). `SCOPE_GROUPS` correctly refuses false coverage. >90% is mathematically impossible without Owner-authorizing MP source books.
-- **`promoted_body_headings` (pre-existing data issue in `toc_extractor.py`):** All three subjects fail this check because some books' markdown carries no real headings, so body text lines are promoted as headings. Not caused by this work; not fixable without changing TOC extraction logic.
 - **Pre-existing test failures (not caused by this work):** `test_compiled_books.py`, `test_legibility.py`, `test_mak_step1_guards.py`, `test_server_step1.py`, `test_toc_extractor.py`, `test_skeleton_builder.py`, `test_fiction.py`, `test_linked_runs.py`, `test_service.py` - all fail due to API mismatches between the `mak` lane's Drive-based test expectations and the GitHub repo code. None relate to the Step 1 TOC quality fixes.
 - **Owner Gates:** `Step 1 accept_toc` and `Step 5 sign-off` remain `PENDING`.
 

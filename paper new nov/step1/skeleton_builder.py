@@ -99,7 +99,7 @@ def _chapter_node_from_row(row, level, parent_id, order, used_ids):
                 book_id=str(row.get('book_id') or ''),
                 source_map=source_map,
                 status=status,
-                source='toc_row')
+                source=str(row.get('source') or 'toc_row'))
 
 
 def _topic_node(topic, order):
@@ -229,6 +229,8 @@ def build_skeleton(toc, legacy=None, generated_at=None, spine=None):
                 if isinstance(row, dict) and _row_key(row) == key:
                     source_row = row
                     break
+            if source_row is not None:
+                child['source'] = source_row.get('source')
             child_node = _chapter_node_from_row(child, LEVEL_2, topic_id,
                                                 len(nodes), used_ids)
             if child_node is None:
@@ -249,6 +251,13 @@ def build_skeleton(toc, legacy=None, generated_at=None, spine=None):
             continue
         if legibility.is_truncated_or_prose_heading(title):
             continue
+        source_row = None
+        for row in rows:
+            if isinstance(row, dict) and _row_key(row) == _row_key(chapter):
+                source_row = row
+                break
+        if source_row is not None:
+            chapter['source'] = source_row.get('source')
         node = _chapter_node_from_row(chapter, LEVEL_1, None,
                                       len(nodes), used_ids)
         if node is None:

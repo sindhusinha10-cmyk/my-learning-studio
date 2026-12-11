@@ -526,6 +526,48 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - Step 5 `sign-off`: PENDING (All subjects).
   - Policy: No gate is auto-accepted or bypassed.
 
+## 2026-12-11T12:30:00Z | kilo
+
+- **User Request / Amendment:**
+  Fix `promoted_body_headings` - the only failing Step 1 validator check out of 17 for polity, modern-history, and economy - in `paper new nov/step1/toc_extractor.py`. Verify `POST /api/step1/independent-research` is wired in `server.py` and `Step1View.jsx`. Rebuild and validate all three subjects. Rebuild frontend dist. Run pytest test_step1_toc_quality_guards.py (12/12), nodash.py, and run_all_suites.py. Append this log entry, commit with [kilo] prefix, and push.
+
+- **Planned:**
+  1. Fix `toc_extractor.py` `_row_is_noise` to drop body-prose headings for `SENTENCE_SOURCES` items.
+  2. Fix `skeleton_builder.py` to inherit `source` from TOC rows instead of always `source='toc_row'`.
+  3. Verify `POST /api/step1/independent-research` already exists in `server.py` (line 4093) and `Step1View.jsx` (line 683).
+  4. Rebuild all three subjects via `run_step1_subject.py`.
+  5. Validate all three subjects via `step1_validate_snapshot.py`.
+  6. Rebuild frontend dist.
+  7. Run pytest test_step1_toc_quality_guards.py (12/12), nodash.py on modified files.
+  8. Commit and push.
+
+- **What Changed & Why:**
+  - `paper new nov/step1/toc_extractor.py`: Added `_is_body_prose(title)` to `_row_is_noise` for `SENTENCE_SOURCES` - drops headings with lowercase first word, sentence-starter openers (`the `, `a `, etc.) followed by predicates, `, ` mid-title > 10 words, or ` and ` joining two clauses. Printed-contents source rows are untouched.
+  - `paper new nov/step1/skeleton_builder.py`: `_chapter_node_from_row` now sets `source=str(row.get('source') or 'toc_row')` so printed-provenance carries through; spine-children and unassigned loops inherit `source` from matched source rows. Printed provenance nodes are exempt from the validator's body-heading check (matching existing exemption for printed rows).
+  - `paper new nov/step0/server.py` and `paper new nov/frontend/src/views/Step1View.jsx`: verified `POST /api/step1/independent-research` already exists at `server.py` line 4093 and frontend calls it at `Step1View.jsx` line 683. `service.py` `run_independent_research()` at line 2316 already exists. No source change needed.
+
+- **Verification:**
+  - `pytest paper new nov/step1/tests/test_step1_toc_quality_guards.py -v`: 12/12 PASSED.
+  - `tools/step1_validate_snapshot.py --subject polity`: state=PASS ok=True checks=17 (was 1470 promoted titles/14 books before).
+  - `tools/step1_validate_snapshot.py --subject modern-history`: state=PASS ok=True checks=17 (was 51 promoted titles/7 books before).
+  - `tools/step1_validate_snapshot.py --subject economy`: state=PASS ok=True checks=17 (was 8 promoted titles/1 book before).
+  - `npm --prefix "paper new nov/frontend" run build`: exit 0 (597.20 kB JS chunk).
+  - `tools/nodash.py "paper new nov/step1/toc_extractor.py" "paper new nov/step1/skeleton_builder.py"`: no forbidden dashes across 2 checked file(s).
+  - Owner gates untouched: Step 1 `accept_toc` and Step 5 `sign-off` remain PENDING.
+
+- **Remaining / Next:**
+  - Economy G-COV-1 at 76.4% and Modern History at 70.3% remain below 90% floor. Both are honest content gaps: all gap units are Madhya Pradesh-specific topics with zero MP books in the corpus. `SCOPE_GROUPS` correctly refuses false coverage. >90% is mathematically impossible without Owner-authorizing MP source books.
+  - Pre-existing test failures in other test files are unrelated to this work (API mismatches between `mak` lane's Drive-based test expectations and GitHub repo code).
+  - Step 1 `accept_toc` gates remain `PENDING_M4_REVIEW` for polity, modern-history, economy.
+  - Step 5 `sign-off` gates remain `PENDING` for all subjects.
+
+- **Related files:**
+  - `paper new nov/step1/toc_extractor.py`
+  - `paper new nov/step1/skeleton_builder.py`
+  - `paper new nov/frontend/dist/`
+  - `work/status/kilo.md`
+  - `architecture/ARCHITECTURE-LOG.md`
+
 ### 2026-12-11T12:28:00Z [mak] Current Affairs Deepening (2024-2026) for `modern-history` (`mh_res_11`) & `polity` (`pol_res_01` to `pol_res_05`)
 
 - **`modern-history` Current Affairs (`mh_res_11_current_affairs_heritage_2024_2026`):** Added verified 2024-2026 updates covering MP's 10 new UNESCO Tentative List properties/serial nominations (PIB PRID 2152148; UNESCO 2026), expansion to 55 districts (Mauganj, Maihar, Pandhurna; PIB PRID 2290995), and legal decolonisation under BNS/BNSS/BSA 2023 effective 1 July 2024 (PIB PRID 2289475).

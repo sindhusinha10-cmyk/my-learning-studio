@@ -116,6 +116,47 @@ PROSE_MAX_WORDS = 12
 NOISE_TITLE_LIMIT = 100
 
 
+_SENTENCE_STARTERS = ('the ', 'a ', 'an ', 'this ', 'that ', 'it ', 'he ', 'she ',
+                      'they ', 'we ', 'you ', 'i ')
+_SENTENCE_PREDICATES = frozenset({
+    'is', 'are', 'was', 'were', 'be', 'been', 'being', 'has', 'have', 'had',
+    'do', 'does', 'did', 'can', 'could', 'will', 'would', 'shall', 'should',
+    'may', 'might', 'must', 'means', 'refers', 'states', 'says', 'tells',
+    'reads', 'includes', 'covers', 'deals', 'relates', 'concerns', 'provides',
+    'defines', 'denotes', 'known', 'called', 'named', 'appointed', 'elected',
+    'formed', 'created', 'established', 'founded', 'adopted', 'passed',
+    'born', 'died', 'came', 'went', 'took', 'made', 'set', 'put',
+})
+
+
+def _is_body_prose(title):
+    """True when a heading reads like a line of running body text.
+
+    Real chapter titles are capitalised noun phrases. Body-text fragments caught
+    as ATX/setext headings often start mid-sentence or read like a sentence.
+    """
+    words = title.split()
+    if not words:
+        return False
+    first = words[0]
+    if first and first[0].islower():
+        return True
+    low = title.lower()
+    for starter in _SENTENCE_STARTERS:
+        if low.startswith(starter) and len(words) > 3:
+            second = words[1].lower() if len(words) > 1 else ''
+            if second in _SENTENCE_PREDICATES:
+                return True
+            break
+    if ', ' in title and len(words) > 10:
+        return True
+    if ' and ' in low and len(words) > 10:
+        idx = low.find(' and ')
+        if idx > 0 and len(low) - idx - len(' and ') > 6:
+            return True
+    return False
+
+
 def utc_now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
 
@@ -272,6 +313,8 @@ def _row_is_noise(item):
         # A page first line or markdown heading this long is running prose that
         # was caught as a heading, never a section name.
         if len(words) > PROSE_MAX_WORDS:
+            return True
+        if _is_body_prose(title):
             return True
     return False
 
