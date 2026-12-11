@@ -6,8 +6,14 @@
 
 Tracing Madhya Pradesh's territorial evolution (`modern-history` `t-22` and `polity` `t-16`):
 - **1 November 1956 (States Reorganisation Act):** Formed with **43 districts**.
+- **26 January 1972:** Creation of Bhopal and Rajnandgaon districts, total **45 districts**.
+- **1998 (Singhdeo & Dubey committees):** Addition of 16 districts, total **61 districts**.
 - **1 November 2000 (MP Reorganisation Act):** 16 southeastern districts formed Chhattisgarh, leaving MP with **45 districts**.
-- **2003 to 2024 Expansion:** Progressive administrative bifurcations brought Madhya Pradesh to **55 districts** across 10 divisions, with the newest districts being **Mauganj** (carved from Rewa), **Maihar** (carved from Satna), and **Pandhurna** (carved from Chhindwara), confirmed in official Lok Sabha governance tables on 29 July 2026 (PIB PRID 2290995).
+- **15 August 2003:** Formation of Ashoknagar, Anuppur, and Burhanpur districts, total **48 districts**.
+- **2008:** Formation of Alirajpur and Singrauli districts, total **50 districts**.
+- **16 August 2013:** Formation of Agar Malwa district, total **51 districts**.
+- **1 October 2018:** Formation of Niwari district, total **52 districts**.
+- **2023:** Formation of Mauganj, Maihar, and Pandhurna, total **55 districts** (confirmed in official Lok Sabha governance tables on 29 July 2026, PIB PRID 2290995).
 - **Digital Governance (e-District MMP & CSCs):** Under the National e-Governance Plan, District e-Governance Societies (DeGS) and Common Service Centres deliver nearly 2,000 electronic citizen services across all 55 districts (income, caste, domicile, birth/death certificates, pensions, and land revenue records), strengthening Article 243ZD District Planning and local service accountability.
 
 ## Ken-Betwa Link Project (KBLP): Full Hydrological, Civil Engineering and Ecological Analysis
