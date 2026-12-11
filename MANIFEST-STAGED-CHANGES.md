@@ -1,8 +1,8 @@
 # Staged Local Changes Manifest
 
-- Generated (UTC): `2026-12-11T15:11:19Z`
+- Generated (UTC): `2026-12-11T15:26:50Z`
 - Total staged files: `176`
-- Total size: `21,416,585` bytes
+- Total size: `21,503,149` bytes
 - Drive upload status: `LOCAL_ONLY_PENDING_OWNER_GO_AHEAD`
 
 ## Summary by Directory Group
@@ -12,9 +12,9 @@
 | `architecture` | 1 | 72,134 |
 | `db/migrations` | 1 | 2,426 |
 | `paper new nov/frontend` | 1 | 118,808 |
-| `paper new nov/runtime` | 31 | 19,420,059 |
-| `paper new nov/step0` | 4 | 360,541 |
-| `paper new nov/step1` | 33 | 669,382 |
+| `paper new nov/runtime` | 31 | 19,502,197 |
+| `paper new nov/step0` | 4 | 361,190 |
+| `paper new nov/step1` | 33 | 673,182 |
 | `paper new nov/step3` | 2 | 109,271 |
 | `paper new nov/step4` | 2 | 25,679 |
 | `paper new nov/testing` | 3 | 59,238 |
@@ -22,7 +22,7 @@
 | `specs/001-universal-book-pipeline` | 3 | 21,316 |
 | `tools` | 7 | 49,791 |
 | `work/status` | 1 | 23,959 |
-| `work/subjects` | 86 | 483,124 |
+| `work/subjects` | 86 | 483,101 |
 
 ## File Inventory (SHA-256)
 
@@ -46,35 +46,35 @@
 - `paper new nov/runtime/step1/current_affairs/coverage.json` (1,079 bytes, sha256 `d8bc0b50351b`)
 - `paper new nov/runtime/step1/current_affairs/coverage.md` (105 bytes, sha256 `4a9dc1f52fb6`)
 - `paper new nov/runtime/step1/current_affairs/gap_notification.json` (638 bytes, sha256 `30a2f3603b11`)
-- `paper new nov/runtime/step1/current_affairs/latest_step1_validation.json` (13,754 bytes, sha256 `7f3aef3f9d6c`)
+- `paper new nov/runtime/step1/current_affairs/latest_step1_validation.json` (13,754 bytes, sha256 `9d324205d776`)
 - `paper new nov/runtime/step1/current_affairs/skeleton.json` (15,382 bytes, sha256 `8e79580c04e8`)
 - `paper new nov/runtime/step1/current_affairs/story.json` (133 bytes, sha256 `d299c150f458`)
 - `paper new nov/runtime/step1/current_affairs/toc.json` (41,718 bytes, sha256 `cfe0ee39e3e9`)
-- `paper new nov/runtime/step1/economy/coverage.json` (177,572 bytes, sha256 `7f06b8ba47b7`)
-- `paper new nov/runtime/step1/economy/coverage.md` (29,989 bytes, sha256 `01c18409e60c`)
-- `paper new nov/runtime/step1/economy/gap_notification.json` (2,688 bytes, sha256 `f06c6e4d026c`)
-- `paper new nov/runtime/step1/economy/latest_step1_validation.json` (14,443 bytes, sha256 `3a21862c6dd9`)
-- `paper new nov/runtime/step1/economy/skeleton.json` (1,176,681 bytes, sha256 `ec4e4dc3e59f`)
-- `paper new nov/runtime/step1/economy/story.json` (276,605 bytes, sha256 `9a230250303d`)
-- `paper new nov/runtime/step1/economy/toc.json` (3,696,036 bytes, sha256 `0b6be11b12bd`)
-- `paper new nov/runtime/step1/modern-history/coverage.json` (186,437 bytes, sha256 `053bfbca46f1`)
+- `paper new nov/runtime/step1/economy/coverage.json` (174,937 bytes, sha256 `436aba623874`)
+- `paper new nov/runtime/step1/economy/coverage.md` (28,760 bytes, sha256 `c04c74f48fc3`)
+- `paper new nov/runtime/step1/economy/gap_notification.json` (612 bytes, sha256 `bcc2afdfcc25`)
+- `paper new nov/runtime/step1/economy/latest_step1_validation.json` (14,545 bytes, sha256 `79a25c77cb9c`)
+- `paper new nov/runtime/step1/economy/skeleton.json` (1,183,011 bytes, sha256 `b127a486b809`)
+- `paper new nov/runtime/step1/economy/story.json` (277,219 bytes, sha256 `56cab5f4b8a4`)
+- `paper new nov/runtime/step1/economy/toc.json` (3,713,393 bytes, sha256 `b7ec65b57746`)
+- `paper new nov/runtime/step1/modern-history/coverage.json` (186,437 bytes, sha256 `165ad7709d0f`)
 - `paper new nov/runtime/step1/modern-history/coverage.md` (32,777 bytes, sha256 `d4d62399f306`)
-- `paper new nov/runtime/step1/modern-history/gap_notification.json` (3,457 bytes, sha256 `d322ad0e7b54`)
-- `paper new nov/runtime/step1/modern-history/latest_step1_validation.json` (14,968 bytes, sha256 `e09b842c37ef`)
-- `paper new nov/runtime/step1/modern-history/skeleton.json` (951,043 bytes, sha256 `692a662421b2`)
-- `paper new nov/runtime/step1/modern-history/story.json` (120,154 bytes, sha256 `e8ff4a9f1ee4`)
-- `paper new nov/runtime/step1/modern-history/toc.json` (5,530,876 bytes, sha256 `e5b09391b577`)
-- `paper new nov/runtime/step1/polity/coverage.json` (156,764 bytes, sha256 `6b5cc532b5df`)
+- `paper new nov/runtime/step1/modern-history/gap_notification.json` (3,457 bytes, sha256 `f3d8d388852e`)
+- `paper new nov/runtime/step1/modern-history/latest_step1_validation.json` (15,070 bytes, sha256 `853fff7d677e`)
+- `paper new nov/runtime/step1/modern-history/skeleton.json` (956,191 bytes, sha256 `6681f161e760`)
+- `paper new nov/runtime/step1/modern-history/story.json` (120,531 bytes, sha256 `ec2d879e859e`)
+- `paper new nov/runtime/step1/modern-history/toc.json` (5,545,530 bytes, sha256 `8796aceacbcc`)
+- `paper new nov/runtime/step1/polity/coverage.json` (156,764 bytes, sha256 `66e9e620cdb4`)
 - `paper new nov/runtime/step1/polity/coverage.md` (24,837 bytes, sha256 `2c0d6a4c44ad`)
-- `paper new nov/runtime/step1/polity/gap_notification.json` (2,417 bytes, sha256 `a1bb7d692405`)
-- `paper new nov/runtime/step1/polity/latest_step1_validation.json` (14,451 bytes, sha256 `4fc7eb806fc1`)
-- `paper new nov/runtime/step1/polity/skeleton.json` (1,259,151 bytes, sha256 `4a00b00d5476`)
+- `paper new nov/runtime/step1/polity/gap_notification.json` (2,417 bytes, sha256 `7d126006f5a0`)
+- `paper new nov/runtime/step1/polity/latest_step1_validation.json` (14,553 bytes, sha256 `e680bfb97161`)
+- `paper new nov/runtime/step1/polity/skeleton.json` (1,270,145 bytes, sha256 `de363acbdb33`)
 - `paper new nov/runtime/step1/polity/story.json` (158,688 bytes, sha256 `85ae20043c68`)
-- `paper new nov/runtime/step1/polity/toc.json` (5,120,100 bytes, sha256 `ceb15c98598c`)
+- `paper new nov/runtime/step1/polity/toc.json` (5,152,398 bytes, sha256 `dec528dc36ae`)
 
 ### `paper new nov/step0`
 
-- `paper new nov/step0/book_index_loader.py` (32,981 bytes, sha256 `b5687269820c`)
+- `paper new nov/step0/book_index_loader.py` (33,630 bytes, sha256 `1ba64b8420a3`)
 - `paper new nov/step0/config.py` (2,275 bytes, sha256 `24a613979f3a`)
 - `paper new nov/step0/linked_runs.py` (6,490 bytes, sha256 `edf75b69e738`)
 - `paper new nov/step0/server.py` (318,795 bytes, sha256 `3c97a84ed593`)
@@ -103,10 +103,10 @@
 - `paper new nov/step1/story_builder.py` (19,155 bytes, sha256 `0f48af9a6190`)
 - `paper new nov/step1/story_coverage.py` (17,145 bytes, sha256 `d75ace612ebf`)
 - `paper new nov/step1/syllabus/economy.json` (23,743 bytes, sha256 `26eabc7d0700`)
-- `paper new nov/step1/syllabus/geography.json` (7,088 bytes, sha256 `1c9ff880dd88`)
+- `paper new nov/step1/syllabus/geography.json` (9,240 bytes, sha256 `196a4062f6d8`)
 - `paper new nov/step1/syllabus/modern-history.json` (24,054 bytes, sha256 `f0b6b9ed73e8`)
 - `paper new nov/step1/syllabus/polity.json` (18,565 bytes, sha256 `ea8aa47c0fd2`)
-- `paper new nov/step1/syllabus/science.json` (5,396 bytes, sha256 `b1f5bd823b2a`)
+- `paper new nov/step1/syllabus/science.json` (7,044 bytes, sha256 `f0034e572c30`)
 - `paper new nov/step1/syllabus.py` (9,397 bytes, sha256 `232b158c5beb`)
 - `paper new nov/step1/tests/test_step0_amend_and_step1.py` (6,854 bytes, sha256 `2fffe2634d92`)
 - `paper new nov/step1/tests/test_step1_toc_quality_guards.py` (14,185 bytes, sha256 `2446730672f7`)
@@ -160,26 +160,26 @@
 - `work/subjects/current_affairs/current/CURRENT-AFFAIRS-MASTER-PLAN.md` (4,500 bytes, sha256 `82cd6c265579`)
 - `work/subjects/current_affairs/current/ca_01_india_polity_constitutional_amendments_bills_2024_2026/book.md` (9,506 bytes, sha256 `bc202329ed0a`)
 - `work/subjects/current_affairs/current/ca_01_india_polity_constitutional_amendments_bills_2024_2026/pages.json` (9,617 bytes, sha256 `de062282e57c`)
-- `work/subjects/current_affairs/current/ca_01_india_polity_constitutional_amendments_bills_2024_2026/step0_meta.json` (1,180 bytes, sha256 `e43837a959ee`)
+- `work/subjects/current_affairs/current/ca_01_india_polity_constitutional_amendments_bills_2024_2026/step0_meta.json` (1,158 bytes, sha256 `dce61e99db98`)
 - `work/subjects/current_affairs/current/ca_02_india_judiciary_criminal_justice_forensics_2024_2026/book.md` (7,602 bytes, sha256 `f8758d3b83f3`)
 - `work/subjects/current_affairs/current/ca_02_india_judiciary_criminal_justice_forensics_2024_2026/pages.json` (7,685 bytes, sha256 `b6f6a7fa37a0`)
-- `work/subjects/current_affairs/current/ca_02_india_judiciary_criminal_justice_forensics_2024_2026/step0_meta.json` (1,139 bytes, sha256 `e4811fed2391`)
+- `work/subjects/current_affairs/current/ca_02_india_judiciary_criminal_justice_forensics_2024_2026/step0_meta.json` (1,132 bytes, sha256 `ddc1d073a6e7`)
 - `work/subjects/current_affairs/current/ca_03_world_geopolitics_multilateralism_india_2024_2026/book.md` (5,639 bytes, sha256 `e0e3896dd941`)
 - `work/subjects/current_affairs/current/ca_03_world_geopolitics_multilateralism_india_2024_2026/pages.json` (5,714 bytes, sha256 `fd6cd978b4a1`)
-- `work/subjects/current_affairs/current/ca_03_world_geopolitics_multilateralism_india_2024_2026/step0_meta.json` (863 bytes, sha256 `0b886f48aa2e`)
+- `work/subjects/current_affairs/current/ca_03_world_geopolitics_multilateralism_india_2024_2026/step0_meta.json` (856 bytes, sha256 `123d16f68057`)
 - `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/book.md` (11,674 bytes, sha256 `ce8ea4a0111c`)
 - `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/pages.json` (11,791 bytes, sha256 `110fdfb0df86`)
-- `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/step0_meta.json` (737 bytes, sha256 `eadbfdd260c7`)
+- `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/step0_meta.json` (747 bytes, sha256 `732dee3753bc`)
 - `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/visuals/ken-betwa-link-cross-section.svg` (7,958 bytes, sha256 `0d90e3e85465`)
 - `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/visuals/ken-betwa-link-cross-section.twin.html` (1,931 bytes, sha256 `ba2eb42bf5e8`)
 - `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/visuals/mp-district-evolution-1956-2026.svg` (20,172 bytes, sha256 `7df56b90f985`)
 - `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/visuals/mp-district-evolution-1956-2026.twin.html` (3,202 bytes, sha256 `fa6afa270267`)
 - `work/subjects/current_affairs/current/ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026/book.md` (5,290 bytes, sha256 `a049943469ec`)
 - `work/subjects/current_affairs/current/ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026/pages.json` (5,362 bytes, sha256 `ce30e343170a`)
-- `work/subjects/current_affairs/current/ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026/step0_meta.json` (758 bytes, sha256 `471f5e1bf430`)
+- `work/subjects/current_affairs/current/ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026/step0_meta.json` (761 bytes, sha256 `2e74772eb71c`)
 - `work/subjects/current_affairs/current/ca_06_tribal_freedom_heritage_languages_social_justice/book.md` (5,435 bytes, sha256 `8aec9ab9a307`)
 - `work/subjects/current_affairs/current/ca_06_tribal_freedom_heritage_languages_social_justice/pages.json` (5,505 bytes, sha256 `344c07bd0ee5`)
-- `work/subjects/current_affairs/current/ca_06_tribal_freedom_heritage_languages_social_justice/step0_meta.json` (765 bytes, sha256 `22f97d729a86`)
+- `work/subjects/current_affairs/current/ca_06_tribal_freedom_heritage_languages_social_justice/step0_meta.json` (765 bytes, sha256 `906aa1a6edfb`)
 - `work/subjects/economy/books/eco_res_01_union_budget_tax_trade_ca_2024_2026/book.md` (13,722 bytes, sha256 `77ab267d8733`)
 - `work/subjects/economy/books/eco_res_01_union_budget_tax_trade_ca_2024_2026/pages.json` (13,856 bytes, sha256 `1bfa57641dc5`)
 - `work/subjects/economy/books/eco_res_01_union_budget_tax_trade_ca_2024_2026/step0_meta.json` (930 bytes, sha256 `2b498321a193`)

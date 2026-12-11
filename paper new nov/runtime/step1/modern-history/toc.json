@@ -1,6 +1,6 @@
 {
   "schema_version": "step1.toc.v1",
-  "generated_at": "2026-12-10T10:54:58.850921Z",
+  "generated_at": "2026-12-11T15:26:44Z",
   "books": [
     {
       "book_id": "028d85e9a4fbb43d39452718",
@@ -1006,6 +1006,84 @@
       "md_status": "COMPLETED"
     },
     {
+      "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+      "title": "Madhya Pradesh Heritage, Archaeology and Conservation Science: UNESCO Tentative List 2024 to 2025 and Khooni Bhandara Hydraulics",
+      "md_sha256": "a049943469ecc1fbb6a230df9db7b09bea318765de768197961b4973082c6be2",
+      "section_path": {
+        "rows": 5,
+        "observed": 1,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 4,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "ce30e343170a8261c8603ef8bbc52a0b0d6a32985cacbdb98243b2e721b20659",
+      "pages_total": 2,
+      "sheets_mapped": 2,
+      "headings_found": 5,
+      "nodes_located": 5,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 2 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 5 rows; the rest are left null because no printed label was observable",
+        "section paths: 5 rows carry a path; locator observed at a body heading: 1; sheet adopted from an observed heading: 0; still computed from the contents list: 4; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/current_affairs/current/ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026/book.md",
+      "relative_path": "work/subjects/current_affairs/current/ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "ca_06_tribal_freedom_heritage_languages_social_justice",
+      "title": "Tribal Freedom Struggle, Classical Languages, Digital Preservation and Social Justice Current Affairs (2024 to 2026)",
+      "md_sha256": "8aec9ab9a307ff4314943ed716f87f8e405e2f93b115290327954540be237c83",
+      "section_path": {
+        "rows": 3,
+        "observed": 0,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 3,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "344c07bd0ee5999682eeafa5bbec64b644ccc92712a56ac51c57d3bececa0934",
+      "pages_total": 2,
+      "sheets_mapped": 2,
+      "headings_found": 3,
+      "nodes_located": 3,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 4 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 3 rows; the rest are left null because no printed label was observable",
+        "section paths: 3 rows carry a path; locator observed at a body heading: 0; sheet adopted from an observed heading: 0; still computed from the contents list: 3; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/current_affairs/current/ca_06_tribal_freedom_heritage_languages_social_justice/book.md",
+      "relative_path": "work/subjects/current_affairs/current/ca_06_tribal_freedom_heritage_languages_social_justice/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
       "book_id": "d789623af1696b08fac73e60",
       "title": "14.TheRevoltof1857",
       "md_sha256": "5197db0a0f6efc5dcac9192d88d2af1accc25489aa3d265c6292c56a190ec0f7",
@@ -1224,6 +1302,431 @@
       "md_rel": "paper new nov\\runtime\\step2\\books\\fffa63cebbf5ec4bcb020ff7\\book.md",
       "relative_path": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
       "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+      "title": "Madhya Pradesh in the Freedom Struggle: Bundela Rebellion, 1857, Congress Organisation and Nagpur Session (1842 to 1922)",
+      "md_sha256": "07104d43f18a9c39207533c7881fe58e430e2a60bc11e2636f604be1b412a94d",
+      "section_path": {
+        "rows": 3,
+        "observed": 3,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "eb5189086184722e48db756ef1be6c669b4679bb496a5a6cc5d0adef06a67b0e",
+      "pages_total": 3,
+      "sheets_mapped": 2,
+      "headings_found": 3,
+      "nodes_located": 3,
+      "unparsed_page_count": 1,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 2 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 3 rows; the rest are left null because no printed label was observable",
+        "section paths: 3 rows carry a path; locator observed at a body heading: 3; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_01_mp_freedom_early_1842_1922/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_01_mp_freedom_early_1842_1922/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+      "title": "Madhya Pradesh in the Freedom Struggle: Flag Satyagraha, Charan Paduka, Tripuri Congress and Quit India (1923 to 1949)",
+      "md_sha256": "487a503a62642a9d11e909533eb9026ed7faed177c1ecb3fdb9817c4b0ea112b",
+      "section_path": {
+        "rows": 3,
+        "observed": 3,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "08901aebcf663ab0f537ba0e4698544815dd4787c53e4c7fa456f5d084cb82ee",
+      "pages_total": 3,
+      "sheets_mapped": 3,
+      "headings_found": 3,
+      "nodes_located": 3,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 2 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 3 rows; the rest are left null because no printed label was observable",
+        "section paths: 3 rows carry a path; locator observed at a body heading: 3; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_02_mp_satyagraha_tripuri_1923_1949/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_02_mp_satyagraha_tripuri_1923_1949/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_03_mp_formation_reorganisation_1950_2000",
+      "title": "Formation and Reorganisation of Madhya Pradesh (1950 to 2000)",
+      "md_sha256": "da5a8993b783a1aed4c4f30818a75cd2264b9ee028ff179fbee93cdade912091",
+      "section_path": {
+        "rows": 2,
+        "observed": 2,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "9cd17f881e16782a7c45e4927605f419de50c4df0992acae9cf64f79cce3fb1e",
+      "pages_total": 3,
+      "sheets_mapped": 3,
+      "headings_found": 2,
+      "nodes_located": 2,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 2 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 2 rows; the rest are left null because no printed label was observable",
+        "section paths: 2 rows carry a path; locator observed at a body heading: 2; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_03_mp_formation_reorganisation_1950_2000/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_03_mp_formation_reorganisation_1950_2000/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+      "title": "Cultural Heritage, Languages, Living Traditions, Monuments and Archives of Madhya Pradesh",
+      "md_sha256": "989c31605b36377eeb1910621c12ca511068a81a021437d300b7c0ccb3ae5095",
+      "section_path": {
+        "rows": 3,
+        "observed": 2,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 1,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "e249917147276f5b89e20797cf44f18384034895878746a484201104b2972453",
+      "pages_total": 2,
+      "sheets_mapped": 2,
+      "headings_found": 3,
+      "nodes_located": 3,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "printed page labels observed: 0 of 3 rows; the rest are left null because no printed label was observable",
+        "section paths: 3 rows carry a path; locator observed at a body heading: 2; sheet adopted from an observed heading: 0; still computed from the contents list: 1; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_04_mp_cultural_heritage_monuments/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_04_mp_cultural_heritage_monuments/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_05_central_india_colonial_princely",
+      "title": "Central India under Colonial Rule: Agency, Princely Houses, Railways and Coal",
+      "md_sha256": "ad69864d809a4b4ad45b62e5f26517c89deb6065a88a862eea2f9a082703c57c",
+      "section_path": {
+        "rows": 3,
+        "observed": 3,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "fe094381dd6374a27a5cba9ef6c94c8598935c6fbe6ce7f11a4801db2a430852",
+      "pages_total": 2,
+      "sheets_mapped": 2,
+      "headings_found": 3,
+      "nodes_located": 3,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 1 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 3 rows; the rest are left null because no printed label was observable",
+        "section paths: 3 rows carry a path; locator observed at a body heading: 3; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_05_central_india_colonial_princely/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_05_central_india_colonial_princely/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_06_annexations_lapse_1858_crown",
+      "title": "Annexations, Doctrine of Lapse and Transfer to the British Crown (1843 to 1858)",
+      "md_sha256": "ba265c50c0b70299b54a0cfc5700af9f4f7dc6a52426683b5cb76ce6cd861881",
+      "section_path": {
+        "rows": 3,
+        "observed": 3,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "c7c88bafe917822db9db7522de0abffedb34865ce5f4e2abbd4fb639db7d8ae9",
+      "pages_total": 2,
+      "sheets_mapped": 2,
+      "headings_found": 3,
+      "nodes_located": 3,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 1 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 3 rows; the rest are left null because no printed label was observable",
+        "section paths: 3 rows carry a path; locator observed at a body heading: 3; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_06_annexations_lapse_1858_crown/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_06_annexations_lapse_1858_crown/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_07_trade_drain_currency_tariff",
+      "title": "Colonial Trade, Industry, Drain of Wealth, Currency and Tariff Debates",
+      "md_sha256": "64cf1192d64611f476eb3e4c577b99d44d68e5e76d59b8689151408798694f76",
+      "section_path": {
+        "rows": 2,
+        "observed": 2,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "d0b0540a1933c3ec14c95b992e2e0afb3ec1b4fcd4a34c707df203c3c408173b",
+      "pages_total": 1,
+      "sheets_mapped": 1,
+      "headings_found": 2,
+      "nodes_located": 2,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "printed page labels observed: 0 of 2 rows; the rest are left null because no printed label was observable",
+        "section paths: 2 rows carry a path; locator observed at a body heading: 2; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_07_trade_drain_currency_tariff/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_07_trade_drain_currency_tariff/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_08_famines_rural_crisis_codes",
+      "title": "Famines, Colonial Revenue Policy, Famine Codes and Rural Indebtedness",
+      "md_sha256": "579506e22d3e928f7fa174caf5c1a1a572fd4030c2c931b0ab9c549133b229b4",
+      "section_path": {
+        "rows": 4,
+        "observed": 4,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "792073866704d0761760efba42e4de34d6838a09a6c70035ebf11019df088185",
+      "pages_total": 2,
+      "sheets_mapped": 2,
+      "headings_found": 4,
+      "nodes_located": 4,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "printed page labels observed: 0 of 4 rows; the rest are left null because no printed label was observable",
+        "section paths: 4 rows carry a path; locator observed at a body heading: 4; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_08_famines_rural_crisis_codes/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_08_famines_rural_crisis_codes/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_09_caste_women_social_legislation",
+      "title": "Caste, Women and Colonial Social Legislation in Modern India",
+      "md_sha256": "e6e3ae3239f154a2322497e877aeb9defeeb4598eff32e5e18229788905e0d75",
+      "section_path": {
+        "rows": 4,
+        "observed": 4,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "8b9b671166e3bf034a32007d332982952e7323dc92a529fc7be225de62c74a47",
+      "pages_total": 2,
+      "sheets_mapped": 2,
+      "headings_found": 4,
+      "nodes_located": 4,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "printed page labels observed: 0 of 4 rows; the rest are left null because no printed label was observable",
+        "section paths: 4 rows carry a path; locator observed at a body heading: 4; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_09_caste_women_social_legislation/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_09_caste_women_social_legislation/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_10_revolutionary_and_post_independence",
+      "title": "Revolutionary Nationalism and Nation Building after Independence",
+      "md_sha256": "de0eab3c6964b038de1a1b3066db80ae58f2f01b77b959d1d62afcd10b340b65",
+      "section_path": {
+        "rows": 5,
+        "observed": 5,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "ba20457433c63a187771d8acd73a4b733f89847dee8d09b43774089c8ffe55eb",
+      "pages_total": 2,
+      "sheets_mapped": 2,
+      "headings_found": 5,
+      "nodes_located": 5,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 1 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 5 rows; the rest are left null because no printed label was observable",
+        "section paths: 5 rows carry a path; locator observed at a body heading: 5; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_10_revolutionary_and_post_independence/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_10_revolutionary_and_post_independence/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "mh_res_11_current_affairs_heritage_2024_2026",
+      "title": "Modern History & Madhya Pradesh: Contemporary Heritage, Administrative Reorganisation and Legal Decolonisation (2023 to 2026)",
+      "md_sha256": "1b243c30ce213c1e15f73fd1d526dc348c5bcec2d950944319dde973a8742b6b",
+      "section_path": {
+        "rows": 2,
+        "observed": 2,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "8fef57f4756164c145acf3bcd3d7b11a39d6ec23a76d6138b7ccd7a2902ba917",
+      "pages_total": 1,
+      "sheets_mapped": 1,
+      "headings_found": 2,
+      "nodes_located": 2,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 2 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 2 rows; the rest are left null because no printed label was observable",
+        "section paths: 2 rows carry a path; locator observed at a body heading: 2; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/modern-history/books/mh_res_11_current_affairs_heritage_2024_2026/book.md",
+      "relative_path": "work/subjects/modern-history/books/mh_res_11_current_affairs_heritage_2024_2026/book.md",
+      "md_status": "COMPLETED"
     }
   ],
   "toc": [
@@ -1363,7 +1866,7 @@
           "printed_label": 4
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1405,7 +1908,7 @@
           "printed_label": 4
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1447,7 +1950,7 @@
           "printed_label": 5
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1489,7 +1992,7 @@
           "printed_label": 6
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1531,7 +2034,7 @@
           "printed_label": 6
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1573,7 +2076,7 @@
           "printed_label": 7
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1615,7 +2118,7 @@
           "printed_label": 8
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1654,7 +2157,7 @@
           "printed_label": 9
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1697,7 +2200,7 @@
           "printed_label": 10
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1740,7 +2243,7 @@
           "printed_label": 11
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1783,7 +2286,7 @@
           "printed_label": 11
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1825,7 +2328,7 @@
           "printed_label": 12
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -1867,7 +2370,7 @@
           "printed_label": 14
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2285,7 +2788,7 @@
           "printed_label": 25
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2324,7 +2827,7 @@
           "printed_label": 25
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2366,7 +2869,7 @@
           "printed_label": 27
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2409,7 +2912,7 @@
           "printed_label": 31
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2448,7 +2951,7 @@
           "printed_label": 34
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2491,7 +2994,7 @@
           "printed_label": 36
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2533,7 +3036,7 @@
           "printed_label": 37
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2579,7 +3082,7 @@
           "printed_label": 39
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2622,7 +3125,7 @@
           "printed_label": 39
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2664,7 +3167,7 @@
           "printed_label": 40
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2707,7 +3210,7 @@
           "printed_label": 41
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2753,7 +3256,7 @@
           "printed_label": 41
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2795,7 +3298,7 @@
           "printed_label": 41
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2837,7 +3340,7 @@
           "printed_label": 42
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2883,7 +3386,7 @@
           "printed_label": 46
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2925,7 +3428,7 @@
           "printed_label": 46
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -2964,7 +3467,7 @@
           "printed_label": 48
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3003,7 +3506,7 @@
           "printed_label": 55
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3046,7 +3549,7 @@
           "printed_label": 58
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3085,7 +3588,7 @@
           "printed_label": 58
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3124,7 +3627,7 @@
           "printed_label": 58
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3166,7 +3669,7 @@
           "printed_label": 59
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3208,7 +3711,7 @@
           "printed_label": 59
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3250,7 +3753,7 @@
           "printed_label": 59
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3292,7 +3795,7 @@
           "printed_label": 59
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3334,7 +3837,7 @@
           "printed_label": 60
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3376,7 +3879,7 @@
           "printed_label": 60
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3451,7 +3954,7 @@
           "printed_label": 64
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3493,7 +3996,7 @@
           "printed_label": 64
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3532,7 +4035,7 @@
           "printed_label": 67
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3571,7 +4074,7 @@
           "printed_label": 69
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3613,7 +4116,7 @@
           "printed_label": 70
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3655,7 +4158,7 @@
           "printed_label": 70
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3697,7 +4200,7 @@
           "printed_label": 73
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3739,7 +4242,7 @@
           "printed_label": 74
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3781,7 +4284,7 @@
           "printed_label": 75
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3823,7 +4326,7 @@
           "printed_label": 75
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3865,7 +4368,7 @@
           "printed_label": 79
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3911,7 +4414,7 @@
           "printed_label": 80
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -3960,7 +4463,7 @@
           "printed_label": 80
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4003,7 +4506,7 @@
           "printed_label": 80
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4045,7 +4548,7 @@
           "printed_label": 82
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4087,7 +4590,7 @@
           "printed_label": 83
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4196,7 +4699,7 @@
           "printed_label": 88
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4235,7 +4738,7 @@
           "printed_label": 88
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4274,7 +4777,7 @@
           "printed_label": 90
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4313,7 +4816,7 @@
           "printed_label": 91
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4355,7 +4858,7 @@
           "printed_label": 91
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4394,7 +4897,7 @@
           "printed_label": 92
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4436,7 +4939,7 @@
           "printed_label": 92
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4475,7 +4978,7 @@
           "printed_label": 92
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4514,7 +5017,7 @@
           "printed_label": 93
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4556,7 +5059,7 @@
           "printed_label": 93
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4599,7 +5102,7 @@
           "printed_label": 93
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4642,7 +5145,7 @@
           "printed_label": 93
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4684,7 +5187,7 @@
           "printed_label": 94
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4726,7 +5229,7 @@
           "printed_label": 95
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4769,7 +5272,7 @@
           "printed_label": 95
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4811,7 +5314,7 @@
           "printed_label": 97
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4854,7 +5357,7 @@
           "printed_label": 98
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4897,7 +5400,7 @@
           "printed_label": 100
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4939,7 +5442,7 @@
           "printed_label": 101
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -4978,7 +5481,7 @@
           "printed_label": 102
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5020,7 +5523,7 @@
           "printed_label": 102
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5062,7 +5565,7 @@
           "printed_label": 102
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5104,7 +5607,7 @@
           "printed_label": 103
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5146,7 +5649,7 @@
           "printed_label": 104
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5188,7 +5691,7 @@
           "printed_label": 105
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5230,7 +5733,7 @@
           "printed_label": 106
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5273,7 +5776,7 @@
           "printed_label": 109
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5316,7 +5819,7 @@
           "printed_label": 109
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5359,7 +5862,7 @@
           "printed_label": 109
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5401,7 +5904,7 @@
           "printed_label": 110
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5443,7 +5946,7 @@
           "printed_label": 110
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5485,7 +5988,7 @@
           "printed_label": 113
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5527,7 +6030,7 @@
           "printed_label": 114
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5570,7 +6073,7 @@
           "printed_label": 116
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5612,7 +6115,7 @@
           "printed_label": 118
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5654,7 +6157,7 @@
           "printed_label": 118
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5696,7 +6199,7 @@
           "printed_label": 119
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5738,7 +6241,7 @@
           "printed_label": 122
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5784,7 +6287,7 @@
           "printed_label": 123
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5826,7 +6329,7 @@
           "printed_label": 123
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5869,7 +6372,7 @@
           "printed_label": 124
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5912,7 +6415,7 @@
           "printed_label": 125
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5954,7 +6457,7 @@
           "printed_label": 126
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -5996,7 +6499,7 @@
           "printed_label": 128
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6038,7 +6541,7 @@
           "printed_label": 129
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6077,7 +6580,7 @@
           "printed_label": 129
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6119,7 +6622,7 @@
           "printed_label": 130
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6162,7 +6665,7 @@
           "printed_label": 130
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6208,7 +6711,7 @@
           "printed_label": 134
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6247,7 +6750,7 @@
           "printed_label": 135
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6289,7 +6792,7 @@
           "printed_label": 136
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6331,7 +6834,7 @@
           "printed_label": 136
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6373,7 +6876,7 @@
           "printed_label": 137
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6415,7 +6918,7 @@
           "printed_label": 138
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6457,7 +6960,7 @@
           "printed_label": 139
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6496,7 +6999,7 @@
           "printed_label": 141
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6538,7 +7041,7 @@
           "printed_label": 142
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6577,7 +7080,7 @@
           "printed_label": 143
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6652,7 +7155,7 @@
           "printed_label": 149
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6694,7 +7197,7 @@
           "printed_label": 150
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6736,7 +7239,7 @@
           "printed_label": 150
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6782,7 +7285,7 @@
           "printed_label": 151
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6824,7 +7327,7 @@
           "printed_label": 151
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6866,7 +7369,7 @@
           "printed_label": 152
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6908,7 +7411,7 @@
           "printed_label": 152
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6947,7 +7450,7 @@
           "printed_label": 166
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -6994,7 +7497,7 @@
           "printed_label": 168
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7069,7 +7572,7 @@
           "printed_label": 170
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7112,7 +7615,7 @@
           "printed_label": 176
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7154,7 +7657,7 @@
           "printed_label": 177
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7201,7 +7704,7 @@
           "printed_label": 177
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7243,7 +7746,7 @@
           "printed_label": 178
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7282,7 +7785,7 @@
           "printed_label": 179
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7358,7 +7861,7 @@
           "printed_label": 183
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7397,7 +7900,7 @@
           "printed_label": 184
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7440,7 +7943,7 @@
           "printed_label": 184
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7483,7 +7986,7 @@
           "printed_label": 185
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7526,7 +8029,7 @@
           "printed_label": 186
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7568,7 +8071,7 @@
           "printed_label": 186
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7610,7 +8113,7 @@
           "printed_label": 187
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7652,7 +8155,7 @@
           "printed_label": 187
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7691,7 +8194,7 @@
           "printed_label": 188
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7734,7 +8237,7 @@
           "printed_label": 188
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7776,7 +8279,7 @@
           "printed_label": 188
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7815,7 +8318,7 @@
           "printed_label": 189
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7857,7 +8360,7 @@
           "printed_label": 190
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7899,7 +8402,7 @@
           "printed_label": 190
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7942,7 +8445,7 @@
           "printed_label": 193
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -7985,7 +8488,7 @@
           "printed_label": 194
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8027,7 +8530,7 @@
           "printed_label": 194
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8069,7 +8572,7 @@
           "printed_label": 195
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8111,7 +8614,7 @@
           "printed_label": 195
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8153,7 +8656,7 @@
           "printed_label": 195
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8195,7 +8698,7 @@
           "printed_label": 196
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8237,7 +8740,7 @@
           "printed_label": 196
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8280,7 +8783,7 @@
           "printed_label": 197
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8323,7 +8826,7 @@
           "printed_label": 200
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8366,7 +8869,7 @@
           "printed_label": 204
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8438,7 +8941,7 @@
           "printed_label": 209
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8480,7 +8983,7 @@
           "printed_label": 209
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8522,7 +9025,7 @@
           "printed_label": 210
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8564,7 +9067,7 @@
           "printed_label": 211
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8603,7 +9106,7 @@
           "printed_label": 211
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8642,7 +9145,7 @@
           "printed_label": 212
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8684,7 +9187,7 @@
           "printed_label": 212
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8726,7 +9229,7 @@
           "printed_label": 213
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8769,7 +9272,7 @@
           "printed_label": 215
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8811,7 +9314,7 @@
           "printed_label": 215
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8850,7 +9353,7 @@
           "printed_label": 216
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8892,7 +9395,7 @@
           "printed_label": 221
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -8964,7 +9467,7 @@
           "printed_label": 228
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9010,7 +9513,7 @@
           "printed_label": 228
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9056,7 +9559,7 @@
           "printed_label": 234
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9171,7 +9674,7 @@
           "printed_label": 236
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9213,7 +9716,7 @@
           "printed_label": 237
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9252,7 +9755,7 @@
           "printed_label": 237
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9294,7 +9797,7 @@
           "printed_label": 238
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9336,7 +9839,7 @@
           "printed_label": 238
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9382,7 +9885,7 @@
           "printed_label": 239
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9424,7 +9927,7 @@
           "printed_label": 239
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9463,7 +9966,7 @@
           "printed_label": 240
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9505,7 +10008,7 @@
           "printed_label": 244
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9547,7 +10050,7 @@
           "printed_label": 246
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9590,7 +10093,7 @@
           "printed_label": 247
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9633,7 +10136,7 @@
           "printed_label": 247
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9675,7 +10178,7 @@
           "printed_label": 247
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9717,7 +10220,7 @@
           "printed_label": 248
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9756,7 +10259,7 @@
           "printed_label": 248
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9798,7 +10301,7 @@
           "printed_label": 249
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9844,7 +10347,7 @@
           "printed_label": 249
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9890,7 +10393,7 @@
           "printed_label": 249
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9936,7 +10439,7 @@
           "printed_label": 250
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -9979,7 +10482,7 @@
           "printed_label": 250
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10021,7 +10524,7 @@
           "printed_label": 251
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10064,7 +10567,7 @@
           "printed_label": 251
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10107,7 +10610,7 @@
           "printed_label": 252
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10149,7 +10652,7 @@
           "printed_label": 252
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10188,7 +10691,7 @@
           "printed_label": 253
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10230,7 +10733,7 @@
           "printed_label": 255
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10273,7 +10776,7 @@
           "printed_label": 256
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10315,7 +10818,7 @@
           "printed_label": 256
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10357,7 +10860,7 @@
           "printed_label": 257
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10396,7 +10899,7 @@
           "printed_label": 258
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10438,7 +10941,7 @@
           "printed_label": 258
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10480,7 +10983,7 @@
           "printed_label": 260
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10552,7 +11055,7 @@
           "printed_label": 265
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10595,7 +11098,7 @@
           "printed_label": 265
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10678,7 +11181,7 @@
           "printed_label": 267
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10720,7 +11223,7 @@
           "printed_label": 268
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10762,7 +11265,7 @@
           "printed_label": 268
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10804,7 +11307,7 @@
           "printed_label": 268
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10843,7 +11346,7 @@
           "printed_label": 269
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10918,7 +11421,7 @@
           "printed_label": 269
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10957,7 +11460,7 @@
           "printed_label": 270
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -10999,7 +11502,7 @@
           "printed_label": 272
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11041,7 +11544,7 @@
           "printed_label": 272
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11083,7 +11586,7 @@
           "printed_label": 272
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11159,7 +11662,7 @@
           "printed_label": 274
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11201,7 +11704,7 @@
           "printed_label": 275
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11243,7 +11746,7 @@
           "printed_label": 276
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11322,7 +11825,7 @@
           "printed_label": 276
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11364,7 +11867,7 @@
           "printed_label": 276
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11407,7 +11910,7 @@
           "printed_label": 277
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11449,7 +11952,7 @@
           "printed_label": 277
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11491,7 +11994,7 @@
           "printed_label": 278
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11533,7 +12036,7 @@
           "printed_label": 280
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11575,7 +12078,7 @@
           "printed_label": 281
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11614,7 +12117,7 @@
           "printed_label": 282
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11657,7 +12160,7 @@
           "printed_label": 282
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11700,7 +12203,7 @@
           "printed_label": 283
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11775,7 +12278,7 @@
           "printed_label": 287
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11817,7 +12320,7 @@
           "printed_label": 287
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11860,7 +12363,7 @@
           "printed_label": 291
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11902,7 +12405,7 @@
           "printed_label": 291
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11945,7 +12448,7 @@
           "printed_label": 293
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -11984,7 +12487,7 @@
           "printed_label": 294
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12026,7 +12529,7 @@
           "printed_label": 294
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12104,7 +12607,7 @@
           "printed_label": 298
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12147,7 +12650,7 @@
           "printed_label": 299
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12189,7 +12692,7 @@
           "printed_label": 300
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12228,7 +12731,7 @@
           "printed_label": 300
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12270,7 +12773,7 @@
           "printed_label": 300
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12312,7 +12815,7 @@
           "printed_label": 301
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12355,7 +12858,7 @@
           "printed_label": 303
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12398,7 +12901,7 @@
           "printed_label": 304
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12440,7 +12943,7 @@
           "printed_label": 305
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12486,7 +12989,7 @@
           "printed_label": 306
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12529,7 +13032,7 @@
           "printed_label": 307
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12608,7 +13111,7 @@
           "printed_label": 308
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12656,7 +13159,7 @@
           "printed_label": 310
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12728,7 +13231,7 @@
           "printed_label": 315
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12770,7 +13273,7 @@
           "printed_label": 316
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12809,7 +13312,7 @@
           "printed_label": 316
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12864,7 +13367,7 @@
           "printed_label": 316
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12912,7 +13415,7 @@
           "printed_label": 319
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -12959,7 +13462,7 @@
           "printed_label": 320
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13001,7 +13504,7 @@
           "printed_label": 321
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13044,7 +13547,7 @@
           "printed_label": 325
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13119,7 +13622,7 @@
           "printed_label": 329
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13161,7 +13664,7 @@
           "printed_label": 329
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13203,7 +13706,7 @@
           "printed_label": 330
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13245,7 +13748,7 @@
           "printed_label": 331
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13288,7 +13791,7 @@
           "printed_label": 332
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13330,7 +13833,7 @@
           "printed_label": 333
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13408,7 +13911,7 @@
           "printed_label": 333
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13447,7 +13950,7 @@
           "printed_label": 334
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13489,7 +13992,7 @@
           "printed_label": 337
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13561,7 +14064,7 @@
           "printed_label": 341
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13603,7 +14106,7 @@
           "printed_label": 341
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13642,7 +14145,7 @@
           "printed_label": 342
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13681,7 +14184,7 @@
           "printed_label": 342
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13756,7 +14259,7 @@
           "printed_label": 343
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13786,7 +14289,7 @@
       },
       "ambiguous_reason": "the only sighting of this heading is on sheet 14, more than 5 sheets from the computed sheet None",
       "sources": [],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 0
     },
     {
@@ -13832,7 +14335,7 @@
           "printed_label": 343
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13874,7 +14377,7 @@
           "printed_label": 346
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13949,7 +14452,7 @@
           "printed_label": 347
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -13988,7 +14491,7 @@
           "printed_label": 347
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14030,7 +14533,7 @@
           "printed_label": 351
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14072,7 +14575,7 @@
           "printed_label": 351
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14115,7 +14618,7 @@
           "printed_label": 352
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14157,7 +14660,7 @@
           "printed_label": 353
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14262,7 +14765,7 @@
           "printed_label": 356
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14301,7 +14804,7 @@
           "printed_label": 356
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14344,7 +14847,7 @@
           "printed_label": 356
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14386,7 +14889,7 @@
           "printed_label": 357
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14458,7 +14961,7 @@
           "printed_label": 361
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14501,7 +15004,7 @@
           "printed_label": 363
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14587,7 +15090,7 @@
           "printed_label": 366
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14629,7 +15132,7 @@
           "printed_label": 367
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14668,7 +15171,7 @@
           "printed_label": 368
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14710,7 +15213,7 @@
           "printed_label": 368
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14753,7 +15256,7 @@
           "printed_label": 369
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14792,7 +15295,7 @@
           "printed_label": 369
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14838,7 +15341,7 @@
           "printed_label": 371
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14881,7 +15384,7 @@
           "printed_label": 373
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14924,7 +15427,7 @@
           "printed_label": 374
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -14966,7 +15469,7 @@
           "printed_label": 374
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15005,7 +15508,7 @@
           "printed_label": 376
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15044,7 +15547,7 @@
           "printed_label": 377
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15086,7 +15589,7 @@
           "printed_label": 379
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15125,7 +15628,7 @@
           "printed_label": 379
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15167,7 +15670,7 @@
           "printed_label": 380
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15209,7 +15712,7 @@
           "printed_label": 380
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15251,7 +15754,7 @@
           "printed_label": 381
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15293,7 +15796,7 @@
           "printed_label": 381
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15336,7 +15839,7 @@
           "printed_label": 382
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15378,7 +15881,7 @@
           "printed_label": 382
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15417,7 +15920,7 @@
           "printed_label": 385
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15459,7 +15962,7 @@
           "printed_label": 387
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15501,7 +16004,7 @@
           "printed_label": 387
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15543,7 +16046,7 @@
           "printed_label": 387
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15586,7 +16089,7 @@
           "printed_label": 387
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15625,7 +16128,7 @@
           "printed_label": 388
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15664,7 +16167,7 @@
           "printed_label": 388
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15706,7 +16209,7 @@
           "printed_label": 388
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15745,7 +16248,7 @@
           "printed_label": 389
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15787,7 +16290,7 @@
           "printed_label": 389
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15830,7 +16333,7 @@
           "printed_label": 391
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15873,7 +16376,7 @@
           "printed_label": 394
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15915,7 +16418,7 @@
           "printed_label": 394
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -15987,7 +16490,7 @@
           "printed_label": 398
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16030,7 +16533,7 @@
           "printed_label": 399
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16073,7 +16576,7 @@
           "printed_label": 401
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16112,7 +16615,7 @@
           "printed_label": 401
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16154,7 +16657,7 @@
           "printed_label": 402
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16200,7 +16703,7 @@
           "printed_label": 403
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16242,7 +16745,7 @@
           "printed_label": 403
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16281,7 +16784,7 @@
           "printed_label": 404
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16323,7 +16826,7 @@
           "printed_label": 407
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16395,7 +16898,7 @@
           "printed_label": 408
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16438,7 +16941,7 @@
           "printed_label": 408
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16480,7 +16983,7 @@
           "printed_label": 409
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16522,7 +17025,7 @@
           "printed_label": 409
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16565,7 +17068,7 @@
           "printed_label": 410
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16608,7 +17111,7 @@
           "printed_label": 410
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16647,7 +17150,7 @@
           "printed_label": 412
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16686,7 +17189,7 @@
           "printed_label": 413
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16728,7 +17231,7 @@
           "printed_label": 413
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16767,7 +17270,7 @@
           "printed_label": 414
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16809,7 +17312,7 @@
           "printed_label": 414
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16888,7 +17391,7 @@
           "printed_label": 420
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16930,7 +17433,7 @@
           "printed_label": 421
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -16972,7 +17475,7 @@
           "printed_label": 422
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17014,7 +17517,7 @@
           "printed_label": 423
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17056,7 +17559,7 @@
           "printed_label": 425
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17098,7 +17601,7 @@
           "printed_label": 425
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17141,7 +17644,7 @@
           "printed_label": 426
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17184,7 +17687,7 @@
           "printed_label": 426
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17226,7 +17729,7 @@
           "printed_label": 428
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17269,7 +17772,7 @@
           "printed_label": 431
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17311,7 +17814,7 @@
           "printed_label": 432
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17350,7 +17853,7 @@
           "printed_label": 432
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17393,7 +17896,7 @@
           "printed_label": 433
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17436,7 +17939,7 @@
           "printed_label": 433
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17475,7 +17978,7 @@
           "printed_label": 434
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17517,7 +18020,7 @@
           "printed_label": 435
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17564,7 +18067,7 @@
           "printed_label": 436
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17607,7 +18110,7 @@
           "printed_label": 436
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17649,7 +18152,7 @@
           "printed_label": 437
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17691,7 +18194,7 @@
           "printed_label": 437
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17730,7 +18233,7 @@
           "printed_label": 438
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17769,7 +18272,7 @@
           "printed_label": 441
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17841,7 +18344,7 @@
           "printed_label": 448
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -17883,7 +18386,7 @@
           "printed_label": 449
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18000,7 +18503,7 @@
           "printed_label": 451
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18043,7 +18546,7 @@
           "printed_label": 454
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18086,7 +18589,7 @@
           "printed_label": 455
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18129,7 +18632,7 @@
           "printed_label": 455
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18172,7 +18675,7 @@
           "printed_label": 456
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18215,7 +18718,7 @@
           "printed_label": 457
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18258,7 +18761,7 @@
           "printed_label": 457
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18300,7 +18803,7 @@
           "printed_label": 458
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18375,7 +18878,7 @@
           "printed_label": 459
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18417,7 +18920,7 @@
           "printed_label": 459
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18460,7 +18963,7 @@
           "printed_label": 460
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18502,7 +19005,7 @@
           "printed_label": 460
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18544,7 +19047,7 @@
           "printed_label": 461
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18587,7 +19090,7 @@
           "printed_label": 462
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18659,7 +19162,7 @@
           "printed_label": 467
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18701,7 +19204,7 @@
           "printed_label": 467
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18740,7 +19243,7 @@
           "printed_label": 472
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18782,7 +19285,7 @@
           "printed_label": 473
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18825,7 +19328,7 @@
           "printed_label": 473
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18868,7 +19371,7 @@
           "printed_label": 474
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18910,7 +19413,7 @@
           "printed_label": 477
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18952,7 +19455,7 @@
           "printed_label": 478
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -18998,7 +19501,7 @@
           "printed_label": 480
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19041,7 +19544,7 @@
           "printed_label": 482
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19089,7 +19592,7 @@
           "printed_label": 482
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19139,7 +19642,7 @@
           "printed_label": 485
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19178,7 +19681,7 @@
           "printed_label": 486
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19220,7 +19723,7 @@
           "printed_label": 487
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19262,7 +19765,7 @@
           "printed_label": 487
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19374,7 +19877,7 @@
           "printed_label": 492
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19420,7 +19923,7 @@
           "printed_label": 493
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19496,7 +19999,7 @@
           "printed_label": 494
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19538,7 +20041,7 @@
           "printed_label": 495
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19580,7 +20083,7 @@
           "printed_label": 495
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19623,7 +20126,7 @@
           "printed_label": 496
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19665,7 +20168,7 @@
           "printed_label": 496
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19707,7 +20210,7 @@
           "printed_label": 497
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19754,7 +20257,7 @@
           "printed_label": 501
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19796,7 +20299,7 @@
           "printed_label": 501
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19838,7 +20341,7 @@
           "printed_label": 502
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19877,7 +20380,7 @@
           "printed_label": 502
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19920,7 +20423,7 @@
           "printed_label": 506
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -19963,7 +20466,7 @@
           "printed_label": 507
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20005,7 +20508,7 @@
           "printed_label": 507
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20047,7 +20550,7 @@
           "printed_label": 508
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20090,7 +20593,7 @@
           "printed_label": 508
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20133,7 +20636,7 @@
           "printed_label": 508
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20175,7 +20678,7 @@
           "printed_label": 509
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20217,7 +20720,7 @@
           "printed_label": 509
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20256,7 +20759,7 @@
           "printed_label": 509
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20299,7 +20802,7 @@
           "printed_label": 510
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20342,7 +20845,7 @@
           "printed_label": 510
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20384,7 +20887,7 @@
           "printed_label": 511
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20423,7 +20926,7 @@
           "printed_label": 511
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20528,7 +21031,7 @@
           "printed_label": 518
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20600,7 +21103,7 @@
           "printed_label": 520
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20642,7 +21145,7 @@
           "printed_label": 520
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20685,7 +21188,7 @@
           "printed_label": 521
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20724,7 +21227,7 @@
           "printed_label": 521
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20763,7 +21266,7 @@
           "printed_label": 522
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20805,7 +21308,7 @@
           "printed_label": 523
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20844,7 +21347,7 @@
           "printed_label": 524
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20887,7 +21390,7 @@
           "printed_label": 525
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20929,7 +21432,7 @@
           "printed_label": 526
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -20972,7 +21475,7 @@
           "printed_label": 526
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21014,7 +21517,7 @@
           "printed_label": 526
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21056,7 +21559,7 @@
           "printed_label": 527
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21099,7 +21602,7 @@
           "printed_label": 527
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21210,7 +21713,7 @@
           "printed_label": 529
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21252,7 +21755,7 @@
           "printed_label": 529
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21291,7 +21794,7 @@
           "printed_label": 531
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21333,7 +21836,7 @@
           "printed_label": 531
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21376,7 +21879,7 @@
           "printed_label": 532
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21415,7 +21918,7 @@
           "printed_label": 533
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21457,7 +21960,7 @@
           "printed_label": 533
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21502,7 +22005,7 @@
           "printed_label": 533
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21544,7 +22047,7 @@
           "printed_label": 535
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21616,7 +22119,7 @@
           "printed_label": 536
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21658,7 +22161,7 @@
           "printed_label": 537
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21701,7 +22204,7 @@
           "printed_label": 543
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21773,7 +22276,7 @@
           "printed_label": 550
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21815,7 +22318,7 @@
           "printed_label": 550
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21858,7 +22361,7 @@
           "printed_label": 551
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21900,7 +22403,7 @@
           "printed_label": 552
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21942,7 +22445,7 @@
           "printed_label": 552
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -21985,7 +22488,7 @@
           "printed_label": 555
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22027,7 +22530,7 @@
           "printed_label": 556
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22069,7 +22572,7 @@
           "printed_label": 556
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22111,7 +22614,7 @@
           "printed_label": 557
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22154,7 +22657,7 @@
           "printed_label": 557
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22197,7 +22700,7 @@
           "printed_label": 559
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22269,7 +22772,7 @@
           "printed_label": 563
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22311,7 +22814,7 @@
           "printed_label": 564
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22353,7 +22856,7 @@
           "printed_label": 565
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22395,7 +22898,7 @@
           "printed_label": 565
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22437,7 +22940,7 @@
           "printed_label": 566
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22480,7 +22983,7 @@
           "printed_label": 566
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22522,7 +23025,7 @@
           "printed_label": 567
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22565,7 +23068,7 @@
           "printed_label": 568
         }
       ],
-      "merged_rows": 4,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22604,7 +23107,7 @@
           "printed_label": 569
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22643,7 +23146,7 @@
           "printed_label": 569
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22686,7 +23189,7 @@
           "printed_label": 569
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22732,7 +23235,7 @@
           "printed_label": 570
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22775,7 +23278,7 @@
           "printed_label": 571
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22818,7 +23321,7 @@
           "printed_label": 571
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22864,7 +23367,7 @@
           "printed_label": 573
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22903,7 +23406,7 @@
           "printed_label": 576
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22945,7 +23448,7 @@
           "printed_label": 576
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -22987,7 +23490,7 @@
           "printed_label": 577
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23030,7 +23533,7 @@
           "printed_label": 577
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23072,7 +23575,7 @@
           "printed_label": 578
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23111,7 +23614,7 @@
           "printed_label": 578
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23154,7 +23657,7 @@
           "printed_label": 578
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23196,7 +23699,7 @@
           "printed_label": 579
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23235,7 +23738,7 @@
           "printed_label": 579
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23274,7 +23777,7 @@
           "printed_label": 580
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23317,7 +23820,7 @@
           "printed_label": 582
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23356,7 +23859,7 @@
           "printed_label": 584
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23395,7 +23898,7 @@
           "printed_label": 585
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23437,7 +23940,7 @@
           "printed_label": 585
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23476,7 +23979,7 @@
           "printed_label": 586
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23519,7 +24022,7 @@
           "printed_label": 587
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23558,7 +24061,7 @@
           "printed_label": 588
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23600,7 +24103,7 @@
           "printed_label": 588
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23639,7 +24142,7 @@
           "printed_label": 589
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23682,7 +24185,7 @@
           "printed_label": 589
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23725,7 +24228,7 @@
           "printed_label": 590
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23768,7 +24271,7 @@
           "printed_label": 591
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23847,7 +24350,7 @@
           "printed_label": 597
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23893,7 +24396,7 @@
           "printed_label": 597
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23935,7 +24438,7 @@
           "printed_label": 597
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -23977,7 +24480,7 @@
           "printed_label": 598
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24019,7 +24522,7 @@
           "printed_label": 598
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24061,7 +24564,7 @@
           "printed_label": 598
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24104,7 +24607,7 @@
           "printed_label": 599
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24147,7 +24650,7 @@
           "printed_label": 601
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24186,7 +24689,7 @@
           "printed_label": 601
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24228,7 +24731,7 @@
           "printed_label": 602
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24271,7 +24774,7 @@
           "printed_label": 602
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24314,7 +24817,7 @@
           "printed_label": 603
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24356,7 +24859,7 @@
           "printed_label": 603
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24399,7 +24902,7 @@
           "printed_label": 604
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24442,7 +24945,7 @@
           "printed_label": 604
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24481,7 +24984,7 @@
           "printed_label": 604
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24524,7 +25027,7 @@
           "printed_label": 605
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24600,7 +25103,7 @@
           "printed_label": 607
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24643,7 +25146,7 @@
           "printed_label": 607
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24685,7 +25188,7 @@
           "printed_label": 608
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24727,7 +25230,7 @@
           "printed_label": 608
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24769,7 +25272,7 @@
           "printed_label": 609
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24808,7 +25311,7 @@
           "printed_label": 610
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24850,7 +25353,7 @@
           "printed_label": 610
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24893,7 +25396,7 @@
           "printed_label": 611
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24932,7 +25435,7 @@
           "printed_label": 612
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -24971,7 +25474,7 @@
           "printed_label": 614
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25013,7 +25516,7 @@
           "printed_label": 615
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25052,7 +25555,7 @@
           "printed_label": 617
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25095,7 +25598,7 @@
           "printed_label": 617
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25137,7 +25640,7 @@
           "printed_label": 618
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25176,7 +25679,7 @@
           "printed_label": 619
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25218,7 +25721,7 @@
           "printed_label": 619
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25261,7 +25764,7 @@
           "printed_label": 619
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25304,7 +25807,7 @@
           "printed_label": 620
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25347,7 +25850,7 @@
           "printed_label": 622
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25389,7 +25892,7 @@
           "printed_label": 625
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25428,7 +25931,7 @@
           "printed_label": 631
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25471,7 +25974,7 @@
           "printed_label": 631
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25547,7 +26050,7 @@
           "printed_label": 632
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25589,7 +26092,7 @@
           "printed_label": 633
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25631,7 +26134,7 @@
           "printed_label": 634
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25673,7 +26176,7 @@
           "printed_label": 634
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25716,7 +26219,7 @@
           "printed_label": 635
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25758,7 +26261,7 @@
           "printed_label": 636
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25801,7 +26304,7 @@
           "printed_label": 637
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25844,7 +26347,7 @@
           "printed_label": 638
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25886,7 +26389,7 @@
           "printed_label": 638
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25929,7 +26432,7 @@
           "printed_label": 639
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -25971,7 +26474,7 @@
           "printed_label": 639
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26013,7 +26516,7 @@
           "printed_label": 640
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26052,7 +26555,7 @@
           "printed_label": 641
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26091,7 +26594,7 @@
           "printed_label": 642
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26130,7 +26633,7 @@
           "printed_label": 642
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26205,7 +26708,7 @@
           "printed_label": 644
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26244,7 +26747,7 @@
           "printed_label": 645
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26286,7 +26789,7 @@
           "printed_label": 645
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26328,7 +26831,7 @@
           "printed_label": 646
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26371,7 +26874,7 @@
           "printed_label": 646
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26410,7 +26913,7 @@
           "printed_label": 647
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26453,7 +26956,7 @@
           "printed_label": 648
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26496,7 +26999,7 @@
           "printed_label": 648
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26538,7 +27041,7 @@
           "printed_label": 648
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26581,7 +27084,7 @@
           "printed_label": 649
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26624,7 +27127,7 @@
           "printed_label": 650
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26667,7 +27170,7 @@
           "printed_label": 650
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26710,7 +27213,7 @@
           "printed_label": 652
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26756,7 +27259,7 @@
           "printed_label": 652
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26798,7 +27301,7 @@
           "printed_label": 652
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26841,7 +27344,7 @@
           "printed_label": 653
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26884,7 +27387,7 @@
           "printed_label": 654
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26923,7 +27426,7 @@
           "printed_label": 656
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -26999,7 +27502,7 @@
           "printed_label": 658
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27041,7 +27544,7 @@
           "printed_label": 658
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27084,7 +27587,7 @@
           "printed_label": 659
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27126,7 +27629,7 @@
           "printed_label": 660
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27169,7 +27672,7 @@
           "printed_label": 660
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27212,7 +27715,7 @@
           "printed_label": 661
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27251,7 +27754,7 @@
           "printed_label": 661
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27298,7 +27801,7 @@
           "printed_label": 662
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27370,7 +27873,7 @@
           "printed_label": 665
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27487,7 +27990,7 @@
           "printed_label": 667
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27526,7 +28029,7 @@
           "printed_label": 668
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27565,7 +28068,7 @@
           "printed_label": 671
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27607,7 +28110,7 @@
           "printed_label": 671
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27650,7 +28153,7 @@
           "printed_label": 671
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27689,7 +28192,7 @@
           "printed_label": 672
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27731,7 +28234,7 @@
           "printed_label": 672
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27770,7 +28273,7 @@
           "printed_label": 673
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27813,7 +28316,7 @@
           "printed_label": 674
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27856,7 +28359,7 @@
           "printed_label": 675
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27898,7 +28401,7 @@
           "printed_label": 676
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -27941,7 +28444,7 @@
           "printed_label": 676
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28016,7 +28519,7 @@
           "printed_label": 677
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28088,7 +28591,7 @@
           "printed_label": 680
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28127,7 +28630,7 @@
           "printed_label": 680
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28166,7 +28669,7 @@
           "printed_label": 681
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28209,7 +28712,7 @@
           "printed_label": 682
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28252,7 +28755,7 @@
           "printed_label": 682
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28291,7 +28794,7 @@
           "printed_label": 683
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28333,7 +28836,7 @@
           "printed_label": 684
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28375,7 +28878,7 @@
           "printed_label": 685
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28451,7 +28954,7 @@
           "printed_label": 689
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28494,7 +28997,7 @@
           "printed_label": 689
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28533,7 +29036,7 @@
           "printed_label": 691
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28576,7 +29079,7 @@
           "printed_label": 691
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28618,7 +29121,7 @@
           "printed_label": 693
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28660,7 +29163,7 @@
           "printed_label": 693
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28732,7 +29235,7 @@
           "printed_label": 697
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28775,7 +29278,7 @@
           "printed_label": 698
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28814,7 +29317,7 @@
           "printed_label": 698
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28856,7 +29359,7 @@
           "printed_label": 699
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28898,7 +29401,7 @@
           "printed_label": 700
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28940,7 +29443,7 @@
           "printed_label": 701
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -28982,7 +29485,7 @@
           "printed_label": 703
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29057,7 +29560,7 @@
           "printed_label": 705
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29099,7 +29602,7 @@
           "printed_label": 705
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29141,7 +29644,7 @@
           "printed_label": 706
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29180,7 +29683,7 @@
           "printed_label": 707
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29222,7 +29725,7 @@
           "printed_label": 709
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29264,7 +29767,7 @@
           "printed_label": 710
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29310,7 +29813,7 @@
           "printed_label": 711
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29352,7 +29855,7 @@
           "printed_label": 711
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29428,7 +29931,7 @@
           "printed_label": 714
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29470,7 +29973,7 @@
           "printed_label": 714
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29512,7 +30015,7 @@
           "printed_label": 715
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29555,7 +30058,7 @@
           "printed_label": 718
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29597,7 +30100,7 @@
           "printed_label": 723
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29636,7 +30139,7 @@
           "printed_label": 724
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29675,7 +30178,7 @@
           "printed_label": 725
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29718,7 +30221,7 @@
           "printed_label": 726
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29761,7 +30264,7 @@
           "printed_label": 726
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29804,7 +30307,7 @@
           "printed_label": 727
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29853,7 +30356,7 @@
           "printed_label": 728
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29896,7 +30399,7 @@
           "printed_label": 729
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29939,7 +30442,7 @@
           "printed_label": 729
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -29982,7 +30485,7 @@
           "printed_label": 730
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -30025,7 +30528,7 @@
           "printed_label": 732
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -30068,7 +30571,7 @@
           "printed_label": 732
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -30111,7 +30614,7 @@
           "printed_label": 732
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -32885,7 +33388,7 @@
           "printed_label": 735
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -32931,7 +33434,7 @@
           "printed_label": 739
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -32979,7 +33482,7 @@
           "printed_label": 743
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -33051,7 +33554,7 @@
           "printed_label": 760
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 2
     },
     {
@@ -61840,6 +62343,1494 @@
         {
           "book_id": "fffa63cebbf5ec4bcb020ff7",
           "sheet_start": 1,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-e6498febac89ec8d",
+      "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+      "title": "The Revolt of 1857 in Madhya Pradesh",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Revolt of 1857 in Madhya Pradesh",
+      "section_path": "The Revolt of 1857 in Madhya Pradesh",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Revolt of 1857 in Madhya Pradesh",
+        "line": 17,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-49d6125a937ed22c",
+      "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+      "title": "Congress Organisation in the Central Provinces and Berar",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Congress Organisation in the Central Provinces and Berar",
+      "section_path": "Congress Organisation in the Central Provinces and Berar",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Congress Organisation in the Central Provinces and Berar",
+        "line": 29,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-91b4eb17362eb7de",
+      "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+      "title": "The Nagpur Congress Session of 1920 and the Region",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Nagpur Congress Session of 1920 and the Region",
+      "section_path": "The Nagpur Congress Session of 1920 and the Region",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Nagpur Congress Session of 1920 and the Region",
+        "line": 35,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-5985e88b5a6c5a34",
+      "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+      "title": "Non-Cooperation and Civil Disobedience in the Region",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Non-Cooperation and Civil Disobedience in the Region",
+      "section_path": "Non-Cooperation and Civil Disobedience in the Region",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Non-Cooperation and Civil Disobedience in the Region",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-c1c4846066b4e68c",
+      "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+      "title": "Flag Satyagraha, Salt Agitations and Local Repression",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Flag Satyagraha, Salt Agitations and Local Repression",
+      "section_path": "Flag Satyagraha, Salt Agitations and Local Repression",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Flag Satyagraha, Salt Agitations and Local Repression",
+        "line": 11,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-8bfb60c91ce7c33b",
+      "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+      "title": "The Tripuri Congress Session of 1939",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Tripuri Congress Session of 1939",
+      "section_path": "The Tripuri Congress Session of 1939",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Tripuri Congress Session of 1939",
+        "line": 23,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+          "sheet_start": 2,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-33ccaae2b1d6268d",
+      "book_id": "mh_res_03_mp_formation_reorganisation_1950_2000",
+      "title": "Madhya Bharat, Vindhya Pradesh and Bhopal before the Merger",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Madhya Bharat, Vindhya Pradesh and Bhopal before the Merger",
+      "section_path": "Madhya Bharat, Vindhya Pradesh and Bhopal before the Merger",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Madhya Bharat, Vindhya Pradesh and Bhopal before the Merger",
+        "line": 11,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_03_mp_formation_reorganisation_1950_2000",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-c1f443c805435fb8",
+      "book_id": "mh_res_03_mp_formation_reorganisation_1950_2000",
+      "title": "States Reorganisation and the Addition of Vidarbha in 1956",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "States Reorganisation and the Addition of Vidarbha in 1956",
+      "section_path": "States Reorganisation and the Addition of Vidarbha in 1956",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## States Reorganisation and the Addition of Vidarbha in 1956",
+        "line": 23,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_03_mp_formation_reorganisation_1950_2000",
+          "sheet_start": 2,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-fbcb63f3eb548078",
+      "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+      "title": "Cultural Heritage, Living Traditions, Monuments and Archives of Madhya Pradesh",
+      "level": 1,
+      "sheet_start": 1,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Cultural Heritage, Living Traditions, Monuments and Archives of Madhya Pradesh",
+      "section_path": "Cultural Heritage, Living Traditions, Monuments and Archives of Madhya Pradesh",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 1
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+          "sheet_start": 1,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-d9bc496f11198157",
+      "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+      "title": "Languages, Fairs, Sects and Living Cultural Traditions",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Cultural Heritage, Living Traditions, Monuments and Archives of Madhya Pradesh",
+      "chapter_title": "Cultural Heritage, Living Traditions, Monuments and Archives of Madhya Pradesh",
+      "section_path": "Cultural Heritage, Living Traditions, Monuments and Archives of Madhya Pradesh > Languages, Fairs, Sects and Living Cultural Traditions",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Languages, Fairs, Sects and Living Cultural Traditions",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-06d5bbc11ef35e78",
+      "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+      "title": "Monuments, Sites and Archives of the Region",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Cultural Heritage, Living Traditions, Monuments and Archives of Madhya Pradesh",
+      "chapter_title": "Cultural Heritage, Living Traditions, Monuments and Archives of Madhya Pradesh",
+      "section_path": "Cultural Heritage, Living Traditions, Monuments and Archives of Madhya Pradesh > Monuments, Sites and Archives of the Region",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Monuments, Sites and Archives of the Region",
+        "line": 17,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-bb0694ba51416113",
+      "book_id": "mh_res_05_central_india_colonial_princely",
+      "title": "The Central India Agency, Residencies and Political Control",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Central India Agency, Residencies and Political Control",
+      "section_path": "The Central India Agency, Residencies and Political Control",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Central India Agency, Residencies and Political Control",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_05_central_india_colonial_princely",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-5a51e7493f118580",
+      "book_id": "mh_res_05_central_india_colonial_princely",
+      "title": "Gwalior, Indore, Bhopal, Rewa and the Neighbouring Princely Houses",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Gwalior, Indore, Bhopal, Rewa and the Neighbouring Princely Houses",
+      "section_path": "Gwalior, Indore, Bhopal, Rewa and the Neighbouring Princely Houses",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Gwalior, Indore, Bhopal, Rewa and the Neighbouring Princely Houses",
+        "line": 16,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_05_central_india_colonial_princely",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-9efca602fca69d0a",
+      "book_id": "mh_res_05_central_india_colonial_princely",
+      "title": "Railways, Coal and the Commercial Opening of the Region",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Railways, Coal and the Commercial Opening of the Region",
+      "section_path": "Railways, Coal and the Commercial Opening of the Region",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Railways, Coal and the Commercial Opening of the Region",
+        "line": 24,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_05_central_india_colonial_princely",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-e62211822a3cb831",
+      "book_id": "mh_res_06_annexations_lapse_1858_crown",
+      "title": "The Annexation of Awadh and of Punjab and Sindh",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Annexation of Awadh and of Punjab and Sindh",
+      "section_path": "The Annexation of Awadh and of Punjab and Sindh",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Annexation of Awadh and of Punjab and Sindh",
+        "line": 15,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_06_annexations_lapse_1858_crown",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-ea42152ca792e080",
+      "book_id": "mh_res_06_annexations_lapse_1858_crown",
+      "title": "The Grounds and Language Used to Justify Annexation",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Grounds and Language Used to Justify Annexation",
+      "section_path": "The Grounds and Language Used to Justify Annexation",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Grounds and Language Used to Justify Annexation",
+        "line": 22,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_06_annexations_lapse_1858_crown",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-5b95db66c9168948",
+      "book_id": "mh_res_06_annexations_lapse_1858_crown",
+      "title": "The Queen's Proclamation and the Transfer of Authority",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Queen's Proclamation and the Transfer of Authority",
+      "section_path": "The Queen's Proclamation and the Transfer of Authority",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Queen's Proclamation and the Transfer of Authority",
+        "line": 31,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_06_annexations_lapse_1858_crown",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-fdb6e26c05af1d3f",
+      "book_id": "mh_res_07_trade_drain_currency_tariff",
+      "title": "Raw Materials, Imported Manufactures and the Terms of Trade",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Raw Materials, Imported Manufactures and the Terms of Trade",
+      "section_path": "Raw Materials, Imported Manufactures and the Terms of Trade",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Raw Materials, Imported Manufactures and the Terms of Trade",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_07_trade_drain_currency_tariff",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-08267863947931e8",
+      "book_id": "mh_res_07_trade_drain_currency_tariff",
+      "title": "Currency, Exchange and the Tariff Debate",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Currency, Exchange and the Tariff Debate",
+      "section_path": "Currency, Exchange and the Tariff Debate",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Currency, Exchange and the Tariff Debate",
+        "line": 11,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_07_trade_drain_currency_tariff",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-9dbad94269a80509",
+      "book_id": "mh_res_08_famines_rural_crisis_codes",
+      "title": "The Sequence of Famines under Company and Crown Rule",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Sequence of Famines under Company and Crown Rule",
+      "section_path": "The Sequence of Famines under Company and Crown Rule",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Sequence of Famines under Company and Crown Rule",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_08_famines_rural_crisis_codes",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-aa44a4d12cba47ae",
+      "book_id": "mh_res_08_famines_rural_crisis_codes",
+      "title": "Revenue Demand, Export and the Making of Famine",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Revenue Demand, Export and the Making of Famine",
+      "section_path": "Revenue Demand, Export and the Making of Famine",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Revenue Demand, Export and the Making of Famine",
+        "line": 16,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_08_famines_rural_crisis_codes",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-17b649e67623d47e",
+      "book_id": "mh_res_08_famines_rural_crisis_codes",
+      "title": "Famine Codes and Relief Policy",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Famine Codes and Relief Policy",
+      "section_path": "Famine Codes and Relief Policy",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Famine Codes and Relief Policy",
+        "line": 26,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_08_famines_rural_crisis_codes",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-fe02a36048740965",
+      "book_id": "mh_res_08_famines_rural_crisis_codes",
+      "title": "Debt, Moneylenders and Land Alienation",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Debt, Moneylenders and Land Alienation",
+      "section_path": "Debt, Moneylenders and Land Alienation",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Debt, Moneylenders and Land Alienation",
+        "line": 35,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_08_famines_rural_crisis_codes",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-83b0ba04107235e1",
+      "book_id": "mh_res_09_caste_women_social_legislation",
+      "title": "Caste, Hierarchy and Untouchability in the Colonial Record",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Caste, Hierarchy and Untouchability in the Colonial Record",
+      "section_path": "Caste, Hierarchy and Untouchability in the Colonial Record",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Caste, Hierarchy and Untouchability in the Colonial Record",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_09_caste_women_social_legislation",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-cb863e0bf37a4c00",
+      "book_id": "mh_res_09_caste_women_social_legislation",
+      "title": "The Condition of Women: Marriage, Education and Work",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Condition of Women: Marriage, Education and Work",
+      "section_path": "The Condition of Women: Marriage, Education and Work",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Condition of Women: Marriage, Education and Work",
+        "line": 11,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_09_caste_women_social_legislation",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-1942b45ade978388",
+      "book_id": "mh_res_09_caste_women_social_legislation",
+      "title": "Sati, Its Prohibition and the Controversy around It",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Sati, Its Prohibition and the Controversy around It",
+      "section_path": "Sati, Its Prohibition and the Controversy around It",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Sati, Its Prohibition and the Controversy around It",
+        "line": 20,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_09_caste_women_social_legislation",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-29224a5802ee2b35",
+      "book_id": "mh_res_09_caste_women_social_legislation",
+      "title": "Widow Remarriage and the Age of Consent Questions",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Widow Remarriage and the Age of Consent Questions",
+      "section_path": "Widow Remarriage and the Age of Consent Questions",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Widow Remarriage and the Age of Consent Questions",
+        "line": 26,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_09_caste_women_social_legislation",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-6696610413652995",
+      "book_id": "mh_res_10_revolutionary_and_post_independence",
+      "title": "Anushilan Samiti, Jugantar and Early Revolutionary Networks",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Anushilan Samiti, Jugantar and Early Revolutionary Networks",
+      "section_path": "Anushilan Samiti, Jugantar and Early Revolutionary Networks",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Anushilan Samiti, Jugantar and Early Revolutionary Networks",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_10_revolutionary_and_post_independence",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-94d9de946e3ab720",
+      "book_id": "mh_res_10_revolutionary_and_post_independence",
+      "title": "The Ghadar Movement and Overseas Connections",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Ghadar Movement and Overseas Connections",
+      "section_path": "The Ghadar Movement and Overseas Connections",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Ghadar Movement and Overseas Connections",
+        "line": 11,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_10_revolutionary_and_post_independence",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-763ef74c4620d02a",
+      "book_id": "mh_res_10_revolutionary_and_post_independence",
+      "title": "The Hindustan Republican Association and the Hindustan Socialist Republican Association",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Hindustan Republican Association and the Hindustan Socialist Republican Association",
+      "section_path": "The Hindustan Republican Association and the Hindustan Socialist Republican Association",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Hindustan Republican Association and the Hindustan Socialist Republican Association",
+        "line": 17,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_10_revolutionary_and_post_independence",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-fb386ad01d4cff48",
+      "book_id": "mh_res_10_revolutionary_and_post_independence",
+      "title": "One Party Dominance, Opposition and the Recent Party System",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "One Party Dominance, Opposition and the Recent Party System",
+      "section_path": "One Party Dominance, Opposition and the Recent Party System",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## One Party Dominance, Opposition and the Recent Party System",
+        "line": 36,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_10_revolutionary_and_post_independence",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-eb6225f6d7cade36",
+      "book_id": "mh_res_10_revolutionary_and_post_independence",
+      "title": "The Recent Period: Emergency, Coalition Politics and Later Change",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Recent Period: Emergency, Coalition Politics and Later Change",
+      "section_path": "The Recent Period: Emergency, Coalition Politics and Later Change",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Recent Period: Emergency, Coalition Politics and Later Change",
+        "line": 42,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_10_revolutionary_and_post_independence",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-be7605170814a999",
+      "book_id": "mh_res_11_current_affairs_heritage_2024_2026",
+      "title": "Administrative Evolution of Madhya Pradesh: Expansion to 55 Districts",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Administrative Evolution of Madhya Pradesh: Expansion to 55 Districts",
+      "section_path": "Administrative Evolution of Madhya Pradesh: Expansion to 55 Districts",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Administrative Evolution of Madhya Pradesh: Expansion to 55 Districts",
+        "line": 14,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_11_current_affairs_heritage_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-741854876ca78980",
+      "book_id": "mh_res_11_current_affairs_heritage_2024_2026",
+      "title": "Post-Colonial Legal Decolonisation: Replacement of Colonial Criminal Codes (2024 to 2026)",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Post-Colonial Legal Decolonisation: Replacement of Colonial Criminal Codes (2024 to 2026)",
+      "section_path": "Post-Colonial Legal Decolonisation: Replacement of Colonial Criminal Codes (2024 to 2026)",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Post-Colonial Legal Decolonisation: Replacement of Colonial Criminal Codes (2024 to 2026)",
+        "line": 18,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "mh_res_11_current_affairs_heritage_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-ae15722e43960330",
+      "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+      "title": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026)",
+      "level": 1,
+      "sheet_start": 1,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026)",
+      "section_path": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026)",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 1
+      },
+      "sources": [
+        {
+          "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-d83400fd790f4bf7",
+      "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+      "title": "1.1 Context and Exact Inventory of Madhya Pradesh's Heritage Expansion",
+      "level": 3,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026)",
+      "chapter_title": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026)",
+      "section_path": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026) > 1.1 Context and Exact Inventory of Madhya Pradesh's Heritage Expansion",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 1
+      },
+      "sources": [
+        {
+          "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-b0f417d6a400150f",
+      "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+      "title": "2. Conservation Science, Decision-Making Trade-Offs, Overlooked Threats and Core Concepts",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026)",
+      "chapter_title": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026)",
+      "section_path": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026) > 2. Conservation Science, Decision-Making Trade-Offs, Overlooked Threats and Core Concepts",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## 2. Conservation Science, Decision-Making Trade-Offs, Overlooked Threats and Core Concepts",
+        "line": 21,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-8496d4ac33e1ae71",
+      "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+      "title": "2.1 Archaeological & Materials Science Across MP's Tentative Sites",
+      "level": 3,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026)",
+      "chapter_title": "2. Conservation Science, Decision-Making Trade-Offs, Overlooked Threats and Core Concepts",
+      "section_path": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026) > 2. Conservation Science, Decision-Making Trade-Offs, Overlooked Threats and Core Concepts > 2.1 Archaeological & Materials Science Across MP's Tentative Sites",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 2
+      },
+      "sources": [
+        {
+          "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-b2bcdb684e92456e",
+      "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+      "title": "2.2 Decision-Making Trade-Offs, Overlooked Bottlenecks, Research Conclusions and Impacts",
+      "level": 3,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026)",
+      "chapter_title": "2. Conservation Science, Decision-Making Trade-Offs, Overlooked Threats and Core Concepts",
+      "section_path": "Madhya Pradesh Heritage, Archaeology and Conservation Science (2024 to 2026) > 2. Conservation Science, Decision-Making Trade-Offs, Overlooked Threats and Core Concepts > 2.2 Decision-Making Trade-Offs, Overlooked Bottlenecks, Research Conclusions and Impacts",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 2
+      },
+      "sources": [
+        {
+          "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-693c250d4d346a38",
+      "book_id": "ca_06_tribal_freedom_heritage_languages_social_justice",
+      "title": "1.1 Historical Backstory and Commemorative Architecture",
+      "level": 3,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "1.1 Historical Backstory and Commemorative Architecture",
+      "section_path": "1.1 Historical Backstory and Commemorative Architecture",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 1
+      },
+      "sources": [
+        {
+          "book_id": "ca_06_tribal_freedom_heritage_languages_social_justice",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-1eee4d687de0ab3d",
+      "book_id": "ca_06_tribal_freedom_heritage_languages_social_justice",
+      "title": "2.1 Decision-Making Trade-Offs and Often-Overlooked Ground Bottlenecks",
+      "level": 3,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "2.1 Decision-Making Trade-Offs and Often-Overlooked Ground Bottlenecks",
+      "section_path": "2.1 Decision-Making Trade-Offs and Often-Overlooked Ground Bottlenecks",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 2
+      },
+      "sources": [
+        {
+          "book_id": "ca_06_tribal_freedom_heritage_languages_social_justice",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-1a29167415377cc4",
+      "book_id": "ca_06_tribal_freedom_heritage_languages_social_justice",
+      "title": "2.2 Research Conclusions, Multi-Dimensional Impacts and Core Syllabus Concepts",
+      "level": 3,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "2.2 Research Conclusions, Multi-Dimensional Impacts and Core Syllabus Concepts",
+      "section_path": "2.2 Research Conclusions, Multi-Dimensional Impacts and Core Syllabus Concepts",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 2
+      },
+      "sources": [
+        {
+          "book_id": "ca_06_tribal_freedom_heritage_languages_social_justice",
+          "sheet_start": 2,
           "sheet_end": 2,
           "printed_label": null
         }
@@ -183249,6 +185240,267 @@
         "toc-4ad7c7a3fca6ac17"
       ],
       "char_count": 0
+    },
+    {
+      "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [],
+      "char_count": 1806
+    },
+    {
+      "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-e6498febac89ec8d"
+      ],
+      "char_count": 1658
+    },
+    {
+      "book_id": "mh_res_01_mp_freedom_early_1842_1922",
+      "sheet": 3,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-49d6125a937ed22c",
+        "toc-91b4eb17362eb7de"
+      ],
+      "char_count": 2828
+    },
+    {
+      "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-5985e88b5a6c5a34",
+        "toc-c1c4846066b4e68c"
+      ],
+      "char_count": 3066
+    },
+    {
+      "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-8bfb60c91ce7c33b"
+      ],
+      "char_count": 1407
+    },
+    {
+      "book_id": "mh_res_02_mp_satyagraha_tripuri_1923_1949",
+      "sheet": 3,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-8bfb60c91ce7c33b"
+      ],
+      "char_count": 1973
+    },
+    {
+      "book_id": "mh_res_03_mp_formation_reorganisation_1950_2000",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-33ccaae2b1d6268d"
+      ],
+      "char_count": 2216
+    },
+    {
+      "book_id": "mh_res_03_mp_formation_reorganisation_1950_2000",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-c1f443c805435fb8"
+      ],
+      "char_count": 1833
+    },
+    {
+      "book_id": "mh_res_03_mp_formation_reorganisation_1950_2000",
+      "sheet": 3,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-c1f443c805435fb8"
+      ],
+      "char_count": 1692
+    },
+    {
+      "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-fbcb63f3eb548078",
+        "toc-d9bc496f11198157"
+      ],
+      "char_count": 1853
+    },
+    {
+      "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-fbcb63f3eb548078",
+        "toc-06d5bbc11ef35e78"
+      ],
+      "char_count": 2097
+    },
+    {
+      "book_id": "mh_res_05_central_india_colonial_princely",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-bb0694ba51416113"
+      ],
+      "char_count": 1745
+    },
+    {
+      "book_id": "mh_res_05_central_india_colonial_princely",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-5a51e7493f118580",
+        "toc-9efca602fca69d0a"
+      ],
+      "char_count": 2765
+    },
+    {
+      "book_id": "mh_res_06_annexations_lapse_1858_crown",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-e62211822a3cb831",
+        "toc-ea42152ca792e080"
+      ],
+      "char_count": 3270
+    },
+    {
+      "book_id": "mh_res_06_annexations_lapse_1858_crown",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-5b95db66c9168948"
+      ],
+      "char_count": 1638
+    },
+    {
+      "book_id": "mh_res_07_trade_drain_currency_tariff",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-fdb6e26c05af1d3f",
+        "toc-08267863947931e8"
+      ],
+      "char_count": 3294
+    },
+    {
+      "book_id": "mh_res_08_famines_rural_crisis_codes",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-9dbad94269a80509",
+        "toc-aa44a4d12cba47ae"
+      ],
+      "char_count": 2249
+    },
+    {
+      "book_id": "mh_res_08_famines_rural_crisis_codes",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-17b649e67623d47e",
+        "toc-fe02a36048740965"
+      ],
+      "char_count": 2834
+    },
+    {
+      "book_id": "mh_res_09_caste_women_social_legislation",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-83b0ba04107235e1",
+        "toc-cb863e0bf37a4c00"
+      ],
+      "char_count": 2481
+    },
+    {
+      "book_id": "mh_res_09_caste_women_social_legislation",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-1942b45ade978388",
+        "toc-29224a5802ee2b35"
+      ],
+      "char_count": 2751
+    },
+    {
+      "book_id": "mh_res_10_revolutionary_and_post_independence",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-6696610413652995",
+        "toc-94d9de946e3ab720",
+        "toc-763ef74c4620d02a"
+      ],
+      "char_count": 3989
+    },
+    {
+      "book_id": "mh_res_10_revolutionary_and_post_independence",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-fb386ad01d4cff48",
+        "toc-eb6225f6d7cade36"
+      ],
+      "char_count": 4190
+    },
+    {
+      "book_id": "mh_res_11_current_affairs_heritage_2024_2026",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-be7605170814a999",
+        "toc-741854876ca78980"
+      ],
+      "char_count": 3468
+    },
+    {
+      "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-ae15722e43960330",
+        "toc-d83400fd790f4bf7"
+      ],
+      "char_count": 2130
+    },
+    {
+      "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-ae15722e43960330",
+        "toc-b0f417d6a400150f",
+        "toc-8496d4ac33e1ae71",
+        "toc-b2bcdb684e92456e"
+      ],
+      "char_count": 3128
+    },
+    {
+      "book_id": "ca_06_tribal_freedom_heritage_languages_social_justice",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-693c250d4d346a38"
+      ],
+      "char_count": 2425
+    },
+    {
+      "book_id": "ca_06_tribal_freedom_heritage_languages_social_justice",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-1eee4d687de0ab3d",
+        "toc-1a29167415377cc4"
+      ],
+      "char_count": 2978
     }
   ],
   "gaps": [
@@ -183437,10 +185689,10 @@
   ],
   "refused": [],
   "dedupe": {
-    "input_rows": 2224,
-    "output_rows": 1590,
-    "merged_rows": 634,
-    "groups": 632
+    "input_rows": 1632,
+    "output_rows": 1632,
+    "merged_rows": 0,
+    "groups": 0
   },
-  "evidence_sha256": "48c85d270bdb9dbda43f7e3375dd51a7ceba9b4210b38bb794a888fb3d804ef5"
+  "evidence_sha256": "c55f58aec10cf8f2ebc8cb849e7f11cb4c60a3c30d53500674b218e9a53c8928"
 }

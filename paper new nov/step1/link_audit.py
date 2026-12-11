@@ -54,11 +54,29 @@ def clear_cache():
         _SHEET_CACHE.clear()
 
 
+def _find_book_md(book_id):
+    nov_dir = Path(__file__).resolve().parent.parent
+    repo_root = nov_dir.parent
+    candidates = [
+        md_dir() / ('%s.md' % book_id),
+        nov_dir / 'runtime' / 'step2' / 'books' / str(book_id) / 'book.md',
+        repo_root / 'work' / 'subjects' / 'current_affairs' / 'current' / str(book_id) / 'book.md',
+    ]
+    ws = repo_root / 'work' / 'subjects'
+    if ws.is_dir():
+        candidates.extend(sorted(ws.glob('*/books/%s/book.md' % book_id)))
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    return None
+
+
 def _read_markdown(book_id, reader=None):
     """The raw extracted markdown for one book id, or None when it cannot be read."""
-    read = reader or (lambda bid: (md_dir() / ('%s.md' % bid)).read_text(encoding='utf-8-sig',
-                                                                          errors='replace')
-                      if (md_dir() / ('%s.md' % bid)).is_file() else None)
+    def _default_read(bid):
+        path = _find_book_md(bid)
+        return path.read_text(encoding='utf-8-sig', errors='replace') if path else None
+    read = reader or _default_read
     try:
         return read(book_id)
     except OSError:

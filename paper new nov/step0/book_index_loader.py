@@ -293,27 +293,56 @@ def _build_from_jobs():
     }
 
 
-def _discover_work_subjects_books(root):
+def _pages_count(pages):
+    if isinstance(pages, list):
+        return len(pages)
+    if isinstance(pages, dict):
+        items = pages.get('pages')
+        if isinstance(items, list) and items:
+            return len(items)
+        try:
+            return int(pages.get('page_count') or 0)
+        except (TypeError, ValueError):
+            return 0
+    return 0
+
+
+def _subject_book_dirs(subject_dir):
+    dirs = []
+    books_dir = subject_dir / 'books'
+    if books_dir.is_dir():
+        dirs.extend((books_dir, d) for d in sorted(books_dir.iterdir()) if d.is_dir())
+    if subject_dir.name == 'current_affairs':
+        current_dir = subject_dir / 'current'
+        if current_dir.is_dir():
+            dirs.extend((current_dir, d) for d in sorted(current_dir.iterdir()) if d.is_dir())
+    return dirs
+
+
+def _discover_work_subjects_books(root, target_subject=None):
     """Discover books from work/subjects/<subject>/books/<book_id>/book.md.
 
-    The canonical subject folder layout keeps a durable copy of every extracted
-    book.md beside its pages.json and step0_meta.json, outside runtime/, so the
-    library survives an empty or refreshed runtime directory.
+    Also discovers work/subjects/current_affairs/current/<book_id>/book.md.
     """
     work_subjects_root = Path(root) / 'work' / 'subjects'
     if not work_subjects_root.is_dir():
         return []
+    target_norm = str(target_subject or '').strip().lower() or None
     books = []
     for subject_dir in sorted(work_subjects_root.iterdir()):
         if not subject_dir.is_dir():
             continue
         subject_slug = subject_dir.name
-        books_dir = subject_dir / 'books'
-        if not books_dir.is_dir():
+        is_direct = (not target_norm) or (subject_slug.lower() == target_norm)
+        is_ca_crosslink = bool(target_norm) and subject_slug.lower() == 'current_affairs' and target_norm != 'current_affairs'
+        if not is_direct and not is_ca_crosslink:
             continue
-        for book_dir in sorted(books_dir.iterdir()):
-            if not book_dir.is_dir():
-                continue
+        for parent_dir, book_dir in _subject_book_dirs(subject_dir):
+            if is_ca_crosslink:
+                ca_meta = _read_json(book_dir / 'step0_meta.json', None)
+                linked = [str(s).strip().lower() for s in (ca_meta.get('linked_subjects') or [])] if isinstance(ca_meta, dict) else []
+                if target_norm not in linked:
+                    continue
             book_id = book_dir.name
             book_md = book_dir / 'book.md'
             if not book_md.is_file() or book_md.stat().st_size == 0:
@@ -347,14 +376,15 @@ def _discover_work_subjects_books(root):
                 except OSError:
                     pass
             pages = _read_json(pages_path, None)
-            pages_done = len(pages.get('pages') or []) if isinstance(pages, dict) else 0
-            if total_pages is None and isinstance(pages, dict):
-                total_pages = pages.get('page_count')
+            pages_done = _pages_count(pages)
+            if total_pages is None:
+                total_pages = pages.get('page_count') if isinstance(pages, dict) else (pages_done or None)
+            rel_sub = 'current' if parent_dir.name == 'current' else 'books'
             entry = {
                 'book_id': book_id,
                 'title': title,
                 'subject': subject,
-                'relative_path': 'work/subjects/%s/books/%s/book.md' % (subject_slug, book_id),
+                'relative_path': 'work/subjects/%s/%s/%s/book.md' % (subject_slug, rel_sub, book_id),
                 'pdf_path': '',
                 'status': 'COMPLETED',
                 'md_ready': True,
@@ -366,6 +396,7 @@ def _discover_work_subjects_books(root):
                 'source_sha256': source_sha256,
                 'source_path': source_path,
                 'archive_path': archive_path,
+                'linked_subjects': list(meta.get('linked_subjects') or []) if isinstance(meta, dict) and meta.get('linked_subjects') else [],
                 'discovery': 'work_subjects',
                 'error': None,
             }
@@ -590,3 +621,165 @@ def find_book_by_source_sha256(subject, sha256):
         if entry_sha and entry_sha == target_sha:
             return entry
     return None
+
+
+import os as _os
+import re as _re
+import tempfile as _tempfile
+from datetime import datetime as _dt, timezone as _tz
+
+_PAGE_SPLIT_RE = _re.compile(
+    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page|\[[ \t]*Page)[ \t]*:?[ \t]*([0-9]{1,6})[ \t]*(?:-->|\])?[ \t]*$',
+    _re.M | _re.I,
+)
+
+
+def _atomic_write_json(path, payload):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = _tempfile.NamedTemporaryFile(
+        'w', encoding='utf-8', dir=str(path.parent),
+        prefix=path.name + '.', suffix='.tmp', delete=False,
+    )
+    try:
+        with handle:
+            json.dump(payload, handle, indent=2, ensure_ascii=False)
+            handle.write('\n')
+        _os.replace(handle.name, path)
+    except BaseException:
+        try:
+            _os.unlink(handle.name)
+        except OSError:
+            pass
+        raise
+
+
+def _ensure_pages_json(book_dir, book_md):
+    """Ensure pages.json exists and is non-empty for a subject book."""
+    pages_path = Path(book_dir) / 'pages.json'
+    existing = _read_json(pages_path, None)
+    if _pages_count(existing) > 0:
+        return pages_path, _pages_count(existing), False
+    text = Path(book_md).read_text(encoding='utf-8-sig', errors='replace')
+    chunks = _PAGE_SPLIT_RE.split(text)
+    pages = []
+    for idx in range(1, len(chunks), 2):
+        try:
+            pnum = int(chunks[idx])
+        except (TypeError, ValueError):
+            continue
+        body = (chunks[idx + 1] if idx + 1 < len(chunks) else '').strip()
+        pages.append({'page': pnum, 'text': body})
+    if not pages:
+        pages = [{'page': 1, 'text': text.strip()}]
+    _atomic_write_json(pages_path, pages)
+    return pages_path, len(pages), True
+
+
+def amend_subject_books(subject, repo_root=None, nov_root=None, index_path=None):
+    """Incrementally amend book_md_index.json for ONE subject by SHA-256 diff.
+
+    Skips unchanged books across the entire corpus and processes only new or
+    modified books under work/subjects/<subject>/{books,current}/*/.
+    """
+    subj = str(subject or '').strip().lower()
+    if not subj:
+        return {'ok': False, 'error': 'subject is required'}
+
+    repo = Path(repo_root) if repo_root else REPO_ROOT
+    nov = Path(nov_root) if nov_root else (repo / 'paper new nov')
+    idx_path = Path(index_path) if index_path else (nov / 'runtime' / 'step0' / 'book_md_index.json')
+
+    data = _read_json(idx_path, None)
+    if not isinstance(data, dict) or not isinstance(data.get('books'), list):
+        data = {
+            'schema_version': INDEX_SCHEMA,
+            'generated_at': _dt.now(_tz.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
+            'source': 'amend_subject_books',
+            'books': [],
+            'non_completed': [],
+            'by_subject': {},
+            'total_books': 0,
+            'linked_md_count': 0,
+            'non_completed_count': 0,
+            'summary': {'count': 0, 'md_ready': 0},
+        }
+
+    books = list(data.get('books') or [])
+    by_id = {str(b.get('book_id')): i for i, b in enumerate(books) if isinstance(b, dict) and b.get('book_id')}
+
+    # Ensure pages.json exists for any subject book missing it before discovery.
+    subj_dir = repo / 'work' / 'subjects' / subj
+    pages_repaired = 0
+    if subj_dir.is_dir():
+        for _parent, bdir in _subject_book_dirs(subj_dir):
+            bmd = bdir / 'book.md'
+            if bmd.is_file() and bmd.stat().st_size > 0:
+                _pp, _cnt, created = _ensure_pages_json(bdir, bmd)
+                if created:
+                    pages_repaired += 1
+
+    discovered = _discover_work_subjects_books(repo, target_subject=subj)
+    added = []
+    updated = []
+    unchanged = []
+
+    for entry in discovered:
+        bid = str(entry.get('book_id') or '')
+        if not bid:
+            continue
+        if bid in by_id:
+            prev = books[by_id[bid]]
+            prev_sha = str(prev.get('md_sha256') or '')
+            prev_pages = prev.get('pages_done')
+            if prev_sha == str(entry.get('md_sha256') or '') and prev_pages == entry.get('pages_done') and str(prev.get('md_path') or '') == str(entry.get('md_path') or ''):
+                unchanged.append(bid)
+                continue
+            books[by_id[bid]] = entry
+            updated.append(bid)
+        else:
+            by_id[bid] = len(books)
+            books.append(entry)
+            added.append(bid)
+
+    changed_ids = added + updated
+    if changed_ids or not idx_path.is_file():
+        data['books'] = books
+        data['generated_at'] = _dt.now(_tz.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+        src = str(data.get('source') or 'jobs.json')
+        if 'amend_subject_books' not in src:
+            data['source'] = src + '+amend_subject_books'
+        non_completed = [
+            nc for nc in (data.get('non_completed') or [])
+            if isinstance(nc, dict) and str(nc.get('book_id') or '') not in set(by_id)
+        ]
+        data['non_completed'] = non_completed
+        data['non_completed_count'] = len(non_completed)
+        data['linked_md_count'] = len(books)
+        data['total_books'] = len(books) + len(non_completed)
+        by_subject = {}
+        for b in books:
+            if isinstance(b, dict):
+                skey = str(b.get('subject') or 'unknown')
+                bucket = by_subject.setdefault(skey, {'total': 0, 'linked_md': 0})
+                bucket['total'] += 1
+                if b.get('md_ready'):
+                    bucket['linked_md'] += 1
+        data['by_subject'] = by_subject
+        if isinstance(data.get('summary'), dict):
+            data['summary']['count'] = len(books)
+            data['summary']['md_ready'] = sum(1 for b in books if isinstance(b, dict) and b.get('md_ready'))
+        _atomic_write_json(idx_path, data)
+
+    return {
+        'ok': True,
+        'subject': subj,
+        'discovered': len(discovered),
+        'added': added,
+        'updated': updated,
+        'unchanged': unchanged,
+        'changed_book_ids': changed_ids,
+        'pages_repaired': pages_repaired,
+        'total_index_books': len(books),
+        'entries': discovered,
+    }

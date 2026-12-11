@@ -57,7 +57,7 @@ ADOPT_WINDOW = 5
 
 # The three page marker dialects the extracted markdown uses.
 SHEET_RE = re.compile(
-    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page)[ \t]+([0-9]{1,6})'
+    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page)[ \t]*:?[ \t]*([0-9]{1,6})'
     r'[ \t]*(?:-->)?[ \t]*$', re.M | re.I)
 
 # A leading contents number ('7. ', '7.1. ', '12) ') is not part of the title a

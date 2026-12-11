@@ -218,7 +218,15 @@ def _natural_row(tokens, prepared):
             # only sighting was far from the computed sheet, or that a reader
             # cannot read, names no confirmed chapter, so it evidences nothing.
             continue
-        if not topic_spine.scope_satisfied(tokens, row_tokens):
+        scope_tokens = row_tokens
+        if row.get('chapter_title') or row.get('part_title') or row.get('book_title'):
+            scope_tokens = (
+                row_tokens
+                | topic_spine.specific_tokens(row.get('chapter_title'))
+                | topic_spine.specific_tokens(row.get('part_title'))
+                | topic_spine.specific_tokens(row.get('book_title'))
+            )
+        if not topic_spine.scope_satisfied(tokens, scope_tokens):
             continue
         score = len(tokens & row_tokens)
         if score > best_score:

@@ -27,7 +27,7 @@ except ImportError:  # pragma: no cover - direct script import path
 # Same three dialects as toc_extractor.SHEET_RE. Without the '<!-- page N -->'
 # comment form the page map stayed empty for whole books and every front matter
 # reader reported 'no front matter' for a file that had 245 pages.
-SHEET_RE = re.compile(r'^[ \t]*(?:##[ \t]+PDF sheet|<!--[ \t]*page)[ \t]+([0-9]{1,6})'
+SHEET_RE = re.compile(r'^[ \t]*(?:##[ \t]+(?:PDF sheet|Page)|<!--[ \t]*page)[ \t]*:?[ \t]*([0-9]{1,6})'
                       r'[ \t]*(?:-->)?[ \t]*$', re.M | re.I)
 # Decimal section numbers ('1.1.', '2.13.') are contents entries too. Requiring a
 # bare integer broke every run on the first subsection line, so an outline that

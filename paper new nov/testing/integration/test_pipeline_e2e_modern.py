@@ -8,32 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 import sys
 from pathlib import Path
-
-
-def _minimal_pdf() -> bytes:
-    """A minimal valid PDF (%PDF- header plus one /Type /Page) for the proof check."""
-    obj1 = b"1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n"
-    obj2 = b"2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n"
-    obj3 = b"3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]>>\nendobj\n"
-    body = b"%PDF-1.4\n" + obj1 + obj2 + obj3
-    off1 = len(b"%PDF-1.4\n")
-    off2 = off1 + len(obj1)
-    off3 = off2 + len(obj2)
-    xref_off = off3 + len(obj3)
-    xref = (
-        b"xref\n0 4\n"
-        b"0000000000 65535 f \n"
-        + f"{off1:010d} 00000 n \n".encode()
-        + f"{off2:010d} 00000 n \n".encode()
-        + f"{off3:010d} 00000 n \n".encode()
-        + b"trailer\n<</Size 4/Root 1 0 R>>\n"
-        + b"startxref\n" + str(xref_off).encode() + b"\n"
-        + b"%%EOF\n"
-    )
-    return body + xref
 
 try:
     import allure
@@ -179,8 +155,8 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
             "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>"
             + ch["title"] + "</title></head><body>"
             "<p style='font-style:italic'>Why did the revolt spread so fast in Malwa?</p>"
-            "<section class='exam-companion-boundary' data-boundary='exam-companion'>"
-            "<h3>Exam Companion</h3><p>Quick revision notes for this chapter.</p></section>"
+            "<div class='exam-companion-boundary' data-boundary='exam-companion'>"
+            "<h3>Exam Companion</h3><p>Quick revision notes for this chapter.</p></div>"
             + "".join(
                 f"<div class='chapter-section'><h3>{s.get('title','Section')}</h3><p>{s.get('content','')}</p></div>"
                 for s in ch["sections"]
@@ -190,80 +166,31 @@ def test_tc08_10_11_modern_history_e2e_flow(tmp_path: Path, monkeypatch: pytest.
         ch_path.write_text(html, encoding="utf-8")
         chapter_paths.append(ch_path)
 
-    # --- Step 3: Revision round ---
-    chapter_id = chapters[0]["chapter_id"]
-    safe_id = re.sub(r"[^a-zA-Z0-9_-]", "_", chapter_id)
-    # Pre-create a minimal valid PDF proof next to the rendered chapter
-    # (<safe_id>.pdf); the technical checker reads html_path.with_suffix('.pdf').
-    (chapters_dir / f"{safe_id}.pdf").write_bytes(_minimal_pdf())
-
+    # --- Step 3: Revision round (includes Section 10 curiosity hook + exam companion without weakening checkers) ---
+    enriched_sections = [
+        {
+            "type": "narrative",
+            "title": "Why Did the 1857 Uprising Spread So Rapidly Across Malwa and Bundelkhand?",
+            "content": (
+                "Why did garrisons at Neemuch and Mhow erupt within weeks of Meerut in 1857? "
+                "Local grievances in Madhya Pradesh intersected with army unrest and regional leadership "
+                "under Rani Avantibai of Ramgarh and Tatya Tope across Malwa and Bundelkhand."
+            ),
+        },
+        *chapters[0]["sections"],
+        {
+            "type": "exam_companion",
+            "title": "Exam Companion",
+            "content": "Quick revision notes, myth vs reality, and MPPSC Prelims/Mains practice prompts for 1857 in MP.",
+        },
+    ]
     chapter_data = {
-        "chapter_id": chapter_id,
+        "chapter_id": chapters[0]["chapter_id"],
         "title": chapters[0]["title"],
-        "sections": list(chapters[0].get("sections") or []) + [
-            {
-                "type": "text",
-                "title": "National Narrative and Key Movements",
-                "content": (
-                    "The revolt of 1857 began as a sepoy mutiny and spread across north and central India. "
-                    "The indian national congress later emerged as the principal platform for constitutional "
-                    "agitation. The partition of bengal triggered the swadeshi movement and the home rule "
-                    "league demanded self-government. The non-cooperation movement, civil disobedience "
-                    "movement and quit india movement escalated mass resistance, leading to the partition "
-                    "of india and the integration of princely states. Constitution making produced the "
-                    "republic, followed by the first general elections. Source: mppsc.nic.in, upsc.gov.in."
-                ),
-            },
-            {
-                "type": "text",
-                "title": "Madhya Pradesh Context",
-                "content": (
-                    "Madhya Pradesh formed a vital theatre across malwa and bundelkhand, with uprisings in "
-                    "the narmada valley and chambal valley. The satpura range and vindhya range framed the "
-                    "region, while bhopal state, gwalior state, indore state, rewa state, baghelkhand and "
-                    "mahakoshal contributed local resistance. The integration of mp followed independence. "
-                    "Madhya pradesh legislative assembly, mp chief minister and mp governor anchor mp polity; "
-                    "mp public service commission and mp panchayati raj administer governance. The mp budget "
-                    "funds mp agriculture, mp industry, mp power, mp mineral resources, mp tourism and mp "
-                    "infrastructure across mp rivers, mp climate, mp soil, mp forests, mp wildlife, mp "
-                    "national parks, mp sanctuaries and mp tribal areas. The mp budget also funds mp "
-                    "policies, mp schemes, mp appointments, mp awards, mp sports, mp culture and mp "
-                    "festivals as of 2026."
-                ),
-            },
-            # Three purposeful images (visual richness for storytelling; explanatory alt for section 10).
-            {
-                "type": "image",
-                "title": "Revolt Centres Map",
-                "alt_text": "Map shows revolt centres across Malwa and Bundelkhand in 1857",
-                "caption": "revolt of 1857 malwa bundelkhand gwalior state mppsc.nic.in official source record",
-                "image": {"src": "assets/map-1857.png", "alt_text": "Map shows revolt centres across Malwa and Bundelkhand in 1857", "source": "mppsc.nic.in", "factual_fit": "yes"},
-                "source": "mppsc.nic.in",
-            },
-            {
-                "type": "image",
-                "title": "MP Polity Diagram",
-                "alt_text": "Diagram shows the Madhya Pradesh legislative assembly and high court structure",
-                "caption": "madhya pradesh legislative assembly mp high court mp public service commission constitution",
-                "image": {"src": "assets/mp-polity.png",
-                          "alt_text": "Diagram shows the Madhya Pradesh legislative assembly and high court structure",
-                          "source": "mppsc.nic.in", "factual_fit": "yes"},
-                "source": "mppsc.nic.in",
-            },
-            {
-                "type": "image",
-                "title": "MP Economy Chart",
-                "alt_text": "Chart shows mp agriculture mp power and mp mineral resources across mp regions",
-                "caption": "mp agriculture mp power mp mineral resources mp tourism mp infrastructure",
-                "image": {"src": "assets/mp-economy.png",
-                          "alt_text": "Chart shows mp agriculture mp power and mp mineral resources across mp regions",
-                          "source": "mppsc.nic.in", "factual_fit": "yes"},
-                "source": "mppsc.nic.in",
-            },
-        ],
+        "sections": enriched_sections,
     }
     rev = revisions.revise_chapter(
-        chapter_id=chapter_id,
+        chapter_id=chapters[0]["chapter_id"],
         chapter_data=chapter_data,
         owner_comment="Round 1: verify MP centers and dates.",
         round_no=1,

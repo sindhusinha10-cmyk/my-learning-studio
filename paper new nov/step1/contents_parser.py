@@ -60,7 +60,7 @@ MAX_AUTHOR_PAGES = 8
 # the third only, so a Page dialect volume produced an empty page map and its
 # printed contents list stayed unread. This splitter accepts all three.
 SHEET_RE = re.compile(
-    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page)[ \t]+([0-9]{1,6})'
+    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page)[ \t]*:?[ \t]*([0-9]{1,6})'
     r'[ \t]*(?:-->)?[ \t]*$', re.M | re.I)
 
 

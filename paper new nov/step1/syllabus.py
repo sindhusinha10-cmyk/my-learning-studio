@@ -25,7 +25,9 @@ SCHEMA = 'step1.syllabus.v1'
 SYLLABUS_DIR = Path(__file__).resolve().parent / 'syllabus'
 SUBJECT_FILES = {'polity': 'polity.json',
                  'modern-history': 'modern-history.json',
-                 'economy': 'economy.json'}
+                 'economy': 'economy.json',
+                 'geography': 'geography.json',
+                 'science': 'science.json'}
 REQUIRED_KEYS = ('schema', 'subject', 'title', 'source', 'status', 'parts')
 DASHES = (chr(8211), chr(8212))
 

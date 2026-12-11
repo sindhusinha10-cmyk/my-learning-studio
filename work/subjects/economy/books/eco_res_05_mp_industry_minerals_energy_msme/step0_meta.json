@@ -1,0 +1,20 @@
+{
+  "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+  "subject": "economy",
+  "title": "Industry, Minerals, MSMEs and Power Sector in Madhya Pradesh",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://ibm.gov.in/writereaddata/files/17325351636744637b2f68f15_Madhya_Pradesh_IMYB_2022.pdf",
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2346758",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1956711",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10400_20261106_19520601.pdf",
+    "https://www.niir.org/industries/madhya-pradesh/",
+    "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2337251",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2043370&reg=48&lang=2",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2222217&reg=3&lang=2",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2243994&reg=48&lang=2"
+  ],
+  "source_sha256": "8cd341f2bce4a20e5b2e3a7e8fb9b3d38cce5d5c2345821cb7a7b43683b8096b",
+  "pages_count": 3,
+  "generated_at": "2026-12-11T14:40:51Z"
+}

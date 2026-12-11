@@ -1,6 +1,6 @@
 {
   "schema_version": "step1.toc.v1",
-  "generated_at": "2026-12-10T11:16:51.030799Z",
+  "generated_at": "2026-12-11T15:26:46Z",
   "books": [
     {
       "book_id": "01564532453a5ff6a28c1171",
@@ -4623,6 +4623,84 @@
       "md_status": "COMPLETED"
     },
     {
+      "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+      "title": "World Current Affairs: BRICS-11 Expansion, India's 2026 BRICS Chairship, Global South Diplomacy and UNESCO Heritage",
+      "md_sha256": "e0e3896dd941f855af66770a414abf2f6aee98e0b622c51a786b325cb9b1a94b",
+      "section_path": {
+        "rows": 3,
+        "observed": 0,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 3,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "fd6cd978b4a1b00b78ef03f19eb674e1c5808f07b2f36eb7c5b9ac29cd3e9ecd",
+      "pages_total": 2,
+      "sheets_mapped": 2,
+      "headings_found": 3,
+      "nodes_located": 3,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 4 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 3 rows; the rest are left null because no printed label was observable",
+        "section paths: 3 rows carry a path; locator observed at a body heading: 0; sheet adopted from an observed heading: 0; still computed from the contents list: 3; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/current_affairs/current/ca_03_world_geopolitics_multilateralism_india_2024_2026/book.md",
+      "relative_path": "work/subjects/current_affairs/current/ca_03_world_geopolitics_multilateralism_india_2024_2026/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "title": "Madhya Pradesh Current Affairs: 55-District Governance, e-District Architecture and Ken-Betwa Interlinking Science",
+      "md_sha256": "ce8ea4a0111c39b9f5c67f25fb186324527a8083d36726f1000d8b53511af7ad",
+      "section_path": {
+        "rows": 7,
+        "observed": 0,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 7,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "110fdfb0df866c50427dc3251013df896974197ed48b2bc689d1eed5bbb129de",
+      "pages_total": 3,
+      "sheets_mapped": 3,
+      "headings_found": 7,
+      "nodes_located": 7,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 2 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 7 rows; the rest are left null because no printed label was observable",
+        "section paths: 7 rows carry a path; locator observed at a body heading: 0; sheet adopted from an observed heading: 0; still computed from the contents list: 7; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/book.md",
+      "relative_path": "work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
       "book_id": "d0c48b8ee8158fe470f77303",
       "title": "POLICY RATE AND GROWTH",
       "md_sha256": "96afc59ec9e68c57454df3175124119cceba55936aabbe7d07c47250b429af6c",
@@ -5232,6 +5310,197 @@
       ],
       "md_rel": "paper new nov\\runtime\\step2\\books\\ebe0a66227161c117a2d8b4d\\book.md",
       "relative_path": "economy/ankit agrawal old static notes part1/17.Planning In India.pdf",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "title": "Union Budget, Direct and Indirect Taxation, Trade and Regulatory Reforms in India (2024 to 2026)",
+      "md_sha256": "77ab267d873333839c75b9a3ef05fdb492a8fff3f587492b855791785b0aa5c9",
+      "section_path": {
+        "rows": 6,
+        "observed": 6,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "1bfa57641dc5f3545c1081903efe07fe45adb07d2e61fd50250a8a40fbc59f20",
+      "pages_total": 3,
+      "sheets_mapped": 3,
+      "headings_found": 6,
+      "nodes_located": 6,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "printed page labels observed: 0 of 6 rows; the rest are left null because no printed label was observable",
+        "section paths: 6 rows carry a path; locator observed at a body heading: 6; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/economy/books/eco_res_01_union_budget_tax_trade_ca_2024_2026/book.md",
+      "relative_path": "work/subjects/economy/books/eco_res_01_union_budget_tax_trade_ca_2024_2026/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "title": "Demography, Census Data, Wages, Four Labour Codes and Social Security in India",
+      "md_sha256": "441575b9101f339f1cbe81d756a97ef1032941d0d55f5c25e01fb12da902ae1b",
+      "section_path": {
+        "rows": 6,
+        "observed": 6,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "f3eeb871683e331da046794d27932cee031c75b6d2609007cabf9f1a8f87d1a6",
+      "pages_total": 3,
+      "sheets_mapped": 3,
+      "headings_found": 6,
+      "nodes_located": 6,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "printed page labels observed: 0 of 6 rows; the rest are left null because no printed label was observable",
+        "section paths: 6 rows carry a path; locator observed at a body heading: 6; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/economy/books/eco_res_02_demography_labour_codes_wages_social_security/book.md",
+      "relative_path": "work/subjects/economy/books/eco_res_02_demography_labour_codes_wages_social_security/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "title": "Minerals, Transport Infrastructure, Capital Markets, Insurance and Pension Regulation in India",
+      "md_sha256": "340588398e14c4d118c6d53458d866078a2f759365da3c8febba95c7682c1867",
+      "section_path": {
+        "rows": 8,
+        "observed": 8,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "a17447e16f8a03ae486c2b41ef3b79c54704af05c099e20b1495800621c43742",
+      "pages_total": 3,
+      "sheets_mapped": 3,
+      "headings_found": 8,
+      "nodes_located": 8,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "printed page labels observed: 0 of 8 rows; the rest are left null because no printed label was observable",
+        "section paths: 8 rows carry a path; locator observed at a body heading: 8; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/economy/books/eco_res_03_infrastructure_minerals_capital_markets/book.md",
+      "relative_path": "work/subjects/economy/books/eco_res_03_infrastructure_minerals_capital_markets/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+      "title": "Agriculture, Irrigation, Procurement and the Tribal Economy of Madhya Pradesh",
+      "md_sha256": "a9bb2ed413fccfafe58cdb12fcff6b2c8d5f95f6d54f9233647b8e9f9d944daf",
+      "section_path": {
+        "rows": 2,
+        "observed": 2,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "c5f62ac7aee7eccf6c99c1c1b72900d54532b653b4b561d4b32806c74485e681",
+      "pages_total": 3,
+      "sheets_mapped": 3,
+      "headings_found": 2,
+      "nodes_located": 2,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "non chapter rows dropped before the TOC: 3 (structural labels, book credits, prose fragments or over long text)",
+        "printed page labels observed: 0 of 2 rows; the rest are left null because no printed label was observable",
+        "section paths: 2 rows carry a path; locator observed at a body heading: 2; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/economy/books/eco_res_04_mp_agriculture_irrigation_tribal_economy/book.md",
+      "relative_path": "work/subjects/economy/books/eco_res_04_mp_agriculture_irrigation_tribal_economy/book.md",
+      "md_status": "COMPLETED"
+    },
+    {
+      "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+      "title": "Industry, Minerals, MSMEs and Power Sector in Madhya Pradesh",
+      "md_sha256": "8cd341f2bce4a20e5b2e3a7e8fb9b3d38cce5d5c2345821cb7a7b43683b8096b",
+      "section_path": {
+        "rows": 5,
+        "observed": 5,
+        "adopted": 0,
+        "elsewhere": 0,
+        "unconfirmed": 0,
+        "ambiguous": 0,
+        "contents": 0,
+        "unlocated": 0,
+        "reranged": 0,
+        "unlegible": 0
+      },
+      "pages_sha256": "fa1f9de05b2322a3b0133398ba59b1e336c8da9c88de5f774d7a5ac054a14c31",
+      "pages_total": 3,
+      "sheets_mapped": 3,
+      "headings_found": 5,
+      "nodes_located": 5,
+      "unparsed_page_count": 0,
+      "toc_origin": "headings",
+      "front_matter_pages": [],
+      "toc_notes": [
+        "printed page labels observed: 0 of 5 rows; the rest are left null because no printed label was observable",
+        "section paths: 5 rows carry a path; locator observed at a body heading: 5; sheet adopted from an observed heading: 0; still computed from the contents list: 0; unlocated: 0; ambiguous headings: 0"
+      ],
+      "edition": null,
+      "edition_year": null,
+      "edition_status": "ABSENT_IN_TEXT",
+      "edition_evidence": "no edition or copyright year on the title or copyright pages",
+      "edition_sheet": null,
+      "blockers": [],
+      "md_rel": "work/subjects/economy/books/eco_res_05_mp_industry_minerals_energy_msme/book.md",
+      "relative_path": "work/subjects/economy/books/eco_res_05_mp_industry_minerals_energy_msme/book.md",
       "md_status": "COMPLETED"
     },
     {
@@ -11596,7 +11865,7 @@
           "printed_label": null
         }
       ],
-      "merged_rows": 2,
+      "merged_rows": 1,
       "source_count": 1
     },
     {
@@ -63357,6 +63626,1308 @@
           "book_id": "fed37443bbb1c948ff4292c6",
           "sheet_start": 14,
           "sheet_end": 23,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-9d56580875b6fa58",
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "title": "Main Proposals of the Current Union Budget",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Main Proposals of the Current Union Budget",
+      "section_path": "Main Proposals of the Current Union Budget",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Main Proposals of the Current Union Budget",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-182d23f00e6007f6",
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "title": "Income Tax and Corporate Tax in India",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Income Tax and Corporate Tax in India",
+      "section_path": "Income Tax and Corporate Tax in India",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Income Tax and Corporate Tax in India",
+        "line": 21,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-4cdda36fd6ef22b5",
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "title": "Customs Duty, Cesses and Other Levies",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Customs Duty, Cesses and Other Levies",
+      "section_path": "Customs Duty, Cesses and Other Levies",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Customs Duty, Cesses and Other Levies",
+        "line": 29,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-5a12fdce498becfe",
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "title": "Tax Reform, the Tax to GDP Ratio and Compliance",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Tax Reform, the Tax to GDP Ratio and Compliance",
+      "section_path": "Tax Reform, the Tax to GDP Ratio and Compliance",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Tax Reform, the Tax to GDP Ratio and Compliance",
+        "line": 38,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-0de0977120159517",
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "title": "India's Trade and External Position in the Current Period",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "India's Trade and External Position in the Current Period",
+      "section_path": "India's Trade and External Position in the Current Period",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## India's Trade and External Position in the Current Period",
+        "line": 55,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-59aa5dd5e30987ee",
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "title": "Recent Changes in Tax, Labour and Banking Rules",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Recent Changes in Tax, Labour and Banking Rules",
+      "section_path": "Recent Changes in Tax, Labour and Banking Rules",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Recent Changes in Tax, Labour and Banking Rules",
+        "line": 63,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-a9448892fcf6778c",
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "title": "Fertility, Mortality and Migration",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Fertility, Mortality and Migration",
+      "section_path": "Fertility, Mortality and Migration",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Fertility, Mortality and Migration",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-928326c1e9d97ae2",
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "title": "Census and Its Limits as a Source of Economic Data",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Census and Its Limits as a Source of Economic Data",
+      "section_path": "Census and Its Limits as a Source of Economic Data",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Census and Its Limits as a Source of Economic Data",
+        "line": 13,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-8ce3032957fb83cd",
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "title": "Wage Determination, Minimum Wages and Living Wage",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Wage Determination, Minimum Wages and Living Wage",
+      "section_path": "Wage Determination, Minimum Wages and Living Wage",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Wage Determination, Minimum Wages and Living Wage",
+        "line": 35,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-09c112720536b761",
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "title": "Trade Unions and the Settlement of Industrial Disputes",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Trade Unions and the Settlement of Industrial Disputes",
+      "section_path": "Trade Unions and the Settlement of Industrial Disputes",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Trade Unions and the Settlement of Industrial Disputes",
+        "line": 43,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-26898353f77823bd",
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "title": "The Labour Codes and Their Provisions",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "The Labour Codes and Their Provisions",
+      "section_path": "The Labour Codes and Their Provisions",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## The Labour Codes and Their Provisions",
+        "line": 59,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-d1b89a2a6b3d502f",
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "title": "Social Security, Pension and Health Cover for Workers",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Social Security, Pension and Health Cover for Workers",
+      "section_path": "Social Security, Pension and Health Cover for Workers",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Social Security, Pension and Health Cover for Workers",
+        "line": 69,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-732514a6d4ad5db8",
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "title": "Distribution of Major Minerals and Mining Activity",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Distribution of Major Minerals and Mining Activity",
+      "section_path": "Distribution of Major Minerals and Mining Activity",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Distribution of Major Minerals and Mining Activity",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-723aed5ff933befc",
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "title": "Mining Regulation, Royalty and Environmental Limits",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Mining Regulation, Royalty and Environmental Limits",
+      "section_path": "Mining Regulation, Royalty and Environmental Limits",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Mining Regulation, Royalty and Environmental Limits",
+        "line": 14,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-32546f0b5a9639cd",
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "title": "Railways: Network, Reform and Freight Traffic",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Railways: Network, Reform and Freight Traffic",
+      "section_path": "Railways: Network, Reform and Freight Traffic",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Railways: Network, Reform and Freight Traffic",
+        "line": 29,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-923be10de6b18f2e",
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "title": "Ports, Shipping and Inland Waterways",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Ports, Shipping and Inland Waterways",
+      "section_path": "Ports, Shipping and Inland Waterways",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Ports, Shipping and Inland Waterways",
+        "line": 37,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-9ec303a836342922",
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "title": "Civil Aviation and Air Connectivity",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Civil Aviation and Air Connectivity",
+      "section_path": "Civil Aviation and Air Connectivity",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Civil Aviation and Air Connectivity",
+        "line": 45,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-e71ca621da766578",
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "title": "Primary and Secondary Markets, Exchanges and Indices",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Primary and Secondary Markets, Exchanges and Indices",
+      "section_path": "Primary and Secondary Markets, Exchanges and Indices",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Primary and Secondary Markets, Exchanges and Indices",
+        "line": 63,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-0ac08a0e808e596a",
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "title": "Securities Regulation and Investor Protection",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Securities Regulation and Investor Protection",
+      "section_path": "Securities Regulation and Investor Protection",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Securities Regulation and Investor Protection",
+        "line": 70,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-3dd740d6b72ba06d",
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "title": "Insurance and Pension Regulation",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Insurance and Pension Regulation",
+      "section_path": "Insurance and Pension Regulation",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Insurance and Pension Regulation",
+        "line": 79,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-1e7e37e64f456356",
+      "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+      "title": "Major Food and Cash Crops and Their Regions",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Major Food and Cash Crops and Their Regions",
+      "section_path": "Major Food and Cash Crops and Their Regions",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Major Food and Cash Crops and Their Regions",
+        "line": 13,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-ae14bfa4ea5baa0d",
+      "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+      "title": "Irrigation Potential Created, Command Area Development and Groundwater",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Irrigation Potential Created, Command Area Development and Groundwater",
+      "section_path": "Irrigation Potential Created, Command Area Development and Groundwater",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Irrigation Potential Created, Command Area Development and Groundwater",
+        "line": 28,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "sheet_start": 2,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-e68a719ea492f0ad",
+      "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+      "title": "Location of Mineral Deposits in the State",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Location of Mineral Deposits in the State",
+      "section_path": "Location of Mineral Deposits in the State",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Location of Mineral Deposits in the State",
+        "line": 5,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-d4877493de22703d",
+      "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+      "title": "Mining, Quarrying and Their Environmental Limits",
+      "level": 2,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Mining, Quarrying and Their Environmental Limits",
+      "section_path": "Mining, Quarrying and Their Environmental Limits",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Mining, Quarrying and Their Environmental Limits",
+        "line": 18,
+        "sheet": 1,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-b9b40b1a56a0fd09",
+      "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+      "title": "Industrial Regions, Centres, Parks and Investment Zones",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Industrial Regions, Centres, Parks and Investment Zones",
+      "section_path": "Industrial Regions, Centres, Parks and Investment Zones",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Industrial Regions, Centres, Parks and Investment Zones",
+        "line": 31,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-54e09fac3a4a5ccd",
+      "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+      "title": "Small and Medium Enterprise Promotion and Self-Employment",
+      "level": 2,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Small and Medium Enterprise Promotion and Self-Employment",
+      "section_path": "Small and Medium Enterprise Promotion and Self-Employment",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Small and Medium Enterprise Promotion and Self-Employment",
+        "line": 46,
+        "sheet": 2,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-aa09a961c3a7d854",
+      "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+      "title": "Power Generation, Transmission and the Performance of Distribution Companies",
+      "level": 2,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "observed_body_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Power Generation, Transmission and the Performance of Distribution Companies",
+      "section_path": "Power Generation, Transmission and the Performance of Distribution Companies",
+      "locator_evidence": {
+        "kind": "observed_body_heading",
+        "heading_text": "## Power Generation, Transmission and the Performance of Distribution Companies",
+        "line": 62,
+        "sheet": 3,
+        "matched_by": "title",
+        "previous_sheet": null
+      },
+      "sources": [
+        {
+          "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-2a99daf0ff598601",
+      "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+      "title": "1.1 Historical Context and Exact Macroeconomic Values",
+      "level": 3,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "1.1 Historical Context and Exact Macroeconomic Values",
+      "section_path": "1.1 Historical Context and Exact Macroeconomic Values",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 1
+      },
+      "sources": [
+        {
+          "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-cf7257d81bae6333",
+      "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+      "title": "1.2 Decision-Making Trade-Offs, Overlooked Realities and Strategic Research Conclusions",
+      "level": 3,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "1.2 Decision-Making Trade-Offs, Overlooked Realities and Strategic Research Conclusions",
+      "section_path": "1.2 Decision-Making Trade-Offs, Overlooked Realities and Strategic Research Conclusions",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 1
+      },
+      "sources": [
+        {
+          "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-f2dd7d62a53c16aa",
+      "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+      "title": "2.1 Constitutional Core Concepts and Multi-Alignment Strategy",
+      "level": 3,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "2.1 Constitutional Core Concepts and Multi-Alignment Strategy",
+      "section_path": "2.1 Constitutional Core Concepts and Multi-Alignment Strategy",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 2
+      },
+      "sources": [
+        {
+          "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-bce80f3f72b7ab02",
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "level": 1,
+      "sheet_start": 1,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "",
+      "chapter_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "section_path": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 1
+      },
+      "sources": [
+        {
+          "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+          "sheet_start": 1,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-1e01f0f33fd4b925",
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "title": "1.1 Historical Context and Exact Quantitative Evolution",
+      "level": 3,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "chapter_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "section_path": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering > 1.1 Historical Context and Exact Quantitative Evolution",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 1
+      },
+      "sources": [
+        {
+          "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-1fd1bbaa9f634965",
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "title": "1.2 Decision-Making Trade-Offs and Often-Overlooked Realities",
+      "level": 3,
+      "sheet_start": 1,
+      "sheet_end": 1,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "chapter_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "section_path": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering > 1.2 Decision-Making Trade-Offs and Often-Overlooked Realities",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 1
+      },
+      "sources": [
+        {
+          "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+          "sheet_start": 1,
+          "sheet_end": 1,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-444c6b098e2e5f4e",
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "title": "1.3 Research and Committee Conclusions, Multi-Dimensional Impacts, and Core Concepts",
+      "level": 3,
+      "sheet_start": 2,
+      "sheet_end": 2,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "chapter_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "section_path": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering > 1.3 Research and Committee Conclusions, Multi-Dimensional Impacts, and Core Concepts",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 2
+      },
+      "sources": [
+        {
+          "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+          "sheet_start": 2,
+          "sheet_end": 2,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-5f3e157cf75efaf5",
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "title": "2.1 Context, Exact Engineering Values, and Hydrological Mechanism",
+      "level": 3,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "chapter_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "section_path": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering > 2.1 Context, Exact Engineering Values, and Hydrological Mechanism",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 3
+      },
+      "sources": [
+        {
+          "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-6d8dfbcdeb413a8e",
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "title": "2.2 Decision-Making Trade-Offs, Overlooked Bottlenecks, and Research/Committee Conclusions",
+      "level": 3,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "chapter_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "section_path": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering > 2.2 Decision-Making Trade-Offs, Overlooked Bottlenecks, and Research/Committee Conclusions",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 3
+      },
+      "sources": [
+        {
+          "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+          "sheet_start": 3,
+          "sheet_end": 3,
+          "printed_label": null
+        }
+      ],
+      "merged_rows": 1,
+      "source_count": 1
+    },
+    {
+      "id": "toc-da1fd8b4d8da418c",
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "title": "2.3 Multi-Dimensional, Strategic, and Geopolitical Impacts plus Core Concepts",
+      "level": 3,
+      "sheet_start": 3,
+      "sheet_end": 3,
+      "printed_label": null,
+      "source": "heading",
+      "source_comment": null,
+      "status": "COVERED",
+      "location_method": "markdown_heading",
+      "location_score": null,
+      "whole_book": false,
+      "part_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "chapter_title": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering",
+      "section_path": "Madhya Pradesh Current Affairs: 55-District Governance and Ken-Betwa Interlinking Engineering > 2.3 Multi-Dimensional, Strategic, and Geopolitical Impacts plus Core Concepts",
+      "locator_evidence": {
+        "kind": "markdown_heading",
+        "printed_label": null,
+        "sheet": 3
+      },
+      "sources": [
+        {
+          "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+          "sheet_start": 3,
+          "sheet_end": 3,
           "printed_label": null
         }
       ],
@@ -135321,6 +136892,206 @@
         "toc-e04eefdf060e1d5f"
       ],
       "char_count": 0
+    },
+    {
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-9d56580875b6fa58"
+      ],
+      "char_count": 2648
+    },
+    {
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-182d23f00e6007f6",
+        "toc-4cdda36fd6ef22b5",
+        "toc-5a12fdce498becfe"
+      ],
+      "char_count": 5574
+    },
+    {
+      "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+      "sheet": 3,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-0de0977120159517",
+        "toc-59aa5dd5e30987ee"
+      ],
+      "char_count": 5452
+    },
+    {
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-a9448892fcf6778c",
+        "toc-928326c1e9d97ae2"
+      ],
+      "char_count": 5529
+    },
+    {
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-8ce3032957fb83cd",
+        "toc-09c112720536b761"
+      ],
+      "char_count": 5014
+    },
+    {
+      "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+      "sheet": 3,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-26898353f77823bd",
+        "toc-d1b89a2a6b3d502f"
+      ],
+      "char_count": 5130
+    },
+    {
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-732514a6d4ad5db8",
+        "toc-723aed5ff933befc"
+      ],
+      "char_count": 5197
+    },
+    {
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-32546f0b5a9639cd",
+        "toc-923be10de6b18f2e",
+        "toc-9ec303a836342922"
+      ],
+      "char_count": 6981
+    },
+    {
+      "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+      "sheet": 3,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-e71ca621da766578",
+        "toc-0ac08a0e808e596a",
+        "toc-3dd740d6b72ba06d"
+      ],
+      "char_count": 6628
+    },
+    {
+      "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-1e7e37e64f456356"
+      ],
+      "char_count": 5127
+    },
+    {
+      "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-ae14bfa4ea5baa0d"
+      ],
+      "char_count": 6026
+    },
+    {
+      "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+      "sheet": 3,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-ae14bfa4ea5baa0d"
+      ],
+      "char_count": 4268
+    },
+    {
+      "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-e68a719ea492f0ad",
+        "toc-d4877493de22703d"
+      ],
+      "char_count": 5295
+    },
+    {
+      "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-b9b40b1a56a0fd09",
+        "toc-54e09fac3a4a5ccd"
+      ],
+      "char_count": 6292
+    },
+    {
+      "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+      "sheet": 3,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-aa09a961c3a7d854"
+      ],
+      "char_count": 5053
+    },
+    {
+      "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-2a99daf0ff598601",
+        "toc-cf7257d81bae6333"
+      ],
+      "char_count": 3076
+    },
+    {
+      "book_id": "ca_03_world_geopolitics_multilateralism_india_2024_2026",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-f2dd7d62a53c16aa"
+      ],
+      "char_count": 2531
+    },
+    {
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "sheet": 1,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-bce80f3f72b7ab02",
+        "toc-1e01f0f33fd4b925",
+        "toc-1fd1bbaa9f634965"
+      ],
+      "char_count": 3889
+    },
+    {
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "sheet": 2,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-bce80f3f72b7ab02",
+        "toc-444c6b098e2e5f4e"
+      ],
+      "char_count": 1722
+    },
+    {
+      "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+      "sheet": 3,
+      "printed_label": null,
+      "heading_ids": [
+        "toc-bce80f3f72b7ab02",
+        "toc-5f3e157cf75efaf5",
+        "toc-6d8dfbcdeb413a8e",
+        "toc-da1fd8b4d8da418c"
+      ],
+      "char_count": 6015
     }
   ],
   "gaps": [
@@ -135950,10 +137721,10 @@
   ],
   "refused": [],
   "dedupe": {
-    "input_rows": 1626,
-    "output_rows": 1625,
-    "merged_rows": 1,
-    "groups": 1
+    "input_rows": 1662,
+    "output_rows": 1662,
+    "merged_rows": 0,
+    "groups": 0
   },
-  "evidence_sha256": "75629927ecb24a213321642d1cd2589c8becc64aa121f7f83964dadc4aa8b4be"
+  "evidence_sha256": "78c78a44f4d7b236394f9db06cebbe71fce1017f412d5dd506538f2698fb5200"
 }

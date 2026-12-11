@@ -92,3 +92,42 @@
 ## Owner Gates
 - `Step 1 accept_toc`: `PENDING`
 - `Step 5 sign-off`: `PENDING`
+
+
+---
+
+### [2026-12-11T14:30:00Z] Incremental Step 0 Amend, Step 1 Validation & Cross-Subject Audit
+- **Incremental Step 0 + Step 1 Amend:**
+  - Patched `paper new nov/step1/contents_parser.py`, `section_path.py`, `front_matter.py`, and `heading_recovery.py` to support `<!-- page: N -->` markers with optional colons.
+  - Patched `paper new nov/step1/link_audit.py` (`_find_book_md`) to resolve `book.md` across `runtime/step2/books/`, `work/subjects/*/books/`, and `work/subjects/current_affairs/current/`.
+  - Patched `paper new nov/step0/book_index_loader.py` (`_discover_work_subjects_books`, `amend_subject_books`) to handle list-shaped `pages.json`, scan `current_affairs/current/`, repair missing `pages.json`, and diff by `(md_sha256, pages_done, md_path)` so unchanged books are skipped.
+  - Added `tools/amend_step0_and_step1.py` and wired `POST /api/step0/amend-subject` in `paper new nov/step0/server.py` (preserves off-host TOC entries, extracts only new/modified books, rebuilds `skeleton.json`, `story.json`, `coverage.json`, `coverage.md`, and `latest_step1_validation.json` without auto-accepting Owner gates).
+  - Patched `paper new nov/step1/story_coverage.py` so subjects without a registered syllabus (`current_affairs`) still emit a stamped `coverage.json` and `coverage.md` for `artifact_freshness`.
+- **Verified Subject Results (`amend_step0_and_step1.py`):**
+  - `modern-history`: `11` new research books added + `26` preserved = `37` books; `123/128` (`96.1%`, `5` PARTIAL, `0` GAP); `17/17` validation PASS; `is_accepted_toc: false`.
+  - `polity`: `5` new research books added + `40` preserved = `45` books; `109/112` (`97.3%`, `3` PARTIAL, `0` GAP); `17/17` validation PASS; `is_accepted_toc: false`.
+  - `economy`: `136` preserved books (`0` local `.md` additions yet); `97/127` (`76.4%`, `20` PARTIAL, `10` MP-specific GAPs); `17/17` validation PASS; `is_accepted_toc: false`.
+  - `current_affairs`: `6` books (`ca_01`..`ca_06`), `22` TOC rows (`0` ambiguous, `0` unconfirmed, `0` unlegible); `17/17` validation PASS; `is_accepted_toc: false`.
+- **Tests & Hygiene:**
+  - `test_step0_amend_and_step1.py`: `2/2` PASS; `test_step1_toc_quality_guards.py`: `12/12` PASS; `tools/nodash.py` exit `0`.
+
+
+---
+
+### [2026-12-11T14:45:00Z] Universal Subject Notifications, Spec-Kit/GSD Docs, Economy Research Books & Full Local Verification (Staged Locally)
+- **Non-Blocking Subject Missing-Content Notifications & Copy-Paste Prompt (`gap_notifications.py`):**
+  - Added `paper new nov/step1/gap_notifications.py` (works for `technical`, `exam_psc`, and `general` non-technical subjects; never blocks a subject).
+  - Wired into `story_coverage.py`, `tools/amend_step0_and_step1.py`, `server.py` (`GET /api/step1/gap-notification` and attached to `GET /api/step1/state`), and `Step1View.jsx` (Subject Note card with Copy AI research prompt, View/Hide prompt, Try internet research, plus Amend subject (Step 0 + 1) toolbar button).
+- **Book-Title Scope Inheritance Fix (`coverage_map.py` + `story_coverage.py`):**
+  - Fixed `coverage_map._natural_row` to inherit `book_title`, `chapter_title`, and `part_title` for `scope_satisfied` checks only (never inflating scoring tokens), fixing false GAP refusals on scoped research books.
+- **5 Sourced Economy Research Books (`work/subjects/economy/books/eco_res_01`..`eco_res_05`, 15 files):**
+  - Created with verified 2024-2026 sources (Union Budget, Economic Survey, RBI, Labour Codes, SEBI/IRDAI/PFRDA, MP Agriculture/Irrigation/Tribal MFP, MP Industry/Minerals/MSME/Power).
+- **Spec-Kit + GSD & Test Suites:**
+  - Created `specs/001-universal-book-pipeline/{spec.md,plan.md,tasks.md}`.
+  - Added `paper new nov/testing/integration/test_e2e_step0_to_step4_local.py` (`4/4` PASS) and updated `paper new nov/testing/run_all_suites.py` with stdlib fallback (`23/23` unit PASS + `4/4` local E2E PASS = `27` PASS, `0` FAIL).
+- **Verified Cross-Subject Step 1 Results (All Local, Zero Drive Uploads):**
+  - `economy`: `141` books (`5` new + `136` preserved), **`97.6%`** (`124/127`, `3` PARTIAL, `0` GAP), `17/17` PASS, `is_accepted_toc: false`.
+  - `modern-history`: `37` books (`11` new + `26` preserved), **`96.1%`** (`123/128`, `5` PARTIAL, `0` GAP), `17/17` PASS, `is_accepted_toc: false`.
+  - `polity`: `45` books (`5` new + `40` preserved), **`97.3%`** (`109/112`, `3` PARTIAL, `0` GAP), `17/17` PASS, `is_accepted_toc: false`.
+  - `current_affairs`: `6` books, `22` TOC rows (`0` ambiguous/unconfirmed/unlegible), `17/17` PASS, `is_accepted_toc: false`.
+  - `tools/nodash.py` exit `0` across all 28 checked files.

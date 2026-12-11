@@ -138,6 +138,20 @@
         "State Council of Ministers",
         "State Cabinet",
         "Advocate General of the State"
+      ],
+      "id": "topic-state-executive",
+      "aliases": [
+        "Governor",
+        "Chief Minister",
+        "State Council of Ministers",
+        "State Cabinet",
+        "Advocate General of the State",
+        "Advocate General of State"
+      ],
+      "keywords": [
+        "governor",
+        "chief minister",
+        "council of ministers"
       ]
     },
     {

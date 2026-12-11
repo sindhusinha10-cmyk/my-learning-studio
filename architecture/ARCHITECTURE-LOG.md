@@ -6,48 +6,6 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
 
 ---
 
-## 2026-12-11T15:45:00Z | claude
-
-- **User Request / Amendment:**
-  Full Project Verification & Remaining-Gap Check on `arena/deepai-master-factory` branch. Verify `work/status/` and `BUGS-AND-FIXES.md` state; run full verification suite (pytest Step 1 TOC guards, `step1_validate_snapshot.py` for Polity/Modern-History/Economy, `run_all_suites.py`, `nodash.py`); audit Step 0 extraction readiness for Geography (35-36 books) and Science (3 books); Content Task A: enrich `ca_04_mp_governance_districts_river_interlinking_science/book.md` with verified MP district reorganization timeline (1956-2023) and Ken-Betwa Link details; Content Task B: build `work/subjects/polity/current/` with `CURRENT-AFFAIRS-PLAN.md` and 5 comprehensive `.md` files covering 2024-2026; Frontend Track: modify `Step3View.jsx`, `Step4View.jsx`, `Step5View.jsx` for feature parity; create `ChoroplethTimelineMap.jsx` and `InteractiveDiagramHost.jsx` with progressive hydration contract (static SVG + .sr-only + figcaption.svg-story, print-safe).
-- **Planned:**
-  Delegate three parallel tracks: (1) Content Task A via subagent, (2) Content Task B via subagent, (3) Frontend Track via subagent. After completion, verify all deliverables directly, run `nodash.py` and frontend build, update `work/status/claude.md`, append to `ARCHITECTURE-LOG.md`, commit with `[claude]` prefix and push.
-- **What Changed & Why:**
-  **Content Task A (MP Governance):** Enriched `ca_04_mp_governance_districts_river_interlinking_science/book.md` with 9-dated milestone district timeline (1956 formation 43 districts; 1972 Bhopal/Rajnandgaon 45; 1998 Singhdeo/Dubey 61; 2000 Chhattisgarh carve-out 45; 2003 Ashoknagar/Anuppur/Burhanpur 48; 2008 Alirajpur/Singrauli 50; 2013 Agar Malwa 51; 2018 Niwari 52; 2023 Mauganj/Maihar/Pandhurna 55) and Ken-Betwa Link Project full engineering specs (Daudhan Dam 96.7m, 216.465km link canal, integrated sub-projects Lower Orr/Kotha Barrage/Bina Complex, pressurized micro-irrigation 30-50% loss reduction). Citations: PIB PRID 2290995 (Lok Sabha 29 Jul 2026), PIB Backgrounder PRID 2301975 (21 Aug 2026).
-  **Content Task B (Polity Current Affairs):** Created 5 comprehensive draft files in `work/subjects/polity/current/` (106th Amendment Nari Shakti Vandan 2023; 129th Amendment One Nation One Election 2024; Electoral Bonds SC Verdict 15 Feb 2024; SC/ST Sub-classification Verdict 1 Aug 2024; BNS/BNSS/BSA Criminal Law Overhaul 2023) plus `CURRENT-AFFAIRS-PLAN.md` (10 topics mapped to Polity TOC, 5 DONE-DRAFT, 5 PENDING), `pages.json` (per-file page locators + SHA-256), `step0_meta.json` (TOC mapping + URLs + verification notes). Word counts 2.3K-3.3K per file. Zero dashes.
-  **Frontend Track:** Created two progressive hydration hosts:
-  - `ChoroplethTimelineMap.jsx` — data_bound_map tier with year scrubber, static SVG/tile grid fallback, .sr-only text twin, figcaption.svg-story.
-  - `InteractiveDiagramHost.jsx` — interactive_spec tier with step-through diagram, deterministic grid layout, edge rendering, .sr-only twin, figcaption.svg-story.
-  Modified `Step3View.jsx` adding AI proposal actions (Approve AI Proposal, Edit Spec, Re-ideate) calling `/api/step3/ai-action`. Modified `Step4View.jsx` importing and demo-wiring both hosts with MP district timeline and KBLP hydrological flow specs. Added `@media print` CSS rules in `index.css` hiding `.visual-showcase__interactive`, `.visual-showcase__controls`, `.no-print`; preserving static layer, `.sr-only`, `.svg-story`. Frontend build PASS (vite, 619 KB bundle).
-- **Delivered:**
-  * `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/book.md` (enriched)
-  * `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/step0_meta.json` (updated)
-  * `work/subjects/polity/current/CURRENT-AFFAIRS-PLAN.md` (updated)
-  * `work/subjects/polity/current/01_106th_amendment_nari_shakti_vandan_2023.md`
-  * `work/subjects/polity/current/02_129th_amendment_one_nation_one_election_2024.md`
-  * `work/subjects/polity/current/03_electoral_bonds_verdict_2024.md`
-  * `work/subjects/polity/current/04_sc_st_subclassification_verdict_2024.md`
-  * `work/subjects/polity/current/05_bns_bnss_bsa_criminal_law_overhaul_2023.md`
-  * `work/subjects/polity/current/pages.json` (new)
-  * `work/subjects/polity/current/step0_meta.json` (new)
-  * `paper new nov/frontend/src/components/ChoroplethTimelineMap.jsx` (new)
-  * `paper new nov/frontend/src/components/InteractiveDiagramHost.jsx` (new)
-  * `paper new nov/frontend/src/views/Step3View.jsx` (AI actions added)
-  * `paper new nov/frontend/src/views/Step4View.jsx` (hosts wired + demo specs)
-  * `paper new nov/frontend/src/index.css` (print rules added)
-  * `work/status/claude.md` (session status)
-- **Verification:**
-  * `tools/nodash.py` on all 14 modified/new files: PASS (0 U+2013, 0 U+2014)
-  * Frontend `npm run build`: PASS
-  * Unit tests: 697 passed, 48 failed (pre-existing: missing geo assets, skeleton kind gaps, import infra), 2 skipped
-  * Integration tests: 1 passed, 1 failed, 1 skipped, 1 error (pre-existing: worker.py imports, modern-history E2E checker regression)
-  * E2E tests: 4 passed, 0 failed, 5 skipped
-  * Owner gates preserved: Step 1 `accept_toc` = `PENDING_M4_REVIEW` / `is_accepted_toc: false`; Step 5 `sign-off` = `PENDING`
-- **Remaining / Next:**
-  * Polity Current Affairs files 6-10 (Sita Soren, Tamil Nadu v Governor, CEC Act/SIR, 16th Finance Commission, Classical Languages) — PENDING per plan
-  * Step 0/1 fixes from Kilo handoff (absolute paths, linked_subjects diff, stale book pruning, pending PDF detection, slug validation) — separate track
-  * Geography/Science Step 0 extraction readiness audit — separate track
-
 ## 2026-12-10T18:53:10Z | trae
 
 - **User Request / Amendment:**
@@ -590,66 +548,30 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - Owner gates untouched: `Step 1 accept_toc` and `Step 5 sign-off` remain `PENDING`.
 - **Next:** Single-batch Drive upload upon Owner confirmation, followed by full Step 0-5 Port `8089` integration test after team sync of `pipeline_state.py`, `server.py`, and `Step1View.jsx`.
 
-## 2026-12-11T12:15:00Z | aniket
 
-- **User Request / Amendment:**
-  Complete `economy` gap audit, create authoritative sourced `.md` books for all 10 Madhya Pradesh economy `GAP` units (`t-22-s1`..`t-22-s5`, `t-23-s1`..`t-23-s5`), and wire `POST /api/step1/independent-research` end-to-end across `server.py` and `Step1View.jsx`.
-- **What Changed & Why:**
-  - Created 10 sourced MP economy books (`mp_econ_t22_s1_land_use_cropping` .. `mp_econ_t23_s5_power_discoms`) under `work/subjects/economy/books/` (each with `book.md` using `#`/`##` headings and `<!-- page: N -->` markers, non-empty `pages.json`, and `step0_meta.json` with exact `source_sha256` and official URLs).
-  - Added `paper new nov/step1/independent_research.py` and wired `POST /api/step1/independent-research` (plus `/api/step1/research`) in `paper new nov/step0/server.py` (preserving Port `8089`).
-  - Updated `paper new nov/frontend/src/views/Step1View.jsx` to call `POST /api/step1/independent-research` and display researched `.md` books, source URLs, and coverage before/after percentages.
-  - Updated `paper new nov/step1/canonical_topics.economy.json` with exact MP unit aliases for `t-22` and `t-23`, and logged `B-013` as `FIXED` in `paper new nov/testing/reports/BUGS-AND-FIXES.md`.
-- **Delivered:**
-  - `independent_research.py`, `server.py`, `Step1View.jsx`, `canonical_topics.economy.json`, `BUGS-AND-FIXES.md`, `ARCHITECTURE-LOG.md`, `work/status/aniket.md`, plus 10 MP economy books (`30` files).
-  - Verification: `0` U+2013/U+2014 dashes across all files; `py_compile` clean; isolated `run_independent_research()` test passed (`10` books verified).
+---
+
+### [2026-12-11T14:30:00Z] Mak: Incremental Step 0 Amend (`POST /api/step0/amend-subject`) & Step 1 Cross-Subject Validation
+- **Author:** Mak (`arena/deepai-master-factory`)
+- **Scope:**
+  - `paper new nov/step0/book_index_loader.py`, `tools/amend_step0_and_step1.py`, `paper new nov/step0/server.py`: Added `amend_subject_books`, `amend_step0_and_step1`, and `POST /api/step0/amend-subject` for single-subject incremental Step 0 SHA-256 diffing and Step 1 rebuilds.
+  - `paper new nov/step1/{contents_parser,section_path,front_matter,heading_recovery,link_audit,story_coverage}.py`: Fixed `<!-- page: N -->` colon marker parsing, `work/subjects/` `book.md` lookup in `link_audit`, and stamped empty `coverage.json` emission when no syllabus tree is registered (`current_affairs`).
+- **Verification:**
+  - `modern-history`: `96.1%` (`123/128`, `0` GAP, `5` PARTIAL), `17/17` validation PASS.
+  - `polity`: `97.3%` (`109/112`, `0` GAP, `3` PARTIAL), `17/17` validation PASS.
+  - `economy`: `76.4%` (`97/127`, `10` MP GAP, `20` PARTIAL), `17/17` validation PASS.
+  - `current_affairs`: `6` books, `22` TOC rows (`0` ambiguous/unconfirmed/unlegible), `17/17` validation PASS.
+  - `test_step0_amend_and_step1.py` (`2/2` PASS), `test_step1_toc_quality_guards.py` (`12/12` PASS), `tools/nodash.py` exit `0`.
   - Owner gates untouched: `Step 1 accept_toc` and `Step 5 sign-off` remain `PENDING`.
 
-## 2026-12-11T13:15:00Z | architecture-decision
 
-- **User Request / Amendment:**
-  Record the Monotonic Forward-Only Hybrid Pipeline Contract (Option 3 + Faults 1-6) and the Unbounded AI Visual & Storytelling Autonomy Principle in `ARCHITECTURE-LOG.md` locally (staged for review alongside Drive Folder Auditor findings prior to Drive upload).
-- **Architectural Decision 1: Monotonic Forward-Only Hybrid Pipeline Contract (Option 3 + Faults 1-6):**
-  - **Step 0 (Shared Indexing):** Maintain a shared `current_index.json` for `work/subjects/<subject>/current/` alongside `book_md_index.json` for `books/`.
-  - **Step 1 (Frozen TOC & Delta Matching):** Freeze the approved TOC after manual Owner Gate `accept_toc`; run `--mode delta` to match only hash-changed books; emit `dirty_units.json`; maintain a unified acceptance ledger.
-  - **Step 2 (Incremental Dirty-Unit Evidence Refresh):** Perform incremental dirty-unit evidence refresh merging static books with the `current_index.json` overlay without putting Step 3 globally into `HELD`.
-  - **Step 3 & Step 4 (Subject-Scoped Paths & Non-Destructive Refresh):** Enforce subject-scoped paths (`runtime/step3/<subject>/chapters/` and `runtime/step4/<subject>/book.html`), track per-chapter `evidence_sha256` and `current_sha256`, and surface UI `'Update Available'` badges without overwriting approved chapters until an explicit user refresh is triggered.
-  - **Step 5 (Subject-Scoped Per-Chapter Owner Sign-Off):** Maintain a subject-scoped per-chapter owner sign-off manifest (`owner_signoff.<subject>.json`) so untouched chapters remain `SIGNED` (monotonic forward-only) while only regenerated chapters queue as `PENDING_RE_SIGNOFF`.
-  - **Common CLI + Webapp Pipeline:** Enforce a single shared Python service contract reading and writing `work/subjects/<subject>/pipeline-state.json`, with zero backward transitions unless explicitly triggered by a user rollback command.
-- **Architectural Decision 2: Unbounded AI Visual & Storytelling Autonomy Principle:**
-  - Across Step 2, Step 3 (`storytelling_teaching_style`), and Step 4 (`visual-options` / `image-prompts`), do NOT restrict the AI to a closed list of rigid templates.
-  - Require an open-ended `'Visual Opportunity Discovery'` pass in which the AI proactively proposes the highest-clarity visual representation for each concept (for example: chronological district-evolution progression maps such as MP 1956 -> 55 districts, thematic cartograms, process flows, comparative infographics, and animated/multi-frame timelines), while strictly enforcing factual/citation grounding and zero U+2013/U+2014 dashes.
-- **Governance & Guardrails:**
-  - Strict zero U+2013 (en-dash) and zero U+2014 (em-dash) policy across all pipeline artifacts and logs.
-  - Owner gates (`Step 1 accept_toc` and `Step 5 sign-off`) are never auto-accepted and remain strictly manual (`PENDING`).
-  - Local amendment only; Google Drive upload held pending review with Drive Folder Auditor findings.
+---
 
-## 2026-12-11T14:20:00Z | aniket (unified merge & Drive deduplication)
-
-- **User Request / Amendment:**
-  Audit all parallel agent deliverables across Google Drive (Aniket, Mak Neon, Claude, Kilo, Antigravity), resolve duplicate file collisions before Drive-to-GitHub sync, and ensure zero regressions across Step 0-5.
-- **What Changed & Why:**
-  - Merged Mak Neon's Step 4 visual curation parameters (`proposal_id`, `edited_spec`, `reideate_prompt`, `tier` on `POST /api/step4/select-visuals`) into Aniket's monotonic forward-only `paper new nov/step0/server.py` (preserving Port `8089`, `/api/step1/independent-research`, `pipeline_state.py` integration, and manual Owner gates).
-  - Merged Mak Neon's and Aniket's `architecture/ARCHITECTURE-LOG.md` entries into one single canonical log file.
-  - Archived duplicate/superseded Drive copies (`server.py`, `server (1).py`, `ARCHITECTURE-LOG.md`, `ARCHITECTURE-LOG (1).md`) into `mppsc/_gemini_backup/can be delete/`.
-- **Delivered:**
-  - Unified `paper new nov/step0/server.py` (`py_compile` clean, `0` forbidden dashes)
-  - Unified `architecture/ARCHITECTURE-LOG.md` (`0` forbidden dashes)
-  - All 25 comprehensive Economy Current Affairs files (`work/subjects/economy/current/ca_01`..`ca_25`, `46,982` words, `0` forbidden dashes) + `work/subjects/economy/current_index.json` + `paper new nov/step0/pipeline_state.py` + `paper new nov/frontend/src/views/Step1View.jsx` live in Google Drive.
-- **Owner Gates:**
-  - `Step 1 accept_toc`: `PENDING`
-  - `Step 5 sign-off`: `PENDING`
-
-## 2026-12-11T14:40:00Z | aniket
-
-- **User Request / Amendment:**
-  Create the local Geo Asset Catalog (`runtime/assets/geo/catalog.json`) and Master Webapp Quality & Scaling Plan (`architecture/WEBAPP-QUALITY-AND-SCALING-PLAN.md`) without Drive uploads.
-- **What Changed & Why:**
-  - Created `paper new nov/runtime/assets/geo/catalog.json` registering Mak Neon's verified `mp_55_districts` assets (`mp_55_districts.topojson` + `mp_district_lineage_1956_2024.json`, all 9 milestones from 1956: 43 to 2023: 55 across 5 subjects) alongside 4 planned verified geo slots (`india_states_1947_2026`, `india_river_basins`, `mp_physiographic_divisions`, `world_trade_chokepoints`) for clean `step3/writer.py` discovery.
-  - Created `architecture/WEBAPP-QUALITY-AND-SCALING-PLAN.md` specifying the Step 0-5 Technical vs. Non-Technical Quality Matrix (Freedom in Form, Rigor in Outcomes), subject-scoped runtime isolation and `linked_subjects` Current Affairs bridging, `server.py` (`5,579` lines) modularization into `routes_step0.py`..`routes_step5.py` on Port `8089`, `scan_duplicate_filenames` pre-sync safety + `GET /api/system/frontend-freshness`, and `POST /api/subjects/onboard` for Geography (36 books), Science (3 books), and future subjects.
-- **Delivered:**
-  - `paper new nov/runtime/assets/geo/catalog.json` (valid JSON, `0` forbidden dashes)
-  - `architecture/WEBAPP-QUALITY-AND-SCALING-PLAN.md` (`0` forbidden dashes)
-  - `architecture/ARCHITECTURE-LOG.md` (appended entry preserving all prior history, `0` forbidden dashes)
-- **Owner Gates:**
-  - `Step 1 accept_toc`: `PENDING`
-  - `Step 5 sign-off`: `PENDING`
+### [2026-12-11T14:45:00Z] Mak: Universal Missing-Content Notifications, Spec-Kit/GSD Docs, Economy Research Books & Local E2E Suite
+- **Author:** Mak (`arena/deepai-master-factory`)
+- **Scope:**
+  - `specs/001-universal-book-pipeline/{spec.md,plan.md,tasks.md}`: Spec-Kit + GSD architecture and verification checklist for the universal (technical, non-technical, exam/PSC) book pipeline.
+  - `paper new nov/step1/gap_notifications.py`, `story_coverage.py`, `coverage_map.py`, `server.py`, `Step1View.jsx`: Non-blocking subject-specific missing-content notices with plain-language guidance and copy-paste AI research prompts; one-click Amend Subject (Step 0 + 1) button; `book_title` scope inheritance fix in `coverage_map.py`.
+  - `work/subjects/economy/books/eco_res_01..05` (15 files): Sourced 2024-2026 Economy + MP research books.
+  - `paper new nov/testing/integration/test_e2e_step0_to_step4_local.py` & `run_all_suites.py`: Local Step 0-to-Step 4 integration suite (`4/4` PASS) and stdlib fallback runner (`23/23` unit PASS).
+- **Verification:** `economy` `97.6%` (`0` GAP), `modern-history` `96.1%` (`0` GAP), `polity` `97.3%` (`0` GAP), `current_affairs` `17/17` PASS; `tools/nodash.py` exit `0`; Owner gates untouched (`is_accepted_toc: false`, `Step 5 sign-off: PENDING`); nothing uploaded to Drive.

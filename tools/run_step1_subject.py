@@ -112,7 +112,9 @@ def _legacy(subject=''):
     """
     names = {'polity': 'canonical_topics.json',
              'modern-history': 'canonical_topics.modern-history.json',
-             'economy': 'canonical_topics.economy.json'}
+             'economy': 'canonical_topics.economy.json',
+             'geography': 'canonical_topics.geography.json',
+             'science': 'canonical_topics.science.json'}
     name = names.get(str(subject or '').strip().casefold())
     paths = [] if not name else [PROJECT / 'step1' / name, NOV / 'step1' / name]
     for path in paths:

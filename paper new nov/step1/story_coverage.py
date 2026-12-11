@@ -30,6 +30,7 @@ import coverage_map
 import fiction
 import link_audit
 import story_builder
+import gap_notifications
 import syllabus
 import validator_guard
 
@@ -313,11 +314,39 @@ def run(root, subject):
                   units_note=units_note, coverage=None, coverage_paths=[], gates=None,
                   unplaced_overrides=[])
     if not units:
+        empty_cov = dict(
+            schema='step1.coverage.v1',
+            subject=subject,
+            syllabus=syllabus_file or None,
+            rows=[],
+            totals=dict(units=0, covered_real=0, partial=0, gap=0, topic_coverage_pct=None),
+            generated_at=str(skeleton.get('generated_at') or ''),
+            units_note=units_note,
+            story=dict(segments=len(story.get('segments') or [])),
+        )
+        notice = gap_notifications.build_gap_notification(subject, empty_cov)
+        empty_cov['gap_notification'] = notice
+        _atomic_json(root / 'gap_notification.json', notice)
+        _atomic_json(root / 'coverage.json', empty_cov)
+        (root / 'coverage.md').write_text(
+            f"# Step 1 syllabus coverage: {subject}\n\n{units_note}\n",
+            encoding='utf-8',
+        )
+        result['coverage'] = empty_cov
+        result['coverage_paths'] = [str(root / 'coverage.json'), str(root / 'coverage.md')]
         result['gates'] = story_only_gates(story)
         return result
 
     translated = _coverage_segments(story, _row_index(nodes, rows))
+    book_titles = {
+        str(b.get('book_id') or ''): str(b.get('title') or '')
+        for b in (toc.get('books') or []) if isinstance(b, dict) and b.get('book_id')
+    }
     prepared_rows = coverage_map.normalise_toc_rows(rows)
+    for pr in prepared_rows:
+        bt = book_titles.get(str(pr.get('book_id') or ''))
+        if bt and not pr.get('book_title'):
+            pr['book_title'] = bt
     # The coverage record describes this build of the TOC and skeleton, so it
     # carries the same stamp as those two artifacts. Artifact freshness compares
     # the three stamps, and a missing stamp on coverage.json is a real defect.
@@ -335,6 +364,9 @@ def run(root, subject):
     coverage['story'] = join['summary']
     story['coverage_by_segment'] = join['segments']
     story['coverage_summary'] = join['summary']
+    notice = gap_notifications.build_gap_notification(subject, coverage)
+    coverage['gap_notification'] = notice
+    _atomic_json(root / 'gap_notification.json', notice)
     _atomic_json(root / STORY_FILE, story)
     paths = coverage_map.write_coverage(root, coverage, segments=translated)
     md_text = Path(paths[1]).read_text(encoding='utf-8')

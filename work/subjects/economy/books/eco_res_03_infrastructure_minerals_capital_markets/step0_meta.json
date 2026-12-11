@@ -1,0 +1,25 @@
+{
+  "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+  "subject": "economy",
+  "title": "Minerals, Transport Infrastructure, Capital Markets, Insurance and Pension Regulation in India",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155158&reg=48&lang=2",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2120525",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc20251231748501.pdf",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2241516&reg=3&lang=1",
+    "https://www.pib.gov.in/PressNoteDetails.aspx?NoteId=154552&ModuleId=2&reg=3&lang=2",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2217341&reg=3&lang=2",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2251071&reg=3&lang=1",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2255798&reg=3&lang=2",
+    "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2245471&reg=3&lang=1",
+    "https://www.pib.gov.in/FactsheetDetails.aspx?id=151125&NoteId=151125&ModuleId=16&reg=48&lang=1",
+    "https://www.sebi.gov.in/sebi_data/commondocs/jan-2026/Investor%20Survey%202025%20Main%20Report.pdf",
+    "https://www.sebi.gov.in/sebi_data/attachdocs/jun-2025/1750158789381.pdf",
+    "https://www.pib.gov.in/PressNoteDetails.aspx?NoteId=158466&ModuleId=3&reg=3&lang=2",
+    "https://www.insuranceinstituteofindia.com/documents/d/college-of-insurance/newsletter-11th-january-17th-january-2025"
+  ],
+  "source_sha256": "340588398e14c4d118c6d53458d866078a2f759365da3c8febba95c7682c1867",
+  "pages_count": 3,
+  "generated_at": "2026-12-11T14:40:51Z"
+}

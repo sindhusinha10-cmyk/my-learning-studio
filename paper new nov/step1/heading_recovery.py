@@ -39,7 +39,7 @@ import re
 NOTEXT_MARKER = '[No extractable text'
 
 PAGE_MARKER_RE = re.compile(
-    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page)[ \t]+([0-9]{1,6})[ \t]*(?:-->)?[ \t]*$', re.I)
+    r'^[ \t]*(?:##[ \t]+(?:PDF[ \t]+sheet|Page)|<!--[ \t]*page)[ \t]*:?[ \t]*([0-9]{1,6})[ \t]*(?:-->)?[ \t]*$', re.I)
 
 # An all caps line: mostly letters, digits, spaces and a few punctuation marks.
 CAPS_LINE_RE = re.compile(r"^[A-Z][A-Z0-9 ,.\-'&()/:]{2,79}$")
