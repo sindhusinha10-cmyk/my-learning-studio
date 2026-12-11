@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import {
   RefreshCw, PenTool, CheckCircle, AlertTriangle, Download,
-  ArrowRight, Play, ShieldCheck, X, FileCode
+  ArrowRight, Play, ShieldCheck, X, FileCode, Zap, Edit2, RotateCcw
 } from 'lucide-react';
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
