@@ -88,6 +88,109 @@ def _subject_work_dir(subject=None):
     return REPO / 'work' / 'subjects' / slug
 
 
+SUBJECT_SLUG_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{0,63}$')
+
+
+def _valid_subject_slug(value):
+    """Strict subject slug check. Applied before any filesystem access."""
+    return isinstance(value, str) and bool(SUBJECT_SLUG_RE.match(value))
+
+
+def _pending_pdf_entries(subject, repo_root=None):
+    """Raw PDFs dropped into a subject tree but never converted to book.md.
+
+    Scans work/subjects/<subject>/books/<book_id>/ and
+    work/subjects/<subject>/current/<book_id>/ subdirectories. A subdirectory
+    with a book.md file is converted and skipped; a subdirectory holding .pdf
+    files without book.md contributes every PDF as pending. Returns a sorted
+    list of (pdf_path, book_dir, repo_relative_posix_path) triples.
+    """
+    root = Path(repo_root) if repo_root else REPO
+    subject_dir = root / 'work' / 'subjects' / str(subject)
+    entries = []
+    for parent_name in ('books', 'current'):
+        parent = subject_dir / parent_name
+        if not parent.is_dir():
+            continue
+        for book_dir in sorted(parent.iterdir()):
+            if not book_dir.is_dir() or book_dir.is_symlink():
+                continue
+            if (book_dir / 'book.md').is_file():
+                continue
+            for pdf_path in sorted(book_dir.iterdir()):
+                if pdf_path.is_file() and not pdf_path.is_symlink() and pdf_path.suffix.lower() == '.pdf':
+                    try:
+                        rel_path = pdf_path.resolve().relative_to(root.resolve()).as_posix()
+                    except ValueError:
+                        rel_path = pdf_path.as_posix().replace('\\', '/')
+                    entries.append((pdf_path, book_dir, rel_path))
+    entries.sort(key=lambda item: item[2])
+    return entries
+
+
+def scan_pending_pdfs(subject, repo_root=None):
+    """Repo-relative POSIX paths of pending (unconverted) PDFs for one subject."""
+    return [rel_path for _pdf, _book_dir, rel_path in _pending_pdf_entries(subject, repo_root)]
+
+
+def _trigger_pending_pdf_extraction(subject, pending_entries, repo_root=None, nov_root=None):
+    """Fire single-book Step 0 extraction for each pending PDF without blocking.
+
+    worker.py writes book.md, pages.json and step0_meta.json into its run_dir,
+    and its _record_step0_meta call ignores any target_dir config key. So the
+    run_dir below IS the book directory itself: each pending PDF keeps its
+    existing <book_id> folder under work/subjects/<subject>/books (or current)
+    and the worker publishes the three artifacts there directly, ready for the
+    next amend_subject_books discovery pass. Storage for leases and backups
+    stays under runtime/step0, mirroring Store.start. Returns
+    (triggered_book_ids, extraction_errors) where errors are
+    'rel_path: reason' strings. Launch failures are reported, never raised
+    into the HTTP handler, and the HTTP response is not blocked on extraction.
+    """
+    root = Path(repo_root) if repo_root else REPO
+    nov = Path(nov_root) if nov_root else PROJECT
+    triggered = []
+    errors = []
+    worker_py = HERE / 'worker.py'
+    storage_root = nov / 'runtime' / 'step0'
+    for pdf_path, book_dir, rel_path in pending_entries:
+        book_id = book_dir.name
+        try:
+            stat = pdf_path.stat()
+        except OSError as error:
+            errors.append(rel_path + ': ' + str(error))
+            continue
+        job_id = secrets.token_hex(12)
+        try:
+            kind = 'current' if book_dir.parent.name == 'current' else 'books'
+            target_dir = root / 'work' / 'subjects' / str(subject) / kind / book_id
+            target_dir.mkdir(parents=True, exist_ok=True)
+            config = dict(
+                id=job_id, book_id=book_id, action='convert', engine='auto',
+                language='eng', workers=2,
+                source=str(pdf_path), source_stat=[stat.st_size, stat.st_mtime_ns],
+                run_dir=str(target_dir), storage=str(storage_root),
+                subject=str(subject),
+                created_at=now(),
+            )
+            config_path = storage_root / 'runs' / book_id / job_id / 'config.json'
+            config_path.parent.mkdir(parents=True, exist_ok=True)
+            config_path.write_text(json.dumps(config), encoding='utf-8')
+            proc = subprocess.Popen(
+                [sys.executable, str(worker_py), '--config', str(config_path)],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                cwd=str(HERE), env=os.environ.copy(),
+                start_new_session=(os.name == 'posix'),
+            )
+            if proc is None:
+                errors.append(rel_path + ': extraction process did not start')
+                continue
+            triggered.append(book_id)
+        except Exception as error:  # noqa: BLE001 - extraction launch failures must not break the HTTP response
+            errors.append(rel_path + ': ' + str(error))
+    return triggered, errors
+
+
 def _read_json_safe(path, default=None):
     if not path.is_file() or path.is_symlink():
         return default
@@ -3490,6 +3593,19 @@ def build_handler(store):
             if url.path == '/api/ide/targets':
                 # GET /api/ide/targets - List available IDE targets (for validation prompt dispatch)
                 return self.output(200, list_targets())
+            if url.path == '/api/step1/gap-notification':
+                # GET /api/step1/gap-notification?subject=<slug> - stored Step 1 gap notice for one subject.
+                args = parse_qs(url.query)
+                subject = (args.get('subject', [''])[0] or '').strip()
+                if not _valid_subject_slug(subject):
+                    return self.output(400, {'ok': False, 'error': 'invalid_subject_slug', 'subject': subject})
+                notice = _read_json_safe(_step1_root(subject) / 'gap_notification.json', None)
+                if not isinstance(notice, dict):
+                    coverage = _read_json_safe(_step1_root(subject) / 'coverage.json', None)
+                    notice = coverage.get('gap_notification') if isinstance(coverage, dict) else None
+                if not isinstance(notice, dict):
+                    return self.output(404, {'ok': False, 'error': 'gap_notification_not_found', 'subject': subject})
+                return self.output(200, {'ok': True, 'subject': subject, 'gap_notification': notice})
             return self.output(404, {'error': 'Not found'})
 
         def do_POST(self):
@@ -3658,6 +3774,51 @@ def build_handler(store):
                         'dirty_units': dirty,
                         'pipeline_state': pstate,
                     })
+                if self.path == '/api/step0/amend-subject':
+                    subject_amend = str(data.get('subject') or '').strip()
+                    if not _valid_subject_slug(subject_amend):
+                        return self.output(400, {'ok': False, 'error': 'invalid_subject_slug', 'subject': subject_amend})
+                    nov = PROJECT
+                    for p in (str(nov), str(nov / 'step0'), str(nov / 'step1'), str(REPO / 'tools')):
+                        if p not in sys.path:
+                            sys.path.insert(0, p)
+                    try:
+                        import amend_step0_and_step1 as _amend_tool
+                        report = _amend_tool.amend_step0_and_step1(
+                            subject_amend,
+                            repo_root=REPO,
+                            nov_root=nov,
+                            run_step1=bool(data.get('run_step1', True)),
+                            validate=bool(data.get('validate', True)),
+                        )
+                    except Exception as error:  # noqa: BLE001 - surface tool failure as JSON, never accept Owner gates here
+                        return self.output(500, {'ok': False, 'error': str(error), 'subject': subject_amend})
+                    if not isinstance(report, dict):
+                        report = {'ok': False, 'error': 'amend returned no report'}
+                    if not report.get('ok'):
+                        payload = dict(report)
+                        payload.setdefault('subject', subject_amend)
+                        return self.output(400 if 'error' in payload else 500, payload)
+                    step0_report = report.get('step0') if isinstance(report.get('step0'), dict) else {}
+                    pending_entries = _pending_pdf_entries(subject_amend, REPO)
+                    step0_report['pending_pdfs'] = [rel_path for _pdf, _bdir, rel_path in pending_entries]
+                    if data.get('extract_pdfs') is True:
+                        triggered, extraction_errors = _trigger_pending_pdf_extraction(
+                            subject_amend, pending_entries, repo_root=REPO, nov_root=nov)
+                        step0_report['extraction_triggered'] = True
+                        step0_report['extraction_book_ids'] = triggered
+                        step0_report['extraction_errors'] = extraction_errors
+                    else:
+                        step0_report['extraction_triggered'] = False
+                        step0_report['extraction_book_ids'] = []
+                        step0_report['extraction_errors'] = []
+                    report['step0'] = step0_report
+                    log_event(RUNTIME, 'step0_amend', 'amend_subject:' + subject_amend, 'PASS', {
+                        'subject': subject_amend,
+                        'pending_pdfs': len(step0_report['pending_pdfs']),
+                        'extraction_triggered': bool(step0_report['extraction_triggered']),
+                    })
+                    return self.output(200, report)
                 if self.path == '/api/subjects':
                     pipe = _pipeline()
                     try:

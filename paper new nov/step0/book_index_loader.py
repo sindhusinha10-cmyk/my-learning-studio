@@ -130,10 +130,10 @@ def _build_from_jobs():
                 'title': title,
                 'subject': subject,
                 'relative_path': relative_path,
-                'pdf_path': job.get('source') or entry_book.get('pdf_path'),
+                'pdf_path': _repo_relative(job.get('source'), REPO_ROOT) if job.get('source') else _repo_relative(entry_book.get('pdf_path'), REPO_ROOT) if entry_book.get('pdf_path') else None,
                 'status': 'COMPLETED',
                 'md_ready': True,
-                'md_path': str(md_path),
+                'md_path': _repo_relative(md_path, REPO_ROOT),
                 'md_sha256': _sha256_file(md_path),
                 'pages_done': pages_done,
                 'total_pages': total_pages,
@@ -152,7 +152,7 @@ def _build_from_jobs():
                 'title': title,
                 'subject': subject,
                 'relative_path': relative_path,
-                'pdf_path': job.get('source') or entry_book.get('pdf_path'),
+                'pdf_path': _repo_relative(job.get('source'), REPO_ROOT) if job.get('source') else _repo_relative(entry_book.get('pdf_path'), REPO_ROOT) if entry_book.get('pdf_path') else None,
                 'status': job.get('status') or 'ERROR',
                 'md_ready': False,
                 'md_path': None,
@@ -177,10 +177,10 @@ def _build_from_jobs():
             'title': entry_book.get('title') or item.get('title') or book_id,
             'subject': entry_book.get('subject') or _subject_from_path(entry_book.get('relative_path') or ''),
             'relative_path': entry_book.get('relative_path') or '',
-            'pdf_path': entry_book.get('path') or entry_book.get('pdf_path'),
+            'pdf_path': _repo_relative(entry_book.get('path'), REPO_ROOT) if entry_book.get('path') else _repo_relative(entry_book.get('pdf_path'), REPO_ROOT) if entry_book.get('pdf_path') else None,
             'status': 'COMPLETED',
             'md_ready': True,
-            'md_path': item['md_path'],
+            'md_path': _repo_relative(item['md_path'], REPO_ROOT),
             'md_sha256': item['md_sha256'] or _sha256_file(Path(item['md_path'])),
             'pages_done': pages_done,
             'total_pages': total_pages,
@@ -729,6 +729,34 @@ def amend_subject_books(subject, repo_root=None, nov_root=None, index_path=None)
                     pages_repaired += 1
 
     discovered = _discover_work_subjects_books(repo, target_subject=subj)
+
+    # Prune deleted books of THIS subject only. A book is prunable only when
+    # its index entry was itself discovered from the work/subjects tree
+    # (discovery == 'work_subjects') and its directory has vanished, so it is
+    # absent from `discovered`. Off-host books (jobs.json / linked runs with
+    # discovery 'job' or 'linked_run', or legacy entries with no discovery
+    # field) are preserved untouched - this amend cannot prove they deleted.
+    # Books of other subjects are never pruned by this subject's amend.
+    discovered_ids = {str(e.get('book_id')) for e in discovered if e.get('book_id')}
+    subj_norm = str(subj).strip().lower()
+    deleted_ids = set()
+    for bid, idx in by_id.items():
+        if bid in discovered_ids:
+            continue
+        prev_entry = books[idx] or {}
+        if str(prev_entry.get('discovery') or '') != 'work_subjects':
+            continue
+        entry_subject = str(prev_entry.get('subject') or '').strip().lower()
+        linked = {str(s).strip().lower() for s in (prev_entry.get('linked_subjects') or [])}
+        if entry_subject == subj_norm or (entry_subject == 'current_affairs' and subj_norm in linked):
+            deleted_ids.add(bid)
+    for bid in deleted_ids:
+        idx = by_id.pop(bid)
+        books[idx] = None
+    books = [b for b in books if b is not None]
+    # Rebuild by_id after pruning
+    by_id = {str(b.get('book_id')): i for i, b in enumerate(books) if isinstance(b, dict)}
+
     added = []
     updated = []
     unchanged = []
@@ -741,7 +769,15 @@ def amend_subject_books(subject, repo_root=None, nov_root=None, index_path=None)
             prev = books[by_id[bid]]
             prev_sha = str(prev.get('md_sha256') or '')
             prev_pages = prev.get('pages_done')
-            if prev_sha == str(entry.get('md_sha256') or '') and prev_pages == entry.get('pages_done') and str(prev.get('md_path') or '') == str(entry.get('md_path') or ''):
+            prev_title = str(prev.get('title') or '')
+            prev_linked = set(prev.get('linked_subjects') or [])
+            curr_sha = str(entry.get('md_sha256') or '')
+            curr_pages = entry.get('pages_done')
+            curr_title = str(entry.get('title') or '')
+            curr_linked = set(entry.get('linked_subjects') or [])
+            if (prev_sha == curr_sha and prev_pages == curr_pages and
+                prev_title == curr_title and prev_linked == curr_linked and
+                str(prev.get('md_path') or '') == str(entry.get('md_path') or '')):
                 unchanged.append(bid)
                 continue
             books[by_id[bid]] = entry
@@ -752,7 +788,7 @@ def amend_subject_books(subject, repo_root=None, nov_root=None, index_path=None)
             added.append(bid)
 
     changed_ids = added + updated
-    if changed_ids or not idx_path.is_file():
+    if changed_ids or deleted_ids or not idx_path.is_file():
         data['books'] = books
         data['generated_at'] = _dt.now(_tz.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
         src = str(data.get('source') or 'jobs.json')
@@ -789,6 +825,7 @@ def amend_subject_books(subject, repo_root=None, nov_root=None, index_path=None)
         'unchanged': unchanged,
         'changed_book_ids': changed_ids,
         'pages_repaired': pages_repaired,
+        'deleted': sorted(deleted_ids),
         'total_index_books': len(books),
         'entries': discovered,
     }

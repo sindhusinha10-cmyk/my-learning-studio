@@ -328,6 +328,7 @@ export default function Step1View() {
   };
   const [researching, setResearching] = useState(false);
   const [amending, setAmending] = useState(false);
+  const [pendingPdfs, setPendingPdfs] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(null);
   const [dirtyUnitsInfo, setDirtyUnitsInfo] = useState(null);
   const [pipelineStateInfo, setPipelineStateInfo] = useState(null);
@@ -346,7 +347,7 @@ export default function Step1View() {
   const [selectedPaper, setSelectedPaper] = useState('all');
 
   // Reset paper and story segment selection when subject or exam changes
-  useEffect(() => { setSelectedPaper('all'); setSelectedStorySegment(''); }, [selectedSubject, selectedExam]);
+  useEffect(() => { setSelectedPaper('all'); setSelectedStorySegment(''); setPendingPdfs([]); }, [selectedSubject, selectedExam]);
   const [planMode, setPlanMode] = useState('syllabus');
   const [coverageFilter, setCoverageFilter] = useState('ALL');
   const [coverageSearch, setCoverageSearch] = useState('');
@@ -798,7 +799,9 @@ export default function Step1View() {
     }
   };
 
-  const amendSubject = async () => {
+  const sanitizePendingPdfs = (value) => (Array.isArray(value) ? value.filter((p) => typeof p === 'string' && p.trim()) : []);
+
+  const amendSubject = async (extractPdfs = false) => {
     if (!selectedSubject) return;
     setAmending(true);
     setBanner(null);
@@ -814,6 +817,7 @@ export default function Step1View() {
         subject: selectedSubject,
         run_step1: true,
         validate: true,
+        ...(extractPdfs ? { extract_pdfs: true } : {}),
       });
       if (report?.ok === false) {
         setBanner({ type: 'error', text: report.error || 'Step 0 + 1 amend failed.' });
@@ -831,6 +835,15 @@ export default function Step1View() {
         type: 'ok',
         text: `Amended ${selectedSubject}: ${addedCount} added, ${updatedCount} updated, ${unchangedCount} unchanged book(s)${covText}.`,
       });
+      const nextPendingPdfs = sanitizePendingPdfs(s0.pending_pdfs);
+      setPendingPdfs(nextPendingPdfs);
+      const extractionErrors = sanitizePendingPdfs(s0.extraction_errors);
+      if (s0.extraction_triggered && extractionErrors.length > 0) {
+        setBanner({
+          type: 'warn',
+          text: `Amended ${selectedSubject}: PDF extraction reported ${extractionErrors.length} error(s). ${nextPendingPdfs.length ? `${nextPendingPdfs.length} PDF(s) still pending conversion.` : ''}`,
+        });
+      }
       await load();
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
@@ -839,6 +852,8 @@ export default function Step1View() {
       if (ctx?.setAiStatus) ctx.setAiStatus({ status: 'idle', model: '', task: '' });
     }
   };
+
+  const convertPendingPdfs = () => amendSubject(true);
 
   const exportPacket = async () => {
     setLoading(true);
@@ -1693,6 +1708,50 @@ export default function Step1View() {
       </div>
 
       {/* Story tree is rendered above with coverage. */}
+
+      {pendingPdfs.length > 0 && (
+        <div
+          className="card alert alert-warn"
+          style={{
+            marginBottom: 14,
+            padding: '12px 16px',
+            borderRadius: 10,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
+            <div style={{ flex: 1, minWidth: 260 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600, fontSize: 13 }}>
+                <AlertTriangle size={15} style={{ flexShrink: 0 }} />
+                <span>Pending PDFs not converted ({pendingPdfs.length})</span>
+              </div>
+              <p style={{ margin: '6px 0 0', fontSize: 12.5, lineHeight: 1.5 }}>
+                These PDF files exist under the subject books/current folders but were not converted to book.md, so they are not included in this Step 1 build yet.
+              </p>
+              <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 12, lineHeight: 1.6 }}>
+                {pendingPdfs.map((pdfPath) => {
+                  const parts = pdfPath.split('/');
+                  const bookFolder = parts.length > 1 ? parts[parts.length - 2] : '';
+                  const basename = parts[parts.length - 1] || pdfPath;
+                  return (
+                    <li key={pdfPath} title={pdfPath}>
+                      {bookFolder ? `${bookFolder}/` : ''}{basename}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <button
+              type="button"
+              className="btn primary"
+              disabled={amending || !selectedSubject}
+              onClick={convertPendingPdfs}
+              style={{ fontSize: 12, padding: '6px 10px', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            >
+              <RefreshCw size={13} /> {amending ? 'Converting...' : 'Convert pending PDFs'}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Subject-Specific Missing-Content Notice (Non-Blocking) */}
       {state?.gap_notification?.has_gaps && (

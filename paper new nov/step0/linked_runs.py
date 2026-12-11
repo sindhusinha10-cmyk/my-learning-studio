@@ -21,6 +21,15 @@ import json
 import re
 from pathlib import Path
 
+
+def _repo_relative(path, root):
+    """Convert an absolute path to a repo-relative POSIX path."""
+    try:
+        rel = Path(path).resolve().relative_to(Path(root).resolve())
+        return str(rel).replace('\\', '/')
+    except ValueError:
+        return str(path).replace('\\', '/')
+
 TITLE_RE = re.compile(r'^#[ \t]+(.+?)[ \t]*$', re.M)
 STATUS_RE = re.compile(r'^Status:[ \t]*(.+?)[ \t]*$', re.M)
 HEAD_BYTES = 8192
@@ -147,7 +156,8 @@ def discover_linked_runs(runs_dir, catalog):
             stamp = 0.0
         entries.append(dict(book_id=str(book_id), title=book.get('title') or title or str(book_id),
                             relative_path=book.get('relative_path') or '',
-                            md_path=str(md), pages_path=str(pages),
+                            md_path=_repo_relative(md, Path(md).resolve().parents[3]),
+                            pages_path=_repo_relative(pages, Path(pages).resolve().parents[3]),
                             language=book.get('language') or 'unknown',
                             md_status=md_status or 'UNREVIEWED', identity=identity,
                             evidence_stamp=float(stamp), md_sha256=sha256_file(md),

@@ -197,6 +197,7 @@ def amend_step0_and_step1(
         if isinstance(b, dict) and b.get('book_id')
     }
     changed_ids = set(step0_report.get('changed_book_ids') or [])
+    deleted_ids = [str(b) for b in (step0_report.get('deleted') or []) if b]
 
     specs_to_extract = []
     for entry in (step0_report.get('entries') or []):
@@ -204,9 +205,17 @@ def amend_step0_and_step1(
         if not bid:
             continue
         if bid in changed_ids or bid not in existing_book_ids:
-            md_path = Path(entry['md_path'])
+            raw_md_path = str(entry.get('md_path') or '')
+            md_path = Path(raw_md_path)
+            if not md_path.is_absolute():
+                md_path = repo / md_path
+            if not md_path.is_file():
+                continue
             pages_path = md_path.with_name('pages.json')
-            md_rel = str(md_path.relative_to(repo)) if md_path.is_relative_to(repo) else str(md_path)
+            try:
+                md_rel = md_path.resolve().relative_to(repo.resolve()).as_posix()
+            except ValueError:
+                md_rel = md_path.as_posix()
             specs_to_extract.append({
                 'book_id': bid,
                 'title': str(entry.get('title') or bid),
@@ -229,6 +238,19 @@ def amend_step0_and_step1(
         merged_toc = _merge_toc(
             existing_toc, new_toc, extracted_ids, now, toc_extractor, topic_dedup
         )
+        if deleted_ids:
+            ds = set(deleted_ids)
+            for key in ('books', 'toc', 'sheets', 'gaps', 'refused'):
+                merged_toc[key] = [r for r in (merged_toc.get(key) or [])
+                                   if str(r.get('book_id') or '') not in ds]
+        _atomic_write_json(toc_path, merged_toc)
+    elif deleted_ids:
+        ds = set(deleted_ids)
+        merged_toc = dict(existing_toc)
+        for key in ('books', 'toc', 'sheets', 'gaps', 'refused'):
+            merged_toc[key] = [r for r in (merged_toc.get(key) or [])
+                               if str(r.get('book_id') or '') not in ds]
+        merged_toc['generated_at'] = now
         _atomic_write_json(toc_path, merged_toc)
     else:
         merged_toc = existing_toc

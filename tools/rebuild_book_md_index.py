@@ -24,6 +24,23 @@ def utc_now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
 
 
+def _repo_relative(path, root):
+    """Convert an absolute path to a repo-relative POSIX path."""
+    if not path:
+        return path
+    try:
+        rel = Path(path).resolve().relative_to(Path(root).resolve())
+        return str(rel).replace('\\', '/')
+    except ValueError:
+        return str(path).replace('\\', '/')
+
+
+def _abs_path(path):
+    """Resolve a stored path against ROOT when it is not absolute."""
+    p = Path(path)
+    return p if p.is_absolute() else ROOT / p
+
+
 def _sha256_file(path):
     try:
         digest = hashlib.sha256()
