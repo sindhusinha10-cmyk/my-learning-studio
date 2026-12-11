@@ -94,3 +94,4 @@ REVIEW_REQUEST_QWEN_FREEBUFF.md
 .vscode/
 .clinerules/
 .kilorules/
+*.bat
