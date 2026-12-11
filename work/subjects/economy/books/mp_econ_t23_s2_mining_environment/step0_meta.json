@@ -1,14 +1,15 @@
 {
   "book_id": "mp_econ_t23_s2_mining_environment",
   "subject": "economy",
-  "unit_id": "t-23-s2",
   "title": "Industry, Minerals and Energy in Madhya Pradesh: Mining, Quarrying and Environmental Limits",
   "source_type": "independent_research",
   "source_urls": [
     "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1913292&lang=2&reg=48",
-    "https://cdn.s3waas.gov.in/s399c5e07b4d5de9d18c350cdf64c5aa3d/uploads/2025/05/2025051699.pdf"
+    "https://ibm.gov.in/writereaddata/files/175698887468b985ca5f51eAnnual_Report_202425.pdf",
+    "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2333123&reg=3&lang=1",
+    "https://cdn.s3waas.gov.in/s399c5e07b4d5de9d18c350cdf64c5aa3d/uploads/2025/05/2025051699.pdf",
+    "https://www.drishtiias.com/state-pcs-current-affairs/madhya-pradesh-emerging-as-india-s-mining-capital"
   ],
-  "source_sha256": "4212b1b58d4de0cabd5896cd11d5b11dc7caf0e2145cc7945ca55496e87921bb",
-  "page_count": 2,
-  "generated_at": "2026-12-11T12:08:00Z"
+  "source_sha256": "793889bf971a193763ce6b8d4638934ac029e561423c247f98d76598e5f84ccc",
+  "generated_at": "2026-12-11T12:28:33Z"
 }

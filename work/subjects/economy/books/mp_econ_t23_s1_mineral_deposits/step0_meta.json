@@ -1,14 +1,15 @@
 {
   "book_id": "mp_econ_t23_s1_mineral_deposits",
   "subject": "economy",
-  "unit_id": "t-23-s1",
   "title": "Industry, Minerals and Energy in Madhya Pradesh: Location of Mineral Deposits",
   "source_type": "independent_research",
   "source_urls": [
+    "https://mines.gov.in/webportal/statemineralscenario",
+    "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2333123&reg=3&lang=1",
+    "https://www.nmdc.co.in/cms-admin/Upload/Annual_Report_Documents/c22fc62d4a1640abaec7804d3e8bbc79_20260906223917183.pdf",
     "https://ibm.gov.in/writereaddata/files/17325351636744637b2f68f15_Madhya_Pradesh_IMYB_2022.pdf",
-    "https://mines.gov.in/webportal/statemineralscenario"
+    "https://www.drishtiias.com/state-pcs-current-affairs/madhya-pradesh-emerging-as-india-s-mining-capital"
   ],
-  "source_sha256": "11088f6ef5787453883a4acfe90661dbb250d1a0e1a55cfb1a095b06fd493955",
-  "page_count": 2,
-  "generated_at": "2026-12-11T12:08:00Z"
+  "source_sha256": "6ac6ee4c60604a1bbf9a7806b4fda8d13ee2ded3bd26dc119fb09d2befe6aecc",
+  "generated_at": "2026-12-11T12:28:33Z"
 }
