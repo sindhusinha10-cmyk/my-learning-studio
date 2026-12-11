@@ -5240,7 +5240,11 @@ def build_handler(store):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--port', type=int, default=8090)
+    try:
+        from config import LEARNING_STUDIO_PORT as _DEFAULT_PORT
+    except Exception:
+        _DEFAULT_PORT = int(os.environ.get('LEARNING_STUDIO_PORT', '8089'))
+    parser.add_argument('--port', type=int, default=_DEFAULT_PORT)
     parser.add_argument('--source-root', action='append', default=[])
     parser.add_argument('--storage', default=str(PROJECT / 'runtime' / 'step0'))
     parser.add_argument('--book-workers', type=int, choices=[1, 2, 3, 4], default=None)

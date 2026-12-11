@@ -17,6 +17,10 @@ and "introduction" are the same topic. Nothing else is folded: a title that
 differs by a real word stays a separate entry.
 """
 import re
+try:
+    from . import legibility
+except ImportError:
+    import legibility
 
 try:
     from . import heading_text
@@ -76,7 +80,7 @@ def strip_dot_leader(value):
     reader and the deduplication key all call it, so the four can never
     disagree about what the title of a heading is.
     """
-    text = ' '.join(str(value or '').split())
+    text = legibility.normalize_heading(value)
     previous = None
     while previous != text:
         previous = text

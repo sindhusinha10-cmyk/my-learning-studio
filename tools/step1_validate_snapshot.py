@@ -84,9 +84,17 @@ def main(argv=None):
     books = toc.get('books') if isinstance(toc.get('books'), list) else []
 
     from step1.service import Step1Service
+    from step1 import validator_guard
 
     svc = Step1Service(_EmptyStore(), root=root)
     report = svc.validate()
+    extra_checks = validator_guard.step1_legibility_gates(rows, nodes)
+    existing_names = {c.get('check') for c in (report.get('checks') or []) if isinstance(c, dict)}
+    for chk in extra_checks:
+        if chk['check'] not in existing_names:
+            report.setdefault('checks', []).append(chk)
+    if nodes or rows:
+        report['ok'] = all(bool(c.get('ok')) for c in (report.get('checks') or []) if isinstance(c, dict))
     report['subject'] = args.subject
     report['evidence_root'] = str(root)
     if not nodes and not rows:

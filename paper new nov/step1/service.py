@@ -1943,6 +1943,14 @@ class Step1Service:
         if not hygiene['ok']:
             ok = False
         checks.append(hygiene)
+        for extra_row in (
+            validator_guard.pua_nfkc_row(rows, nodes),
+            validator_guard.truncated_headings_row(rows, nodes),
+            validator_guard.canonical_slugs_row(nodes),
+        ):
+            if not extra_row['ok']:
+                ok = False
+            checks.append(extra_row)
 
         # Check 9: rows and nodes sourced from a book marked NOT_USABLE. This is
         # a book level refusal and does not depend on the detector: a quarantined
@@ -2200,6 +2208,7 @@ class Step1Service:
             'step1/tests/test_topic_dedup.py',
             'step1/tests/test_heading_recovery.py',
             'step1/tests/test_validator_guard.py',
+            'step1/tests/test_step1_toc_quality_guards.py',
         ]
         results = []
         all_ok = True

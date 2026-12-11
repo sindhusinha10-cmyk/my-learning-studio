@@ -6,11 +6,37 @@
   "topics": [
     {
       "title": "National Income Accounting",
-      "part": "Foundations, Development Strategy and Current Affairs"
+      "part": "Foundations, Development Strategy and Current Affairs",
+      "id": "topic-national-income-accounting",
+      "aliases": [
+        "GDP",
+        "GNP",
+        "National Income",
+        "CSO",
+        "NSO"
+      ],
+      "keywords": [
+        "gdp",
+        "national income",
+        "gross domestic product"
+      ]
     },
     {
       "title": "Poverty, Inequality and Human Development",
-      "part": "Foundations, Development Strategy and Current Affairs"
+      "part": "Foundations, Development Strategy and Current Affairs",
+      "id": "topic-poverty-inequality-and-human-development",
+      "aliases": [
+        "Poverty Alleviation",
+        "Human Development Index",
+        "HDI",
+        "Multidimensional Poverty",
+        "Gini Coefficient"
+      ],
+      "keywords": [
+        "poverty",
+        "inequality",
+        "human development"
+      ]
     },
     {
       "title": "Planning, Development Strategy and Sustainability",
@@ -62,11 +88,38 @@
     },
     {
       "title": "Money, Inflation and Monetary Policy",
-      "part": "Money, Banking and Financial Markets"
+      "part": "Money, Banking and Financial Markets",
+      "id": "topic-money-inflation-and-monetary-policy",
+      "aliases": [
+        "RBI",
+        "Reserve Bank of India",
+        "CPI",
+        "WPI",
+        "Repo Rate",
+        "Inflation"
+      ],
+      "keywords": [
+        "monetary policy",
+        "inflation",
+        "rbi"
+      ]
     },
     {
       "title": "Banking, Bad Loans and Financial Inclusion",
-      "part": "Money, Banking and Financial Markets"
+      "part": "Money, Banking and Financial Markets",
+      "id": "topic-banking-bad-loans-and-financial-inclusion",
+      "aliases": [
+        "Non-Performing Assets",
+        "NPA",
+        "Commercial Banks",
+        "Jan Dhan",
+        "Scheduled Banks"
+      ],
+      "keywords": [
+        "banking",
+        "npa",
+        "financial inclusion"
+      ]
     },
     {
       "title": "Capital Markets, Insurance and Digital Payments",
@@ -74,15 +127,54 @@
     },
     {
       "title": "Government Budget, Deficits and Public Debt",
-      "part": "Public Finance and the External Sector"
+      "part": "Public Finance and the External Sector",
+      "id": "topic-government-budget-deficits-and-public-debt",
+      "aliases": [
+        "Union Budget",
+        "Fiscal Deficit",
+        "Revenue Deficit",
+        "FRBM Act",
+        "Fiscal Policy"
+      ],
+      "keywords": [
+        "budget",
+        "fiscal deficit",
+        "public debt"
+      ]
     },
     {
       "title": "Taxation and Fiscal Federalism",
-      "part": "Public Finance and the External Sector"
+      "part": "Public Finance and the External Sector",
+      "id": "topic-taxation-and-fiscal-federalism",
+      "aliases": [
+        "GST",
+        "Goods and Services Tax",
+        "Finance Commission",
+        "Direct Tax",
+        "Indirect Tax"
+      ],
+      "keywords": [
+        "taxation",
+        "gst",
+        "finance commission"
+      ]
     },
     {
       "title": "Balance of Payments, Trade and the Exchange Rate",
-      "part": "Public Finance and the External Sector"
+      "part": "Public Finance and the External Sector",
+      "id": "topic-balance-of-payments-trade-and-exchange-rate",
+      "aliases": [
+        "Foreign Trade",
+        "BOP",
+        "Current Account Deficit",
+        "Forex Reserves",
+        "Export Import"
+      ],
+      "keywords": [
+        "balance of payments",
+        "foreign trade",
+        "exchange rate"
+      ]
     },
     {
       "title": "Foreign Investment, Aid and International Institutions",
@@ -90,11 +182,32 @@
     },
     {
       "title": "Agriculture and Irrigation in Madhya Pradesh",
-      "part": "Madhya Pradesh Economy and Development"
+      "part": "Madhya Pradesh Economy and Development",
+      "id": "topic-agriculture-and-irrigation-in-madhya-pradesh",
+      "aliases": [
+        "MP Agriculture",
+        "Madhya Pradesh Irrigation",
+        "Cropping Pattern in MP"
+      ],
+      "keywords": [
+        "madhya pradesh agriculture",
+        "mp irrigation"
+      ]
     },
     {
       "title": "Industry, Minerals and Energy in Madhya Pradesh",
-      "part": "Madhya Pradesh Economy and Development"
+      "part": "Madhya Pradesh Economy and Development",
+      "id": "topic-industry-minerals-and-energy-in-madhya-pradesh",
+      "aliases": [
+        "MP Industry",
+        "Minerals of Madhya Pradesh",
+        "Energy in MP"
+      ],
+      "keywords": [
+        "madhya pradesh industry",
+        "mp minerals",
+        "mp energy"
+      ]
     },
     {
       "title": "Infrastructure, Social Indicators and the State Budget",

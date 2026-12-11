@@ -163,7 +163,7 @@ def _title(value):
     # page number: '9. MISCELLANEOUS __________________'. The leader belongs to
     # the typesetter, not to the chapter, and it is removed first so the whole
     # run goes, odd or even. Leaving it on broke deduplication.
-    text = topic_dedup.strip_dot_leader(text)
+    text = legibility.normalize_heading(topic_dedup.strip_dot_leader(text))
     text = text.replace('**', '').replace('__', '').strip()
     text = text.replace(chr(8211), '-').replace(chr(8212), '-')
     # Strip a printed page number the typesetter glued to the end of a title
@@ -277,9 +277,15 @@ def _row_is_noise(item):
 
 
 def _sanitise_items(items):
-    """Drop non-chapter rows from one assembled list and report how many."""
-    kept = [item for item in items if not _row_is_noise(item)]
-    return kept, len(items) - len(kept)
+    """Join comma-split headings, drop noise/truncated prose rows, and dedup numbered siblings."""
+    joined = legibility.join_multiline_comma_headings(items)
+    kept = [
+        item for item in joined
+        if not _row_is_noise(item)
+        and not legibility.is_truncated_or_prose_heading(item.get('title'))
+    ]
+    deduped = legibility.dedup_numbered_headings(kept)
+    return deduped, len(items) - len(deduped)
 
 
 

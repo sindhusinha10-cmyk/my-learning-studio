@@ -613,3 +613,111 @@ def title_hygiene_row(rows: Any, nodes: Any) -> Dict[str, Any]:
     return {"check": "title_hygiene", "ok": True,
             "detail": ("0 of %d stored heading(s) carry a legacy font signature or a trailing dot "
                        "leader" % (rows_count + nodes_count))}
+
+
+# ---------------------------------------------------------------------------
+# Extended Step 1 TOC Quality Guards: G-LEG-PUA-NFKC, G-LEG-TRUNC, G-CANON-SLUG
+# ---------------------------------------------------------------------------
+
+def check_pua_nfkc(rows: Any, nodes: Any) -> List[str]:
+    """G-LEG-PUA-NFKC: fail if any TOC or skeleton title has PUA glyphs or presentation ligatures."""
+    problems: List[str] = []
+    for label, items in (("toc", rows), ("skeleton", nodes)):
+        for index, item in enumerate(items or []):
+            if not isinstance(item, dict):
+                continue
+            title = str(item.get("title") or "")
+            if title and legibility.has_pua_or_ligature(title):
+                name = str(item.get("id") or index)
+                problems.append("%s %s: PUA or ligature glyph in title (%r)" % (label, name, title[:80]))
+    return problems
+
+
+def pua_nfkc_row(rows: Any, nodes: Any) -> Dict[str, Any]:
+    problems = check_pua_nfkc(rows, nodes)
+    total = len([r for r in rows or [] if isinstance(r, dict)]) + len([n for n in nodes or [] if isinstance(n, dict)])
+    if problems:
+        shown = "; ".join(problems[:5])
+        if len(problems) > 5:
+            shown += "; and %d more" % (len(problems) - 5)
+        return {
+            "check": "G-LEG-PUA-NFKC",
+            "ok": False,
+            "detail": "%d of %d heading(s) contain PUA bullets or NFKC ligatures: %s" % (len(problems), total, shown),
+        }
+    return {
+        "check": "G-LEG-PUA-NFKC",
+        "ok": True,
+        "detail": "0 of %d heading(s) contain PUA bullets or NFKC ligatures" % total,
+    }
+
+
+def check_truncated_headings(rows: Any, nodes: Any) -> List[str]:
+    """G-LEG-TRUNC: fail if any TOC or skeleton title is truncated at a comma, trailing stopword, or body prose."""
+    problems: List[str] = []
+    for label, items in (("toc", rows), ("skeleton", nodes)):
+        for index, item in enumerate(items or []):
+            if not isinstance(item, dict):
+                continue
+            title = str(item.get("title") or "")
+            if title and legibility.is_truncated_or_prose_heading(title):
+                name = str(item.get("id") or index)
+                problems.append("%s %s: truncated or prose heading (%r)" % (label, name, title[:80]))
+    return problems
+
+
+def truncated_headings_row(rows: Any, nodes: Any) -> Dict[str, Any]:
+    problems = check_truncated_headings(rows, nodes)
+    total = len([r for r in rows or [] if isinstance(r, dict)]) + len([n for n in nodes or [] if isinstance(n, dict)])
+    if problems:
+        shown = "; ".join(problems[:5])
+        if len(problems) > 5:
+            shown += "; and %d more" % (len(problems) - 5)
+        return {
+            "check": "G-LEG-TRUNC",
+            "ok": False,
+            "detail": "%d of %d heading(s) are truncated or incomplete prose fragments: %s" % (len(problems), total, shown),
+        }
+    return {
+        "check": "G-LEG-TRUNC",
+        "ok": True,
+        "detail": "0 of %d heading(s) are truncated or incomplete prose fragments" % total,
+    }
+
+
+_TRUNCATED_SLUG_TAIL_RE = re.compile(r"-[a-z]$")
+
+
+def check_canonical_slugs(nodes: Any) -> List[str]:
+    """G-CANON-SLUG: fail if any canonical topic id ends in a single-character chopped fragment (e.g. '-o')."""
+    problems: List[str] = []
+    for index, item in enumerate(nodes or []):
+        if not isinstance(item, dict):
+            continue
+        nid = str(item.get("id") or "")
+        is_canonical = item.get("kind") == "CANONICAL_TOPIC" or nid.startswith("topic-")
+        if not is_canonical or not nid:
+            continue
+        if _TRUNCATED_SLUG_TAIL_RE.search(nid):
+            problems.append("skeleton %s: canonical slug appears mid-word truncated (%r)" % (index, nid))
+    return problems
+
+
+def canonical_slugs_row(nodes: Any) -> Dict[str, Any]:
+    problems = check_canonical_slugs(nodes)
+    canon_count = sum(
+        1 for n in (nodes or [])
+        if isinstance(n, dict) and (n.get("kind") == "CANONICAL_TOPIC" or str(n.get("id") or "").startswith("topic-"))
+    )
+    if problems:
+        shown = "; ".join(problems[:5])
+        return {
+            "check": "G-CANON-SLUG",
+            "ok": False,
+            "detail": "%d of %d canonical slug(s) failed slug integrity: %s" % (len(problems), canon_count, shown),
+        }
+    return {
+        "check": "G-CANON-SLUG",
+        "ok": True,
+        "detail": "0 of %d canonical slug(s) appear truncated" % canon_count,
+    }

@@ -14,7 +14,24 @@
     },
     {
       "title": "Wars, Treaties, Alliances and Annexations",
-      "part": "Company Rule: Origins and Expansion"
+      "part": "Company Rule: Origins and Expansion",
+      "id": "topic-wars-treaties-alliances-and-annexations",
+      "aliases": [
+        "Treaty of Bassein",
+        "Subsidiary Alliance",
+        "Doctrine of Lapse",
+        "Anglo-Maratha Wars",
+        "Anglo-Mysore Wars",
+        "Anglo-Sikh Wars",
+        "Battle of Plassey",
+        "Battle of Buxar"
+      ],
+      "keywords": [
+        "treaty",
+        "alliance",
+        "annexation",
+        "war"
+      ]
     },
     {
       "title": "Land Revenue Systems and the Countryside",
@@ -22,11 +39,38 @@
     },
     {
       "title": "Trade, Industry and the Drain of Wealth",
-      "part": "The Colonial Economy"
+      "part": "The Colonial Economy",
+      "id": "topic-trade-industry-and-the-drain-of-wealth",
+      "aliases": [
+        "Effect of Economic Drain",
+        "Drain of Wealth",
+        "Growth of Trade and Railways",
+        "Deindustrialisation",
+        "Economic Impact of British Rule"
+      ],
+      "keywords": [
+        "economic drain",
+        "railways",
+        "trade",
+        "industry"
+      ]
     },
     {
       "title": "Famines and Rural Crisis",
-      "part": "The Colonial Economy"
+      "part": "The Colonial Economy",
+      "id": "topic-famines-and-rural-crisis",
+      "aliases": [
+        "Famine Policy",
+        "Famine Commission",
+        "Bengal Famine",
+        "Agrarian Crisis",
+        "Rural Indebtedness"
+      ],
+      "keywords": [
+        "famine",
+        "rural crisis",
+        "agrarian"
+      ]
     },
     {
       "title": "Caste, Women and Social Legislation",
@@ -86,11 +130,41 @@
     },
     {
       "title": "Madhya Pradesh in the Freedom Struggle",
-      "part": "Madhya Pradesh and the Region"
+      "part": "Madhya Pradesh and the Region",
+      "id": "topic-madhya-pradesh-in-the-freedom-struggle",
+      "aliases": [
+        "Freedom Struggle in Madhya Pradesh",
+        "MP in 1857",
+        "Flag Satyagraha Jabalpur",
+        "Jungle Satyagraha",
+        "Charan Paduka",
+        "Rani Avantibai"
+      ],
+      "keywords": [
+        "madhya pradesh",
+        "jabalpur",
+        "malwa",
+        "bundelkhand"
+      ]
     },
     {
       "title": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
-      "part": "Madhya Pradesh and the Region"
+      "part": "Madhya Pradesh and the Region",
+      "id": "topic-mp-formation-reorganisation-cultural-heritage",
+      "aliases": [
+        "Formation of Madhya Pradesh",
+        "Reorganisation of Madhya Pradesh",
+        "States Reorganisation",
+        "Cultural Heritage of Madhya Pradesh",
+        "Madhya Bharat",
+        "Vindhya Pradesh",
+        "Bhopal State"
+      ],
+      "keywords": [
+        "reorganisation",
+        "formation of mp",
+        "cultural heritage"
+      ]
     },
     {
       "title": "Nation Building after Independence",

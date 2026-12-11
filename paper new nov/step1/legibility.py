@@ -209,3 +209,127 @@ def mark_row(row, book_id=None):
     row['unlegible_book_id'] = detail['book_id']
     row['unlegible_book_ids'] = detail['book_ids']
     return detail
+
+
+# ---------------------------------------------------------------------------
+# Step 1 TOC Heading Normalizer, Truncation/Prose Rejection & Dedup Helpers
+# ---------------------------------------------------------------------------
+import re as _re
+import unicodedata as _unicodedata
+
+_LIGATURE_FIRST = 0xFB00
+_LIGATURE_LAST = 0xFB06
+_PUA_RE = _re.compile(r"[\uE000-\uF8FF]+")
+_TRAILING_STOPWORD_RE = _re.compile(
+    r"\b(?:and|or|the|of|in|to|for|with|by|from|on|at|as|into|upon)\s*$",
+    _re.IGNORECASE,
+)
+_BODY_PROSE_PATTERNS = (
+    _re.compile(r"\bestablished\b.*\bin\s*$", _re.IGNORECASE),
+    _re.compile(r"^himself\s+is\s+the\b", _re.IGNORECASE),
+    _re.compile(r"\bwas\s+founded\s+in\s*$", _re.IGNORECASE),
+)
+_LEADING_NUM_RE = _re.compile(
+    r"^(?:(?:chapter|unit|part|section)\s+\d+[:.\-]?\s+|\d+(?:\.\d+)*\.?\s+)",
+    _re.IGNORECASE,
+)
+
+
+def has_pua_or_ligature(text):
+    """True when text contains any PUA glyph (U+E000..U+F8FF) or Latin ligature (U+FB00..U+FB06)."""
+    for ch in str(text or ""):
+        cp = ord(ch)
+        if PRIVATE_USE_FIRST <= cp <= PRIVATE_USE_LAST:
+            return True
+        if _LIGATURE_FIRST <= cp <= _LIGATURE_LAST:
+            return True
+    return False
+
+
+def normalize_heading(text):
+    """Normalize NFKC ligatures (e.g. ffi -> ffi), strip PUA Wingdings bullets, and clean whitespace."""
+    s = str(text or "")
+    s = _PUA_RE.sub(" ", s)
+    s = _unicodedata.normalize("NFKC", s)
+    s = s.replace("\u2014", " - ").replace("\u2013", "-")
+    s = _re.sub(r"\s+", " ", s).strip()
+    s = _re.sub(r"\s*\*+\s*$", "", s).strip()
+    return s
+
+
+def is_truncated_or_prose_heading(text):
+    """True when a heading is a comma-truncated fragment, trailing stopword, or incomplete body sentence."""
+    s = normalize_heading(text)
+    if not s:
+        return True
+    if s.endswith(","):
+        return True
+    if _TRAILING_STOPWORD_RE.search(s):
+        return True
+    for pat in _BODY_PROSE_PATTERNS:
+        if pat.search(s):
+            return True
+    return False
+
+
+def join_multiline_comma_headings(rows):
+    """Join consecutive rows where a multi-line chapter title ended with a trailing comma."""
+    joined = []
+    i = 0
+    items = list(rows or [])
+    while i < len(items):
+        cur = dict(items[i]) if isinstance(items[i], dict) else items[i]
+        if isinstance(cur, dict):
+            title = normalize_heading(cur.get("title"))
+            while title.endswith(",") and i + 1 < len(items) and isinstance(items[i + 1], dict):
+                nxt = items[i + 1]
+                same_book = str(cur.get("book_id") or "") == str(nxt.get("book_id") or "")
+                same_level = cur.get("level") == nxt.get("level")
+                nxt_title = normalize_heading(nxt.get("title"))
+                if same_book and same_level and nxt_title and not _LEADING_NUM_RE.match(nxt_title):
+                    title = f"{title} {nxt_title}".strip()
+                    i += 1
+                else:
+                    break
+            cur["title"] = title
+        joined.append(cur)
+        i += 1
+    return joined
+
+
+def _strip_heading_number(title):
+    return _LEADING_NUM_RE.sub("", normalize_heading(title)).strip().casefold()
+
+
+def dedup_numbered_headings(rows):
+    """Deduplicate near-duplicate numbered vs unnumbered headings (e.g. 'Delhi Manifesto' vs '14.4. Delhi Manifesto')."""
+    kept = []
+    index_by_key = {}
+    for row in rows or []:
+        if not isinstance(row, dict):
+            kept.append(row)
+            continue
+        item = dict(row)
+        item["title"] = normalize_heading(item.get("title"))
+        key = (str(item.get("book_id") or ""), _strip_heading_number(item["title"]))
+        if not key[1]:
+            continue
+        if key in index_by_key:
+            prev_idx = index_by_key[key]
+            prev = kept[prev_idx]
+            # Prefer the cleaner unnumbered title if both refer to the same topic, merging source_map
+            prev_numbered = bool(_LEADING_NUM_RE.match(prev.get("title", "")))
+            cur_numbered = bool(_LEADING_NUM_RE.match(item.get("title", "")))
+            merged_map = list(prev.get("source_map") or [])
+            for sm in item.get("source_map") or []:
+                if sm not in merged_map:
+                    merged_map.append(sm)
+            if prev_numbered and not cur_numbered:
+                item["source_map"] = merged_map
+                kept[prev_idx] = item
+            else:
+                prev["source_map"] = merged_map
+        else:
+            index_by_key[key] = len(kept)
+            kept.append(item)
+    return kept
