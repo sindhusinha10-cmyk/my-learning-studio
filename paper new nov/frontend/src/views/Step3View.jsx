@@ -327,6 +327,23 @@ export default function Step3View() {
           <button type="button" className="btn" onClick={runCritique} disabled={loading || critiquing || !aiStatus.configured}>
             <ShieldCheck size={14} /> Run Non-Author Critique
           </button>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+            <button type="button" className="btn" onClick={() => runAiAction('approve_ai_proposal')} disabled={loading || aiActionLoading || !aiStatus.configured || !selectedChapter} title="Accept AI proposal as canonical draft">
+              <Zap size={14} /> Approve AI Proposal
+            </button>
+            <button type="button" className="btn" onClick={() => runAiAction('edit_spec')} disabled={loading || aiActionLoading || !aiStatus.configured || !selectedChapter} title="Apply AI-guided spec edit">
+              <Edit2 size={14} /> Edit Spec
+            </button>
+            <button type="button" className="btn" onClick={() => runAiAction('reideate')} disabled={loading || aiActionLoading || !aiStatus.configured || !selectedChapter} title="Re-ideate chapter from placements">
+              <RotateCcw size={14} /> Re-ideate
+            </button>
+          </div>
+          {aiActionBanner && (
+            <div className={`alert alert-${aiActionBanner.type}`} style={{ marginTop: 8 }}>
+              {aiActionBanner.text}
+              <button type="button" onClick={() => setAiActionBanner(null)} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', marginLeft: 8 }} aria-label="Dismiss"><X size={14} /></button>
+            </div>
+          )}
           {chapters.length > 0 && setActiveTab && (
             <button type="button" className="btn btn-success" onClick={() => setActiveTab('step4')}>
               Proceed to Step 4 <ArrowRight size={14} />
