@@ -1,6 +1,6 @@
 # Status: aniket
 
-**Last Updated (UTC):** 2026-12-11T12:28:33Z
+**Last Updated (UTC):** 2026-12-11T14:05:00Z
 **Branch:** `arena/deepai-master-factory`
 
 ## Completed Work
@@ -10,24 +10,27 @@
   - Audited `economy` `coverage.json` (`127` units: `92` covered, `25` `PARTIAL` matcher/alias misses, `10` MP `GAP`s `t-22-s1`..`t-23-s5`) and `validation.json` (`0` promoted body headings across `136` books).
   - Updated `paper new nov/step1/canonical_topics.economy.json` with exact MP unit aliases for `t-22` and `t-23` alongside the `25` `PARTIAL` unit aliases.
 - **Part 2 - 10 Deepened, Current-Affairs-Enriched MP Economy `.md` Books (Live in Google Drive under `work/subjects/economy/books/`):**
-  - `mp_econ_t22_s1_land_use_cropping`, `mp_econ_t22_s2_major_crops`, `mp_econ_t22_s3_irrigation_cad_groundwater`, `mp_econ_t22_s4_msp_procurement_food_security`, `mp_econ_t22_s5_livestock_dairy_fisheries_mfp`, `mp_econ_t23_s1_mineral_deposits`, `mp_econ_t23_s2_mining_environment`, `mp_econ_t23_s3_industrial_regions_parks`, `mp_econ_t23_s4_msme_self_employment`, `mp_econ_t23_s5_power_discoms`.
-  - Deepened every book from brief 2-page notes into 4-to-5 page exam-ready chapters (`~700-1,000+` words each) incorporating verified 2024-2026 current affairs: MP Economic Survey 2025-26 (tabled 17 Feb 2026), Ken-Betwa Link Project (Dec 2024 foundation stone and Aug 2026 construction update), Modified PKC-ERCP Link MoA, CGWB 2025 Dynamic Groundwater Assessment, RMS 2025-26/2026-27/2027-28 Wheat MSP & MP bonus, KMS 2025-26/2026-27 Kharif MSP, NDDB 2024-25 & Fisheries Investors Conclave 2026, Ninth Tranche Critical Mineral Block Auctions (Nov 2026) & MMDR Amendment Bill 2026, GIS-2025 Bhopal (Rs. 30 lakh crore commitments & 18 policies), MP Industrial Promotion Policy 2025, PM MITRA Park Dhar (Sept 2025 foundation stone & Aug 2026 status), MP MSME Development Policy 2025, Omkareshwar Floating Solar Phase 1 (278 MW) + Phase 2 (200 MW) + 800 MW BESS (Nov 2026), Satpura-2 1,000 MW PSP (Chhindwara), and RDSS smart meter rollout (41.90 lakh installed by Jul 2026).
-  - Every book directory includes `book.md` (`#`/`##` headings, `<!-- page: N -->` markers, official URLs + dates), non-empty `pages.json` (`4-5` pages each), and `step0_meta.json` with exact `source_sha256`.
+  - `mp_econ_t22_s1_land_use_cropping` through `mp_econ_t23_s5_power_discoms` (`30` files: `book.md`, `pages.json`, `step0_meta.json`, exact `source_sha256`, `0` forbidden dashes).
 - **Part 3 - Webapp Research Pipeline Wiring (`B-013`, Live in Google Drive):**
-  - Added `paper new nov/step1/independent_research.py` (`run_independent_research`).
-  - Wired `POST /api/step1/independent-research` (plus `/api/step1/research`) in `paper new nov/step0/server.py` (preserving Mak's Port `8089` and leaving `legibility.py` untouched).
-  - Updated `paper new nov/frontend/src/views/Step1View.jsx` to call `POST /api/step1/independent-research` with `{ subject }` and display researched `.md` files, source URLs, and coverage percentages.
-- **Verified Counts:**
-  - All `37/37` files live in Google Drive (replaced originals moved to `mppsc/_gemini_backup/can be delete/`).
-  - `0` U+2013/U+2014 dashes verified across all files; valid JSON and matching `source_sha256` on all `10` books.
+  - Added `paper new nov/step1/independent_research.py` (`run_independent_research`) and wired `POST /api/step1/independent-research` (plus `/api/step1/research`) in `server.py` and `Step1View.jsx`.
+- **Part 4 - Architecture Decision Log & Economy Current Affairs 25-File Suite (Live in Google Drive):**
+  - Updated `architecture/ARCHITECTURE-LOG.md` (`497` lines, raw `.md`, `0` forbidden dashes) with the Monotonic Forward-Only Hybrid Pipeline Contract (Faults 1-6) and the Unbounded AI Visual & Storytelling Autonomy Principle.
+  - Created `work/subjects/economy/current/CURRENT-AFFAIRS-PLAN.md` and uploaded all **25 comprehensive Economy Current Affairs `.md` files** (`ca_01` through `ca_25`, `46,982` total words, `1,879` words/file avg, `5-6` pages each, `6-12` official 2024-2026 URLs per file, `0` forbidden dashes) plus `work/subjects/economy/current_index.json` (`146` total pages).
+- **Part 5 - Monotonic Forward-Only Hybrid Pipeline Hooks (Live in Google Drive):**
+  - Created `paper new nov/step0/pipeline_state.py` (`build_current_index`, `compute_dirty_units`, monotonic `read_pipeline_state`/`update_pipeline_state`, `get_subject_scoped_paths`, `compute_chapter_freshness`, per-chapter `update_chapter_signoff`).
+  - Updated `paper new nov/step0/server.py` (preserving Port `8089`, `independent-research`, and manual Owner gates): added `GET /api/step0/current-index`, `POST /api/step0/current-index/rebuild`, `GET /api/pipeline/state`, `GET /api/step1/dirty-units`, `GET /api/step5/signoff-manifest`, `mode="delta"` on Step 1 matching, subject-scoped Step 3/4/5 paths, and removed global `step3_status='HELD'` resets from Step 2.
+  - Updated `paper new nov/frontend/src/views/Step1View.jsx` with Current Affairs index count, Dirty Units badge, frozen TOC indicator, and **Run Delta Match (Keep Frozen TOC)** button.
+  - Did NOT touch Mak Neon's owned files (`step3/writer.py`, `step4/step_critic.py`, `step1/legibility.py`).
+  - All replaced Drive originals moved to `mppsc/_gemini_backup/can be delete/`.
 
 ## Remaining / Next
-- After the 5-minute Drive-to-GitHub sync pulls these files locally, run:
+- After Drive-to-GitHub sync pulls these files locally, run:
   - `cd "paper new nov/frontend" && npm run build && cd ../..`
   - `python tools/rebuild_book_md_index.py`
   - `python "paper new nov/step1/run_step1_subject.py" --subject economy`
   - `python "paper new nov/step1/step1_validate_snapshot.py" --subject economy`
   - `python tools/nodash.py`
+- Coordinate with Mak Neon (Step 3/4 `visual_showcase` & `ca_04` map prototypes), Claude (Step 3-5 frontend views), Antigravity (`ca_04` 8-milestone enrichment & Polity current affairs), and Kilo (`testing/` contract suite).
 
 ## Owner Gates
 - `Step 1 accept_toc`: `PENDING`

@@ -529,3 +529,21 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - `paper new nov/frontend/dist/`
   - `work/status/kilo.md`
   - `architecture/ARCHITECTURE-LOG.md`
+
+---
+
+### [2026-12-11T13:45:00Z] Mak: 2-Pass Creative Representation Planner, 4-Tier `visual_showcase`, Geo Assets, `ca_04` Prototypes & Step 4 Visual Curation (Staged Locally)
+- **Author:** Mak (`arena/deepai-master-factory`)
+- **Scope:**
+  - `paper new nov/step3/writer.py`: Added Pass-2 Creative Representation Planner (`plan_visual_showcases` via `free_model_router` `$0.00` routes + deterministic spatial/chronological fallback) and 4-tier `_render_visual_showcase` (`data_bound_map`, `interactive_spec`, `bespoke_svg`, `raster_6part_brief`). Enforces `@media print`-safe static SVG (sanitizing `<script>`, `on*`, `javascript:`), `.sr-only` text twin, and `<figcaption class="svg-story">`.
+  - `paper new nov/runtime/assets/geo/`: Created `mp_district_lineage_1956_2024.json` (all 9 MP reorganisation milestones: 1956 to 2023, 43 to 55 districts) and `mp_55_districts.topojson` (55 districts across 10 divisions + state boundary).
+  - `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/visuals/`: Created XML-verified static SVG prototypes `mp-district-evolution-1956-2026.svg` and `ken-betwa-link-cross-section.svg` with `.twin.html` companions (`.sr-only` + `<figcaption class="svg-story">`).
+  - `paper new nov/step4/step_critic.py`: Added `CRIT-VISUAL-SPATIAL` (`AC-STORY-13`) and `CRIT-VISUAL-CHRONO` (`AC-STORY-14`) advisory checks flagging dense spatial/chronological chapters lacking visual representation (strictly advisory; never gates pipeline or approves Owner gates).
+  - `paper new nov/step4/visual_options.py` & `paper new nov/step0/server.py`: Extended `POST /api/step4/select-visuals` with `approve_ai_proposal`, `edit_spec`, and `reideate` alongside `pick`, `keep`, and `revise`.
+- **Verification:**
+  - `paper new nov/step3/writer.py`, `paper new nov/step4/step_critic.py`, and `ca_04` book: Added 8-Dimension Comprehensive Depth Framework (`COMPREHENSIVE_DEPTH_DIMENSIONS`, `assess_comprehensive_depth`, advisory `CRIT-DEPTH-DECISION` / `CRIT-DEPTH-IMPACTS` / `CRIT-DEPTH-CONCEPTS`) and expanded all 6 Current Affairs books (`ca_01`..`ca_06`, 18 files) to `100.0%` (`8/8`) comprehensive depth coverage.
+  - `paper new nov/step3/tests/test_visual_showcase_and_curation.py`: `8/8` tests PASS.
+  - `python3 -m py_compile` clean on `writer.py`, `step_critic.py`, `visual_options.py`, `server.py`, and test suite.
+  - `tools/nodash.py` exit `0` across all 13 new/modified files (zero `U+2013`/`U+2014` dashes).
+  - Owner gates untouched: `Step 1 accept_toc` and `Step 5 sign-off` remain `PENDING`.
+- **Next:** Single-batch Drive upload upon Owner confirmation, followed by full Step 0-5 Port `8089` integration test after team sync of `pipeline_state.py`, `server.py`, and `Step1View.jsx`.

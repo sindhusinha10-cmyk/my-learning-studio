@@ -1,9 +1,29 @@
 # Status: mak
 
-**Last Updated (UTC):** `2026-12-11T12:50:00Z`
+**Last Updated (UTC):** `2026-12-11T13:45:00Z`
 **Branch:** `arena/deepai-master-factory` (synced via Google Drive `mppsc`; no direct GitHub push access from this session)
 
 ## Completed Work
+
+### 0. Creative Representation Planner, 4-Tier `visual_showcase`, Geo Assets, `ca_04` Prototypes & Step 4 Curation (Staged Locally, Ready for Batch Drive Upload) (2026-12-11)
+- **Step 3 2-Pass Creative Representation Planner & 4-Tier `visual_showcase` Renderer (`paper new nov/step3/writer.py`):**
+  - Implemented Pass-2 Creative Representation Planner (`plan_visual_showcases`, `_build_representation_planner_prompt`, `_ai_plan_visual_showcases` via `free_model_router.route_free_completion` using `$0.00` free admitted routes only, plus deterministic spatial/chronological fallback `_deterministic_plan_visual_showcases`), wired into `_enrich_with_ai` to insert proposals before `exam_companion`.
+  - Implemented 4-tier `_render_visual_showcase` supporting `data_bound_map`, `interactive_spec`, `bespoke_svg`, and `raster_6part_brief`. Every tier emits a `@media print`-safe static `<svg>` (sanitized: zero `<script>`, zero `on*` handlers, zero `javascript:` URIs, responsive `viewBox`, `<title>`, `<desc>`), an accessible `.sr-only` text twin, and a 2-3 sentence `<figcaption class="svg-story">`. Added `.sr-only`, `.visual-showcase`, and `@media print` CSS rules to `_chapter_html`.
+- **Verified Geo Assets & `ca_04` Static SVG Prototypes:**
+  - `paper new nov/runtime/assets/geo/mp_district_lineage_1956_2024.json`: all 9 MP reorganisation milestones (1956, 1972, 1998, 2000, 2003, 2008, 2013, 2018, 2023; counts `43 -> 45 -> 61 -> 45 -> 48 -> 50 -> 51 -> 52 -> 55`) with PIB/Act citations.
+  - `paper new nov/runtime/assets/geo/mp_55_districts.topojson`: valid quantized TopoJSON covering all 55 districts across 10 divisions plus state boundary.
+  - `work/subjects/current_affairs/current/ca_04_mp_governance_districts_river_interlinking_science/visuals/`: `mp-district-evolution-1956-2026.svg` + `.twin.html` and `ken-betwa-link-cross-section.svg` + `.twin.html` (XML-verified, print-safe, `.sr-only` + `<figcaption class="svg-story">`).
+- **Step 4 Critic Advisory Visual Checks (`paper new nov/step4/step_critic.py`):**
+  - Added `CRIT-VISUAL-SPATIAL` (`AC-STORY-13`) and `CRIT-VISUAL-CHRONO` (`AC-STORY-14`) advisory checks flagging dense spatial/chronological chapters that have no visual representation with `recommended_tiers`. Strictly advisory; never alters pipeline pass/fail or approves Owner gates.
+- **Step 4 Visual Curation Modes (`paper new nov/step4/visual_options.py` + `paper new nov/step0/server.py`):**
+  - Extended `select_visual_options` and `POST /api/step4/select-visuals` with `approve_ai_proposal`, `edit_spec`, and `reideate` alongside existing `pick`, `keep`, and `revise` modes (passing `proposal_id`, `edited_spec`, `reideate_prompt`, and `tier`).
+- **8-Dimension Comprehensive Depth Framework (`writer.py`, `step_critic.py`, `ca_04`):**
+  - Upgraded `_SYSTEM_PROMPT_TEACHING`, `_build_teaching_prompt`, `_SYSTEM_PROMPT_VISUAL_PLANNER`, and added `COMPREHENSIVE_DEPTH_DIMENSIONS` + `assess_comprehensive_depth()` covering: (1) facts & values, (2) context & backstory, (3) happening & mechanism, (4) decision-making & trade-offs, (5) often-overlooked/undescribed factors, (6) research & committee conclusions, (7) multi-dimensional & geopolitical impacts, and (8) relation with core syllabus concepts.
+  - Added 3 advisory Step 4 critic checks (`CRIT-DEPTH-DECISION`, `CRIT-DEPTH-IMPACTS`, `CRIT-DEPTH-CONCEPTS`) in `step_critic.py`.
+  - Expanded all 6 Current Affairs books (`ca_01` through `ca_06`: 18 files total - `book.md`, multi-page `pages.json`, `step0_meta.json`) to `100.0%` (`8/8`) comprehensive depth coverage with zero critic depth flags.
+- **Verification (`paper new nov/step3/tests/test_visual_showcase_and_curation.py`):**
+  - `8/8` unit/integration tests PASS; `python3 -m py_compile` clean on all 5 Python files; `tools/nodash.py` exit `0` across all 16 staged files (zero `U+2013`/`U+2014` dashes).
+  - Full Step 0-5 Port `8089` integration test awaits syncing the team's `pipeline_state.py`, `server.py`, and `Step1View.jsx` updates.
 
 ### 1. Unified `current/` Folder (`work/subjects/current_affairs/current/`) for `polity` + `modern-history` (India, World, MP) (2026-12-11)
 - **Master Plan & Cross-Reference Matrix:** Created and uploaded [work/subjects/current_affairs/current/](https://drive.google.com/drive/folders/1TmSHwSUc71_tfGM-TFAItPhAFP6lVkN8) containing [CURRENT-AFFAIRS-MASTER-PLAN.md](https://drive.google.com/file/d/1u15KMQiBOWcLeWsC-qPQkXGdgPT2TL8x/view?usp=drivesdk), mapping all `polity` and `modern-history` TOC topics across India, World, and Madhya Pradesh with legal, constitutional, historical, and scientific/technical depth.
