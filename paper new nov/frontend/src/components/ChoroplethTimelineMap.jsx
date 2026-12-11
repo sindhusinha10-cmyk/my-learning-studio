@@ -93,6 +93,8 @@ function FrameSvg({ frame, title }) {
     return (
       <svg viewBox="0 0 640 360" role="img" aria-label={title || frame.label} style={{ width: '100%', height: 'auto', display: 'block' }}>
         <title>{title ? `${title} - ${frame.label}` : frame.label}</title>
+      <desc>{frameTextTwin(frame)}</desc>
+        <desc>{frameTextTwin(frame)}</desc>
         {withPaths.map((r) => (
           <path
             key={r.id}
@@ -120,6 +122,7 @@ function FrameSvg({ frame, title }) {
       style={{ width: '100%', height: 'auto', display: 'block' }}
     >
       <title>{title ? `${title} - ${frame.label}` : frame.label}</title>
+      <desc>{frameTextTwin(frame)}</desc>
       {frame.regions.map((r, i) => {
         const x = (i % cols) * cell;
         const y = Math.floor(i / cols) * cell;

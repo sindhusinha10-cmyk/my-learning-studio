@@ -3370,7 +3370,6 @@ def build_handler(store):
                 return self.output(200, {'chapter_id': Path(name).stem, 'revisions': record})
             if url.path == '/api/pipeline/latest':
                 try:
-                    import sys
                     if str(PROJECT) not in sys.path:
                         sys.path.insert(0, str(PROJECT))
                     import pipeline_runner
@@ -5868,7 +5867,6 @@ def build_handler(store):
                     return self.output(200, {'ok': True, 'arena_prompt': state.get('arena_prompt')})
                 if self.path == '/api/pipeline/run':
                     try:
-                        import sys
                         if str(PROJECT) not in sys.path:
                             sys.path.insert(0, str(PROJECT))
                         import pipeline_runner
@@ -5884,7 +5882,6 @@ def build_handler(store):
                     return self.output(200, record)
                 if self.path == '/api/pipeline/latest':
                     try:
-                        import sys
                         if str(PROJECT) not in sys.path:
                             sys.path.insert(0, str(PROJECT))
                         import pipeline_runner
@@ -5992,7 +5989,6 @@ def build_handler(store):
                 if self.path == '/api/tests/run':
                     # POST /api/tests/run - Run tests with JUnit XML / Allure-compatible output
                     import subprocess
-                    import sys
                     report_dir = RUNTIME / 'test_reports'
                     report_dir.mkdir(parents=True, exist_ok=True)
                     report_file = report_dir / 'latest.xml'

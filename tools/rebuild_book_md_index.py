@@ -57,9 +57,10 @@ def _resolve_md_path(book_id, md_path):
 
     Older runs indexed book.md under the previous host's mppsc avd workspace.
     On this host the canonical markdown lives under paper new nov/book_md/<book_id>.md.
+    Returns an absolute path for stat/hashing; callers must convert to repo-relative for storage.
     """
-    if md_path and Path(md_path).is_file():
-        return md_path
+    if md_path and _abs_path(md_path).is_file():
+        return str(_abs_path(md_path))
     candidate = ROOT / 'paper new nov' / 'book_md' / f'{book_id}.md'
     if candidate.is_file():
         return str(candidate)
@@ -69,7 +70,7 @@ def _resolve_md_path(book_id, md_path):
 def _has_real_pages_json(md_path):
     """Return True if sibling pages.json exists, is > 2 bytes, and holds >= 1 page."""
     try:
-        pages_path = Path(md_path).parent / 'pages.json'
+        pages_path = _abs_path(md_path).parent / 'pages.json'
         if not pages_path.is_file() or pages_path.stat().st_size <= 2:
             return False
         data = json.loads(pages_path.read_text(encoding='utf-8'))
@@ -84,9 +85,9 @@ def _has_real_pages_json(md_path):
 
 def _is_real_md_book(book, md_path):
     """Reject pointer stubs (Original PDF remains at source path) and 0-page extracts."""
-    if not md_path or not Path(md_path).is_file():
+    if not md_path or not _abs_path(md_path).is_file():
         return False
-    p = Path(md_path)
+    p = _abs_path(md_path)
     try:
         if p.stat().st_size < 300:
             head = p.read_text(encoding='utf-8', errors='ignore')
@@ -95,7 +96,7 @@ def _is_real_md_book(book, md_path):
     except OSError:
         return False
     pages_done = book.get('pages_done')
-    if (pages_done is None or pages_done == 0) and not _has_real_pages_json(p):
+    if (pages_done is None or pages_done == 0) and not _has_real_pages_json(md_path):
         return False
     return True
 

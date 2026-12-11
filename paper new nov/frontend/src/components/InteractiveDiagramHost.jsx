@@ -87,6 +87,7 @@ function DiagramSvg({ spec, activeStep }) {
   return (
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={activeStep ? activeStep.title : 'Interactive diagram'} style={{ width: '100%', height: 'auto', display: 'block' }}>
       <title>{activeStep ? activeStep.title : 'Interactive diagram'}</title>
+      <desc>{twinFromSpec({ nodes: spec.nodes, edges: spec.edges, steps: spec.steps }, spec)}</desc>
       {spec.edges.map((e, i) => {
         const a = byId[e.from];
         const b = byId[e.to];

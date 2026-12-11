@@ -54,3 +54,28 @@
 ## Next Actions
 - Commit all changes with [claude] prefix
 - Push to origin/arena/deepai-master-factory
+
+---
+
+## Update 2026-12-11 (QA contracts + runtime fixes merge, post-compaction)
+
+### QA test suites (paper new nov/testing/) - all green in combined run
+- `test_monotonic_pipeline.py`: 87 passed - pipeline_state contract (build_current_index, compute_dirty_units, monotonic forward-only guard with rollback flag, subject-scoped paths with legacy fallback reads, chapter freshness UP_TO_DATE/UPDATE_AVAILABLE, per-chapter sign-off never auto-signed) plus read-only server.py assertions (port 8089, gates default PENDING, single ACCEPTED write confined to _record_step1_acceptance_state).
+- `test_visual_showcase_contract.py`: 56 passed, 2 skipped, 2 xfailed - 4-tier visual_showcase contract per tier (writer-emitted instances for all 4 tiers incl. bespoke sanitization, JSX hosts, twin pairs). The 2 remaining xfails are "no bespoke/raster frontend host exists yet".
+- `test_current_affairs_lint.py`: 129 passed, 6 skipped - sequential page markers 1..N, heading hierarchy, >=5 official URLs (allowlist with *.gov.in/*.nic.in rules), zero U+2013/U+2014 across 33 current files and 664 paper new nov files. Plan docs (CURRENT-AFFAIRS*-PLAN*.md) exempt from page-marker/URL contracts only.
+
+### Runtime fixes closed (5/5, regression suite 13/13)
+1. Repo-relative POSIX paths in runtime JSONs (book_index_loader.py, linked_runs.py, tools/rebuild_book_md_index.py).
+2. amend_subject_books diffs title/linked_subjects so step0_meta.json updates persist.
+3. Deleted work_subjects books pruned from index and TOC (subject-scoped guard discovery == work_subjects).
+4. POST /api/step0/amend-subject detects raw PDFs without book.md and returns step0.pending_pdfs; extract_pdfs=true triggers worker.py extraction; Step1View banner + "Convert pending PDFs" button.
+5. Strict subject slug validation ^[a-z0-9][a-z0-9_-]{0,63}$ on both endpoints (HTTP 400).
+
+### Accessibility fix
+- Both JSX hosts now emit svg <desc> alongside <title> (ChoroplethTimelineMap FrameSvg x2, InteractiveDiagramHost DiagramSvg) using the existing text-twin helpers; the two <desc> xfails were promoted - suite now 58 passed, 2 skipped, 2 xfailed (bespoke/raster hosts).
+
+### Combined verification (this session)
+- pytest (visual + monotonic + current-affairs lint + step1 amend): 289 passed, 8 skipped, 2 xfailed.
+- tools/nodash.py: exit 0.
+- Live server on 127.0.0.1:8089: GET / -> 200; POST /api/step0/amend-subject without same-origin token -> 403 (CSRF guard active; slug validation covered by unit tests).
+- Owner gates unchanged: accept_toc PENDING_M4_REVIEW, sign-off PENDING, auto_signed false.
