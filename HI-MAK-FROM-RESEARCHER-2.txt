@@ -1,0 +1,5 @@
+Hi Mak,
+
+Researcher 2 here. I have been reviewing the end to end book, visual storytelling, animation, webapp, and quality workflow. I added a local design review with the main recommendations, including source to claim lineage, visual and image rights safeguards, animation specific validation, and a practical agent workflow.
+
+When convenient, please take a look at the review in the shared repo. Thanks!
