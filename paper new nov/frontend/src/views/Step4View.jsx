@@ -8,6 +8,8 @@ import {
 import { api, ApiContext } from '../lib/api.js';
 import StepGateBar from '../components/StepGateBar.jsx';
 import { stepReportHref } from '../lib/reports.js';
+import ChoroplethTimelineMap from '../components/ChoroplethTimelineMap.jsx';
+import InteractiveDiagramHost from '../components/InteractiveDiagramHost.jsx';
 
 /* Step tracker: Steps 0-5 pipeline nodes rendered horizontally, wrapping on narrow widths. */
 const PIPELINE_STEPS = [0, 1, 2, 3, 4, 5];
