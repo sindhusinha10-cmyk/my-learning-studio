@@ -241,6 +241,40 @@ export default function Step3View() {
     }
   };
 
+  const runAiAction = async (action) => {
+    if (!selectedChapter) {
+      setAiActionBanner({ type: 'warn', text: 'Select or generate a chapter first.' });
+      return;
+    }
+    if (!aiStatus.configured || !aiStatus.models?.length) {
+      setAiActionBanner({ type: 'error', text: 'AI vault not configured or no free models available.' });
+      return;
+    }
+    const chapter_id = selectedChapter.replace(/\.html$/, '');
+    const confirmMsg = {
+      approve_ai_proposal: `Accept the AI proposal for "${chapter_id}" and record it as the canonical draft?`,
+      edit_spec: `Apply an AI-guided spec edit to "${chapter_id}" and persist the revised chapter?`,
+      reideate: `Re-ideate the chapter structure for "${chapter_id}" from the step-2 placements? This will overwrite the current draft.`,
+    }[action];
+    if (!window.confirm(confirmMsg)) return;
+
+    setAiActionLoading(true);
+    setAiActionBanner(null);
+    try {
+      const res = await api.post('/api/step3/ai-action', { action, chapter_id });
+      setAiActionBanner({
+        type: res.ok ? 'ok' : 'warn',
+        text: res.message || `AI action "${action}" completed.`,
+      });
+      await loadState();
+      if (res.generated?.length) setSelectedChapter(res.generated[0]);
+    } catch (e) {
+      setAiActionBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setAiActionLoading(false);
+    }
+  };
+
   const runCritique = async () => {
     if (!selectedChapter) {
       setBanner({ type: 'warn', text: 'Select or generate a chapter first.' });
