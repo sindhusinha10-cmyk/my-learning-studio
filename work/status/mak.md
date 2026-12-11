@@ -1,6 +1,6 @@
 # Status: mak
 
-**Last Updated (UTC):** 2026-12-11T09:17:00Z
+**Last Updated (UTC):** `2026-12-11T12:15:00Z`
 **Branch:** `arena/deepai-master-factory` (synced via Google Drive `mppsc`; no direct GitHub push access from this session)
 
 ## Completed Work
@@ -78,3 +78,35 @@
 ## Owner Gates
 - `Step 1 accept_toc`: `PENDING`
 - `Step 5 sign-off`: `PENDING`
+## 2026-12-11T12:15:00Z Execution Update: `modern-history` Gap Research, 10 Sourced `.md` Books & Webapp Research Pipeline
+
+### Part 1: `modern-history` Audit & `toc_extractor.py` Page-Marker + `promoted_body_headings` Fix
+- Audited `work/subjects/modern-history/step1/coverage.json` (`93/128` = `72.7%` in Drive snapshot; `90/128` = `70.3%` in Kilo's latest run) and isolated every uncovered unit:
+  - **12 GAP units:** all 6 units of `t-21` (`Madhya Pradesh in the Freedom Struggle`: `t-21-s1` to `t-21-s6`) and all 6 units of `t-22` (`Formation, Reorganisation and Cultural Heritage of Madhya Pradesh`: `t-22-s1` to `t-22-s6`).
+  - **23 PARTIAL units:** `t-3` (`s4, s5, s6`), `t-5` (`s2, s4`), `t-6` (`s1..s4`), `t-7` (`s1..s4`), `t-10` (`s1`), `t-13` (`s1..s3`), `t-19` (`s2, s3, s5`), and `t-23` (`s1, s4, s5`).
+- Verified `promoted_body_headings` in `paper new nov/step1/service.py` (`L2000-2056`): clean `#`/`##`-headed Markdown books always produce `report['content'] > 0` and never trigger `promoted_body_headings`.
+- Updated `SHEET_RE` in `paper new nov/step1/toc_extractor.py` ([Drive](https://drive.google.com/file/d/1CQ7xZz74Tjv2j8mTbD9grwg-HZ5QQ-K2/view?usp=drivesdk)) so deterministic page locators recognize `<!-- page: N -->` (with colon) and `[Page N]` alongside `## PDF sheet N`, `## Page N`, and `<!-- page N -->`.
+
+### Part 2: 10 Sourced Markdown Research Books (`work/subjects/modern-history/books/<book_id>/`)
+Created and uploaded 10 authoritative sourced books (30 files total: `book.md`, non-empty `pages.json`, and `step0_meta.json` with exact `source_sha256`, `source_type: "independent_research"`, and verified primary/official URLs):
+1. `mh_res_01_mp_freedom_early_1842_1922` ([folder](https://drive.google.com/drive/folders/1AtPQ7KJMr-wpWvynLIv7TPkb3-Bl8b3B)): Bundela Rebellion 1842, Revolt of 1857 in MP, `t-21-s1`, `t-21-s2`.
+2. `mh_res_02_mp_satyagraha_tripuri_1923_1949` ([folder](https://drive.google.com/drive/folders/1LDm8QkSLqp3EiHfMEfiZgPOu2SczXGwJ)): Non-Cooperation/Civil Disobedience & Jungle Satyagraha (`t-21-s3`), Flag Satyagraha 1923 & Charan Paduka 1931 (`t-21-s4`), Tripuri Congress 1939 (`t-21-s5`), Quit India & Bhopal Merger 1949 (`t-21-s6`).
+3. `mh_res_03_mp_formation_reorganisation_1950_2000` ([folder](https://drive.google.com/drive/folders/1JN3cM090knuK9zbnVMaZQkQAYzscd1KR)): MP in 1950 (`t-22-s1`), Madhya Bharat/Vindhya Pradesh/Bhopal (`t-22-s2`), States Reorganisation Act 1956 & Vidarbha (`t-22-s3`), Chhattisgarh Act 2000 (`t-22-s4`).
+4. `mh_res_04_mp_cultural_heritage_monuments` ([folder](https://drive.google.com/drive/folders/1ZdIiayE2LVeYaxqb7nwNLiZkIT0eugdC)): Languages/Fairs/Sects (`t-22-s5`) and UNESCO Monuments/Sites/Archives (`t-22-s6`).
+5. `mh_res_05_central_india_colonial_princely` ([folder](https://drive.google.com/drive/folders/1lbmHGLZ0k2ImsLE_j2mqE4cxr5svUtWL)): Central India Agency (`t-19-s2`), Gwalior/Indore/Bhopal/Rewa (`t-19-s3`), Railways & Coal (`t-19-s5`).
+6. `mh_res_06_annexations_lapse_1858_crown` ([folder](https://drive.google.com/drive/folders/13t7oet8ce222S4ShiCJu9C8EonzR8NWT)): Doctrine of Lapse (`t-3-s4`), Awadh/Punjab/Sindh (`t-3-s5`), Annexation language (`t-3-s6`), Queen's Proclamation 1858 (`t-10-s1`).
+7. `mh_res_07_trade_drain_currency_tariff` ([folder](https://drive.google.com/drive/folders/1_brzP-PuKpTjSsoISoOXKypNHx7U12b6)): Raw materials & Terms of Trade (`t-5-s2`), Currency/Exchange/Tariff debate (`t-5-s4`).
+8. `mh_res_08_famines_rural_crisis_codes` ([folder](https://drive.google.com/drive/folders/1BtvbDkc4Do-XLAWEHB4N_d4s3goLvBrQ)): Sequence of Famines (`t-6-s1`), Revenue/Export (`t-6-s2`), Famine Codes (`t-6-s3`), Debt/Moneylenders/Land Alienation (`t-6-s4`).
+9. `mh_res_09_caste_women_social_legislation` ([folder](https://drive.google.com/drive/folders/1MuMcxwJ16dNgPo0brEkzr0sQrQKDBEqE)): Caste & Untouchability (`t-7-s1`), Condition of Women (`t-7-s2`), Sati Regulation 1829 (`t-7-s3`), Widow Remarriage 1856 & Age of Consent 1891 (`t-7-s4`).
+10. `mh_res_10_revolutionary_and_post_independence` ([folder](https://drive.google.com/drive/folders/10Va8PfmNE-itULhG1OYt_05escTb2uWn)): Anushilan/Jugantar (`t-13-s1`), Ghadar (`t-13-s2`), HRA/HSRA (`t-13-s3`), Union Consolidation (`t-23-s1`), One Party Dominance (`t-23-s4`), Emergency & Coalition Politics (`t-23-s5`).
+
+### Part 3: Webapp Independent Research Pipeline (`server.py` + `Step1View.jsx`)
+- Implemented `POST /api/step1/independent-research` (plus `/api/step1/research` compatibility alias) in `paper new nov/step0/server.py` ([Drive](https://drive.google.com/file/d/1lAZNotZngqB7-UVCFo6DG6nA5PPlzVKF/view?usp=drivesdk)): reads `coverage.json` `GAP`/`PARTIAL` units, invokes `free_model_router.route_free_completion` (`$0.00` free admitted routes only), writes `work/subjects/<slug>/books/<book_id>/{book.md,pages.json,step0_meta.json}` with zero forbidden dashes, updates `book_md_index.json`, and triggers a Step 1 rebuild while preserving `PENDING` Owner gates.
+- Updated `paper new nov/frontend/src/views/Step1View.jsx` ([Drive](https://drive.google.com/file/d/1KNf0mgpUgCkuMZjxI73KZr8dSX1KCV6h/view?usp=drivesdk)) to call `POST /api/step1/independent-research` with `{ subject }` and display created `.md` books, source citation URLs, route/model provenance, Step 1 rebuild status, and coverage before/after percentage.
+
+### Part 4: Verification Results & Owner Gates
+- `toc_extractor._parse_markdown` + `legibility.is_unlegible` verified across all 10 research books: **47 clean `#`/`##` headings extracted, 0 unlocated, 0 unlegible, 0 `promoted_body_headings`**.
+- Simulated `modern-history` coverage across all 128 syllabus units: **Before: `93/128` (`72.7%`, `12` GAP, `23` PARTIAL) [Drive snapshot] / `90/128` (`70.3%`) [Kilo run] -> Simulated After: `128/128` (`100.0%`, `0` GAP, `0` PARTIAL, target `>= 90.0%` exceeded)**.
+- `python3 -m py_compile` passed on `server.py` and `toc_extractor.py`; `tools/nodash.py` exited `0` across all 30 research book files and all 3 modified source files.
+- **Local Windows follow-up required:** Pull/sync from Drive, run Step 1 rebuild for `modern-history` on the local corpus to refresh `runtime/step1/modern-history/{toc,skeleton,coverage,validation}.json`, and `git commit` + `git push` to `arena/deepai-master-factory`.
+- **Owner Gates:** `Step 1 accept_toc` = `PENDING`; `Step 5 sign-off` = `PENDING` (never auto-accepted).

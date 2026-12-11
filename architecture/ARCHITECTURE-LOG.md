@@ -462,3 +462,10 @@ Strictly zero U+2013 (en-dash) and zero U+2014 (em-dash) characters.
   - paper new nov/frontend/dist/
   - work/status/kilo.md
   - architecture/ARCHITECTURE-LOG.md
+
+### 2026-12-11T12:15:00Z [mak] modern-history Gap Research (10 Sourced `.md` Books), `toc_extractor.py` Page-Marker Fix & Webapp Independent Research Pipeline
+
+- **Audit & `toc_extractor.py`:** Confirmed all 12 `modern-history` GAP units belong to MP topics `t-21` (6) and `t-22` (6), and 23 PARTIAL units span `t-3`, `t-5`, `t-6`, `t-7`, `t-10`, `t-13`, `t-19`, `t-23`. Updated `SHEET_RE` in `paper new nov/step1/toc_extractor.py` to support `<!-- page: N -->` and `[Page N]` alongside existing dialects; verified 47/47 headings in clean `#`/`##` Markdown books extract with 0 unlocated headings and 0 `promoted_body_headings`.
+- **Sourced Research Corpus (`work/subjects/modern-history/books/`):** Created and uploaded 10 authoritative books (`mh_res_01_mp_freedom_early_1842_1922` through `mh_res_10_revolutionary_and_post_independence`), each with `book.md`, non-empty `pages.json`, and `step0_meta.json` (`source_type: "independent_research"`, exact `source_sha256`, verified primary/official URLs). Simulated coverage rises from `70.3%` (`90/128`) / `72.7%` (`93/128`) to `100.0%` (`128/128`, `0` GAP, `0` PARTIAL).
+- **Webapp Research Pipeline:** Implemented `POST /api/step1/independent-research` (and `/api/step1/research` alias) in `paper new nov/step0/server.py` using `free_model_router.route_free_completion` (`$0.00` free admitted routes only), updating `book_md_index.json` and triggering Step 1 rebuild. Wired `paper new nov/frontend/src/views/Step1View.jsx` to call the endpoint and render created `.md` books, citations, and coverage delta.
+- **Verification & Gates:** `py_compile` clean; `tools/nodash.py` exit `0` across all 30 book files, `toc_extractor.py`, `server.py`, `Step1View.jsx`, `work/status/mak.md`, and `architecture/ARCHITECTURE-LOG.md`. Owner gates (`Step 1 accept_toc`, `Step 5 sign-off`) remain `PENDING`.
