@@ -1,0 +1,14 @@
+{
+  "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+  "subject": "polity",
+  "title": "Amendment of the Constitution, Basic Structure Doctrine and 2023 to 2026 Constitutional Reforms",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://www.pib.gov.in/PressNoteDetails.aspx?NoteId=157709&ModuleId=3&reg=22&lang=13",
+    "https://www.pib.gov.in/FactsheetDetails.aspx?id=150905&ModuleId=16&reg=3&lang=1",
+    "https://prsindia.org/billtrack/the-constitution-one-hundred-and-twenty-ninth-amendment-bill-2024"
+  ],
+  "source_sha256": "a4e9b4d53b1cb63e1dd5bf91e3798fd7c46cd87fd7366aea668ff5b3ecaef67d",
+  "pages_count": 2,
+  "generated_at": "2026-12-11T12:27:14Z"
+}

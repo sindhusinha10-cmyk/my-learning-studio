@@ -1,0 +1,14 @@
+{
+  "book_id": "pol_res_02_union_state_exec_parliament_ca",
+  "subject": "polity",
+  "title": "Union Executive, State Executive, Parliament and State Legislatures (with 2024 to 2026 Developments)",
+  "source_type": "independent_research",
+  "source_urls": [
+    "https://www.pib.gov.in/FactsheetDetails.aspx?id=150905&ModuleId=16&reg=3&lang=1",
+    "https://prsindia.org/billtrack/the-constitution-one-hundred-and-twenty-ninth-amendment-bill-2024",
+    "https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2290995&reg=3&lang=1"
+  ],
+  "source_sha256": "2f693e5aaa1e3d7680106a605738aac2a27aeec377c3443c3fb05ead10a80df9",
+  "pages_count": 2,
+  "generated_at": "2026-12-11T12:27:14Z"
+}
