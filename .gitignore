@@ -80,3 +80,10 @@ REVIEW_REQUEST_QWEN_FREEBUFF.md
 
 # Kilo local cache
 .kilo-cache/
+
+# Agent local state and caches (never commit)
+.freebuff/
+.kilo/
+.perch/
+.claude/
+.codex/
