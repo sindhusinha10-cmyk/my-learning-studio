@@ -57,6 +57,10 @@ export default function Step3View() {
   const [critique, setCritique] = useState(null);
   const [critiquing, setCritiquing] = useState(false);
 
+  /* AI Proposal Actions */
+  const [aiActionLoading, setAiActionLoading] = useState(false);
+  const [aiActionBanner, setAiActionBanner] = useState(null);
+
   /* Revision rounds (Round 1..4) */
   const [revisions, setRevisions] = useState(null);
   const [ownerComment, setOwnerComment] = useState('');
