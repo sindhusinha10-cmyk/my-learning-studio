@@ -84,6 +84,11 @@ REVIEW_REQUEST_QWEN_FREEBUFF.md
 # Agent local state and caches (never commit)
 .freebuff/
 .kilo/
+.kilo-cache/
 .perch/
 .claude/
 .codex/
+.pytest_cache/
+.vscode/
+.clinerules/
+.kilorules/
