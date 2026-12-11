@@ -79,7 +79,7 @@ def test_current_files_zero_dashes():
 
 def test_repo_zero_dashes_across_subjects_and_paper_new_nov():
     trees = [ROOT / "work" / "subjects", ROOT / "paper new nov"]
-    skip_dirs = {"node_modules", "dist", "runtime", "reports", "Python", ".git", "__pycache__", ".venv"}
+    skip_dirs = {"node_modules", "dist", "runtime", "reports", "Python", ".git", "__pycache__", ".venv", "allure-results"}
     violations = []
     for tree in trees:
         if not tree.is_dir():
