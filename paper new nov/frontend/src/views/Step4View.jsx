@@ -612,6 +612,110 @@ export default function Step4View() {
         </motion.div>
       </div>
 
+      {/* Section: Progressive Hydration Visual Hosts (Step 4 rendering demo) */}
+      <motion.div className="card" style={{ padding: 16, marginBottom: 16 }} {...fadeUp}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+          <h3 style={{ margin: 0, fontSize: 16 }}>Progressive Hydration Visual Hosts</h3>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <span className="badge badge-accent" style={{ fontSize: 10 }}>
+              <Sparkle size={10} /> Static-first, print-safe
+            </span>
+          </div>
+        </div>
+        <p className="muted" style={{ fontSize: 12, marginBottom: 14 }}>
+          Two hydration hosts are now wired into Step 4 book rendering. They keep a static figure (SVG + .sr-only twin + figcaption.svg-story) as the canonical layer, and add scrubber/step controls as a progressive enhancement hidden in print via <code>.no-print</code> / <code>@media print</code> rules in <code>index.css</code>.
+        </p>
+        <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))' }}>
+          {/* ChoroplethTimelineMap demo */}
+          <ChoroplethTimelineMap
+            title="Madhya Pradesh District Reorganisation Timeline (1956-2023)"
+            caption="District count evolution across 10 divisions. Interactive scrubber is a progressive enhancement; print shows static final frame with full .sr-only text twin."
+            spec={{
+              tier: 'data_bound_map',
+              title: 'Madhya Pradesh District Reorganisation Timeline (1956-2023)',
+              caption: 'District count evolution across 10 divisions. Interactive scrubber is a progressive enhancement; print shows static final frame with full .sr-only text twin.',
+              text_twin: '1956: MP formed with 43 districts. 1972: Bhopal, Rajnandgaon added (45). 1998: 16 districts added (61). 2000: Chhattisgarh carved out (45). 2003: Ashoknagar, Anuppur, Burhanpur (48). 2008: Alirajpur, Singrauli (50). 2013: Agar Malwa (51). 2018: Niwari (52). 2023: Mauganj, Maihar, Pandhurna (55).',
+              frames: [
+                { label: '1956 Formation', year: 1956, regions: [
+                  { name: 'MP (1956)', value: 43, fill: '#4f46e5' },
+                  { name: '43 Districts', value: 43, fill: '#6366f1' },
+                ]},
+                { label: '1972 Bhopal/Rajnandgaon', year: 1972, regions: [
+                  { name: 'Bhopal', value: 1, fill: '#8b5cf6' },
+                  { name: 'Rajnandgaon', value: 1, fill: '#a855f7' },
+                  { name: 'Total', value: 45, fill: '#4f46e5' },
+                ]},
+                { label: '1998 Singhdeo/Dubey', year: 1998, regions: [
+                  { name: 'New Districts', value: 16, fill: '#ec4899' },
+                  { name: 'Total', value: 61, fill: '#4f46e5' },
+                ]},
+                { label: '2000 Chhattisgarh Carve-out', year: 2000, regions: [
+                  { name: 'Chhattisgarh', value: 16, fill: '#ef4444' },
+                  { name: 'MP Remaining', value: 45, fill: '#4f46e5' },
+                ]},
+                { label: '2003 Three New', year: 2003, regions: [
+                  { name: 'Ashoknagar', value: 1, fill: '#f97316' },
+                  { name: 'Anuppur', value: 1, fill: '#fb923c' },
+                  { name: 'Burhanpur', value: 1, fill: '#fdba74' },
+                  { name: 'Total', value: 48, fill: '#4f46e5' },
+                ]},
+                { label: '2008 Two New', year: 2008, regions: [
+                  { name: 'Alirajpur', value: 1, fill: '#14b8a6' },
+                  { name: 'Singrauli', value: 1, fill: '#0d9488' },
+                  { name: 'Total', value: 50, fill: '#4f46e5' },
+                ]},
+                { label: '2013 Agar Malwa', year: 2013, regions: [
+                  { name: 'Agar Malwa', value: 1, fill: '#22c55e' },
+                  { name: 'Total', value: 51, fill: '#4f46e5' },
+                ]},
+                { label: '2018 Niwari', year: 2018, regions: [
+                  { name: 'Niwari', value: 1, fill: '#eab308' },
+                  { name: 'Total', value: 52, fill: '#4f46e5' },
+                ]},
+                { label: '2023 Three New', year: 2023, regions: [
+                  { name: 'Mauganj', value: 1, fill: '#06b6d4' },
+                  { name: 'Maihar', value: 1, fill: '#0891b2' },
+                  { name: 'Pandhurna', value: 1, fill: '#0e7490' },
+                  { name: 'Total', value: 55, fill: '#4f46e5' },
+                ]},
+              ],
+            }}
+          />
+
+          {/* InteractiveDiagramHost demo */}
+          <InteractiveDiagramHost
+            title="KBLP Hydrological Flow: Ken to Betwa Basin Transfer"
+            caption="Step-through diagram of the Ken-Betwa Link Project. Static schematic shown first; step controls are a progressive enhancement hidden in print."
+            spec={{
+              tier: 'interactive_spec',
+              title: 'KBLP Hydrological Flow: Ken to Betwa Basin Transfer',
+              caption: 'Step-through diagram of the Ken-Betwa Link Project. Static schematic shown first; step controls are a progressive enhancement hidden in print.',
+              text_twin: 'Nodes: Ken Basin (surplus), Daudhan Dam, Link Canal (216.465 km), Barua Sagar, Betwa Basin (deficit). Connections: Ken Basin to Daudhan Dam, Daudhan Dam to Link Canal, Link Canal to Barua Sagar, Barua Sagar to Betwa Basin. Walkthrough: Step 1 - Ken basin monsoon surplus identified. Step 2 - Daudhan Dam (96.7 m) regulates flow. Step 3 - Link canal transfers surplus across inter-basin divide. Step 4 - Barua Sagar near Jhansi receives flow. Step 5 - Betwa basin deficit relieved via integrated sub-projects.',
+              nodes: [
+                { id: 'ken', label: 'Ken Basin\n(Surplus)', x: 80, y: 100 },
+                { id: 'dam', label: 'Daudhan Dam\n(96.7 m)', x: 260, y: 100 },
+                { id: 'canal', label: 'Link Canal\n(216.5 km)', x: 440, y: 100 },
+                { id: 'barua', label: 'Barua Sagar\n(near Jhansi)', x: 620, y: 100 },
+                { id: 'betwa', label: 'Betwa Basin\n(Deficit)', x: 800, y: 100 },
+              ],
+              edges: [
+                { from: 'ken', to: 'dam', label: 'Regulated' },
+                { from: 'dam', to: 'canal', label: 'Transfers' },
+                { from: 'canal', to: 'barua', label: 'Flows to' },
+                { from: 'barua', to: 'betwa', label: 'Relieves' },
+              ],
+              steps: [
+                { id: 's1', title: 'Monsoon Surplus Identification', body: 'Hydrological balance studies identify the Ken basin as water-surplus during monsoon peaks over the Bundelkhand crystalline plateau.', highlight: ['ken'] },
+                { id: 's2', title: 'Daudhan Dam Regulation', body: 'The 96.7-meter-high composite dam on the Ken River in Panna/Chhatarpur regulates monsoon flows and generates hydropower.', highlight: ['dam'] },
+                { id: 's3', title: 'Inter-Basin Transfer', body: 'The 216.465 km link canal transfers surplus water across the inter-basin divide from Daudhan toward the Betwa system.', highlight: ['canal'] },
+                { id: 's4', title: 'Barua Sagar Confluence', body: 'Water reaches Barua Sagar near Jhansi, entering the Betwa system through the engineered confluence.', highlight: ['barua'] },
+                { id: 's5', title: 'Betwa Basin Relief', body: 'Integrated sub-projects (Lower Orr, Kotha Barrage, Bina Complex) plus pressurized micro-irrigation reduce conveyance losses 30-50%.', highlight: ['betwa'] },
+              ],
+            }}
+          />
+        </div>
+      </motion.div>
+
       {/* Section: Validation & Testing summary */}
       {(validation || testing) && (
         <motion.div className="card" style={{ padding: 16, marginBottom: 16 }} {...fadeUp}>
