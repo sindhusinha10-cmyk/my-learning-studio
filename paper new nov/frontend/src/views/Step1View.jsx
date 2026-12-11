@@ -313,6 +313,10 @@ export default function Step1View() {
   const [testing, setTesting] = useState(null);
   const [research, setResearch] = useState(null);
   const [researching, setResearching] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(null);
+  const [dirtyUnitsInfo, setDirtyUnitsInfo] = useState(null);
+  const [pipelineStateInfo, setPipelineStateInfo] = useState(null);
+  const [deltaRunning, setDeltaRunning] = useState(false);
   const [validating, setValidating] = useState(false);
   const [testingStep1, setTestingStep1] = useState(false);
   const [nodeSearch, setNodeSearch] = useState('');
@@ -333,16 +337,21 @@ export default function Step1View() {
     setLoading(true);
     try {
       const subjectParam = selectedSubject ? `?subject=${selectedSubject}` : '';
-      const [st, acc, prep] = await Promise.all([
+      const [st, acc, prep, curIdxRes, dirtyRes] = await Promise.all([
         api.get(`/api/step1/state${subjectParam}`),
         api.get(`/api/step1/acceptance-status${subjectParam}`).catch(() => null),
         selectedSubject
           ? api.get(`/api/step1/prepared-toc${subjectParam}`).catch(() => null)
           : Promise.resolve(null),
+        api.get(`/api/step0/current-index${subjectParam}`).catch(() => null),
+        api.get(`/api/step1/dirty-units${subjectParam}`).catch(() => null),
       ]);
       setData(st);
       setAcceptance(acc);
       setPrepared(prep);
+      setCurrentIndex(curIdxRes?.current_index || null);
+      setDirtyUnitsInfo(dirtyRes?.dirty_units || null);
+      setPipelineStateInfo(dirtyRes?.pipeline_state || null);
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
     } finally {
@@ -654,6 +663,31 @@ export default function Step1View() {
     }
   };
 
+  const runDeltaMatch = async () => {
+    setDeltaRunning(true);
+    setBanner(null);
+    try {
+      const targetSubj = selectedSubject || 'economy';
+      const res = await api.post('/api/step1/build', {
+        mode: 'delta',
+        subject: targetSubj,
+      });
+      if (res?.dirty_units) setDirtyUnitsInfo(res.dirty_units);
+      if (res?.pipeline_state) setPipelineStateInfo(res.pipeline_state);
+      const dirtyCount = res?.dirty_units?.dirty_count ?? 0;
+      const frozenLabel = res?.toc_frozen ? 'Frozen TOC preserved' : 'TOC stays manual (Owner Gate untouched)';
+      setBanner({
+        type: 'ok',
+        text: `Delta match completed (${dirtyCount} dirty unit(s)). ${frozenLabel}.`,
+      });
+      await load();
+    } catch (e) {
+      setBanner({ type: 'error', text: e.message || String(e) });
+    } finally {
+      setDeltaRunning(false);
+    }
+  };
+
   const merge = async () => {
     setLoading(true);
     setBanner(null);
@@ -679,19 +713,12 @@ export default function Step1View() {
       });
     }
     try {
-      const subjectParam = selectedSubject ? `?subject=${selectedSubject}` : '';
-      const report = await api.post(`/api/step1/independent-research${subjectParam}`, {
-        subject: selectedSubject || undefined,
-      });
+      const targetSubj = selectedSubject || 'economy';
+      const report = await api.post('/api/step1/independent-research', { subject: targetSubj });
       setResearch(report);
-      const createdCount = (report.created_books || []).length;
-      const covDelta = (report.coverage_before_pct != null && report.coverage_after_pct != null)
-        ? ` | Coverage: ${report.coverage_before_pct}% -> ${report.coverage_after_pct}%`
-        : '';
-      setBanner({
-        type: report.ok ? 'ok' : 'warn',
-        text: `Independent Research ${report.ok ? 'completed' : 'failed'}: ${createdCount} sourced .md book(s) written (${report.total_slots_added || 0} slots)${covDelta}.`,
-      });
+      const bookCount = (report.researched_books || []).length;
+      const covTxt = report.coverage_after_pct != null ? `, coverage: ${report.coverage_after_pct}%` : '';
+      setBanner({ type: report.ok ? 'ok' : 'warn', text: `Independent Research ${report.ok ? 'completed' : 'failed'} (${bookCount} sourced .md books${covTxt}).` });
       await load();
     } catch (e) {
       setBanner({ type: 'error', text: e.message || String(e) });
@@ -896,11 +923,49 @@ export default function Step1View() {
           <button type="button" className={`btn ${currentStageIndex === 1 ? 'btn-primary' : ''}`} onClick={merge} disabled={loading || nodes.length === 0} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <GitMerge size={14} /> Merge TOC
           </button>
-            <button type="button" className={`btn ${currentStageIndex === 2 ? 'btn-primary' : ''}`} onClick={runResearch} disabled={researching} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <button type="button" className={`btn ${currentStageIndex === 2 ? 'btn-primary' : ''}`} onClick={runResearch} disabled={researching || !data?.toc?.consolidated_id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               <Brain size={14} /> Independent research
             </button>
           <button type="button" className="btn" onClick={() => setShowOptions(!showOptions)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
             <ChevronDown size={14} /> Options
+          </button>
+        </div>
+        <div
+          style={{
+            display: 'flex',
+            gap: 10,
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            marginTop: 10,
+            padding: '8px 12px',
+            background: 'var(--surface-2)',
+            border: '1px solid var(--border)',
+            borderRadius: 8,
+            fontSize: 12,
+          }}
+        >
+          <span className="badge" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <FileText size={12} /> Current Affairs Index: {currentIndex?.count ?? 0}
+          </span>
+          <span
+            className={`badge ${(dirtyUnitsInfo?.dirty_count ?? 0) > 0 ? 'badge-warn' : 'badge-ok'}`}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+          >
+            <Layers size={12} /> Dirty Units: {dirtyUnitsInfo?.dirty_count ?? 0}
+          </span>
+          {pipelineStateInfo?.stage && (
+            <span className="muted" style={{ fontSize: 11 }}>
+              Stage: {pipelineStateInfo.stage}{pipelineStateInfo.toc_frozen ? ' (TOC Frozen)' : ''}
+            </span>
+          )}
+          <button
+            type="button"
+            className="btn"
+            onClick={runDeltaMatch}
+            disabled={deltaRunning || loading}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginLeft: 'auto', fontSize: 12 }}
+          >
+            <RefreshCw size={13} /> {deltaRunning ? 'Running Delta Match...' : 'Run Delta Match (Keep Frozen TOC)'}
           </button>
         </div>
         {showOptions && (
@@ -1615,7 +1680,7 @@ export default function Step1View() {
           {/* Tab 3: Independent Research Details */}
           {activeTab === 'research' && (
             <div>
-              {researchReport && (totalResearchSlots > 0 || (researchReport.created_books || []).length > 0) ? (
+              {researchReport && totalResearchSlots > 0 ? (
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
                     <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Independent Researcher Pass Details</h3>
@@ -1631,24 +1696,24 @@ export default function Step1View() {
                       <div><strong>Generated:</strong> {researchReport.generated_at || 'N/A'}</div>
                       <div><strong>Status:</strong> {statusWord(researchReport.ok ? 'PASSED' : 'FAILED')}</div>
                       {researchReport.coverage_before_pct != null && (
-                        <div><strong>Coverage:</strong> {researchReport.coverage_before_pct}% -&gt; {researchReport.coverage_after_pct ?? researchReport.coverage_before_pct}%</div>
+                        <div><strong>Coverage Before:</strong> {researchReport.coverage_before_pct}%</div>
                       )}
-                      {researchReport.rebuild_status && (
-                        <div><strong>Step 1 Rebuild:</strong> {researchReport.rebuild_status}</div>
+                      {researchReport.coverage_after_pct != null && (
+                        <div><strong>Coverage After:</strong> {researchReport.coverage_after_pct}%</div>
                       )}
                     </div>
                   </div>
-                  {(researchReport.created_books || []).length > 0 && (
+                  {(researchReport.researched_books || []).length > 0 && (
                     <div style={{ marginBottom: 16 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--success)' }}>
-                        <BookOpen size={14} /> Created Sourced Markdown Books ({researchReport.created_books.length})
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, fontWeight: 600, color: 'var(--accent)' }}>
+                        <BookOpen size={14} /> Researched Sourced .md Books ({researchReport.researched_books.length})
                       </div>
                       <div style={{ display: 'grid', gap: 8 }}>
-                        {researchReport.created_books.map((bk, i) => (
-                          <div key={i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--success)', fontSize: 12 }}>
-                            <div style={{ fontWeight: 600, marginBottom: 4 }}>{bk.title || bk.book_id}</div>
-                            <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 4 }}>
-                              Book ID: <code>{bk.book_id}</code> | Path: <code>{bk.book_md_path}</code> | Pages: {bk.pages_count || 1} | Route: {bk.provider || 'free_router'} ({bk.model_used || 'auto'})
+                        {researchReport.researched_books.map((bk, i) => (
+                          <div key={bk.book_id || i} className="card-2" style={{ padding: 12, borderLeft: '4px solid var(--accent)', fontSize: 12 }}>
+                            <div style={{ fontWeight: 600, marginBottom: 4 }}>{bk.title} ({bk.unit_id || bk.book_id})</div>
+                            <div style={{ color: 'var(--muted)', fontSize: 10, marginBottom: 6 }}>
+                              Path: <code>{bk.md_path}</code> - SHA-256: <code>{String(bk.source_sha256 || '').slice(0, 12)}</code>
                             </div>
                             {(bk.source_urls || []).length > 0 && (
                               <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11 }}>
@@ -1730,7 +1795,7 @@ export default function Step1View() {
                   <Brain size={48} style={{ marginBottom: 12, color: 'var(--accent)' }} />
                   <div style={{ fontWeight: 600, marginBottom: 4 }}>No Independent Research Run Yet</div>
                   <div style={{ fontSize: 12, marginBottom: 16 }}>Click "Independent Research" in the workflow to scan for current affairs, exam trends, and missing subtopics.</div>
-                  <button type="button" className="btn btn-primary" onClick={runResearch} disabled={researching} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <button type="button" className="btn btn-primary" onClick={runResearch} disabled={researching || !data?.toc?.consolidated_id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                     <Brain size={14} /> Run Independent Research
                   </button>
                 </div>
