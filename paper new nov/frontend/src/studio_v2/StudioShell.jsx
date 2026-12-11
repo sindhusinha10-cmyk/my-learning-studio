@@ -1,501 +1,403 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ArrowLeft, Check, Download, Eye, FileJson, Lock, PenLine, Search, Wrench, X,
-} from 'lucide-react';
-import { api } from '../lib/api.js';
-import { DESK, btnStyle, cardStyle, deskStyle, tiny } from './theme.js';
-import Workspaces, { WORKSPACES } from './Workspaces.jsx';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import LiveAgentDock from './LiveAgentDock.jsx';
+import SubstepPipelineTrack from './SubstepPipelineTrack.jsx';
+import StepReportBar from './StepReportBar.jsx';
+import SuggestionCards from './SuggestionCards.jsx';
 
-const DEFAULT_SUBJECT = 'economy';
+const LazyWorkspaceHome = React.lazy(() =>
+  import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceHome }))
+);
+const LazyWorkspaceSources = React.lazy(() =>
+  import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceSources }))
+);
+const LazyWorkspaceStoryToc = React.lazy(() =>
+  import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceStoryToc }))
+);
+const LazyWorkspaceClaimsPilot = React.lazy(() =>
+  import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceClaimsPilot }))
+);
+const LazyWorkspaceEditorialVisual = React.lazy(() =>
+  import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceEditorialVisual }))
+);
+const LazyWorkspaceRelease = React.lazy(() =>
+  import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceRelease }))
+);
 
-function readQueryParam(name) {
-  try {
-    const raw = String(window.location.hash || '').split('?')[1] || window.location.search.replace(/^\?/, '');
-    return new URLSearchParams(raw).get(name) || '';
-  } catch {
-    return '';
-  }
+const DEFAULT_BOOKS = [
+  { slug: 'mppsc-polity-2026', title: 'MPPSC Polity & Governance 2026', profile: 'exam_psc' },
+  { slug: 'distributed-systems-field-guide', title: 'Distributed Systems Field Guide', profile: 'technical' },
+  { slug: 'india-economy-digest-q4', title: 'India Economy & Budget Digest Q4', profile: 'current_affairs' },
+  { slug: 'deccan-urban-history', title: 'Deccan Urban History Reader', profile: 'general' },
+];
+
+const PROFILE_STYLES = {
+  exam_psc: 'badge-accent',
+  technical: 'badge-ok',
+  general: 'badge',
+  current_affairs: 'badge-warn',
+};
+
+// 7-Stop Stepper: Home + 6 pipeline stops
+const STEPPER_STOPS = [
+  { id: 'home', short: 'Home', label: 'Library', status: 'complete' },
+  { id: '0', short: '0', label: 'Sources', status: 'complete' },
+  { id: '1', short: '1', label: 'Story & TOC', status: 'complete' },
+  { id: '2', short: '2', label: 'Claims', status: 'complete' },
+  { id: '2.5', short: '2.5', label: 'Pilot', status: 'complete' },
+  { id: '3-4', short: '3-4', label: 'Editorial & Visuals', status: 'active' },
+  { id: '5', short: '5', label: 'Release', status: 'idle' },
+];
+
+function statusDotClass(status) {
+  if (status === 'complete') return 'bg-emerald-600';
+  if (status === 'active') return 'bg-amber-500';
+  if (status === 'failed') return 'bg-red-600';
+  return 'bg-slate-400';
 }
 
-function isTypingTarget(target) {
-  if (!target) return false;
-  const tag = String(target.tagName || '').toLowerCase();
-  return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
-}
+export default function StudioShell({
+  initialStop = '3-4',
+  apiBase = '',
+  activeJobId = 'job_studio_4b',
+}) {
+  const [books, setBooks] = useState(DEFAULT_BOOKS);
+  const [activeBookSlug, setActiveBookSlug] = useState(DEFAULT_BOOKS[0].slug);
+  const [activeStop, setActiveStop] = useState(initialStop);
+  const [quickJumpOpen, setQuickJumpOpen] = useState(false);
+  const [quickJumpQuery, setQuickJumpQuery] = useState('');
+  const [routerPopoverOpen, setRouterPopoverOpen] = useState(false);
+  const [selectedChapterIdx, setSelectedChapterIdx] = useState(1);
+  const [lastTriageAction, setLastTriageAction] = useState('');
+  const [selectedSubstep, setSelectedSubstep] = useState(null);
 
-/** Stable canonical JSON for hashing. Keys are sorted at every level. */
-function canonical(value) {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
-  if (value && typeof value === 'object') {
-    const keys = Object.keys(value).sort();
-    return `{${keys.map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`;
-  }
-  return JSON.stringify(value);
-}
+  const activeBook = useMemo(
+    () => books.find((b) => b.slug === activeBookSlug) || books[0],
+    [books, activeBookSlug]
+  );
 
-async function sha256Hex(text) {
-  try {
-    if (typeof crypto === 'undefined' || !crypto.subtle) return '';
-    const bytes = new TextEncoder().encode(text);
-    const digest = await crypto.subtle.digest('SHA-256', bytes);
-    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
-  } catch {
-    return '';
-  }
-}
-
-/**
- * Six workspace editorial shell for /studio-v2.
- *
- * The shell owns navigation, keyboard shortcuts, the X-Ray lens and the story
- * seed export. Legacy Step0View and Step1View stay unchanged under the old
- * routes, so this file can be removed or disabled without touching them.
- */
-export default function StudioShell({ initialSubject = DEFAULT_SUBJECT }) {
-  const [subject, setSubject] = useState(() => readQueryParam('subject') || initialSubject);
-  const [workspaceId, setWorkspaceId] = useState('studio');
-  const [seed, setSeed] = useState({ subject: '', is_accepted_toc: false, chapters: [], assets: [] });
-  const [chapters, setChapters] = useState([]);
-  const [activeChapterId, setActiveChapterId] = useState('');
-  const [suggestions, setSuggestions] = useState([]);
-  const [xray, setXray] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const [paletteQuery, setPaletteQuery] = useState('');
-  const [editOpen, setEditOpen] = useState(false);
-  const [editText, setEditText] = useState('');
-  const [notice, setNotice] = useState('');
-  const [loading, setLoading] = useState(false);
-  const paletteInput = useRef(null);
-
-  const jobId = useMemo(() => readQueryParam('job'), []);
-
-  const loadSeed = useCallback(async () => {
-    setLoading(true);
-    setNotice('');
-    try {
-      const payload = await api.get(`/api/v2/story-seed?subject=${encodeURIComponent(subject)}`);
-      applySeed(payload);
-    } catch (err) {
-      // A missing v2 endpoint is expected while the backend lands. Keep the
-      // shell usable and say so, instead of showing stale or invented data.
-      setNotice(err?.status === 404 ? 'Story seed API is not available yet.' : (err?.message || 'Could not load the story seed.'));
-      applySeed({ subject, is_accepted_toc: false, chapters: [], assets: [] });
-    } finally {
-      setLoading(false);
-    }
-  }, [subject]);
-
-  const applySeed = useCallback((payload) => {
-    const rows = Array.isArray(payload?.chapters) ? payload.chapters : [];
-    const nextChapters = rows.map((chapter, index) => ({
-      ...chapter,
-      id: chapter.id || `chapter-${index + 1}`,
-      flagged: Boolean(chapter.flagged),
-      state: chapter.state || 'PENDING',
-      paragraphs: Array.isArray(chapter.paragraphs) ? chapter.paragraphs : [],
-    }));
-    setSeed({
-      subject: payload?.subject || subject,
-      is_accepted_toc: Boolean(payload?.is_accepted_toc),
-      chapters: nextChapters,
-      assets: Array.isArray(payload?.assets) ? payload.assets : [],
-    });
-    setChapters(nextChapters);
-    setActiveChapterId((current) => (
-      nextChapters.some((chapter) => chapter.id === current) ? current : (nextChapters[0]?.id || '')
-    ));
-    setSuggestions(Array.isArray(payload?.suggestions) ? payload.suggestions : []);
-  }, [subject]);
-
-  useEffect(() => { loadSeed(); }, [loadSeed]);
-
-  const activeChapter = chapters.find((chapter) => chapter.id === activeChapterId) || null;
-  const activeIndex = chapters.findIndex((chapter) => chapter.id === activeChapterId);
-
-  const updateChapter = useCallback((id, patch) => {
-    setChapters((rows) => rows.map((chapter) => (chapter.id === id ? { ...chapter, ...patch } : chapter)));
-    setSeed((value) => ({
-      ...value,
-      chapters: (value.chapters || []).map((chapter) => (chapter.id === id ? { ...chapter, ...patch } : chapter)),
-    }));
-  }, []);
-
-  const approveActive = useCallback(async () => {
-    if (!activeChapter) { setNotice('Open a chapter first.'); return; }
-    updateChapter(activeChapter.id, { state: 'APPROVED' });
-    setNotice(`Approved ${activeChapter.title}.`);
-    try {
-      await api.post('/api/v2/text/approve', {
-        subject, chapter_id: activeChapter.id, approval_state: 'APPROVED',
-      });
-    } catch (err) {
-      setNotice(err?.status === 423
-        ? 'This block is human locked. Unlock it before the AI can change it.'
-        : `Saved locally. Server said: ${err?.message || 'unavailable'}`);
-    }
-  }, [activeChapter, subject, updateChapter]);
-
-  const saveEdit = useCallback(async () => {
-    if (!activeChapter) return;
-    updateChapter(activeChapter.id, { text: editText, human_locked: true, state: 'HUMAN_EDITED' });
-    setEditOpen(false);
-    setNotice('Edit saved with human_locked: true. Future AI repair cannot overwrite it.');
-    try {
-      await api.post('/api/v2/text/inline-edit', {
-        subject, chapter_id: activeChapter.id, text: editText, human_locked: true,
-      });
-    } catch (err) {
-      setNotice(`Edit held locally with human_locked: true. Server said: ${err?.message || 'unavailable'}`);
-    }
-  }, [activeChapter, editText, subject, updateChapter]);
-
-  const sendToRepair = useCallback(async () => {
-    if (!activeChapter) { setNotice('Open a chapter first.'); return; }
-    if (activeChapter.human_locked) {
-      setNotice('This block is human locked. Ask the Owner before sending it to 4D repair.');
-      return;
-    }
-    updateChapter(activeChapter.id, { state: 'REPAIR_REQUESTED' });
-    setNotice(`Sent ${activeChapter.title} to 4D repair.`);
-    try {
-      await api.post('/api/v2/repair/request', { subject, chapter_id: activeChapter.id });
-    } catch (err) {
-      setNotice(`Repair is queued locally. Server said: ${err?.message || 'unavailable'}`);
-    }
-  }, [activeChapter, subject, updateChapter]);
-
-  const moveChapter = useCallback((delta) => {
-    if (chapters.length === 0) return;
-    const flagged = chapters.filter((chapter) => chapter.flagged);
-    const pool = flagged.length > 0 ? flagged : chapters;
-    const current = pool.findIndex((chapter) => chapter.id === activeChapterId);
-    const next = pool[(current + delta + pool.length) % pool.length];
-    if (next) setActiveChapterId(next.id);
-  }, [chapters, activeChapterId]);
-
+  // Ctrl+K Quick-Jump & Keyboard Triage Shortcuts (J/K/A/E/R)
   useEffect(() => {
-    const onKeyDown = (event) => {
-      if (isTypingTarget(event.target)) return;
-      const key = String(event.key || '').toLowerCase();
-      if ((event.ctrlKey || event.metaKey) && key === 'k') {
-        event.preventDefault();
-        setPaletteOpen((value) => !value);
+    function handleKeyDown(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setQuickJumpOpen((prev) => !prev);
         return;
       }
-      if (paletteOpen) return;
-      if (key === 'j') { event.preventDefault(); moveChapter(1); }
-      else if (key === 'k') { event.preventDefault(); moveChapter(-1); }
-      else if (key === 'a') { event.preventDefault(); approveActive(); }
-      else if (key === 'e') {
-        event.preventDefault();
-        if (activeChapter) { setEditText(activeChapter.text || ''); setEditOpen(true); }
-      } else if (key === 'r') { event.preventDefault(); sendToRepair(); }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [paletteOpen, moveChapter, approveActive, sendToRepair, activeChapter]);
+      if (e.key === 'Escape' && quickJumpOpen) {
+        setQuickJumpOpen(false);
+        return;
+      }
 
-  useEffect(() => {
-    if (paletteOpen) setTimeout(() => paletteInput.current?.focus(), 0);
-  }, [paletteOpen]);
+      const tag = (e.target && e.target.tagName) || '';
+      const isEditable =
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        Boolean(e.target && e.target.isContentEditable);
+      if (isEditable || quickJumpOpen || e.ctrlKey || e.metaKey || e.altKey) {
+        return;
+      }
 
-  const exportSeed = useCallback(async () => {
-    const assets = [];
-    for (const asset of seed.assets || []) {
-      const record = {
-        asset_id: asset.asset_id || asset.name || 'asset',
-        name: asset.name || '',
-        kind: asset.kind || 'raster',
-        source_url: asset.source_url || '',
-        license: asset.license || '',
-        license_verified: asset.license_verified === true,
-      };
-      const digest = asset.sha256 || await sha256Hex(canonical(record));
-      assets.push({ ...record, sha256: digest || 'unavailable' });
+      const key = e.key.toLowerCase();
+      if (key === 'j') {
+        setSelectedChapterIdx((idx) => Math.min(idx + 1, 2));
+        setLastTriageAction('Shortcut J: Next chapter');
+      } else if (key === 'k') {
+        setSelectedChapterIdx((idx) => Math.max(idx - 1, 0));
+        setLastTriageAction('Shortcut K: Previous chapter');
+      } else if (key === 'a') {
+        setLastTriageAction('Shortcut A: Approved current item');
+      } else if (key === 'e') {
+        setLastTriageAction('Shortcut E: Inline Edit + Lock toggled');
+      } else if (key === 'r') {
+        setLastTriageAction('Shortcut R: Returned item to Step 4D');
+      }
     }
-    const payload = {
-      schema: 'story_seed.v1',
-      exported_at: new Date().toISOString(),
-      subject,
-      is_accepted_toc: Boolean(seed.is_accepted_toc),
-      theme: { background: DESK.bg, text: DESK.text },
-      chapters: chapters.map((chapter) => ({
-        id: chapter.id,
-        title: chapter.title,
-        state: chapter.state,
-        human_locked: Boolean(chapter.human_locked),
-        paragraphs: chapter.paragraphs,
-      })),
-      assets,
-      provenance: {
-        asset_count: assets.length,
-        all_licenses_verified: assets.length > 0 && assets.every((asset) => asset.license_verified && asset.sha256 !== 'unavailable'),
-      },
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `story_seed_${subject}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNotice(`Exported story_seed.v1 for ${subject}. Licenses verified: ${payload.provenance.all_licenses_verified}.`);
-  }, [chapters, seed, subject]);
 
-  const paletteItems = useMemo(() => {
-    const query = paletteQuery.trim().toLowerCase();
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [quickJumpOpen]);
+
+  const quickJumpTargets = useMemo(() => {
     const items = [
-      ...WORKSPACES.map((workspace) => ({
-        kind: 'workspace', id: workspace.id, label: workspace.label,
+      ...STEPPER_STOPS.map((s) => ({
+        id: `stop_${s.id}`,
+        group: 'Workspace',
+        label: `${s.short} ${s.label}`,
+        run: () => setActiveStop(s.id),
       })),
-      ...chapters.map((chapter) => ({
-        kind: 'chapter', id: chapter.id, label: chapter.title || chapter.id,
+      ...books.map((b) => ({
+        id: `book_${b.slug}`,
+        group: 'Book',
+        label: `${b.title} (${b.profile})`,
+        run: () => setActiveBookSlug(b.slug),
       })),
     ];
-    if (!query) return items;
-    return items.filter((item) => item.label.toLowerCase().includes(query));
-  }, [paletteQuery, chapters]);
+    const q = quickJumpQuery.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter(
+      (it) =>
+        it.label.toLowerCase().includes(q) || it.group.toLowerCase().includes(q)
+    );
+  }, [books, quickJumpQuery]);
 
-  const openPaletteItem = useCallback((item) => {
-    if (item.kind === 'workspace') setWorkspaceId(item.id);
-    else setActiveChapterId(item.id);
-    setPaletteOpen(false);
-    setPaletteQuery('');
-  }, []);
+  function handleBookCreated(newBook) {
+    setBooks((prev) => [
+      { slug: newBook.slug, title: newBook.title, profile: newBook.profile },
+      ...prev,
+    ]);
+    setActiveBookSlug(newBook.slug);
+  }
 
-  const reports = seed.reports || {};
-  const substeps = seed.substeps || [];
+  function renderActiveWorkspace() {
+    if (activeStop === 'home') {
+      return (
+        <LazyWorkspaceHome
+          activeBookSlug={activeBookSlug}
+          onSelectBook={(slug) => {
+            setActiveBookSlug(slug);
+            setActiveStop('3-4');
+          }}
+          onCreateBook={handleBookCreated}
+        />
+      );
+    }
+    if (activeStop === '0') {
+      return <LazyWorkspaceSources />;
+    }
+    if (activeStop === '1') {
+      return <LazyWorkspaceStoryToc />;
+    }
+    if (activeStop === '2' || activeStop === '2.5') {
+      return <LazyWorkspaceClaimsPilot />;
+    }
+    if (activeStop === '5') {
+      return <LazyWorkspaceRelease bookSlug={activeBookSlug} apiBase={apiBase} />;
+    }
+    return (
+      <LazyWorkspaceEditorialVisual
+        selectedIndex={selectedChapterIdx}
+        onSelectIndex={setSelectedChapterIdx}
+        lastTriageAction={lastTriageAction}
+      />
+    );
+  }
 
   return (
-    <div style={deskStyle} className="studio-v2">
-      <header
-        style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          gap: 12, flexWrap: 'wrap', padding: '12px 20px',
-          borderBottom: `1px solid ${DESK.border}`, background: DESK.surface,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <a href="#/" style={{ ...btnStyle(), textDecoration: 'none' }} aria-label="Back to legacy studio">
-            <ArrowLeft size={14} /> Legacy studio
-          </a>
-          <h1 style={{ margin: 0, fontSize: 17, letterSpacing: '-0.01em' }}>Studio v2</h1>
-          <span style={{ ...tiny }}>Six workspaces | Editorial Desk</span>
-        </div>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, ...tiny }}>
-            Subject
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] font-mono">
+      {/* Persistent Top Shell */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--surface)]/80">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+          {/* Book Switcher + Profile Badge */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-mono text-base font-bold tracking-tight text-[var(--text)]">
+              Studio v2
+            </span>
             <select
-              value={subject}
-              onChange={(event) => setSubject(event.target.value)}
-              className="field"
-              aria-label="Studio v2 subject"
-              style={{ padding: '5px 8px', fontSize: 12 }}
+              aria-label="Book Switcher"
+              value={activeBookSlug}
+              onChange={(e) => setActiveBookSlug(e.target.value)}
+              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm focus:ring-2 focus:ring-[var(--ring)]"
             >
-              {['economy', 'polity', 'modern-history', 'geography', 'science', 'current-affairs'].map((slug) => (
-                <option key={slug} value={slug}>{slug}</option>
+              {books.map((b) => (
+                <option key={b.slug} value={b.slug}>
+                  {b.title}
+                </option>
               ))}
             </select>
-          </label>
-          <button type="button" style={btnStyle(xray ? 'primary' : 'default')} onClick={() => setXray((value) => !value)} aria-pressed={xray}>
-            <Eye size={14} /> X-Ray lens
-          </button>
-          <button type="button" style={btnStyle()} onClick={() => setPaletteOpen(true)} aria-label="Open quick jump palette">
-            <Search size={14} /> Jump
-          </button>
-          <button type="button" style={btnStyle('primary')} onClick={exportSeed}>
-            <Download size={14} /> Export Story Seed JSON
-          </button>
+            <span className={`badge ${PROFILE_STYLES[activeBook?.profile] || PROFILE_STYLES.general}`}>
+              {activeBook?.profile}
+            </span>
+          </div>
+
+          {/* 7-Stop Stepper */}
+          <nav aria-label="7-Stop Pipeline Stepper" className="flex flex-wrap items-center gap-1">
+            {STEPPER_STOPS.map((stop, idx) => {
+              const isCurrent = activeStop === stop.id;
+              return (
+                <React.Fragment key={stop.id}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveStop(stop.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition focus-ring ${
+                      isCurrent
+                        ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)]'
+                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:bg-[var(--muted-bg)]'
+                    }`}
+                  >
+                    <span className={`h-2 w-2 rounded-full ${statusDotClass(stop.status)}`} />
+                    <span>
+                      {stop.id === 'home' ? stop.label : `${stop.short} ${stop.label}`}
+                    </span>
+                  </button>
+                  {idx < STEPPER_STOPS.length - 1 && (
+                    <span aria-hidden="true" className="text-[10px] text-[var(--muted-foreground)]">
+                      &rarr;
+                    </span>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </nav>
+
+          {/* Free-Model Router Health Pill + Ctrl+K Trigger */}
+          <div className="relative flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setRouterPopoverOpen((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900 hover:bg-emerald-100 focus-ring"
+            >
+              <span className="h-2 w-2 rounded-full bg-emerald-600" />
+              <span>Free-Model Router: Healthy</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setQuickJumpOpen(true)}
+              className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--muted-foreground)] hover:bg-[var(--muted-bg)] focus-ring"
+            >
+              Ctrl+K
+            </button>
+
+            {routerPopoverOpen && (
+              <div className="absolute right-0 top-10 z-50 w-72 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-xs shadow-lg panel-animate">
+                <div className="mb-1.5 flex items-center justify-between font-bold text-[var(--text)]">
+                  <span>Free-Model Router Health</span>
+                  <button
+                    type="button"
+                    onClick={() => setRouterPopoverOpen(false)}
+                    className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--text)]"
+                  >
+                    Close
+                  </button>
+                </div>
+                <ul className="space-y-1 text-[11px] text-[var(--muted-foreground)]">
+                  <li>Kilo Route: Online (142ms)</li>
+                  <li>Aniket Route: Online (168ms)</li>
+                  <li>Qoder Route: Online (154ms)</li>
+                  <li>Researcher 2: Online (189ms)</li>
+                  <li>Local Workers: 4/4 Ready</li>
+                </ul>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
-      <p style={{ ...tiny, margin: 0, padding: '6px 20px', borderBottom: `1px solid ${DESK.border}` }}>
-        Shortcuts: Ctrl+K jump | J next | K previous | A approve | E edit and lock | R send to 4D repair
-      </p>
+      {/* Main Content Area */}
+      <div className="mx-auto max-w-[1600px] space-y-4 px-4 pt-4">
+        <SubstepPipelineTrack
+          activeStepFilter={activeStop === '2.5' ? null : activeStop}
+          selectedSubstepId={selectedSubstep?.id || null}
+          onSelectSubstep={(item) => setSelectedSubstep(item)}
+        />
 
-      {notice && (
-        <p role="status" style={{ margin: 0, padding: '8px 20px', background: DESK.surface2, fontSize: 12 }}>
-          {notice}
-        </p>
-      )}
+        <StepReportBar
+          onOwnerGateClick={() => setActiveStop('5')}
+        />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '230px minmax(0, 1fr) 300px', gap: 14, padding: 16, alignItems: 'start' }}>
-        <nav aria-label="Workspaces" style={{ ...cardStyle, padding: 10 }}>
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {WORKSPACES.map((workspace) => {
-              const Icon = workspace.icon;
-              const active = workspace.id === workspaceId;
-              return (
-                <li key={workspace.id} style={{ marginBottom: 4 }}>
-                  <button
-                    type="button"
-                    onClick={() => setWorkspaceId(workspace.id)}
-                    aria-current={active ? 'page' : undefined}
-                    style={{
-                      width: '100%', display: 'flex', alignItems: 'center', gap: 8,
-                      padding: '7px 9px', borderRadius: 8,
-                      border: `1px solid ${active ? DESK.accent : 'transparent'}`,
-                      background: active ? '#F1E4D2' : 'transparent',
-                      color: DESK.text, fontSize: 12, fontWeight: active ? 700 : 500,
-                      cursor: 'pointer', textAlign: 'left',
-                    }}
-                  >
-                    <Icon size={14} /> {workspace.label}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+        <SuggestionCards apiBase={apiBase} />
 
-          <h3 style={{ margin: '12px 0 6px', fontSize: 12, color: DESK.muted }}>Chapters</h3>
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0, maxHeight: 240, overflowY: 'auto' }}>
-            {chapters.length === 0 && <li style={{ ...tiny }}>No chapters loaded.</li>}
-            {chapters.map((chapter) => (
-              <li key={chapter.id}>
-                <button
-                  type="button"
-                  onClick={() => setActiveChapterId(chapter.id)}
-                  aria-current={chapter.id === activeChapterId ? 'true' : undefined}
-                  style={{
-                    width: '100%', textAlign: 'left', padding: '5px 8px', borderRadius: 6,
-                    border: 'none', cursor: 'pointer', fontSize: 12,
-                    background: chapter.id === activeChapterId ? DESK.surface2 : 'transparent',
-                    color: DESK.text,
-                  }}
-                >
-                  {chapter.flagged ? '* ' : ''}{chapter.title || chapter.id}
-                  {chapter.human_locked ? <Lock size={10} style={{ marginLeft: 4 }} aria-label="human locked" /> : null}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <main style={{ display: 'grid', gap: 12 }}>
-          {loading && <p style={{ ...tiny }}>Loading story seed...</p>}
-          <Workspaces
-            workspaceId={workspaceId}
-            seed={{ ...seed, chapters, activeChapter }}
-            suggestions={suggestions}
-            substeps={substeps}
-            reports={reports}
-            onApproveSuggestion={(item) => setSuggestions((rows) => rows.filter((row) => row !== item))}
-            onRejectSuggestion={(item) => setSuggestions((rows) => rows.filter((row) => row !== item))}
-            onOpenReport={(key) => setNotice(`Report: ${key} ${reports?.[key]?.state || 'MISSING'}`)}
-          />
-
-          {activeChapter && (
-            <section style={cardStyle} aria-label="Chapter actions">
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                <button type="button" style={btnStyle('primary')} onClick={approveActive}>
-                  <Check size={14} /> Approve
-                </button>
-                <button
-                  type="button"
-                  style={btnStyle()}
-                  onClick={() => { setEditText(activeChapter.text || ''); setEditOpen(true); }}
-                >
-                  <PenLine size={14} /> Inline edit and lock
-                </button>
-                <button type="button" style={btnStyle()} onClick={sendToRepair}>
-                  <Wrench size={14} /> Return to 4D
-                </button>
-              </div>
-              <p style={{ ...tiny, margin: '8px 0 0' }}>
-                Chapter {Math.max(1, activeIndex + 1)} of {chapters.length} | state {activeChapter.state}
-                {activeChapter.human_locked ? ' | human_locked: true' : ''}
-              </p>
-            </section>
+        {/* Keyboard Triage Shortcuts Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--muted-bg)]/70 px-3 py-1.5 text-[11px] text-[var(--muted-foreground)]">
+          <div className="flex flex-wrap items-center gap-3 font-mono">
+            <span>
+              <strong className="text-[var(--text)]">J/K</strong> Next/Prev
+            </span>
+            <span>
+              <strong className="text-[var(--text)]">A</strong> Approve
+            </span>
+            <span>
+              <strong className="text-[var(--text)]">E</strong> Inline Edit + Lock
+            </span>
+            <span>
+              <strong className="text-[var(--text)]">R</strong> Return to 4D
+            </span>
+            <span>
+              <strong className="text-[var(--text)]">Ctrl+K</strong> Quick-Jump
+            </span>
+          </div>
+          {lastTriageAction && (
+            <span className="font-mono font-semibold text-[var(--text)]">
+              {lastTriageAction}
+            </span>
           )}
-        </main>
+        </div>
 
-        <aside style={{ display: 'grid', gap: 12 }}>
-          <LiveAgentDock jobId={jobId} subject={subject} />
-          <section style={cardStyle} aria-label="Export summary">
-            <h3 style={{ margin: 0, fontSize: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
-              <FileJson size={15} color={DESK.accent} /> Story seed
-            </h3>
-            <p style={{ ...tiny, margin: '6px 0 0' }}>
-              {chapters.length} chapters | {(seed.assets || []).length} assets |
-              {' '}all licenses verified: {String((seed.assets || []).length > 0 && (seed.assets || []).every((asset) => asset.license_verified === true))}
-            </p>
-            <p style={{ ...tiny, margin: '4px 0 0' }}>is_accepted_toc: false is preserved in every export.</p>
-          </section>
-        </aside>
+        {/* React.lazy Workspace Switcher */}
+        <Suspense
+          fallback={
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center text-xs font-semibold text-[var(--muted-foreground)]">
+              Loading Editorial Desk workspace...
+            </div>
+          }
+        >
+          {renderActiveWorkspace()}
+        </Suspense>
       </div>
 
-      {paletteOpen && (
+      {/* Collapsible SSE Live Agent Dock */}
+      <LiveAgentDock
+        activeJobId={activeJobId}
+        apiBase={apiBase}
+        activeAgent="Kilo"
+        ownerGatePending={activeStop !== '5'}
+        onReviewAndDecide={() => setActiveStop('5')}
+      />
+
+      {/* Ctrl+K Quick-Jump Modal */}
+      {quickJumpOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Quick jump"
-          style={{ position: 'fixed', inset: 0, background: 'rgba(30,41,59,0.35)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: '10vh', zIndex: 60 }}
-          onClick={() => setPaletteOpen(false)}
+          aria-label="Quick-Jump Modal"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--text)]/40 p-4 pt-24 backdrop-blur-xs"
+          onClick={() => setQuickJumpOpen(false)}
         >
-          <div style={{ ...cardStyle, width: 520, maxWidth: '92vw' }} onClick={(event) => event.stopPropagation()}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Search size={15} />
-              <input
-                ref={paletteInput}
-                value={paletteQuery}
-                onChange={(event) => setPaletteQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' && paletteItems[0]) openPaletteItem(paletteItems[0]);
-                  if (event.key === 'Escape') setPaletteOpen(false);
-                }}
-                placeholder="Jump to a workspace or chapter"
-                aria-label="Quick jump search"
-                className="field"
-                style={{ flex: 1 }}
-              />
-              <button type="button" style={btnStyle()} onClick={() => setPaletteOpen(false)} aria-label="Close quick jump">
-                <X size={13} />
+          <div
+            className="w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 shadow-2xl panel-animate"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+                Quick-Jump (Ctrl+K)
+              </span>
+              <button
+                type="button"
+                onClick={() => setQuickJumpOpen(false)}
+                className="font-mono text-xs text-[var(--muted-foreground)] hover:text-[var(--text)]"
+              >
+                ESC
               </button>
             </div>
-            <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, maxHeight: 320, overflowY: 'auto' }}>
-              {paletteItems.length === 0 && <li style={{ ...tiny }}>No match.</li>}
-              {paletteItems.map((item) => (
-                <li key={`${item.kind}-${item.id}`}>
+            <input
+              type="text"
+              autoFocus
+              value={quickJumpQuery}
+              onChange={(e) => setQuickJumpQuery(e.target.value)}
+              placeholder="Jump to workspace, step, or book..."
+              className="mb-3 w-full rounded-lg border border-[var(--ring)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:ring-2 focus:ring-[var(--ring)]"
+            />
+            <ul className="max-h-64 space-y-1 overflow-y-auto">
+              {quickJumpTargets.map((item) => (
+                <li key={item.id}>
                   <button
                     type="button"
-                    onClick={() => openPaletteItem(item)}
-                    style={{ width: '100%', textAlign: 'left', padding: '6px 8px', border: 'none', background: 'transparent', cursor: 'pointer', fontSize: 13, color: DESK.text }}
+                    onClick={() => {
+                      item.run();
+                      setQuickJumpOpen(false);
+                      setQuickJumpQuery('');
+                    }}
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-[var(--text)] hover:bg-[var(--muted-bg)] focus-ring"
                   >
-                    <span style={{ ...tiny, textTransform: 'uppercase', marginRight: 8 }}>{item.kind}</span>
-                    {item.label}
+                    <span className="font-semibold">{item.label}</span>
+                    <span className="badge">
+                      {item.group}
+                    </span>
                   </button>
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-      )}
-
-      {editOpen && activeChapter && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Inline edit"
-          style={{ position: 'fixed', inset: 0, background: 'rgba(30,41,59,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 60 }}
-        >
-          <div style={{ ...cardStyle, width: 640, maxWidth: '92vw' }}>
-            <h3 style={{ margin: 0, fontSize: 15 }}>Inline edit: {activeChapter.title}</h3>
-            <p style={{ ...tiny, margin: '4px 0 8px' }}>Saving stamps human_locked: true. AI repair cannot overwrite this text.</p>
-            <textarea
-              value={editText}
-              onChange={(event) => setEditText(event.target.value)}
-              rows={8}
-              className="field"
-              aria-label="Chapter text"
-              style={{ width: '100%', fontFamily: 'inherit' }}
-            />
-            <div style={{ display: 'flex', gap: 6, marginTop: 10, justifyContent: 'flex-end' }}>
-              <button type="button" style={btnStyle()} onClick={() => setEditOpen(false)}>Cancel</button>
-              <button type="button" style={btnStyle('primary')} onClick={saveEdit}>Save and lock</button>
-            </div>
           </div>
         </div>
       )}

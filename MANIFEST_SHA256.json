@@ -1,0 +1,386 @@
+{
+  "bundle": "spec003_reference_code_prototypes_v1.zip",
+  "status": "SANDBOX_PROTOTYPE_VERIFIED (40/40 sandbox unit tests PASS; port onto clean worktree after Gate 0)",
+  "file_count": 54,
+  "bad_dash_count": 0,
+  "files": [
+    {
+      "zip_path": "AGENTS.md",
+      "target_repo_path": "AGENTS.md",
+      "bytes": 1408,
+      "sha256": "063ec5be1fea5502b61d54acb9f71b73d285fae9a2d0bf8b21538c738bd0e8a6",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "db/migrations/002_unified_factory.sql",
+      "target_repo_path": "db/migrations/002_unified_factory.sql",
+      "bytes": 4706,
+      "sha256": "ba103315a9d90ee3459b2fa05a0f812466e58c7bb79687de4bd2bba8dfe4f9c2",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "db/migrations/003_control_plane_and_media.sql",
+      "target_repo_path": "db/migrations/003_control_plane_and_media.sql",
+      "bytes": 4923,
+      "sha256": "1434825ad3c8df3b911701709fe37ff614971b4a5e7da66d8afde9a18f3e3fe3",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "kilocoderules",
+      "target_repo_path": ".kilocoderules",
+      "bytes": 1219,
+      "sha256": "8b3c2b94994d94b1b3d7221adaa7c004ea485db679a92b07a5eab36133529e2f",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/frontend/src/studio_v2/LiveAgentDock.jsx",
+      "target_repo_path": "paper new nov/frontend/src/studio_v2/LiveAgentDock.jsx",
+      "bytes": 11618,
+      "sha256": "623684f8e39aeec631ef4ca34a7ce6c983dec1aac4c26d3b78ec7ca1c3f68ae7",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/frontend/src/studio_v2/StepReportBar.jsx",
+      "target_repo_path": "paper new nov/frontend/src/studio_v2/StepReportBar.jsx",
+      "bytes": 4710,
+      "sha256": "eca368d92d8e4a81494473ca9134b03b0f8b1cd1c31150d5633f6421fac6a1d5",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/frontend/src/studio_v2/StudioShell.jsx",
+      "target_repo_path": "paper new nov/frontend/src/studio_v2/StudioShell.jsx",
+      "bytes": 15852,
+      "sha256": "e0a0f832614fe51d81e9ed0c2e52ebd67219b798e581a64b49720de62d7e73ce",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/frontend/src/studio_v2/SubstepPipelineTrack.jsx",
+      "target_repo_path": "paper new nov/frontend/src/studio_v2/SubstepPipelineTrack.jsx",
+      "bytes": 9345,
+      "sha256": "c748b1056488481c90ca09809b4e21b0dcc0141ac3c552e157eb755005384acd",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/frontend/src/studio_v2/SuggestionCards.jsx",
+      "target_repo_path": "paper new nov/frontend/src/studio_v2/SuggestionCards.jsx",
+      "bytes": 5822,
+      "sha256": "127eda0baf20d8e05626c1c0dc1c254808ee406701a3700f3271dae405a0e836",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/frontend/src/studio_v2/Workspaces.jsx",
+      "target_repo_path": "paper new nov/frontend/src/studio_v2/Workspaces.jsx",
+      "bytes": 76569,
+      "sha256": "45725a732d93880b01a6ab929633a624ca919d26c2c82eefd4f6a77b4e6c0a01",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/frontend/src/studio_v2/index.js",
+      "target_repo_path": "paper new nov/frontend/src/studio_v2/index.js",
+      "bytes": 600,
+      "sha256": "f9a0f831f034d6c6bc15072e821d8f6818ef31272a2546aadce49f1fb94800e3",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step0/control_plane_mixin.py",
+      "target_repo_path": "paper new nov/step0/control_plane_mixin.py",
+      "bytes": 22107,
+      "sha256": "39619d248c56e1bd3b089c63acf0bd09a9e4481ace012a88646789fd48458b42",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step0/db_store.py",
+      "target_repo_path": "paper new nov/step0/db_store.py",
+      "bytes": 39834,
+      "sha256": "e6e28aa842e168c47ec71f8262030bbde247e1f133bfa8b559a4818171580715",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step0/llm_runtime.py",
+      "target_repo_path": "paper new nov/step0/llm_runtime.py",
+      "bytes": 8141,
+      "sha256": "276c473cc036c16ed2be9da3847bc4a7bc01d289ef4c22db99cd0e588b18df27",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step0/pdf_normalizer.py",
+      "target_repo_path": "paper new nov/step0/pdf_normalizer.py",
+      "bytes": 4414,
+      "sha256": "604d2b1c82da1b0b604f45b55757447171f8ca5a8c3c663101a7afeeab4453ce",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step0/routers/factory_v2.py",
+      "target_repo_path": "paper new nov/step0/routers/factory_v2.py",
+      "bytes": 8676,
+      "sha256": "b295b4547188de6afc2352ddd82f4378fe6771a128a2f02d03f84437e810c285",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step3/__init__.py",
+      "target_repo_path": "paper new nov/step3/__init__.py",
+      "bytes": 1055,
+      "sha256": "c9e8b043fc38cadfe4f824b7ada2a15fdc304fa5a5606e688b99686e265045a9",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step3/book_readiness_v2.py",
+      "target_repo_path": "paper new nov/step3/book_readiness_v2.py",
+      "bytes": 24502,
+      "sha256": "f7682a8914cde04f119ef070fdab072727518efb519f0aee85170803cece7c86",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step3/quality_gate.py",
+      "target_repo_path": "paper new nov/step3/quality_gate.py",
+      "bytes": 51298,
+      "sha256": "7e7e1f8b2193f5aba0999bad62a8902e68e76afb03793ae29d15e8296b40d252",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step4/commercial_release.py",
+      "target_repo_path": "paper new nov/step4/commercial_release.py",
+      "bytes": 25986,
+      "sha256": "ebd30b3c53e9c1fec5b7816d59288e382b98241f68816d1a55306a30db1bbc6f",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/step4/visual_svg_engine.py",
+      "target_repo_path": "paper new nov/step4/visual_svg_engine.py",
+      "bytes": 47754,
+      "sha256": "32a727fd4a35f993c5985fd6286c50b520fe22685436f082ca2843d17aa105a3",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/testing/test_api_ui_contract.py",
+      "target_repo_path": "paper new nov/testing/test_api_ui_contract.py",
+      "bytes": 2607,
+      "sha256": "16dc8a99de08ac9d190e1de1c6ea07f7e903b4e2ef2778e4f06c074b57430ba9",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/testing/test_db_store_and_reports.py",
+      "target_repo_path": "paper new nov/testing/test_db_store_and_reports.py",
+      "bytes": 9627,
+      "sha256": "d14e5abf0658f5ce9fd232c9d0997178c3c0ec9c41608613d3f55a874ec7e760",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/testing/test_phase1_control_plane.py",
+      "target_repo_path": "paper new nov/testing/test_phase1_control_plane.py",
+      "bytes": 7979,
+      "sha256": "5638600e2acbacc7ebdf1febee1108ca5e07670d4558590a0b75504033288c98",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/testing/test_quality_gate_v2.py",
+      "target_repo_path": "paper new nov/testing/test_quality_gate_v2.py",
+      "bytes": 17358,
+      "sha256": "15adb7e9ecdc993786750f27a1c4c20f2439ed83714be20498b7c69b36740698",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "paper new nov/testing/test_visual_and_commercial.py",
+      "target_repo_path": "paper new nov/testing/test_visual_and_commercial.py",
+      "bytes": 24635,
+      "sha256": "db5b66124a87d7dc152ddcb9eda6d37687a31f2f4a9d48a545d32893e83389a2",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "series/README.md",
+      "target_repo_path": "series/README.md",
+      "bytes": 481,
+      "sha256": "b489022db3a0fbdfd3acf35a5cf15ad46d501a15c9ec2fce6ff31ef009e8c43d",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "shared_inputs/code_repos/README.md",
+      "target_repo_path": "shared_inputs/code_repos/README.md",
+      "bytes": 290,
+      "sha256": "485c59dc09338605ca5c2a66fac186c83b8df5c1674e33201374ce92fcbb6ff3",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/NORTH-STAR.md",
+      "target_repo_path": ".studio/NORTH-STAR.md",
+      "bytes": 1857,
+      "sha256": "338e801b76aaeebc20b664b1bd70ff867b34487ceb3deac14e9fd3c917a7d6f4",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/commands/pilot-chapter.md",
+      "target_repo_path": ".studio/commands/pilot-chapter.md",
+      "bytes": 1523,
+      "sha256": "4fe9fb79f87f85d6b048bf85100b42111ec4826b0c383b639e2547355bb5c7d0",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/commands/verify-all.md",
+      "target_repo_path": ".studio/commands/verify-all.md",
+      "bytes": 1923,
+      "sha256": "84a4c891c08df925bbd7f6145a7e6730d86c715434fc972683675a47922f7b00",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/commands/work-book.md",
+      "target_repo_path": ".studio/commands/work-book.md",
+      "bytes": 1886,
+      "sha256": "ff4d23d6525819c6645b297f99b78aac5679a09f13709aeedc039d81bc33989e",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/commands/work-webapp.md",
+      "target_repo_path": ".studio/commands/work-webapp.md",
+      "bytes": 1581,
+      "sha256": "96cd5e51c1954a503a036111eb077b68b21321672d61d308c7cca32383b4f1b5",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/contracts/api_v2_openapi.json",
+      "target_repo_path": ".studio/contracts/api_v2_openapi.json",
+      "bytes": 6497,
+      "sha256": "ee64c28ae1bd712e491928b212a5c2ecce67732f5e5b396ab80e9325572c8458",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/contracts/state_schema.json",
+      "target_repo_path": ".studio/contracts/state_schema.json",
+      "bytes": 6251,
+      "sha256": "dad361c48cd19bc5a62d621be85ac0684f4510f9131a0a11029373caf0ed57bd",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/contracts/ui_and_event_schema.json",
+      "target_repo_path": ".studio/contracts/ui_and_event_schema.json",
+      "bytes": 2545,
+      "sha256": "5f133f784a1d6cb8e907220bf69c93b9cf0b1152436647e0f75baa526098dac3",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/hooks/post_tool_use.py",
+      "target_repo_path": ".studio/hooks/post_tool_use.py",
+      "bytes": 6712,
+      "sha256": "a35ceef965c298d1548fe1fe00e6f4b412309e1e967a51ab5fb09581ad0c9d27",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/hooks/pre_tool_use.py",
+      "target_repo_path": ".studio/hooks/pre_tool_use.py",
+      "bytes": 3553,
+      "sha256": "39daddf2bd64f694b89e1591a2d49dae6e2d2d508136fba266611723403d8efe",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/pedagogy/styles/bookstawa_micro_frame.yaml",
+      "target_repo_path": ".studio/pedagogy/styles/bookstawa_micro_frame.yaml",
+      "bytes": 1547,
+      "sha256": "50274a50426a83ac901ae8aea1632b01e75846058fa941720af3549fcc9b17c1",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/pedagogy/styles/comic_storyboard.yaml",
+      "target_repo_path": ".studio/pedagogy/styles/comic_storyboard.yaml",
+      "bytes": 1828,
+      "sha256": "5253ae9820f361de118e2dfcdc4d2068fd0ce3340b44c244417c6dac68521130",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/pedagogy/styles/courtroom_socratic_dialogue.yaml",
+      "target_repo_path": ".studio/pedagogy/styles/courtroom_socratic_dialogue.yaml",
+      "bytes": 1623,
+      "sha256": "5fa8ec7613c2af3e99fd928be85fc251355b168974c434ad1d57c1593838cada",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/pedagogy/styles/history_connect_alif_laila.yaml",
+      "target_repo_path": ".studio/pedagogy/styles/history_connect_alif_laila.yaml",
+      "bytes": 1702,
+      "sha256": "7da0a34d8417f7e9f81bc595435f2d7aef13fc44a34e3907f1b78dc64ed6f000",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/pedagogy/styles/technical_postmortem.yaml",
+      "target_repo_path": ".studio/pedagogy/styles/technical_postmortem.yaml",
+      "bytes": 1646,
+      "sha256": "72aed11ae419377b8a17bdcdb74c398c96ca87beb1e6ed283c32652a2d1d4bef",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/pedagogy/styles/veritasium_misconception_first.yaml",
+      "target_repo_path": ".studio/pedagogy/styles/veritasium_misconception_first.yaml",
+      "bytes": 1596,
+      "sha256": "243b3bccac6b91a33ec004d541bb34856f83a5a3b976cd2d97043c2e5a97b070",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/pedagogy/styles/vox_spatial_map.yaml",
+      "target_repo_path": ".studio/pedagogy/styles/vox_spatial_map.yaml",
+      "bytes": 1528,
+      "sha256": "ffaccdb11fcb6e4560c73ea08348924513863d98132a5b4c51c54d6a43b28932",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/pedagogy/topic_goal_charter.schema.json",
+      "target_repo_path": ".studio/pedagogy/topic_goal_charter.schema.json",
+      "bytes": 5356,
+      "sha256": "58e09443639cffbad31a2efa6d27ac32e102456897510665498808a1ab7220d3",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/skills/book-craft.md",
+      "target_repo_path": ".studio/skills/book-craft.md",
+      "bytes": 4274,
+      "sha256": "f93722394d15916e98381ef7b46d12dc2bccd9dc671fba191820f059f5a775fb",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/skills/qa-and-judging.md",
+      "target_repo_path": ".studio/skills/qa-and-judging.md",
+      "bytes": 4098,
+      "sha256": "75fc4b0681d6ff72958a7f5e97581cfe32b0ccf2fa4cf76f3e05819464f1e1e3",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/skills/visual-svg-composer.md",
+      "target_repo_path": ".studio/skills/visual-svg-composer.md",
+      "bytes": 3700,
+      "sha256": "e88a8b30b1d961b52478a596e842f97bf992efaf99ffa665452ecfa0ecc09931",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "studio/skills/webapp-engineering.md",
+      "target_repo_path": ".studio/skills/webapp-engineering.md",
+      "bytes": 3585,
+      "sha256": "ae046c9446a7b37d3d039955659b34a3125fd20916dafc77098465e1321cba01",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "tools/db_snapshot_push.py",
+      "target_repo_path": "tools/db_snapshot_push.py",
+      "bytes": 3301,
+      "sha256": "e66cfe30996d42adfa0b4b7a06276cb46a6805244b35d1859b01c75e04966f17",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "tools/mcp/learning_studio_mcp.py",
+      "target_repo_path": "tools/mcp/learning_studio_mcp.py",
+      "bytes": 8073,
+      "sha256": "fb8a863b5d72d96828a649ade81aee50115da0f546ac69b470680dbc9a354189",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "tools/migrate_legacy_to_db.py",
+      "target_repo_path": "tools/migrate_legacy_to_db.py",
+      "bytes": 7918,
+      "sha256": "af90887b19177a01ad9b1f802b7f63f271973016ded4d23ed7bb6750b954af79",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "tools/studio_cli.py",
+      "target_repo_path": "tools/studio_cli.py",
+      "bytes": 4100,
+      "sha256": "2fe94b0543fcc8897368c09e68592e137cf69ae47579dd8d25b7488120691d7f",
+      "bad_dashes": 0
+    }
+  ]
+}

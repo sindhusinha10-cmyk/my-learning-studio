@@ -1,0 +1,40 @@
+style_id: veritasium_misconception_first
+display_name: Veritasium Misconception-First Inquiry
+status: active
+governing_standard: TEACHING-STANDARD-02.md
+zero_dash_rule: true
+maintained_for:
+  - Kilo
+  - Aniket
+  - Qoder
+  - Researcher 2
+  - all_coding_agents
+
+goal_fit:
+  when_to_use:
+    - Counterintuitive concepts in Science, Economics, Polity, or Computer Science where intuition misleads learners
+    - High-trap exam questions where candidates routinely pick a plausible wrong answer
+    - Deep conceptual transfer requiring mental-model replacement (P11 and S-Transfer)
+  never_force_as_quota: true
+
+structure_and_pacing:
+  sequence:
+    - surface_common_misconception
+    - test_misconception_against_real_evidence
+    - expose_contradiction_or_failure_mode
+    - derive_true_underlying_mechanism
+    - verify_with_novel_transfer_scenario
+  explicit_misconception_callout: true
+  data_step_svg_support: true
+  print_pagination: "break-inside: avoid"
+  svg_font_floor: ">= 12px (9pt at 96 DPI)"
+
+factual_and_truth_guardrails:
+  - id: VERI-TRUTH-01
+    rule: "The misconception must be clearly marked as the flawed hypothesis so skimming readers never mistake it for fact."
+  - id: VERI-TRUTH-02
+    rule: "Counter-evidence, empirical examples, and exam facts must be 100% source-grounded and verifiable."
+  - id: VERI-TRUTH-03
+    rule: "Diagrams contrasting naive vs. true models must use unambiguous visual cues that survive monochrome print."
+  - id: VERI-TRUTH-04
+    rule: "Never use banned .phase-trap templates; frame misconception resolution organically within documentary prose."

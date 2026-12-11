@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-book-studio.local/.studio/pedagogy/topic_goal_charter.schema.json",
+  "title": "TopicGoalCharter",
+  "description": "Governing pedagogical charter for a chapter or topic under TEACHING-STANDARD-02.md. Maintained for Kilo, Aniket, Qoder, Researcher 2, and all coding agents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slug",
+    "topic_id",
+    "topic_title",
+    "domain",
+    "target_audience",
+    "core_learning_outcome",
+    "target_misconceptions",
+    "style_packs",
+    "visual_strategy",
+    "factual_grounding_policy",
+    "s_transfer_targets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$",
+      "description": "Per-book isolation slug under work/<slug>/."
+    },
+    "topic_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic_title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "competitive_exams",
+        "technical_books",
+        "general_non_fiction",
+        "current_affairs"
+      ]
+    },
+    "subject_discipline": {
+      "type": "string",
+      "description": "Sub-discipline such as modern_history, polity, economy, geography, systems_engineering."
+    },
+    "target_audience": {
+      "type": "string",
+      "minLength": 3
+    },
+    "core_learning_outcome": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Single crisp outcome the learner must master and transfer."
+    },
+    "key_causal_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5
+      },
+      "default": []
+    },
+    "target_misconceptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["misconception", "truth_anchor"],
+        "properties": {
+          "misconception": {
+            "type": "string",
+            "minLength": 5
+          },
+          "truth_anchor": {
+            "type": "string",
+            "minLength": 5
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "style_packs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Composable Style Packs chosen to serve the charter without enforcing rigid beat quotas.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "history_connect_alif_laila",
+          "bookstawa_micro_frame",
+          "veritasium_misconception_first",
+          "vox_spatial_map",
+          "courtroom_socratic_dialogue",
+          "technical_postmortem",
+          "comic_storyboard"
+        ]
+      }
+    },
+    "visual_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["real_first_waterfall", "svg_font_floor_px", "allow_rigid_visual_quota"],
+      "properties": {
+        "real_first_waterfall": {
+          "type": "array",
+          "const": [
+            "REAL_ARCHIVAL",
+            "DATA_SVG",
+            "AI_GENERATED_IMAGINATION"
+          ]
+        },
+        "svg_font_floor_px": {
+          "type": "number",
+          "minimum": 12
+        },
+        "allow_rigid_visual_quota": {
+          "type": "boolean",
+          "const": false
+        },
+        "needs_topojson_map": {
+          "type": "boolean",
+          "default": false
+        },
+        "planned_visual_intents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["intent_id", "purpose", "lane"],
+            "properties": {
+              "intent_id": { "type": "string" },
+              "purpose": { "type": "string" },
+              "lane": {
+                "type": "string",
+                "enum": ["REAL_ARCHIVAL", "DATA_SVG", "AI_GENERATED_IMAGINATION"]
+              },
+              "requires_data_steps": { "type": "boolean", "default": true }
+            }
+          },
+          "default": []
+        }
+      }
+    },
+    "factual_grounding_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zero_invented_historical_quotes",
+        "zero_forbidden_dashes",
+        "exam_svg_fact_grounding_percent"
+      ],
+      "properties": {
+        "zero_invented_historical_quotes": { "type": "boolean", "const": true },
+        "zero_forbidden_dashes": { "type": "boolean", "const": true },
+        "exam_svg_fact_grounding_percent": { "type": "number", "const": 100 },
+        "modern_history_min_real_percent": { "type": "number", "minimum": 99, "maximum": 100 },
+        "requires_teaching_frame_badge_for_fiction": { "type": "boolean", "default": true }
+      }
+    },
+    "s_transfer_targets": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Unseen exam or real-world application tasks the reader should solve after reading.",
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    },
+    "human_locked": {
+      "type": "boolean",
+      "default": false
+    },
+    "owner_notes": {
+      "type": "string"
+    }
+  }
+}

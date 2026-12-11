@@ -1,0 +1,192 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Universal Book Studio API v2",
+    "version": "2.0.0",
+    "description": "FastAPI v2 router contract for per-<slug> book studio state, manual Owner gates, QA suites, exports, and SSE LiveAgentDock events. Maintained for Kilo, Aniket, Qoder, Researcher 2, and all coding agents."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Local FastAPI v2 server backed by SQLite WAL outside Drive sync"
+    }
+  ],
+  "paths": {
+    "/api/v2/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Check API health and active single DB backend",
+        "responses": {
+          "200": {
+            "description": "Healthy response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "db_backend"],
+                  "properties": {
+                    "status": { "type": "string", "const": "ok" },
+                    "db_backend": { "type": "string", "enum": ["sqlite_wal", "neon_postgres"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/projects/{slug}/state": {
+      "get": {
+        "operationId": "getProjectState",
+        "summary": "Read per-<slug> project state conforming to state_schema.json",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Project state snapshot"
+          }
+        }
+      }
+    },
+    "/api/v2/projects/{slug}/chapters/{chapter_id}": {
+      "put": {
+        "operationId": "updateChapterDraft",
+        "summary": "Save chapter edits while rejecting overwrites to human_locked blocks",
+        "parameters": [
+          { "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "chapter_id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Chapter updated" },
+          "409": { "description": "Conflict with human_locked Owner edit" }
+        }
+      }
+    },
+    "/api/v2/projects/{slug}/gates/{gate_name}/request": {
+      "post": {
+        "operationId": "requestOwnerGate",
+        "summary": "Mark an Owner gate as PENDING_M4_REVIEW (auto_signed is always false)",
+        "parameters": [
+          { "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } },
+          {
+            "name": "gate_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["step0_accept", "step1_accept_toc", "pilot_calibration", "step5_signoff"]
+            }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Gate queued for manual Owner review" }
+        }
+      }
+    },
+    "/api/v2/projects/{slug}/qa/run": {
+      "post": {
+        "operationId": "runQaSuite",
+        "summary": "Execute 6-layer + 7 in-between QA suites, step_critic, ai_judge, S-Transfer, P11, or 5B-Preflight",
+        "parameters": [
+          { "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "suites": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "layers_6",
+                        "in_between_7",
+                        "step_critic",
+                        "ai_judge",
+                        "s_transfer",
+                        "p11",
+                        "preflight_5b",
+                        "judge_calibration"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": { "description": "QA run accepted and streamed over SSE" }
+        }
+      }
+    },
+    "/api/v2/jobs/events": {
+      "post": {
+        "operationId": "ingestJobEvent",
+        "summary": "Ingest heartbeat or post_tool_use hook event for LiveAgentDock and db_store",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["event_id", "event_type", "timestamp", "agent_id", "mode", "severity", "payload"],
+                "properties": {
+                  "event_id": { "type": "string" },
+                  "event_type": { "type": "string" },
+                  "timestamp": { "type": "string", "format": "date-time" },
+                  "agent_id": { "type": "string" },
+                  "mode": { "type": "string", "enum": ["book", "webapp"] },
+                  "slug": { "type": ["string", "null"] },
+                  "severity": { "type": "string", "enum": ["info", "warn", "error"] },
+                  "job_id": { "type": ["string", "null"] },
+                  "payload": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": { "description": "Event accepted and persisted" }
+        }
+      }
+    },
+    "/api/v2/jobs/stream": {
+      "get": {
+        "operationId": "streamJobEvents",
+        "summary": "Server-Sent Events (SSE) stream for LiveAgentDock",
+        "responses": {
+          "200": {
+            "description": "SSE event stream",
+            "content": {
+              "text/event-stream": {
+                "schema": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/projects/{slug}/exports/story-seed": {
+      "get": {
+        "operationId": "getReadOnlyStorySeed",
+        "summary": "Download read-only story_seed.json export for the separate Cartoon/Video Studio Webapp",
+        "parameters": [
+          { "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Read-only story_seed.json payload" }
+        }
+      }
+    }
+  }
+}

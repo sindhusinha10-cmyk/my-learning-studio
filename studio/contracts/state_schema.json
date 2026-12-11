@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-book-studio.local/.studio/contracts/state_schema.json",
+  "title": "UniversalBookStudioState",
+  "description": "Canonical per-<slug> project state, manual Owner gates, locks, QA runs, and handoffs for Kilo, Aniket, Qoder, Researcher 2, and all coding agents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slug",
+    "mode",
+    "db_backend",
+    "workspace_root",
+    "owner_gates",
+    "chapters",
+    "active_locks",
+    "qa_summary",
+    "exports"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0.0"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["book", "webapp"]
+    },
+    "db_backend": {
+      "type": "string",
+      "enum": ["sqlite_wal", "neon_postgres"],
+      "description": "Single active DB only; never dual-write."
+    },
+    "workspace_root": {
+      "type": "string",
+      "pattern": "^work/[a-z0-9][a-z0-9_-]{1,63}(/.*)?$",
+      "description": "Enforces per-<slug> isolation and prevents legacy global runtime writes."
+    },
+    "owner_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step0_accept",
+        "step1_accept_toc",
+        "pilot_calibration",
+        "step5_signoff"
+      ],
+      "properties": {
+        "step0_accept": { "$ref": "#/$defs/OwnerGateRecord" },
+        "step1_accept_toc": { "$ref": "#/$defs/OwnerGateRecord" },
+        "pilot_calibration": { "$ref": "#/$defs/OwnerGateRecord" },
+        "step5_signoff": { "$ref": "#/$defs/OwnerGateRecord" }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chapter_id", "title", "stage", "human_locked", "style_packs"],
+        "properties": {
+          "chapter_id": { "type": "string" },
+          "title": { "type": "string" },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "charter",
+              "toc",
+              "research",
+              "pilot_calibration",
+              "drafting",
+              "visual_layout",
+              "preflight",
+              "signed_off"
+            ]
+          },
+          "human_locked": { "type": "boolean" },
+          "locked_block_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": []
+          },
+          "style_packs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "source_data_path": { "type": "string" },
+          "draft_path": { "type": "string" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "active_locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["resource_id", "agent", "acquired_at", "ttl_seconds"],
+        "properties": {
+          "resource_id": { "type": "string" },
+          "agent": { "type": "string" },
+          "subject": { "type": "string" },
+          "step": { "type": "string" },
+          "acquired_at": { "type": "string", "format": "date-time" },
+          "ttl_seconds": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "qa_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "blocking_issues", "quarantine_count"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["NOT_RUN", "PASS_INFO", "FLAGGED", "BLOCKED"]
+        },
+        "layers_passed": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "in_between_gates_passed": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "step_critic_status": { "type": "string", "enum": ["NOT_RUN", "PASS_INFO", "FLAGGED", "BLOCKED"] },
+        "ai_judge_status": { "type": "string", "enum": ["NOT_RUN", "PASS_INFO", "FLAGGED", "BLOCKED"] },
+        "s_transfer_score": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "p11_passed": { "type": ["boolean", "null"] },
+        "preflight_5b_passed": { "type": ["boolean", "null"] },
+        "blocking_issues": { "type": "integer", "minimum": 0 },
+        "quarantine_count": { "type": "integer", "minimum": 0 },
+        "last_run_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "exports": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "digital_pdf_path": { "type": ["string", "null"] },
+        "print_pdf_path": { "type": ["string", "null"] },
+        "story_seed_json_path": { "type": ["string", "null"] },
+        "story_seed_read_only": { "type": "boolean", "const": true }
+      }
+    },
+    "handoffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from_agent", "summary", "created_at"],
+        "properties": {
+          "from_agent": { "type": "string" },
+          "to_agent": { "type": "string" },
+          "mode": { "type": "string", "enum": ["book", "webapp"] },
+          "summary": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "default": []
+    }
+  },
+  "$defs": {
+    "OwnerGateRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "auto_signed"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["PENDING_M4_REVIEW", "APPROVED", "CHANGES_REQUESTED"]
+        },
+        "auto_signed": {
+          "type": "boolean",
+          "const": false,
+          "description": "AI and tests may FLAG or BLOCK, never auto-approve."
+        },
+        "signed_by": {
+          "type": ["string", "null"]
+        },
+        "signed_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+style_id: comic_storyboard
+display_name: Comic / Graphic-Novel Storyboard
+status: active
+governing_standard: TEACHING-STANDARD-02.md
+zero_dash_rule: true
+
+goal_fit:
+  when_to_use:
+    - Tricky conceptual dilemmas, multi-actor dialogues, or citizen-perspective scenarios
+    - Programming & technical series (including Ancient-India-Modernized series)
+  never_force_as_quota: true
+
+structure_and_pacing:
+  panels_per_beat: [4, 6]
+  max_words_per_speech_bubble: 15
+  separate_narration_caption_box: true
+  artwork_lane: text_free_art_plus_svg_vector_overlay
+  print_pagination: "break-inside: avoid"
+  svg_font_floor: ">= 12px (9pt at 96 DPI)"
+  series_consistency_hooks:
+    world_bible: "series/<series_slug>/world_bible.md"
+    characters_dir: "series/<series_slug>/characters/"
+    visual_style_sheet: "series/<series_slug>/visual_style_sheet.yaml"
+
+factual_and_truth_guardrails:
+  # Incorporates Researcher 2 COMIC-STORYBOARD-TRUTH-GUARDRAILS-01.yaml
+  - id: COMIC-TRUTH-01
+    rule: "Source-grounded visuals: every historical or factual visual detail must trace to inspected sources or be explicitly labelled as a fictional visual reconstruction."
+  - id: COMIC-TRUTH-02
+    rule: "Modern History (>= 99% real): zero invented historical dialogue or motives; narration boxes carry documented events only."
+  - id: COMIC-TRUTH-03
+    rule: "Labelled teaching frames (Economy, Polity, Technical): fictional character scenarios must carry an explicit teaching-frame badge with zero unverified factual claims inside dialogue."
+  - id: COMIC-TRUTH-04
+    rule: "Purposeful overlays only: speech bubbles and SVG callout arrows must clarify causal links or concepts, never decorate."
+  - id: COMIC-TRUTH-05
+    rule: "Accessible rendering: every panel sequence must include a semantic text equivalent and survive monochrome print."

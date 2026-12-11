@@ -1,0 +1,293 @@
+{
+  "api_routes_total": 57,
+  "covered": 0,
+  "documented_gaps": 57,
+  "uncovered_undocumented": [],
+  "routes": [
+    {
+      "route": "/allure-summary.html",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/ai-review/models",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/ai/status",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/artifact",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/book-pdf",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/catalog",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/converter/status",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/existing-md",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/ide/targets",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/logs/recent",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/pipeline/gates",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/pipeline/latest",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/pipeline/reports",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/pipeline/state",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/pipeline/status",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/pipeline/subject-status",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/reports",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/reports/get",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/reports/html",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/state",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step0/book-index",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step0/current-index",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step0/latest-reports",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step0/linked-materials",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step0/reconcile-leases",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step0/subject",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step1/acceptance-status",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step1/consolidated",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step1/dirty-units",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step1/export/file",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step1/gap-notification",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step1/prepared-toc",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step1/state",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step2/conflicts",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step2/file",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step2/html",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step2/model-options",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step2/node",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step2/omissions",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step2/proposals",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step2/state",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step2/tree",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step3/chapter",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step3/revise",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step3/state",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step4/book",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step4/image-prompts",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step4/pdf",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step4/state",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step4/visual-options",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step5/signoff-manifest",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/step5/state",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/subjects",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/system/frontend-freshness",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/testing/allure-summary",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/tests/report",
+      "covered": false,
+      "documented_gap": true
+    },
+    {
+      "route": "/api/tools",
+      "covered": false,
+      "documented_gap": true
+    }
+  ]
+}

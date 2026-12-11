@@ -1,0 +1,27 @@
+# Kilo QA Infra - Local Rule Set
+
+## North-star contract
+- North-star: `.studio/NORTH-STAR.md` (governing contract for quality gates)
+
+## Spec contracts (spec003-plan-v2)
+- Canonical spec location: `.specify/specs/003-unified-fast-architecture-and-audit/`
+- Pointer file: `spec003-plan-v2.md` (repo root)
+
+## Lane and exclusive scope
+- Lane: kilo-qa
+- Exclusive scope:
+  - `paper new nov/step3/`
+  - `paper new nov/testing/playwright/`
+  - `.kilocoderules`
+
+## Forbidden paths (do not touch)
+- `server.py` (working-tree modification already present; not by this lane)
+- `db/`
+- `frontend/src/studio_v2/`
+
+## Typography rules
+- Zero-dash rule: no U+2013 (en dash) and no U+2014 (em dash). Use ordinary hyphens (-) only.
+- Banned tokens: zero tolerance for the five banned `.phase-*` tokens (trigger, mech, mechanism, outcome, trap) in any created or edited file.
+
+## Teaching standard reference
+- `work/topics/history-modern/TEACHING-STANDARD-02.md` ("Freedom in Form, Rigor in Outcomes") governs prose quality and the freedom-in-form principle.

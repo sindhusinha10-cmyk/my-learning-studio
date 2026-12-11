@@ -75,6 +75,10 @@ from material_linker import (
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 REPO = PROJECT.parent
+if str(HERE) not in sys.path:
+    # db_store and routers.factory_v2 use absolute imports; keep them resolvable when
+    # server.py is loaded by path (pytest spec loaders) as well as executed as a script.
+    sys.path.insert(0, str(HERE))
 
 # Module level so every helper resolves the same exclusion set. It used to live only as a
 # class attribute, which left the disk scan helpers raising NameError.
@@ -2473,9 +2477,382 @@ class Store:
         }
 
 
+
+# ---------------------------------------------------------------------------
+# Spec-Kit 003 v2 strangler-fig mount.
+# ---------------------------------------------------------------------------
+# Mount strategy: /api/v2/* is served by the FastAPI router built in routers/factory_v2.py
+# through an IN-PROCESS ASGI app (httpx.ASGITransport). uvicorn is not a declared
+# dependency of this venv, while fastapi + httpx are, so an in-process transport gives
+# the same routing, validation, 409 and 423 semantics without a second port, process or
+# shutdown ordering. When fastapi/httpx are unavailable the stdlib Handler delegates the
+# same surface to FactoryDBStore natively, so the API never depends on optional packages.
+# SSE (/jobs/{id}/stream and /events/stream) is always served by the native handler by
+# polling FactoryDBStore: a stdlib handler thread cannot consume an async generator
+# without buffering it to completion, and the polled frames are identical.
+MAX_JSON_BYTES = 2097152      # 2 MB JSON request cap
+MAX_UPLOAD_BYTES = 52428800   # 50 MB PDF / multipart upload cap
+_V2_PREFIX = '/api/v2/'
+_V2_CHAPTER_RES = re.compile(r'^book:([a-z0-9][a-z0-9_-]{0,63}):(step[0-5]):(.+)$')
+
+_FACTORY_CACHE = {}
+_V2_APP_CACHE = {}
+_V2_CACHE_LOCK = Lock()
+_REAPER_LOCK = Lock()
+_REAPER_STARTED = False
+
+
+def _factory_store(repo_root=None):
+    """Process-wide FactoryDBStore for the v2 control plane, shared by all requests."""
+    root = Path(repo_root or REPO).resolve()
+    key = str(root)
+    with _V2_CACHE_LOCK:
+        cached = _FACTORY_CACHE.get(key)
+        if cached is None:
+            from db_store import FactoryDBStore
+            cached = FactoryDBStore(repo_root=root)
+            _FACTORY_CACHE[key] = cached
+        return cached
+
+
+def _v2_fastapi_available():
+    """True when the FastAPI router can be mounted in-process (fastapi + httpx)."""
+    try:
+        import httpx  # noqa: F401
+        from routers.factory_v2 import build_fastapi_v2_router  # noqa: F401
+    except Exception:
+        return False
+    return True
+
+
+def _v2_human_locked(store, resource_id):
+    """423 guard: chapter checkpoints flagged human_locked=1 must never be overwritten."""
+    match = _V2_CHAPTER_RES.match(str(resource_id or ''))
+    if not match:
+        return False
+    subject, step, chapter = match.group(1), match.group(2), match.group(3)
+    try:
+        for row in store.list_chapter_checkpoints(subject, step):
+            if str(row.get('chapter_id')) == chapter and bool(row.get('human_locked')):
+                return True
+    except Exception:
+        return False
+    return False
+
+
+def _ensure_job_row(store, job_id, subject_slug, step, message):
+    """Create the jobs row for an externally supplied job_id.
+
+    FactoryDBStore.create_job() generates its own id, while /api/v2/jobs/events accepts the
+    caller id, so the row is inserted directly (no step lock: external telemetry is not a
+    local mutating job). A (subject, step) step lock, when supplied, still enforces 409.
+    """
+    from db_store import JobLockConflictError, utc_now, validate_subject_slug
+
+    if store.get_job(job_id):
+        return
+    clean_slug = validate_subject_slug(subject_slug) if subject_slug else ''
+    clean_step = str(step or '').strip().lower()
+    if clean_slug and clean_step:
+        store.acquire_step_lock(clean_slug, clean_step, job_id)
+    now = utc_now()
+    with store._connect() as conn:
+        cur = conn.cursor()
+        cur.execute(
+            store._sql(
+                """
+                INSERT INTO jobs (job_id, subject_slug, step, job_type, status, progress_pct, message, result_json, heartbeat_at, created_at, updated_at)
+                VALUES (?, ?, ?, ?, 'RUNNING', 0, ?, '{}', ?, ?, ?)
+                """
+            ),
+            (job_id, clean_slug, clean_step, 'webapp:' + (clean_step or 'step0'), message or '', now, now, now),
+        )
+
+
+def _start_lock_reaper(interval_s=60):
+    """Daemon TTL reaper, started once per process; safe to call repeatedly."""
+    global _REAPER_STARTED
+    with _REAPER_LOCK:
+        if _REAPER_STARTED:
+            return
+        _REAPER_STARTED = True
+
+    def _loop():
+        while True:
+            try:
+                _factory_store().reap_expired_locks()
+            except Exception:
+                pass
+            time.sleep(interval_s)
+
+    Thread(target=_loop, daemon=True, name='v2-lock-reaper').start()
+
+
+def _sse_frame(event_name, data, event_id=None):
+    lines = []
+    if event_id:
+        lines.append('id: ' + str(event_id))
+    lines.append('event: ' + str(event_name))
+    lines.append('data: ' + json.dumps(data, ensure_ascii=False))
+    return '\n'.join(lines) + '\n\n'
+
+
+def _build_v2_app(repo_root=None):
+    """Create (once per repo root) the FastAPI app mounting factory_v2 at /api/v2."""
+    root = Path(repo_root or REPO).resolve()
+    key = str(root)
+    with _V2_CACHE_LOCK:
+        cached = _V2_APP_CACHE.get(key)
+        if cached is not None:
+            return cached
+
+    import asyncio
+    from contextlib import asynccontextmanager
+    from fastapi import FastAPI, Request
+    from fastapi.responses import JSONResponse
+    from routers.factory_v2 import build_fastapi_v2_router
+    from db_store import JobLockConflictError
+
+    factory = _factory_store(root)
+
+    @asynccontextmanager
+    async def _lifespan(_app):
+        # Boot recovery, then a periodic reaper task. ASGITransport (the normal mount)
+        # does not run lifespan, so the same work is also done eagerly below.
+        try:
+            factory.recover_interrupted_jobs(stale_after_seconds=45)
+            factory.reap_expired_locks()
+        except Exception:
+            pass
+
+        async def _reap():
+            while True:
+                try:
+                    factory.reap_expired_locks()
+                except Exception:
+                    pass
+                await asyncio.sleep(60)
+
+        task = asyncio.create_task(_reap())
+        try:
+            yield
+        finally:
+            task.cancel()
+
+    app = FastAPI(
+        title='Learning Studio v2',
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+        lifespan=_lifespan,
+    )
+
+    @app.exception_handler(JobLockConflictError)
+    async def _on_lock_conflict(_request, exc):
+        return JSONResponse(status_code=409, content={'ok': False, 'error': str(exc), 'code': 'LOCK_CONFLICT'})
+
+    @app.exception_handler(PermissionError)
+    async def _on_permission(_request, exc):
+        return JSONResponse(status_code=423, content={'ok': False, 'error': str(exc), 'code': 'HUMAN_LOCKED'})
+
+    @app.middleware('http')
+    async def _human_lock_guard(request: Request, call_next):
+        if request.method == 'POST' and request.url.path == '/api/v2/locks/claim':
+            try:
+                payload = await request.json()
+            except Exception:
+                payload = {}
+            if isinstance(payload, dict) and _v2_human_locked(factory, payload.get('resource_id')):
+                return JSONResponse(
+                    status_code=423,
+                    content={'ok': False, 'error': 'Resource is human_locked; AI overwrite blocked', 'code': 'HUMAN_LOCKED'},
+                )
+        return await call_next(request)
+
+    app.include_router(build_fastapi_v2_router(root))
+    try:
+        factory.recover_interrupted_jobs(stale_after_seconds=45)
+        factory.reap_expired_locks()
+    except Exception:
+        pass
+    with _V2_CACHE_LOCK:
+        _V2_APP_CACHE[key] = app
+    return app
+
+
+def _v2_asgi_handle(method, path, query, body, root):
+    """Proxy one request into the mounted ASGI app; returns (status, json_payload)."""
+    import asyncio
+    import httpx
+
+    app = _build_v2_app(root)
+    url = path + (('?' + query) if query else '')
+    headers = {'content-type': 'application/json'} if body else {}
+
+    async def _call():
+        transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)
+        async with httpx.AsyncClient(transport=transport, base_url='http://step0.local') as client:
+            resp = await client.request(method, url, content=body or None, headers=headers)
+            raw = await resp.aread()
+            ctype = resp.headers.get('content-type', '')
+            if 'application/json' in ctype:
+                try:
+                    return resp.status_code, json.loads(raw.decode('utf-8'))
+                except Exception:
+                    return resp.status_code, {'ok': False, 'error': raw.decode('utf-8', errors='replace')}
+            return resp.status_code, raw.decode('utf-8', errors='replace')
+
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(_call())
+    loop = asyncio.new_event_loop()
+    try:
+        return loop.run_until_complete(_call())
+    finally:
+        loop.close()
+
+
+def _v2_native_handle(method, path, query, body):
+    """Native FactoryDBStore delegation mirroring routers/factory_v2.py one to one."""
+    from db_store import JobLockConflictError, validate_subject_slug
+
+    store = _factory_store()
+    qs = parse_qs(query or '')
+
+    def q1(name, default=''):
+        return (qs.get(name) or [default])[0]
+
+    payload = {}
+    if body:
+        try:
+            payload = json.loads(body.decode('utf-8'))
+        except Exception:
+            return 400, {'ok': False, 'error': 'Invalid JSON body'}
+        if not isinstance(payload, dict):
+            return 400, {'ok': False, 'error': 'Expected JSON object'}
+
+    parts = [seg for seg in path.split('/') if seg]
+    tail = parts[2:] if parts[:2] == ['api', 'v2'] else []
+
+    try:
+        if method == 'GET' and tail == ['subjects']:
+            active_only = q1('active_only', 'true').strip().lower() not in ('0', 'false', 'no')
+            items = store.list_subjects_fast(active_only=active_only)
+            return 200, {'ok': True, 'count': len(items), 'subjects': items}
+
+        if method == 'GET' and tail == ['locks']:
+            items = store.list_active_locks(subject_slug=q1('subject') or None)
+            return 200, {'ok': True, 'count': len(items), 'locks': items}
+
+        if method == 'POST' and tail == ['locks', 'claim']:
+            resource_id = str(payload.get('resource_id') or '').strip()
+            owner = str(payload.get('agent_name') or payload.get('owner_agent') or '').strip()
+            if not resource_id or not owner:
+                return 400, {'ok': False, 'error': 'resource_id and agent_name are required'}
+            if _v2_human_locked(store, resource_id):
+                return 423, {'ok': False, 'error': 'Resource is human_locked; AI overwrite blocked', 'code': 'HUMAN_LOCKED'}
+            result = store.claim_lock(
+                resource_id=resource_id,
+                owner_agent=owner,
+                ttl_seconds=int(payload.get('ttl_seconds') or 900),
+                subject_slug=str(payload.get('subject') or ''),
+                step=str(payload.get('step') or ''),
+            )
+            if not result.get('acquired'):
+                return 409, {'ok': False, 'error': 'Lock held by another agent', 'lock': result, 'code': 'LOCK_CONFLICT'}
+            return 200, {'ok': True, **result}
+
+        if method == 'POST' and tail == ['locks', 'release']:
+            resource_id = str(payload.get('resource_id') or '').strip()
+            if not resource_id:
+                return 400, {'ok': False, 'error': 'resource_id is required'}
+            result = store.release_lock(
+                resource_id=resource_id,
+                owner_agent=payload.get('agent_name') or payload.get('owner_agent'),
+            )
+            return 200, {'ok': True, **result}
+
+        if method == 'GET' and len(tail) == 3 and tail[0] == 'subjects' and tail[2] == 'suggestions':
+            clean_slug = validate_subject_slug(tail[1])
+            items = store.list_suggestions(subject_slug=clean_slug, step=q1('step') or None, status=q1('status') or None)
+            return 200, {'ok': True, 'count': len(items), 'suggestions': items}
+
+        if method == 'POST' and len(tail) == 3 and tail[0] == 'suggestions':
+            action = tail[2]
+            if action not in ('apply', 'dismiss'):
+                return 400, {'ok': False, 'error': 'action must be apply or dismiss'}
+            updated = store.resolve_suggestion(tail[1], action)
+            return 200, {'ok': True, 'suggestion': updated}
+
+        if method == 'GET' and len(tail) == 3 and tail[0] == 'subjects' and tail[2] == 'quarantine':
+            clean_slug = validate_subject_slug(tail[1])
+            items = store.list_quarantine_tickets(subject_slug=clean_slug, status=q1('status') or None)
+            return 200, {'ok': True, 'count': len(items), 'tickets': items}
+
+        if method == 'GET' and len(tail) == 5 and tail[0] == 'subjects' and tail[2] == 'steps' and tail[4] == 'reports':
+            clean_slug = validate_subject_slug(tail[1])
+            return 200, store.get_step_reports(clean_slug, tail[3], expected_input_sha256=q1('expected_input_sha256'))
+
+        if method == 'POST' and tail == ['jobs', 'events']:
+            job_id = str(payload.get('job_id') or '').strip()
+            if not job_id:
+                return 400, {'ok': False, 'error': 'job_id is required'}
+            try:
+                _ensure_job_row(
+                    store,
+                    job_id,
+                    str(payload.get('subject') or ''),
+                    str(payload.get('step') or ''),
+                    str(payload.get('message') or ''),
+                )
+            except JobLockConflictError as exc:
+                return 409, {'ok': False, 'error': str(exc), 'code': 'LOCK_CONFLICT'}
+            event = store.emit_job_event(
+                job_id=job_id,
+                subject_slug=str(payload.get('subject') or ''),
+                step=str(payload.get('step') or ''),
+                substep=str(payload.get('substep') or ''),
+                status=str(payload.get('status') or 'RUNNING'),
+                progress_pct=int(payload.get('progress_pct') or 0),
+                agent_name=str(payload.get('agent') or payload.get('agent_name') or ''),
+                model=str(payload.get('model') or ''),
+                current_item=str(payload.get('current_item') or ''),
+                total_items=int(payload.get('total_items') or 0),
+                detail=str(payload.get('message') or payload.get('detail') or ''),
+            )
+            return 200, {'ok': True, 'event': event}
+
+        if method == 'POST' and len(tail) == 3 and tail[0] == 'jobs' and tail[2] == 'cancel':
+            return 200, {'ok': True, **store.cancel_job(tail[1])}
+    except KeyError as exc:
+        return 404, {'ok': False, 'error': str(exc)}
+    except ValueError as exc:
+        return 400, {'ok': False, 'error': str(exc)}
+    except PermissionError as exc:
+        return 423, {'ok': False, 'error': str(exc), 'code': 'HUMAN_LOCKED'}
+
+    return 404, {'ok': False, 'error': 'Not found'}
+
+
+def _v2_handle(method, path, query, body, root=None):
+    """Dispatch /api/v2/*: mounted FastAPI app when available, native store otherwise."""
+    if _v2_fastapi_available():
+        try:
+            return _v2_asgi_handle(method, path, query, body, root or REPO)
+        except Exception as exc:
+            try:
+                log_event(RUNTIME, 'api_v2', path, 'WARN', {'proxy_error': str(exc)[:300]})
+            except Exception:
+                pass
+    return _v2_native_handle(method, path, query, body)
+
+
 def build_handler(store):
     csrf = secrets.token_hex(24)
     password = os.environ.get('STEP0_PASSWORD')
+    _start_lock_reaper()
+
     class Handler(BaseHTTPRequestHandler):
         def auth(self):
             if not password:
@@ -2566,10 +2943,99 @@ def build_handler(store):
                     return True
             return False
 
+        def _serve_v2_sse(self, url):
+            """Native SSE: poll FactoryDBStore and stream frames (see mount note above)."""
+            factory = _factory_store()
+            parts = [seg for seg in url.path.split('/') if seg]
+            qs = parse_qs(url.query or '')
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/event-stream; charset=utf-8')
+            self.send_header('Cache-Control', 'no-cache')
+            self.send_header('Connection', 'close')
+            self.send_header('X-Accel-Buffering', 'no')
+            self.end_headers()
+            self.close_connection = True
+
+            def emit(text):
+                self.wfile.write(text.encode('utf-8'))
+                self.wfile.flush()
+
+            if parts[2:4] == ['events', 'stream']:
+                try:
+                    limit = int((qs.get('limit') or ['30'])[0])
+                except ValueError:
+                    limit = 30
+                for event in factory.list_global_events(limit=max(1, min(200, limit))):
+                    emit(_sse_frame('substep', event, event_id=str(event.get('event_id') or '')))
+                emit(': ping' + '\n\n')
+                return
+
+            if len(parts) >= 5 and parts[2] == 'jobs' and parts[4] == 'stream':
+                job_id = parts[3]
+                try:
+                    last_seq = int((qs.get('after_seq') or ['0'])[0])
+                except ValueError:
+                    last_seq = 0
+                last_event_id = self.headers.get('Last-Event-ID', '') or ''
+                if last_event_id.isdigit():
+                    last_seq = max(last_seq, int(last_event_id))
+                elapsed_since_ping = 0.0
+                while True:
+                    for event in factory.list_job_events(job_id, after_seq=last_seq):
+                        last_seq = int(event.get('seq') or last_seq)
+                        emit(_sse_frame('substep', event, event_id=str(last_seq)))
+                        elapsed_since_ping = 0.0
+                    job = factory.get_job(job_id)
+                    if not job or job.get('status') in ('DONE', 'FAILED', 'CANCELLED', 'INTERRUPTED'):
+                        emit(_sse_frame('terminal', {'job_id': job_id, 'status': (job or {}).get('status', 'NOT_FOUND')}))
+                        break
+                    time.sleep(0.25)
+                    elapsed_since_ping += 0.25
+                    if elapsed_since_ping >= 15.0:
+                        emit(': ping' + '\n\n')
+                        elapsed_since_ping = 0.0
+                return
+            return self.output(404, {'ok': False, 'error': 'Not found'})
+
+        def _serve_v2_get(self, url):
+            if url.path.endswith('/stream'):
+                return self._serve_v2_sse(url)
+            status, payload = _v2_handle('GET', url.path, url.query, b'', REPO)
+            return self.output(status, payload)
+
+        def _serve_v2_post(self, post_url):
+            try:
+                declared = int(self.headers.get('Content-Length', '0') or '0')
+            except (TypeError, ValueError):
+                return self.output(413, {'ok': False, 'error': 'Invalid Content-Length header'})
+            if declared < 0 or declared > MAX_JSON_BYTES:
+                try:
+                    log_event(RUNTIME, 'api_cap', post_url.path, 'WARN', {'content_length': declared, 'limit_bytes': MAX_JSON_BYTES})
+                except Exception:
+                    pass
+                return self.output(413, {'ok': False, 'error': 'Request body exceeds 2 MB JSON cap', 'limit_bytes': MAX_JSON_BYTES})
+            body = self.rfile.read(declared) if declared > 0 else b''
+            if len(body) > MAX_JSON_BYTES:
+                return self.output(413, {'ok': False, 'error': 'Request body exceeds 2 MB JSON cap', 'limit_bytes': MAX_JSON_BYTES})
+            status, payload = _v2_handle('POST', post_url.path, post_url.query, body, REPO)
+            return self.output(status, payload)
+
         def do_GET(self):
             if not self.auth():
                 return
+            try:
+                declared = int(self.headers.get('Content-Length', '0') or '0')
+            except (TypeError, ValueError):
+                declared = -1
+            if declared < 0 or declared > MAX_JSON_BYTES:
+                try:
+                    log_event(RUNTIME, 'api_cap', self.path, 'WARN', {'content_length': declared, 'limit_bytes': MAX_JSON_BYTES})
+                except Exception:
+                    pass
+                return self.output(413, {'ok': False, 'error': 'Request body exceeds 2 MB JSON cap', 'limit_bytes': MAX_JSON_BYTES})
             url = urlparse(self.path)
+            if url.path.startswith(_V2_PREFIX):
+                return self._serve_v2_get(url)
             if url.path == '/' or (not url.path.startswith('/api/') and self._frontend_dist() is not None):
                 served = self._serve_frontend(url.path)
                 if served is True:
@@ -3610,6 +4076,19 @@ def build_handler(store):
         def do_POST(self):
             if not self.auth():
                 return
+            # Entry cap before any body read: 50 MB PDF/multipart, 2 MB JSON.
+            try:
+                entry_declared = int(self.headers.get('Content-Length', '0') or '0')
+            except (TypeError, ValueError):
+                return self.output(413, {'ok': False, 'error': 'Invalid Content-Length header'})
+            entry_ctype = (self.headers.get('Content-Type', '') or '').lower()
+            entry_limit = MAX_UPLOAD_BYTES if 'multipart/form-data' in entry_ctype else MAX_JSON_BYTES
+            if entry_declared < 0 or entry_declared > entry_limit:
+                try:
+                    log_event(RUNTIME, 'api_cap', self.path, 'WARN', {'content_length': entry_declared, 'limit_bytes': entry_limit})
+                except Exception:
+                    pass
+                return self.output(413, {'ok': False, 'error': 'Request body exceeds cap', 'limit_bytes': entry_limit})
             # Route on the path alone: handlers read their parameters from the JSON body,
             # and a subject scoped action must not turn the route into a 404.
             post_url = urlparse(self.path)
@@ -3618,15 +4097,19 @@ def build_handler(store):
                 self.path = post_url.path
             # Same-origin token is required even when no Origin header is supplied.
             origin = self.headers.get('Origin')
-            if (origin and urlparse(origin).netloc != self.headers.get('Host')) or not secrets.compare_digest(self.headers.get('X-Step0-Token', ''), csrf):
+            if origin and urlparse(origin).netloc != self.headers.get('Host'):
+                return self.output(403, {'error': 'Invalid same-origin request token'})
+            if post_url.path.startswith(_V2_PREFIX):
+                return self._serve_v2_post(post_url)
+            if not secrets.compare_digest(self.headers.get('X-Step0-Token', ''), csrf):
                 return self.output(403, {'error': 'Invalid same-origin request token'})
             try:
                 length = int(self.headers.get('Content-Length', '0'))
                 ctype = self.headers.get('Content-Type', '')
                 if self.path in ('/api/intake/suggest-subject', '/api/intake/assign') and 'multipart/form-data' in ctype.lower():
-                    max_upload = 104857600
+                    max_upload = MAX_UPLOAD_BYTES
                     if not 0 < length <= max_upload:
-                        return self.output(413, {'error': 'Upload size out of range (max 100 MB)'})
+                        return self.output(413, {'ok': False, 'error': 'Upload exceeds 50 MB cap', 'limit_bytes': max_upload})
                     fields, files = _parse_multipart_form(ctype, self.rfile.read(length))
                     file_name, file_bytes = next(iter(files.values()), ('', b''))
                     if self.path == '/api/intake/suggest-subject':
@@ -3647,9 +4130,9 @@ def build_handler(store):
                     )
                     return self.output(status, result)
                 if self.path == '/api/step0/ingest':
-                    max_upload = 104857600
+                    max_upload = MAX_UPLOAD_BYTES
                     if not 0 < length <= max_upload:
-                        return self.output(413, {'error': 'Upload size out of range (max 100 MB)'})
+                        return self.output(413, {'ok': False, 'error': 'Upload exceeds 50 MB cap', 'limit_bytes': max_upload})
                     ctype = self.headers.get('Content-Type', '')
                     if 'multipart/form-data' not in ctype.lower():
                         return self.output(400, {'error': 'Expected multipart/form-data upload'})
@@ -3687,14 +4170,17 @@ def build_handler(store):
                 if post_url.path == '/api/step0/reconcile-leases':
                     recovered = store._reconcile_stale_leases()
                     return self.output(200, {'ok': True, 'recovered': recovered})
-                if self.path in ('/api/intake/suggest-subject', '/api/intake/assign', '/api/step0/link-material'):
-                    json_limit = 16777216
-                elif self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports', '/api/step1/prepared-toc/accept', '/api/step1/prepared-toc/reject'):
+                if self.path in ('/api/step0/note', '/api/step0/analyze-text', '/api/step0/topic-draft', '/api/step2/ai-place', '/api/step3/generate', '/api/step3/check', '/api/pipeline/reports', '/api/step1/prepared-toc/accept', '/api/step1/prepared-toc/reject'):
                     json_limit = 524288
                 else:
-                    json_limit = 12000
-                if not 0 < length < json_limit:
-                    return self.output(413, {'error': 'Request body too large'})
+                    json_limit = MAX_JSON_BYTES
+                json_limit = min(json_limit, MAX_JSON_BYTES)
+                if not 0 < length <= json_limit:
+                    try:
+                        log_event(RUNTIME, 'api_cap', self.path, 'WARN', {'content_length': length, 'limit_bytes': json_limit})
+                    except Exception:
+                        pass
+                    return self.output(413, {'ok': False, 'error': 'Request body exceeds JSON cap', 'limit_bytes': json_limit})
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
                     raise ValueError('Expected object')
@@ -6155,6 +6641,7 @@ if __name__ == '__main__':
         # Do not leave a lock behind when the port is unavailable.
         lock_path.unlink(missing_ok=True)
         raise
+    _start_lock_reaper()
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     try:
         server.serve_forever()

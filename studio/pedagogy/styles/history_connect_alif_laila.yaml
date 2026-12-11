@@ -1,0 +1,41 @@
+style_id: history_connect_alif_laila
+display_name: History Connect / Alif Laila Documentary Threading
+status: active
+governing_standard: TEACHING-STANDARD-02.md
+zero_dash_rule: true
+maintained_for:
+  - Kilo
+  - Aniket
+  - Qoder
+  - Researcher 2
+  - all_coding_agents
+
+goal_fit:
+  when_to_use:
+    - Multi-thread Modern, Medieval, or Ancient History arcs where distant events converge into one turning point
+    - Cause-and-effect narratives spanning dynasties, treaties, colonial policies, or reform movements
+    - Reader immersion where narrative momentum strengthens chronological retention
+  never_force_as_quota: true
+
+structure_and_pacing:
+  opening_hook: documented_turning_point_or_archival_moment
+  narrative_threading: interwoven_parallel_strands_converging_at_climax
+  causal_bridge_required: true
+  exam_synthesis_anchor: compact_timeline_or_causal_svg_at_resolution
+  print_pagination: "break-inside: avoid"
+  svg_font_floor: ">= 12px (9pt at 96 DPI)"
+  visual_pairing:
+    preferred_lanes:
+      - REAL_ARCHIVAL
+      - DATA_SVG
+    optional_map_layer: two_layer_topojson
+
+factual_and_truth_guardrails:
+  - id: HIST-TRUTH-01
+    rule: "Modern History (>= 99% real): zero invented historical dialogue, private inner monologues, or fabricated scenes."
+  - id: HIST-TRUTH-02
+    rule: "Every date, treaty clause, figure, and causal transition must trace directly to inspected chapter sources in work/<slug>/."
+  - id: HIST-TRUTH-03
+    rule: "Narrative suspense must arise from documented historical stakes, never from dramatized fiction."
+  - id: HIST-TRUTH-04
+    rule: "All accompanying timeline or causal SVGs must be 100% fact-grounded with >= 12px typography and monochrome contrast."

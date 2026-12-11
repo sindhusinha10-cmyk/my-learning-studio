@@ -1,0 +1,40 @@
+style_id: technical_postmortem
+display_name: Technical Postmortem & Systems Architecture Breakdown
+status: active
+governing_standard: TEACHING-STANDARD-02.md
+zero_dash_rule: true
+maintained_for:
+  - Kilo
+  - Aniket
+  - Qoder
+  - Researcher 2
+  - all_coding_agents
+
+goal_fit:
+  when_to_use:
+    - Technical books, Software Engineering, Distributed Systems, AI/ML, and Cybersecurity case studies
+    - Explaining why an architectural invariant exists by examining a concrete failure mode and its fix
+    - Bridging code-level implementation details with system-level trade-offs
+  never_force_as_quota: true
+
+structure_and_pacing:
+  breakdown_flow:
+    - system_context_and_invariant
+    - observed_failure_or_bottleneck
+    - root_cause_trace
+    - architectural_fix_and_tradeoffs
+    - verification_and_guardrail
+  code_and_diagram_pairing: true
+  data_step_svg_support: true
+  print_pagination: "break-inside: avoid"
+  svg_font_floor: ">= 12px (9pt at 96 DPI)"
+
+factual_and_truth_guardrails:
+  - id: TECH-TRUTH-01
+    rule: "Every benchmark, latency figure, protocol spec, or historical outage detail must trace to verified primary documentation or clearly marked synthetic teaching benchmarks."
+  - id: TECH-TRUTH-02
+    rule: "All code snippets and architecture SVGs must be syntactically valid, consistent with each other, and free of placeholder secrets."
+  - id: TECH-TRUTH-03
+    rule: "Architecture diagrams must use Lane 1 deterministic SVGs (>= 12px labels, data-step layers, monochrome print contrast)."
+  - id: TECH-TRUTH-04
+    rule: "Avoid rigid legacy .phase-* wrappers; let the engineering narrative follow the real causal trace."

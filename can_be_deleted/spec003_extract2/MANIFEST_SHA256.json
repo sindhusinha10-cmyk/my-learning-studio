@@ -1,0 +1,191 @@
+{
+  "bundle": "spec003_full_planning_bundle_2026-12-12.zip",
+  "generated_at": "2026-12-12",
+  "branch": "arena/deepai-master-factory",
+  "file_count": 26,
+  "bad_dash_count": 0,
+  "files": [
+    {
+      "zip_path": "planning/ROADMAP.md",
+      "target_repo_path": ".planning/ROADMAP.md",
+      "bytes": 6654,
+      "sha256": "06592fef0469fcd0f110d2a3705aa1dd55f9954a72e2a467f424bf13293ecd12",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "planning/STATE.md",
+      "target_repo_path": ".planning/STATE.md",
+      "bytes": 4647,
+      "sha256": "180f3de223c69bd926b37fe58d03e48bbfe7296db8dc518ff82a87e23666398b",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "planning/phases/00-SOLUTION-APPROACH-AND-STACK-DECISIONS.md",
+      "target_repo_path": ".planning/phases/00-SOLUTION-APPROACH-AND-STACK-DECISIONS.md",
+      "bytes": 6430,
+      "sha256": "e314ec437b1014bd81b86bfa94c9bd7cf0bb32d75894c2e18be79270c7526577",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "planning/phases/01-PHASE1-FOUNDATION-DB-MCP-SSE-PLAN.md",
+      "target_repo_path": ".planning/phases/01-PHASE1-FOUNDATION-DB-MCP-SSE-PLAN.md",
+      "bytes": 5655,
+      "sha256": "387a99eea0c4e3c9cab5bab10cc99dc2342a3114c3fea5b85bb85d57fd0d0a83",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "planning/phases/02-PHASE2-EDITORIAL-VISUAL-STUDIO-AND-QUALITY-PLAN.md",
+      "target_repo_path": ".planning/phases/02-PHASE2-EDITORIAL-VISUAL-STUDIO-AND-QUALITY-PLAN.md",
+      "bytes": 5886,
+      "sha256": "eabe26d42243650d3a5c2c1c1cffa1ef46c839200118211082c7852dadd4c1a8",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "planning/phases/03-PHASE3-COMMERCIAL-PDF-RELEASE-AND-ERRATA-PLAN.md",
+      "target_repo_path": ".planning/phases/03-PHASE3-COMMERCIAL-PDF-RELEASE-AND-ERRATA-PLAN.md",
+      "bytes": 4806,
+      "sha256": "eac2bbb34f65fe3af32f171cccb323c1aaf8d2b1e3abcea207338a684101854a",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "planning/phases/04-END-TO-END-BOOK-TO-ANIMATION-AND-SUGGESTION-ENGINE-PLAN.md",
+      "target_repo_path": ".planning/phases/04-END-TO-END-BOOK-TO-ANIMATION-AND-SUGGESTION-ENGINE-PLAN.md",
+      "bytes": 6643,
+      "sha256": "3b988b34013acbeae07d265819adec1c6fec0d481ea65f89ca36aba63aff6687",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "planning/phases/05-LIVE-INTEGRATION-ROLLOUT-AND-ANIMATION-HANDOFF-PLAN.md",
+      "target_repo_path": ".planning/phases/05-LIVE-INTEGRATION-ROLLOUT-AND-ANIMATION-HANDOFF-PLAN.md",
+      "bytes": 11172,
+      "sha256": "d016a42e5ea13966e82cc70518fadbb35ed4b62673846ad6d5b6648a38ebac88",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/memory/constitution.md",
+      "target_repo_path": ".specify/memory/constitution.md",
+      "bytes": 8448,
+      "sha256": "8cc35b78315c911ccbc9463fb9fbb542678e012820e77cbad271e152a9b8ca2b",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/DEEP-INSPECTION-AUDIT.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/DEEP-INSPECTION-AUDIT.md",
+      "bytes": 18202,
+      "sha256": "1faf5d03484acc81ba051ef691a35b6bebe527052976b26b5545290585f8d2e8",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/README.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/README.md",
+      "bytes": 6882,
+      "sha256": "5814ada4dba10bb2998ecbec90087f6f2336e3ec35e03135e766044eb3f047fa",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/01-BACKEND-API-AND-DB-ARCHITECTURE.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/01-BACKEND-API-AND-DB-ARCHITECTURE.md",
+      "bytes": 5920,
+      "sha256": "0343b280a0c4a0da31d2871466d8f855182e96a201c05db892cf8fe7ab3f6699",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/02-SUBPIPELINE-ENGINEERING-SPEC.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/02-SUBPIPELINE-ENGINEERING-SPEC.md",
+      "bytes": 8116,
+      "sha256": "ef64920f22df7a64b7786adbaafc4322a57e9c900c3823713d83a00beda173b6",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/03-LIVE-SSE-AND-ANIMATED-UI-SPEC.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/03-LIVE-SSE-AND-ANIMATED-UI-SPEC.md",
+      "bytes": 4970,
+      "sha256": "45a59e924b542f2f4b637039cd352ff97bf7f403cae2783914e93fcc9a126c7d",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/04-QUALITY-TEST-AND-RELEASE-STRATEGY.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/04-QUALITY-TEST-AND-RELEASE-STRATEGY.md",
+      "bytes": 11090,
+      "sha256": "7f6676b91fd1e0922dfa525b66f5250740cc915a57c7455345a4d320f8c0e4e3",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/05-THREE-LAYER-VERIFICATION-AND-RESILIENCE-SPEC.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/05-THREE-LAYER-VERIFICATION-AND-RESILIENCE-SPEC.md",
+      "bytes": 6748,
+      "sha256": "3bd4001a8503398108ff0bbca26fe8abf75c2eab78fd02d96c7634da01b2e975",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/06-QA-USER-STORIES-AND-PER-BOOK-VERIFICATION-BLUEPRINT.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/06-QA-USER-STORIES-AND-PER-BOOK-VERIFICATION-BLUEPRINT.md",
+      "bytes": 13575,
+      "sha256": "6b06dc49c364bd572a492a8eb1dd8d5d6918bd1f6ff4014383482c164c7fb164",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/07-CONTENT-QUALITY-STORYTELLING-AND-EXISTING-STANDARDS-AUDIT.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/07-CONTENT-QUALITY-STORYTELLING-AND-EXISTING-STANDARDS-AUDIT.md",
+      "bytes": 38989,
+      "sha256": "afb27d8bc5d976e71e0c32272fddfeef5ff262711c4cff91ff2dcd9da915ddb2",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/08-MULTI-AGENT-MCP-SKILLS-HOOKS-AND-SHARED-CONTROL-PLANE.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/08-MULTI-AGENT-MCP-SKILLS-HOOKS-AND-SHARED-CONTROL-PLANE.md",
+      "bytes": 13653,
+      "sha256": "11790a342825aae03a48828131b4411a46b08bbf803c42749ebabbbd60f8cf40",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/09-PRODUCTION-PLUMBING-EDGE-TESTING-AND-UNIFIED-EXECUTION-MAP.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/09-PRODUCTION-PLUMBING-EDGE-TESTING-AND-UNIFIED-EXECUTION-MAP.md",
+      "bytes": 11437,
+      "sha256": "09d71b0952cb238a7af58f8780d2cece0dd44825812ee62c218c758a97f35f7c",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/10-TEXT-APPROVAL-HYBRID-SVG-COMIC-AND-STYLE-PACKS-SPEC.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/10-TEXT-APPROVAL-HYBRID-SVG-COMIC-AND-STYLE-PACKS-SPEC.md",
+      "bytes": 10144,
+      "sha256": "b522240ae0569be9dc047e1ef113d7a5c93fbd70e5a3b68d009a694756e72a23",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/11-COMPOSABLE-MAPS-VISUAL-TOOLKIT-AND-COMMERCIAL-PDF-SPEC.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/11-COMPOSABLE-MAPS-VISUAL-TOOLKIT-AND-COMMERCIAL-PDF-SPEC.md",
+      "bytes": 6653,
+      "sha256": "dbfba487c4741de9aabbfe26f0f10e07997f1694831ad3a72d792844aa54e31f",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/docs/12-SIX-WORKSPACE-STUDIO-UI-AND-STORY-SEED-EXPORT-SPEC.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/docs/12-SIX-WORKSPACE-STUDIO-UI-AND-STORY-SEED-EXPORT-SPEC.md",
+      "bytes": 5113,
+      "sha256": "c5f16a94f70fe65c233920043f1b0dbefb102aff9eda2d20453a128b42003bea",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/plan.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/plan.md",
+      "bytes": 7695,
+      "sha256": "31720a1a2dab0625c79d667d6818aad9c181d00330cf6b0fc0952e04e9d9b5e5",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/spec.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/spec.md",
+      "bytes": 9604,
+      "sha256": "614127ba4364f8b06060c6cb0974c571f813cdd732d7a85a288ad695af4b5f26",
+      "bad_dashes": 0
+    },
+    {
+      "zip_path": "specify/specs/003-unified-fast-architecture-and-audit/tasks.md",
+      "target_repo_path": ".specify/specs/003-unified-fast-architecture-and-audit/tasks.md",
+      "bytes": 12624,
+      "sha256": "77bf5c411ef2b2e3e7e54a90a08dc475a09e2cbf98c21c4c62e7c0a1dcd5066a",
+      "bad_dashes": 0
+    }
+  ]
+}

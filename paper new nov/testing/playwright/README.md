@@ -72,5 +72,5 @@ Playwright Chromium is installed under `C:\Users\AkshatSinha\AppData\Local\ms-pl
 ## Constraints
 
 - No `U+2013` / `U+2014` dashes anywhere (verified by nodash)
-- No `.phase-*` banned tokens
+- No dot-phase banned tokens anywhere
 - Read-only against `server.py`, `db/`, `frontend/src/studio_v2/`

@@ -1,0 +1,37 @@
+style_id: vox_spatial_map
+display_name: Vox Spatial Map & Geographic Explainer
+status: active
+governing_standard: TEACHING-STANDARD-02.md
+zero_dash_rule: true
+maintained_for:
+  - Kilo
+  - Aniket
+  - Qoder
+  - Researcher 2
+  - all_coding_agents
+
+goal_fit:
+  when_to_use:
+    - Geography, Geopolitics, Environment, Trade Routes, Military Campaigns, and Current Affairs
+    - Topics where spatial proximity, topography, river basins, or borders explain why events unfolded as they did
+    - Multi-stage territorial shifts best shown with progressive data-step overlays
+  never_force_as_quota: true
+
+structure_and_pacing:
+  map_architecture: two_layer_topojson
+  layer_1: deterministic_topojson_base_geography
+  layer_2: semantic_vector_overlay_with_data_step_layers
+  legend_and_scale_bar_required: true
+  callout_label_style: concise_leader_lines_with_source_dates
+  print_pagination: "break-inside: avoid"
+  svg_font_floor: ">= 12px (9pt at 96 DPI)"
+
+factual_and_truth_guardrails:
+  - id: VOX-TRUTH-01
+    rule: "Base geography must use verified TopoJSON geometry rather than freehand approximate coastlines or borders."
+  - id: VOX-TRUTH-02
+    rule: "All routes, boundaries, capitals, rivers, and quantitative annotations must trace 100% to inspected sources."
+  - id: VOX-TRUTH-03
+    rule: "Map overlays must remain legible in monochrome print via distinct stroke patterns, symbols, and >= 12px labels."
+  - id: VOX-TRUTH-04
+    rule: "Never scrape or crop copyrighted commercial map tiles or third-party newsroom graphics."

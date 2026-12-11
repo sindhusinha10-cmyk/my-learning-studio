@@ -1,0 +1,39 @@
+style_id: courtroom_socratic_dialogue
+display_name: Courtroom / Socratic Structured Dialogue
+status: active
+governing_standard: TEACHING-STANDARD-02.md
+zero_dash_rule: true
+maintained_for:
+  - Kilo
+  - Aniket
+  - Qoder
+  - Researcher 2
+  - all_coding_agents
+
+goal_fit:
+  when_to_use:
+    - Constitutional law, landmark Supreme Court doctrines, Federalism, Ethics, and Public Policy debates
+    - Topics with competing legal interpretations, institutional checks and balances, or nuanced trade-offs
+    - Analytical Mains answers requiring balanced arguments grounded in statutory and judicial precedent
+  never_force_as_quota: true
+
+structure_and_pacing:
+  dialogue_roles:
+    - questioner_or_bench
+    - competing_constitutional_or_policy_positions
+    - synthesis_or_holding_anchor
+  max_turns_per_exchange: 8
+  steelman_each_position: true
+  explicit_teaching_frame_badge_for_hypotheticals: true
+  print_pagination: "break-inside: avoid"
+  svg_font_floor: ">= 12px (9pt at 96 DPI)"
+
+factual_and_truth_guardrails:
+  - id: COURT-TRUTH-01
+    rule: "Never fabricate verbatim judicial quotes or historical courtroom speeches; quote only verified excerpts or clearly label pedagogical dialogues as structured teaching frames."
+  - id: COURT-TRUTH-02
+    rule: "Cite exact case names, years, constitutional articles, and majority holdings from inspected sources."
+  - id: COURT-TRUTH-03
+    rule: "Separate settled legal doctrine from open policy debate with explicit visual and textual signposting."
+  - id: COURT-TRUTH-04
+    rule: "Companion hierarchy or precedent SVGs must be 100% fact-grounded with >= 12px typography."

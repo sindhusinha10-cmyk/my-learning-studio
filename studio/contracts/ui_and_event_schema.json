@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universal-book-studio.local/.studio/contracts/ui_and_event_schema.json",
+  "title": "UniversalBookStudioUIAndEventSchema",
+  "description": "SSE LiveAgentDock event contract and 6-Workspace UI payload definitions for Kilo, Aniket, Qoder, Researcher 2, and all coding agents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "timestamp",
+    "agent_id",
+    "mode",
+    "severity",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "agent.heartbeat",
+        "tool.post_use",
+        "lock.claimed",
+        "lock.released",
+        "qa.layer_completed",
+        "qa.gate_flagged",
+        "qa.gate_blocked",
+        "quarantine.created",
+        "owner_gate.requested",
+        "owner_gate.signed",
+        "handoff.recorded",
+        "export.completed"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "Identifier for the active coding agent (e.g., kilo, aniket, qoder, researcher_2, worker)."
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["book", "webapp"]
+    },
+    "slug": {
+      "type": ["string", "null"]
+    },
+    "workspace_id": {
+      "type": ["string", "null"],
+      "enum": [
+        "charter_toc",
+        "chapter_studio_tiptap",
+        "visual_flow_reactflow",
+        "pilot_qa_console",
+        "print_export_desk",
+        "control_plane_handoffs",
+        null
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["info", "warn", "error"]
+    },
+    "job_id": {
+      "type": ["string", "null"]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "tool_name": { "type": "string" },
+        "target_path": { "type": "string" },
+        "duration_ms": { "type": "number", "minimum": 0 },
+        "status": { "type": "string" },
+        "summary": { "type": "string" },
+        "gate_name": {
+          "type": "string",
+          "enum": ["step0_accept", "step1_accept_toc", "pilot_calibration", "step5_signoff"]
+        },
+        "bundle_size_kb": {
+          "type": "number",
+          "maximum": 150,
+          "description": "Enforces < 150 KB initial gzipped JS budget for the 6-Workspace React/Tiptap/React Flow UI."
+        }
+      }
+    }
+  }
+}

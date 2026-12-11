@@ -1,0 +1,42 @@
+style_id: bookstawa_micro_frame
+display_name: Bookstawa Micro-Frame Recall Architecture
+status: active
+governing_standard: TEACHING-STANDARD-02.md
+zero_dash_rule: true
+maintained_for:
+  - Kilo
+  - Aniket
+  - Qoder
+  - Researcher 2
+  - all_coding_agents
+
+goal_fit:
+  when_to_use:
+    - High-density competitive exam topics (MPPSC, UPSC, Polity articles, Economic schemes, Chronologies)
+    - Fast visual chunking where each concept needs one crisp mental anchor
+    - Rapid revision modules and exam-transfer recall checkpoints
+  never_force_as_quota: true
+
+structure_and_pacing:
+  frame_granularity: one_core_mechanism_per_micro_frame
+  max_words_per_micro_frame: 90
+  progressive_reveal_layers: true
+  data_step_svg_support: true
+  banned_legacy_classes:
+    - phase-trigger
+    - phase-mech
+    - phase-mechanism
+    - phase-outcome
+    - phase-trap
+  print_pagination: "break-inside: avoid"
+  svg_font_floor: ">= 12px (9pt at 96 DPI)"
+
+factual_and_truth_guardrails:
+  - id: MICRO-TRUTH-01
+    rule: "Compression must never distort factual precision: preserve exact statutory articles, years, and institutional names."
+  - id: MICRO-TRUTH-02
+    rule: "Every micro-frame SVG must be 100% fact-grounded in inspected sources with zero filler labels."
+  - id: MICRO-TRUTH-03
+    rule: "Avoid mechanical template repetition; vary micro-frame visual grammar to match the concept (hierarchy, flow, timeline, matrix)."
+  - id: MICRO-TRUTH-04
+    rule: "Include a semantic text equivalent and S-Transfer application check for each micro-frame cluster."
