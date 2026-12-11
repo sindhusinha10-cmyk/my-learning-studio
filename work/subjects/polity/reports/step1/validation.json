@@ -218,7 +218,7 @@
       "severity": "warn"
     }
   ],
-  "evidence_root": "C:\\Users\\AkshatSinha\\Documents\\avd\\learning-studio\\paper new nov\\runtime\\step1\\polity",
+  "evidence_root": "paper new nov/runtime/step1/polity",
   "limitations": [
     "pages.json is missing for 40/40 built books; their sheet locators come only from inline page markers (\"## PDF sheet\", \"## Page\", or \"<!-- page -->\") in book.md (verified against the source PDFs on 3 books, see inline_page_marker_verification.json) and their printed page labels are unobserved: 02c5f602c7e030ee7a1f27bc, 054d5bee03a129878f337a3f, 058e211a44e013c064e64ede, 1ac7b5ef63d41cf38914f195, 28213f581e1df2a88c20539b, 2b347d0e6cf32f3a9511dbe5.",
     "Owner Accept TOC stays PENDING_M4_REVIEW by instruction; nothing in this build is accepted."
