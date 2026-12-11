@@ -5,14 +5,6 @@ import {
   Settings, Cpu, Lock, Unlock, RefreshCw, Sun, Moon, FileCheck2, ChevronRight, Eye,
   GitBranch,
 } from 'lucide-react';
-import HomeView from './views/HomeView.jsx';
-import Step0View from './views/Step0View.jsx';
-import Step1View from './views/Step1View.jsx';
-import Step2View from './views/Step2View.jsx';
-import Step3View from './views/Step3View.jsx';
-import Step4View from './views/Step4View.jsx';
-import Step5View from './views/Step5View.jsx';
-import LineageView from './views/LineageView.jsx';
 import SettingsDrawer from './components/SettingsDrawer.jsx';
 import PipelineProgressionBar from './components/PipelineProgressionBar.jsx';
 import ActivityConsole from './components/ActivityConsole.jsx';
@@ -34,6 +26,19 @@ const TABS = [
 
 const SUBJECT_KEY = 'mppsc_selected_subject';
 const HOME_HASH = '#/home';
+const STUDIO_HASH = '#/studio-v2';
+
+// Views load on demand, so the first bundle carries only the shell. Studio v2
+// is its own lazy chunk behind /studio-v2 and never enters the legacy route.
+const HomeView = React.lazy(() => import('./views/HomeView.jsx'));
+const Step0View = React.lazy(() => import('./views/Step0View.jsx'));
+const Step1View = React.lazy(() => import('./views/Step1View.jsx'));
+const Step2View = React.lazy(() => import('./views/Step2View.jsx'));
+const Step3View = React.lazy(() => import('./views/Step3View.jsx'));
+const Step4View = React.lazy(() => import('./views/Step4View.jsx'));
+const Step5View = React.lazy(() => import('./views/Step5View.jsx'));
+const LineageView = React.lazy(() => import('./views/LineageView.jsx'));
+const StudioShell = React.lazy(() => import('./studio_v2/index.js'));
 
 function readStoredSubject() {
   try {
@@ -55,13 +60,18 @@ function readRoute() {
   const [path, query] = raw.split('?');
   const params = new URLSearchParams(query || '');
   const subject = params.get('subject') || '';
+  const pathname = String((typeof window !== 'undefined' && window.location.pathname) || '');
+  if (path === 'studio-v2' || pathname === '/studio-v2' || pathname.startsWith('/studio-v2/')) {
+    return { home: false, studio: true, tab: 'step0', subject: subject || null };
+  }
   const tab = TABS.find((item) => item.id === path);
-  return { home: !tab, tab: tab ? tab.id : 'step0', subject: subject || null };
+  return { home: !tab, studio: false, tab: tab ? tab.id : 'step0', subject: subject || null };
 }
 
 export default function App() {
   const initialRoute = useMemo(readRoute, []);
   const [showHome, setShowHome] = useState(initialRoute.home);
+  const [showStudio, setShowStudio] = useState(initialRoute.studio);
   const [activeTab, setActiveTab] = useState(initialRoute.tab);
   const [selectedSubject, setSelectedSubjectState] = useState(initialRoute.subject || readStoredSubject() || 'polity');
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -193,12 +203,21 @@ export default function App() {
   const goHome = useCallback(() => {
     if (window.location.hash !== HOME_HASH) window.location.hash = HOME_HASH;
     setShowHome(true);
+    setShowStudio(false);
   }, []);
 
   const openStep = useCallback((id) => {
     const hash = selectedSubject ? `#/${id}?subject=${selectedSubject}` : `#/${id}`;
     if (window.location.hash !== hash) window.location.hash = hash;
     setActiveTab(id);
+    setShowHome(false);
+    setShowStudio(false);
+  }, [selectedSubject]);
+
+  const openStudio = useCallback(() => {
+    const hash = selectedSubject ? `${STUDIO_HASH}?subject=${selectedSubject}` : STUDIO_HASH;
+    if (window.location.hash !== hash) window.location.hash = hash;
+    setShowStudio(true);
     setShowHome(false);
   }, [selectedSubject]);
 
@@ -209,6 +228,7 @@ export default function App() {
     const onHashChange = () => {
       const route = readRoute();
       setShowHome(route.home);
+      setShowStudio(route.studio);
       setActiveTab(route.tab);
       // A subject is always resolved, so a hash without one still lands on the
       // remembered subject instead of an unscoped view.
@@ -263,6 +283,7 @@ export default function App() {
     subjectStepsSource: selectedSource,
     refreshSubjectData,
     goHome,
+    openStudio,
     registerEscape,
     openReports,
     openSettings: (mode = 'ai') => {
@@ -270,6 +291,16 @@ export default function App() {
       setDrawerOpen(true);
     },
   };
+
+  if (showStudio) {
+    return (
+      <ApiContext.Provider value={ctx}>
+        <React.Suspense fallback={<div style={{ padding: 24, fontSize: 13 }}>Loading Studio v2...</div>}>
+          <StudioShell initialSubject={selectedSubject || 'economy'} />
+        </React.Suspense>
+      </ApiContext.Provider>
+    );
+  }
 
   const ActiveView = {
     step0: Step0View,
@@ -409,6 +440,17 @@ export default function App() {
 
             <button
               type="button"
+              onClick={openStudio}
+              className="btn"
+              style={{ padding: '6px 11px', fontSize: 12 }}
+              title="Open the six workspace Studio v2 shell"
+            >
+              <Layers size={14} />
+              <span>Studio v2</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => openReports('')}
               className="btn"
               style={{ padding: '6px 11px', fontSize: 12 }}
@@ -530,7 +572,9 @@ export default function App() {
                 className={stepLocked ? 'step-locked' : undefined}
                 aria-disabled={stepLocked || undefined}
               >
-                {showHome ? <HomeView /> : <ActiveView />}
+                <React.Suspense fallback={<div style={{ padding: 12, fontSize: 12 }}>Loading view...</div>}>
+                  {showHome ? <HomeView /> : <ActiveView />}
+                </React.Suspense>
               </motion.div>
             </AnimatePresence>
           </div>
