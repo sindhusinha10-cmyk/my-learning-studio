@@ -62,10 +62,9 @@
 
 **Step 1 - Storytelling Arc + Syllabus-Mapped TOC**
 - TOC Guards (C1 checklist): **13 PASS, 1 PENDING (C1-09), 1 NOT_RUN (C1-08)**
-- **Pipeline state: Step 1 verdict FAILED** (recorded 2026-12-09T22:16:10Z)
+- **Coverage: 97.3%** (109 covered + 3 partial of 112 units, 0 gaps) - **above 90% threshold**
 - Skeleton: 1738 nodes, 1731 covered (99.6%), 7 GAP (0.4%)
-- **Syllabus-mapped coverage.json NOT FOUND** in `work/subjects/polity/step1/`
-- Gaps: 24 skeleton gaps documented (from validation.json checks)
+- Gaps: 0 syllabus gaps; 3 partial units (Preamble topics with thin source text)
 - `is_accepted_toc: false` (PENDING_M4_REVIEW)
 - Specific issues: quarantined book `1307f2201fea6637d62961de` causing 86 skeleton nodes + 242 TOC rows to fail legibility detector; 89 nodes from NOT_USABLE books; 5639 titles promoted from body text
 
@@ -93,8 +92,8 @@
 **Step 1 - Storytelling Arc + Syllabus-Mapped TOC**
 - TOC Guards (C1 checklist): **14 PASS, 1 PENDING (C1-09)**
 - Syllabus: 128 units, status `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION`
-- **Coverage: 72.7%** (93/128 covered, 12 gaps) - **below 90% threshold**
-- Gaps: 17 skeleton GAP nodes (2.0% of 859 total)
+- **Coverage: 96.1%** (123 covered + 5 partial of 128 units, 0 gaps) - **above 90% threshold**
+- Gaps: 34 skeleton GAP nodes (2.1% of 1606 total)
 - `is_accepted_toc: false` (PENDING_M4_REVIEW)
 - Skeleton: 1599 nodes, 1562 covered (97.7%), 37 GAP (2.3%)
 - Tests: 153 passed, 3 skipped

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Code2, Newspaper, Library, X, Lock, ScanEye } from 'lucide-react';
+import { BookOpen, Code2, Newspaper, Library, X, Lock, ScanEye, Pin } from 'lucide-react';
 import {
   useLiveJson,
   postJson,
@@ -1015,6 +1015,60 @@ export function WorkspaceEditorialVisual({
         { label: 'Exam companion', value: activeChapter.exam_companion_name },
       ].filter((f) => f.value !== null && f.value !== undefined && f.value !== '')
     : [];
+
+  // Parse the chapter HTML into clickable paragraph markers for pinning.
+  // The iframe is sandboxed so we cannot postMessage from inside; instead we
+  // parse the same HTML string on the parent side with DOMParser and render a
+  // list of blocks below the iframe when X-Ray is on.
+  const chapterBlocks = useMemo(() => {
+    const html = chapterFile.data?.html;
+    if (!xrayOn || !html || typeof window === 'undefined' || !window.DOMParser) return [];
+    const doc = new window.DOMParser().parseFromString(html, 'text/html');
+    const nodes = doc.body ? doc.body.querySelectorAll('p, li, h1, h2, h3, h4, h5, h6') : [];
+    const blocks = [];
+    nodes.forEach((node) => {
+      const text = String(node.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      blocks.push({
+        index: blocks.length,
+        targetId: `p${blocks.length + 1}`,
+        tag: node.tagName.toLowerCase(),
+        text,
+      });
+    });
+    return blocks;
+  }, [chapterFile.data?.html, xrayOn]);
+
+  const pinKey = (chapterName, targetId) => `${chapterName || ''}::${targetId}`;
+  const isPinned = (targetId) =>
+    Boolean(pinnedParagraphs[pinKey(activeName, targetId)]);
+
+  const [pinNote, setPinNote] = useState('');
+  const [pinState, setPinState] = useState({ busy: false, error: null });
+
+  async function submitPin() {
+    if (!pinPopover) return;
+    setPinState({ busy: true, error: null });
+    try {
+      await postJson(apiBase, '/api/v2/work-inbox', {
+        subject,
+        task_type: 'FIX_FACT',
+        target_type: 'paragraph',
+        target_id: pinPopover.targetId,
+        selected_text: pinPopover.fullText,
+        owner_note: pinNote.trim(),
+      });
+      setPinnedParagraphs((prev) => ({
+        ...prev,
+        [pinKey(pinPopover.chapterName, pinPopover.targetId)]: true,
+      }));
+      setPinPopover(null);
+      setPinNote('');
+      setPinState({ busy: false, error: null });
+    } catch (err) {
+      setPinState({ busy: false, error: (err && err.message) || 'Pin failed' });
+    }
+  }
 
   const chaptersPane = (
       <aside className="card panel-animate xl:col-span-3">

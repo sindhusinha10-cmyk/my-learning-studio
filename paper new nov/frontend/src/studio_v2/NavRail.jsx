@@ -40,18 +40,16 @@ export default function NavRail({
     >
       <div className="nav-rail__panel" data-expanded={expanded ? 'true' : 'false'}>
         <div className="nav-rail__brand" aria-hidden="true">
-          {logoSvg ? (
-            <span className="nav-rail__mark" dangerouslySetInnerHTML={{ __html: logoSvg }} />
-          ) : (
+          <span className="nav-rail__mark">
             <img
-              src={brandMark}
+              src={logoSvg ? `data:image/svg+xml;utf8,${encodeURIComponent(logoSvg)}` : brandMark}
               width={36}
               height={36}
               alt=""
               aria-hidden="true"
               className="nav-rail__mark-img"
             />
-          )}
+          </span>
           <span className="nav-rail__label">Learning Studio</span>
         </div>
 
