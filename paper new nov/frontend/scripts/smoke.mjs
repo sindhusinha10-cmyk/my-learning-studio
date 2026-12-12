@@ -232,29 +232,6 @@ const SUBJECTS_WITH_STEPS = SUBJECTS.map((s, i) =>
   i === 0 ? { ...s, steps: GATE_STEPS_MIXED } : s
 );
 
-const SUBJECTS_EMPTY = [
-  {
-    subject_id: 'economy',
-    label: 'Economy',
-    domain_profile: 'exam_psc',
-    steps: [],
-    progress_pct: 62,
-    is_accepted_toc: true,
-    books_total: 1,
-    books_with_md: 1,
-  },
-  {
-    subject_id: 'polity',
-    label: 'Polity',
-    domain_profile: 'exam_psc',
-    steps: [],
-    progress_pct: 30,
-    is_accepted_toc: true,
-    running_count: 1,
-    books_total: 1,
-  },
-];
-
 const failures = [];
 function check(name, ok, extra = '') {
   if (ok) {
@@ -273,6 +250,15 @@ function check(name, ok, extra = '') {
 // GET /api/step1/acceptance-status. is_accepted false means the Step 1 TOC is
 // not accepted, so every TOC-gated stop renders the Step Locked card.
 let acceptancePayload = { is_accepted: false, acceptance_status: 'PENDING_M4_REVIEW' };
+// Swapped per scenario: the shelf scenarios use the plain list, the report
+// bar scenario needs the Step 1 gate ledger with per-pillar counts.
+let subjectsPayload = SUBJECTS;
+let step1StatePayload = {
+  nodes: [],
+  acceptance_status: 'PENDING_M4_REVIEW',
+  consolidated_id: null,
+  generated_at: '2026-12-12',
+};
 
 const PRESENCE = {
   ok: true,
@@ -320,8 +306,17 @@ const API_ROUTES = [
   [(u) => u.pathname === '/api/ai/status', () => ({ vault: { unlocked: false, configured: false } })],
   [(u) => u.pathname === '/api/catalog', () => ({ ok: true, books: [] })],
   [(u) => u.pathname === '/api/pipeline/subject-status', () => ({ ok: true, subjects: [] })],
-  [(u) => u.pathname === '/api/subjects', () => ({ subjects: SUBJECTS })],
+  [(u) => u.pathname === '/api/subjects', () => ({ subjects: subjectsPayload })],
   [(u) => u.pathname === '/api/step1/acceptance-status', () => acceptancePayload],
+  [
+    (u) => /^\/api\/v2\/subjects\/[^/]+\/step1\/evidence$/.test(u.pathname),
+    () => STEP1_EVIDENCE,
+  ],
+  [(u) => u.pathname === '/api/v2/allure/runs', () => ({ ok: true, runs: [] })],
+  [
+    (u) => /^\/api\/v2\/subjects\/[^/]+\/reports\/traceability$/.test(u.pathname),
+    () => ({ ok: true, features: [] }),
+  ],
   [(u) => u.pathname === '/api/v2/presence', () => PRESENCE],
   [
     (u, method) => u.pathname === '/api/v2/work-inbox' && method === 'GET',
@@ -344,10 +339,7 @@ const API_ROUTES = [
     (u) => /^\/api\/v2\/subjects\/[^/]+\/suggestions$/.test(u.pathname),
     () => ({ ok: true, suggestions: [] }),
   ],
-  [
-    (u) => u.pathname === '/api/step1/state',
-    () => ({ nodes: [], acceptance_status: 'PENDING_M4_REVIEW', consolidated_id: null, generated_at: '2026-12-12' }),
-  ],
+  [(u) => u.pathname === '/api/step1/state', () => step1StatePayload],
   [
     (u) => u.pathname === '/api/step1/prepared-toc',
     () => ({ book_count: 0, prepared_toc_sha256: '', prepared_toc_path: '' }),
@@ -599,6 +591,79 @@ try {
 
   await readerScenario('light');
   await readerScenario('dark');
+
+  // -------------------------------------------------------------------------
+  // 3. Step 1 evidence: per-pillar report colors, inline check breakdown,
+  //    Open Reports routing, coverage panel, and TOC source-book linkage.
+  // -------------------------------------------------------------------------
+  {
+    acceptancePayload = { is_accepted: true, acceptance_status: 'ACCEPTED' };
+    subjectsPayload = SUBJECTS_WITH_STEPS;
+    step1StatePayload = STEP1_STATE;
+    const { page, track } = await openPage(browser);
+    await page.goto(`${base}#/books/economy/1`, { waitUntil: 'networkidle' });
+
+    // 1. Each pill is colored by its own counts, not the step's rolled-up status.
+    const impl = page.getByRole('button', { name: /Implementation:/ });
+    const test = page.getByRole('button', { name: /Testing:/ });
+    const val = page.getByRole('button', { name: /Validation:/ });
+    await impl.waitFor({ timeout: 10000 });
+    check('report bar: implementation pill shows 1/2 passed', (await impl.innerText()).includes('1/2 passed'));
+    check('report bar: testing pill shows 14/14 passed', (await test.innerText()).includes('14/14 passed'));
+    check(
+      'report bar: mixed implementation pill is not green (warn)',
+      (await impl.getAttribute('class')).includes('btn-warn'),
+      await impl.getAttribute('class')
+    );
+    check(
+      'report bar: full testing pill is green (success)',
+      (await test.getAttribute('class')).includes('btn-success'),
+      await test.getAttribute('class')
+    );
+    check(
+      'report bar: full validation pill is green (success)',
+      (await val.getAttribute('class')).includes('btn-success'),
+      await val.getAttribute('class')
+    );
+
+    // Clicking a pill opens the inline per-check breakdown.
+    await impl.click();
+    await page.getByText('skeleton built', { exact: false }).first().waitFor({ timeout: 5000 });
+    check('report bar: clicking a pill opens its check breakdown', (await page.getByText('critic review').count()) > 0);
+
+    // 2. Open Full Reports routes into the in-app Reports Hub.
+    await page.getByRole('link', { name: /Open Detailed Allure Report/ }).click();
+    const hubShown = await page
+      .getByText('Reports', { exact: false })
+      .first()
+      .waitFor({ timeout: 10000 })
+      .then(() => true)
+      .catch(() => false);
+    check('report bar: Open Full Reports opens the Reports Hub', hubShown);
+
+    // 3. Coverage Analysis panel is fed by the live evidence payload.
+    check('step 1: evidence panel renders', (await page.getByText('Step 1 Evidence').count()) > 0);
+    check('step 1: coverage KPI shows 88%', (await page.getByText('88%').count()) > 0);
+    await page.getByRole('button', { name: /Covered/ }).first().click();
+    check(
+      'step 1: covered filter narrows the unit table',
+      (await page.getByText('Monetary Policy').count()) === 0
+    );
+
+    // 4. TOC node shows its real child count and source book, never bare "0 children".
+    const tocLine = page.getByText('Fiscal Policy', { exact: false }).first();
+    await tocLine.waitFor({ timeout: 10000 });
+    check('step 1: TOC top node shows 1 children', (await page.getByText('1 children').count()) > 0);
+    check('step 1: TOC node shows its source book', (await page.getByText('Indian Economy', { exact: false }).count()) > 0);
+
+    // 5. Empty suggestions stay hidden.
+    check('step 1: empty proactive suggestions box is hidden', (await page.getByText(/Proactive Suggestions/).count()) === 0);
+
+    await finishScenario(page, track, 'step 1 evidence');
+
+    subjectsPayload = SUBJECTS;
+    step1StatePayload = { nodes: [], acceptance_status: 'PENDING_M4_REVIEW', consolidated_id: null, generated_at: '2026-12-12' };
+  }
 } finally {
   await browser.close();
   server.close();

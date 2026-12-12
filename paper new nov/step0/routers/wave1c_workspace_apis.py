@@ -454,7 +454,31 @@ def _make_substep(
 # Allure / report links
 # ---------------------------------------------------------------------------
 
-def _allure_url(root: Path, work: Path, project: Path, slug: str, step: str) -> Optional[str]:
+def _allure_url(
+    root: Path,
+    work: Path,
+    project: Path,
+    slug: str,
+    step: str,
+    substep: Optional[str] = None,
+) -> Optional[str]:
+    """Direct Allure report URL, or None when nothing has been generated yet.
+
+    With substep set the URL points at that single sub-step report and is only
+    returned when a sub-step specific artifact really exists on disk. Without it
+    the URL is the consolidated report for the whole step.
+    """
+    if substep:
+        for base in (
+            work / "subjects" / slug / "reports" / step,
+            project / "runtime" / "reports" / "subjects" / slug / step,
+        ):
+            if (base / (substep + "_allure.html")).is_file():
+                return (
+                    "/api/reports/html?subject=" + slug + "&step=" + step
+                    + "&substep=" + substep
+                )
+        return None
     work_dir = work / "subjects" / slug / "reports" / step
     runtime_dir = project / "runtime" / "reports" / "subjects" / slug / step
     if work_dir.is_dir() and any(work_dir.iterdir()):
@@ -465,6 +489,88 @@ def _allure_url(root: Path, work: Path, project: Path, slug: str, step: str) -> 
     if mirror.is_file():
         return "/api/reports/html?step=" + step
     return None
+
+
+def _subject_allure_url(root: Path, work: Path, project: Path, slug: str) -> Optional[str]:
+    """Full book consolidated Allure URL for a subject, or None."""
+    for base in (
+        work / "subjects" / slug / "reports",
+        project / "runtime" / "reports" / "subjects" / slug,
+    ):
+        if base.is_dir() and any(base.iterdir()):
+            return "/api/reports/html?subject=" + slug
+    mirror = project / "runtime" / "reports" / "latest_subject.html"
+    if mirror.is_file():
+        return "/api/reports/html?subject=" + slug
+    return None
+
+
+def _substep_step(substep_id: str) -> str:
+    """Map a sub-step id such as 0C or 4B onto its report step directory."""
+    sid = str(substep_id or "")
+    if sid.startswith("2.5"):
+        return "step2_5"
+    if sid.startswith("4"):
+        return "step4"
+    for stop_id, _label, ids in STOP_SPECS:
+        if sid in ids:
+            return STOP_TO_STEP.get(stop_id, "step0")
+    return "step0"
+
+
+CHECK_RECORD_KEYS: Tuple[str, ...] = (
+    "check_id",
+    "substep_id",
+    "stop",
+    "category",
+    "engine",
+    "status",
+    "found_before",
+    "fix_applied",
+    "state_after",
+    "score_before",
+    "score_after",
+    "fix_rounds",
+    "evidence_files",
+)
+
+# check_summary key -> source summary key in the produced checks JSON.
+CHECK_SUMMARY_KEY_MAP: Tuple[Tuple[str, str], ...] = (
+    ("total", "total_checks"),
+    ("passed", "passed"),
+    ("fixed_and_pass", "fixed_and_pass"),
+    ("failed", "failed"),
+    ("avg_score_before", "avg_score_before"),
+    ("avg_score_after", "avg_score_after"),
+)
+
+
+def _load_substep_checks(
+    work: Path,
+    slug: str,
+    step: str,
+    substep_id: str,
+) -> Tuple[Optional[List[Dict[str, Any]]], Optional[Dict[str, Any]]]:
+    """Load work/subjects/<slug>/reports/<step>/<substep_id>_checks.json.
+
+    Returns (checks, check_summary), or (None, None) when the artifact is absent
+    so the caller can simply omit the keys and keep existing behaviour.
+    """
+    path = work / "subjects" / slug / "reports" / step / (substep_id + "_checks.json")
+    raw = _read_json(path)
+    if not isinstance(raw, dict):
+        return None, None
+    body = raw.get("report") if isinstance(raw.get("report"), dict) else raw
+    records = body.get("checks")
+    checks: List[Dict[str, Any]] = []
+    if isinstance(records, list):
+        for item in records:
+            if not isinstance(item, dict):
+                continue
+            checks.append({key: item.get(key) for key in CHECK_RECORD_KEYS})
+    source = body.get("summary") if isinstance(body.get("summary"), dict) else {}
+    check_summary = {dst: source.get(src) for dst, src in CHECK_SUMMARY_KEY_MAP}
+    return checks, check_summary
 
 
 # ---------------------------------------------------------------------------
@@ -623,7 +729,14 @@ def build_ocr_health_payload(repo_root: Any, subject: Any, store: Any = None) ->
     md_files = _collect_subject_md_files(root, project, slug)
 
     per_file: List[Dict[str, Any]] = []
-    totals = {"line_count": 0, "char_count": 0, "broken_glyph_count": 0, "token_count": 0, "unreadable_token_count": 0}
+    totals = {
+        "line_count": 0,
+        "char_count": 0,
+        "broken_glyph_count": 0,
+        "legacy_mojibake_count": 0,
+        "token_count": 0,
+        "unreadable_token_count": 0,
+    }
     for path in md_files[:OCR_MAX_FILES]:
         try:
             raw = path.read_bytes()[:OCR_MAX_BYTES_PER_FILE]
@@ -640,6 +753,7 @@ def build_ocr_health_payload(repo_root: Any, subject: Any, store: Any = None) ->
             "line_count": scanned["line_count"],
             "char_count": scanned["char_count"],
             "broken_glyph_count": scanned["broken_glyph_count"],
+            "legacy_mojibake_count": scanned["legacy_mojibake_count"],
             "unreadable_token_count": scanned["unreadable_token_count"],
             "broken_glyph_ratio_per_1k": round(broken_per_1k, 4),
             "unreadable_token_ratio": round(unreadable_ratio, 4),
@@ -648,7 +762,13 @@ def build_ocr_health_payload(repo_root: Any, subject: Any, store: Any = None) ->
 
     broken_per_1k = (totals["broken_glyph_count"] / max(totals["char_count"], 1)) * 1000.0
     unreadable_ratio = totals["unreadable_token_count"] / max(totals["token_count"], 1)
+    # Subject status is WORST FILE escalation, never an average across clean
+    # books. One POISON file poisons the whole subject. The aggregate ladder is
+    # only ever allowed to raise the result, never to lower it.
     status = _ocr_status(broken_per_1k, unreadable_ratio) if per_file else "CLEAN"
+    for item in per_file:
+        if OCR_STATUS.index(item["status"]) > OCR_STATUS.index(status):
+            status = item["status"]
     note = "" if per_file else "No Step 0 source markdown found for this subject."
 
     return {
@@ -658,11 +778,14 @@ def build_ocr_health_payload(repo_root: Any, subject: Any, store: Any = None) ->
         "read_only": True,
         "source": "work/subjects/" + slug + "/books and runtime/step0/book_md_index.json",
         "status": status,
+        "status_rule": "worst_file_escalation",
         "files_total": len(md_files),
         "files_scanned": len(per_file),
         "line_count": totals["line_count"],
         "char_count": totals["char_count"],
         "broken_glyph_count": totals["broken_glyph_count"],
+        "legacy_mojibake_count": totals["legacy_mojibake_count"],
+        "legacy_mojibake_detected": totals["legacy_mojibake_count"] > 0,
         "unreadable_token_count": totals["unreadable_token_count"],
         "broken_glyph_ratio_per_1k": round(broken_per_1k, 4),
         "unreadable_token_ratio": round(unreadable_ratio, 4),
@@ -699,8 +822,10 @@ def apply_quarantine_action(
 ) -> Optional[Dict[str, Any]]:
     """Persist a quarantine ticket decision and return the updated ticket.
 
-    Returns None when the ticket does not exist in the active store. A JSONL
-    audit trail is always appended so the decision survives a store rebuild.
+    Returns None when the ticket does not exist in the active store, so the
+    route answers 404. A store failure is raised, never swallowed, so the route
+    answers 500 instead of faking success. The JSONL audit trail is only used as
+    the persistence path when there is no active store at all.
     """
     root, project = _roots(repo_root)
     tid = str(ticket_id or "").strip()
@@ -713,42 +838,19 @@ def apply_quarantine_action(
     note_text = str(note or "").strip()
     now = _utc_now_iso()
     resolution = (act + ": " + note_text) if note_text else act
+    audit_path = project / "runtime" / "step0" / "quarantine_actions.jsonl"
+    audit_record = {
+        "ticket_id": tid,
+        "action": act,
+        "status": new_status,
+        "note": note_text,
+        "at": now,
+    }
 
     active_store = store if store is not None else _default_store(root)
-    updated: Optional[Dict[str, Any]] = None
-    if active_store is not None:
-        try:
-            with active_store._connect() as conn:  # noqa: SLF001
-                cur = conn.cursor()
-                cur.execute(
-                    active_store._sql("SELECT * FROM quarantine_tickets WHERE ticket_id = ?"),  # noqa: SLF001
-                    (tid,),
-                )
-                columns = [d[0] for d in cur.description] if cur.description else []
-                rows = [dict(zip(columns, tuple(r))) for r in cur.fetchall()]
-                if not rows:
-                    return None
-                cur.execute(
-                    active_store._sql(  # noqa: SLF001
-                        "UPDATE quarantine_tickets SET status = ?, resolution_note = ?, updated_at = ? "
-                        "WHERE ticket_id = ?"
-                    ),
-                    (new_status, resolution, now, tid),
-                )
-                row = rows[0]
-                row["status"] = new_status
-                row["resolution_note"] = resolution
-                row["updated_at"] = now
-                updated = row
-        except Exception:
-            updated = None
-
-    _append_jsonl(
-        project / "runtime" / "step0" / "quarantine_actions.jsonl",
-        {"ticket_id": tid, "action": act, "status": new_status, "note": note_text, "at": now},
-    )
-
-    if updated is None:
+    if active_store is None:
+        # No store at all: the JSONL audit trail is the only persistence we have.
+        _append_jsonl(audit_path, audit_record)
         return {
             "ticket_id": tid,
             "status": new_status,
@@ -757,6 +859,35 @@ def apply_quarantine_action(
             "action": act,
             "persisted": "jsonl",
         }
+
+    try:
+        with active_store._connect() as conn:  # noqa: SLF001
+            cur = conn.cursor()
+            cur.execute(
+                active_store._sql("SELECT * FROM quarantine_tickets WHERE ticket_id = ?"),  # noqa: SLF001
+                (tid,),
+            )
+            columns = [d[0] for d in cur.description] if cur.description else []
+            rows = [dict(zip(columns, tuple(r))) for r in cur.fetchall()]
+            if not rows:
+                return None
+            cur.execute(
+                active_store._sql(  # noqa: SLF001
+                    "UPDATE quarantine_tickets SET status = ?, resolution_note = ?, updated_at = ? "
+                    "WHERE ticket_id = ?"
+                ),
+                (new_status, resolution, now, tid),
+            )
+    except Exception as exc:
+        raise RuntimeError(
+            "quarantine ticket update failed in the active store: " + str(exc)
+        ) from exc
+
+    _append_jsonl(audit_path, audit_record)
+    updated = rows[0]
+    updated["status"] = new_status
+    updated["resolution_note"] = resolution
+    updated["updated_at"] = now
     updated["action"] = act
     updated["persisted"] = "db"
     return updated
@@ -1327,6 +1458,21 @@ def build_substeps_payload(repo_root: Any, subject: Any, store: Any = None) -> D
     for sub in subs:
         counts[sub["status"]] = counts.get(sub["status"], 0) + 1
 
+    # Attach the 5-axis check ledger for every sub-step that has a produced
+    # {substep_id}_checks.json artifact. Sub-steps without one keep the existing
+    # shape untouched.
+    for sub in subs:
+        sub_step = _substep_step(sub["id"])
+        sub_checks, sub_check_summary = _load_substep_checks(work, slug, sub_step, sub["id"])
+        if sub_checks is None:
+            continue
+        sub["checks"] = sub_checks
+        sub["check_summary"] = sub_check_summary
+        sub["individual_allure_url"] = _allure_url(
+            root, work, project, slug, sub_step, sub["id"]
+        )
+        sub["consolidated_allure_url"] = _allure_url(root, work, project, slug, sub_step)
+
     stops: List[Dict[str, Any]] = []
     for stop_id, stop_label, ids in STOP_SPECS:
         by_id = {sub["id"]: sub for sub in subs}
@@ -1355,6 +1501,7 @@ def build_substeps_payload(repo_root: Any, subject: Any, store: Any = None) -> D
         "pipeline_state": pipeline_verdicts,
         "owner_gates": gates,
         "report_base": "work/subjects/" + slug + "/reports",
+        "subject_allure_url": _subject_allure_url(root, work, project, slug),
     }
 
 
@@ -1383,6 +1530,8 @@ def build_media_provenance_payload(repo_root: Any, subject: Any = None) -> Dict[
         "non_publishable": 0,
         "pending_owner_attestation": 0,
         "svg_xss_not_clean": 0,
+        "svg_min_font_unverified": 0,
+        "duplicate_sha256_groups": 0,
     }
     if not isinstance(manifest, dict):
         return {
@@ -1431,6 +1580,26 @@ def build_media_provenance_payload(repo_root: Any, subject: Any = None) -> Dict[
         if not isinstance(entry, dict):
             continue
         files.append({key: entry.get(key) for key in keep})
+
+    # Sub-step 5C must not go false green while any SVG font size is unverified,
+    # and identical sha256 values mean the same asset was counted more than once.
+    svg_min_font_unverified = 0
+    sha_groups: Dict[str, int] = {}
+    for item in files:
+        rel_path = str(item.get("relative_path") or "")
+        media_type = str(item.get("media_type") or "").lower()
+        is_svg = media_type.find("svg") >= 0 or rel_path.lower().endswith(".svg")
+        if is_svg:
+            font_px = item.get("svg_min_font_px")
+            if font_px is None or str(font_px).strip() == "":
+                svg_min_font_unverified += 1
+        digest = str(item.get("sha256") or "").strip().lower()
+        if digest:
+            sha_groups[digest] = sha_groups.get(digest, 0) + 1
+    duplicate_sha256_groups = sum(1 for total in sha_groups.values() if total > 1)
+
+    summary["svg_min_font_unverified"] = svg_min_font_unverified
+    summary["duplicate_sha256_groups"] = duplicate_sha256_groups
 
     audit = None
     if audit_path.is_file():
@@ -1621,6 +1790,13 @@ def run_pilot_calibration_dry_run(repo_root: Any, subject: Any, store: Any = Non
     toc_path = project / "runtime" / "step1" / slug / "toc.json"
     toc_present = toc_path.is_file()
     toc_locked = gate_status.upper() == "ACCEPTED"
+    toc_ok = bool(toc_present and toc_locked)
+    if not toc_present:
+        toc_detail = "toc.json missing"
+    elif not toc_locked:
+        toc_detail = "toc.json present but Owner Accept TOC status is " + gate_status
+    else:
+        toc_detail = "toc.json present and Owner Accept TOC status ACCEPTED"
 
     candidates = _draft_candidates(project, root, slug, limit=2)
     candidates_ok = len(candidates) >= 2
@@ -1633,8 +1809,8 @@ def run_pilot_calibration_dry_run(repo_root: Any, subject: Any, store: Any = Non
         },
         {
             "name": "step1_toc_lock",
-            "ok": toc_present,
-            "detail": "toc.json present; Owner Accept TOC status " + gate_status,
+            "ok": toc_ok,
+            "detail": toc_detail,
         },
         {
             "name": "pilot_candidates",
@@ -1642,7 +1818,7 @@ def run_pilot_calibration_dry_run(repo_root: Any, subject: Any, store: Any = Non
             "detail": str(len(candidates)) + " candidate chapter(s) selected from the Step 1 TOC",
         },
     ]
-    ok = benchmark_ok and toc_present and candidates_ok
+    ok = benchmark_ok and toc_ok and candidates_ok
 
     return {
         "ok": ok,
@@ -1734,6 +1910,13 @@ def build_wave1c_router(repo_root: Any, store: Any = None):
             updated = apply_quarantine_action(root, ticket_id, action, note, store)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(
+                status_code=500,
+                detail="Quarantine action could not be persisted: " + str(exc),
+            )
         if updated is None:
             raise HTTPException(status_code=404, detail="Quarantine ticket not found: " + ticket_id)
         return {"ok": True, "ticket": updated}
