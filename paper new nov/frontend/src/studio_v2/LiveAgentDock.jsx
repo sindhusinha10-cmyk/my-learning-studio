@@ -259,7 +259,7 @@ export default function LiveAgentDock({
           )}
 
           <div className="mb-2 flex items-center justify-between text-[10px] text-[var(--muted-foreground)]">
-            <span className="font-mono">
+            <span className="">
               {mode === 'book'
                 ? activeJobId
                   ? `/api/v2/jobs/${activeJobId}/stream`
@@ -289,7 +289,7 @@ export default function LiveAgentDock({
                   >
                     <div className="mb-0.5 flex items-center justify-between text-[10px]">
                       <span className="font-bold text-[var(--muted-foreground)]">{ev.agent}</span>
-                      <span className="font-mono text-[var(--muted-foreground)]">{ev.ts}</span>
+                      <span className="text-[var(--muted-foreground)]">{ev.ts}</span>
                     </div>
                     <p className="leading-snug">{ev.msg}</p>
                   </li>
@@ -300,7 +300,7 @@ export default function LiveAgentDock({
 
           <div className="mt-2 flex items-center justify-between border-t border-[var(--border)] pt-2 text-[10px] text-[var(--muted-foreground)]">
             <span>SSE event stream</span>
-            <span className="font-mono uppercase text-[var(--text)]">{connectionState}</span>
+            <span className="uppercase text-[var(--text)]">{connectionState}</span>
           </div>
         </div>
       )}

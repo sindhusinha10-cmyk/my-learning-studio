@@ -33,6 +33,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Union
 
 from control_plane_mixin import ControlPlaneMixin
+from traceability_mixin import TraceabilityMixin
 
 SLUG_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{0,63}$')
 VALID_STEPS = frozenset({'step0', 'step1', 'step2', 'step3', 'step4', 'step5'})
@@ -43,6 +44,7 @@ VALID_DOMAIN_PROFILES = frozenset({'exam_psc', 'technical', 'general', 'current_
 
 DEFAULT_MIGRATION_PATH = Path(__file__).resolve().parents[2] / 'db' / 'migrations' / '002_unified_factory.sql'
 DEFAULT_MIGRATION_003_PATH = Path(__file__).resolve().parents[2] / 'db' / 'migrations' / '003_control_plane_and_media.sql'
+DEFAULT_MIGRATION_004_PATH = Path(__file__).resolve().parents[2] / 'db' / 'migrations' / '004_traceability_vault_notifications.sql'
 
 
 class JobLockConflictError(RuntimeError):
@@ -145,7 +147,7 @@ def _assert_not_in_drive_sync(path: Union[str, Path]) -> None:
         )
 
 
-class FactoryDBStore(ControlPlaneMixin):
+class FactoryDBStore(ControlPlaneMixin, TraceabilityMixin):
     """Single-active-DB repository supporting SQLite WAL or Neon Postgres."""
 
     def __init__(
@@ -215,12 +217,15 @@ class FactoryDBStore(ControlPlaneMixin):
         ]
         statements = [s.strip() for s in '\n'.join(sql_lines).split(';') if s.strip()]
         extra_statements = []
-        if DEFAULT_MIGRATION_003_PATH.exists():
+        for extra_path in (DEFAULT_MIGRATION_003_PATH, DEFAULT_MIGRATION_004_PATH):
+            if not extra_path.exists():
+                continue
             m003_lines = [
-                ln for ln in DEFAULT_MIGRATION_003_PATH.read_text(encoding='utf-8').splitlines()
+                ln for ln in extra_path.read_text(encoding='utf-8').splitlines()
                 if not ln.strip().startswith('--')
             ]
-            extra_statements = [s.strip() for s in '\n'.join(m003_lines).split(';') if s.strip()]
+            joined = chr(10).join(m003_lines)
+            extra_statements.extend(s.strip() for s in joined.split(';') if s.strip())
         with self._connect() as conn:
             cur = conn.cursor()
             for stmt in statements + extra_statements:

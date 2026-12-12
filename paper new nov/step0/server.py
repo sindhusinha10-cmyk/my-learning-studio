@@ -2504,6 +2504,22 @@ _REAPER_LOCK = Lock()
 _REAPER_STARTED = False
 
 
+def _bind_vault_runtime():
+    """Share decrypted vault entries with the free model router, in memory only."""
+    try:
+        import sys
+        repo = str(REPO)
+        if repo not in sys.path:
+            sys.path.insert(0, repo)
+        from studio.security.vault_session import VaultSession
+        VaultSession.bind_runtime(set_runtime_secrets, clear_runtime_secrets)
+    except Exception:
+        pass
+
+
+_bind_vault_runtime()
+
+
 def _factory_store(repo_root=None):
     """Process-wide FactoryDBStore for the v2 control plane, shared by all requests."""
     root = Path(repo_root or REPO).resolve()

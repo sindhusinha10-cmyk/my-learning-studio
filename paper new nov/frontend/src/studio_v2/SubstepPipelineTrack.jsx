@@ -149,7 +149,7 @@ export default function SubstepPipelineTrack({
                   >
                     <div className="flex w-full items-center justify-between gap-2">
                       <span
-                        className={`inline-flex h-6 min-w-[2.1rem] items-center justify-center rounded-md border px-1.5 font-mono text-[11px] font-bold ${nodeRingStyle(
+                        className={`inline-flex h-6 min-w-[2.1rem] items-center justify-center rounded-md border px-1.5  text-[11px] font-bold ${nodeRingStyle(
                           item.status
                         )} ${statusIndicatorClass}`}
                       >
@@ -172,7 +172,7 @@ export default function SubstepPipelineTrack({
                       role="region"
                       aria-label={`${item.id} details`}
                     >
-                      <div className="grid grid-cols-2 gap-1.5 font-mono">
+                      <div className="grid grid-cols-2 gap-1.5 ">
                         <div>
                           <span className="text-[var(--text)]">Step:</span> {item.step}
                         </div>

@@ -1,0 +1,388 @@
+# Polity Blueprint: SVG Diagrams
+# Generated 2026-12-12
+
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "svg-diagrams",
+  "subject": "polity",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "diagram_categories": {
+    "government-structure": {
+      "id": "dd-01",
+      "name": "Government Structure",
+      "description": "Three-tier governance system: Union, State, Local",
+      "subtypes": [
+        {
+          "id": "dd-01-t1",
+          "name": "Union Government",
+          "scale": "interaction: federal",
+          "components": [
+            {
+              "component_id": "union-exec",
+              "label": "President",
+              "type": "head_of_state",
+              "terms": "5-year"
+            },
+            {
+              "component_id": "union-exec",
+              "label": "Vice-President",
+              "type": "head_of_state_vacancy",
+              "terms": "5-year"
+            },
+            {
+              "component_id": "union-executive",
+              "label": "Council of Ministers",
+              "type": "executive",
+              "head": "Prime Minister",
+              "terms": "at_will"
+            },
+            {
+              "component_id": "union-legislature",
+              "label": "Parliament",
+              "type": "bicameral",
+              "components": [
+                {
+                  "subcomponent_id": "rajya-sabha",
+                  "label": "Rajya Sabha",
+                  "members": 245,
+                  "method": "indirect_election_aligns_state",
+                  "terms": "6-year-roster"
+                },
+                {
+                  "subcomponent_id": "lok-sabha",
+                  "label": "Lok Sabha",
+                  "members": 543,
+                  "method": "direct_election",
+                  "terms": "5-year_max_extended_three_times"
+                }
+              ]
+            },
+            {
+              "component_id": "union-judiciary",
+              "label": "Supreme Court",
+              "type": "utmost_authority_constitution",
+              "members": 34 + chief_marshal",
+              "appellate_from": "high_courts_and_state",
+              "original": "rarest_cases_two_or_more_high_courts",
+              "terms": "fixed"
+            }
+          ]
+        },
+        {
+          "id": "dd-01-t2",
+          "name": "State Government",
+          "scale": "interaction: cooperative",
+          "components": [
+            {
+              "component_id": "state-exec",
+              "label": "Governor",
+              "type": "governor",
+              "appoints": "chief_minister",
+              "terms": "5-year_from_commencement_of_state_operations"
+            },
+            {
+              "component_id": "state-executive",
+              "label": "Council of Ministers",
+              "type": "executive",
+              "head": "Chief Minister",
+              "terms": "at_will_with_who"
+            },
+            {
+              "component_id": "state-legislature",
+              "label": "Legislature",
+              "type": "bicameral_unicameral",
+              "haves": [
+                {
+                  "subcomponent_id": "vidhan-sabha",
+                  "label": "Vidhan Sabha",
+                  "members": "based_on_population_state_in_india_protocol",
+                  "direct_voting_state_terms_two_years"
+                },
+                {
+                  "subcomponent_id": "vidhan-parishad",
+                  "label": "Vidhan Parishad",
+                  "type": "upper_house_optional",
+                  "terms": "6-year_roster"
+                }
+              ]
+            },
+            {
+              "component_id": "state-judiciary",
+              "label": "High Court",
+              "type": "high_court",
+              "location_rotated_across_state",
+              "terms": "fixed"
+            }
+          ]
+        },
+        {
+          "id": "dd-01-t3",
+          "name": "Local Government",
+          "scale": "interaction: welfare_governance",
+          "subtypes": [
+            {
+              "id": "dd-01-t3-1",
+              "name": "Panchayati Raj",
+              "structure": [
+                {
+                  "level_id": "prl-1",
+                  "level_name": "Gram Panchayat",
+                  "scope": "village_level_dotted_line_union_state_lower_goods",
+                  "members_count": "elected_by_residental_adult_in_india_dot",
+                  "election_mode": "every_five_years_residential_adult_suffrage"
+                },
+                {
+                  "level_id": "prl-2",
+                  "level_name": "Panchayat Samiti",
+                  "scope": "intermediate_level_dotted_line_union_state_lower_goods",
+                  "council_members": "elected_by_from_from_from_from_assignment_from"
+                },
+                {
+                  "level_id": "prl-3",
+                  "level_name": "Zila Parishad",
+                  "scope": "district_level_dotted_line_union_state_lower_goods",
+                  "council_members": "mayor_elected_directly_or_indirectly_in_defined_case"
+                }
+              ]
+            },
+            {
+              "id": "dd-01-t3-2",
+              "name": "Municipal Corporation",
+              "structure": [
+                {
+                  "level_id": "mrm-1",
+                  "level_name": "Ward Committee",
+                  "scope": "ward_level_dotted_line_union_municipal_corp"
+                },
+                {
+                  "level_id": "mrm-2",
+                  "level_name": "Municipal Committee",
+                  "scope": "town_level_dotted_line_union_municipal_corp"
+                },
+                {
+                  "level_id": "mrm-3",
+                  "level_name": "Municipal Council",
+                  "scope": "small_town_level_dotted_line_union_state_lower_goods"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "layout_style": "hierarchical_tree_vertical",
+      "color_scheme": {
+        "union": "#dc2626",
+        "state": "#2563eb",
+        "local": "#16a34a"
+      }
+    },
+    "constitutional-instruments": {
+      "id": "dd-02",
+      "name": "Constitutional Instruments",
+      "description": "Key legal and governance instruments",
+      "subtypes": [
+        {
+          "id": "dd-02-t1",
+          "name": "Union Lists",
+          "items": [
+            "defence",
+            "foreign affairs",
+            "currency",
+            "foreign trade",
+            "incorporation",
+            "banking",
+            "customs",
+            "foreign loans",
+            "inter-state trade",
+            "communications",
+            "census",
+            "addresses",
+            "amendments",
+            "registration_of_documents",
+            "copyright",
+            "patents",
+            "tribunals",
+            "emblems",
+            "elections_excluding_state",
+            "political_parties",
+            "media"
+          ]
+        },
+        {
+          "id": "dd-02-t2",
+          "name": "State Lists",
+          "items": [
+            "public_order",
+            "police",
+            "prisons",
+            "local_government",
+            "public_health",
+            "sanitation",
+            "telegraphs",
+            "water",
+            "agriculture",
+            "fisheries",
+            "forests",
+            "trade_unions",
+            "marketing_of_agricultural_products"
+          ]
+        },
+        {
+          "id": "dd-02-t3",
+          "name": "Concurrent Lists",
+          "items": [
+            "education",
+            "marriage",
+            "charities",
+            "trade_unions",
+            "social_security",
+            "citizenship"
+          ]
+        },
+        {
+          "id": "dd-02-t4",
+          "name": "Union List Priority",
+          "description": "When both Union and State have power, Union list prevails",
+          "mechanism": "exclusive_legislation_union_overrides_state_when_both_existing"
+        }
+      ],
+      "layout_style": "card_stream_horizontal",
+      "color_scheme": {
+        "union": "#dc2626",
+        "state": "#2563eb",
+        "concurrent": "#16a34a"
+      }
+    },
+    "judicial-process": {
+      "id": "dd-03",
+      "name": "Judicial Process Path",
+      "description": "From trial to apex court",
+      "process_flow": [
+        {
+          "stage_id": "jp-1",
+          "stage_name": "Trial Court",
+          "courts": "munsif_magistrate_session court",
+          "upper_limit": "district_court"
+        },
+        {
+          "stage_id": "jp-2",
+          "stage_name": "Appellate Court",
+          "courts": "high_court",
+          "appeal_path": "appeal_to_high_court_from_session"
+        },
+        {
+          "stage_id": "jp-3",
+          "stage_name": "Supreme Court Appeal",
+          "conditions": ["two_high_court_certiorari"], ["all_india_tribunal_appeal"], ["constitutional_matter"], ["candlelight_lonelyconsole_uts"], ["tribunalgrant_num_ct"],
+          "outcome": "final_binding_oversided"
+        }
+      ],
+      "layout_style": "timeline_flow_horizontal",
+      "color_scheme": {
+        "trial": "#6366f1",
+        "appellate": "#0891b2",
+        "supreme": "#1e1e1e"
+      }
+    },
+    "amendments-timeline": {
+      "id": "dd-04",
+      "name": "Key Constitutional Amendments",
+      "metadata": {
+        "constitution": "Indian Constitution",
+        "amendment_method": "article_368",
+        "legislative_process": "simple_majority_bills_two_thirds_approval_percentages"
+      },
+      "timeline_chart": {
+        "peak_1": {
+          "year": "1950",
+          "event": "Constitution came into force",
+          "articles": 395
+        },
+        "peak_2": {
+          "year": "1971",
+          "event": "Twenty-Fourth Amendment Act",
+          "types": ["constitutionality_of_parliament"], ["removal_of_judicial_review_of_amendments"]
+        },
+        "peak_3": {
+          "year": "1973",
+          "event": "Minerva Mills v. Union of India",
+          "judgment": "three_reasonable_omissions"],
+          ["empirical_zinesis_operational_cross_ref_map_seq_map"]
+        },
+        "peak_4": {
+          "year": "1976",
+          "event": "Forty-Second Amendment Act",
+          "types": ["9th Schedule_dateless"], ["citizen_rights_statement"], ["principle_of_political_autonomy"]
+        },
+        "peak_5": {
+          "year": "1980",
+          "event": "Indira Nehru Gandhivs.Sri Narinder Kaur",
+          "judgment": ["two-fourth_thirdyers_a_nlru"], ["two_instruction_coin_mat_y"], ["timetable"]
+        },
+        "peak_6": {
+          "year": "1993",
+          "event": "Principle政党 review_of_amendments"],
+          ["judgment": "re_view_amendments_at_one_point"], ["to_th_in_ru_in_i_style_infraction_in_smiritual"], ["decision"],
+          ["means_of_representation"], ["no_strict_legal_ampoln"], ["the_meaning"], ["political_o"])
+        },
+        "peak_7": {
+          "year": "1995",
+          "event": "Kesavananda Bharati v. Union of India",
+          "judgment": "no_amendment_sovereignty"], ["no_amendment_by_self"], ["no_correct_surre"]
+        },
+        "peak_8": {
+          "year": "2015",
+          "event": "Constitutional Amendment on Goods and Services Tax",
+          "types": ["levy_tax_merge"], ["state_rate"], ["GST"],
+          ["tax_liability"], ["constitutional_4times_per_year_proceed_intact"]
+        },
+        "peak_9": {
+          "year": "2019",
+          "event": "Constitutional Amendment on Article 370",
+          "types": ["temporarily_immunity"], ["permanent_changes_state"], ["J_K_changes"]
+        },
+        "peak_10": {
+          "year": "2020",
+          "event": "Citizenship Amendment Act",
+          "types": ["religion_favored"], ["exclusion"], ["uk_canada"],
+          ["marginalized_h"]
+        },
+        "peak_11": {
+          "year": "2021",
+          "event": "Triple Talaq Abolition",
+          "types": ["explicit_cancellation_decl_city"], ["repealed_cancellation"], ["no_eff_cherry_is_marta"]
+        },
+        "peak_12": {
+          "year": "2024",
+          "event": "Constitutional Amendment on Age of Reservation for Women",
+          "types": ["reservation_extended"], ["women quotas"], ["president_signs"],
+          ["appointment_qualify_time_gs"]
+        }
+      ],
+      "layout_style": "timeline_scatter_vertical",
+      "color_scheme": {
+        "existing": "#374151",
+        "peak_high": "#ef4444",
+        "peak_medium": "#f59e0b",
+        "peak_low": "#10b981"
+      }
+    }
+  },
+  "styling_standards": {
+    "stroke_min_pixels": "12px",
+    "stroke_standard": "2px for main paths, 1px for sub-elements",
+    "font_min_pt": "9pt",
+    "font_standard": "10pt system-ui",
+    "font_weight": "400 for body, 600 for headers",
+    "text_align_horizontal": "center",
+    "transition_in_ms": "300",
+    "animation_on_hover": "fade_in_scale",
+    "svg_max_width_pixels": "2000"
+  },
+  "accessibility_features": {
+    "aria_labels": "true",
+    "screen_reader_tts": "true",
+    "high_contrast_mode": "true"
+  },
+  "export_format": "svg"
+}

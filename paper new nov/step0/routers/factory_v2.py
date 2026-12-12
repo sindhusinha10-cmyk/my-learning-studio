@@ -247,6 +247,45 @@ def _story_seed_envelope(
     return envelope
 
 
+def _pipeline_subjects(runtime: Path, active_only: bool = True) -> list:
+    """Subjects from the file-backed pipeline registry in the same shape as
+    store.list_subjects_fast, so /api/v2/subjects serves real books when the
+    DB subjects table is empty."""
+    try:
+        from subject_pipeline import SubjectPipeline
+    except Exception:
+        return []
+    try:
+        pipe = SubjectPipeline(runtime)
+        built = pipe.build(pipe.annotate_books([]))
+    except Exception:
+        return []
+    out = []
+    for sid, entry in built.items():
+        if active_only and not entry.get('books_total'):
+            continue
+        steps = entry.get('steps') or []
+        out.append({
+            'subject_id': sid,
+            'slug': sid,
+            'label': entry.get('label') or sid,
+            'description': entry.get('description') or '',
+            'domain_profile': 'general',
+            'is_active': True,
+            'books_total': int(entry.get('books_total') or 0),
+            'books_ready': int(entry.get('books_with_md') or 0),
+            'books_with_md': int(entry.get('books_with_md') or 0),
+            'running_count': int(entry.get('running_count') or 0),
+            'queued_count': int(entry.get('queued_count') or 0),
+            'error_count': int(entry.get('error_count') or 0),
+            'encrypted_count': int(entry.get('encrypted_count') or 0),
+            'gates': {},
+            'gate': entry.get('gate') or {},
+            'steps': steps,
+        })
+    return out
+
+
 def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = None):
     """Build and return a FastAPI APIRouter wired to FactoryDBStore.
 
@@ -292,6 +331,13 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
     @router.get('/subjects')
     async def list_subjects(active_only: bool = True) -> Dict[str, Any]:
         items = store.list_subjects_fast(active_only=active_only)
+        if not items:
+            # Production registry lives on disk: fall back to the file-backed
+            # pipeline so the Studio shows real books, never an empty demo list.
+            items = _pipeline_subjects(Path(repo_root) / 'runtime', active_only=active_only)
+        from studio_v15_routes import _subject_progress
+        for item in items:
+            item.update(_subject_progress(store, item))
         return {'ok': True, 'count': len(items), 'subjects': items}
 
     @router.get('/subjects/{slug}/steps/{step}/reports')
@@ -619,4 +665,8 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         steps = PIPELINE_BY_PROFILE.get(profile, PIPELINE_BY_PROFILE['general'])
         return {'ok': True, 'slug': clean_slug, 'profile': profile, 'steps': steps}
 
+    from studio_v15_routes import register_prompt_routes, register_studio_v15_routes, register_vault_routes
+    register_studio_v15_routes(router, store)
+    register_vault_routes(router, store)
+    register_prompt_routes(router, store)
     return router

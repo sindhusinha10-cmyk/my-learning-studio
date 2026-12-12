@@ -301,7 +301,7 @@ export default function LineageView() {
                   <h3 className="text-base font-bold text-ink-900">{lineage.title}</h3>
                   <p className="text-xs text-ink-500">{lineage.subject} &middot; {lineage.sourceSize}</p>
                 </div>
-                <div className="text-[10px] font-mono text-ink-400 bg-parchment-100 px-2 py-1 rounded">
+                <div className="text-[10px]  text-ink-400 bg-parchment-100 px-2 py-1 rounded">
                   {lineage.relativePath || lineage.bookId}
                 </div>
               </div>

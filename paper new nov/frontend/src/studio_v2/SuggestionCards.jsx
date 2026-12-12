@@ -79,10 +79,10 @@ export default function SuggestionCards({
                     <span className="badge">{item.step || 'step'}</span>
                     <span className="badge">{item.category || 'general'}</span>
                   </div>
-                  <p className="break-words font-mono text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                  <p className="break-words  text-[11px] leading-relaxed text-[var(--muted-foreground)]">
                     {payload.length > 220 ? `${payload.slice(0, 220)}...` : payload}
                   </p>
-                  <p className="mt-1 font-mono text-[10px] text-[var(--muted-foreground)]">
+                  <p className="mt-1  text-[10px] text-[var(--muted-foreground)]">
                     {item.id} | {item.status} | {item.created_at}
                   </p>
                 </div>

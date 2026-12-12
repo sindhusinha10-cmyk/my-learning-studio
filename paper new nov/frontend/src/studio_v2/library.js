@@ -79,6 +79,13 @@ export function bookFromSubject(subject) {
     errors: Number(subject.error_count || 0),
     encrypted: Number(subject.encrypted_count || 0),
     steps: Array.isArray(subject.steps) ? subject.steps : [],
+    // Living spine fields, computed by the backend from the gate ledger:
+    // progress_pct drives the spine height, health_state its color and motion.
+    progressPct: Number(subject.progress_pct || 0),
+    healthState: subject.health_state || 'healthy',
+    needsOwner: Boolean(subject.needs_owner),
+    quarantineCount: Number(subject.quarantine_count || 0),
+    sourcesCount: Number(subject.sources_count || 0),
   };
 }
 
@@ -218,6 +225,31 @@ export async function postJson(apiBase, path, body) {
   if (csrf) headers['X-Step0-Token'] = csrf;
   const res = await fetch(`${apiBase}${path}`, {
     method: 'POST',
+    headers,
+    body: JSON.stringify(body || {}),
+  });
+  const text = await res.text();
+  let data = {};
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch (_err) {
+    data = { raw: text };
+  }
+  if (!res.ok) {
+    const detail = data && (data.error || data.detail || data.message);
+    throw new Error(typeof detail === 'string' ? detail : `HTTP ${res.status}`);
+  }
+  return data;
+}
+
+// PUT JSON with the same CSRF header as postJson, for settings and registry
+// saves. Non-2xx throws with the backend's own error text.
+export async function putJson(apiBase, path, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  const csrf = csrfToken();
+  if (csrf) headers['X-Step0-Token'] = csrf;
+  const res = await fetch(`${apiBase}${path}`, {
+    method: 'PUT',
     headers,
     body: JSON.stringify(body || {}),
   });

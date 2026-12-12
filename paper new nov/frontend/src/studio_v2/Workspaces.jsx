@@ -179,7 +179,7 @@ export function WorkspaceHome({
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="auto-generated-slug"
-                  className="field font-mono text-xs"
+                  className="field  text-xs"
                 />
               </div>
               <div>
@@ -204,7 +204,7 @@ export function WorkspaceHome({
                 value={seriesId}
                 onChange={(e) => setSeriesId(e.target.value)}
                 placeholder="optional series id"
-                className="field font-mono text-xs"
+                className="field  text-xs"
               />
             </div>
 
@@ -218,7 +218,7 @@ export function WorkspaceHome({
                   value={repoInput}
                   onChange={(e) => setRepoInput(e.target.value)}
                   placeholder="https://github.com/org/repo"
-                  className="field font-mono text-xs flex-1"
+                  className="field  text-xs flex-1"
                 />
                 <button type="button" onClick={addRepoLink} className="btn btn-accent text-xs">
                   Add
@@ -228,7 +228,7 @@ export function WorkspaceHome({
                 {codeRepoLinks.map((link, idx) => (
                   <li
                     key={`${link}-${idx}`}
-                    className="flex items-center justify-between rounded bg-[var(--muted-bg)] px-2 py-1 font-mono text-[11px] text-[var(--muted-foreground)] stagger-item"
+                    className="flex items-center justify-between rounded bg-[var(--muted-bg)] px-2 py-1  text-[11px] text-[var(--muted-foreground)] stagger-item"
                   >
                     <span className="truncate">{link}</span>
                     <button
@@ -261,10 +261,10 @@ export function WorkspaceHome({
           </div>
 
           <div className="card-2 flex flex-col">
-            <span className="mb-1.5 font-mono text-[11px] font-semibold text-[var(--muted-foreground)]">
+            <span className="mb-1.5  text-[11px] font-semibold text-[var(--muted-foreground)]">
               Live Preview: book_profile.yaml
             </span>
-            <pre className="flex-1 overflow-x-auto rounded bg-[var(--text)] p-3 font-mono text-[11px] leading-relaxed text-[var(--on-primary)]">
+            <pre className="flex-1 overflow-x-auto rounded bg-[var(--text)] p-3  text-[11px] leading-relaxed text-[var(--on-primary)]">
               {yamlPreview}
             </pre>
           </div>
@@ -283,24 +283,35 @@ export function WorkspaceHome({
             const acceptance = acceptanceBySlug[book.slug] || null;
             const progress = computeBookProgress(book, acceptance);
             const stagger = staggerItems[index];
+            // Living spine: backend progress_pct drives the height and health_state
+            // drives the color and motion. Falls back to the local gate math.
+            const healthState = book.healthState || 'healthy';
+            const spinePct = Math.max(4, Math.min(100, Number(book.progressPct || progress.percent || 0)));
             return (
               <article
                 key={book.slug}
+                data-health={healthState}
                 onClick={() => onSelectBook && onSelectBook(book.slug)}
-                className={`card cursor-pointer transition ${
+                className={`card book-spine-card cursor-pointer transition ${
                   isCurrent ? 'ring-2 ring-[var(--ring)]' : 'hover:border-[var(--accent-2)] hover:shadow-md'
                 }`}
                 style={stagger?.style}
               >
+                <span className="book-spine" aria-hidden="true">
+                  <span className="book-spine__fill" style={{ height: `${spinePct}%` }} />
+                </span>
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <span className={progress.rollup.tone === 'badge-danger' ? 'badge badge-danger' : progress.rollup.tone === 'badge-ok' ? 'badge badge-ok' : 'badge badge-warn'}>
                     {progress.rollup.label}
+                  </span>
+                  <span className="badge book-health-badge" data-health={healthState}>
+                    {healthState === 'error' ? 'ERROR' : healthState === 'owner' ? 'NEEDS OWNER' : healthState === 'running' ? 'RUNNING' : 'HEALTHY'}
                   </span>
                   <GateDots steps={book.steps} />
                 </div>
 
                 <h3 className="text-sm font-bold leading-snug text-[var(--text)]">{book.title}</h3>
-                <p className="mt-0.5 font-mono text-[11px] text-[var(--muted-foreground)]">{book.slug}</p>
+                <p className="mt-0.5  text-[11px] text-[var(--muted-foreground)]">{book.slug}</p>
                 {book.description && (
                   <p className="mt-1 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
                     {book.description}
@@ -320,7 +331,7 @@ export function WorkspaceHome({
                 <div className="mt-3">
                   <div className="mb-1 flex justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
                     <span className="truncate">{progress.stage}</span>
-                    <span className="font-mono font-semibold text-[var(--text)]">{progress.percent}%</span>
+                    <span className="font-semibold text-[var(--text)]">{progress.percent}%</span>
                   </div>
                   <div className="progress-bar">
                     <div className="progress-bar__fill" style={{ width: `${progress.percent}%` }} />
@@ -482,7 +493,7 @@ export function WorkspaceSources({ subject = null, apiBase = '' }) {
                           {b.md_ready ? 'ready' : 'missing'}
                         </span>
                       </td>
-                      <td className="py-2 font-mono text-[var(--muted-foreground)]">{b.linked_count}</td>
+                      <td className="py-2  text-[var(--muted-foreground)]">{b.linked_count}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -507,12 +518,12 @@ export function WorkspaceSources({ subject = null, apiBase = '' }) {
         <ul className="space-y-2.5">
           {tickets.map((t) => (
             <li key={t.ticket_id} className="rounded-lg border bg-[var(--surface)] p-3 text-xs" style={{ borderColor: 'var(--danger)' }}>
-              <div className="font-mono font-semibold text-[var(--text)]">{t.file_path}</div>
+              <div className="font-semibold text-[var(--text)]">{t.file_path}</div>
               <div className="mt-1 text-[11px]" style={{ color: 'var(--danger)' }}>
                 {t.reason_code} | {t.status}
               </div>
               {t.detail && <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">{t.detail}</p>}
-              <div className="mt-1 font-mono text-[10px] text-[var(--muted-foreground)]">
+              <div className="mt-1  text-[10px] text-[var(--muted-foreground)]">
                 {t.ticket_id} | {t.created_at}
               </div>
             </li>
@@ -583,7 +594,7 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
                     <li key={n.id} className="rounded border border-[var(--border)] px-2.5 py-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-[var(--text)]">{n.title}</span>
-                        <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
+                        <span className="text-[10px] text-[var(--muted-foreground)]">
                           {children.length} children
                         </span>
                       </div>
@@ -603,17 +614,17 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
             <dl className="grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
               <div>
                 <dt className="text-[var(--muted-foreground)]">Books in TOC</dt>
-                <dd className="font-mono font-semibold text-[var(--text)]">{prepared.data.book_count}</dd>
+                <dd className="font-semibold text-[var(--text)]">{prepared.data.book_count}</dd>
               </div>
               <div>
                 <dt className="text-[var(--muted-foreground)]">TOC sha256</dt>
-                <dd className="truncate font-mono text-[11px] text-[var(--text)]">
+                <dd className="truncate  text-[11px] text-[var(--text)]">
                   {prepared.data.prepared_toc_sha256}
                 </dd>
               </div>
               <div className="sm:col-span-2">
                 <dt className="text-[var(--muted-foreground)]">Path</dt>
-                <dd className="font-mono text-[11px] text-[var(--text)]">{prepared.data.prepared_toc_path}</dd>
+                <dd className="text-[11px] text-[var(--text)]">{prepared.data.prepared_toc_path}</dd>
               </div>
             </dl>
           )}
@@ -635,7 +646,7 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-[var(--muted-foreground)]">Accepted</span>
-                <span className="font-mono text-[var(--text)]">{String(acc.is_accepted)}</span>
+                <span className="text-[var(--text)]">{String(acc.is_accepted)}</span>
               </div>
               {acc.is_stale && (
                 <p className="rounded bg-[var(--warn)]/10 px-2 py-1 text-[11px] text-[var(--warn)]">
@@ -777,7 +788,7 @@ export function WorkspaceClaimsPilot({ subject = null, apiBase = '' }) {
               )}
               <ul className="max-h-64 space-y-1.5 overflow-y-auto">
                 {items.map((item, idx) => (
-                  <li key={item.id || idx} className="rounded border border-[var(--border)] bg-[var(--muted-bg)] p-2 font-mono text-[10px] text-[var(--muted-foreground)]">
+                  <li key={item.id || idx} className="rounded border border-[var(--border)] bg-[var(--muted-bg)] p-2  text-[10px] text-[var(--muted-foreground)]">
                     {typeof item === 'string' ? item : JSON.stringify(item)}
                   </li>
                 ))}
@@ -840,7 +851,7 @@ export function WorkspaceEditorialVisual({
           <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
             Chapters ({filteredChapters.length})
           </h3>
-          <span className="font-mono text-[10px] text-[var(--muted-foreground)]">J / K Nav</span>
+          <span className="text-[10px] text-[var(--muted-foreground)]">J / K Nav</span>
         </div>
 
         <input
@@ -925,7 +936,7 @@ export function WorkspaceEditorialVisual({
             </button>
           </div>
           <div className="flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
-            {lastTriageAction && <span className="font-mono">{lastTriageAction}</span>}
+            {lastTriageAction && <span className="">{lastTriageAction}</span>}
             <a
               className="btn text-[11px]"
               href={`#/legacy/step3${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`}
@@ -939,7 +950,7 @@ export function WorkspaceEditorialVisual({
           <>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-bold text-[var(--text)]">{activeName}</span>
-              <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
+              <span className="text-[11px] text-[var(--muted-foreground)]">
                 updated {activeChapter.updated_at} | {activeChapter.freshness_badge}
               </span>
             </div>
@@ -1114,7 +1125,7 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
         {seedExport.error && <div className="mt-2"><ErrorBanner message={seedExport.error} /></div>}
         {seedExport.json && (
           <div className="mt-3 rounded-lg p-2" style={{ backgroundColor: 'var(--text)' }}>
-            <pre className="max-h-40 overflow-auto font-mono text-[11px] text-[var(--on-primary)]">
+            <pre className="max-h-40 overflow-auto  text-[11px] text-[var(--on-primary)]">
               {seedExport.json}
             </pre>
           </div>
@@ -1131,23 +1142,23 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
               <dl className="grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
                 <div>
                   <dt className="text-[var(--muted-foreground)]">Chapters</dt>
-                  <dd className="font-mono text-[var(--text)]">{book.data.chapter_count}</dd>
+                  <dd className="text-[var(--text)]">{book.data.chapter_count}</dd>
                 </div>
                 <div>
                   <dt className="text-[var(--muted-foreground)]">Book HTML</dt>
-                  <dd className="font-mono text-[var(--text)]">
+                  <dd className="text-[var(--text)]">
                     {book.data.book?.exists ? `${formatBytes(book.data.book.bytes)} | dashes ok: ${String(book.data.book.dashes_ok)}` : 'missing'}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[var(--muted-foreground)]">PDF</dt>
-                  <dd className="font-mono text-[var(--text)]">
+                  <dd className="text-[var(--text)]">
                     {book.data.pdf?.exists ? formatBytes(book.data.pdf.bytes) : 'missing'}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[var(--muted-foreground)]">PDF engine</dt>
-                  <dd className="font-mono text-[var(--text)]">
+                  <dd className="text-[var(--text)]">
                     {book.data.pdf?.engine_available ? 'available' : 'unavailable'}
                   </dd>
                 </div>
@@ -1184,7 +1195,7 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
               {chapterSignoffs.map((ch) => (
                 <li key={ch.chapter_id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--border)] px-2.5 py-1.5">
                   <div className="min-w-0">
-                    <div className="truncate font-mono text-[11px] text-[var(--text)]">{ch.chapter_id}</div>
+                    <div className="truncate  text-[11px] text-[var(--text)]">{ch.chapter_id}</div>
                     <div className="text-[10px] text-[var(--muted-foreground)]">
                       {ch.status} | {ch.signed_by || 'unsigned'} | {String(ch.chapter_sha256 || '').slice(0, 16)}
                     </div>
@@ -1251,7 +1262,7 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
                 value={errata.chapter_id}
                 onChange={(e) => setErrata((prev) => ({ ...prev, chapter_id: e.target.value }))}
                 placeholder="chapter_id"
-                className="field font-mono text-xs"
+                className="field  text-xs"
               />
               <input
                 type="text"
@@ -1259,7 +1270,7 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
                 value={errata.block_id}
                 onChange={(e) => setErrata((prev) => ({ ...prev, block_id: e.target.value }))}
                 placeholder="block_id"
-                className="field font-mono text-xs"
+                className="field  text-xs"
               />
               <textarea
                 rows={2}
@@ -1282,7 +1293,7 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
               </button>
               {errata.error && <ErrorBanner message={errata.error} />}
               {errata.result && (
-                <pre className="max-h-32 overflow-auto rounded bg-[var(--text)] p-2 font-mono text-[10px] text-[var(--on-primary)]">
+                <pre className="max-h-32 overflow-auto rounded bg-[var(--text)] p-2  text-[10px] text-[var(--on-primary)]">
                   {JSON.stringify(errata.result, null, 2)}
                 </pre>
               )}

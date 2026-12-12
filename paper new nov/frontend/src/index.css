@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,67 +6,70 @@
 
 :root,
 [data-theme="light"] {
-  --bg: #F8FAFC;
-  --surface: #FFFFFF;
-  --surface-2: #F1F5F9;
-  --border: #DBEAFE;
-  --text: #1E3A8A;
-  --muted: #475569;
-  --accent: #D97706;
-  --accent-2: #F59E0B;
-  --success: #15803D;
-  --warn: #B45309;
-  --danger: #DC2626;
-  --primary: #1E40AF;
-  --on-primary: #FFFFFF;
-  --secondary: #3B82F6;
-  --on-secondary: #000000;
-  --card: #FFFFFF;
-  --card-foreground: #1E3A8A;
-  --muted-bg: #E9EEF6;
-  --muted-foreground: #475569;
-  --ring: #1E40AF;
+  --bg: #F7F5F0;
+  --surface: #FCFBF8;
+  --surface-2: #F1EDE5;
+  --border: #E3DDD1;
+  --text: #22211D;
+  --muted: #6B675E;
+  --accent: #A4563C;
+  --accent-2: #C2654A;
+  --success: #3D6B5E;
+  --warn: #A8741F;
+  --danger: #B84A4A;
+  --primary: #3D6B5E;
+  --on-primary: #FDFBF7;
+  --secondary: #C2654A;
+  --on-secondary: #FDFBF7;
+  --card: #FCFBF8;
+  --card-foreground: #22211D;
+  --muted-bg: #EFEAE0;
+  --muted-foreground: #6B675E;
+  --ring: #3D6B5E;
+  --serif: Georgia, 'Times New Roman', 'Source Serif 4', serif;
+  --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 [data-theme="dark"] {
-  --bg: #0F172A;
-  --surface: #1E293B;
-  --surface-2: #334155;
-  --border: #1E40AF;
-  --text: #F8FAFC;
-  --muted: #94A3B8;
-  --accent: #F59E0B;
-  --accent-2: #FBBF24;
-  --success: #22C55E;
-  --warn: #F59E0B;
-  --danger: #EF4444;
-  --primary: #3B82F6;
-  --on-primary: #000000;
-  --secondary: #1E40AF;
-  --on-secondary: #FFFFFF;
-  --card: #1E293B;
-  --card-foreground: #F8FAFC;
-  --muted-bg: #1A1E2F;
-  --muted-foreground: #94A3B8;
-  --ring: #3B82F6;
+  --bg: #171614;
+  --surface: #1E1D1A;
+  --surface-2: #262420;
+  --border: #33302B;
+  --text: #EDEAE2;
+  --muted: #A19C91;
+  --accent: #D47A5E;
+  --accent-2: #E0906F;
+  --success: #7FA695;
+  --warn: #D9A552;
+  --danger: #D97B6C;
+  --primary: #7FA695;
+  --on-primary: #14120F;
+  --secondary: #D47A5E;
+  --on-secondary: #14120F;
+  --card: #1E1D1A;
+  --card-foreground: #EDEAE2;
+  --muted-bg: #211F1B;
+  --muted-foreground: #A19C91;
+  --ring: #7FA695;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Fira Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: var(--sans);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
 .font-mono {
-  font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--sans);
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--serif);
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.3;
 }
@@ -128,7 +131,7 @@ a:focus-visible,
 }
 
 .eyebrow {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--sans);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -167,7 +170,7 @@ a:focus-visible,
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
-  font-family: 'Fira Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -271,7 +274,7 @@ a:focus-visible,
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: var(--space-2) var(--space-3);
-  font-family: 'Fira Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 13px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -294,7 +297,7 @@ a:focus-visible,
   gap: var(--space-1);
   padding: 2px 8px;
   border-radius: 999px;
-  font-family: 'Fira Code', monospace;
+  font-family: var(--sans);
   font-size: 10px;
   font-weight: 600;
   border: 1px solid var(--border);
@@ -539,7 +542,7 @@ a:focus-visible,
 }
 
 .svg-story {
-  font-family: 'Fira Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 12px;
   line-height: 1.5;
   color: var(--muted-foreground);
@@ -566,7 +569,7 @@ a:focus-visible,
 }
 
 .table-wrapper th {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--sans);
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
@@ -614,7 +617,7 @@ a:focus-visible,
   border-radius: 6px;
   background: var(--text);
   color: var(--bg);
-  font-family: 'Fira Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
@@ -662,7 +665,7 @@ a:focus-visible,
 }
 
 .kpi-card__label {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--sans);
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
@@ -671,7 +674,7 @@ a:focus-visible,
 }
 
 .kpi-card__value {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--sans);
   font-size: 28px;
   font-weight: 700;
   color: var(--text);
@@ -680,7 +683,7 @@ a:focus-visible,
 }
 
 .kpi-card__trend {
-  font-family: 'Fira Sans', sans-serif;
+  font-family: var(--sans);
   font-size: 11px;
   margin-top: var(--space-1);
   display: inline-flex;
@@ -805,4 +808,161 @@ a:focus-visible,
   .drawer-panel {
     animation: none !important;
   }
+}
+/* ------------------------------------------------------------------
+ * Spec 15: hover-expand navigation rail, living book spines, health.
+ * Only transform/opacity animate; colors are matte tokens.
+ * ------------------------------------------------------------------ */
+.nav-rail {
+  width: 68px;
+  flex: 0 0 68px;
+  align-self: stretch;
+  position: relative;
+  z-index: 20;
+}
+.nav-rail__panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 68px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--sidebar-bg, var(--surface));
+  border-right: 1px solid var(--border);
+  transition: width 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-rail__panel[data-expanded='true'] {
+  width: 232px;
+  box-shadow: 0 12px 32px rgba(20, 18, 14, 0.16);
+}
+.nav-rail__brand,
+.nav-rail__item,
+.nav-rail__book {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 38px;
+  padding: 0 0.6rem;
+  border-radius: var(--radius, 10px);
+  color: var(--text);
+  white-space: nowrap;
+}
+.nav-rail__brand {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.nav-rail__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.nav-rail__items,
+.nav-rail__books,
+.nav-rail__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-rail__footer {
+  margin-top: auto;
+}
+.nav-rail__item,
+.nav-rail__book {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 550;
+  cursor: pointer;
+  text-align: left;
+  transition: background 140ms ease, color 140ms ease;
+}
+.nav-rail__item:hover,
+.nav-rail__book:hover {
+  background: var(--muted-bg);
+}
+.nav-rail__item--active,
+.nav-rail__book--active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.nav-rail__item svg,
+.nav-rail__book svg {
+  flex: 0 0 18px;
+}
+.nav-rail__label {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.nav-rail__panel[data-expanded='true'] .nav-rail__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+.nav-rail__dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 999px;
+  margin: 0 4px;
+  background: var(--success);
+}
+.nav-rail__dot[data-health='error'] { background: var(--danger); }
+.nav-rail__dot[data-health='owner'] { background: var(--warn); }
+.nav-rail__dot[data-health='running'] { background: var(--accent-2, #3E7D74); }
+
+/* Living book spine: the fill height is progress_pct; the color and the
+ * motion come from health_state. */
+.book-spine-card {
+  position: relative;
+  padding-left: 1.15rem;
+}
+.book-spine {
+  position: absolute;
+  inset: 10px auto 10px 5px;
+  width: 6px;
+  border-radius: 999px;
+  background: var(--muted-bg);
+  overflow: hidden;
+  display: block;
+}
+.book-spine__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--success);
+  transition: height 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.book-spine-card[data-health='error'] .book-spine__fill { background: var(--danger); }
+.book-spine-card[data-health='owner'] .book-spine__fill { background: var(--warn); }
+.book-spine-card[data-health='running'] .book-spine__fill {
+  background: var(--accent-2, #3E7D74);
+  animation: spine-breathe 1.8s ease-in-out infinite;
+}
+.book-health-badge[data-health='error'] { background: var(--danger); color: #fff; }
+.book-health-badge[data-health='owner'] { background: var(--warn); color: #fff; }
+.book-health-badge[data-health='running'] { background: var(--accent-2, #3E7D74); color: #fff; }
+.book-health-badge[data-health='healthy'] { background: var(--success); color: #fff; }
+
+@keyframes spine-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-spine-card[data-health='running'] .book-spine__fill { animation: none; }
+  .nav-rail__panel, .nav-rail__label, .book-spine__fill { transition: none; }
 }

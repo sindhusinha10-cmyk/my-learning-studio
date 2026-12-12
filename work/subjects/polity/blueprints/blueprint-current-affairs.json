@@ -1,0 +1,153 @@
+# Polity Blueprint: Current Affairs
+# Generated 2026-12-12
+
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "current-affairs",
+  "subject": "polity",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "Current affairs data bindings and topic mappings for polity subject matter",
+  "version": "1.0",
+  "ensembles": {
+    "2024": {
+      "id": "ca-2024",
+      "name": "Current Affairs 2024",
+      "version_date": "2024-12-01",
+      "subjects": ["polity"],
+      "primary_focus": "amendments, supreme court judgments, significant policy changes"
+    },
+    "2025_Q1": {
+      "id": "ca-2025-q1",
+      "name": "Current Affairs 2025 Q1",
+      "version_date": "2025-03-31",
+      "subjects": ["polity"],
+      "primary_focus": "budget, legislative updates, judicial appointments"
+    },
+    "2025_Q2": {
+      "id": "ca-2025-q2",
+      "name": "Current Affairs 2025 Q2",
+      "version_date": "2025-06-30",
+      "subjects": ["polity"],
+      "primary_focus": "monsoon session, delimitation, Upadhya commission"
+    }
+  },
+  "data_bindings": {
+    "sources": [
+      {
+        "id": "ca-source-01",
+        "name": "PIB Press Releases",
+        "type": "government",
+        "source_url": "https://pib.gov.in/PressReleasesDetail.aspx?PRID=XXXX",
+        "updated_date": "2025-06-15",
+        "coverage": "weekly updates on government announcements",
+        "topics": [
+          "laws",
+          "bills",
+          "international agreements",
+          "cabinet decisions"
+        ]
+      },
+      {
+        "id": "ca-source-02",
+        "name": "SC Judgments Database",
+        "type": "judicial",
+        "source_url": "https://www.ecourts.gov.in/",
+        "updated_date": "2025-06-15",
+        "coverage": "significant constitutional and corporate law judgments",
+        "topics": [
+          "fundamental rights",
+          "elections",
+          "administrative law",
+          "environmental law"
+        ]
+      },
+      {
+        "id": "ca-source-03",
+        "name": "Rajya Sabha Proceedings",
+        "type": "legislative",
+        "source_url": "https://rajyasabha.nic.in/",
+        "updated_date": "2025-06-15",
+        "coverage": "debates, questions, and important bills",
+        "topics": [
+          "bills passed",
+          "amendments",
+          "committee reports",
+          "nominees"
+        ]
+      },
+      {
+        "id": "ca-source-04",
+        "name": "Press Trust of India Polity",
+        "type": "news",
+        "source_url": "https://www.ptinews.com/",
+        "updated_date": "2025-06-15",
+        "coverage": "daily polity news from verified sources",
+        "topics": [
+          "parliament debates",
+          "state politics",
+          "international diplomacy",
+          "policy announcements"
+        ]
+      }
+    ],
+    "topic_mappings": {
+      "61a5f7c9e8e1": {
+        "source_id": "ca-source-01",
+        "update_frequency": "immediate",
+        "topic_area": "constitution-amendments",
+        "keywords": ["article 356", "article 368", "amendment process", "NCT of Delhi", "Special Provisions"]
+      },
+      "61a5f7c9e9f2": {
+        "source_id": "ca-source-02",
+        "update_frequency": "weekly",
+        "topic_area": "supreme-court-judgments",
+        "keywords": ["azoist", "landmark", "constitution bench", "public-interest litigation"]
+      },
+      "61a5f7c9dead": {
+        "source_id": "ca-source-03",
+        "update_frequency": "daily",
+        "topic_area": "parliamentary-affairs",
+        "keywords": ["winter session", "monsoon session", "budget session", "presidential summons"]
+      },
+      "61a5f7c9xyz1": {
+        "source_id": "ca-source-04",
+        "update_frequency": "immediate",
+        "topic_area": "government-policy",
+        "keywords": ["cabinet reshuffle", "new ministry", "policy announcement", "scheme launch"]
+      }
+    }
+  },
+  "predicates": {
+    "freshness_window_days": 365,
+    "jurisdiction_filter": ["India"],
+    "age_limit_notification_days": 480,
+    "exclude_corporate_only": true,
+    "legal_verification_required": true
+  },
+  "prerequisites": {
+    "polity_syllabus_id": "sub-j-01",
+    "minimum_coverage_percent": 90
+  },
+  "trigger_events": [
+    {
+      "event_name": "amendment_tabled",
+      "action": "create_vertex",
+      "scope": ["polity"]
+    },
+    {
+      "event_name": "judgment_delivered",
+      "action": "create_vertex",
+      "scope": ["polity"]
+    },
+    {
+      "event_name": "budget_announced",
+      "action": "create_vertex",
+      "scope": ["polity", "economy"]
+    }
+  ],
+  "metadata": {
+    "author": "Factory System",
+    "creation_tool": "blueprint-craft.md",
+    "creation_prerequisite": "south-carolina-blueprint-02.md"
+  }
+}
