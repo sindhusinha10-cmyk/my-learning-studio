@@ -550,38 +550,80 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
                     break
             return int(digits) if digits else None
 
+        heading_re = re.compile(r'^##\s+PDF sheet\s+(\d+)\b')
+        excerpt_cap = 240
+
+        def _sheet_positions(lines):
+            """Map sheet number -> first heading index and first marker index (0-based)."""
+            headings: Dict[int, int] = {}
+            markers: Dict[int, int] = {}
+            for idx, line in enumerate(lines):
+                stripped = line.strip()
+                match = heading_re.match(stripped)
+                if match:
+                    headings.setdefault(int(match.group(1)), idx)
+                sheet = _sheet_of(stripped)
+                if sheet is not None:
+                    markers.setdefault(sheet, idx)
+            return headings, markers
+
         def _passage_lineage(row):
             """Line range, source headings and excerpt for one TOC row in book.md.
 
-            The range starts after the row's own `<!-- source:... sheet:N -->`
-            marker and runs to the next sheet marker (inclusive), or EOF.
+            line_range spans from the `## PDF sheet sheet_start` heading through
+            the line before `## PDF sheet sheet_end + 1` (or EOF), following the
+            Step 0 markdown contract. The `<!-- source:... sheet:N -->` anchors
+            are only a fallback when a heading is absent.
             """
             book_id = str(row.get('book_id') or '')
             lines = _lines_for(book_id)
-            sheet_start = row.get('sheet_start')
-            start_idx = None
-            for idx, line in enumerate(lines):
-                if _sheet_of(line) == sheet_start:
-                    start_idx = idx
-                    break
-            if start_idx is None:
-                return {'line_range': None, 'source_headings': [], 'evidence_excerpt': ''}
-            start = start_idx + 2  # first line after the marker, 1-based
-            end = len(lines)
-            for idx in range(start_idx + 1, len(lines)):
-                if _sheet_of(lines[idx]) is not None:
-                    end = idx + 1  # 1-based line number of the next marker
-                    break
-            span = lines[start - 1:end]
-            headings = [l.strip() for l in span if l.strip().startswith('#')]
-            excerpt_lines = [
+            if not book_md_rel.get(book_id) or not lines:
+                # No recorded markdown: keep the node identifiable, never invent
+                # a line range. section_path stands in for headings.
+                return {
+                    'line_range': None,
+                    'source_headings': [str(p) for p in (row.get('section_path') or []) if p],
+                    'evidence_excerpt': '',
+                    'missing_book': True,
+                }
+            try:
+                first_sheet = int(row.get('sheet_start'))
+                last_sheet = int(row.get('sheet_end') if row.get('sheet_end') is not None else first_sheet)
+            except (TypeError, ValueError):
+                return {'line_range': None, 'source_headings': [], 'evidence_excerpt': '', 'missing_book': False}
+
+            headings, markers = _sheet_positions(lines)
+            if first_sheet in headings:
+                start_idx = headings[first_sheet]
+            elif first_sheet in markers:
+                start_idx = min(markers[first_sheet] + 1, len(lines) - 1)
+            else:
+                return {'line_range': None, 'source_headings': [], 'evidence_excerpt': '', 'missing_book': False}
+
+            # Exclusive end: the next sheet's heading when known, else its marker
+            # (kept inclusive), else EOF.
+            later_headings = [idx for sheet, idx in headings.items() if sheet > last_sheet]
+            if later_headings:
+                end_idx = min(later_headings)
+            else:
+                later_markers = [idx for sheet, idx in markers.items() if sheet > last_sheet]
+                end_idx = min(later_markers) + 1 if later_markers else len(lines)
+            end_idx = max(end_idx, start_idx + 1)
+
+            span = lines[start_idx:end_idx]
+            headings_in_span = [l.strip() for l in span if l.strip().startswith('#')]
+            body = [
                 l.strip() for l in span
                 if l.strip() and not l.strip().startswith('#') and not l.strip().startswith('<!--')
             ]
+            excerpt = ' '.join(body)
+            if len(excerpt) > excerpt_cap:
+                excerpt = excerpt[:excerpt_cap - 3].rstrip() + '...'
             return {
-                'line_range': [start, end],
-                'source_headings': headings,
-                'evidence_excerpt': '\n'.join(excerpt_lines),
+                'line_range': [start_idx + 1, end_idx],
+                'source_headings': headings_in_span,
+                'evidence_excerpt': excerpt,
+                'missing_book': False,
             }
 
         def _unit_ids_for(node_id: str) -> List[str]:
@@ -652,10 +694,17 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
             )
 
         notes: List[str] = []
+        if not toc:
+            notes.append('toc.json missing: no TOC nodes or book sources available')
         if not coverage:
             notes.append('coverage.json missing: coverage figures read n/a')
         if not ca_blueprint:
             notes.append('ca_tagging unavailable: no blueprint-ca-tagging.json for this subject')
+        if testing:
+            notes.append(
+                'step1 testing: ' + ('ok' if testing.get('ok') else 'not ok')
+                + f" ({len(testing.get('tests') or [])} tests recorded)"
+            )
 
         units = [
             {
@@ -679,9 +728,13 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         ]
 
         toc_nodes = []
+        books_without_md = set()
         for row in toc_rows:
             node_id = str(row.get('id') or '')
             lineage = _passage_lineage(row)
+            book_id = str(row.get('book_id') or '')
+            if lineage.get('missing_book') and book_id:
+                books_without_md.add(book_id)
             unit_ids = _unit_ids_for(node_id)
             ca_flags = [ca_by_unit[u].get('ca_applicable') for u in unit_ids if u in ca_by_unit]
             toc_nodes.append({
@@ -689,7 +742,7 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
                 'title': row.get('title'),
                 'level': row.get('level'),
                 'book_id': row.get('book_id'),
-                'book_title': book_titles.get(str(row.get('book_id') or ''), ''),
+                'book_title': book_titles.get(book_id, ''),
                 'sheet_start': row.get('sheet_start'),
                 'sheet_end': row.get('sheet_end'),
                 'section_path': row.get('section_path') or [],
@@ -701,8 +754,25 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
                 'ca_applicable': (any(ca_flags) if ca_flags else _ca_flag(unit_ids[0]) if unit_ids else None),
             })
 
+        for book_id in sorted(books_without_md):
+            notes.append(
+                f"book {book_id}: no md_rel recorded in toc.json books; "
+                'line_range is null (headings only)'
+            )
+
+        # Cap the node list but never drop a node a coverage unit matched.
+        max_nodes = 400
+        if len(toc_nodes) > max_nodes:
+            matched = [n for n in toc_nodes if n['unit_ids']]
+            rest = [n for n in toc_nodes if not n['unit_ids']]
+            toc_nodes = (matched + rest)[:max_nodes]
+            notes.append(
+                f'toc_nodes truncated to {max_nodes} of {len(matched) + len(rest)} '
+                '(matched nodes kept first)'
+            )
+
         return {
-            'ok': True,
+            'ok': bool(toc) and bool(coverage),
             'subject': clean_slug,
             'schema_version': 'step1.evidence.v1',
             'generated_at': toc.get('generated_at') or skeleton.get('generated_at') or '',

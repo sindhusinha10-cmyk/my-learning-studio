@@ -671,6 +671,21 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
   const nodes = Array.isArray(state.data?.nodes) ? state.data.nodes : [];
   const topNodes = nodes.filter((n) => n.level === 1);
   const acc = acceptance.data || null;
+  // Evidence tree keyed by node id: the same skeleton ids the state uses, so a
+  // node can show its real child count, source books and unit count instead of
+  // a bare "0 children".
+  const evidenceById = useMemo(() => {
+    const out = {};
+    const walk = (list) => {
+      for (const n of Array.isArray(list) ? list : []) {
+        if (!n || typeof n !== 'object') continue;
+        out[String(n.id)] = n;
+        walk(n.children);
+      }
+    };
+    walk(evidence.data?.tree);
+    return out;
+  }, [evidence.data]);
 
   async function acceptToc() {
     if (!subject || !signer.trim()) return;
@@ -712,16 +727,40 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
               <ul className="mt-3 max-h-80 space-y-1 overflow-y-auto text-xs">
                 {topNodes.map((n) => {
                   const children = nodes.filter((c) => c.parent_id === n.id);
+                  const ev = evidenceById[String(n.id)] || {};
+                  const childCount = Number.isFinite(Number(ev.child_count))
+                    ? Number(ev.child_count)
+                    : children.length;
+                  const passages = Array.isArray(ev.passages) ? ev.passages : [];
+                  const unitCount = Array.isArray(ev.coverage_units) ? ev.coverage_units.length : 0;
                   return (
                     <li key={n.id} className="rounded border border-[var(--border)] px-2.5 py-1.5">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-semibold text-[var(--text)]">{n.title}</span>
-                        {children.length > 0 && (
-                          <span className="text-[10px] text-[var(--muted-foreground)]">
-                            {children.length} children
-                          </span>
-                        )}
+                        <span className="flex flex-wrap items-center gap-1">
+                          {childCount > 0 && (
+                            <span className="text-[10px] text-[var(--muted-foreground)]">
+                              {childCount} children
+                            </span>
+                          )}
+                          {passages.length > 0 && (
+                            <span className="badge text-[9px]" title={passages.map((p) => p.book_title || p.book_id).join(', ')}>
+                              {passages.length} source{passages.length === 1 ? '' : 's'}
+                            </span>
+                          )}
+                          {unitCount > 0 && <span className="badge text-[9px]">{unitCount} units</span>}
+                          {ev.ca_applicable === true && <span className="badge badge-accent text-[9px]">CA</span>}
+                        </span>
                       </div>
+                      {passages.length > 0 && (
+                        <p className="mt-0.5 text-[10px] text-[var(--muted-foreground)]">
+                          {passages
+                            .slice(0, 3)
+                            .map((p) => `${p.book_title || p.book_id}${p.sheet_start != null ? ` (sheet ${p.sheet_start}${p.sheet_end != null && p.sheet_end !== p.sheet_start ? `-${p.sheet_end}` : ''})` : ''}`)
+                            .join(' | ')}
+                          {passages.length > 3 ? ` | +${passages.length - 3} more` : ''}
+                        </p>
+                      )}
                     </li>
                   );
                 })}
