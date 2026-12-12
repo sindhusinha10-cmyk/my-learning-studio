@@ -30,7 +30,25 @@ def by_unit(result):
     return {row['unit_id']: row for row in result['rows']}
 
 
-def test_two_shared_tokens_with_evidence_cover_a_unit():
+@pytest.fixture
+def polity_syllabus_meta(monkeypatch):
+    """State the syllabus metadata this record reports, and put the module back.
+
+    `map_units` reads a module-level `last_syllabus_meta` that only
+    `collect_units` ever fills in. A test that calls `map_units` directly
+    therefore reports whatever the previous caller happened to leave behind,
+    which is why this test failed when it ran alone and could leak its own
+    state into the tests after it. The fixture names the metadata explicitly,
+    taken from the real polity tree rather than from ambient module state, and
+    monkeypatch restores the module to the value it held before the test.
+    """
+    import syllabus
+    meta = coverage.syllabus_meta(syllabus.load_syllabus('polity'))
+    monkeypatch.setattr(coverage, 'last_syllabus_meta', meta)
+    return meta
+
+
+def test_two_shared_tokens_with_evidence_cover_a_unit(polity_syllabus_meta):
     units = [unit('t-1-s1', 'Fundamental Rights', 'Right to Equality')]
     rows = [toc_row('r-1', 'Fundamental Rights and Remedies', start=12, end=30)]
     result = coverage.map_units(units, rows, subject='polity',

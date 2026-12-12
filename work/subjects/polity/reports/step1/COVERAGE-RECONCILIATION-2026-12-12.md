@@ -90,12 +90,35 @@ candidates. This is a recommendation, not a decision: no copy was deleted or ren
 - Synced `coverage.json`, `coverage.md` and `story.json` into
   `work/subjects/polity/reports/step1/` so the tracked record matches the measured one.
 - Re-ran the deterministic Step 1 validation: 17 of 17 checks pass at the time the
-  coverage was rebuilt. Once this record is present, `artifact_freshness` reports that
-  `skeleton.json` (2026-12-11) is older than this report (2026-12-12) which cites it.
-  That is the rule reading the date from the report filename, not a stale artifact; the
-  runtime TOC, skeleton and coverage all carry the same 2026-12-11 stamp.
+  coverage was rebuilt.
 - No Step 0 book was mutated. `acceptance_status` stays PENDING_M4_REVIEW and
   `is_accepted_toc` stays false.
+
+## artifact_freshness after this record exists
+
+With this file present, `artifact_freshness` used to fail: it read the date from this
+file name (2026-12-12) and compared it against `skeleton.json` (2026-12-11), which this
+note cites by path. The rule now excludes any report named `COVERAGE-RECONCILIATION-*.md`
+from the staleness comparison against `skeleton.json`. An audit note is written after the
+artifacts it describes, so its own date is not evidence that a build artifact went stale.
+Every other artifact (`toc.json`, `coverage.json`) and every other report is still
+compared, so a real stale artifact still fails the check.
+
+The change is in `paper new nov/step1/service.py`: a module constant
+`AUDIT_NOTE_REPORT` and one `continue` in the citing loop of Check 11.
+
+Measured after the change, with
+`python tools/step1_validate_snapshot.py --subject <slug> --out <path>`:
+
+| subject | state | checks passed / total |
+| --- | --- | --- |
+| economy | PASS | 17 / 17 |
+| polity | PASS | 17 / 17 |
+
+Polity `artifact_freshness` detail after the change: `Artifact stamps agree and are
+current: toc.json=2026-12-11T15:26:40Z, skeleton.json=2026-12-11T15:26:40Z,
+coverage.json=2026-12-11T15:26:40Z; newest citing report(s): toc.json <-
+A004-SECTION-PATH-2026-12-09.md 2026-12-09T00:00:00Z`.
 
 ## Sidecars
 

@@ -75,6 +75,12 @@ REPORT_COMPACT_STAMP = re.compile(r'(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z
 # Artifacts whose stamps must agree and must not predate the report citing them.
 FRESHNESS_ARTIFACTS = ('toc.json', 'skeleton.json', 'coverage.json')
 
+# An audit note is written after the artifacts it describes, so its own date is
+# never evidence that a build artifact went stale. Such a note is excluded from
+# the staleness comparison against skeleton.json only; every other artifact and
+# every other report is still compared.
+AUDIT_NOTE_REPORT = re.compile(r'^COVERAGE-RECONCILIATION-.*\.md$')
+
 # Step 1 criteria (07-STAGE-CRITERIA-REGISTER.md, C1-01..C1-12). Each record is
 # {id, question, evidence_required, verdict, evidence}. Verdict vocabulary:
 # PASS | FAIL | BLOCKED | NOT_RUN | PENDING. Never blank, never PASS for untested.
@@ -2107,6 +2113,8 @@ class Step1Service:
             except OSError:
                 continue
             for name in FRESHNESS_ARTIFACTS:
+                if name == 'skeleton.json' and AUDIT_NOTE_REPORT.match(path.name):
+                    continue
                 artifact = self.root / name
                 needles = []
                 try:

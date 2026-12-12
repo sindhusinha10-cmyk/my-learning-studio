@@ -96,19 +96,26 @@ def tag_subject(subject):
                           title=str(unit.get('title') or ''),
                           ca_applicable=applicable, reason=reason))
     applicable_count = sum(1 for unit in units if unit['ca_applicable'])
+    target = REPO / 'work' / 'subjects' / subject / 'blueprints' / 'blueprint-ca-tagging.json'
     record = dict(
         schema='step1.ca_tagging.v1',
         subject=subject,
         syllabus=str(syllabus.relative_to(REPO)).replace('\\', '/'),
         syllabus_status=str(tree.get('status') or ''),
-        generated_at=_now(),
+        generated_at='',
         rule=('false when a unit is pinned to a fixed text, a procedure or a past event; '
               'true when it names a live or period-dependent topic; true by default'),
         totals=dict(units=len(units), ca_applicable=applicable_count,
                     static_only=len(units) - applicable_count),
         units=units,
     )
-    target = REPO / 'work' / 'subjects' / subject / 'blueprints' / 'blueprint-ca-tagging.json'
+    # A rerun that reproduces every tag must also reproduce the stamp, so the
+    # file stays byte-identical and a rerun leaves no diff to review.
+    previous = _read_previous(target)
+    carried = ''
+    if previous is not None and _without_stamp(previous) == _without_stamp(record):
+        carried = str(previous.get('generated_at') or '')
+    record['generated_at'] = carried or _now()
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     return target, record['totals']
@@ -117,6 +124,20 @@ def tag_subject(subject):
 def _now():
     import datetime
     return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def _read_previous(target):
+    """The record already on disk, or None when there is none to compare with."""
+    try:
+        previous = json.loads(Path(target).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    return previous if isinstance(previous, dict) else None
+
+
+def _without_stamp(record):
+    """Everything a rerun must reproduce to count as unchanged."""
+    return {key: value for key, value in record.items() if key != 'generated_at'}
 
 
 def main(argv=None):

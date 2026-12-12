@@ -311,7 +311,7 @@ export function WorkspaceHome({
             // Living spine: backend progress_pct drives the height and health_state
             // drives the color and motion. Falls back to the local gate math.
             const healthState = book.healthState || 'healthy';
-            const spinePct = Math.max(4, Math.min(100, Number(book.progressPct || progress.percent || 0)));
+            const spinePct = Math.max(22, Math.min(100, Number(book.progressPct || progress.percent || 0)));
             return (
               <article
                 key={book.slug}
@@ -365,8 +365,7 @@ export function WorkspaceHome({
                   )}
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between text-[10px] text-[var(--muted-foreground)]">
-                  <span>{progress.stage}</span>
+                <div className="mt-2.5 flex items-center justify-end text-[10px] text-[var(--muted-foreground)]">
                   <span>{progress.tocAccepted ? 'TOC accepted' : 'Awaiting Owner'}</span>
                 </div>
               </article>

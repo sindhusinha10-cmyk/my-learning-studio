@@ -1091,3 +1091,14 @@ code,
 }
 
 .nav-rail__panel[data-expanded='false'] .nav-rail__book--active .nav-rail__dot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
+
+/* Living spine: gentle vertical drift driven by the health state color. */
+@keyframes spine-drift {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-3px); opacity: 0.82; }
+}
+.book-spine-card[data-health='error'] .book-spine__fill,
+.book-spine-card[data-health='owner'] .book-spine__fill,
+.book-spine-card[data-health='running'] .book-spine__fill {
+  animation: spine-drift 2.4s ease-in-out infinite;
+}
