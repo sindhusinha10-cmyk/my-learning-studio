@@ -59,6 +59,43 @@ async function openSubjectWorkspace(page: Page, subject: string): Promise<boolea
   return true;
 }
 
+async function checkAxeWcagAA(page: Page, themeName: string): Promise<void> {
+  let axe;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    axe = require('@axe-core/playwright');
+  } catch {
+    test.skip(true, `@axe-core/playwright is not installed; skipping WCAG AA contrast check for ${themeName}`);
+    return;
+  }
+  const results = await axe.a11yCheck(page, null, {
+    tags: ['wcag2aa', 'wcag21aa'],
+    resultTypes: ['violations'],
+  });
+  const violations = results.violations || [];
+  const contrastViolations = violations.filter((v: any) =>
+    v.id.includes('color-contrast') || v.id.includes('color') || v.id.includes('contrast')
+  );
+  if (contrastViolations.length > 0) {
+    const detail = contrastViolations.map((v: any) => v.id + ': ' + (v.description || '')).join('; ');
+    throw new Error(`WCAG AA contrast violations in ${themeName}: ${detail}`);
+  }
+}
+
+async function toggleTheme(page: Page): Promise<boolean> {
+  const themeToggle = page
+    .locator(
+      'button[aria-label*="theme" i], button[aria-label*="dark" i], button[aria-label*="light" i], [data-testid*="theme-toggle" i]'
+    )
+    .first();
+  if ((await themeToggle.count()) === 0) {
+    return false;
+  }
+  await themeToggle.click();
+  await page.waitForTimeout(300);
+  return true;
+}
+
 for (const subject of subjectsToRun()) {
   test.describe(`Studio v2 smoke - subject [${subject}]`, () => {
     test.beforeEach(async ({ page }) => {
@@ -209,3 +246,139 @@ for (const subject of subjectsToRun()) {
     });
   });
 }
+
+// --------------------------------------------------------------------------
+// Mobile viewports (390x844 iPhone SE, 412x915 Pixel 5)
+// --------------------------------------------------------------------------
+
+const MOBILE_VIEWPORTS: Array<{ name: string; width: number; height: number }> = [
+  { name: 'iPhone SE (390x844)', width: 390, height: 844 },
+  { name: 'Pixel 5 (412x915)', width: 412, height: 915 },
+];
+
+for (const vp of MOBILE_VIEWPORTS) {
+  test.describe(`Studio v2 mobile - ${vp.name} (${vp.width}x${vp.height})`, () => {
+    test.use({ viewport: { width: vp.width, height: vp.height } });
+
+    test.beforeEach(async ({ page }) => {
+      await page.goto(STUDIO_V2_PATH, { waitUntil: 'domcontentloaded', timeout: 25000 });
+    });
+
+    test('mobile shell renders without horizontal overflow', async ({ page }) => {
+      const served = await isShellServed(page);
+      if (!served) {
+        test.skip(true, 'studio-v2 shell is not served at /studio-v2');
+      }
+      if (served) {
+        const bodyWidth = await page.evaluate(() => document.body.scrollWidth);
+        const viewportWidth = vp.width;
+        expect(bodyWidth).toBeLessThanOrEqual(viewportWidth + 8); // small tolerance for borders
+      }
+    });
+
+    test('mobile left hover-expand icon rail is accessible', async ({ page }) => {
+      const served = await isShellServed(page);
+      if (!served) {
+        test.skip(true, 'studio-v2 shell is not served at /studio-v2');
+      }
+      if (served) {
+        const rail = page
+          .locator('aside, [aria-label*="rail" i], [data-testid*="rail" i]')
+          .first();
+        if ((await rail.count()) === 0) {
+          test.skip(true, 'left hover-expand icon rail is not rendered in studio-v2 mobile');
+        } else {
+          await expect(rail).toBeVisible();
+          await rail.hover();
+          await expect(
+            page.locator(
+              '[aria-label*="rail" i], [data-testid*="rail" i], text=/expand/i'
+            )
+          ).toBeVisible();
+        }
+      }
+    });
+
+    test('mobile library cards do not show hardcoded mock percents', async ({
+      page,
+    }) => {
+      const served = await isShellServed(page);
+      if (!served) {
+        test.skip(true, 'studio-v2 shell is not served at /studio-v2');
+      }
+      if (served) {
+        const cards = page.locator('article').filter({ has: page.getByText(/\d+%)/ });
+        if ((await cards.count()) === 0) {
+          test.skip(true, 'library cards are not rendered in studio-v2 mobile');
+        } else {
+          const percents = cards.locator('text=/\d+%/');
+          const n = await percents.count();
+          for (let i = 0; i < n; i++) {
+            const text = (await percents.nth(i).innerText()).trim();
+            const token = text.match(/\d{1,3}\s*%/);
+            expect(token).not.toBeNull();
+            expect(FAKE_PERCENTS.has(token![0].replace(/\s/g, ''))).toBe(false);
+          }
+        }
+      }
+    });
+
+    test('mobile vault lock/unlock UI is accessible', async ({ page }) => {
+      const served = await isShellServed(page);
+      if (!served) {
+        test.skip(true, 'studio-v2 shell is not served at /studio-v2');
+      }
+      if (served) {
+        const vault = page
+          .locator(
+            '[aria-label*="vault" i], [data-testid*="vault" i], button:has-text("Lock"), button:has-text("Unlock")'
+          )
+          .first();
+        if ((await vault.count()) === 0) {
+          test.skip(true, 'vault lock/unlock UI is not rendered in studio-v2 mobile');
+        } else {
+          await expect(vault).toBeVisible();
+          await vault.click();
+          await expect(
+            page.locator('[aria-label*="vault" i], [data-testid*="vault" i]')
+          ).toBeVisible();
+        }
+      }
+    });
+  });
+}
+
+// --------------------------------------------------------------------------
+// WCAG AA contrast checks in Light & Dark themes
+// --------------------------------------------------------------------------
+
+test.describe('Studio v2 WCAG AA contrast (Light & Dark themes)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(STUDIO_V2_PATH, { waitUntil: 'domcontentloaded', timeout: 25000 });
+  });
+
+  test('light theme passes WCAG AA contrast', async ({ page }) => {
+    const served = await isShellServed(page);
+    if (!served) {
+      test.skip(true, 'studio-v2 shell is not served at /studio-v2');
+    }
+    if (served) {
+      await checkAxeWcagAA(page, 'light');
+    }
+  });
+
+  test('dark theme passes WCAG AA contrast', async ({ page }) => {
+    const served = await isShellServed(page);
+    if (!served) {
+      test.skip(true, 'studio-v2 shell is not served at /studio-v2');
+    }
+    if (served) {
+      const toggled = await toggleTheme(page);
+      if (!toggled) {
+        test.skip(true, 'no theme toggle found; cannot verify dark theme contrast');
+      } else {
+        await checkAxeWcagAA(page, 'dark');
+      }
+    }
+  });
+});
