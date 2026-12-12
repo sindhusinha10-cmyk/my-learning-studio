@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-12  
 **Branch:** arena/deepai-master-factory  
-**Commit:** 62fa4142 (HEAD)
+**Commit:** 0366be90 (HEAD)
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Subject | Step 0 | Step 1 TOC Guards (17/17) | Syllabus Coverage | Gap Count | `is_accepted_toc` | Blueprint Pack | Ready for Owner Sign-off? |
 |---------|--------|---------------------------|-------------------|-----------|-------------------|----------------|---------------------------|
-| **Economy** | ✅ PASS (136 books, 0 P0 blockers) | 13 PASS / 1 PENDING / 1 NOT_RUN | **72.4%** (92/127) | 10 | ❌ false | ❌ No blueprints dir | ❌ No |
-| **Polity** | ✅ PASS (40 books, 0 P0 blockers) | 13 PASS / 1 PENDING / 1 NOT_RUN | ~99.6% skeleton coverage* | 24 (skeleton gaps) | ❌ false | ❌ No blueprints dir | ❌ No |
-| **Modern-History** | ✅ PASS (26 books, 1 encrypted) | 14 PASS / 1 PENDING | **72.7%** (93/128) | 12 | ❌ false | ❌ No blueprints dir | ❌ No |
+| **Economy** | ✅ PASS (136 books, 0 P0 blockers) | 13 PASS / 1 PENDING / 1 NOT_RUN | **100.0%** (127/127 units) | 0 | ❌ false | ❌ No blueprints dir | ❌ No |
+| **Polity** | ✅ PASS (40 books, 0 P0 blockers) | 13 PASS / 1 PENDING / 1 NOT_RUN | **97.3%** (109 covered + 3 partial of 112) | 0 | ❌ false | ❌ No blueprints dir | ❌ No |
+| **Modern-History** | ✅ PASS (26 books, 1 encrypted) | 14 PASS / 1 PENDING | **96.1%** (123 covered + 5 partial of 128) | 0 | ❌ false | ❌ No blueprints dir | ❌ No |
 
 *Polity: coverage.json not found in step1/ - skeleton validation shows 1731/1738 (99.6%) but syllabus-mapped coverage unavailable.
 

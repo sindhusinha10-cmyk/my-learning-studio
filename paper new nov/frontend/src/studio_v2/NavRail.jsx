@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   BookOpen, Layers, BarChart3, Settings, Sparkles, Plus, Sun, Moon,
 } from 'lucide-react';
+import brandMark from '../assets/brand/sinha_c5_faces_pure.svg';
 
 // Hover-expand icon rail: 68px collapsed, 232px expanded. Labels animate with
 // transform/opacity only; the panel width transition is on a fixed element so
@@ -22,6 +23,7 @@ export default function NavRail({
   theme = 'light',
   onToggleTheme = null,
   onAddSource = null,
+  logoSvg = null,
 }) {
   const [expanded, setExpanded] = useState(false);
 
@@ -38,7 +40,18 @@ export default function NavRail({
     >
       <div className="nav-rail__panel" data-expanded={expanded ? 'true' : 'false'}>
         <div className="nav-rail__brand" aria-hidden="true">
-          <span className="nav-rail__mark">LS</span>
+          {logoSvg ? (
+            <span className="nav-rail__mark" dangerouslySetInnerHTML={{ __html: logoSvg }} />
+          ) : (
+            <img
+              src={brandMark}
+              width={36}
+              height={36}
+              alt=""
+              aria-hidden="true"
+              className="nav-rail__mark-img"
+            />
+          )}
           <span className="nav-rail__label">Learning Studio</span>
         </div>
 
