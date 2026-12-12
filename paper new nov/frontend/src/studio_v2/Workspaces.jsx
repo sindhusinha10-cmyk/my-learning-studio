@@ -474,8 +474,49 @@ export function WorkspaceSources({ subject = null, apiBase = '' }) {
     apiBase,
     subject ? `/api/v2/subjects/${encodeURIComponent(subject)}/quarantine` : null
   );
+  const ocrHealth = useLiveJson(
+    apiBase,
+    subject ? `/api/step0/ocr-health?subject=${encodeURIComponent(subject)}` : null
+  );
   const [uploadState, setUploadState] = useState({ busy: false, error: null, message: '' });
   const [dragging, setDragging] = useState(false);
+  const [actionState, setActionState] = useState({ ticketId: null, busy: false, error: null, message: '' });
+
+  const ocr = ocrHealth.data || null;
+  const ocrStatus = ocr?.status || null;
+  const ocrBadgeClass =
+    ocrStatus === 'CLEAN'
+      ? 'badge badge-ok'
+      : ocrStatus === 'POISON'
+        ? 'badge badge-danger'
+        : ocrStatus === 'WARN'
+          ? 'badge badge-warn'
+          : 'badge';
+
+  async function runQuarantineAction(ticket, action) {
+    if (!ticket?.ticket_id) return;
+    setActionState({ ticketId: ticket.ticket_id, busy: true, error: null, message: '' });
+    try {
+      await postJson(apiBase, `/api/step0/quarantine/${encodeURIComponent(ticket.ticket_id)}/action`, {
+        action,
+        note: `Owner action from Studio UI: ${action}`,
+      });
+      setActionState({
+        ticketId: ticket.ticket_id,
+        busy: false,
+        error: null,
+        message: `${ticket.ticket_id}: ${action} recorded`,
+      });
+      quarantine.reload();
+    } catch (err) {
+      setActionState({
+        ticketId: ticket.ticket_id,
+        busy: false,
+        error: `Quarantine action failed: ${err.message}`,
+        message: '',
+      });
+    }
+  }
 
   const books = Array.isArray(linked.data?.books) ? linked.data.books : [];
   const mdReady = books.filter((b) => b.md_ready).length;
@@ -567,6 +608,34 @@ export function WorkspaceSources({ subject = null, apiBase = '' }) {
         </div>
 
         <div className="card panel-animate">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+              OCR / CMap Health
+            </span>
+            {ocrHealth.loading && <span className="badge">checking...</span>}
+            {ocrHealth.error && (
+              <span className="badge badge-danger" title={ocrHealth.error}>
+                OCR health unavailable
+              </span>
+            )}
+            {ocr && (
+              <>
+                <span className={ocrBadgeClass}>{ocrStatus}</span>
+                <span className="badge">
+                  {ocr.files_scanned}/{ocr.files_total} files scanned
+                </span>
+                <span className="badge">
+                  broken glyphs {ocr.broken_glyph_count} ({ocr.broken_glyph_ratio_per_1k}/1k)
+                </span>
+                <span className="badge">
+                  unreadable tokens {ocr.unreadable_token_count} ({Math.round((ocr.unreadable_token_ratio || 0) * 1000) / 10}%)
+                </span>
+                <span className="text-[10px] text-[var(--muted-foreground)]">
+                  read-only scan{ocr.note ? ` - ${ocr.note}` : ''}
+                </span>
+              </>
+            )}
+          </div>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-[var(--text)]">
               Linked Corpus ({books.length} books, {mdReady} with MD text)
@@ -629,19 +698,44 @@ export function WorkspaceSources({ subject = null, apiBase = '' }) {
         {!quarantine.loading && !quarantine.error && tickets.length === 0 && (
           <p className="text-xs text-[var(--muted-foreground)]">Quarantine Inbox is clear.</p>
         )}
+        {actionState.error && <div className="mb-2"><ErrorBanner message={actionState.error} /></div>}
+        {actionState.message && (
+          <p className="mb-2 text-[11px] text-[var(--success)]">{actionState.message}</p>
+        )}
         <ul className="space-y-2.5">
-          {tickets.map((t) => (
-            <li key={t.ticket_id} className="rounded-lg border bg-[var(--surface)] p-3 text-xs" style={{ borderColor: 'var(--danger)' }}>
-              <div className="font-semibold text-[var(--text)]">{t.file_path}</div>
-              <div className="mt-1 text-[11px]" style={{ color: 'var(--danger)' }}>
-                {t.reason_code} | {t.status}
-              </div>
-              {t.detail && <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">{t.detail}</p>}
-              <div className="mt-1  text-[10px] text-[var(--muted-foreground)]">
-                {t.ticket_id} | {t.created_at}
-              </div>
-            </li>
-          ))}
+          {tickets.map((t) => {
+            const busy = actionState.busy && actionState.ticketId === t.ticket_id;
+            return (
+              <li key={t.ticket_id} className="rounded-lg border bg-[var(--surface)] p-3 text-xs" style={{ borderColor: 'var(--danger)' }}>
+                <div className="font-semibold text-[var(--text)]">{t.file_path}</div>
+                <div className="mt-1 text-[11px]" style={{ color: 'var(--danger)' }}>
+                  {t.reason_code} | {t.status}
+                </div>
+                {t.detail && <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">{t.detail}</p>}
+                <div className="mt-1  text-[10px] text-[var(--muted-foreground)]">
+                  {t.ticket_id} | {t.created_at}
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {[
+                    ['re_ocr', 'Re-OCR'],
+                    ['mark_unreadable', 'Mark Unreadable'],
+                    ['ignore', 'Ignore'],
+                  ].map(([action, label]) => (
+                    <button
+                      key={action}
+                      type="button"
+                      disabled={busy || !online}
+                      title={!online ? 'Offline: reconnect to record a quarantine decision' : undefined}
+                      onClick={() => runQuarantineAction(t, action)}
+                      className={`btn text-[11px] min-h-[44px] md:min-h-0 ${action === 'ignore' ? '' : action === 're_ocr' ? 'btn-warn' : 'btn-danger'}`}
+                    >
+                      {busy ? '...' : label}
+                    </button>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </aside>
     </div>
@@ -1201,6 +1295,34 @@ export function WorkspacePilotCalibration({ subject = null, apiBase = '', book =
   const state = useLiveJson(apiBase, subject ? `/api/step2/state${q}` : null);
   const gates = useLiveJson(apiBase, subject ? `/api/pipeline/gates?subject=${encodeURIComponent(subject)}` : null);
   const subjects = useLiveJson(apiBase, '/api/subjects');
+  const calibration = useLiveJson(
+    apiBase,
+    subject ? `/api/v2/subjects/${encodeURIComponent(subject)}/pilot-calibration` : null
+  );
+  const [dryRun, setDryRun] = useState({ busy: false, error: null, result: null });
+
+  async function runDryRun() {
+    if (!subject) return;
+    setDryRun({ busy: true, error: null, result: null });
+    try {
+      const res = await postJson(
+        apiBase,
+        `/api/v2/subjects/${encodeURIComponent(subject)}/pilot-calibration/dry-run`,
+        {}
+      );
+      setDryRun({ busy: false, error: null, result: res });
+      calibration.reload();
+    } catch (err) {
+      setDryRun({ busy: false, error: `Dry-run failed: ${err.message}`, result: null });
+    }
+  }
+
+  const cal = calibration.data || null;
+  const calChecks = Array.isArray(dryRun.result?.checks)
+    ? dryRun.result.checks
+    : Array.isArray(cal?.checks)
+      ? cal.checks
+      : [];
 
   const checklist = Array.isArray(state.data?.c2_checklist) ? state.data.c2_checklist : [];
   // First 2 chapters of the pilot sample: the checklist order is the backend's

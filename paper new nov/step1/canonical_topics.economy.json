@@ -43,24 +43,6 @@
       "part": "Foundations, Development Strategy and Current Affairs"
     },
     {
-      "title": "Current Economic Affairs",
-      "part": "Foundations, Development Strategy and Current Affairs",
-      "id": "topic-current-economic-affairs",
-      "aliases": [
-        "Union Budget Proposals",
-        "Economic Survey",
-        "Tax Reform",
-        "Labour Rules",
-        "Banking Reforms",
-        "India Foreign Trade"
-      ],
-      "keywords": [
-        "union budget",
-        "economic survey",
-        "current economic"
-      ]
-    },
-    {
       "title": "Population and Demography",
       "part": "Population, Labour and Employment",
       "id": "topic-population-and-demography",
@@ -341,6 +323,13 @@
       "keywords": [
         "madhya pradesh agriculture",
         "mp irrigation"
+      ],
+      "subtopics": [
+        "Land Use, Rainfed Farming and the Cropping Pattern of the State",
+        "Major Food and Cash Crops and Their Regions",
+        "Irrigation Potential Created, Command Area Development and Groundwater",
+        "Procurement, Minimum Support Price Operations and Food Security in the State",
+        "Livestock, Dairy, Fisheries and Minor Forest Produce in the Tribal Economy"
       ]
     },
     {
@@ -362,11 +351,44 @@
         "madhya pradesh industry",
         "mp minerals",
         "mp energy"
+      ],
+      "subtopics": [
+        "Location of Mineral Deposits in the State",
+        "Mining, Quarrying and Their Environmental Limits",
+        "Industrial Regions, Centres, Parks and Investment Zones",
+        "Small and Medium Enterprise Promotion and Self-Employment",
+        "Power Generation, Transmission and the Performance of Distribution Companies"
       ]
     },
     {
       "title": "Infrastructure, Social Indicators and the State Budget",
-      "part": "Madhya Pradesh Economy and Development"
+      "part": "Madhya Pradesh Economy and Development",
+      "subtopics": [
+        "Roads, Rail Connectivity and Air Services in the State",
+        "Telecommunications, Digital Services and Urban Development",
+        "Population, Literacy and Education Indicators of the State",
+        "Health, Nutrition and Child Development Indicators",
+        "Human Development Standing of the State and Regional Disparity",
+        "State Budget, Own Revenue, Central Transfers and State Planning"
+      ]
+    },
+    {
+      "title": "Current Economic Affairs",
+      "part": "Current Economic Affairs",
+      "id": "topic-current-economic-affairs",
+      "aliases": [
+        "Union Budget Proposals",
+        "Economic Survey",
+        "Tax Reform",
+        "Labour Rules",
+        "Banking Reforms",
+        "India Foreign Trade"
+      ],
+      "keywords": [
+        "union budget",
+        "economic survey",
+        "current economic"
+      ]
     }
   ]
 }
