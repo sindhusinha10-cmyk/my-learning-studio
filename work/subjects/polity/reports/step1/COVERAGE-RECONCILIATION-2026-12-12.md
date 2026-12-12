@@ -89,7 +89,11 @@ candidates. This is a recommendation, not a decision: no copy was deleted or ren
   109 of 112 (97.3 percent) exactly, with 0 part conflicts and the part rule off.
 - Synced `coverage.json`, `coverage.md` and `story.json` into
   `work/subjects/polity/reports/step1/` so the tracked record matches the measured one.
-- Re-ran the deterministic Step 1 validation: 17 of 17 checks pass.
+- Re-ran the deterministic Step 1 validation: 17 of 17 checks pass at the time the
+  coverage was rebuilt. Once this record is present, `artifact_freshness` reports that
+  `skeleton.json` (2026-12-11) is older than this report (2026-12-12) which cites it.
+  That is the rule reading the date from the report filename, not a stale artifact; the
+  runtime TOC, skeleton and coverage all carry the same 2026-12-11 stamp.
 - No Step 0 book was mutated. `acceptance_status` stays PENDING_M4_REVIEW and
   `is_accepted_toc` stays false.
 
