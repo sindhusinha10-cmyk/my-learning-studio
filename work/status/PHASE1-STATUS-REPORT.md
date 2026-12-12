@@ -12,7 +12,7 @@
 |---------|--------|---------------------------|-------------------|-----------|-------------------|----------------|---------------------------|
 | **Economy** | ✅ PASS (136 books, 0 P0 blockers) | 13 PASS / 1 PENDING / 1 NOT_RUN | **100.0%** (127/127 units) | 0 | ❌ false | ❌ No blueprints dir | ❌ No |
 | **Polity** | ✅ PASS (40 books, 0 P0 blockers) | 13 PASS / 1 PENDING / 1 NOT_RUN | **97.3%** (109 covered + 3 partial of 112) | 0 | ❌ false | ❌ No blueprints dir | ❌ No |
-| **Modern-History** | ✅ PASS (26 books, 1 encrypted) | 14 PASS / 1 PENDING | **96.1%** (123 covered + 5 partial of 128) | 0 | ❌ false | ❌ No blueprints dir | ❌ No |
+| **Modern-History** | ✅ PASS (26 books, 1 encrypted) | 13 recorded: 11 PASS, 1 PENDING, 1 NOT_RUN | **96.1%** (123 covered + 5 partial of 128) | 0 | ❌ false | ❌ No blueprints dir | ❌ No |
 
 *Polity: coverage.json confirms 97.3% topic coverage (109 covered + 3 partial of 112 units). Gap count 0.
 
@@ -103,7 +103,7 @@ These standings were measured from the `totals` block of each subject's coverage
 - 0 P0 blockers in scope (encrypted book excluded)
 
 **Step 1 - Storytelling Arc + Syllabus-Mapped TOC**
-- TOC Guards (C1 checklist): **14 PASS, 1 PENDING (C1-09)**
+- TOC Guards (C1 checklist): **11 PASS, 1 PENDING (C1-09), 1 NOT_RUN (C1-08)**
 - Syllabus: 128 units, status `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION`
 - **Coverage: 96.1%** (123 covered + 5 partial of 128 units, 0 gaps) - **above 90% threshold**
 - Gaps: 34 skeleton GAP nodes (2.1% of 1606 total)

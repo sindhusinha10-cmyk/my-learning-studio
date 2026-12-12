@@ -3051,65 +3051,70 @@ def build_handler(store):
                 # then poll job_events. Presence, work-inbox and job events all flow
                 # through job_events via broadcast_event, so one tail covers all three.
                 try:
-                    limit = int((qs.get('limit') or ['30'])[0])
-                except ValueError:
-                    limit = 30
-                try:
-                    keepalive_seconds = float((qs.get('keepalive') or ['15'])[0])
-                except ValueError:
-                    keepalive_seconds = 15.0
-                keepalive_seconds = max(0.1, keepalive_seconds)
-                try:
-                    max_seconds = float((qs.get('max_seconds') or ['3600'])[0])
-                except ValueError:
-                    max_seconds = 3600.0
-                max_seconds = max(0.0, max_seconds)
-                # Last-Event-ID is opaque "<created_at>|<event_id>"; only the
-                # created_at part is the cursor. Unparseable ids fall back to snapshot.
-                cursor = ''
-                last_event_id = self.headers.get('Last-Event-ID', '') or ''
-                if '|' in last_event_id:
-                    candidate = last_event_id.split('|', 1)[0].strip()
-                    if re.match(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$', candidate):
-                        cursor = candidate
-                sent_ids = set()
-                if not cursor:
-                    for event in factory.list_global_events(limit=max(1, min(200, limit))):
-                        event_id = str(event.get('event_id') or '')
-                        cursor = str(event.get('created_at') or cursor)
-                        sent_ids.add(event_id)
-                        emit(_sse_frame('substep', event, event_id=str(event.get('created_at') or '') + '|' + event_id))
-                started = time.time()
-                last_emit = time.time()
-                while time.time() - started < max_seconds:
-                    rows = []
                     try:
-                        with factory._connect() as conn:
-                            cur = conn.cursor()
-                            cur.execute(
-                                factory._sql(
-                                    'SELECT * FROM job_events WHERE created_at >= ? ORDER BY created_at ASC, seq ASC LIMIT 200'
-                                ),
-                                (cursor,),
-                            )
-                            rows = factory._fetchall_dicts(cur)
-                    except Exception:
+                        limit = int((qs.get('limit') or ['30'])[0])
+                    except ValueError:
+                        limit = 30
+                    try:
+                        keepalive_seconds = float((qs.get('keepalive') or ['15'])[0])
+                    except ValueError:
+                        keepalive_seconds = 15.0
+                    keepalive_seconds = max(0.1, keepalive_seconds)
+                    try:
+                        max_seconds = float((qs.get('max_seconds') or ['3600'])[0])
+                    except ValueError:
+                        max_seconds = 3600.0
+                    max_seconds = max(0.0, max_seconds)
+                    # Last-Event-ID is opaque "<created_at>|<event_id>"; only the
+                    # created_at part is the cursor. Unparseable ids fall back to snapshot.
+                    cursor = ''
+                    last_event_id = self.headers.get('Last-Event-ID', '') or ''
+                    if '|' in last_event_id:
+                        candidate = last_event_id.split('|', 1)[0].strip()
+                        if re.match(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$', candidate):
+                            cursor = candidate
+                    sent_ids = set()
+                    if not cursor:
+                        for event in factory.list_global_events(limit=max(1, min(200, limit))):
+                            event_id = str(event.get('event_id') or '')
+                            cursor = str(event.get('created_at') or cursor)
+                            sent_ids.add(event_id)
+                            emit(_sse_frame('substep', event, event_id=str(event.get('created_at') or '') + '|' + event_id))
+                    started = time.time()
+                    last_emit = time.time()
+                    while time.time() - started < max_seconds:
                         rows = []
-                    fresh = False
-                    for event in rows:
-                        event_id = str(event.get('event_id') or '')
-                        if event_id in sent_ids:
-                            continue
-                        sent_ids.add(event_id)
-                        cursor = str(event.get('created_at') or cursor)
-                        emit(_sse_frame('substep', event, event_id=str(event.get('created_at') or '') + '|' + event_id))
-                        fresh = True
-                    if fresh:
-                        last_emit = time.time()
-                    elif time.time() - last_emit >= keepalive_seconds:
-                        emit(': keepalive\n\n')
-                        last_emit = time.time()
-                    time.sleep(0.5)
+                        try:
+                            with factory._connect() as conn:
+                                cur = conn.cursor()
+                                cur.execute(
+                                    factory._sql(
+                                        'SELECT * FROM job_events WHERE created_at >= ? ORDER BY created_at ASC, seq ASC LIMIT 200'
+                                    ),
+                                    (cursor,),
+                                )
+                                rows = factory._fetchall_dicts(cur)
+                        except Exception:
+                            rows = []
+                        fresh = False
+                        for event in rows:
+                            event_id = str(event.get('event_id') or '')
+                            if event_id in sent_ids:
+                                continue
+                            sent_ids.add(event_id)
+                            cursor = str(event.get('created_at') or cursor)
+                            emit(_sse_frame('substep', event, event_id=str(event.get('created_at') or '') + '|' + event_id))
+                            fresh = True
+                        if fresh:
+                            last_emit = time.time()
+                        elif time.time() - last_emit >= keepalive_seconds:
+                            emit(': keepalive\n\n')
+                            last_emit = time.time()
+                        time.sleep(0.5)
+                except (BrokenPipeError, ConnectionResetError, OSError):
+                    return
+                except Exception:
+                    return
                 return
 
             if is_job:
@@ -6825,6 +6830,28 @@ if __name__ == '__main__':
     # resolved inbox/suggestions, expired locks); never touches authored work.
     try:
         factory_store.prune_expired_data(retention_days=30)
+    except Exception:
+        pass
+
+    def _prune_loop():
+        # Re-run the 30-day prune every 24h; sleep in short chunks so a stop is responsive.
+        interval_seconds = 24 * 60 * 60
+        chunk_seconds = 60
+        while True:
+            elapsed = 0
+            while elapsed < interval_seconds:
+                time.sleep(chunk_seconds)
+                elapsed += chunk_seconds
+            try:
+                factory_store.prune_expired_data(retention_days=30)
+            except Exception:
+                pass
+
+    Thread(target=_prune_loop, daemon=True, name='factory-prune').start()
+    # Import the latest Allure summary at boot (no-op when nothing is there).
+    try:
+        from routers.factory_v2 import import_allure_summary_file
+        import_allure_summary_file(factory_store, Path(args.storage))
     except Exception:
         pass
     Thread(target=store.warm_text_probe, daemon=True).start()

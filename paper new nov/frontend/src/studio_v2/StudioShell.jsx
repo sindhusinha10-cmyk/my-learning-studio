@@ -63,32 +63,30 @@ function statusDotClass(status) {
   return 'status-dot status-dot--idle';
 }
 
-// Compute the landing step for a book based on its acceptance and gate state.
-// Returns '1' if TOC is not accepted (or acceptance unknown), otherwise the
-// furthest non-locked step id from the book's steps, falling back to '0'.
+// Gate step -> stepper stop id (mirrors STOP_BY_STEP in library.js).
+const STOP_BY_GATE_STEP = {
+  step0: '0',
+  step1: '1',
+  step2: '2',
+  step3: '3-4',
+  step4: '3-4',
+  step5: '5',
+};
+
+// Where a book click should land. Returns '1' (TOC) when the book's TOC is not
+// accepted: acceptance unknown counts as not accepted, the safe non-skipping
+// route. Once accepted, lands on the furthest non-locked gate step, falling
+// back to '0' (Sources) when the book has no steps yet.
 function landingStopFor(slug, acceptanceBySlug, books) {
-  const acceptance = acceptanceBySlug[slug];
+  const acceptance = acceptanceBySlug ? acceptanceBySlug[slug] : null;
   if (!acceptance || acceptance.isAccepted !== true) return '1';
-  const book = books.find((b) => b.slug === slug);
-  if (!book || !Array.isArray(book.steps) || !book.steps.length) return '0';
-  // Find the last step that is not LOCKED (status !== 'LOCKED')
-  // We traverse steps in order and track the last non-locked one.
-  let lastNonLocked = '0';
-  for (const s of book.steps) {
-    if (s.status !== 'LOCKED') {
-      // Map step to stop id using STOP_BY_STEP from library.js
-      const stepToStop = {
-        step0: '0',
-        step1: '1',
-        step2: '2',
-        step3: '3-4',
-        step4: '3-4',
-        step5: '5',
-      };
-      lastNonLocked = stepToStop[s.step] || lastNonLocked;
-    }
+  const book = (books || []).find((b) => b.slug === slug);
+  const steps = Array.isArray(book && book.steps) ? book.steps : [];
+  let landing = '0';
+  for (const s of steps) {
+    if (!s.locked) landing = STOP_BY_GATE_STEP[s.step] || landing;
   }
-  return lastNonLocked;
+  return landing;
 }
 
 // Stops that stay locked until the Owner approves the Step 1 TOC. Sources (0),
