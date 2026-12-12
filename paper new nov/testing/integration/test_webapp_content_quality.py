@@ -25,6 +25,9 @@ except ModuleNotFoundError:  # allure reporting is optional; the tests must stil
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+# The live server writes runtime artifacts under "paper new nov", which is the
+# parent of this testing directory; cleanup must target that root.
+NOV_ROOT = ROOT.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -70,8 +73,8 @@ def test_tc14_live_webapp_content_quality_roundtrip(tmp_path: Path):
         pytest.skip("Live server with CSRF token on 127.0.0.1:8089 is not running")
 
     ch_id = "_qa_test_ch01"
-    ch_path = ROOT / "runtime" / "step3" / "chapters" / f"{ch_id}.html"
-    comp_path = ROOT / "runtime" / "step3" / "chapters" / f"{ch_id}.exam_companion.html"
+    ch_path = NOV_ROOT / "runtime" / "step3" / "chapters" / f"{ch_id}.html"
+    comp_path = NOV_ROOT / "runtime" / "step3" / "chapters" / f"{ch_id}.exam_companion.html"
 
     chapter_data = {
         "chapter_id": ch_id,

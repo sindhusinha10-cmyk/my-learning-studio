@@ -39,6 +39,7 @@ export default function SubstepReportCard({
   left = [],
   traceHref = '',
   traceLabel = 'View Full Allure & Trace Report',
+  onOpenTrace = null,
   onClose = null,
 }) {
   return (
@@ -96,7 +97,11 @@ export default function SubstepReportCard({
 
       <div className="border-t border-[var(--border)] pt-2">
         {traceHref ? (
-          <a href={traceHref} className="btn btn-primary text-[11px]">
+          <a
+            href={traceHref}
+            onClick={onOpenTrace ? (event) => { event.preventDefault(); onOpenTrace(traceHref); } : undefined}
+            className="btn btn-primary text-[11px]"
+          >
             {traceLabel} -&gt;
           </a>
         ) : (

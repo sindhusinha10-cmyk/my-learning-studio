@@ -173,6 +173,7 @@ export default function SubstepPipelineTrack({
   activeStepFilter = null,
   selectedSubstepId = null,
   onSelectSubstep = null,
+  onOpenReports = null,
   reducedMotion = false,
   subject = '',
 }) {
@@ -253,6 +254,7 @@ export default function SubstepPipelineTrack({
   const reportCard = openReport ? (
     <SubstepReportCard
       {...buildReport(openReport.item, openReport.state, subject)}
+      onOpenTrace={onOpenReports}
       onClose={() => setOpenReport(null)}
     />
   ) : null;

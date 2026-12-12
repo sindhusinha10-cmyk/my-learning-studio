@@ -10,6 +10,8 @@ import {
 import { ErrorBanner, LoadingRow, EmptyState } from './LiveState.jsx';
 import ConfirmGateSheet from './ConfirmGateSheet.jsx';
 import SuggestionCards from './SuggestionCards.jsx';
+import Step1EvidencePanel from './Step1EvidencePanel.jsx';
+import TocSourceTree from './TocSourceTree.jsx';
 import { useOnline } from './useOnline.js';
 
 /* ============================================================================
@@ -709,9 +711,11 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
                     <li key={n.id} className="rounded border border-[var(--border)] px-2.5 py-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-[var(--text)]">{n.title}</span>
-                        <span className="text-[10px] text-[var(--muted-foreground)]">
-                          {children.length} children
-                        </span>
+                        {children.length > 0 && (
+                          <span className="text-[10px] text-[var(--muted-foreground)]">
+                            {children.length} children
+                          </span>
+                        )}
                       </div>
                     </li>
                   );

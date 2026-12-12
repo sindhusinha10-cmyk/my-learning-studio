@@ -3,8 +3,8 @@ import { useLiveJson } from './library.js';
 import { EmptyState, ErrorBanner, LoadingRow } from './LiveState.jsx';
 
 // Step 1 evidence panel: coverage KPIs, filter chips and the per-unit table
-// built from GET /api/v2/subjects/{slug}/step1/evidence. Every value is live;
-// missing fields read as n/a instead of being invented.
+// built from GET /api/v2/subjects/{slug}/step1/evidence (step1.evidence.v1).
+// Every value is live; missing fields read as n/a instead of being invented.
 
 const STATUS_TONE = {
   COVERED: 'badge badge-ok',
@@ -49,6 +49,15 @@ const FILTERS = [
   { id: 'ca', label: 'CA Applicable' },
 ];
 
+function rowTitle(row, idx) {
+  const topic = String(row.topic || '').trim();
+  const subtopic = String(row.subtopic || '').trim();
+  if (topic && subtopic) return `${topic} - ${subtopic}`;
+  if (topic) return topic;
+  if (subtopic) return subtopic;
+  return row.unit_id || `unit ${idx + 1}`;
+}
+
 export default function Step1EvidencePanel({ subject, apiBase = '' }) {
   const [filter, setFilter] = useState('all');
   const path = subject
@@ -57,30 +66,33 @@ export default function Step1EvidencePanel({ subject, apiBase = '' }) {
   const live = useLiveJson(apiBase, path);
   const data = live.data;
 
-  const units = useMemo(
-    () => (Array.isArray(data?.units) ? data.units.filter((u) => u && typeof u === 'object') : []),
+  const rows = useMemo(
+    () =>
+      Array.isArray(data?.coverage?.rows)
+        ? data.coverage.rows.filter((r) => r && typeof r === 'object')
+        : [],
     [data]
   );
 
   const counts = useMemo(() => {
-    const out = { all: units.length, covered: 0, partial: 0, gap: 0, ca: 0 };
-    for (const unit of units) {
-      const status = upper(unit.status);
+    const out = { all: rows.length, covered: 0, partial: 0, gap: 0, ca: 0 };
+    for (const row of rows) {
+      const status = upper(row.status);
       if (status === 'COVERED') out.covered += 1;
       else if (status === 'PARTIAL') out.partial += 1;
       else if (status === 'GAP') out.gap += 1;
-      if (unit.ca_applicable === true) out.ca += 1;
+      if (row.ca_applicable === true) out.ca += 1;
     }
     return out;
-  }, [units]);
+  }, [rows]);
 
-  const filteredUnits = useMemo(() => {
-    if (filter === 'covered') return units.filter((u) => upper(u.status) === 'COVERED');
-    if (filter === 'partial') return units.filter((u) => upper(u.status) === 'PARTIAL');
-    if (filter === 'gap') return units.filter((u) => upper(u.status) === 'GAP');
-    if (filter === 'ca') return units.filter((u) => u.ca_applicable === true);
-    return units;
-  }, [units, filter]);
+  const filteredRows = useMemo(() => {
+    if (filter === 'covered') return rows.filter((r) => upper(r.status) === 'COVERED');
+    if (filter === 'partial') return rows.filter((r) => upper(r.status) === 'PARTIAL');
+    if (filter === 'gap') return rows.filter((r) => upper(r.status) === 'GAP');
+    if (filter === 'ca') return rows.filter((r) => r.ca_applicable === true);
+    return rows;
+  }, [rows, filter]);
 
   if (!subject) {
     return <EmptyState title="Pick a book" detail="Step 1 evidence is reported per book. Select one above." />;
@@ -98,28 +110,49 @@ export default function Step1EvidencePanel({ subject, apiBase = '' }) {
   }
 
   const coverage = data.coverage && typeof data.coverage === 'object' ? data.coverage : {};
-  const notes = Array.isArray(data.notes) ? data.notes.filter((n) => typeof n === 'string' && n.trim()) : [];
+  const totals = coverage.totals && typeof coverage.totals === 'object' ? coverage.totals : {};
+  const ca = data.ca_tagging && typeof data.ca_tagging === 'object' ? data.ca_tagging : {};
+  const caTotals = ca.totals && typeof ca.totals === 'object' ? ca.totals : {};
+  const caValue = ca.source === 'missing' ? 'n/a' : fmtCount(caTotals.ca_applicable);
+  const books = Array.isArray(data.books) ? data.books.filter((b) => b && (b.title || b.book_id)) : [];
 
   return (
     <div className="space-y-2.5" aria-label={`Step 1 evidence for ${subject}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-bold text-[var(--text)]">Step 1 Evidence</span>
           {data.subject && <span className="badge">{data.subject}</span>}
+          {data.acceptance_status && <span className="badge badge-warn">{data.acceptance_status}</span>}
         </div>
         <span className="text-[10px] text-[var(--muted-foreground)]">
           {data.generated_at ? `Generated ${data.generated_at}` : 'Generated at unknown time'}
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6" role="group" aria-label="Coverage summary">
-        <Kpi label="Coverage" value={fmtPct(coverage.coverage_pct)} />
-        <Kpi label="Covered" value={fmtCount(coverage.covered_real)} />
-        <Kpi label="Partial" value={fmtCount(coverage.partial)} />
-        <Kpi label="Gaps" value={fmtCount(coverage.gaps)} />
-        <Kpi label="CA Applicable" value={fmtCount(coverage.ca_applicable_count)} />
-        <Kpi label="Units" value={fmtCount(coverage.units ?? units.length)} />
+      {books.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1" aria-label="Books">
+          {books.map((book) => (
+            <span key={book.book_id} className="badge text-[9px]">
+              {book.title || book.book_id}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6" role="list" aria-label="Coverage summary">
+        <Kpi label="Coverage" value={fmtPct(totals.topic_coverage_pct)} />
+        <Kpi label="Covered" value={fmtCount(totals.covered_real)} />
+        <Kpi label="Partial" value={fmtCount(totals.partial)} />
+        <Kpi label="Gaps" value={fmtCount(totals.gap)} />
+        <Kpi label="CA Applicable" value={caValue} />
+        <Kpi label="Units" value={fmtCount(totals.units)} />
       </div>
+
+      {coverage.source === 'missing' && (
+        <p className="text-[10px] text-[var(--muted-foreground)]">
+          coverage.json is missing for this book, so coverage figures read n/a.
+        </p>
+      )}
 
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter units">
         {FILTERS.map((f) => {
@@ -149,59 +182,49 @@ export default function Step1EvidencePanel({ subject, apiBase = '' }) {
             </tr>
           </thead>
           <tbody>
-            {filteredUnits.length === 0 ? (
+            {filteredRows.length === 0 ? (
               <tr>
                 <td colSpan={4} className="px-2 py-3 text-[var(--muted-foreground)]">
                   No units match this filter.
                 </td>
               </tr>
             ) : (
-              filteredUnits.map((unit, idx) => {
-                const matched = Array.isArray(unit.matched_toc_nodes)
-                  ? unit.matched_toc_nodes
-                      .map((n) => (n && (n.title || n.id)) || '')
-                      .filter(Boolean)
-                  : [];
-                return (
-                  <tr
-                    key={unit.unit_id || idx}
-                    className="border-t border-[var(--border)] align-top"
-                  >
-                    <td className="px-2 py-1.5 text-[var(--text)]">
-                      {unit.title || unit.unit_id || `unit ${idx + 1}`}
-                      {unit.unit_id && unit.title && (
-                        <div className="text-[10px] text-[var(--muted-foreground)]">{unit.unit_id}</div>
-                      )}
-                    </td>
-                    <td className="px-2 py-1.5">
-                      <span className={statusTone(unit.status)}>{unit.status || 'UNKNOWN'}</span>
-                    </td>
-                    <td className="px-2 py-1.5 text-[var(--muted-foreground)]">
-                      {matched.length ? matched.join(', ') : 'no TOC match'}
-                    </td>
-                    <td className="px-2 py-1.5">
-                      {unit.ca_applicable === true ? (
-                        <span className="badge badge-accent">CA</span>
-                      ) : (
-                        <span className="text-[10px] text-[var(--muted-foreground)]">-</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })
+              filteredRows.map((row, idx) => (
+                <tr key={row.unit_id || idx} className="border-t border-[var(--border)] align-top">
+                  <td className="px-2 py-1.5 text-[var(--text)]">
+                    <span className="break-words">{rowTitle(row, idx)}</span>
+                    {row.unit_id && (
+                      <div className="text-[10px] text-[var(--muted-foreground)]">{row.unit_id}</div>
+                    )}
+                  </td>
+                  <td className="px-2 py-1.5">
+                    <span className={statusTone(row.status)}>{row.status || 'UNKNOWN'}</span>
+                    {row.verdict && row.verdict !== row.status && (
+                      <div className="mt-0.5 text-[10px] text-[var(--muted-foreground)]">{row.verdict}</div>
+                    )}
+                  </td>
+                  <td className="px-2 py-1.5 text-[var(--muted-foreground)]">
+                    {row.matched_row_title || row.matched_row_id || 'no TOC match'}
+                  </td>
+                  <td className="px-2 py-1.5">
+                    {row.ca_applicable === true ? (
+                      <span className="badge badge-accent" title={row.ca_reason || undefined}>CA</span>
+                    ) : (
+                      <span className="text-[10px] text-[var(--muted-foreground)]">-</span>
+                    )}
+                  </td>
+                </tr>
+              ))
             )}
           </tbody>
         </table>
       </div>
 
-      {notes.length > 0 && (
-        <ul className="space-y-0.5" aria-label="Evidence notes">
-          {notes.map((note, idx) => (
-            <li key={idx} className="text-[10px] text-[var(--muted-foreground)]">
-              {note}
-            </li>
-          ))}
-        </ul>
+      {data.validation && data.validation.source !== 'missing' && (
+        <p className="text-[10px] text-[var(--muted-foreground)]">
+          Validation: {data.validation.passed || 0}/{data.validation.total || 0} checks passed
+          {data.validation.acceptance_status ? ` - ${data.validation.acceptance_status}` : ''}
+        </p>
       )}
     </div>
   );
