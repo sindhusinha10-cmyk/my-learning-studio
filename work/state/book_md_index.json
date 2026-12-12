@@ -1,7 +1,7 @@
 {
   "schema_version": "step0.book_md_index.v1",
-  "generated_at": "2026-12-10T18:35:45Z",
-  "source": "derived by tools/rebuild_book_md_index.py",
+  "generated_at": "2026-12-11T22:37:36Z",
+  "source": "derived by tools/rebuild_book_md_index.py+clean_book_md_index",
   "books": [
     {
       "book_id": "0f20ee8dcb11a8394c75ea26",
@@ -1171,13 +1171,14 @@
       "subject": "economy",
       "relative_path": "economy/ankit agrawal old static notes part1/Public Sector Reform.pdf",
       "pdf_path": "economy/ankit agrawal old static notes part1/Public Sector Reform.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/8eed016c16320cebf46c5c1f.md",
       "md_sha256": "292038ea4698c42d75927786ba93daf8c571f5a359687e41d16860cc2724c717",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "03cdc4978774f52d123f0785",
@@ -1213,13 +1214,14 @@
       "subject": "economy",
       "relative_path": "economy/ankit agrawal old static notes part1/Reforrms Introducation.pdf",
       "pdf_path": "economy/ankit agrawal old static notes part1/Reforrms Introducation.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/89fd62499a78afa71de5bc16.md",
       "md_sha256": "1412dcd4e26e998dab68911ccbbb3ecc6cd8a6e2e785e8532d1789a90600434a",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "5eaec94d5e3a577f9d04678b",
@@ -1255,13 +1257,14 @@
       "subject": "economy",
       "relative_path": "economy/ankit agrawal old static notes part1/Sectors Of Economy.pdf",
       "pdf_path": "economy/ankit agrawal old static notes part1/Sectors Of Economy.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/c7286d4c172aa114825416f6.md",
       "md_sha256": "0ad65a0a94cce6638be61b7a35eb024bcb52660b4b573d3c901e6741532437b6",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "3c51d789691bc5b54f01f1b4",
@@ -1437,13 +1440,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/1. Drishti_Indian_Economy.pdf",
       "pdf_path": "economy/resource/1. Drishti_Indian_Economy.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/987d71c5bf97248ab52e284b.md",
       "md_sha256": "9c67866dc007dc22502f137968f90b1f350caf2dfc48cb0722a5541ae981592d",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "bba7cfb684a216c5382a8772",
@@ -1451,13 +1455,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/Economics By Afreen Ma'am.pdf",
       "pdf_path": "economy/resource/Economics By Afreen Ma'am.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/bba7cfb684a216c5382a8772.md",
       "md_sha256": "6218b682d4ef217bd32f3602c38a54a6cff8237c7939747776b7df3693228aaa",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "3f8170973c78f958d1393371",
@@ -1465,13 +1470,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/Economics_NCERT_Class_X__Economics_Understanding_Economic_Development_with_anno.pdf",
       "pdf_path": "economy/resource/Economics_NCERT_Class_X__Economics_Understanding_Economic_Development_with_anno.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/3f8170973c78f958d1393371.md",
       "md_sha256": "7975996e63c5fe48aaf8f9ca7e65f77fc753f55933524a2c3fe103cd0b8de22a",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "04c7be00ac13186cd987ad5f",
@@ -1479,13 +1485,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/Economics_Updated_Notes_by_Afreen Mam(@yoursmahboob).pdf",
       "pdf_path": "economy/resource/Economics_Updated_Notes_by_Afreen Mam(@yoursmahboob).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/04c7be00ac13186cd987ad5f.md",
       "md_sha256": "5a5f092be593d52c2584a96bacc67d518798b70fe60c8168cb8e1ca6c5f0ac97",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "42a8b7820d5bb20e4769d8ea",
@@ -1507,13 +1514,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/exam/26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers 1  2 (1995 - 2020) 11th Edition (Mrunal Patel) (Z-Library).pdf",
       "pdf_path": "economy/resource/exam/26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers 1  2 (1995 - 2020) 11th Edition (Mrunal Patel) (Z-Library).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/01564532453a5ff6a28c1171.md",
       "md_sha256": "85e826b342b3189bf16443e39de65c3bf7b511caf34e2aeed019058032bb3ba2",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "08a9dfab4f0148d5262ac7bd",
@@ -1521,13 +1529,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/exam/State_Service_Syllabus_2020.pdf",
       "pdf_path": "economy/resource/exam/State_Service_Syllabus_2020.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/08a9dfab4f0148d5262ac7bd.md",
       "md_sha256": "341d5e56dd9912f02ec70546375eddd51a07d8a8531dac416bb13d2cd2a3fe8a",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "afc6babe966044f798de197a",
@@ -1535,13 +1544,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf",
       "pdf_path": "economy/resource/FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/afc6babe966044f798de197a.md",
       "md_sha256": "7f64e4a975ae3cac655e5f6d93d0ed1bcf39e7c7a7d00e5ad2e12b45c8228cca",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "f0c78ea155c30b5aa4792941",
@@ -1549,13 +1559,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/General Studies for Civil Services Preliminary Examination Vol II Indian Polity and Economy by Edgar Thorpe, Showick Thorpe (z-lib.org).pdf",
       "pdf_path": "economy/resource/General Studies for Civil Services Preliminary Examination Vol II Indian Polity and Economy by Edgar Thorpe, Showick Thorpe (z-lib.org).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/f0c78ea155c30b5aa4792941.md",
       "md_sha256": "b3b3c5ce9fe801826d414eb52c59433abfa8652b48087ec21da82d08c05f91cf",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "becbfd57a1b2b2533f2c6fb4",
@@ -1563,13 +1574,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "economy/resource/Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/becbfd57a1b2b2533f2c6fb4.md",
       "md_sha256": "8aaed1048595dd7051a85d6b1093eebdc7d0f641e34bce3f9ce2f23bbde5ddce",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "eebcfe273463858694a062a7",
@@ -1577,13 +1589,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf",
       "pdf_path": "economy/resource/Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/eebcfe273463858694a062a7.md",
       "md_sha256": "97caf13618c414a09235656e899acb7edb820d2ea95c2a3854b45c6ac0f6bbd7",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "3bacf603432b4f2210d6b37f",
@@ -1591,13 +1604,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/Indian Economy Principles, Policies and Progress by Srirangam Sri Ram (z-lib.org).pdf",
       "pdf_path": "economy/resource/Indian Economy Principles, Policies and Progress by Srirangam Sri Ram (z-lib.org).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/3bacf603432b4f2210d6b37f.md",
       "md_sha256": "e99be1b1663fb7b11185cc95ca2d795164b1cf7201f77f14b7be20cfc1635e08",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "728a823c4580bea688ce0857",
@@ -1605,13 +1619,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/Indian Economy Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "economy/resource/Indian Economy Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/728a823c4580bea688ce0857.md",
       "md_sha256": "adafefac2f78d8b5a7c43174002d71a136ad363f0b74ecf87074b0a4505fa174",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b6cc48b8d3f8e3b073067b3d",
@@ -1619,13 +1634,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/OnlyIAS - PRAHAAR - Economy.pdf",
       "pdf_path": "economy/resource/OnlyIAS - PRAHAAR - Economy.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/b6cc48b8d3f8e3b073067b3d.md",
       "md_sha256": "0fe5fe07c62a2c6c1c7fd3404ec402d7f2f59f5c6d49e476acacf25b7de2a3d5",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b81c1af79543db92ab008280",
@@ -1633,13 +1649,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/PMF IAS Economic Geography - Mineral Resources (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "economy/resource/PMF IAS Economic Geography - Mineral Resources (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/b81c1af79543db92ab008280.md",
       "md_sha256": "1b81d4fe2130ba4a9441fe8d9b5ae5d3cc1f89982a6d27db331af24fab86b84f",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "31a73544b7c50e2a833e3110",
@@ -1647,13 +1664,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/Sankarganesh - Indian Economy - Key Concepts.pdf",
       "pdf_path": "economy/resource/Sankarganesh - Indian Economy - Key Concepts.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/31a73544b7c50e2a833e3110.md",
       "md_sha256": "7b8db1a4cafddadfab4fd386240ad45a964007b70fe7feff6e0039f4142c84f9",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0adaf5fc49782fa1fd29ed83",
@@ -1661,13 +1679,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/The Indian Economy by Sanjiv Verma (z-lib.org).pdf",
       "pdf_path": "economy/resource/The Indian Economy by Sanjiv Verma (z-lib.org).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/0adaf5fc49782fa1fd29ed83.md",
       "md_sha256": "d4c860bd949d98d7a94067787c735c135d493cd7eaf95fd1fce5a342fceec5a3",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b783bc8a2405f86be85e7244",
@@ -1675,13 +1694,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/UPSC Wallah Economics-I (UPSC Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "economy/resource/UPSC Wallah Economics-I (UPSC Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/b783bc8a2405f86be85e7244.md",
       "md_sha256": "adda4e836c0d676bf69c63df681fdae378bdebb9fd6994d4242bcf0d43b477f0",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "6de2095460a62664aa8a6bdd",
@@ -1689,13 +1709,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/UPSC Wallah Economics-II (UPSC Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "economy/resource/UPSC Wallah Economics-II (UPSC Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/6de2095460a62664aa8a6bdd.md",
       "md_sha256": "0134c53993ee41984101e9a27874fe55099f163885acb675f42e06328eb6a745",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "f09e55e5b3c8f5d1191259fa",
@@ -1703,13 +1724,14 @@
       "subject": "economy",
       "relative_path": "economy/resource/VISION IAS MAINS 365 ECONOMY 2020.pdf",
       "pdf_path": "economy/resource/VISION IAS MAINS 365 ECONOMY 2020.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/f09e55e5b3c8f5d1191259fa.md",
       "md_sha256": "bf9449f9ff69e21b07ebbc86c129bbd56e88efd1293900efe763c41ee0d6ee3d",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "6cab80d00d07ca0239333599",
@@ -1731,13 +1753,14 @@
       "subject": "economy",
       "relative_path": "economy/studyiq upsc economics crux/Budget-and-Fiscal-Policy_1694077426.pdf",
       "pdf_path": "economy/studyiq upsc economics crux/Budget-and-Fiscal-Policy_1694077426.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/e1b0c79a99690b37b42e6559.md",
       "md_sha256": "53502adb0df8ead82ecf9e70fcfd1fc36418a635eb2b57c25df92d4dd4f39838",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0e44883b22022a3731143d55",
@@ -1759,13 +1782,14 @@
       "subject": "economy",
       "relative_path": "economy/studyiq upsc economics crux/Copy-of-Banking-Final-Final_1694077251.pdf",
       "pdf_path": "economy/studyiq upsc economics crux/Copy-of-Banking-Final-Final_1694077251.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/2fe361388bbb055a5f2865a9.md",
       "md_sha256": "5604e24874bf5211cb15f06d3fc8391757a31671b550cb3d1d97cf2e9664838a",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "def3e57f5883d6b45c5bf680",
@@ -1773,13 +1797,14 @@
       "subject": "economy",
       "relative_path": "economy/studyiq upsc economics crux/External-Sector-Final---Copy_1694077452.pdf",
       "pdf_path": "economy/studyiq upsc economics crux/External-Sector-Final---Copy_1694077452.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/def3e57f5883d6b45c5bf680.md",
       "md_sha256": "8a7874a2719601cc4762000ab6b0d1ba938b00343560ce65d9b59dd1d23de9ae",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "431d58403a9f634519ceef45",
@@ -1829,13 +1854,14 @@
       "subject": "economy",
       "relative_path": "economy/studyiq upsc economics crux/Industrial-Policy-and-Manufacturing-FINAL-Final_1694077701.pdf",
       "pdf_path": "economy/studyiq upsc economics crux/Industrial-Policy-and-Manufacturing-FINAL-Final_1694077701.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/ae1cde6afe83865b3545dc4b.md",
       "md_sha256": "be8e7bf4d36b007e80dadffccad572fb06916a3fc227136d4c1ebc0e93321648",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "3239bf3935b6a95736f85a37",
@@ -1938,7 +1964,7 @@
     {
       "book_id": "d52562afc42feba85acf932d",
       "title": "Ancient_India_Aryan_Notes",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/Ancient_India_Aryan_Notes.pdf",
       "pdf_path": "history/resource/ancient/Ancient_India_Aryan_Notes.pdf",
       "status": "COMPLETED",
@@ -1952,7 +1978,7 @@
     {
       "book_id": "4869021cc53cabc14737a3b8",
       "title": "IAS_Network_Ancient_Medieval_Notes",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/IAS_Network_Ancient_Medieval_Notes.pdf",
       "pdf_path": "history/resource/ancient/IAS_Network_Ancient_Medieval_Notes.pdf",
       "status": "COMPLETED",
@@ -1966,21 +1992,22 @@
     {
       "book_id": "cb11a9b4031d69eee8db991a",
       "title": "NCERT_Class_11_History",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/NCERT_Class_11_History.pdf",
       "pdf_path": "history/resource/ancient/NCERT_Class_11_History.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "QUARANTINED_BROKEN_CMAP",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/cb11a9b4031d69eee8db991a.md",
       "md_sha256": "7b5fb42be6320d14b876aca73f69bac86a7f458365754532b082bc84cba4c5eb",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "BROKEN_CMAP"
     },
     {
       "book_id": "3c2e00c66e6835d8dd3601f6",
       "title": "NCERT_Class_12_History_Part1_Ancient",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/NCERT_Class_12_History_Part1_Ancient.pdf",
       "pdf_path": "history/resource/ancient/NCERT_Class_12_History_Part1_Ancient.pdf",
       "status": "COMPLETED",
@@ -1994,7 +2021,7 @@
     {
       "book_id": "aa5c43076c7ba55b2a42ff17",
       "title": "OnlyIAS_Udaan_Ancient_History",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/OnlyIAS_Udaan_Ancient_History.pdf",
       "pdf_path": "history/resource/ancient/OnlyIAS_Udaan_Ancient_History.pdf",
       "status": "COMPLETED",
@@ -2008,7 +2035,7 @@
     {
       "book_id": "a4f2053660454b98c7fc0bce",
       "title": "PW_Udaan_Ancient_India",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/PW_Udaan_Ancient_India.pdf",
       "pdf_path": "history/resource/ancient/PW_Udaan_Ancient_India.pdf",
       "status": "COMPLETED",
@@ -2022,7 +2049,7 @@
     {
       "book_id": "0f5a8778f84590549fa04d36",
       "title": "Sources_Buddhism_Jainism_Mauryan_Compilation",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/Sources_Buddhism_Jainism_Mauryan_Compilation.pdf",
       "pdf_path": "history/resource/ancient/Sources_Buddhism_Jainism_Mauryan_Compilation.pdf",
       "status": "COMPLETED",
@@ -2036,7 +2063,7 @@
     {
       "book_id": "5ae7bf15fd28bf634cf0bfc9",
       "title": "Tamil_Nadu_Board_Class_11_History_Ancient_Medieval",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/Tamil_Nadu_Board_Class_11_History_Ancient_Medieval.pdf",
       "pdf_path": "history/resource/ancient/Tamil_Nadu_Board_Class_11_History_Ancient_Medieval.pdf",
       "status": "COMPLETED",
@@ -2050,21 +2077,22 @@
     {
       "book_id": "520180573f6d12753df99356",
       "title": "Upinder_Singh_Ancient_and_Early_Medieval_India",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/Upinder_Singh_Ancient_and_Early_Medieval_India.pdf",
       "pdf_path": "history/resource/ancient/Upinder_Singh_Ancient_and_Early_Medieval_India.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/520180573f6d12753df99356.md",
       "md_sha256": "085878f7715b37a203861742c7b385489b5d5f7bcc64be4ffebdc99d4b1862a3",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "c8e2ebbb62005befa016799e",
       "title": "Vision_2021_Ancient_History",
-      "subject": "history/ancient",
+      "subject": "ancient-history",
       "relative_path": "history/resource/ancient/Vision_2021_Ancient_History.pdf",
       "pdf_path": "history/resource/ancient/Vision_2021_Ancient_History.pdf",
       "status": "FAILED",
@@ -2078,35 +2106,37 @@
     {
       "book_id": "6f992a6d98db4c9a74d7452c",
       "title": "Krishna_Reddy_Indian_History_Comprehensive",
-      "subject": "history/exam",
+      "subject": "exam",
       "relative_path": "history/resource/exam/Krishna_Reddy_Indian_History_Comprehensive.pdf",
       "pdf_path": "history/resource/exam/Krishna_Reddy_Indian_History_Comprehensive.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/6f992a6d98db4c9a74d7452c.md",
       "md_sha256": "f564a5c3d356b71c2819bb4ccd6fc2e631565e93e2f7382098062e138c41c897",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "40e930d925de9b147089bd03",
       "title": "MCQs_Based_on_History_NCERTs",
-      "subject": "history/exam",
+      "subject": "exam",
       "relative_path": "history/resource/exam/MCQs_Based_on_History_NCERTs.pdf",
       "pdf_path": "history/resource/exam/MCQs_Based_on_History_NCERTs.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/40e930d925de9b147089bd03.md",
       "md_sha256": "86037141855fb861e7ec4c1c54258ca94b13d7691d40914ffe7bfcf4a6369e62",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "358f9779be2cd3358aa64b4f",
       "title": "Modern_History_10000_MCQs",
-      "subject": "history/exam",
+      "subject": "exam",
       "relative_path": "history/resource/exam/Modern_History_10000_MCQs.pdf",
       "pdf_path": "history/resource/exam/Modern_History_10000_MCQs.pdf",
       "status": "COMPLETED",
@@ -2120,21 +2150,22 @@
     {
       "book_id": "a4ee7572bcf5b8d2594dc68c",
       "title": "Prayas_Ancient_Medieval_Answer_Booklet",
-      "subject": "history/exam",
+      "subject": "exam",
       "relative_path": "history/resource/exam/Prayas_Ancient_Medieval_Answer_Booklet.pdf",
       "pdf_path": "history/resource/exam/Prayas_Ancient_Medieval_Answer_Booklet.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/a4ee7572bcf5b8d2594dc68c.md",
       "md_sha256": "f3df614c936659574831523dca84618272ea3bc0fc5c00d44ece02d5b13840b6",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "f75127354fa789e42db390ec",
       "title": "Prayas_Ancient_Medieval_Question_Booklet",
-      "subject": "history/exam",
+      "subject": "exam",
       "relative_path": "history/resource/exam/Prayas_Ancient_Medieval_Question_Booklet.pdf",
       "pdf_path": "history/resource/exam/Prayas_Ancient_Medieval_Question_Booklet.pdf",
       "status": "COMPLETED",
@@ -2148,7 +2179,7 @@
     {
       "book_id": "ef7117ae7bc776cf8c3f0566",
       "title": "Medieval_History_Ch18",
-      "subject": "history/medieval",
+      "subject": "medieval-history",
       "relative_path": "history/resource/medieval/Medieval_History_Ch18.pdf",
       "pdf_path": "history/resource/medieval/Medieval_History_Ch18.pdf",
       "status": "COMPLETED",
@@ -2162,7 +2193,7 @@
     {
       "book_id": "6b2560596008dba4051970ce",
       "title": "Medieval_History_Ch19",
-      "subject": "history/medieval",
+      "subject": "medieval-history",
       "relative_path": "history/resource/medieval/Medieval_History_Ch19.pdf",
       "pdf_path": "history/resource/medieval/Medieval_History_Ch19.pdf",
       "status": "COMPLETED",
@@ -2176,7 +2207,7 @@
     {
       "book_id": "41236b0b113c9763dec637d9",
       "title": "Medieval_History_Ch20",
-      "subject": "history/medieval",
+      "subject": "medieval-history",
       "relative_path": "history/resource/medieval/Medieval_History_Ch20.pdf",
       "pdf_path": "history/resource/medieval/Medieval_History_Ch20.pdf",
       "status": "COMPLETED",
@@ -2190,49 +2221,52 @@
     {
       "book_id": "c70281fb597d9577a703124b",
       "title": "NCERT_Class_12_History_Part2_Medieval",
-      "subject": "history/medieval",
+      "subject": "medieval-history",
       "relative_path": "history/resource/medieval/NCERT_Class_12_History_Part2_Medieval.pdf",
       "pdf_path": "history/resource/medieval/NCERT_Class_12_History_Part2_Medieval.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/c70281fb597d9577a703124b.md",
       "md_sha256": "1029dec3b84a1650ab7abe3f397d0a7f5853e961c91699d718c4da1237ee9337",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0ecafab7caf975e33447fc58",
       "title": "PW_Sampoorna_Medieval_India",
-      "subject": "history/medieval",
+      "subject": "medieval-history",
       "relative_path": "history/resource/medieval/PW_Sampoorna_Medieval_India.pdf",
       "pdf_path": "history/resource/medieval/PW_Sampoorna_Medieval_India.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/0ecafab7caf975e33447fc58.md",
       "md_sha256": "ce8aca76d25944d5e5083dabf4df1506334444eeb145da1784c9a7e10e0dc5f5",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "08fa97737a4d9de143201c55",
       "title": "Satish_Chandra_History_of_Medieval_India",
-      "subject": "history/medieval",
+      "subject": "medieval-history",
       "relative_path": "history/resource/medieval/Satish_Chandra_History_of_Medieval_India.pdf",
       "pdf_path": "history/resource/medieval/Satish_Chandra_History_of_Medieval_India.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/08fa97737a4d9de143201c55.md",
       "md_sha256": "82ba69a38ed9c04a0b38855569aa3fd6fc66ec3cd40e0b5cf84e6806d02e1556",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "7d62cfcf5275723740a44d1c",
       "title": "1.MODERNHISTORYSlides (1)",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/1.MODERNHISTORYSlides (1).pdf",
       "pdf_path": "history/resource/modern/1.MODERNHISTORYSlides (1).pdf",
       "status": "COMPLETED",
@@ -2246,7 +2280,7 @@
     {
       "book_id": "95bf457ec97500f059b60143",
       "title": "10.ModernHistory-1927-35supM",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/10.ModernHistory-1927-35supM.pdf",
       "pdf_path": "history/resource/modern/10.ModernHistory-1927-35supM.pdf",
       "status": "COMPLETED",
@@ -2260,7 +2294,7 @@
     {
       "book_id": "c565c929122349b3ef1187f9",
       "title": "11.ModernHistory-1935-47supM",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
       "pdf_path": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
       "status": "COMPLETED",
@@ -2274,7 +2308,7 @@
     {
       "book_id": "504e89bd1cf90a5f8e861d5a",
       "title": "12.NewspapersandJournals",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/12.NewspapersandJournals.pdf",
       "pdf_path": "history/resource/modern/12.NewspapersandJournals.pdf",
       "status": "COMPLETED",
@@ -2288,7 +2322,7 @@
     {
       "book_id": "29f190009d3c276ace4feb21",
       "title": "13.reformers",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/13.reformers.pdf",
       "pdf_path": "history/resource/modern/13.reformers.pdf",
       "status": "COMPLETED",
@@ -2302,7 +2336,7 @@
     {
       "book_id": "d789623af1696b08fac73e60",
       "title": "14.TheRevoltof1857",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/14.TheRevoltof1857.pdf",
       "pdf_path": "history/resource/modern/14.TheRevoltof1857.pdf",
       "status": "COMPLETED",
@@ -2316,7 +2350,7 @@
     {
       "book_id": "fffa63cebbf5ec4bcb020ff7",
       "title": "15.tribalandpeasantsrevolt",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
       "pdf_path": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
       "status": "COMPLETED",
@@ -2330,7 +2364,7 @@
     {
       "book_id": "482159c8aee881539f2028d3",
       "title": "2.ModernHistory-syllabus (1)",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
       "pdf_path": "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
       "status": "COMPLETED",
@@ -2344,7 +2378,7 @@
     {
       "book_id": "324ad6d48f6965187dae4e1c",
       "title": "3.Governors1773-1828infographic",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/3.Governors1773-1828infographic.pdf",
       "pdf_path": "history/resource/modern/3.Governors1773-1828infographic.pdf",
       "status": "COMPLETED",
@@ -2358,7 +2392,7 @@
     {
       "book_id": "427d6bfa5964622328e5ea99",
       "title": "4.GGofIndia1833-1856infographics",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/4.GGofIndia1833-1856infographics.pdf",
       "pdf_path": "history/resource/modern/4.GGofIndia1833-1856infographics.pdf",
       "status": "COMPLETED",
@@ -2372,7 +2406,7 @@
     {
       "book_id": "c48c58f88a2c05bb76f8d4a9",
       "title": "5.Viceroys1856-1948infographics",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/5.Viceroys1856-1948infographics.pdf",
       "pdf_path": "history/resource/modern/5.Viceroys1856-1948infographics.pdf",
       "status": "COMPLETED",
@@ -2386,7 +2420,7 @@
     {
       "book_id": "fd9e04b4a205eb314a7157bc",
       "title": "6.ModernHistory-EuropeanExpansionbefore1857supM (1)",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf",
       "pdf_path": "history/resource/modern/6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf",
       "status": "COMPLETED",
@@ -2400,7 +2434,7 @@
     {
       "book_id": "79d0176ca08f35975720e177",
       "title": "7.ModeratePhase1858-1905",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/7.ModeratePhase1858-1905.pdf",
       "pdf_path": "history/resource/modern/7.ModeratePhase1858-1905.pdf",
       "status": "COMPLETED",
@@ -2414,7 +2448,7 @@
     {
       "book_id": "689d5e1b08a7c9960397159e",
       "title": "8.ModernHistory-1905-1918supM",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/8.ModernHistory-1905-1918supM.pdf",
       "pdf_path": "history/resource/modern/8.ModernHistory-1905-1918supM.pdf",
       "status": "COMPLETED",
@@ -2428,7 +2462,7 @@
     {
       "book_id": "0651221e2020fe2e1726ef90",
       "title": "9.ModernHistory-1918-27supM",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/9.ModernHistory-1918-27supM.pdf",
       "pdf_path": "history/resource/modern/9.ModernHistory-1918-27supM.pdf",
       "status": "COMPLETED",
@@ -2442,7 +2476,7 @@
     {
       "book_id": "7fe31002d6daa656812c03fc",
       "title": "B_L_Grover_A_New_Look_at_Modern_Indian_History",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
       "pdf_path": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
       "status": "ERROR",
@@ -2456,7 +2490,7 @@
     {
       "book_id": "a87a5724fcf901ace7ff9588",
       "title": "Ishita_Banerjee_Dube_History_of_Modern_India",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
       "pdf_path": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
       "status": "COMPLETED",
@@ -2470,21 +2504,22 @@
     {
       "book_id": "c63c45aca3b55c99ff90cba9",
       "title": "NCERT_Class_12_History_Part3_Modern",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
       "pdf_path": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "QUARANTINED_BROKEN_CMAP",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/c63c45aca3b55c99ff90cba9.md",
       "md_sha256": "ba08f82957892309d5b29ef919762aaeb31295b8b23b3c6c98b02299144079ae",
       "pages_done": 178,
       "total_pages": 178,
-      "error": null
+      "error": null,
+      "quarantine_reason": "BROKEN_CMAP"
     },
     {
       "book_id": "2181834e6b81bb240dc87cc2",
       "title": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
       "pdf_path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
       "status": "COMPLETED",
@@ -2498,7 +2533,7 @@
     {
       "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
       "title": "Spectrum_Modern_India_2020_Edition",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
       "pdf_path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
       "status": "COMPLETED",
@@ -2512,7 +2547,7 @@
     {
       "book_id": "028d85e9a4fbb43d39452718",
       "title": "Spectrum_Revision_Notes_Ch1_to_Ch38",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
       "pdf_path": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
       "status": "COMPLETED",
@@ -2526,7 +2561,7 @@
     {
       "book_id": "dc79fd64d950b309ca1c4584",
       "title": "Spectrum_Short_Notes",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/Spectrum_Short_Notes.pdf",
       "pdf_path": "history/resource/modern/Spectrum_Short_Notes.pdf",
       "status": "COMPLETED",
@@ -2540,7 +2575,7 @@
     {
       "book_id": "f607ef7169b2ad33e4f8aaed",
       "title": "Tamil_Nadu_Board_Class_12_History_Modern",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
       "pdf_path": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
       "status": "COMPLETED",
@@ -2554,7 +2589,7 @@
     {
       "book_id": "9d3f4e5d0fd2ec91e0722389",
       "title": "Udaan_Modern_History_2021",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/Udaan_Modern_History_2021.pdf",
       "pdf_path": "history/resource/modern/Udaan_Modern_History_2021.pdf",
       "status": "COMPLETED",
@@ -2568,7 +2603,7 @@
     {
       "book_id": "d4d12604517e87b077bf3ebe",
       "title": "Vision_2021_Modern_History",
-      "subject": "history/modern",
+      "subject": "modern-history",
       "relative_path": "history/resource/modern/Vision_2021_Modern_History.pdf",
       "pdf_path": "history/resource/modern/Vision_2021_Modern_History.pdf",
       "status": "QUARANTINED_ENCRYPTED",
@@ -2600,13 +2635,14 @@
       "subject": "language",
       "relative_path": "language/english/resource/Kiran's_SSC_English_Language_.pdf",
       "pdf_path": "language/english/resource/Kiran's_SSC_English_Language_.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/29dd95f108629f0d143e5e7a.md",
       "md_sha256": "eadcce5f164650df1ddfff373668fecf3bc18f370381266b574d4f17b7e2f14b",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "51d0f289635926ee361a6d9e",
@@ -2614,13 +2650,14 @@
       "subject": "language",
       "relative_path": "language/english/resource/sc gupta english.pdf",
       "pdf_path": "language/english/resource/sc gupta english.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/51d0f289635926ee361a6d9e.md",
       "md_sha256": "65e4b2b39170023c4c17e8f407d8089e8c8c5e8d690528a6d4441c4c6c65c7f8",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "6c5cde40e8385a18b1293907",
@@ -2628,18 +2665,19 @@
       "subject": "language",
       "relative_path": "language/english/resource/sp bakshi english.pdf",
       "pdf_path": "language/english/resource/sp bakshi english.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/6c5cde40e8385a18b1293907.md",
       "md_sha256": "d479ef5081fee59e3dffb7dd45b011665f7f1a295609e815d55739cc0cbcab22",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "44b05656ca68852fa67d9cc5",
       "title": "Vision_2021_Modern_History_unlocked",
-      "subject": "mppsc new nov",
+      "subject": "modern-history",
       "relative_path": "mppsc new nov/sources/pdfs/modern/Vision_2021_Modern_History_unlocked.pdf",
       "pdf_path": "sources/pdfs/modern/Vision_2021_Modern_History_unlocked.pdf",
       "status": "COMPLETED",
@@ -2656,13 +2694,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/22.)  Polity Part-1  (Vision-2021).pdf",
       "pdf_path": "polity/resource/22.)  Polity Part-1  (Vision-2021).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/c0eb0027dcdf81474e1ea5e0.md",
       "md_sha256": "cd0022552b2215120349472d8e05aeb4f1541db73192f6e6823ddbaf6b19008c",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "8ea0a6a00a9be7e434c3227c",
@@ -2670,13 +2709,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/23.)  Polity Part-2    (VISION-2021).pdf",
       "pdf_path": "polity/resource/23.)  Polity Part-2    (VISION-2021).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/8ea0a6a00a9be7e434c3227c.md",
       "md_sha256": "082cfdeb61792fb8711c461841ce1af9587c957f77445205e446d5b4059e779a",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "d7f39a8f153df0fe2068e35f",
@@ -2684,13 +2724,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/24.)  Polity Part-3   (VISION-2021).pdf",
       "pdf_path": "polity/resource/24.)  Polity Part-3   (VISION-2021).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/d7f39a8f153df0fe2068e35f.md",
       "md_sha256": "4032aed1bfb275bb437392db61888a266a0153f190aa9f1d616db1cab19ea0f0",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "323729517b34af4a17a8794d",
@@ -2698,13 +2739,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/25.)  Polity Part-4   (VISION-2021).pdf",
       "pdf_path": "polity/resource/25.)  Polity Part-4   (VISION-2021).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/323729517b34af4a17a8794d.md",
       "md_sha256": "10e91f2aeb773791006b6ac427a62bfaa604cb14ff8f7ee21fa1b64a797fea38",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "67c0932dba67b52bf1e4a8c7",
@@ -2740,13 +2782,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/Ghatna Chakra Preview Purvavlokan Polity 2026 Indian Polity and Governance (Ghatna Chakra) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/Ghatna Chakra Preview Purvavlokan Polity 2026 Indian Polity and Governance (Ghatna Chakra) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/b1ae75c6a4b53a7af964037a.md",
       "md_sha256": "130fff422a100b6eb4ece0ed705741fe65ebbaa7709147d794dd2c75dc350f1c",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "52305784c24542e2fd8a5188",
@@ -2754,13 +2797,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/52305784c24542e2fd8a5188.md",
       "md_sha256": "e6c3c527442db54abec39baf3650a5907e3a483e9f6554f0ad56f9bd879b9e75",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "28213f581e1df2a88c20539b",
@@ -2768,13 +2812,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/28213f581e1df2a88c20539b.md",
       "md_sha256": "c947832c1a3f9d6a2b909073a1a80d041d62314ca621f1184959c9dbe95532e1",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b0f854cccbcfcca76ced0a5f",
@@ -2782,13 +2827,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/Indian Polity (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/Indian Polity (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/b0f854cccbcfcca76ced0a5f.md",
       "md_sha256": "03e9e9d5f72682c6bdfe721f386aba70dcf8513ad9f1721f0bf3b2635b7d9382",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "50f7292a80dcf17840fec1d2",
@@ -2796,13 +2842,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/INDIAN POLITY HINDI NOTES BY IAS NETWORK.pdf",
       "pdf_path": "polity/resource/INDIAN POLITY HINDI NOTES BY IAS NETWORK.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/50f7292a80dcf17840fec1d2.md",
       "md_sha256": "696ba2047536621b560a003746d1de8e3ce9749d452d54fdc7f39bc44b32bbaa",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "6e5a1938f61ed0b4173aa913",
@@ -2810,13 +2857,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/Indian Polity Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/Indian Polity Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/6e5a1938f61ed0b4173aa913.md",
       "md_sha256": "74eaae33b17e4a865c3c5ad47a26aa4cf93494d30fff221f78c0467d2270cf8a",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "02c5f602c7e030ee7a1f27bc",
@@ -2894,13 +2942,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/Laxmikant 8th edition (M. Laxmikant) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/Laxmikant 8th edition (M. Laxmikant) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/ea5452a94bd40c8f595bc155.md",
       "md_sha256": "2e35e4e47bcd7a06af6480b751a1c6f2ee5ee9683be69de1c3c5e7e7ba2ff4a8",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "45c647ad8fd1b4c50be0bad8",
@@ -2950,13 +2999,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/Polity Notes Manuj Jindal AIR 53.pdf",
       "pdf_path": "polity/resource/Polity Notes Manuj Jindal AIR 53.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/c6b3721719781697104ac805.md",
       "md_sha256": "4e237ee6bede872e4749f7d430c9f62b7c5afebfc2833b7aff87876884fceb1a",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b15037a07071dda11884d161",
@@ -2964,13 +3014,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/SAMPOORNA INDIAN POLITY AND CONSTITUTION 1 (onlyIAS) (Z-Library).pdf",
       "pdf_path": "polity/resource/SAMPOORNA INDIAN POLITY AND CONSTITUTION 1 (onlyIAS) (Z-Library).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/b15037a07071dda11884d161.md",
       "md_sha256": "4325772d01e1b1815e92473bb0a5bc35ed5785194b2df4aa06ff65f60100ef0f",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "49f717bb600644c2e84867e0",
@@ -2978,13 +3029,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/SAMPOORNA INDIAN POLITY AND CONSTITUTION 2 (onlyIAS) (Z-Library).pdf",
       "pdf_path": "polity/resource/SAMPOORNA INDIAN POLITY AND CONSTITUTION 2 (onlyIAS) (Z-Library).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/49f717bb600644c2e84867e0.md",
       "md_sha256": "d8d9950440490fe906e0cbc66a614cba6f8ff3d8934ac11209d5d96dff0d5d32",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "e392b65e506e49cf4809c47b",
@@ -2992,13 +3044,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/The Polity  Governance Compendium for IAS Prelims General Studies CSAT Paper 1, UPSC  State PSC (Disha Experts) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/The Polity  Governance Compendium for IAS Prelims General Studies CSAT Paper 1, UPSC  State PSC (Disha Experts) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/e392b65e506e49cf4809c47b.md",
       "md_sha256": "afa6a3d9291b35e13457f88e359b0c0850b639b60f12c823696fb63aa29f5920",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "2b347d0e6cf32f3a9511dbe5",
@@ -3006,13 +3059,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/UPSC 2026 Udaan 500+ Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/UPSC 2026 Udaan 500+ Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/2b347d0e6cf32f3a9511dbe5.md",
       "md_sha256": "42a4c90dabdd39668ce84a0f0431ddf7d878afc47d048cb1f147e74fa721c540",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "aac0e26b87630a961351857b",
@@ -3020,13 +3074,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/UPSC CSE Smash Mains 2026 X-Factor Notes Indian Polity (CivilsDaily IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/UPSC CSE Smash Mains 2026 X-Factor Notes Indian Polity (CivilsDaily IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/aac0e26b87630a961351857b.md",
       "md_sha256": "86b735aedb25adb8be0133ee253219f896a5f2a45f86a160619f01bd11a7d698",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "e291db530823594ef96c8531",
@@ -3034,13 +3089,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/UPSC Mindmap Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/UPSC Mindmap Indian Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/e291db530823594ef96c8531.md",
       "md_sha256": "637fa85051c4a2d9324f45315ffc80602d33ca52f554780f27dd55c920f1ce8d",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "49c7613c4f9c8216ed63e573",
@@ -3048,13 +3104,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/UPSC Prelims 2026 Magnum CA Yearly Polity and Governance (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/UPSC Prelims 2026 Magnum CA Yearly Polity and Governance (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/49c7613c4f9c8216ed63e573.md",
       "md_sha256": "bdcb7c3da809f9870525af61058353245b73fa8693bab6b0b103a7979c1794ac",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "a680fe945b9ab1457f927aac",
@@ -3062,13 +3119,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/UPSC Udaan 2026 Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "pdf_path": "polity/resource/UPSC Udaan 2026 Polity (Physics Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/a680fe945b9ab1457f927aac.md",
       "md_sha256": "9edbbc48b8a6c32de44a674a3db6f63cffe67d6a9c91fe04b76acd6b25215d42",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "054d5bee03a129878f337a3f",
@@ -3076,13 +3134,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1.pdf",
       "pdf_path": "polity/resource/VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1.pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/054d5bee03a129878f337a3f.md",
       "md_sha256": "694b81251c7fe8cc2ae122dbc3cf45d407dbb1efb67246813571ed78ec2aec61",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "a28fcdc1c45405c0e08e0bcd",
@@ -3090,13 +3149,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/Vision Polity 2021 (1).pdf",
       "pdf_path": "polity/resource/Vision Polity 2021 (1).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/a28fcdc1c45405c0e08e0bcd.md",
       "md_sha256": "e76055fa98b02f45b75c1d288a3ea32dc66fe1b5b57a5aa9b40dcca455cf5b0d",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "e9827b7d3bb6a114c448ed5a",
@@ -3202,13 +3262,14 @@
       "subject": "polity",
       "relative_path": "polity/resource/vision/Vision Polity 2021 (3).pdf",
       "pdf_path": "polity/resource/vision/Vision Polity 2021 (3).pdf",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "paper new nov/book_md/60ff3a2b3ef2eeeb44b1d4ce.md",
       "md_sha256": "f021bf23a90d98daf57b5982b8eb40c68b31ff9417cf3d0ffa4c3f23ccfdbb93",
       "pages_done": null,
       "total_pages": null,
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0501128cac4873dee1d82fa9",
@@ -3216,15 +3277,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/0501128cac4873dee1d82fa9/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/0501128cac4873dee1d82fa9/book.md",
       "md_sha256": "50c5cbe156d0a7e49b3776ef1acda4d74df7e17a66ee727fd21b530f859f4f95",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "09e02bfb610d831cddeae5c7",
@@ -3232,15 +3294,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/09e02bfb610d831cddeae5c7/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/09e02bfb610d831cddeae5c7/book.md",
       "md_sha256": "134367015d9922f8bad424eb42aa9a5d33408a25c61c6b2559cadfe5ca23bd14",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "17e91dd7ed6509ae41213a2f",
@@ -3248,15 +3311,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/17e91dd7ed6509ae41213a2f/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/17e91dd7ed6509ae41213a2f/book.md",
       "md_sha256": "d8f4d9749c1d89215dfeb5ed24bcd9d7bec979e203144b1f85d8f23620b2b3e0",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "1871cfa3a2471327263eeade",
@@ -3264,15 +3328,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/1871cfa3a2471327263eeade/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/1871cfa3a2471327263eeade/book.md",
       "md_sha256": "84a7c7660d77cf27dfe5c14ec20cdb97d69c23a339cce3b97d42c2fb1234fdde",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "2851304bcb256b3ee0c6a9ab",
@@ -3280,15 +3345,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/2851304bcb256b3ee0c6a9ab/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/2851304bcb256b3ee0c6a9ab/book.md",
       "md_sha256": "a6c702699a73058d63abb6c2a17c6248a248ae9ccb9dd2a2edd3a534b0e91e30",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "5899c144f2980b4913155cdd",
@@ -3296,15 +3362,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/5899c144f2980b4913155cdd/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/5899c144f2980b4913155cdd/book.md",
       "md_sha256": "160fa5f8e34c40a93433326628060a5d62cf27019c41504ccf30f1155e47284f",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "657a1c5773b893d86446f5f7",
@@ -3312,15 +3379,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/657a1c5773b893d86446f5f7/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/657a1c5773b893d86446f5f7/book.md",
       "md_sha256": "ad7dce1f6a4ea78d7332813234b5b221f4dffce0ba8c25b09e5c32215f1354bd",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "7b49e885712221ad4c69c7b2",
@@ -3328,15 +3396,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/7b49e885712221ad4c69c7b2/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/7b49e885712221ad4c69c7b2/book.md",
       "md_sha256": "c700b90870fdb1e6732580294130166d2806fe29e90f022b4fc8c07f9cd3823a",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "7f761f46942d588a4e3b4803",
@@ -3344,15 +3413,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/7f761f46942d588a4e3b4803/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/7f761f46942d588a4e3b4803/book.md",
       "md_sha256": "4084a8c5198eb03cf69fa207eb9c04bcb3ac39b90b3b24725ea1a822ef32a6c1",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "82b100e7ad4c3604dfca207b",
@@ -3360,15 +3430,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/82b100e7ad4c3604dfca207b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/82b100e7ad4c3604dfca207b/book.md",
       "md_sha256": "4ef97c6da5e6159bd865952e004b425bddc4cefa9369860105fad3fd936ccc6c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "84e3490446e5180ca8e8d619",
@@ -3376,15 +3447,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/84e3490446e5180ca8e8d619/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/84e3490446e5180ca8e8d619/book.md",
       "md_sha256": "8f0d292c3f277858fe1476afd7eb22f033e88236c272f432482f21dbd31d5f2a",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "8d3839ebd9c26988338e87db",
@@ -3392,15 +3464,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/8d3839ebd9c26988338e87db/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/8d3839ebd9c26988338e87db/book.md",
       "md_sha256": "e0e30181e8432f506bef5617acb06403c0293547629e026467208cdeab02cc70",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "8e41035c1bb87a2ed0882826",
@@ -3408,15 +3481,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/8e41035c1bb87a2ed0882826/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/8e41035c1bb87a2ed0882826/book.md",
       "md_sha256": "e2647c3273ee1e6ac6c3277fbfa8a54ab8f4764e9bc46aff623d35871ffcdb07",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "8e83189f00556da34f8781dc",
@@ -3424,15 +3498,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/8e83189f00556da34f8781dc/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/8e83189f00556da34f8781dc/book.md",
       "md_sha256": "29d49a737313989d11eafd80b3639dac5fc0d9ea65266190c5fcded512ff5c8d",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "9577bee2594a4f33af5a146b",
@@ -3440,15 +3515,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/9577bee2594a4f33af5a146b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/9577bee2594a4f33af5a146b/book.md",
       "md_sha256": "72a479bcd89c4d42a3b4dcc16f29a8988a92c5a0b1d5080c554e46f90db7edfb",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "9d029ce1ed352300c5115b84",
@@ -3456,15 +3532,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/9d029ce1ed352300c5115b84/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/9d029ce1ed352300c5115b84/book.md",
       "md_sha256": "32a1291f4298a31ac3b70765c78de0646eeb1079a2f96afc46e8eacfc97d3922",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "9e7b8149d3549a76c871529c",
@@ -3472,15 +3549,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/9e7b8149d3549a76c871529c/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/9e7b8149d3549a76c871529c/book.md",
       "md_sha256": "5d7ae450db18bb23eaed8245a3f54d34704ef6437b13d62d7fb2e8e27810083e",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "a183cd6298f0e233641b4780",
@@ -3488,15 +3566,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/a183cd6298f0e233641b4780/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/a183cd6298f0e233641b4780/book.md",
       "md_sha256": "3638b68a705621420eece6d233fa7f95d67902a35955513455cf59a430053dcf",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "adf36fa7cf49930a612b4e83",
@@ -3504,15 +3583,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/adf36fa7cf49930a612b4e83/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/adf36fa7cf49930a612b4e83/book.md",
       "md_sha256": "218cb89a5b82bb37117c202dc454570dbf80617695b198c1544df472da7b397c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b31ef8f09eb6be7661ff7cb3",
@@ -3520,15 +3600,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/b31ef8f09eb6be7661ff7cb3/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/b31ef8f09eb6be7661ff7cb3/book.md",
       "md_sha256": "5ceeb2dcae7b4526ba478c44a767b189ccb179b2ff03d83ca22ebcfda71e336a",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b34a374691aec1888268bd0c",
@@ -3536,15 +3617,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/b34a374691aec1888268bd0c/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/b34a374691aec1888268bd0c/book.md",
       "md_sha256": "4798c3ff456809f03b94663c8061050c0073732de4749a94b4dc5b3146093f0b",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b539964d6c96e57036f7a85d",
@@ -3552,15 +3634,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/b539964d6c96e57036f7a85d/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/b539964d6c96e57036f7a85d/book.md",
       "md_sha256": "b0a5fc790ffee5ef18a3d3398cb5cd19bb4fe446e8517fa29657bdc91e3adecd",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b6868a9b73f80707d8e7fc4d",
@@ -3568,15 +3651,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/b6868a9b73f80707d8e7fc4d/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/b6868a9b73f80707d8e7fc4d/book.md",
       "md_sha256": "82961af3269e3c4e8d193b484e9cf540fd4c44a52c8409676407b8967bb2bc2b",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "c01ae881369b130c0e2eddce",
@@ -3584,15 +3668,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/c01ae881369b130c0e2eddce/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/c01ae881369b130c0e2eddce/book.md",
       "md_sha256": "4bac40f0c56e7dc39ec6443d0685dc55ef044f6b2537348dd851919c595e496d",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "c643bece5b1d888bed6cfe6b",
@@ -3600,15 +3685,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/c643bece5b1d888bed6cfe6b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/c643bece5b1d888bed6cfe6b/book.md",
       "md_sha256": "96f8d67c4523042f663e4b7f4ad0a0135e4cfc80e8955384b0c7d81e350ea971",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "da434e41b462ad21d1a3a5c0",
@@ -3616,15 +3702,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/da434e41b462ad21d1a3a5c0/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/da434e41b462ad21d1a3a5c0/book.md",
       "md_sha256": "8a4fc263e23c446b9a08eb0b2ad9007890f6870f7c25a52b333666413da91203",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "daddb1f025779afe088d2983",
@@ -3632,15 +3719,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/daddb1f025779afe088d2983/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/daddb1f025779afe088d2983/book.md",
       "md_sha256": "548bd01ce077f4dacda24447d216ced026da389909ce01ed191b8f39aa54eef9",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "de03b9c48441bbf140bc7a7d",
@@ -3648,15 +3736,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/de03b9c48441bbf140bc7a7d/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/de03b9c48441bbf140bc7a7d/book.md",
       "md_sha256": "c93ed1cedc0752577909a13ba315e6a14663d5e30cc601c45521f0cac1ae598f",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "e160631a7c6442c170cf54ca",
@@ -3664,15 +3753,16 @@
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/e160631a7c6442c170cf54ca/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/ancient-history/books/e160631a7c6442c170cf54ca/book.md",
       "md_sha256": "33b80467de8c2e8816d65fb87e330edce1aa14c9492e93167b4bd69912835c55",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "1ea5bb15bf6dda36d00b4805",
@@ -3680,15 +3770,16 @@
       "subject": "art_culture",
       "relative_path": "work/subjects/art_culture/books/1ea5bb15bf6dda36d00b4805/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/art_culture/books/1ea5bb15bf6dda36d00b4805/book.md",
       "md_sha256": "401acb137b3e70c41bdf759e995e0aeee03c0370449ccc4db8f8db2fd7183432",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "4ddcab6e1b20eadcd91cb82b",
@@ -3696,15 +3787,16 @@
       "subject": "art_culture",
       "relative_path": "work/subjects/art_culture/books/4ddcab6e1b20eadcd91cb82b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/art_culture/books/4ddcab6e1b20eadcd91cb82b/book.md",
       "md_sha256": "f485598ad3c673e19af226f04face6c433e954814950cb67b0e159a22e490e5c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "7a4b543b848aebfa83b02e1f",
@@ -3712,15 +3804,16 @@
       "subject": "art_culture",
       "relative_path": "work/subjects/art_culture/books/7a4b543b848aebfa83b02e1f/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/art_culture/books/7a4b543b848aebfa83b02e1f/book.md",
       "md_sha256": "cda0fb8d8987ea42f98c8a460dfcf9a0d05b037ce33d82db84e8ae7e56eaa235",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "7c1aed3c908afd9e57e287bf",
@@ -3728,15 +3821,16 @@
       "subject": "art_culture",
       "relative_path": "work/subjects/art_culture/books/7c1aed3c908afd9e57e287bf/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/art_culture/books/7c1aed3c908afd9e57e287bf/book.md",
       "md_sha256": "01977ec6b895f4fa34baf20e994f1a7243b499b6a2c318ed01aeeef83d9089d9",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "a4ffaae0ba537722f2aa7449",
@@ -3744,15 +3838,16 @@
       "subject": "art_culture",
       "relative_path": "work/subjects/art_culture/books/a4ffaae0ba537722f2aa7449/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/art_culture/books/a4ffaae0ba537722f2aa7449/book.md",
       "md_sha256": "0f0e91126d4cd109148ba9162f9204a18c79bf783f7631d86b7295d8332e7d9d",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "acb6f57e6136c151841cf13d",
@@ -3760,15 +3855,16 @@
       "subject": "art_culture",
       "relative_path": "work/subjects/art_culture/books/acb6f57e6136c151841cf13d/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/art_culture/books/acb6f57e6136c151841cf13d/book.md",
       "md_sha256": "d8f93d853fb07d3f252c503814c072440deb3bc4225073ea745b5da9ccd3277b",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b4195aee5a12f04b18eadaf5",
@@ -3776,15 +3872,16 @@
       "subject": "art_culture",
       "relative_path": "work/subjects/art_culture/books/b4195aee5a12f04b18eadaf5/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/art_culture/books/b4195aee5a12f04b18eadaf5/book.md",
       "md_sha256": "7b68393d0710a2713079b27a86b9536e2197e007527e156b8830f21f77d54af7",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "d57dfd65e0cfaa810f0a789c",
@@ -3792,15 +3889,16 @@
       "subject": "art_culture",
       "relative_path": "work/subjects/art_culture/books/d57dfd65e0cfaa810f0a789c/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/art_culture/books/d57dfd65e0cfaa810f0a789c/book.md",
       "md_sha256": "9f13b38fc92168b34c1b7969962d2c8fc4f035426f5ccb7fc8618e07f4810828",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0359978aed2d82f98f12b588",
@@ -3808,15 +3906,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/0359978aed2d82f98f12b588/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/0359978aed2d82f98f12b588/book.md",
       "md_sha256": "44404df5f178ff75de1bcd43f5e695ef97eff7c37d06c00443fb22f436c12172",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "047fb3a4da6716ac7d72b89b",
@@ -3824,15 +3923,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/047fb3a4da6716ac7d72b89b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/047fb3a4da6716ac7d72b89b/book.md",
       "md_sha256": "a4af1de95d6b3139a7c3a0e0df398bf809d1c82b8ff05ed56f05a0d077abe5bc",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "06e23916794f94e7e59d8652",
@@ -3840,15 +3940,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/06e23916794f94e7e59d8652/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/06e23916794f94e7e59d8652/book.md",
       "md_sha256": "853401c16e200d8b06eed51554b2012cb6df70ce9595e68f4377350d84f6116f",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "07666c1cde81c4874a969edf",
@@ -3856,15 +3957,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/07666c1cde81c4874a969edf/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/07666c1cde81c4874a969edf/book.md",
       "md_sha256": "c436acc7dbc918d8d586b679e5f5d0eb75fc05c564101550ddf54d0644bcb65a",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0d5e0b3be69289fbd279b334",
@@ -3872,15 +3974,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/0d5e0b3be69289fbd279b334/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/0d5e0b3be69289fbd279b334/book.md",
       "md_sha256": "7336b2f4862d0eeed8a821f4e7066da052e2d2937ea1f0896ccccf8ae69ec715",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "11ebf117932df48ac618ed73",
@@ -3888,15 +3991,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/11ebf117932df48ac618ed73/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/11ebf117932df48ac618ed73/book.md",
       "md_sha256": "0af3e542c96dc76bfdb2b1a6594f42901da9bdf0d04207c97be373b65ba8914c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "2313224c3d55df820c6cf8b2",
@@ -3904,15 +4008,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/2313224c3d55df820c6cf8b2/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/2313224c3d55df820c6cf8b2/book.md",
       "md_sha256": "d42e811c38bc60731aa8d8696a5c714dcae2527ece3cf1a67d32a7f8fa2bc164",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "29a6d4377a7646d5aa79503b",
@@ -3920,15 +4025,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/29a6d4377a7646d5aa79503b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/29a6d4377a7646d5aa79503b/book.md",
       "md_sha256": "1a509caab76d1f7cdc7c27b08adc33b169a828e0a31af80f25e88a0824833c5d",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "2a47b95333e202de0b2dab64",
@@ -3936,15 +4042,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/2a47b95333e202de0b2dab64/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/2a47b95333e202de0b2dab64/book.md",
       "md_sha256": "66d628ca7ced1e42d5ffffab4381b14751ea8ac41c5b01591df7578b562343f2",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "31b995d49d1ad1367e2a6944",
@@ -3952,15 +4059,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/31b995d49d1ad1367e2a6944/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/31b995d49d1ad1367e2a6944/book.md",
       "md_sha256": "940bc1eb73fdb33c1603c88be360309d66fa80779eb9b8d2ea7c1a92751a9876",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "33800729a341e4a2efd1f315",
@@ -3968,15 +4076,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/33800729a341e4a2efd1f315/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/33800729a341e4a2efd1f315/book.md",
       "md_sha256": "1e2010ffcfe80dbc6aa85002d750f93decd7feef32d46c362f7706c76573b8b6",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "33cf9de7f0f4c47f837c9a4b",
@@ -3984,15 +4093,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/33cf9de7f0f4c47f837c9a4b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/33cf9de7f0f4c47f837c9a4b/book.md",
       "md_sha256": "cfc2072f12d5adee0a07046a83fd67b4e4d0f9da85cce6ea9c8edf14b2a6b815",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "370befb49fa26e67008bb290",
@@ -4000,15 +4110,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/370befb49fa26e67008bb290/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/370befb49fa26e67008bb290/book.md",
       "md_sha256": "8e93719c3f7245032818a1c9d1b225e3b477d868d16dfab8d233eed304d30265",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "415f940c1be5fe7b312dd9ff",
@@ -4016,15 +4127,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/415f940c1be5fe7b312dd9ff/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/415f940c1be5fe7b312dd9ff/book.md",
       "md_sha256": "1f7e392c89460b1b6a921f2006fc2078a89ec2da128ccba449b59424a5849ee4",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "517b122e3f08a9743945f2b8",
@@ -4032,15 +4144,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/517b122e3f08a9743945f2b8/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/517b122e3f08a9743945f2b8/book.md",
       "md_sha256": "b1e62cf811093f197287e699798c4fd04e082c47a4a61882230c8077e7b30e16",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "530b53b9555397dcfe2aacaf",
@@ -4048,15 +4161,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/530b53b9555397dcfe2aacaf/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/530b53b9555397dcfe2aacaf/book.md",
       "md_sha256": "492b7d38b585b33c1d01936ad917ff02a392292f99460a17238219d453047344",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "57de2d27d189fab1379cdf28",
@@ -4064,15 +4178,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/57de2d27d189fab1379cdf28/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/57de2d27d189fab1379cdf28/book.md",
       "md_sha256": "ef6606da23e7a3a48272f05f905c1263425a63158d835baf909b6dbd05de7840",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "5ddce119ae56bb4a6e9f1ea4",
@@ -4080,15 +4195,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/5ddce119ae56bb4a6e9f1ea4/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/5ddce119ae56bb4a6e9f1ea4/book.md",
       "md_sha256": "50ad3a1f44837e9f29d75ca9bac5e6adf5b3356806993c6de9bd37c77f69a17c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "631501f1eefe4a5f2bc78f8f",
@@ -4096,15 +4212,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/631501f1eefe4a5f2bc78f8f/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/631501f1eefe4a5f2bc78f8f/book.md",
       "md_sha256": "e4fa5c0c941d106253c2f896ecab2147bd6e09e20f6786d960b587703f64384c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "6a953153a3c647ed88d0d253",
@@ -4112,15 +4229,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/6a953153a3c647ed88d0d253/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/6a953153a3c647ed88d0d253/book.md",
       "md_sha256": "984c3e6970f0d7698ff5c1c92101be5c65da8b007fc6c838c9e55ce5406dcfe3",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "7a59ea2660705ed5877304b7",
@@ -4128,15 +4246,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/7a59ea2660705ed5877304b7/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/7a59ea2660705ed5877304b7/book.md",
       "md_sha256": "38305a13933cec8ba65d957db3220fc8e00af0761e3d151b0a9ea79a6e56f9cb",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "7da612effd4d96fe7567e58d",
@@ -4144,15 +4263,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/7da612effd4d96fe7567e58d/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/7da612effd4d96fe7567e58d/book.md",
       "md_sha256": "ec32bcee7d2f47606e35dbbd9959c8f575da832fb1e179e3f66ea380bdbb521c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "81af36836721962b14014a6f",
@@ -4160,15 +4280,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/81af36836721962b14014a6f/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/81af36836721962b14014a6f/book.md",
       "md_sha256": "2decd2811f2803004d5356467f4a34ae47905db4cb163d2e2b6134f56a072eb7",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "82eb7138a6476921e2486157",
@@ -4176,15 +4297,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/82eb7138a6476921e2486157/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/82eb7138a6476921e2486157/book.md",
       "md_sha256": "c41afdd3380e16b2e8d6d892882077e618414f71af9256f9a072b34c8309806d",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "8779c397e5965619b4586139",
@@ -4192,15 +4314,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/8779c397e5965619b4586139/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/8779c397e5965619b4586139/book.md",
       "md_sha256": "eb7e489eba1ed897141b76270bf0d223ef1c0961a01f3cc415d08421ee7d82d4",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "894f3c2e7282915787e60645",
@@ -4208,15 +4331,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/894f3c2e7282915787e60645/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/894f3c2e7282915787e60645/book.md",
       "md_sha256": "a41b56827b0a70e70682368165ec226bcdf7b2a766bf8f63e835044048b9b38e",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "9c721b87881423ddc2c2e97a",
@@ -4224,15 +4348,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/9c721b87881423ddc2c2e97a/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/9c721b87881423ddc2c2e97a/book.md",
       "md_sha256": "f0e425ebab11ec00f1444517d6f628f1e7137dba60b53458398637a713298ad2",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "acd92d53b71d32dc6d5ea1ef",
@@ -4240,15 +4365,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/acd92d53b71d32dc6d5ea1ef/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/acd92d53b71d32dc6d5ea1ef/book.md",
       "md_sha256": "b988bb9f57aa7418b1f6241300e9907e947f31aa0079c22968117301862f3af5",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "adc94c659fe6533a3a0ccc48",
@@ -4256,15 +4382,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/adc94c659fe6533a3a0ccc48/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/adc94c659fe6533a3a0ccc48/book.md",
       "md_sha256": "662831c510bae9c9336098c43d1a82f4ad10220829efd6618b9ea5757058b15a",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b783e5aa2784c7d6f56aea87",
@@ -4272,15 +4399,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/b783e5aa2784c7d6f56aea87/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/b783e5aa2784c7d6f56aea87/book.md",
       "md_sha256": "091dc2ac830342641f2b9139b68b4f149c23f7b05ebee7a27adfbb958c26280a",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "c3441bb586637ae0df66f474",
@@ -4288,15 +4416,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/c3441bb586637ae0df66f474/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/c3441bb586637ae0df66f474/book.md",
       "md_sha256": "eb612e0d5d5d7a30b2f056d6322286edcb526758a799015a624d01679fdd96d6",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "c46c9401b8623e507b7c1706",
@@ -4304,15 +4433,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/c46c9401b8623e507b7c1706/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/c46c9401b8623e507b7c1706/book.md",
       "md_sha256": "eeae97093c6c3ac697f62fba50a5edc9d2a0e248363885c2141c23de908195e5",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "cd933d5a6d56f1cb5df34cf3",
@@ -4320,15 +4450,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/cd933d5a6d56f1cb5df34cf3/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/cd933d5a6d56f1cb5df34cf3/book.md",
       "md_sha256": "a97226b8a752371563889f6b38438a98539f77f5dbd6806b7a3c884ca27b9a99",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "ce2d4330f9a6f457be3158ca",
@@ -4336,15 +4467,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/ce2d4330f9a6f457be3158ca/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/ce2d4330f9a6f457be3158ca/book.md",
       "md_sha256": "c9d148f4e6a4d469a6cf5e7e689159f56fc74b3f399db8f65d078c9732a7863b",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "f00dca3f3a097135ce933318",
@@ -4352,15 +4484,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/f00dca3f3a097135ce933318/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/f00dca3f3a097135ce933318/book.md",
       "md_sha256": "757c01733d3bf50f1492cdefa04fec3c86767fa0c892806a2b8edfc8f9d90f6f",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "f11048a70ec18bfa7173c79a",
@@ -4368,15 +4501,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/f11048a70ec18bfa7173c79a/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/f11048a70ec18bfa7173c79a/book.md",
       "md_sha256": "943e76e5fdfefbb5e9af408c016b28a6c5fe66080f8b56d330337da673a831ec",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "f4cf319019e171ef0a8f58d3",
@@ -4384,15 +4518,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/f4cf319019e171ef0a8f58d3/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/f4cf319019e171ef0a8f58d3/book.md",
       "md_sha256": "047f1f4c37a793b91237d0f3f48e68ae0bcecaba0ec5584cb66bf07738cee6ba",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "fde26684638bca3905a07f14",
@@ -4400,15 +4535,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/fde26684638bca3905a07f14/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/fde26684638bca3905a07f14/book.md",
       "md_sha256": "19e2dbdca09a46af97181dc5637367ff6298af6a3a7a99388a92bc92deba3ca1",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "fef484d205a28a68273bc843",
@@ -4416,15 +4552,16 @@
       "subject": "current_affairs",
       "relative_path": "work/subjects/current_affairs/books/fef484d205a28a68273bc843/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/current_affairs/books/fef484d205a28a68273bc843/book.md",
       "md_sha256": "68cb108963d391d15dd7444c01f4382e1e57784297fab609bca6fc362758cea3",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0cc3c2fa37800a3e0ea5d2cf",
@@ -4672,15 +4809,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/0031cea588519f51242375be/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/0031cea588519f51242375be/book.md",
       "md_sha256": "c74cc464ff3af2627e1b7b7f212bbc4458653fdf77cf45d3e3ccc40d3bd9ad24",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "01341d212313e73c65020b5e",
@@ -4688,15 +4826,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/01341d212313e73c65020b5e/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/01341d212313e73c65020b5e/book.md",
       "md_sha256": "b5f674390844e070c7f4f374066ec77ade4c311f57ef5203e12be5cc175cc9eb",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0b2f1d7c4f9e5e063180733a",
@@ -4704,15 +4843,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/0b2f1d7c4f9e5e063180733a/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/0b2f1d7c4f9e5e063180733a/book.md",
       "md_sha256": "4679bd514160b33e25a766ec8378fb6a1431661c18596f81734c7526e2f79867",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0cd7c219a8bec2bc9d027a1d",
@@ -4720,15 +4860,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/0cd7c219a8bec2bc9d027a1d/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/0cd7c219a8bec2bc9d027a1d/book.md",
       "md_sha256": "444deb5a3f73e4a210fdbd6a6bf015aece6d33bdc5d1eaa674fb5878df1cb07f",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0d7e7e99d188e86922599aa8",
@@ -4736,15 +4877,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/0d7e7e99d188e86922599aa8/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/0d7e7e99d188e86922599aa8/book.md",
       "md_sha256": "d41d7bd86f78f4c5694122b025fdfe0329eed2eb817f27783239cc2713be9e9e",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "1478a867120ff4ee408ff7b2",
@@ -4752,15 +4894,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/1478a867120ff4ee408ff7b2/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/1478a867120ff4ee408ff7b2/book.md",
       "md_sha256": "282f72ec454d8318ecd2c109e0bf842f4b838a233d727e22e5f304a4919787f3",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "16acc2e6c1e0ec803b1e2c97",
@@ -4768,15 +4911,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/16acc2e6c1e0ec803b1e2c97/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/16acc2e6c1e0ec803b1e2c97/book.md",
       "md_sha256": "103510d37b5b98507ffc3dec64522d1b37ccce477b53df68a31efee375c4c1c4",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "16fa1d6ff90d7d1be89a4940",
@@ -4784,15 +4928,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/16fa1d6ff90d7d1be89a4940/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/16fa1d6ff90d7d1be89a4940/book.md",
       "md_sha256": "22cb8fc9c85fea237d6f970f2ae519dd510f783d798b584b84e597b783fcc42c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "1a2e7b2dda1d8b45bd583735",
@@ -4800,15 +4945,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/1a2e7b2dda1d8b45bd583735/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/1a2e7b2dda1d8b45bd583735/book.md",
       "md_sha256": "23d0da2f18f53829cc0bddda4cdb5ecd264430503fb7d1e77cdb1f7c57cf9ad7",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "2c7ac4a0f99ed6903800439b",
@@ -4816,15 +4962,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/2c7ac4a0f99ed6903800439b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/2c7ac4a0f99ed6903800439b/book.md",
       "md_sha256": "d2d68935c51eef93f618bc5308b704e0ee302026999f5a8e112f627a16fa22e9",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "3cb67bd644c722aecd8e9fc2",
@@ -4832,15 +4979,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/3cb67bd644c722aecd8e9fc2/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/3cb67bd644c722aecd8e9fc2/book.md",
       "md_sha256": "97895151bb66cbd1e5dfdb1e4516c4c55afa00a66939cc644db900bfaea4fb7c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "4958814f60cb550f028b2407",
@@ -4848,15 +4996,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/4958814f60cb550f028b2407/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/4958814f60cb550f028b2407/book.md",
       "md_sha256": "9e77bb3eccb7878eb9455c0f5ccb816ebbf02d9ff3715c30be0f3647d77c6eb7",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "5031124be703b7a75fc67df4",
@@ -4864,15 +5013,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/5031124be703b7a75fc67df4/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/5031124be703b7a75fc67df4/book.md",
       "md_sha256": "852ed715ddab90d9e0a6362d97822dff5146392865e63724aa036a74182821f6",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "5da720006b7ffdd518464a9d",
@@ -4880,15 +5030,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/5da720006b7ffdd518464a9d/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/5da720006b7ffdd518464a9d/book.md",
       "md_sha256": "d702f119845b2312f929038581a463c30a3cf0c35056ea1053403c9324881acc",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "61c86dfd4342794735d4de7a",
@@ -4896,15 +5047,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/61c86dfd4342794735d4de7a/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/61c86dfd4342794735d4de7a/book.md",
       "md_sha256": "400b95f3e7bc6dffd23ee8c898fe1d7399d756703daba789b523c1a27f192634",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "6a40442cc3410cc47e859b91",
@@ -4912,15 +5064,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/6a40442cc3410cc47e859b91/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/6a40442cc3410cc47e859b91/book.md",
       "md_sha256": "25952d015b05b30f592622f5620dbd0ae1d5202851f4f0add5ee9e24dfc444d9",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "75637927f1d1d5121ca8afdd",
@@ -4928,15 +5081,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/75637927f1d1d5121ca8afdd/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/75637927f1d1d5121ca8afdd/book.md",
       "md_sha256": "ec8168074f379637ddcfa75e27f16787c6161aa0c43887c6f3b82fa7b77d8644",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "7e765e98ba9a51e4873ad8b3",
@@ -4944,15 +5098,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/7e765e98ba9a51e4873ad8b3/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/7e765e98ba9a51e4873ad8b3/book.md",
       "md_sha256": "2cace0b1f9c68c6f9f02dd31298b563d9bde72f9c5bbc5ee74b99c96f4290306",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "844e47528d4337b07a5b9242",
@@ -4960,15 +5115,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/844e47528d4337b07a5b9242/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/844e47528d4337b07a5b9242/book.md",
       "md_sha256": "a51db3e8366df5ec7ef59b331500c7ed6e911eaf1dd8f9b016630e78df68060c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "85df8fbb116ccf97abff4bd8",
@@ -4976,15 +5132,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/85df8fbb116ccf97abff4bd8/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/85df8fbb116ccf97abff4bd8/book.md",
       "md_sha256": "2e370c28809882404c1b16cae7378d92247dbeaa9204a4d7192c2ffb951c215a",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "88fb344222d420cb9de823d0",
@@ -4992,15 +5149,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/88fb344222d420cb9de823d0/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/88fb344222d420cb9de823d0/book.md",
       "md_sha256": "3bc1230fde8e0354bed071dda689390763d5567decb4cfba35eae560ecef03c2",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "8befe0cd5ce8da10910f00e6",
@@ -5008,15 +5166,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/8befe0cd5ce8da10910f00e6/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/8befe0cd5ce8da10910f00e6/book.md",
       "md_sha256": "bc547c7bf18229ad713f22c9d7e7db130131d6dfcbf4efde9fc69fbf25efb761",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "8e71bcc826fe4c4650449a72",
@@ -5024,15 +5183,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/8e71bcc826fe4c4650449a72/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/8e71bcc826fe4c4650449a72/book.md",
       "md_sha256": "d88b9e99012a8f08712197725bd8536dc2a576bf4a18a0569d440d40413d615c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "96fb3be4db25d4cb666500a3",
@@ -5040,15 +5200,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/96fb3be4db25d4cb666500a3/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/96fb3be4db25d4cb666500a3/book.md",
       "md_sha256": "dbcc97af968a2bd9de50cc1e9123d24ca9ed12d12ee48da000cdd32061bb1e54",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "9a9f7a40485773ed67743b44",
@@ -5056,15 +5217,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/9a9f7a40485773ed67743b44/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/9a9f7a40485773ed67743b44/book.md",
       "md_sha256": "019c1ad106be4d1a02a771f93b95eeae8bd3e6a8dfe8fad257178dde15d1a8af",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "a1ead8e3526bf03e01bd3800",
@@ -5072,15 +5234,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/a1ead8e3526bf03e01bd3800/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/a1ead8e3526bf03e01bd3800/book.md",
       "md_sha256": "c2ea8b83990928ae03b3aef1339ece2a80968aab7ffcd3bc2c5640a5b6f92e36",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "a4210946c35aa678fc93a0f7",
@@ -5088,15 +5251,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/a4210946c35aa678fc93a0f7/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/a4210946c35aa678fc93a0f7/book.md",
       "md_sha256": "891351f168c63c6d2e3ea386c163bfe2310ff8a6c9e711ca06685cb09af9db8c",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "a5a60191f041d9ea3c8394f1",
@@ -5104,15 +5268,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/a5a60191f041d9ea3c8394f1/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/a5a60191f041d9ea3c8394f1/book.md",
       "md_sha256": "8d847edf262c2dab98d6fc271f54e24051e5c9b6cf1ad20e810225ab17e67f42",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "aa13d7d4ce66f7b132d6e487",
@@ -5120,15 +5285,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/aa13d7d4ce66f7b132d6e487/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/aa13d7d4ce66f7b132d6e487/book.md",
       "md_sha256": "7391f13141db0f03f701f4b5d85da21e74887b06e95c5618ab38c2eae4b830f6",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "aac1bec0c94eb111e8b9c19e",
@@ -5136,15 +5302,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/aac1bec0c94eb111e8b9c19e/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/aac1bec0c94eb111e8b9c19e/book.md",
       "md_sha256": "ebc2ebba75741963d810cb6d31d5c3ce557e93132616c92f45a483ef548403b9",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b044bd11a3e7102d71aff38b",
@@ -5152,15 +5319,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/b044bd11a3e7102d71aff38b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/b044bd11a3e7102d71aff38b/book.md",
       "md_sha256": "b128203fca5a9278b64a21c56cea8d136f26a930b9a4b7d6055b0c18d8e218bf",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b0c22721ca43f0ab9e1dd9a1",
@@ -5168,15 +5336,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/b0c22721ca43f0ab9e1dd9a1/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/b0c22721ca43f0ab9e1dd9a1/book.md",
       "md_sha256": "a027cb5737a3a70b51c507b542c6376aae9e2037b83d66e93aa2891155889946",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "c369f3900940d98045c2dd08",
@@ -5184,15 +5353,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/c369f3900940d98045c2dd08/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/c369f3900940d98045c2dd08/book.md",
       "md_sha256": "e2b17a0254860a5bcfe6f0f185d6de34cf64fdc8e6c102abe8cd2ad2f88907ba",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "c62f0f319a157caa3e20acd7",
@@ -5200,15 +5370,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/c62f0f319a157caa3e20acd7/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/c62f0f319a157caa3e20acd7/book.md",
       "md_sha256": "98bbf224d76c48eedd5be5d63348a481b100b501419a625d6af88053f468b121",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "c64693df83e0acbb72e095a4",
@@ -5216,15 +5387,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/c64693df83e0acbb72e095a4/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/c64693df83e0acbb72e095a4/book.md",
       "md_sha256": "b36f758a017f1e77fc5b85d374768008696f4f45b2649b647a9fcf2ba80f166f",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "cded3d08a60ba2f5cc74c966",
@@ -5232,15 +5404,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/cded3d08a60ba2f5cc74c966/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/cded3d08a60ba2f5cc74c966/book.md",
       "md_sha256": "d8fbbd5f46da21180b9604a0521c61b9cc4ee398c78b0fa60d9f395c54aac60e",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "d01dba52d1199427d8fe4aa5",
@@ -5248,15 +5421,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/d01dba52d1199427d8fe4aa5/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/d01dba52d1199427d8fe4aa5/book.md",
       "md_sha256": "37ef10a7d5db3e73089e91adc658cf2854dbdc5644f5091af2b700f7839c0579",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "e203765267e5627ad6e8b6ba",
@@ -5264,15 +5438,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/e203765267e5627ad6e8b6ba/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/e203765267e5627ad6e8b6ba/book.md",
       "md_sha256": "b57777f9ab0ccbccea8b3aebce15c4ff731e55b6f7c767073e659bc3c96ad764",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "e6f875b84bbb356c88f31631",
@@ -5280,15 +5455,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/e6f875b84bbb356c88f31631/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/e6f875b84bbb356c88f31631/book.md",
       "md_sha256": "47d220c2fcd7f709b273dd67c236902126e626a6fa81e8f749fd1a9004f8e9bd",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "f68a7de905ff05c6ab76c6bc",
@@ -5296,15 +5472,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/f68a7de905ff05c6ab76c6bc/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/f68a7de905ff05c6ab76c6bc/book.md",
       "md_sha256": "654d80212f29eaee0c965063cffec8c786a87196d4c38ee610a1c7895a796139",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "fd9a4dc739af4940493f8226",
@@ -5312,15 +5489,16 @@
       "subject": "english",
       "relative_path": "work/subjects/english/books/fd9a4dc739af4940493f8226/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/english/books/fd9a4dc739af4940493f8226/book.md",
       "md_sha256": "87eff89a5e80f6ebf56ebe55c371343913310390c6c5fbd4cf7c56f9e80a6682",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "020fba7cbf51b988a7ea02a9",
@@ -5888,15 +6066,16 @@
       "subject": "maths",
       "relative_path": "work/subjects/maths/books/b6c8436aa26d84c5a427ef0b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/maths/books/b6c8436aa26d84c5a427ef0b/book.md",
       "md_sha256": "427ac2193c92b3c4d7031df3eb0ed18bc6b3b110d895279835275c9485f66fb8",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "cbdcbe7d9f33f50880c721ad",
@@ -5904,15 +6083,16 @@
       "subject": "medieval-history",
       "relative_path": "work/subjects/medieval-history/books/cbdcbe7d9f33f50880c721ad/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/medieval-history/books/cbdcbe7d9f33f50880c721ad/book.md",
       "md_sha256": "5b99fd21ccb9deb6b094a8f84f656107dcc6d462323a85e44de50700c9665971",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "07feaf8748adcb479d2fadd2",
@@ -5920,15 +6100,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/07feaf8748adcb479d2fadd2/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/07feaf8748adcb479d2fadd2/book.md",
       "md_sha256": "fc037da67825cdb585f8c5ba3962f6fc31b44321023728b7888bbc270a23f232",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "237b37419259df7a6dbf164b",
@@ -5936,15 +6117,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/237b37419259df7a6dbf164b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/237b37419259df7a6dbf164b/book.md",
       "md_sha256": "538d57ea966c71fc8e10e3839763b6ab11fac2221cd9ad11919993f608f8d49e",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "29f1abaed643749a7f8a102a",
@@ -5952,15 +6134,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/29f1abaed643749a7f8a102a/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/29f1abaed643749a7f8a102a/book.md",
       "md_sha256": "6a5d80d1bd19b7900e3f01429515cf0a218e7b10860d2c1be8f058378f4d0d4e",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "2c6db25fda723ca4537b5c16",
@@ -5968,15 +6151,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/2c6db25fda723ca4537b5c16/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/2c6db25fda723ca4537b5c16/book.md",
       "md_sha256": "866afc3e0acddb73b9d659acbdbd115355797374ad83908cd2c0f9663e657368",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "38450c53c6e5d54b0bbe7fd7",
@@ -5984,15 +6168,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/38450c53c6e5d54b0bbe7fd7/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/38450c53c6e5d54b0bbe7fd7/book.md",
       "md_sha256": "b7311ae94fd8ec4591fb96b8cd4b44e2bac646b9620940927053de3eb25fece2",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "3c1d21e6711713df4172cfd2",
@@ -6000,15 +6185,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/3c1d21e6711713df4172cfd2/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/3c1d21e6711713df4172cfd2/book.md",
       "md_sha256": "fa777a087deb5bab244c238cd92c4cd567acbf511febff83191995315041cf67",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "4087f65a22149eff109c7516",
@@ -6016,15 +6202,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/4087f65a22149eff109c7516/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/4087f65a22149eff109c7516/book.md",
       "md_sha256": "a10a32e9eb6d4222994ce2756cdd66a634b0bb5464e4b230a4875e544aa47e61",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "41633f80d44073c128350d1b",
@@ -6032,15 +6219,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/41633f80d44073c128350d1b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/41633f80d44073c128350d1b/book.md",
       "md_sha256": "8b133f39af13a0b1413ee86543c658b86f62255c8af86c48fc945620ac9dff29",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "42dd99a67bf8119496472800",
@@ -6048,15 +6236,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/42dd99a67bf8119496472800/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/42dd99a67bf8119496472800/book.md",
       "md_sha256": "d5bccd2c12d172c11872bad2bb66020699ca5f1eac2652c9f79c250d7be3bd02",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "47d55db1b76aabc4beab4140",
@@ -6064,15 +6253,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/47d55db1b76aabc4beab4140/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/47d55db1b76aabc4beab4140/book.md",
       "md_sha256": "a05c301b3898f15b779d4d1b5e60414cc5d57e539e49b2ae172a1729a2a3fa21",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "6034545335c9a9634b7064e3",
@@ -6080,15 +6270,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/6034545335c9a9634b7064e3/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/6034545335c9a9634b7064e3/book.md",
       "md_sha256": "609daeea85f9f07e096fef41ad6dc74d49e961ed2573de22a74fbfdd79f21de8",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "636a38af58b6235ac98272c8",
@@ -6096,15 +6287,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/636a38af58b6235ac98272c8/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/636a38af58b6235ac98272c8/book.md",
       "md_sha256": "cccaeaebb18ec046c54e30fae702103e53e6398680a8134aaee400df919aa466",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "68520f64cb2118986197d342",
@@ -6112,15 +6304,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/68520f64cb2118986197d342/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/68520f64cb2118986197d342/book.md",
       "md_sha256": "f138d368c04cd46f765ddcbc4ffc317771581b40488757f98265c571689c81eb",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "8291580303f7efedce5f07b0",
@@ -6128,15 +6321,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/8291580303f7efedce5f07b0/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/8291580303f7efedce5f07b0/book.md",
       "md_sha256": "e1ea833dc5269b68a720ad69f4d4fdd24ea46551d3bd7f421a9295583463d26e",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "845f7b4294985eda5c2cd1e6",
@@ -6144,15 +6338,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/845f7b4294985eda5c2cd1e6/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/845f7b4294985eda5c2cd1e6/book.md",
       "md_sha256": "d51ad6158d22c9ce3a8ad0c3cf90fa6e4c86ef6bd83f6c253846cd0779dd678e",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "887c81b946ca96665aabde9d",
@@ -6160,15 +6355,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/887c81b946ca96665aabde9d/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/887c81b946ca96665aabde9d/book.md",
       "md_sha256": "6e933069634cd020f6d38a6bd79ee09e75534b53ed13c48dd4041a823744e702",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "8bbd67e66177040a8b6bc268",
@@ -6176,15 +6372,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/8bbd67e66177040a8b6bc268/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/8bbd67e66177040a8b6bc268/book.md",
       "md_sha256": "497b4b4d692a0c2237bf143381464a45a3c458ae63dca9d69203d44625512460",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "9028a39167882b113cff90dd",
@@ -6192,15 +6389,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/9028a39167882b113cff90dd/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/9028a39167882b113cff90dd/book.md",
       "md_sha256": "651ea675ea688875d1cb27a588d8a3eb3a51b42ffe44039a1971d78554927fb7",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "9c35fe78d4f48fa7c45a271b",
@@ -6208,15 +6406,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/9c35fe78d4f48fa7c45a271b/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/9c35fe78d4f48fa7c45a271b/book.md",
       "md_sha256": "11d2b9d108d09f332e52077dde149840326f6bf1981a9c336dcdb73a9fad6e1d",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "b5c5fca07ec2acceeed12bf1",
@@ -6224,15 +6423,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/b5c5fca07ec2acceeed12bf1/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/b5c5fca07ec2acceeed12bf1/book.md",
       "md_sha256": "ba4705e97ed5e4fa5488e025398101c643cc2b8d3166d20aeceb2323e98c1d77",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "bb3f8f2c9085d7af6b291217",
@@ -6240,15 +6440,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/bb3f8f2c9085d7af6b291217/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/bb3f8f2c9085d7af6b291217/book.md",
       "md_sha256": "323f8ee5d0406935829438b0d02e874cd2a10477deca169329130ebc5423f993",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "eb5117f78a91ae2a85300524",
@@ -6256,15 +6457,16 @@
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/eb5117f78a91ae2a85300524/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/modern-history/books/eb5117f78a91ae2a85300524/book.md",
       "md_sha256": "857b5219ca5ee47c9f84aba2552e65de3da8a87c38038dbeea942b72ae3a29f5",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "0185207ca5db4ec831d4fb76",
@@ -6640,15 +6842,16 @@
       "subject": "programming",
       "relative_path": "work/subjects/programming/books/52a2ba9e196e74e0b8d7e43e/book.md",
       "pdf_path": "",
-      "status": "COMPLETED",
-      "md_ready": true,
+      "status": "NEEDS_OCR",
+      "md_ready": false,
       "md_path": "work/subjects/programming/books/52a2ba9e196e74e0b8d7e43e/book.md",
       "md_sha256": "6a60a92beeff83da470edf771914ba46d5d5b782c0054eff1d3467b76d560748",
       "pages_done": 0,
       "total_pages": null,
       "method": "extracted",
       "discovery": "work_subjects",
-      "error": null
+      "error": null,
+      "quarantine_reason": "ZERO_PAGES"
     },
     {
       "book_id": "1edf578b1cb9965054f250dd",
@@ -6699,8 +6902,8 @@
       "error": "Stub book.md (pages_done=0); pending full Step 0 conversion."
     }
   ],
-  "total_books": 447,
-  "linked_md_count": 354,
+  "total_books": 449,
+  "linked_md_count": 151,
   "non_completed": [
     {
       "book_id": "c8e2ebbb62005befa016799e",
@@ -6733,29 +6936,83 @@
     }
   ],
   "summary": {
-    "count": 450,
-    "md_ready": 447,
+    "count": 447,
+    "md_ready": 151,
     "subjects": {
-      "ancient-history": 29,
+      "economy": 153,
+      "ancient-history": 39,
+      "exam": 5,
+      "medieval-history": 7,
+      "modern-history": 48,
+      "language": 4,
+      "polity": 63,
       "art_culture": 8,
       "current_affairs": 39,
-      "economy": 154,
       "english": 41,
-      "geography": 36,
-      "history/ancient": 10,
-      "history/exam": 5,
-      "history/medieval": 6,
-      "history/modern": 25,
-      "language": 4,
+      "geography": 35,
       "maths": 1,
-      "medieval-history": 1,
-      "modern-history": 23,
-      "mppsc new nov": 1,
-      "polity": 63,
       "programming": 1,
       "science": 3
     }
   },
   "normalized_paths_at": "2026-12-11T17:45:00Z",
-  "updated_at": "2026-12-11T19:00:00Z"
+  "updated_at": "2026-12-11T19:00:00Z",
+  "by_subject": {
+    "economy": {
+      "total": 153,
+      "linked_md": 112
+    },
+    "ancient-history": {
+      "total": 39,
+      "linked_md": 7
+    },
+    "exam": {
+      "total": 5,
+      "linked_md": 2
+    },
+    "medieval-history": {
+      "total": 7,
+      "linked_md": 3
+    },
+    "modern-history": {
+      "total": 48,
+      "linked_md": 23
+    },
+    "language": {
+      "total": 4,
+      "linked_md": 1
+    },
+    "polity": {
+      "total": 63,
+      "linked_md": 3
+    },
+    "art_culture": {
+      "total": 8,
+      "linked_md": 0
+    },
+    "current_affairs": {
+      "total": 39,
+      "linked_md": 0
+    },
+    "english": {
+      "total": 41,
+      "linked_md": 0
+    },
+    "geography": {
+      "total": 35,
+      "linked_md": 0
+    },
+    "maths": {
+      "total": 1,
+      "linked_md": 0
+    },
+    "programming": {
+      "total": 1,
+      "linked_md": 0
+    },
+    "science": {
+      "total": 3,
+      "linked_md": 0
+    }
+  }
 }

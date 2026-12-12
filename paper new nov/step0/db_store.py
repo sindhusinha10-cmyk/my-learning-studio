@@ -9,7 +9,7 @@ Architectural guarantees (Spec-Kit 003 + Spec 05):
      cryptographically bound to input_sha256 + output_sha256, and mirrors one
      canonical JSON folder (work/subjects/<slug>/reports/<step>/).
 3. Concurrency locks & zombie-job crash recovery:
-   - Per-(subject, step) mutex locks via job_locks (parallel subjects allowed;
+   - Per-(subject, step) mutex locks via active_locks (parallel subjects allowed;
      duplicate mutating (subject, step) raises JobLockConflictError -> HTTP 409).
    - Boot-time recover_interrupted_jobs() flips stale RUNNING jobs to INTERRUPTED.
 4. Upstream linked_subjects fan-out & universal domain_profile:
@@ -690,15 +690,23 @@ class FactoryDBStore(ControlPlaneMixin):
     # Per-(Subject, Step) Mutex Locks, Jobs, SSE Events & Crash Recovery
     # ------------------------------------------------------------------
 
-    def acquire_step_lock(self, subject_slug: str, step: str, job_id: str) -> None:
+    def acquire_step_lock(self, subject_slug: str, step: str, job_id: str, ttl_seconds: int = 900) -> None:
+        """Per-(subject, step) job mutex on the canonical active_locks table."""
         clean_slug = validate_subject_slug(subject_slug)
         clean_step = str(step or '').strip().lower()
+        resource_id = f'subject:{clean_slug}:{clean_step}'
         now = utc_now()
+        exp = (datetime.now(timezone.utc) + timedelta(seconds=max(1, int(ttl_seconds)))).strftime('%Y-%m-%dT%H:%M:%SZ')
         with self._connect() as conn:
             cur = conn.cursor()
+            # Reap an expired lock first so a dead job never wedges the step forever.
             cur.execute(
-                self._sql('SELECT job_id FROM job_locks WHERE subject_slug = ? AND step = ?'),
-                (clean_slug, clean_step),
+                self._sql('DELETE FROM active_locks WHERE resource_id = ? AND expires_at <= ?'),
+                (resource_id, now),
+            )
+            cur.execute(
+                self._sql('SELECT job_id FROM active_locks WHERE resource_id = ?'),
+                (resource_id,),
             )
             existing = self._fetchall_dicts(cur)
             if existing and existing[0]['job_id'] != job_id:
@@ -708,30 +716,40 @@ class FactoryDBStore(ControlPlaneMixin):
             cur.execute(
                 self._sql(
                     """
-                    INSERT INTO job_locks (subject_slug, step, job_id, acquired_at, heartbeat_at)
-                    VALUES (?, ?, ?, ?, ?)
-                    ON CONFLICT(subject_slug, step) DO UPDATE SET
+                    INSERT INTO active_locks (
+                        resource_id, lock_kind, subject_slug, step, owner_agent, job_id,
+                        ttl_seconds, acquired_at, heartbeat_at, expires_at
+                    )
+                    VALUES (?, 'job', ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(resource_id) DO UPDATE SET
                         job_id = excluded.job_id,
-                        heartbeat_at = excluded.heartbeat_at
+                        owner_agent = excluded.owner_agent,
+                        ttl_seconds = excluded.ttl_seconds,
+                        heartbeat_at = excluded.heartbeat_at,
+                        expires_at = excluded.expires_at
                     """
                 ),
-                (clean_slug, clean_step, job_id, now, now),
+                (
+                    resource_id, clean_slug, clean_step, f'job:{job_id}', job_id,
+                    int(ttl_seconds), now, now, exp,
+                ),
             )
 
     def release_step_lock(self, subject_slug: str, step: str, job_id: Optional[str] = None) -> None:
         clean_slug = validate_subject_slug(subject_slug)
         clean_step = str(step or '').strip().lower()
+        resource_id = f'subject:{clean_slug}:{clean_step}'
         with self._connect() as conn:
             cur = conn.cursor()
             if job_id:
                 cur.execute(
-                    self._sql('DELETE FROM job_locks WHERE subject_slug = ? AND step = ? AND job_id = ?'),
-                    (clean_slug, clean_step, job_id),
+                    self._sql('DELETE FROM active_locks WHERE resource_id = ? AND job_id = ?'),
+                    (resource_id, job_id),
                 )
             else:
                 cur.execute(
-                    self._sql('DELETE FROM job_locks WHERE subject_slug = ? AND step = ?'),
-                    (clean_slug, clean_step),
+                    self._sql('DELETE FROM active_locks WHERE resource_id = ?'),
+                    (resource_id,),
                 )
 
     def create_job(
@@ -741,11 +759,12 @@ class FactoryDBStore(ControlPlaneMixin):
         step: str = '',
         message: str = '',
         acquire_lock: bool = True,
+        job_id: Optional[str] = None,
     ) -> Dict[str, Any]:
         clean_slug = validate_subject_slug(subject_slug) if subject_slug else ''
         clean_step = str(step or '').strip().lower()
         now = utc_now()
-        job_id = f'job_{uuid.uuid4().hex[:12]}'
+        job_id = str(job_id).strip() if job_id else f'job_{uuid.uuid4().hex[:12]}'
         if acquire_lock and clean_slug and clean_step:
             self.acquire_step_lock(clean_slug, clean_step, job_id)
         with self._connect() as conn:
@@ -775,7 +794,7 @@ class FactoryDBStore(ControlPlaneMixin):
         with self._connect() as conn:
             cur = conn.cursor()
             cur.execute(self._sql('UPDATE jobs SET heartbeat_at = ?, updated_at = ? WHERE job_id = ?'), (now, now, job_id))
-            cur.execute(self._sql('UPDATE job_locks SET heartbeat_at = ? WHERE job_id = ?'), (now, job_id))
+            cur.execute(self._sql('UPDATE active_locks SET heartbeat_at = ? WHERE job_id = ?'), (now, job_id))
         return now
 
     def recover_interrupted_jobs(self, stale_after_seconds: int = 45) -> List[Dict[str, Any]]:
@@ -799,7 +818,7 @@ class FactoryDBStore(ControlPlaneMixin):
                         self._sql("UPDATE jobs SET status = 'INTERRUPTED', message = ?, updated_at = ? WHERE job_id = ?"),
                         ('Interrupted by server restart; ready to resume from checkpoint', now, row['job_id']),
                     )
-                    cur.execute(self._sql('DELETE FROM job_locks WHERE job_id = ?'), (row['job_id'],))
+                    cur.execute(self._sql('DELETE FROM active_locks WHERE job_id = ?'), (row['job_id'],))
                     recovered.append({'job_id': row['job_id'], 'subject': row['subject_slug'], 'step': row['step'], 'status': 'INTERRUPTED'})
         return recovered
 
@@ -846,7 +865,7 @@ class FactoryDBStore(ControlPlaneMixin):
                 (job_status, pct, detail or substep, now, now, job_id),
             )
             if job_status in ('DONE', 'FAILED'):
-                cur.execute(self._sql('DELETE FROM job_locks WHERE job_id = ?'), (job_id,))
+                cur.execute(self._sql('DELETE FROM active_locks WHERE job_id = ?'), (job_id,))
         return {
             'event_id': event_id,
             'seq': seq,
@@ -900,7 +919,7 @@ class FactoryDBStore(ControlPlaneMixin):
                 self._sql("UPDATE jobs SET status = 'CANCELLED', message = ?, updated_at = ? WHERE job_id = ?"),
                 (reason, now, job_id),
             )
-            cur.execute(self._sql('DELETE FROM job_locks WHERE job_id = ?'), (job_id,))
+            cur.execute(self._sql('DELETE FROM active_locks WHERE job_id = ?'), (job_id,))
         return {'job_id': job_id, 'status': 'CANCELLED', 'message': reason, 'updated_at': now}
 
     def flag_linked_subjects_for_rebuild(

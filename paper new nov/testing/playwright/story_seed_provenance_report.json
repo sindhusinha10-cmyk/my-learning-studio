@@ -3,9 +3,11 @@
     "C:\\Users\\AkshatSinha\\Documents\\avd\\learning-studio\\paper new nov",
     "C:\\Users\\AkshatSinha\\Documents\\avd\\learning-studio\\paper new nov\\work"
   ],
-  "files_found": [],
+  "files_found": [
+    "testing\\playwright\\story_seed_provenance_report.json"
+  ],
   "assets": [],
   "all_ok": true,
   "failures": [],
-  "gap": "No story_seed.v1 asset files found under paper new nov/ or work/. story_seed.json is produced by step4/commercial_release.py export_story_seed() and written to work/<slug>/exports/story_seed.json; not yet generated."
+  "gap": null
 }

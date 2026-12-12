@@ -25,6 +25,12 @@ except ImportError:  # pragma: no cover
         _sys.path.insert(0, str(_HERE))
     from step0.linked_runs import discover_linked_runs
 
+# Step 0 silent-poisoning guards
+try:
+    import step0_guards as _guards
+except ImportError:  # pragma: no cover
+    _guards = None
+
 PROJECT = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RUNTIME_STEP0 = PROJECT / 'runtime' / 'step0'
@@ -81,6 +87,16 @@ def _subject_from_path(relative_path):
     if len(parts) >= 2:
         return parts[0]
     return None
+
+
+def _apply_guards_to_books(books):
+    """Apply silent-poisoning guards to a list of book entries."""
+    if _guards is None:
+        return books
+    for entry in books:
+        if isinstance(entry, dict):
+            _guards.apply_guards_to_entry(entry)
+    return books
 
 
 def _build_from_jobs():
@@ -142,6 +158,7 @@ def _build_from_jobs():
                 '_has_pages': pages_path.is_file(),
                 'error': None,
             }
+            _guards.apply_guards_to_entry(entry) if _guards else None
             prior = latest.get(book_id)
             if prior is None or stamp >= prior.get('_job_stamp', ''):
                 entry['_job_stamp'] = stamp
@@ -191,6 +208,7 @@ def _build_from_jobs():
             '_has_pages': Path(item['pages_path']).is_file(),
             'error': None,
         }
+        _guards.apply_guards_to_entry(entry) if _guards else None
         current = latest.get(book_id)
         if current is None:
             # A linked book.md makes an earlier failed job's evidence visible.
@@ -385,7 +403,9 @@ def _discover_work_subjects_books(root, target_subject=None):
                 except OSError:
                     pass
             pages = _read_json(pages_path, None)
-            pages_done = _pages_count(pages)
+            # A missing pages.json is unknown evidence, not zero pages: the
+            # guards must not downgrade an archived book.md on a guess.
+            pages_done = _pages_count(pages) if pages is not None else None
             if total_pages is None:
                 total_pages = pages.get('page_count') if isinstance(pages, dict) else (pages_done or None)
             rel_sub = 'current' if parent_dir.name == 'current' else 'books'
@@ -409,6 +429,7 @@ def _discover_work_subjects_books(root, target_subject=None):
                 'discovery': 'work_subjects',
                 'error': None,
             }
+            _guards.apply_guards_to_entry(entry) if _guards else None
             books.append(entry)
     return books
 
@@ -475,6 +496,7 @@ def _apply_runtime_runs(base):
             'repaired_from_index_entry': bool(stale),
             'error': None,
         }
+        _guards.apply_guards_to_entry(entry) if _guards else None
         if stale is not None:
             # Replacing a NO_RUN row in place is the whole repair, so an entry
             # the index already lists is not reported twice: the caller sees one

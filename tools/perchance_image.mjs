@@ -27,6 +27,7 @@
 //   --help             Print this header and exit.
 //
 // EXIT CODES
+//   Exit codes: 0 success, 2 timeout / page structure failure, 1 bad usage
 //   0  image saved
 //   1  bad usage (missing or malformed arguments)
 //   2  timeout, navigation failure, blocked challenge, or unexpected page

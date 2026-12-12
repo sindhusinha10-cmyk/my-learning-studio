@@ -132,15 +132,25 @@ v2 routes:
   "schema": "story_seed.v1",
   "subject": "economy",
   "generated_at": "2026-12-11T00:00:00Z",
+  "read_only": true,
+  "audio_mode": "sfx_only_text_popups",
   "license_verified": true,
   "chapters": [
     {"chapter_id": "...", "title": "...", "md_path": "work/subjects/...", "sha256": "..."}
-  ]
+  ],
+  "story": {
+    "read_only": true,
+    "audio_mode": "sfx_only_text_popups",
+    "...": "beats, claims, timelines, svg specs"
+  }
 }
 ```
 
 `md_path` is always repo-relative POSIX. `sha256` is the file digest. `license_verified`
-is true only when every referenced source carries a verified license record.
+is true only when every referenced source carries a verified license record. `read_only`
+is true at the envelope top level (and inside `story`). `audio_mode` accepts exactly
+`sfx_only_text_popups` (default; text popup cues only) or `voice_plus_sfx` (narration text
+plus sfx cues); any other value returns HTTP 400.
 
 ## Migration parity target
 

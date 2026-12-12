@@ -320,6 +320,16 @@ def dedup_numbered_headings(rows):
             # Prefer the cleaner unnumbered title if both refer to the same topic, merging source_map
             prev_numbered = bool(_LEADING_NUM_RE.match(prev.get("title", "")))
             cur_numbered = bool(_LEADING_NUM_RE.match(item.get("title", "")))
+            if (prev_numbered and cur_numbered
+                    and normalize_heading(prev.get("title", "")).casefold()
+                    != normalize_heading(item.get("title", "")).casefold()):
+                # Two distinct numbered chapters ('Chapter 1 of X' vs 'Chapter 2
+                # of X') share a stripped key but are not near duplicates. Only
+                # a numbered/un-numbered pair of the same topic is merged; a
+                # second numbered row keeps its own identity so a chapter is
+                # never silently dropped.
+                kept.append(item)
+                continue
             merged_map = list(prev.get("source_map") or [])
             for sm in item.get("source_map") or []:
                 if sm not in merged_map:

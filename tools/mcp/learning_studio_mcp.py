@@ -16,6 +16,8 @@ from typing import Any, Dict, Iterable, List, Optional
 REPO_ROOT = Path(__file__).resolve().parents[2]
 STEP0_DIR = REPO_ROOT / 'paper new nov' / 'step0'
 HOOKS_DIR = REPO_ROOT / '.studio' / 'hooks'
+if not HOOKS_DIR.is_dir():
+    HOOKS_DIR = REPO_ROOT / 'studio' / 'hooks'
 for d in (STEP0_DIR, HOOKS_DIR):
     if str(d) not in sys.path:
         sys.path.insert(0, str(d))

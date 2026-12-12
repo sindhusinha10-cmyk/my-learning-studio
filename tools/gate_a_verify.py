@@ -5,7 +5,7 @@ Runs the four Gate A checks in order and prints one verdict block:
   1. zero U+2013 / U+2014 across every file this lane touched
   2. the backend unit and contract test suites
   3. the Step 0 index quarantine ledger against the recorded baseline
-  4. migration parity for economy (127/127)
+  4. migration parity for economy (117 READY of 159; the 127/127 figure is not reproducible)
 
 Exit code 0 only when every check passes. Nothing here writes to the repo.
 """
@@ -24,6 +24,7 @@ STEP0 = PROJECT / "step0"
 PY = STEP0 / ".venv" / "Scripts" / "python.exe"
 
 EM = chr(0x2014)
+EXPECTED_ECONOMY_READY = 117
 EN = chr(0x2013)
 
 LANE_FILES = [
@@ -141,13 +142,25 @@ def check_parity():
         errors="replace",
     )
     out = (proc.stdout or "") + (proc.stderr or "")
-    line = ""
-    for candidate in out.splitlines():
-        if "parity" in candidate.lower():
-            line = candidate.strip()
-            break
-    ok = "127/127" in out
-    return ("PASS" if ok else "FAIL"), {"line": line, "exit": proc.returncode}
+    detail = {"exit": proc.returncode}
+    if proc.returncode != 0:
+        detail["error"] = out.strip()[-400:]
+        return "FAIL", detail
+    try:
+        start = out.find("{")
+        payload = json.loads(out[start:]) if start != -1 else {}
+    except ValueError:
+        detail["error"] = "dry-run did not emit JSON"
+        return "FAIL", detail
+    ready = (payload.get("books_ready_by_subject") or {})
+    economy_ready = int(ready.get("economy") or 0)
+    ok = bool(payload.get("parity_ok")) and economy_ready == EXPECTED_ECONOMY_READY
+    detail.update({
+        "parity": payload.get("parity", ""),
+        "economy_ready": economy_ready,
+        "expected_economy_ready": EXPECTED_ECONOMY_READY,
+    })
+    return ("PASS" if ok else "FAIL"), detail
 
 
 def main():

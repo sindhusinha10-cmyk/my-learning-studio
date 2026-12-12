@@ -1392,7 +1392,9 @@ def stop_worker(process):
             process.terminate()
 
 
-TERMINAL = {'COMPLETED', 'ERROR', 'INSPECTED', 'INTERRUPTED'}
+TERMINAL = {'COMPLETED', 'ERROR', 'INSPECTED', 'INTERRUPTED',
+             'NEEDS_OCR', 'QUARANTINED_BROKEN_CMAP', 'QUARANTINED_ENCRYPTED',
+             'QUARANTINED_MISCLASSIFIED', 'DUPLICATE_SOURCE'}
 
 
 def book_timeout_seconds():
@@ -2493,7 +2495,7 @@ class Store:
 MAX_JSON_BYTES = 2097152      # 2 MB JSON request cap
 MAX_UPLOAD_BYTES = 52428800   # 50 MB PDF / multipart upload cap
 _V2_PREFIX = '/api/v2/'
-_V2_CHAPTER_RES = re.compile(r'^book:([a-z0-9][a-z0-9_-]{0,63}):(step[0-5]):(.+)$')
+_V2_CHAPTER_RES = re.compile(r'^chapter:([a-z0-9][a-z0-9_-]{0,63}):(step[0-5]):(.+)$')
 
 _FACTORY_CACHE = {}
 _V2_APP_CACHE = {}
@@ -2540,35 +2542,6 @@ def _v2_human_locked(store, resource_id):
     return False
 
 
-def _ensure_job_row(store, job_id, subject_slug, step, message):
-    """Create the jobs row for an externally supplied job_id.
-
-    FactoryDBStore.create_job() generates its own id, while /api/v2/jobs/events accepts the
-    caller id, so the row is inserted directly (no step lock: external telemetry is not a
-    local mutating job). A (subject, step) step lock, when supplied, still enforces 409.
-    """
-    from db_store import JobLockConflictError, utc_now, validate_subject_slug
-
-    if store.get_job(job_id):
-        return
-    clean_slug = validate_subject_slug(subject_slug) if subject_slug else ''
-    clean_step = str(step or '').strip().lower()
-    if clean_slug and clean_step:
-        store.acquire_step_lock(clean_slug, clean_step, job_id)
-    now = utc_now()
-    with store._connect() as conn:
-        cur = conn.cursor()
-        cur.execute(
-            store._sql(
-                """
-                INSERT INTO jobs (job_id, subject_slug, step, job_type, status, progress_pct, message, result_json, heartbeat_at, created_at, updated_at)
-                VALUES (?, ?, ?, ?, 'RUNNING', 0, ?, '{}', ?, ?, ?)
-                """
-            ),
-            (job_id, clean_slug, clean_step, 'webapp:' + (clean_step or 'step0'), message or '', now, now, now),
-        )
-
-
 def _start_lock_reaper(interval_s=60):
     """Daemon TTL reaper, started once per process; safe to call repeatedly."""
     global _REAPER_STARTED
@@ -2608,7 +2581,7 @@ def _build_v2_app(repo_root=None):
 
     import asyncio
     from contextlib import asynccontextmanager
-    from fastapi import FastAPI, Request
+    from fastapi import FastAPI
     from fastapi.responses import JSONResponse
     from routers.factory_v2 import build_fastapi_v2_router
     from db_store import JobLockConflictError
@@ -2655,20 +2628,6 @@ def _build_v2_app(repo_root=None):
     async def _on_permission(_request, exc):
         return JSONResponse(status_code=423, content={'ok': False, 'error': str(exc), 'code': 'HUMAN_LOCKED'})
 
-    @app.middleware('http')
-    async def _human_lock_guard(request: Request, call_next):
-        if request.method == 'POST' and request.url.path == '/api/v2/locks/claim':
-            try:
-                payload = await request.json()
-            except Exception:
-                payload = {}
-            if isinstance(payload, dict) and _v2_human_locked(factory, payload.get('resource_id')):
-                return JSONResponse(
-                    status_code=423,
-                    content={'ok': False, 'error': 'Resource is human_locked; AI overwrite blocked', 'code': 'HUMAN_LOCKED'},
-                )
-        return await call_next(request)
-
     app.include_router(build_fastapi_v2_router(root))
     try:
         factory.recover_interrupted_jobs(stale_after_seconds=45)
@@ -2688,6 +2647,15 @@ def _v2_asgi_handle(method, path, query, body, root):
     app = _build_v2_app(root)
     url = path + (('?' + query) if query else '')
     headers = {'content-type': 'application/json'} if body else {}
+    # 423 guard runs here, before dispatch: a BaseHTTPMiddleware would consume the body
+    # before the route could read it, so this check cannot live in middleware.
+    if method == 'POST' and path == '/api/v2/locks/claim' and body:
+        try:
+            claim = json.loads(body.decode('utf-8'))
+        except Exception:
+            claim = {}
+        if isinstance(claim, dict) and _v2_human_locked(_factory_store(root), claim.get('resource_id')):
+            return 423, {'ok': False, 'error': 'Resource is human_locked; AI overwrite blocked', 'code': 'HUMAN_LOCKED'}
 
     async def _call():
         transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)
@@ -2732,8 +2700,8 @@ def _v2_native_handle(method, path, query, body):
         if not isinstance(payload, dict):
             return 400, {'ok': False, 'error': 'Expected JSON object'}
 
-    parts = [seg for seg in path.split('/') if seg]
-    tail = parts[2:] if parts[:2] == ['api', 'v2'] else []
+    parts = path.split('/')
+    tail = parts[3:] if parts[:3] == ['', 'api', 'v2'] else []
 
     try:
         if method == 'GET' and tail == ['subjects']:
@@ -2798,21 +2766,28 @@ def _v2_native_handle(method, path, query, body):
             job_id = str(payload.get('job_id') or '').strip()
             if not job_id:
                 return 400, {'ok': False, 'error': 'job_id is required'}
-            try:
-                _ensure_job_row(
-                    store,
-                    job_id,
-                    str(payload.get('subject') or ''),
-                    str(payload.get('step') or ''),
-                    str(payload.get('message') or ''),
-                )
-            except JobLockConflictError as exc:
-                return 409, {'ok': False, 'error': str(exc), 'code': 'LOCK_CONFLICT'}
+            subject = str(payload.get('subject') or '').strip()
+            step = str(payload.get('step') or '').strip()
+            substep = str(payload.get('substep') or '').strip()
+            if subject and step and substep:
+                if _v2_human_locked(store, f'chapter:{subject}:{step}:{substep}'):
+                    return 423, {'ok': False, 'error': 'Resource is human_locked; AI overwrite blocked', 'code': 'HUMAN_LOCKED'}
+            if not store.get_job(job_id):
+                try:
+                    store.create_job(
+                        job_type=f"{payload.get('mode', 'webapp')}:{payload.get('step', 'step0')}",
+                        subject_slug=subject,
+                        step=step,
+                        message=str(payload.get('message') or ''),
+                        job_id=job_id,
+                    )
+                except JobLockConflictError as exc:
+                    return 409, {'ok': False, 'error': str(exc), 'code': 'LOCK_CONFLICT'}
             event = store.emit_job_event(
                 job_id=job_id,
-                subject_slug=str(payload.get('subject') or ''),
-                step=str(payload.get('step') or ''),
-                substep=str(payload.get('substep') or ''),
+                subject_slug=subject,
+                step=step,
+                substep=substep,
                 status=str(payload.get('status') or 'RUNNING'),
                 progress_pct=int(payload.get('progress_pct') or 0),
                 agent_name=str(payload.get('agent') or payload.get('agent_name') or ''),
@@ -2948,6 +2923,11 @@ def build_handler(store):
             factory = _factory_store()
             parts = [seg for seg in url.path.split('/') if seg]
             qs = parse_qs(url.query or '')
+            # parts has empty segments dropped: ['api', 'v2', 'events', 'stream'] etc.
+            is_global = parts[2:4] == ['events', 'stream']
+            is_job = len(parts) >= 5 and parts[2] == 'jobs' and parts[4] == 'stream'
+            if not (is_global or is_job):
+                return self.output(404, {'ok': False, 'error': 'Not found'})
             self.send_response(200)
             self.send_header('Content-Type', 'text/event-stream; charset=utf-8')
             self.send_header('Cache-Control', 'no-cache')
@@ -2960,7 +2940,7 @@ def build_handler(store):
                 self.wfile.write(text.encode('utf-8'))
                 self.wfile.flush()
 
-            if parts[2:4] == ['events', 'stream']:
+            if is_global:
                 try:
                     limit = int((qs.get('limit') or ['30'])[0])
                 except ValueError:
@@ -2970,7 +2950,7 @@ def build_handler(store):
                 emit(': ping' + '\n\n')
                 return
 
-            if len(parts) >= 5 and parts[2] == 'jobs' and parts[4] == 'stream':
+            if is_job:
                 job_id = parts[3]
                 try:
                     last_seq = int((qs.get('after_seq') or ['0'])[0])
@@ -4099,10 +4079,10 @@ def build_handler(store):
             origin = self.headers.get('Origin')
             if origin and urlparse(origin).netloc != self.headers.get('Host'):
                 return self.output(403, {'error': 'Invalid same-origin request token'})
-            if post_url.path.startswith(_V2_PREFIX):
-                return self._serve_v2_post(post_url)
             if not secrets.compare_digest(self.headers.get('X-Step0-Token', ''), csrf):
                 return self.output(403, {'error': 'Invalid same-origin request token'})
+            if post_url.path.startswith(_V2_PREFIX):
+                return self._serve_v2_post(post_url)
             try:
                 length = int(self.headers.get('Content-Length', '0'))
                 ctype = self.headers.get('Content-Type', '')
@@ -6633,6 +6613,11 @@ if __name__ == '__main__':
     store = Store(roots, Path(args.storage), args.book_workers)
     if not store.catalog:
         store.scan()
+    # Construct FactoryDBStore at boot to enforce drive-sync guard.
+    # This will raise RuntimeError (non-zero exit) if factory.db is inside a
+    # Google Drive/OneDrive sync folder, unless FACTORY_ALLOW_DRIVE_SYNC=1.
+    from db_store import FactoryDBStore
+    FactoryDBStore(repo_root=REPO)
     Thread(target=store.warm_text_probe, daemon=True).start()
     print('Step 0 on 127.0.0.1:' + str(args.port) + '. Local deterministic extraction; no AI. Private preview only.', flush=True)
     try:

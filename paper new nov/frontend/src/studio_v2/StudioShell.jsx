@@ -1,11 +1,4 @@
-import React, {
-  Suspense,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import LiveAgentDock from './LiveAgentDock.jsx';
 import SubstepPipelineTrack from './SubstepPipelineTrack.jsx';
 import StepReportBar from './StepReportBar.jsx';
@@ -101,8 +94,14 @@ export default function StudioShell({
         setQuickJumpOpen((prev) => !prev);
         return;
       }
-      if (e.key === 'Escape' && quickJumpOpen) {
-        setQuickJumpOpen(false);
+      if (e.key === 'Escape') {
+        // Global ESC: close any open overlay
+        if (quickJumpOpen) {
+          setQuickJumpOpen(false);
+        }
+        if (routerPopoverOpen) {
+          setRouterPopoverOpen(false);
+        }
         return;
       }
 
@@ -112,7 +111,7 @@ export default function StudioShell({
         tag === 'TEXTAREA' ||
         tag === 'SELECT' ||
         Boolean(e.target && e.target.isContentEditable);
-      if (isEditable || quickJumpOpen || e.ctrlKey || e.metaKey || e.altKey) {
+      if (isEditable || e.ctrlKey || e.metaKey || e.altKey) {
         return;
       }
 
@@ -134,7 +133,7 @@ export default function StudioShell({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [quickJumpOpen]);
+  }, [quickJumpOpen, routerPopoverOpen]);
 
   const quickJumpTargets = useMemo(() => {
     const items = [

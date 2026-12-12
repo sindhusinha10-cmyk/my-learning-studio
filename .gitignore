@@ -108,3 +108,6 @@ _gemini_backup/
 
 # Sync bat — must be tracked so it runs from the repo
 !tools/sync_every_5min.bat
+
+# Local scratch: stray DB and index backups moved aside (not committed)
+work/state/local-scratch/

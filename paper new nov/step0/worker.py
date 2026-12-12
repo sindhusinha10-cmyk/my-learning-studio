@@ -39,6 +39,18 @@ import time
 import traceback
 import uuid
 
+# Step 0 silent-poisoning guards
+try:
+    import step0_guards as _guards
+except ImportError:  # pragma: no cover
+    _guards = None
+
+# book_index_loader for duplicate source lookup
+try:
+    import book_index_loader as _loader
+except ImportError:  # pragma: no cover
+    _loader = None
+
 
 def _configure_local_dlls():
     """Use a locally provisioned MSVC runtime when the machine lacks the redistributable."""
@@ -1243,7 +1255,26 @@ def execute(config, ocr_runner=None):
         source_hash = sha(source)
         update(source_sha256=source_hash)
         _kill_injection_point('temp_write')
-        
+
+        # Guard (d): pre-extraction SHA-256 dedup
+        if _guards is not None and _loader is not None and config['action'] == 'convert':
+            subject = config.get('subject') or 'other'
+            # Build lookup of existing COMPLETED books by subject|sha256
+            index = _loader.load_book_md_index()
+            existing = {}
+            for entry in index.get('books', []):
+                if entry.get('status') == 'COMPLETED' and entry.get('source_sha256'):
+                    key = f"{str(entry.get('subject','')).strip().lower()}|{str(entry.get('source_sha256','')).strip().lower()}"
+                    if key not in existing:
+                        existing[key] = entry
+            is_dup, dup_reason = _guards.duplicate_source_decision(source_hash, subject, existing)
+            if is_dup:
+                update(status='DUPLICATE_SOURCE', md_ready=False, finished_at=now(),
+                       error=f'Duplicate source PDF already completed: {dup_reason}')
+                release_lease(storage, book_id, job_id)
+                _kill_injection_point('response')
+                return
+
         # Compute config hash for reuse checking
         config_for_hash = {
             'engine': config.get('engine', 'auto'),
@@ -1253,7 +1284,7 @@ def execute(config, ocr_runner=None):
         }
         config_hash = hashlib.sha256(json.dumps(config_for_hash, sort_keys=True).encode('utf-8')).hexdigest()
         update(config_hash=config_hash)
-        
+
         # Reuse check for convert action
         if config['action'] == 'convert':
             reused, existing_md_path, existing_md_sha, existing_run_dir = reuse_check(Path(config['storage']), source_hash, config_hash)
@@ -1529,13 +1560,46 @@ def execute(config, ocr_runner=None):
         )
         atomic_json(run / 'pages.json', pages_json_data)
         _kill_injection_point('db_commit')
-        
+
+        # Prepare final status - apply guards before publishing COMPLETED
+        final_md_ready = not errors
+        final_status = 'ERROR' if errors else 'COMPLETED'
+        final_phase = 'Incomplete: inspect page errors and partial output' if errors else 'Markdown generated; review required'
+        final_error = 'One or more pages remain unresolved; partial output preserved.' if errors else None
+
+        if not errors and _guards is not None:
+            # Guard (a) zero-page blocker
+            pages_done = len(texts)
+            total_pages = len(pages)
+            blocked, reason = _guards.zero_page_blocker(pages_done, total_pages)
+            if blocked:
+                final_md_ready = False
+                final_status = 'NEEDS_OCR'
+                final_phase = f'Zero pages extracted: {reason}'
+                final_error = reason
+            else:
+                # Guard (b) extraction assessment
+                md_bytes = md.stat().st_size
+                needs_ocr, ocr_reason = _guards.assess_extraction(md_bytes, pages_done, total_pages, str(md))
+                if needs_ocr:
+                    final_md_ready = False
+                    final_status = 'NEEDS_OCR'
+                    final_phase = f'Low extraction quality: {ocr_reason}'
+                    final_error = ocr_reason
+                else:
+                    # Guard (c) broken CMap
+                    broken, metrics = _guards.detect_broken_cmap(str(md))
+                    if broken:
+                        final_md_ready = False
+                        final_status = 'QUARANTINED_BROKEN_CMAP'
+                        final_phase = 'Broken CMap detected in extracted text'
+                        final_error = 'BROKEN_CMAP'
+
         update(md_file=md.name, md_sha256=md_hash, md_backup_file=md_backup.name, md_backup_verified=True,
-               errors=errors, md_ready=not errors, status='ERROR' if errors else 'COMPLETED',
-               phase='Incomplete: inspect page errors and partial output' if errors else 'Markdown generated; review required',
-               error='One or more pages remain unresolved; partial output preserved.' if errors else None,
+               errors=errors, md_ready=final_md_ready, status=final_status,
+               phase=final_phase, error=final_error,
                content_stored=bool(stored_path), content_conflict=conflict, finished_at=now())
-        if not errors:
+        if final_md_ready:
             _record_step0_meta(
                 run,
                 book_id,

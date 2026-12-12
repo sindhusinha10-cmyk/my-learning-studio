@@ -1,8 +1,10 @@
 {
-  "api_routes_total": 57,
+  "api_routes_total": 58,
   "covered": 0,
   "documented_gaps": 57,
-  "uncovered_undocumented": [],
+  "uncovered_undocumented": [
+    "/api/v2/locks/claim"
+  ],
   "routes": [
     {
       "route": "/allure-summary.html",
@@ -288,6 +290,11 @@
       "route": "/api/tools",
       "covered": false,
       "documented_gap": true
+    },
+    {
+      "route": "/api/v2/locks/claim",
+      "covered": false,
+      "documented_gap": false
     }
   ]
 }

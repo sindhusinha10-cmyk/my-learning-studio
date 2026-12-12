@@ -1,5 +1,6 @@
 import json
 import importlib.util
+import sys
 from pathlib import Path
 
 import pytest
@@ -8,12 +9,15 @@ NOV_ROOT = Path(__file__).resolve().parents[2]
 CHECKERS_DIR = NOV_ROOT / "step3" / "checkers"
 REPORT_PATH = Path(__file__).resolve().parent / "xss_sanitization_report.json"
 
+if str(NOV_ROOT) not in sys.path:
+    sys.path.insert(0, str(NOV_ROOT))
 
-def _load_checker(module_name, file_name):
-    spec = importlib.util.spec_from_file_location(
-        module_name, CHECKERS_DIR / file_name
-    )
+
+def _load_package_module(dotted_name, file_path):
+    spec = importlib.util.spec_from_file_location(dotted_name, file_path)
     mod = importlib.util.module_from_spec(spec)
+    mod.__package__ = ".".join(dotted_name.split(".")[:-1])
+    sys.modules[dotted_name] = mod
     spec.loader.exec_module(mod)
     return mod
 
@@ -74,9 +78,15 @@ def _safe_call(checker_mod, fn_name, html):
 
 
 def test_xss_sanitization_through_step3_checkers():
-    svg_checker = _load_checker("svg_image_validation", "svg_image_validation.py")
-    style_checker = _load_checker(
-        "storytelling_teaching_style", "storytelling_teaching_style.py"
+    section_10 = _load_package_module(
+        "step3.checkers.section_10", CHECKERS_DIR / "section_10.py"
+    )
+    svg_checker = _load_package_module(
+        "step3.checkers.svg_image_validation", CHECKERS_DIR / "svg_image_validation.py"
+    )
+    style_checker = _load_package_module(
+        "step3.checkers.storytelling_teaching_style",
+        CHECKERS_DIR / "storytelling_teaching_style.py",
     )
 
     report = {"vectors": [], "all_rejected": True, "no_crashes": True}

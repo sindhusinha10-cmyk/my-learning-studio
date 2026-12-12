@@ -85,6 +85,9 @@ STALE_CHAPTER_STATUSES = {
 MIN_DIGITAL_PX = 800
 MIN_PRINT_DPI = 300
 
+ALLOWED_AUDIO_MODES = frozenset({"sfx_only_text_popups", "voice_plus_sfx"})
+DEFAULT_AUDIO_MODE = "sfx_only_text_popups"
+
 _VERSION_RE = re.compile(r"^v?(\d+)\.(\d+)(?:\.(\d+))?$", re.IGNORECASE)
 _DATA_STEP_RE = re.compile(r'data-step\s*=\s*["\'](\d+)["\']', re.IGNORECASE)
 
@@ -561,15 +564,84 @@ def apply_errata_patch(
 # Animation Story Seed Exporter (Read-Only story_seed.json)
 # ---------------------------------------------------------------------------
 
+def _resolve_audio_mode(book_state: Dict[str, Any], audio_mode: Optional[str]) -> str:
+    """Validate audio_mode: explicit argument wins, then book_state, then the default.
+
+    Exactly two modes are allowed:
+    - sfx_only_text_popups: text popup cues only (no narration voice track).
+    - voice_plus_sfx: narration text plus sfx cues.
+    """
+    raw = audio_mode
+    if raw is None:
+        raw = book_state.get("audio_mode")
+    if raw is None or str(raw).strip() == "":
+        return DEFAULT_AUDIO_MODE
+    mode = str(raw).strip()
+    if mode not in ALLOWED_AUDIO_MODES:
+        raise ValueError(
+            f"Invalid audio_mode '{mode}'. Allowed values are exactly "
+            f"{sorted(ALLOWED_AUDIO_MODES)} (default '{DEFAULT_AUDIO_MODE}')."
+        )
+    return mode
+
+
+def _audio_cue_payload(audio_mode: str, approved_beats: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Fields implied by the audio mode, derived from approved beats only."""
+    if audio_mode == "voice_plus_sfx":
+        narration_segments = [
+            {
+                "beat_id": beat["beat_id"],
+                "chapter_id": beat["chapter_id"],
+                "narration": beat["narration"],
+            }
+            for beat in approved_beats
+            if beat.get("narration")
+        ]
+        sfx_cues = [
+            {
+                "beat_id": beat["beat_id"],
+                "chapter_id": beat["chapter_id"],
+                "visual_cue": beat["visual_cue"],
+                "sfx_hint": beat["visual_cue"],
+            }
+            for beat in approved_beats
+        ]
+        return {
+            "audio_mode_fields": ["narration_segments", "sfx_cues"],
+            "narration_segments": narration_segments,
+            "sfx_cues": sfx_cues,
+        }
+    # sfx_only_text_popups: text popup cues only, no narration voice track.
+    text_popup_cues = [
+        {
+            "beat_id": beat["beat_id"],
+            "chapter_id": beat["chapter_id"],
+            "text": beat["narration"],
+            "visual_cue": beat["visual_cue"],
+        }
+        for beat in approved_beats
+    ]
+    return {
+        "audio_mode_fields": ["text_popup_cues"],
+        "text_popup_cues": text_popup_cues,
+    }
+
+
 def export_story_seed(
     book_state: Dict[str, Any],
     output_path: Optional[Path | str] = None,
+    audio_mode: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Export read-only story_seed.json for the future separate Cartoon/Video Studio Webapp.
     Includes ONLY approved chapters' documentary beats, verified claims, timelines,
     and data-step SVG specs.
+
+    audio_mode: 'sfx_only_text_popups' (default) or 'voice_plus_sfx'. When omitted the
+    book_state 'audio_mode' field is used if present, else the default. Any other value
+    raises ValueError.
     """
+    resolved_audio_mode = _resolve_audio_mode(book_state, audio_mode)
     book_id = str(book_state.get("book_id") or "")
     subject = str(book_state.get("subject") or "")
     edition_version = str(book_state.get("edition_version") or "v1.0")
@@ -647,6 +719,7 @@ def export_story_seed(
     core_payload = {
         "schema_version": "story_seed.v1",
         "read_only": True,
+        "audio_mode": resolved_audio_mode,
         "target_consumer": "cartoon_video_studio_webapp",
         "book_id": book_id,
         "subject": subject,
@@ -656,6 +729,9 @@ def export_story_seed(
         "timelines": timelines,
         "data_step_svg_specs": data_step_svg_specs,
     }
+    # Mode-implied fields: sfx_only_text_popups -> text popup cues only;
+    # voice_plus_sfx -> narration segments plus sfx cues.
+    core_payload.update(_audio_cue_payload(resolved_audio_mode, approved_beats))
     seed = dict(core_payload)
     seed["sha256"] = _sha256_canonical_json(core_payload)
 

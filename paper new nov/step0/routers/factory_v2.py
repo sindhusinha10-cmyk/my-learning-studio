@@ -3,16 +3,39 @@
 Serves non-blocking SSE streams (per-job + global discovery) with 15s : ping
 keepalives and Last-Event-ID replay on FastAPI/Uvicorn, plus unified active_locks,
 proactive suggestions (apply/dismiss), quarantine tickets, and external agent event ingestion.
+
+Wave 2-3 additions:
+- GET  /api/v2/health
+- GET  /api/v2/jobs/{job_id}
+- GET  /api/v2/jobs/{job_id}/events
+- GET  /api/v2/books/{slug}/export-story-seed
+- POST /api/v2/books/{slug}/errata
 """
 
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
+import sys
 from pathlib import Path
 from typing import Any, AsyncIterator, Dict, Optional
 
 from db_store import FactoryDBStore, validate_subject_slug
+
+# commercial_release lives in step4; put it on sys.path so the router imports
+# cleanly regardless of the caller's working directory.
+_STEP4_DIR = Path(__file__).resolve().parents[2] / 'step4'
+if str(_STEP4_DIR) not in sys.path:
+    sys.path.insert(0, str(_STEP4_DIR))
+from commercial_release import (  # noqa: E402
+    ALLOWED_AUDIO_MODES,
+    DEFAULT_AUDIO_MODE,
+    apply_errata_patch,
+    evaluate_media_gates,
+    export_story_seed,
+    validate_commercial_media_license,
+)
 
 
 def format_sse_frame(event_name: str, data: Dict[str, Any], event_id: Optional[str] = None) -> str:
@@ -53,17 +76,219 @@ async def stream_job_events_sse(
             elapsed_since_ping = 0.0
 
 
-def build_fastapi_v2_router(repo_root: Path):
-    """Build and return a FastAPI APIRouter wired to FactoryDBStore."""
+# ---------------------------------------------------------------------------
+# Book state adapter: db_store rows + recorded filesystem paths only
+# ---------------------------------------------------------------------------
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open('rb') as handle:
+        for chunk in iter(lambda: handle.read(65536), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _load_metadata(raw: Any) -> Dict[str, Any]:
+    if isinstance(raw, dict):
+        return raw
+    if not raw:
+        return {}
+    try:
+        parsed = json.loads(raw)
+        return parsed if isinstance(parsed, dict) else {}
+    except Exception:
+        return {}
+
+
+def _list_books(store: FactoryDBStore, slug: str) -> list:
+    with store._connect() as conn:
+        cur = conn.cursor()
+        cur.execute(store._sql('SELECT * FROM books WHERE subject_slug = ? ORDER BY book_id'), (slug,))
+        return store._fetchall_dicts(cur)
+
+
+def _list_media_assets(store: FactoryDBStore, slug: str) -> list:
+    with store._connect() as conn:
+        cur = conn.cursor()
+        cur.execute(store._sql('SELECT * FROM media_assets WHERE subject_slug = ? ORDER BY asset_id'), (slug,))
+        return store._fetchall_dicts(cur)
+
+
+def build_book_state_from_db(store: FactoryDBStore, slug: str) -> Dict[str, Any]:
+    """Assemble the minimal book_state used by export_story_seed / apply_errata_patch.
+
+    Sourced fields:
+    - books table  -> book_id, title, md_path, sha256 through _list_books
+    - chapter_checkpoints -> chapter_id, human_locked, approval_state, status, blocks, beats...
+    No path is invented: md_path values come from the books row (already repo-relative
+    POSIX) and per-chapter paths come only from checkpoint metadata when recorded.
+    """
+    books = _list_books(store, slug)
+    primary = None
+    for book in books:
+        if str(book.get('status') or '').upper() == 'READY':
+            primary = book
+            break
+    if primary is None and books:
+        primary = books[0]
+
+    checkpoints = store.list_chapter_checkpoints(slug)
+    chapters = []
+    for cp in checkpoints:
+        chapter_id = str(cp.get('chapter_id') or '')
+        if not chapter_id:
+            continue
+        metadata = _load_metadata(cp.get('metadata'))
+        chapter = {
+            'chapter_id': chapter_id,
+            'id': chapter_id,
+            'title': str(metadata.get('title') or chapter_id.replace('_', ' ').replace('-', ' ').title()),
+            'approval_state': cp.get('approval_state') or 'PENDING',
+            'human_locked': bool(cp.get('human_locked')),
+            'status': cp.get('status') or 'PENDING',
+            'step': cp.get('step') or '',
+            'output_sha256': cp.get('output_sha256') or '',
+            'blocks': list(metadata.get('blocks') or []),
+            'documentary_beats': list(metadata.get('documentary_beats') or []),
+            'verified_claims': list(metadata.get('verified_claims') or []),
+            'timelines': list(metadata.get('timelines') or []),
+            'svg_specs': list(metadata.get('svg_specs') or []),
+        }
+        if metadata.get('md_path'):
+            chapter['md_path'] = str(metadata['md_path'])
+        chapters.append(chapter)
+
+    return {
+        'book_id': str((primary or {}).get('book_id') or ''),
+        'subject': slug,
+        'title': str((primary or {}).get('title') or ''),
+        'md_path': str((primary or {}).get('md_path') or ''),
+        'source_sha256': str((primary or {}).get('sha256') or ''),
+        'edition_version': 'v1.0',
+        'chapters': chapters,
+    }
+
+
+def check_license_gate(store: FactoryDBStore, slug: str) -> Dict[str, Any]:
+    """CRIT-COMM-LIC evidence for every media asset of the subject.
+
+    license_verified is only true when there is at least one asset and every
+    asset passes the commercial license gate. A subject with no registered
+    media assets has no evidence, so the gate reports false with a reason
+    instead of claiming a pass.
+    """
+    assets = _list_media_assets(store, slug)
+    if not assets:
+        return {'passed': False, 'reason': 'no_media_assets_registered'}
+    reasons = []
+    for asset in assets:
+        lic = validate_commercial_media_license(asset)
+        if not lic['passed']:
+            reasons.extend(lic['reasons'])
+    return {
+        'passed': not reasons,
+        'reason': '; '.join(reasons) if reasons else 'all_assets_license_verified',
+        'asset_count': len(assets),
+    }
+
+
+def _story_seed_envelope(
+    store: FactoryDBStore,
+    book_state: Dict[str, Any],
+    license_result: Dict[str, Any],
+    audio_mode: str = DEFAULT_AUDIO_MODE,
+) -> Dict[str, Any]:
+    """Build the CONTRACT-v2 story_seed.v1 envelope, reusing export_story_seed.
+
+    The step4 exporter produces the beats/claims/timelines/svg payload; this
+    wrapper adds the contract envelope fields (schema, subject, generated_at,
+    license_verified, read_only, audio_mode) and a per-chapter list carrying
+    POSIX md_path and sha256. read_only stays nested inside the story payload
+    as well.
+    """
+    from db_store import utc_now
+
+    exported = export_story_seed(book_state, audio_mode=audio_mode)
+    exported.pop('schema_version', None)
+    exported.pop('sha256', None)
+
+    chapters = []
+    for ch in book_state.get('chapters') or []:
+        chapter_id = str(ch.get('chapter_id') or ch.get('id') or '')
+        md_path = str(ch.get('md_path') or book_state.get('md_path') or '').replace('\\', '/')
+        digest = ''
+        if md_path:
+            candidate = (store.repo_root / md_path)
+            if candidate.is_file():
+                digest = _sha256_file(candidate)
+        if not digest:
+            digest = str(ch.get('output_sha256') or book_state.get('source_sha256') or '')
+        chapters.append({
+            'chapter_id': chapter_id,
+            'title': str(ch.get('title') or chapter_id),
+            'md_path': md_path,
+            'sha256': digest,
+        })
+
+    envelope: Dict[str, Any] = {
+        'schema': 'story_seed.v1',
+        'subject': str(book_state.get('subject') or ''),
+        'generated_at': utc_now(),
+        'read_only': True,
+        'audio_mode': audio_mode,
+        'license_verified': bool(license_result.get('passed')),
+        'chapters': chapters,
+    }
+    if not license_result.get('passed'):
+        envelope['license_reason'] = str(license_result.get('reason') or 'license gate failed')
+    # Keep the richer read-only export payload available without renaming
+    # anything the step4 exporter owns.
+    envelope['story'] = exported
+    return envelope
+
+
+def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = None):
+    """Build and return a FastAPI APIRouter wired to FactoryDBStore.
+
+    `store` is an optional injection point for tests; production callers keep
+    the original single-argument call and the default store is created here.
+    """
     from fastapi import APIRouter, Body, Header, HTTPException, Query
     from fastapi.responses import StreamingResponse
 
-    store = FactoryDBStore(repo_root=repo_root)
-    store.recover_interrupted_jobs(stale_after_seconds=45)
-    store.reap_expired_locks()
+    if store is None:
+        store = FactoryDBStore(repo_root=repo_root)
+        store.recover_interrupted_jobs(stale_after_seconds=45)
+        store.reap_expired_locks()
 
     router = APIRouter(prefix='/api/v2', tags=['factory-v2'])
 
+    # --- Health ---
+    @router.get('/health')
+    async def health_check() -> Dict[str, Any]:
+        return {'ok': True, 'service': 'factory-v2', 'status': 'healthy'}
+
+    # --- Jobs ---
+    @router.get('/jobs/{job_id}')
+    async def get_job(job_id: str) -> Dict[str, Any]:
+        job = store.get_job(job_id)
+        if not job:
+            raise HTTPException(status_code=404, detail=f'Job not found: {job_id}')
+        return {'ok': True, 'job': job}
+
+    @router.get('/jobs/{job_id}/events')
+    async def get_job_events(job_id: str, after_seq: int = Query(default=0, ge=0)) -> Dict[str, Any]:
+        job = store.get_job(job_id)
+        if not job:
+            raise HTTPException(status_code=404, detail=f'Job not found: {job_id}')
+        events = store.list_job_events(job_id, after_seq=after_seq)
+        return {'ok': True, 'job_id': job_id, 'count': len(events), 'events': events}
+
+    @router.post('/jobs/{job_id}/cancel')
+    async def cancel_job(job_id: str) -> Dict[str, Any]:
+        return {'ok': True, **store.cancel_job(job_id)}
+
+    # --- Subjects & Step Reports ---
     @router.get('/subjects')
     async def list_subjects(active_only: bool = True) -> Dict[str, Any]:
         items = store.list_subjects_fast(active_only=active_only)
@@ -133,6 +358,136 @@ def build_fastapi_v2_router(repo_root: Path):
         items = store.list_quarantine_tickets(subject_slug=clean_slug, status=status)
         return {'ok': True, 'count': len(items), 'tickets': items}
 
+    # --- Story Seed Export (Wave 2) ---
+    @router.get('/books/{slug}/export-story-seed')
+    async def export_story_seed_endpoint(
+        slug: str,
+        audio_mode: str = Query(default=DEFAULT_AUDIO_MODE),
+    ) -> Dict[str, Any]:
+        try:
+            clean_slug = validate_subject_slug(slug)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+        if audio_mode not in ALLOWED_AUDIO_MODES:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Invalid audio_mode '{audio_mode}'. Allowed values: "
+                    f"{', '.join(sorted(ALLOWED_AUDIO_MODES))}."
+                ),
+            )
+
+        book_state = build_book_state_from_db(store, clean_slug)
+        license_result = check_license_gate(store, clean_slug)
+        return _story_seed_envelope(store, book_state, license_result, audio_mode=audio_mode)
+
+    # --- Errata Patch (Wave 2) ---
+    @router.post('/books/{slug}/errata')
+    async def apply_errata(slug: str, payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
+        try:
+            clean_slug = validate_subject_slug(slug)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+        chapter_id = str(payload.get('chapter_id') or '').strip()
+        block_id = str(payload.get('block_id') or '').strip()
+        new_content = str(payload.get('new_content') or '')
+        reason = str(payload.get('reason') or '').strip()
+        author = str(payload.get('author') or 'owner').strip()
+        force_unlock = bool(payload.get('force_unlock') or False)
+
+        if not chapter_id or not block_id or not new_content or not reason:
+            raise HTTPException(
+                status_code=400,
+                detail='chapter_id, block_id, new_content, and reason are required',
+            )
+
+        book_state = build_book_state_from_db(store, clean_slug)
+
+        target_chapter = None
+        for ch in book_state.get('chapters') or []:
+            if str(ch.get('chapter_id') or ch.get('id')) == chapter_id:
+                target_chapter = ch
+                break
+        if target_chapter is None:
+            raise HTTPException(status_code=404, detail=f"Chapter '{chapter_id}' not found")
+
+        if target_chapter.get('human_locked') is True and not force_unlock:
+            raise HTTPException(status_code=423, detail=f"Chapter '{chapter_id}' has human_locked=True")
+
+        # A checkpoint with no recorded blocks is a single-block document: the
+        # requested block id addresses the chapter body. This is a thin adapter
+        # over db_store, not invented structure - the checkpoint row is the only
+        # content unit the DB records for that chapter.
+        if not target_chapter.get('blocks'):
+            target_chapter['blocks'] = [{
+                'block_id': block_id,
+                'content': str(target_chapter.get('body') or ''),
+                'human_locked': False,
+            }]
+
+        target_block = None
+        for blk in target_chapter.get('blocks') or []:
+            if str(blk.get('block_id') or blk.get('id')) == block_id:
+                target_block = blk
+                break
+        if target_block is not None and target_block.get('human_locked') is True and not force_unlock:
+            raise HTTPException(status_code=423, detail=f"Block '{chapter_id}/{block_id}' has human_locked=True")
+
+        try:
+            result = apply_errata_patch(
+                book_state=book_state,
+                chapter_id=chapter_id,
+                block_id=block_id,
+                new_content=new_content,
+                reason=reason,
+                author=author,
+                force_unlock=force_unlock,
+            )
+        except PermissionError as exc:
+            raise HTTPException(status_code=423, detail=str(exc))
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+        updated_state = result['book_state']
+        changelog_entry = result['changelog_entry']
+
+        # Persist the patch outcome on the chapter checkpoint, preserving the
+        # blocks and other metadata already recorded there.
+        existing = {}
+        for cp in store.list_chapter_checkpoints(clean_slug):
+            if str(cp.get('chapter_id') or '') == chapter_id:
+                existing = _load_metadata(cp.get('metadata'))
+                break
+        merged = dict(existing)
+        merged.update({
+            'errata_patch': True,
+            'patched_block_id': block_id,
+            'edition_version': updated_state.get('edition_version', 'v1.1'),
+            'last_patch_reason': reason,
+            'last_patch_author': author,
+            'last_patch_sha256': changelog_entry['new_sha256'],
+        })
+        store.save_chapter_checkpoint(
+            subject_slug=clean_slug,
+            step=str(target_chapter.get('step') or 'step5'),
+            chapter_id=chapter_id,
+            status=str(target_chapter.get('status') or 'DONE'),
+            output_sha256=changelog_entry['new_sha256'],
+            human_locked=bool(target_chapter.get('human_locked')),
+            approval_state=str(target_chapter.get('approval_state') or 'APPROVED'),
+            metadata=merged,
+        )
+
+        return {
+            'ok': True,
+            'edition_version': updated_state.get('edition_version', 'v1.1'),
+            'changelog_entry': changelog_entry,
+        }
+
     # --- Live Job Events & SSE ---
     @router.post('/jobs/events')
     async def ingest_live_event(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
@@ -161,10 +516,6 @@ def build_fastapi_v2_router(repo_root: Path):
             detail=str(payload.get('message') or payload.get('detail') or ''),
         )
         return {'ok': True, 'event': ev}
-
-    @router.post('/jobs/{job_id}/cancel')
-    async def cancel_job(job_id: str) -> Dict[str, Any]:
-        return {'ok': True, **store.cancel_job(job_id)}
 
     @router.get('/jobs/{job_id}/stream')
     async def job_stream(
