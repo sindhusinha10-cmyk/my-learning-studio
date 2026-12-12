@@ -450,6 +450,8 @@ try {
   // -------------------------------------------------------------------------
   {
     const { page, track } = await openPage(browser);
+    // A tall viewport keeps the anchored pin popover inside the viewport.
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${base}#/home`, { waitUntil: 'networkidle' });
 
     await page.waitForSelector('.shelf-card', { timeout: 10000 });
@@ -476,11 +478,7 @@ try {
       if (req.url().includes('/api/v2/work-inbox') && req.method() === 'POST') posted = req.postDataJSON();
     });
     await popover.locator('textarea').fill('Tighten the chapter 3 intro.');
-    // The popover animates in, so the button can sit outside the viewport for a
-    // moment; scroll it into view and click it directly once it is stable.
-    const pinButton = popover.getByRole('button', { name: /Pin & move on/ });
-    await pinButton.scrollIntoViewIfNeeded();
-    await pinButton.click({ force: true });
+    await popover.getByRole('button', { name: /Pin & move on/ }).click();
     await page.waitForTimeout(500);
     check(
       'pin posts to the work inbox',
