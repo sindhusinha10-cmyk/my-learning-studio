@@ -358,6 +358,33 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
 
+    @router.post('/subjects/{slug}/feedback')
+    async def record_feedback(slug: str, payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
+        """Pin Owner feedback as an OPEN suggestion.
+
+        The presence bar's "mark, feedback and move on" note is ordinary
+        suggestion traffic: it lands in the same table the Suggestions list
+        reads and is resolved with the same apply/dismiss action. It never
+        touches an Owner gate.
+        """
+        try:
+            clean_slug = validate_subject_slug(slug)
+            note = str(payload.get('note') or '').strip()
+            if not note:
+                raise HTTPException(status_code=400, detail='note is required')
+            category = str(payload.get('category') or 'feedback').strip().lower()
+            if category not in ('feedback', 'correction', 'idea'):
+                raise HTTPException(status_code=400, detail='category must be feedback, correction or idea')
+            suggestion = store.record_suggestion(
+                subject_slug=clean_slug,
+                step=str(payload.get('step') or 'studio'),
+                category=category,
+                payload={'note': note, 'pinned_by': 'owner', 'source': 'presence-bar'},
+            )
+            return {'ok': True, 'suggestion': suggestion}
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
     @router.post('/suggestions/{suggestion_id}/{action}')
     async def resolve_suggestion(suggestion_id: str, action: str) -> Dict[str, Any]:
         if action not in ('apply', 'dismiss'):
@@ -394,6 +421,124 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         res = store.release_lock(
             resource_id=str(payload.get('resource_id') or ''),
             owner_agent=payload.get('agent_name') or payload.get('owner_agent'),
+        )
+        return {'ok': True, **res}
+
+    # --- Live Agent Presence ---
+    @router.get('/presence')
+    async def list_presence(subject: Optional[str] = None) -> Dict[str, Any]:
+        items = store.list_presence(subject_slug=subject)
+        return {'ok': True, 'count': len(items), 'agents': items}
+
+    @router.post('/presence/heartbeat')
+    async def presence_heartbeat(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
+        res = store.heartbeat_presence(
+            agent_name=str(payload.get('agent_name') or ''),
+            machine_id=str(payload.get('machine_id') or ''),
+            subject_slug=str(payload.get('subject') or ''),
+            chapter_id=str(payload.get('chapter_id') or ''),
+            step=str(payload.get('step') or ''),
+            current_action=str(payload.get('current_action') or ''),
+            status=str(payload.get('status') or 'ACTIVE'),
+        )
+        ev = store.broadcast_event(
+            'presence',
+            subject_slug=res['subject_slug'],
+            step=res['step'],
+            detail=f"{res['agent_name']} {res['status']}: {res['current_action']}".strip(),
+            agent_name=res['agent_name'],
+        )
+        return {'ok': True, 'presence': res, 'event': ev}
+
+    # --- Multi-Agent Work Inbox ---
+    @router.get('/work-inbox')
+    async def list_work_inbox(subject: Optional[str] = None, status: Optional[str] = None) -> Dict[str, Any]:
+        items = store.list_work_inbox(subject_slug=subject, status=status)
+        return {'ok': True, 'count': len(items), 'items': items}
+
+    @router.post('/work-inbox')
+    async def create_work_inbox_item(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
+        try:
+            item = store.create_work_item(
+                subject_slug=str(payload.get('subject') or ''),
+                task_type=str(payload.get('task_type') or ''),
+                target_type=str(payload.get('target_type') or ''),
+                target_id=str(payload.get('target_id') or ''),
+                selected_text=str(payload.get('selected_text') or ''),
+                owner_note=str(payload.get('owner_note') or ''),
+                assigned_agent=str(payload.get('assigned_agent') or 'auto'),
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        ev = store.broadcast_event(
+            'work_inbox',
+            subject_slug=item['subject_slug'],
+            detail=f"NEW {item['task_type']} {item['target_type']}:{item['target_id']} ({item['id']})",
+        )
+        return {'ok': True, 'item': item, 'event': ev}
+
+    @router.post('/work-inbox/{item_id}/claim')
+    async def claim_work_inbox_item(item_id: str, payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
+        try:
+            res = store.claim_work_item(
+                item_id,
+                str(payload.get('agent_name') or ''),
+                ttl_seconds=int(payload.get('ttl_seconds') or 900),
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        if not res.get('claimed'):
+            raise HTTPException(status_code=409, detail=res)
+        store.broadcast_event(
+            'work_inbox',
+            subject_slug=(res.get('item') or {}).get('subject_slug', ''),
+            detail=f"CLAIMED {item_id} by {res.get('claimed_by')}",
+            agent_name=str(payload.get('agent_name') or ''),
+        )
+        return {'ok': True, **res}
+
+    @router.post('/work-inbox/{item_id}/complete')
+    async def complete_work_inbox_item(item_id: str, payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
+        try:
+            res = store.complete_work_item(
+                item_id,
+                str(payload.get('agent_name') or ''),
+                str(payload.get('result_summary') or ''),
+                changed_files=list(payload.get('changed_files') or []),
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        if not res.get('completed'):
+            raise HTTPException(status_code=409, detail=res)
+        store.broadcast_event(
+            'work_inbox',
+            subject_slug=(res.get('item') or {}).get('subject_slug', ''),
+            detail=f"DONE {item_id}: {str(payload.get('result_summary') or '')[:160]}",
+            agent_name=str(payload.get('agent_name') or ''),
+        )
+        return {'ok': True, **res}
+
+    @router.post('/work-inbox/{item_id}/verify')
+    async def verify_work_inbox_item(item_id: str, payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
+        try:
+            res = store.verify_work_item(
+                item_id,
+                str(payload.get('owner_name') or 'owner'),
+                action=str(payload.get('action') or 'VERIFY'),
+                note=str(payload.get('note') or ''),
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        store.broadcast_event(
+            'work_inbox',
+            subject_slug=(res.get('item') or {}).get('subject_slug', ''),
+            detail=f"{'VERIFIED' if res.get('verified') else 'DISMISSED'} {item_id} by owner",
         )
         return {'ok': True, **res}
 

@@ -15,6 +15,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from datetime import datetime, timezone
@@ -133,6 +134,125 @@ def emit_event(
     }
 
 
+def _presence_defaults() -> Dict[str, str]:
+    return {
+        'agent_name': os.environ.get('AGENT_NAME', '') or os.environ.get('STUDIO_AGENT_ID', '') or 'agent',
+        'machine_id': os.environ.get('MACHINE_ID', '') or 'local',
+    }
+
+
+def _post_json(url: str, body: Dict[str, Any], timeout: float = 1.5) -> Dict[str, Any]:
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode('utf-8'),
+        headers={'Content-Type': 'application/json', 'Accept': 'application/json'},
+        method='POST',
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return {'delivered': True, 'status_code': resp.status, 'body': json.loads(resp.read().decode('utf-8') or '{}')}
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        return {'delivered': False, 'error': str(exc)}
+
+
+def _get_json(url: str, timeout: float = 1.5) -> Dict[str, Any]:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'Accept': 'application/json'}), timeout=timeout) as resp:
+            return {'delivered': True, 'status_code': resp.status, 'body': json.loads(resp.read().decode('utf-8') or '{}')}
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        return {'delivered': False, 'error': str(exc)}
+
+
+def _local_store(repo_root: Path):
+    """Import FactoryDBStore from the step0 tree when available (offline agents)."""
+    step0 = repo_root / 'paper new nov' / 'step0'
+    if str(step0) not in sys.path:
+        sys.path.insert(0, str(step0))
+    try:
+        from db_store import FactoryDBStore  # noqa: PLC0415
+        return FactoryDBStore(repo_root=repo_root)
+    except Exception:
+        return None
+
+
+def send_presence_heartbeat(
+    *,
+    api_base: str = DEFAULT_API_BASE,
+    skip_http: bool = False,
+    subject: str = '',
+    step: str = '',
+    current_action: str = '',
+    status: str = 'ACTIVE',
+    repo_root: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Non-blocking best-effort heartbeat; never raises into the tool flow."""
+    ident = _presence_defaults()
+    body = {
+        'agent_name': ident['agent_name'],
+        'machine_id': ident['machine_id'],
+        'subject': subject,
+        'step': step,
+        'current_action': current_action,
+        'status': status,
+    }
+    if not skip_http and api_base:
+        res = _post_json(api_base.rstrip('/') + '/api/v2/presence/heartbeat', body)
+        if res.get('delivered'):
+            return {'ok': True, 'transport': 'http', 'presence': body}
+    store = _local_store(repo_root or Path(__file__).resolve().parents[2])
+    if store is not None:
+        try:
+            store.heartbeat_presence(
+                agent_name=body['agent_name'],
+                machine_id=body['machine_id'],
+                subject_slug=subject,
+                step=step,
+                current_action=current_action,
+                status=status,
+            )
+            return {'ok': True, 'transport': 'db_store', 'presence': body}
+        except Exception as exc:  # noqa: BLE001
+            return {'ok': False, 'transport': 'db_store', 'error': str(exc)}
+    return {'ok': False, 'transport': 'none', 'presence': body}
+
+
+def fetch_open_work_items(
+    *,
+    api_base: str = DEFAULT_API_BASE,
+    skip_http: bool = False,
+    subject: str = '',
+    repo_root: Optional[Path] = None,
+) -> List[Dict[str, Any]]:
+    """Return OPEN work_inbox items for the active subject (never raises)."""
+    query = '/api/v2/work-inbox?status=OPEN'
+    if subject:
+        query += '&subject=' + urllib.parse.quote(subject)
+    if not skip_http and api_base:
+        res = _get_json(api_base.rstrip('/') + query)
+        if res.get('delivered'):
+            return list((res.get('body') or {}).get('items') or [])
+    store = _local_store(repo_root or Path(__file__).resolve().parents[2])
+    if store is not None:
+        try:
+            return store.list_work_inbox(subject_slug=subject or None, status='OPEN')
+        except Exception:
+            return []
+    return []
+
+
+def format_work_inbox_notice(items: List[Dict[str, Any]]) -> str:
+    if not items:
+        return ''
+    lines = [f'[WORK INBOX] {len(items)} OPEN item(s) for you:']
+    for it in items:
+        lines.append(
+            f"- {it.get('id')} {it.get('task_type')} on {it.get('target_type')}:{it.get('target_id') or '-'}"
+            f" :: {str(it.get('owner_note') or '')[:140]}"
+        )
+    lines.append('Run /work-inbox (or get_work_inbox) to claim and execute them.')
+    return '\n'.join(lines)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description='Emit Universal Book Studio PostToolUse heartbeat/event')
     parser.add_argument('--event-type', default='tool.post_use')
@@ -175,7 +295,27 @@ def main(argv: Optional[List[str]] = None) -> int:
         skip_http=args.skip_http,
         try_db_store=not args.skip_db,
     )
-    print(json.dumps(result, indent=2))
+    # (a) Non-blocking presence heartbeat for this agent/machine.
+    heartbeat = send_presence_heartbeat(
+        api_base=args.api_url,
+        skip_http=args.skip_http,
+        subject=args.slug,
+        step='',
+        current_action=(args.tool_name or args.event_type),
+        repo_root=Path(__file__).resolve().parents[2],
+    )
+    # (b) Surface any NEW OPEN Work Inbox items straight into the agent's output.
+    inbox_items = fetch_open_work_items(
+        api_base=args.api_url,
+        skip_http=args.skip_http,
+        subject=args.slug,
+        repo_root=Path(__file__).resolve().parents[2],
+    )
+    notice = format_work_inbox_notice(inbox_items)
+    out = {'ok': result.get('ok', False), 'event_delivery': result.get('delivery'), 'presence': heartbeat, 'work_inbox_open': len(inbox_items)}
+    if notice:
+        out['work_inbox_notice'] = notice
+    print(json.dumps(out, indent=2))
     return 0
 
 

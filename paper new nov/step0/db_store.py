@@ -33,6 +33,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Union
 
 from control_plane_mixin import ControlPlaneMixin
+from presence_and_inbox_mixin import PresenceAndInboxMixin
 from traceability_mixin import TraceabilityMixin
 
 SLUG_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{0,63}$')
@@ -45,6 +46,57 @@ VALID_DOMAIN_PROFILES = frozenset({'exam_psc', 'technical', 'general', 'current_
 DEFAULT_MIGRATION_PATH = Path(__file__).resolve().parents[2] / 'db' / 'migrations' / '002_unified_factory.sql'
 DEFAULT_MIGRATION_003_PATH = Path(__file__).resolve().parents[2] / 'db' / 'migrations' / '003_control_plane_and_media.sql'
 DEFAULT_MIGRATION_004_PATH = Path(__file__).resolve().parents[2] / 'db' / 'migrations' / '004_traceability_vault_notifications.sql'
+DEFAULT_MIGRATION_005_PATH = Path(__file__).resolve().parents[2] / 'db' / 'migrations' / '005_work_inbox_and_presence.sql'
+SECRETS_ENV_FILENAME = 'secrets.env'
+_SECRETS_ENV_LOADED: set = set()
+
+
+def parse_secrets_env(text: str) -> Dict[str, str]:
+    """Parse KEY=VALUE lines (comments, blanks, optional export/quotes) into a dict."""
+    out: Dict[str, str] = {}
+    for line in str(text or '').splitlines():
+        raw = line.strip()
+        if not raw or raw.startswith('#') or '=' not in raw:
+            continue
+        key, _, value = raw.partition('=')
+        key = key.strip()
+        if key.startswith('export '):
+            key = key[len('export '):].strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+            value = value[1:-1]
+        if key:
+            out[key] = value
+    return out
+
+
+def load_secrets_env(repo_root: Union[str, Path, None] = None) -> Dict[str, str]:
+    """Load per-PC secrets.env once per process without overriding real env vars.
+
+    Search order: $STUDIO_SECRETS_ENV, <repo_root>/secrets.env,
+    <repo_root>/paper new nov/runtime/secrets.env. Missing file is a clean no-op,
+    so an empty NEON_DATABASE_URL falls back to local SQLite WAL factory.db.
+    """
+    if repo_root is not None:
+        candidates = [Path(repo_root) / SECRETS_ENV_FILENAME]
+    else:
+        here = Path(__file__).resolve()
+        repo = here.parents[3]
+        candidates = [repo / SECRETS_ENV_FILENAME, repo / 'paper new nov' / 'runtime' / SECRETS_ENV_FILENAME]
+    override = (os.environ.get('STUDIO_SECRETS_ENV') or '').strip()
+    if override:
+        candidates.insert(0, Path(override))
+    loaded: Dict[str, str] = {}
+    for path in candidates:
+        key = str(path.resolve())
+        if key in _SECRETS_ENV_LOADED or not path.is_file():
+            continue
+        _SECRETS_ENV_LOADED.add(key)
+        for k, v in parse_secrets_env(path.read_text(encoding='utf-8', errors='ignore')).items():
+            if not os.environ.get(k):
+                os.environ[k] = v
+                loaded[k] = v
+    return loaded
 
 
 class JobLockConflictError(RuntimeError):
@@ -147,7 +199,7 @@ def _assert_not_in_drive_sync(path: Union[str, Path]) -> None:
         )
 
 
-class FactoryDBStore(ControlPlaneMixin, TraceabilityMixin):
+class FactoryDBStore(ControlPlaneMixin, PresenceAndInboxMixin, TraceabilityMixin):
     """Single-active-DB repository supporting SQLite WAL or Neon Postgres."""
 
     def __init__(
@@ -158,6 +210,7 @@ class FactoryDBStore(ControlPlaneMixin, TraceabilityMixin):
         migration_path: Optional[Union[str, Path]] = None,
     ) -> None:
         self.repo_root = Path(repo_root).resolve()
+        load_secrets_env(self.repo_root)
         env_pg = (os.environ.get('NEON_DATABASE_URL') or os.environ.get('DATABASE_URL') or '').strip()
         self.postgres_url = (postgres_url if postgres_url is not None else env_pg).strip()
         self.migration_path = Path(migration_path) if migration_path else DEFAULT_MIGRATION_PATH
@@ -217,7 +270,7 @@ class FactoryDBStore(ControlPlaneMixin, TraceabilityMixin):
         ]
         statements = [s.strip() for s in '\n'.join(sql_lines).split(';') if s.strip()]
         extra_statements = []
-        for extra_path in (DEFAULT_MIGRATION_003_PATH, DEFAULT_MIGRATION_004_PATH):
+        for extra_path in (DEFAULT_MIGRATION_003_PATH, DEFAULT_MIGRATION_004_PATH, DEFAULT_MIGRATION_005_PATH):
             if not extra_path.exists():
                 continue
             m003_lines = [

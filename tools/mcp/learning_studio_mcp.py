@@ -171,6 +171,53 @@ class LearningStudioMCP:
             notes=notes or 'Awaiting manual Owner review',
         )
 
+    # ------------------------------------------------------------------
+    # Zero-Prompt Work Inbox & Live Presence (Migration 005)
+    # ------------------------------------------------------------------
+    def get_work_inbox(self, subject: str = '', status: str = 'OPEN') -> Dict[str, Any]:
+        items = self.store.list_work_inbox(
+            subject_slug=validate_subject_slug(subject) if subject else None,
+            status=status or None,
+        )
+        return {'count': len(items), 'items': items}
+
+    def claim_work_item(self, item_id: str, agent_name: str, ttl_seconds: int = 900) -> Dict[str, Any]:
+        return self.store.claim_work_item(item_id, agent_name, ttl_seconds=ttl_seconds)
+
+    def complete_work_item(
+        self,
+        item_id: str,
+        agent_name: str,
+        result_summary: str,
+        changed_files: Optional[Iterable[str]] = None,
+    ) -> Dict[str, Any]:
+        return self.store.complete_work_item(
+            item_id,
+            agent_name,
+            result_summary,
+            changed_files=list(changed_files or []),
+        )
+
+    def heartbeat_presence(
+        self,
+        agent_name: str,
+        machine_id: str,
+        subject: str = '',
+        chapter_id: str = '',
+        step: str = '',
+        current_action: str = '',
+        status: str = 'ACTIVE',
+    ) -> Dict[str, Any]:
+        return self.store.heartbeat_presence(
+            agent_name=agent_name,
+            machine_id=machine_id,
+            subject_slug=subject,
+            chapter_id=chapter_id,
+            step=step,
+            current_action=current_action,
+            status=status,
+        )
+
 
 def list_mcp_tools() -> List[str]:
     return [
@@ -186,4 +233,8 @@ def list_mcp_tools() -> List[str]:
         'save_checkpoint',
         'record_handoff',
         'request_owner_gate',
+        'get_work_inbox',
+        'claim_work_item',
+        'complete_work_item',
+        'heartbeat_presence',
     ]

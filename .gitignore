@@ -32,6 +32,10 @@ history/resource/mp_gk/*.pdf
 # Plaintext secret files - NEVER commit; encrypt into secrets.env.enc instead
 .env
 secrets.env
+# Per-PC agent identity / provider keys: local only at ANY depth (repo root and runtime/)
+**/secrets.env
+# Template is intentionally tracked:
+!secrets.env.example
 _temp/
 
 # DeepAI AVD listener runtime artifacts

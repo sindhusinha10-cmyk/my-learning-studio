@@ -2757,6 +2757,85 @@ def _v2_native_handle(method, path, query, body):
             )
             return 200, {'ok': True, **result}
 
+        if method == 'GET' and tail == ['presence']:
+            items = store.list_presence(subject_slug=q1('subject') or None)
+            return 200, {'ok': True, 'count': len(items), 'agents': items}
+
+        if method == 'POST' and tail == ['presence', 'heartbeat']:
+            res = store.heartbeat_presence(
+                agent_name=str(payload.get('agent_name') or ''),
+                machine_id=str(payload.get('machine_id') or ''),
+                subject_slug=str(payload.get('subject') or ''),
+                chapter_id=str(payload.get('chapter_id') or ''),
+                step=str(payload.get('step') or ''),
+                current_action=str(payload.get('current_action') or ''),
+                status=str(payload.get('status') or 'ACTIVE'),
+            )
+            ev = store.broadcast_event(
+                'presence',
+                subject_slug=res['subject_slug'],
+                step=res['step'],
+                detail=(res['agent_name'] + ' ' + res['status'] + ': ' + res['current_action']).strip(),
+                agent_name=res['agent_name'],
+            )
+            return 200, {'ok': True, 'presence': res, 'event': ev}
+
+        if method == 'GET' and tail == ['work-inbox']:
+            items = store.list_work_inbox(subject_slug=q1('subject') or None, status=q1('status') or None)
+            return 200, {'ok': True, 'count': len(items), 'items': items}
+
+        if method == 'POST' and tail == ['work-inbox']:
+            item = store.create_work_item(
+                subject_slug=str(payload.get('subject') or ''),
+                task_type=str(payload.get('task_type') or ''),
+                target_type=str(payload.get('target_type') or ''),
+                target_id=str(payload.get('target_id') or ''),
+                selected_text=str(payload.get('selected_text') or ''),
+                owner_note=str(payload.get('owner_note') or ''),
+                assigned_agent=str(payload.get('assigned_agent') or 'auto'),
+            )
+            ev = store.broadcast_event(
+                'work_inbox',
+                subject_slug=item['subject_slug'],
+                detail='NEW ' + item['task_type'] + ' ' + item['target_type'] + ':' + item['target_id'] + ' (' + item['id'] + ')',
+            )
+            return 200, {'ok': True, 'item': item, 'event': ev}
+
+        if method == 'POST' and len(tail) == 3 and tail[0] == 'work-inbox' and tail[2] in ('claim', 'complete', 'verify'):
+            action = tail[2]
+            if action == 'claim':
+                result = store.claim_work_item(
+                    tail[1],
+                    str(payload.get('agent_name') or ''),
+                    ttl_seconds=int(payload.get('ttl_seconds') or 900),
+                )
+                ok_key = 'claimed'
+            elif action == 'complete':
+                result = store.complete_work_item(
+                    tail[1],
+                    str(payload.get('agent_name') or ''),
+                    str(payload.get('result_summary') or ''),
+                    changed_files=list(payload.get('changed_files') or []),
+                )
+                ok_key = 'completed'
+            else:
+                result = store.verify_work_item(
+                    tail[1],
+                    str(payload.get('owner_name') or 'owner'),
+                    action=str(payload.get('action') or 'VERIFY'),
+                    note=str(payload.get('note') or ''),
+                )
+                ok_key = 'verified'
+            if action in ('claim', 'complete') and not result.get(ok_key):
+                return 409, {'ok': False, 'error': 'Work item is not claimable/completable in its current state', 'item': result, 'code': 'WORK_ITEM_CONFLICT'}
+            store.broadcast_event(
+                'work_inbox',
+                subject_slug=(result.get('item') or {}).get('subject_slug', ''),
+                detail=action.upper() + ' ' + tail[1],
+                agent_name=str(payload.get('agent_name') or ''),
+            )
+            return 200, {'ok': True, **result}
+
         if method == 'GET' and len(tail) == 3 and tail[0] == 'subjects' and tail[2] == 'suggestions':
             clean_slug = validate_subject_slug(tail[1])
             items = store.list_suggestions(subject_slug=clean_slug, step=q1('step') or None, status=q1('status') or None)
@@ -6637,7 +6716,13 @@ if __name__ == '__main__':
     # This will raise RuntimeError (non-zero exit) if factory.db is inside a
     # Google Drive/OneDrive sync folder, unless FACTORY_ALLOW_DRIVE_SYNC=1.
     from db_store import FactoryDBStore
-    FactoryDBStore(repo_root=REPO)
+    factory_store = FactoryDBStore(repo_root=REPO)
+    # 30-day smart cleanup of disposable noise (job events, stale presence,
+    # resolved inbox/suggestions, expired locks); never touches authored work.
+    try:
+        factory_store.prune_expired_data(retention_days=30)
+    except Exception:
+        pass
     Thread(target=store.warm_text_probe, daemon=True).start()
     print('Step 0 on ' + args.host + ':' + str(args.port) + '. Local deterministic extraction; no AI. Private preview only.', flush=True)
     if args.host not in _loopback:

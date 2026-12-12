@@ -50,6 +50,11 @@ def inspect_write(target_path: str, content: str, allow_owner_signature: bool = 
 
     if Path(norm_path).name == '.env' or lower_path.endswith('/.env'):
         violations.append({'code': 'SECRET_ENV_FILE', 'message': f'Refusing to write or commit .env file: {norm_path}'})
+    if Path(norm_path).name == 'secrets.env' or lower_path.endswith('/secrets.env'):
+        violations.append({
+            'code': 'SECRETS_ENV_PROTECTED',
+            'message': f'secrets.env is per-PC only: never write, stage, commit, or sync it to Drive (use secrets.env.example): {norm_path}',
+        })
 
     for legacy in LEGACY_GLOBAL_PATHS:
         if legacy in lower_path:
@@ -79,6 +84,20 @@ def inspect_write(target_path: str, content: str, allow_owner_signature: bool = 
         'path': norm_path,
         'violations': violations,
     }
+
+
+def inspect_command(command: str) -> Dict[str, Any]:
+    """Block staging/committing/pushing or Drive-syncing a real secrets.env."""
+    violations: List[Dict[str, str]] = []
+    cmd = str(command or '')
+    protected = re.search(r'secrets\.env(?!\.example)', cmd)
+    risky = re.search(r'\bgit\s+(add|commit|push|checkout|rm|mv)\b|\bgcloud\b|\brclone\b|\bgsutil\b', cmd)
+    if protected and risky:
+        violations.append({
+            'code': 'SECRETS_ENV_PROTECTED',
+            'message': 'secrets.env must never be staged, committed, pushed, or synced to Drive: ' + cmd[:200],
+        })
+    return {'allowed': not violations, 'command': cmd, 'violations': violations}
 
 
 def main() -> int:
