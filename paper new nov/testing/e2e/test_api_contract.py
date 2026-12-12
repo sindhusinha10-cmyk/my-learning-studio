@@ -94,13 +94,16 @@ def test_tc06_step1_and_step2_checklists_defined():
 @pytest.mark.skipif(not _live_server_up(), reason="Live server on 127.0.0.1:8089 is not running")
 def test_tc03_live_get_endpoints_positive():
     base = "http://127.0.0.1:8089"
+    # Step 1 state is scoped to one subject; an unscoped read is refused (400).
+    # The live server indexes the whole corpus lazily, so a first hit on a big
+    # route can take tens of seconds: the timeout is generous on purpose.
     for path in (
         "/",
         "/api/state",
         "/api/ai/status",
         "/api/ide/targets",
         "/api/step0/book-index",
-        "/api/step1/state",
+        "/api/step1/state?subject=polity",
         "/api/step2/state?book_id=modern",
         "/api/step2/html?book_id=modern",
         "/api/step3/state",
@@ -108,7 +111,7 @@ def test_tc03_live_get_endpoints_positive():
         "/api/step4/visual-options",
         "/api/step5/state",
     ):
-        with urllib.request.urlopen(f"{base}{path}", timeout=5) as r:
+        with urllib.request.urlopen(f"{base}{path}", timeout=120) as r:
             assert r.status == 200
 
 
@@ -119,7 +122,9 @@ def test_tc03b_priority_one_get_route_shapes():
     base = "http://127.0.0.1:8089"
 
     def get_json(path):
-        with urllib.request.urlopen(f"{base}{path}", timeout=5) as r:
+        # The live server builds its indexes lazily; the first hit on a big
+        # route (book-index) can take tens of seconds, so 5s is too tight.
+        with urllib.request.urlopen(f"{base}{path}", timeout=120) as r:
             assert r.status == 200
             return json.loads(r.read().decode("utf-8"))
 

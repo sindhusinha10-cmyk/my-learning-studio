@@ -619,7 +619,7 @@ class TestServerAndSkillsContracts(unittest.TestCase):
             return ""
         return source[idx : idx + window]
 
-    def test_server_py_step0_linking_and_16mb_whitelist(self) -> None:
+    def test_server_py_step0_linking_and_json_cap(self) -> None:
         server_path = STEP0_DIR / "server.py"
         self.assertTrue(server_path.is_file(), f"Missing {server_path}")
         source = server_path.read_text(encoding="utf-8")
@@ -635,16 +635,21 @@ class TestServerAndSkillsContracts(unittest.TestCase):
             "step0/server.py must expose /api/step0/linked-materials",
         )
 
-        whitelist_pattern = re.compile(
+        # The old per-route 16 MB whitelist was removed: every JSON POST body,
+        # /api/step0/link-material included, is capped by MAX_JSON_BYTES (2 MB).
+        self.assertIn(
+            "MAX_JSON_BYTES = 2097152",
+            source,
+            "step0/server.py must define the 2 MB MAX_JSON_BYTES JSON cap",
+        )
+        legacy_whitelist = re.compile(
             r"/api/step0/link-material[^\n]*\n?\s*[^\n]*16777216"
-            r"|16777216[^\n]*\n?\s*[^\n]*/api/step0/link-material"
-            r"|if[^\n]*['\"]/api/step0/link-material['\"][^\n]*:\s*\n\s*json_limit\s*=\s*16777216",
+            r"|16777216[^\n]*\n?\s*[^\n]*/api/step0/link-material",
             re.MULTILINE,
         )
-        self.assertRegex(
-            source,
-            whitelist_pattern,
-            "/api/step0/link-material must be included in the 16MB (16777216) whitelist",
+        self.assertIsNone(
+            legacy_whitelist.search(source),
+            "The removed 16MB (16777216) whitelist for /api/step0/link-material must not return",
         )
 
     def test_server_py_step1_acceptance_and_step2_subject_awareness(self) -> None:
