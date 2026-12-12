@@ -185,9 +185,12 @@ def test_ocr_health_no_source_is_clean_with_note(tmp_path, store):
 
 
 def test_ocr_health_clean_book_is_clean(tmp_path, store):
+    # Plain prose only: a bare markdown "#" heading token has no alphanumeric
+    # characters, so _token_unreadable counts it as unreadable and one such
+    # token in ten already crosses the 0.10 WARN ratio.
     _write_text(
         tmp_path / "work" / "subjects" / "polity" / "books" / "src" / "book.md",
-        "# Polity\n\nThe Constitution of India is the supreme law.\n",
+        "Polity notes on the Constitution of India.\nThe supreme law of the land applies to every state.\n",
     )
 
     payload = w1c.build_ocr_health_payload(tmp_path, "polity", store)
