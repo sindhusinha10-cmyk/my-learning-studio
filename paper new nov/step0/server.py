@@ -2503,6 +2503,16 @@ _V2_CACHE_LOCK = Lock()
 _REAPER_LOCK = Lock()
 _REAPER_STARTED = False
 
+# Wave 1C stdlib routing hints (the module imports with no third party deps).
+try:
+    from routers.wave1c_workspace_apis import (
+        WAVE1C_STEP0_GET_PATHS as _WAVE1C_STEP0_GET_PATHS,
+        WAVE1C_STEP0_POST_PREFIXES as _WAVE1C_STEP0_POST_PREFIXES,
+    )
+except Exception:  # pragma: no cover - optional module
+    _WAVE1C_STEP0_GET_PATHS = ()
+    _WAVE1C_STEP0_POST_PREFIXES = ()
+
 
 def _bind_vault_runtime():
     """Share decrypted vault entries with the free model router, in memory only."""
@@ -2600,6 +2610,7 @@ def _build_v2_app(repo_root=None):
     from fastapi import FastAPI
     from fastapi.responses import JSONResponse
     from routers.factory_v2 import build_fastapi_v2_router
+    from routers.wave1c_workspace_apis import build_wave1c_router
     from db_store import JobLockConflictError
 
     factory = _factory_store(root)
@@ -2645,6 +2656,7 @@ def _build_v2_app(repo_root=None):
         return JSONResponse(status_code=423, content={'ok': False, 'error': str(exc), 'code': 'HUMAN_LOCKED'})
 
     app.include_router(build_fastapi_v2_router(root))
+    app.include_router(build_wave1c_router(root, factory))
     try:
         factory.recover_interrupted_jobs(stale_after_seconds=45)
         factory.reap_expired_locks()
@@ -3182,6 +3194,8 @@ def build_handler(store):
                 return self.output(413, {'ok': False, 'error': 'Request body exceeds 2 MB JSON cap', 'limit_bytes': MAX_JSON_BYTES})
             url = urlparse(self.path)
             if url.path.startswith(_V2_PREFIX):
+                return self._serve_v2_get(url)
+            if url.path in _WAVE1C_STEP0_GET_PATHS:
                 return self._serve_v2_get(url)
             if url.path == '/' or (not url.path.startswith('/api/') and self._frontend_dist() is not None):
                 served = self._serve_frontend(url.path)
@@ -4249,6 +4263,8 @@ def build_handler(store):
             if not secrets.compare_digest(self.headers.get('X-Step0-Token', ''), csrf):
                 return self.output(403, {'error': 'Invalid same-origin request token'})
             if post_url.path.startswith(_V2_PREFIX):
+                return self._serve_v2_post(post_url)
+            if post_url.path.startswith(_WAVE1C_STEP0_POST_PREFIXES):
                 return self._serve_v2_post(post_url)
             try:
                 length = int(self.headers.get('Content-Length', '0'))
