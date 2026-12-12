@@ -17,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -447,14 +448,28 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         syllabus and CA-tagging blueprints. A missing artifact is reported as
         missing, never filled with placeholder rows.
         """
-        from subject_reports import canonical_slug
+        from subject_reports import SUBJECT_LABELS
         try:
-            clean_slug = canonical_slug(slug)
-        except Exception as exc:
+            clean_slug = validate_subject_slug(slug)
+        except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
         root = Path(repo_root)
         project = root / 'paper new nov'
         step1_dir = project / 'runtime' / 'step1' / clean_slug
+
+        # 404 only for a subject nothing knows about. A registered (or statically
+        # labelled) subject with no artifacts yet still gets a 200 partial body,
+        # so the workspace can render an empty state instead of an error.
+        registered = {str(item.get('slug')) for item in store.list_subjects_fast(active_only=False)}
+        known_subject = (
+            step1_dir.is_dir()
+            or (root / 'work' / 'subjects' / clean_slug).is_dir()
+            or (project / 'work' / 'subjects' / clean_slug).is_dir()
+            or clean_slug in registered
+            or clean_slug in SUBJECT_LABELS
+        )
+        if not known_subject:
+            raise HTTPException(status_code=404, detail=f'Unknown subject: {clean_slug}')
 
         def _read(path: Path) -> Any:
             try:
@@ -466,10 +481,19 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         skeleton = _read(step1_dir / 'skeleton.json') or {}
         coverage = _read(step1_dir / 'coverage.json') or {}
         validation = _read(step1_dir / 'validation.json') or {}
-        ca_blueprint = _read(project / 'work' / 'subjects' / clean_slug / 'blueprints' / 'blueprint-ca-tagging.json') or {}
+        testing = _read(step1_dir / 'latest_step1_testing.json') or {}
+        ca_blueprint = (
+            _read(root / 'work' / 'subjects' / clean_slug / 'blueprints' / 'blueprint-ca-tagging.json')
+            or _read(project / 'work' / 'subjects' / clean_slug / 'blueprints' / 'blueprint-ca-tagging.json')
+            or {}
+        )
 
         book_titles = {
             str(book.get('book_id')): str(book.get('title') or '')
+            for book in (toc.get('books') or []) if isinstance(book, dict) and book.get('book_id')
+        }
+        book_md_rel = {
+            str(book.get('book_id')): str(book.get('md_rel') or '')
             for book in (toc.get('books') or []) if isinstance(book, dict) and book.get('book_id')
         }
         toc_rows = [r for r in (toc.get('toc') or []) if isinstance(r, dict)]
@@ -493,6 +517,76 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         for unit in (ca_blueprint.get('units') or []):
             if isinstance(unit, dict) and unit.get('unit_id'):
                 ca_by_unit[str(unit['unit_id'])] = unit
+
+        def _ca_flag(unit_id):
+            # None means "unknown" (no CA blueprint), never a guessed False.
+            if not ca_blueprint:
+                return None
+            return bool((ca_by_unit.get(str(unit_id)) or {}).get('ca_applicable'))
+
+        book_lines: Dict[str, List[str]] = {}
+
+        def _lines_for(book_id: str) -> List[str]:
+            if book_id not in book_lines:
+                rel = book_md_rel.get(book_id) or ''
+                text = ''
+                if rel:
+                    try:
+                        text = (root / rel).read_text(encoding='utf-8')
+                    except OSError:
+                        text = ''
+                book_lines[book_id] = text.splitlines()
+            return book_lines[book_id]
+
+        def _sheet_of(line: str):
+            if '<!--' not in line or 'sheet:' not in line:
+                return None
+            tail = line.split('sheet:', 1)[1]
+            digits = ''
+            for ch in tail:
+                if ch.isdigit():
+                    digits += ch
+                else:
+                    break
+            return int(digits) if digits else None
+
+        def _passage_lineage(row):
+            """Line range, source headings and excerpt for one TOC row in book.md.
+
+            The range starts after the row's own `<!-- source:... sheet:N -->`
+            marker and runs to the next sheet marker (inclusive), or EOF.
+            """
+            book_id = str(row.get('book_id') or '')
+            lines = _lines_for(book_id)
+            sheet_start = row.get('sheet_start')
+            start_idx = None
+            for idx, line in enumerate(lines):
+                if _sheet_of(line) == sheet_start:
+                    start_idx = idx
+                    break
+            if start_idx is None:
+                return {'line_range': None, 'source_headings': [], 'evidence_excerpt': ''}
+            start = start_idx + 2  # first line after the marker, 1-based
+            end = len(lines)
+            for idx in range(start_idx + 1, len(lines)):
+                if _sheet_of(lines[idx]) is not None:
+                    end = idx + 1  # 1-based line number of the next marker
+                    break
+            span = lines[start - 1:end]
+            headings = [l.strip() for l in span if l.strip().startswith('#')]
+            excerpt_lines = [
+                l.strip() for l in span
+                if l.strip() and not l.strip().startswith('#') and not l.strip().startswith('<!--')
+            ]
+            return {
+                'line_range': [start, end],
+                'source_headings': headings,
+                'evidence_excerpt': '\n'.join(excerpt_lines),
+            }
+
+        def _unit_ids_for(node_id: str) -> List[str]:
+            return [str(r.get('unit_id')) for r in coverage_rows
+                    if str(r.get('matched_row_id') or '') == node_id and r.get('unit_id')]
 
         def _passages(source_map):
             out = []
@@ -543,6 +637,70 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         tree = [_node(n) for n in nodes if not n.get('parent_id')]
         totals = coverage.get('totals') or {}
         checks = [c for c in (validation.get('checks') or []) if isinstance(c, dict)]
+
+        def _num(value):
+            try:
+                return float(value)
+            except (TypeError, ValueError):
+                return None
+
+        ca_total = None
+        if ca_blueprint:
+            raw = (ca_blueprint.get('totals') or {}).get('ca_applicable')
+            ca_total = raw if raw is not None else sum(
+                1 for u in ca_by_unit.values() if u.get('ca_applicable')
+            )
+
+        notes: List[str] = []
+        if not coverage:
+            notes.append('coverage.json missing: coverage figures read n/a')
+        if not ca_blueprint:
+            notes.append('ca_tagging unavailable: no blueprint-ca-tagging.json for this subject')
+
+        units = [
+            {
+                'unit_id': row.get('unit_id'),
+                'title': ' - '.join(
+                    part for part in (str(row.get('topic') or '').strip(),
+                                      str(row.get('subtopic') or '').strip()) if part
+                ),
+                'topic': row.get('topic'),
+                'subtopic': row.get('subtopic'),
+                'status': row.get('status'),
+                'verdict': row.get('verdict'),
+                'ca_applicable': _ca_flag(row.get('unit_id')),
+                'matched_toc_nodes': (
+                    [{'id': row.get('matched_row_id'), 'title': row.get('matched_row_title')}]
+                    if row.get('matched_row_id') else []
+                ),
+                'evidence': row.get('evidence') or [],
+            }
+            for row in coverage_rows
+        ]
+
+        toc_nodes = []
+        for row in toc_rows:
+            node_id = str(row.get('id') or '')
+            lineage = _passage_lineage(row)
+            unit_ids = _unit_ids_for(node_id)
+            ca_flags = [ca_by_unit[u].get('ca_applicable') for u in unit_ids if u in ca_by_unit]
+            toc_nodes.append({
+                'id': node_id,
+                'title': row.get('title'),
+                'level': row.get('level'),
+                'book_id': row.get('book_id'),
+                'book_title': book_titles.get(str(row.get('book_id') or ''), ''),
+                'sheet_start': row.get('sheet_start'),
+                'sheet_end': row.get('sheet_end'),
+                'section_path': row.get('section_path') or [],
+                'chapter_title': row.get('chapter_title'),
+                'line_range': lineage['line_range'],
+                'source_headings': lineage['source_headings'],
+                'evidence_excerpt': lineage['evidence_excerpt'],
+                'unit_ids': unit_ids,
+                'ca_applicable': (any(ca_flags) if ca_flags else _ca_flag(unit_ids[0]) if unit_ids else None),
+            })
+
         return {
             'ok': True,
             'subject': clean_slug,
@@ -550,9 +708,18 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
             'generated_at': toc.get('generated_at') or skeleton.get('generated_at') or '',
             'acceptance_status': skeleton.get('acceptance_status') or 'PENDING_M4_REVIEW',
             'books': [{'book_id': bid, 'title': title} for bid, title in sorted(book_titles.items())],
+            'units': units,
+            'toc_nodes': toc_nodes,
+            'notes': notes,
             'coverage': {
                 'source': 'coverage.json' if coverage else 'missing',
                 'totals': totals,
+                'coverage_pct': _num(totals.get('topic_coverage_pct')),
+                'covered_real': totals.get('covered_real'),
+                'partial': totals.get('partial'),
+                'gaps': totals.get('gap'),
+                'units': totals.get('units') if totals.get('units') is not None else len(coverage_rows),
+                'ca_applicable_count': ca_total,
                 'rows': [
                     {
                         'unit_id': row.get('unit_id'),
