@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dedication and Colophon</title>
+  <style>
+    /* Front-matter page: crest plate, dedication, imprint colophon.
+       Palette is fixed to three values. No script, no external resources. */
+    :root {
+      --ivory: #FAF7F0;
+      --ink: #1C1B18;
+      --gold: #B8963E;
+      --ink-muted: rgba(28, 27, 24, 0.72);
+      --gold-tint: rgba(184, 150, 62, 0.14);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+      line-height: 1.65;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .front-matter {
+      max-width: 176mm;
+      margin: 0 auto;
+      padding: 26mm 18mm 30mm;
+    }
+
+    /* ---------- Sheets ---------- */
+    .sheet {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .sheet + .sheet {
+      margin-top: 26mm;
+    }
+
+    /* ---------- Crest ---------- */
+    .crest {
+      margin: 0 0 16mm;
+      text-align: center;
+    }
+
+    /* The crest asset carries a white field. Seating it on a deep ink plate
+       gives the mark a hard, legible edge against the ivory page. */
+    .crest-plate {
+      display: inline-block;
+      padding: 6mm;
+      background: var(--ink);
+      border: 1pt solid var(--gold);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .crest-mark {
+      display: block;
+      width: 34mm;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 1000 / 1020;
+      object-fit: contain;
+      background: var(--ivory);
+    }
+
+    .crest-caption {
+      margin: 5mm 0 0;
+      font-size: 7.5pt;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ---------- Ornaments ---------- */
+    .rule {
+      width: 34mm;
+      height: 0;
+      margin: 0 auto 9mm;
+      border: 0;
+      border-top: 1pt solid var(--gold);
+    }
+
+    .eyebrow {
+      margin: 0 0 4mm;
+      font-size: 8pt;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    /* ---------- Dedication ---------- */
+    .dedication {
+      text-align: center;
+    }
+
+    .dedication-heading {
+      margin: 0 0 9mm;
+      font-size: 19pt;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .dedication-body {
+      margin: 0 auto 6mm;
+      max-width: 118mm;
+      font-size: 12pt;
+      font-style: italic;
+      line-height: 1.9;
+      orphans: 3;
+      widows: 3;
+    }
+
+    .dedication-body:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .dedication-signoff {
+      margin: 10mm 0 0;
+      font-size: 9pt;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ---------- Colophon ---------- */
+    .colophon {
+      text-align: center;
+    }
+
+    .colophon-heading {
+      margin: 0 0 7mm;
+      font-size: 9pt;
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .colophon-lede {
+      margin: 0 auto 8mm;
+      max-width: 110mm;
+      font-size: 10pt;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .imprint-list {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: center;
+      align-items: baseline;
+      gap: 3.2mm 7mm;
+      margin: 0 auto;
+      max-width: 132mm;
+      padding: 6mm 0 0;
+      border-top: 1pt solid var(--gold);
+      text-align: left;
+    }
+
+    .imprint-term {
+      margin: 0;
+      font-size: 8pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-align: right;
+      color: var(--ink-muted);
+    }
+
+    .imprint-value {
+      margin: 0;
+      font-size: 10pt;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .imprint-value--author {
+      letter-spacing: 0.06em;
+    }
+
+    /* Bracketed fields a human must replace before press. */
+    .placeholder {
+      display: inline-block;
+      padding: 0.08em 0.4em;
+      font-family: "Courier New", "Liberation Mono", monospace;
+      font-size: 9pt;
+      letter-spacing: 0;
+      background: var(--gold-tint);
+      border-bottom: 1pt dashed var(--gold);
+      color: var(--ink);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .rights-line {
+      margin: 7mm auto 0;
+      max-width: 124mm;
+      font-size: 9.5pt;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .editor-note {
+      margin: 9mm auto 0;
+      max-width: 124mm;
+      font-size: 8pt;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* ---------- Print ---------- */
+    @page {
+      size: A4 portrait;
+      margin: 24mm 22mm 22mm 22mm;
+    }
+
+    /* Named B5 page, applied by adding class "trim-b5" to the body. */
+    @page b5 {
+      size: B5 portrait;
+      margin: 18mm 16mm 16mm 16mm;
+    }
+
+    body.trim-b5 .sheet {
+      page: b5;
+    }
+
+    @media print {
+      html,
+      body {
+        background: var(--ivory);
+        color: var(--ink);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .front-matter {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .sheet + .sheet {
+        margin-top: 0;
+      }
+
+      .sheet--dedication {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .sheet--colophon {
+        break-before: page;
+        page-break-before: always;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .crest,
+      .crest-plate,
+      .crest-mark,
+      .imprint-list {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .crest {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Defensive trim scaling for B5 or narrower output. */
+    @media print and (max-width: 190mm) {
+      .crest-mark {
+        width: 28mm;
+      }
+
+      .crest-plate {
+        padding: 5mm;
+      }
+
+      .dedication-heading {
+        font-size: 16pt;
+      }
+
+      .dedication-body {
+        font-size: 11pt;
+        line-height: 1.75;
+      }
+
+      .imprint-value {
+        font-size: 9.5pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="front-matter">
+
+    <section class="sheet sheet--dedication" aria-labelledby="dedication-heading">
+      <figure class="crest">
+        <div class="crest-plate">
+          <img class="crest-mark" src="../../../assets/brand/sinha_c2_white.svg" alt="Sinha family crest">
+        </div>
+        <figcaption class="crest-caption">Sinha</figcaption>
+      </figure>
+
+      <hr class="rule">
+
+      <div class="dedication">
+        <p class="eyebrow">With Gratitude</p>
+        <h1 class="dedication-heading" id="dedication-heading">Dedication</h1>
+
+        <p class="dedication-body">To my parents, who filled our home with books and with the patience to read them. You taught me that a question is worth more than an answer, and that discipline is a form of love.</p>
+
+        <p class="dedication-body">To my grandmother, whose quiet faith in me outlasted every doubt I carried. Your stories were my first library.</p>
+
+        <p class="dedication-body">What is good in these pages began at your table.</p>
+
+        <p class="dedication-signoff">For Them, Always</p>
+      </div>
+    </section>
+
+    <section class="sheet sheet--colophon" aria-labelledby="colophon-heading">
+      <div class="colophon">
+        <h2 class="colophon-heading" id="colophon-heading">Colophon</h2>
+
+        <p class="colophon-lede">This edition is set in a serif text face and prepared for print. The crest appears on the opening leaf.</p>
+
+        <dl class="imprint-list">
+          <dt class="imprint-term">Author</dt>
+          <dd class="imprint-value imprint-value--author">Akshat Sinha</dd>
+
+          <dt class="imprint-term">Publisher</dt>
+          <dd class="imprint-value"><span class="placeholder">[Sinha Group Publishing Imprint - Legal Entity Name]</span></dd>
+
+          <dt class="imprint-term">ISBN</dt>
+          <dd class="imprint-value"><span class="placeholder">[ISBN Placeholder]</span></dd>
+
+          <dt class="imprint-term">Rights</dt>
+          <dd class="imprint-value"><span class="placeholder">[Rights Notice Placeholder]</span></dd>
+        </dl>
+
+        <p class="rights-line">Rights notice for the author and publisher named above: <span class="placeholder">[Rights Notice Placeholder]</span></p>
+
+        <p class="editor-note no-print">Bracketed fields are placeholders. Replace each one with the verified legal text, imprint name and identifier before sending this page to press.</p>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
