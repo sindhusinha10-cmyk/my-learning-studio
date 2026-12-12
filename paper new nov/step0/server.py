@@ -6703,12 +6703,49 @@ if __name__ == '__main__':
         roots = [PROJECT / 'sources' / 'pdfs']
     lock_path = Path(args.storage).resolve() / 'server.lock'
     lock_path.parent.mkdir(parents=True, exist_ok=True)
-    try:
+
+    def _lock_holder_alive(pid):
+        if pid <= 0:
+            return False
+        if os.name == 'nt':
+            import ctypes
+            PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+            STILL_ACTIVE = 259
+            handle = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+            if not handle:
+                return False
+            try:
+                code = ctypes.c_ulong()
+                if not ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                    return False
+                return code.value == STILL_ACTIVE
+            finally:
+                ctypes.windll.kernel32.CloseHandle(handle)
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            return True
+        return True
+
+    def _acquire_lock():
         lock_fd = os.open(lock_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         os.write(lock_fd, str(os.getpid()).encode())
         os.close(lock_fd)
+
+    try:
+        _acquire_lock()
     except FileExistsError:
-        raise SystemExit('Storage already locked. Verify prior server/workers are stopped before removing a stale server.lock.')
+        try:
+            holder = int(lock_path.read_text(encoding='utf-8').strip() or '0')
+        except (OSError, ValueError):
+            holder = 0
+        if _lock_holder_alive(holder):
+            raise SystemExit('Storage already locked by live process ' + str(holder) + '. Stop it before starting another server.')
+        lock_path.unlink(missing_ok=True)
+        _acquire_lock()
+        print('Removed stale server.lock left by stopped process ' + str(holder) + '.')
     store = Store(roots, Path(args.storage), args.book_workers)
     if not store.catalog:
         store.scan()
