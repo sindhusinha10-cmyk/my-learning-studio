@@ -626,6 +626,14 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         items = store.list_quarantine_tickets(subject_slug=clean_slug, status=status)
         return {'ok': True, 'count': len(items), 'tickets': items}
 
+    # --- Allure Summary Import ---
+    @router.post('/allure/import')
+    async def import_allure_summary(payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
+        res = import_allure_summary_file(store)
+        if not res.get('ok'):
+            raise HTTPException(status_code=404 if res.get('reason') == 'summary not found' else 400, detail=res)
+        return res
+
     # --- Story Seed Export (Wave 2) ---
     @router.get('/books/{slug}/export-story-seed')
     async def export_story_seed_endpoint(
