@@ -34,6 +34,9 @@ const LazyWorkspaceStoryToc = React.lazy(() =>
 const LazyWorkspaceClaimsPilot = React.lazy(() =>
   import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceClaimsPilot }))
 );
+const LazyWorkspacePilotCalibration = React.lazy(() =>
+  import('./Workspaces.jsx').then((m) => ({ default: m.WorkspacePilotCalibration }))
+);
 const LazyWorkspaceEditorialVisual = React.lazy(() =>
   import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceEditorialVisual }))
 );
@@ -455,8 +458,13 @@ export default function StudioShell({
     if (activeStop === '1') {
       return <LazyWorkspaceStoryToc subject={activeBookSlug} apiBase={apiBase} />;
     }
-    if (activeStop === '2' || activeStop === '2.5') {
+    if (activeStop === '2') {
       return <LazyWorkspaceClaimsPilot subject={activeBookSlug} apiBase={apiBase} />;
+    }
+    if (activeStop === '2.5') {
+      return (
+        <LazyWorkspacePilotCalibration subject={activeBookSlug} apiBase={apiBase} book={activeBook} />
+      );
     }
     if (activeStop === '5') {
       return <LazyWorkspaceRelease bookSlug={activeBookSlug} apiBase={apiBase} />;

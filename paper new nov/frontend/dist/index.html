@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F5F0" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Learning Studio" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>Learning Studio</title>
+    <script type="module" crossorigin src="/assets/index-1KEBN4Vw.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CeBSK8BJ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Register service worker only when supported and on secure origins (https or localhost).
+      // This avoids fighting the Vite dev server which serves over http on non-localhost.
+      if ('serviceWorker' in navigator) {
+        const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const isSecure = location.protocol === 'https:' || isLocalhost;
+        if (isSecure) {
+          navigator.serviceWorker.register('/sw.js').catch(() => {
+            // SW registration failed silently; offline features unavailable.
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

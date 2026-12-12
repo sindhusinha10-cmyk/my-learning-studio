@@ -1105,6 +1105,167 @@ export function WorkspaceClaimsPilot({ subject = null, apiBase = '' }) {
 }
 
 /* ============================================================================
+ * 4b. WorkspacePilotCalibration (Step 2.5)
+ * ============================================================================ */
+const PILOT_GATE_LABEL = 'pilot_calibration';
+
+// Owner gate state for the pilot calibration gate, read from the gate ledger
+// (/api/pipeline/gates?subject=) and the subject payload (/api/subjects gates).
+// The gate is displayed as PENDING_M4_REVIEW unless the backend reports it
+// ACCEPTED. Nothing here can sign it.
+function ownerGateBadge(status) {
+  const value = String(status || '').toUpperCase();
+  if (value === 'ACCEPTED') return { className: 'badge badge-ok', text: 'ACCEPTED' };
+  if (value === 'REJECTED') return { className: 'badge badge-danger', text: 'REJECTED' };
+  if (value === 'PENDING_M4_REVIEW' || value === 'PENDING') {
+    return { className: 'badge badge-warn', text: 'PENDING_M4_REVIEW' };
+  }
+  return { className: 'badge badge-warn', text: 'PENDING_M4_REVIEW' };
+}
+
+export function WorkspacePilotCalibration({ subject = null, apiBase = '', book = null }) {
+  const q = subject ? `?subject=${encodeURIComponent(subject)}` : '';
+  const state = useLiveJson(apiBase, subject ? `/api/step2/state${q}` : null);
+  const gates = useLiveJson(apiBase, subject ? `/api/pipeline/gates?subject=${encodeURIComponent(subject)}` : null);
+  const subjects = useLiveJson(apiBase, '/api/subjects');
+
+  const checklist = Array.isArray(state.data?.c2_checklist) ? state.data.c2_checklist : [];
+  // First 2 chapters of the pilot sample: the checklist order is the backend's
+  // canonical C2 order, so the first two items are the pilot pair.
+  const pilotChecklist = checklist.slice(0, 2);
+
+  // Gate status: the /api/pipeline/gates step view for step2 carries
+  // locked/accepted; the DB subject payload carries the owner_gates map.
+  const subjectEntry = useMemo(() => {
+    const list = Array.isArray(subjects.data?.subjects) ? subjects.data.subjects : [];
+    return list.find((s) => s.subject_id === subject) || null;
+  }, [subjects.data, subject]);
+  const dbGate = subjectEntry?.gates?.[PILOT_GATE_LABEL] || null;
+  const gateSteps = Array.isArray(gates.data?.steps) ? gates.data.steps : [];
+  const step2View =
+    gateSteps.find((s) => s.step === 'step2') ||
+    (Array.isArray(book?.steps) ? book.steps.find((s) => s.step === 'step2') : null) ||
+    null;
+
+  // The pilot_calibration gate is an Owner gate: it reads ACCEPTED only when the
+  // backend says so. A passed step2 report is not the same as an accepted pilot
+  // gate, so only an explicit ACCEPTED status from the owner_gates ledger counts;
+  // everything else displays PENDING_M4_REVIEW.
+  const gateStatus = String(dbGate?.status || 'PENDING_M4_REVIEW').toUpperCase();
+  const gateBadge = ownerGateBadge(gateStatus);
+  const gateAccepted = gateStatus === 'ACCEPTED';
+  const step3Held = !gateAccepted;
+
+  return (
+    <div className="space-y-4">
+      <div className="card panel-animate">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="eyebrow">Step 2.5</span>
+            <h2 className="text-lg font-bold tracking-tight text-[var(--text)]">Pilot Calibration</h2>
+            <p className="text-xs text-[var(--muted-foreground)]">
+              {subject ? `Subject: ${subject}` : 'No subject selected'}
+              {' | '}Two-chapter pilot before bulk Step 3 generation.
+            </p>
+          </div>
+          <span className={gateBadge.className}>pilot_calibration: {gateBadge.text}</span>
+        </div>
+        <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">
+          Step 3 stays {step3Held ? 'HELD_STEP3' : 'open'} until the Owner accepts this gate. The
+          gate is a manual Owner decision and is never auto-signed.
+        </p>
+      </div>
+
+      <div className="card panel-animate">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-[var(--text)]">2-Chapter Pilot</h3>
+          <span className="badge">{pilotChecklist.length} of {checklist.length} C2 checks</span>
+        </div>
+        {state.loading && <LoadingRow label="Loading Step 2 state..." />}
+        {state.error && <ErrorBanner message={state.error} onRetry={state.reload} />}
+        {!state.loading && !state.error && pilotChecklist.length === 0 && (
+          <EmptyState
+            title="No pilot checklist"
+            detail="The backend returned no C2 checklist for this subject, so the pilot pair cannot be derived."
+          />
+        )}
+        <ul className="space-y-2 text-xs">
+          {pilotChecklist.map((item, idx) => (
+            <li key={item.id || idx} className="card-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-[var(--text)]">
+                  Pilot {idx + 1}: {item.id}: {item.question}
+                </span>
+                <span className={verdictBadgeClass(item.verdict)}>{item.verdict}</span>
+              </div>
+              <div className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+                Required evidence: {item.evidence_required}
+              </div>
+              <div className="mt-1 text-[11px] text-[var(--muted-foreground)]">{item.evidence}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="card panel-animate">
+        <h3 className="mb-2 text-sm font-bold text-[var(--text)]">Pilot Calibration Owner Gate</h3>
+        {gates.loading && <LoadingRow label="Loading gate ledger..." />}
+        {gates.error && <ErrorBanner message={gates.error} onRetry={gates.reload} />}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="text-[var(--muted-foreground)]">pilot_calibration</span>
+          <span className={gateBadge.className}>{gateBadge.text}</span>
+        </div>
+        <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px]">
+          <dt className="text-[var(--muted-foreground)]">auto_signed</dt>
+          <dd className="text-[var(--text)]">false</dd>
+          <dt className="text-[var(--muted-foreground)]">accepted_by</dt>
+          <dd className="truncate text-[var(--text)]">{dbGate?.accepted_by || 'Owner (pending)'}</dd>
+          <dt className="text-[var(--muted-foreground)]">accepted_at</dt>
+          <dd className="truncate text-[var(--text)]">{dbGate?.accepted_at || 'not signed'}</dd>
+          <dt className="text-[var(--muted-foreground)]">step2 gate</dt>
+          <dd className="truncate text-[var(--text)]">
+            {step2View ? `${step2View.status}${step2View.locked ? ' (locked)' : ''}` : 'not reported'}
+          </dd>
+        </dl>
+        <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+          Only the Owner signs this gate. This view never accepts it.
+        </p>
+      </div>
+
+      <div className="card panel-animate">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-[var(--text)]">Judge Calibration Benchmark</h3>
+          <span className="badge badge-warn">Awaiting Researcher 2 sign-off</span>
+        </div>
+        <p className="text-xs text-[var(--muted-foreground)]">
+          JUDGE-CALIBRATION-BENCHMARK-01 is a Researcher-2 blind validation artifact. It lives at
+          the repository root (referenced from .planning/ROADMAP.md and STATE.md) and is not
+          served by the backend, so this card cannot read its contents. No endpoint is invented
+          for it.
+        </p>
+        <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px]">
+          <dt className="text-[var(--muted-foreground)]">artifact</dt>
+          <dd className="truncate text-[var(--text)]">JUDGE-CALIBRATION-BENCHMARK-01.md</dd>
+          <dt className="text-[var(--muted-foreground)]">owner</dt>
+          <dd className="truncate text-[var(--text)]">Researcher 2 (blind validation)</dd>
+          <dt className="text-[var(--muted-foreground)]">status</dt>
+          <dd className="truncate text-[var(--text)]">Awaiting Researcher 2 sign-off</dd>
+          <dt className="text-[var(--muted-foreground)]">location</dt>
+          <dd className="truncate text-[var(--text)]">repo root; planning notes in .planning</dd>
+        </dl>
+      </div>
+
+      <div className="card panel-animate">
+        <h3 className="mb-2 text-sm font-bold text-[var(--text)]">C2 Claim Checklist</h3>
+        {state.loading && <LoadingRow label="Loading C2 checklist..." />}
+        {state.error && <ErrorBanner message={state.error} onRetry={state.reload} />}
+        {!state.loading && !state.error && <C2Checklist items={checklist} />}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
  * 5. WorkspaceEditorialVisual (Steps 3-4 Combined)
  * ============================================================================ */
 export function WorkspaceEditorialVisual({
