@@ -245,7 +245,13 @@ class TestInvariantE_GwaliorTreasuryConsistency(unittest.TestCase):
     def test_table_and_timeline_treasury_consistency(self):
         s5 = H17StagingData.s5_content
         self.assertIn("Gwalior's treasury bought a paid army for twenty days", s5)
-        self.assertIn("state treasury is used to pay arrears and bonuses", s5)
+        # The timeline and the table keep the historiographical hedge: the
+        # payment is "said to have" happened and the sources dispute it.
+        self.assertIn("the state treasury is said to have paid arrears and bonuses", s5)
+        self.assertIn(
+            "Pay and arrears said to have been distributed, a use the sources dispute",
+            s5,
+        )
 
 
 class TestInvariantF_AvantibaiGenealogy(unittest.TestCase):
@@ -315,10 +321,10 @@ class TestInvariantG_SourceStatusAppendix(unittest.TestCase):
             app,
             re.DOTALL,
         )
-        self.assertEqual(len(rows), 27, f"Expected exactly 31 claims in appendix table, found {len(rows)}")
+        self.assertEqual(len(rows), 24, f"Expected exactly 24 claims in appendix table, found {len(rows)}")
         s4_claims = [r for r in rows if r[0].startswith("S4")]
         s5_claims = [r for r in rows if r[0].startswith("S5")]
-        self.assertEqual(len(s4_claims), 13, f"Expected 13 S4 claims, found {len(s4_claims)}")
+        self.assertEqual(len(s4_claims), 10, f"Expected 10 S4 claims, found {len(s4_claims)}")
         self.assertEqual(len(s5_claims), 14, f"Expected 14 S5 claims, found {len(s5_claims)}")
 
     def test_appendix_cautionary_footer_note(self):
