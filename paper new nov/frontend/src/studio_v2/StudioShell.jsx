@@ -534,8 +534,9 @@ export default function StudioShell({
         onSelect={(id, slug) => {
           if (slug) {
             setActiveBookSlug(slug);
-            if (routeLevel === 1 && onNavigateBook) onNavigateBook(slug, '3-4');
-            else setActiveStop('3-4');
+            const landingStop = landingStopFor(slug, acceptanceBySlug, books);
+            if (routeLevel === 1 && onNavigateBook) onNavigateBook(slug, landingStop);
+            else setActiveStop(landingStop);
             setShellView('library');
             return;
           }

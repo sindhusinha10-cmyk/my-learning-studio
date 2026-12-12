@@ -20,7 +20,7 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, AsyncIterator, Dict, Optional
+from typing import Any, AsyncIterator, Dict, List, Optional
 
 from db_store import FactoryDBStore, validate_subject_slug
 
@@ -46,6 +46,96 @@ def format_sse_frame(event_name: str, data: Dict[str, Any], event_id: Optional[s
     lines.append(f'event: {event_name}')
     lines.append(f'data: {json.dumps(data, ensure_ascii=False)}')
     return '\n'.join(lines) + '\n\n'
+
+
+def _utc_now() -> str:
+    """UTC now in ISO format matching traceability_mixin._utc_now()."""
+    return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def import_allure_summary_file(store: FactoryDBStore, storage_dir: Optional[Path] = None) -> Dict[str, Any]:
+    """Import Allure summary JSON into FactoryDBStore.
+
+    Args:
+        store: FactoryDBStore instance
+        storage_dir: Optional override for the testing directory (for tests)
+
+    Returns:
+        Dict with ok, imported, run_id, passed, failed, skipped, cases
+    """
+    try:
+        # Resolve the summary file path
+        if storage_dir is None:
+            summary_path = Path(store.repo_root) / 'paper new nov' / 'testing' / 'allure_summary.json'
+        else:
+            summary_path = storage_dir / 'allure_summary.json'
+
+        if not summary_path.is_file():
+            return {'ok': False, 'imported': False, 'reason': 'summary not found'}
+
+        # Read file bytes for stable run_id
+        file_bytes = summary_path.read_bytes()
+        run_id = 'allure_summary_' + hashlib.sha256(file_bytes).hexdigest()[:12]
+
+        # Parse the summary
+        summary = json.loads(file_bytes.decode('utf-8'))
+        totals = summary.get('totals', {})
+        tests = summary.get('tests', [])
+
+        passed = int(totals.get('passed', 0))
+        failed = int(totals.get('failed', 0)) + int(totals.get('broken', 0))
+        skipped = int(totals.get('skipped', 0))
+
+        # Delete previous cases for this run_id (idempotency)
+        with store._connect() as conn:
+            conn.execute(store._sql('DELETE FROM allure_test_cases WHERE run_id = ?'), (run_id,))
+
+        # Build cases
+        cases: List[Dict[str, Any]] = []
+        for idx, test in enumerate(tests):
+            status = str(test.get('status') or 'unknown')
+            raw_status = str(test.get('raw_status') or status)
+            source = test.get('source') or str(idx)
+            case_id = run_id + '::' + source
+            failure_detail = '' if status == 'passed' else raw_status
+
+            cases.append({
+                'case_id': case_id,
+                'linked_ac_id': '',
+                'name': test.get('full_name') or test.get('title') or source,
+                'status': status,
+                'duration_ms': 0,
+                'ai_thought_test_design': '',
+                'failure_detail': failure_detail,
+            })
+
+        # Store the run
+        now = _utc_now()
+        store._store_allure_run(
+            run_id=run_id,
+            subject_slug='',
+            story_id='',
+            step_id='',
+            folder=summary_path.parent,
+            passed=passed,
+            failed=failed,
+            skipped=skipped,
+            duration=0,
+            now=now,
+            cases=cases,
+        )
+
+        return {
+            'ok': True,
+            'imported': True,
+            'run_id': run_id,
+            'passed': passed,
+            'failed': failed,
+            'skipped': skipped,
+            'cases': len(cases),
+        }
+    except Exception as exc:
+        return {'ok': False, 'imported': False, 'reason': str(exc)}
 
 
 async def stream_job_events_sse(
