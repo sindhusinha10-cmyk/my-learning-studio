@@ -5,7 +5,7 @@ __pycache__/
 polity/work/preview/
 
 *.log
-# Windows desktop.ini system files — local only, never commit
+# Windows desktop.ini system files - local only, never commit
 desktop.ini
 # the shared coordination claim ledger is authored state, not a build log
 !work/factory/coordination/CLAIMS.log
@@ -29,6 +29,9 @@ node_modules/
 geography/resource/*.pdf
 history/resource/mp_gk/*.pdf
 .env.keys
+# Plaintext secret files - NEVER commit; encrypt into secrets.env.enc instead
+.env
+secrets.env
 _temp/
 
 # DeepAI AVD listener runtime artifacts
@@ -99,14 +102,14 @@ REVIEW_REQUEST_QWEN_FREEBUFF.md
 * (2).*
 _gemini_backup/
 
-# Sync reminder files (Aniket/Mak/Akshat) — must be tracked, never ignored
+# Sync reminder files (Aniket/Mak/Akshat) - must be tracked, never ignored
 !SYNC-COMPLETE-*.md
 !*reapplied_all_changes_by_*.md
 !*by-aniket.md
 !*by-mak.md
 !*by-akshat.md
 
-# Sync bat — must be tracked so it runs from the repo
+# Sync bat - must be tracked so it runs from the repo
 !tools/sync_every_5min.bat
 
 # Local scratch: stray DB and index backups moved aside (not committed)
