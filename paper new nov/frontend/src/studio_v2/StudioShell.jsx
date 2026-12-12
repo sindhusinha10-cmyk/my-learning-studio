@@ -1,5 +1,6 @@
 import React, { Suspense, useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import LiveAgentDock from './LiveAgentDock.jsx';
+import AgentPresenceBar from './AgentPresenceBar.jsx';
 import SubstepPipelineTrack from './SubstepPipelineTrack.jsx';
 import StepReportBar from './StepReportBar.jsx';
 import SuggestionCards from './SuggestionCards.jsx';
@@ -109,9 +110,14 @@ export default function StudioShell({
       const subjects = await fetchSubjects(apiBase);
       const mapped = subjects.map(bookFromSubject);
       setBooks(mapped);
-      const entries = await Promise.all(
-        mapped.map(async (b) => [b.slug, await fetchAcceptance(apiBase, b.slug)])
-      );
+      // Bounded fan-out: an unbounded Promise.all over every subject opened
+      // more sockets at once than the step0 server's listen backlog accepts,
+      // so the browser saw net::ERR_CONNECTION_REFUSED. One subject at a time
+      // keeps the burst inside the backlog.
+      const entries = [];
+      for (const b of mapped) {
+        entries.push([b.slug, await fetchAcceptance(apiBase, b.slug)]);
+      }
       const next = {};
       for (const [slug, acc] of entries) if (acc) next[slug] = acc;
       setAcceptanceBySlug(next);
@@ -498,7 +504,8 @@ export default function StudioShell({
         className="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-[var(--surface)]/80"
       >
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-          {/* Level 1: Library branding */}
+          {/* Level 1: Library branding. The generic pipeline stepper lives only
+              under a book route; here the shelf itself is the navigation. */}
           {routeLevel === 1 && (
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="text-base font-bold tracking-tight" style={{ color: textColor }}>
@@ -703,6 +710,8 @@ export default function StudioShell({
 
       {/* Main Content Area */}
       <div className="mx-auto max-w-[1600px] space-y-4 px-4 pt-4 pb-24 md:pb-4">
+        <AgentPresenceBar apiBase={apiBase} subject={activeBookSlug} />
+
         {routeLevel === 2 && (
           <>
             <SubstepPipelineTrack

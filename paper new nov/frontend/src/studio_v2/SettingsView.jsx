@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { postJson, putJson, useLiveJson } from './library.js';
 import { ErrorBanner, LoadingRow } from './LiveState.jsx';
 

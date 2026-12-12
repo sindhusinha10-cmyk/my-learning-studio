@@ -358,33 +358,6 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
 
-    @router.post('/subjects/{slug}/feedback')
-    async def record_feedback(slug: str, payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
-        """Pin Owner feedback as an OPEN suggestion.
-
-        The presence bar's "mark, feedback and move on" note is ordinary
-        suggestion traffic: it lands in the same table the Suggestions list
-        reads and is resolved with the same apply/dismiss action. It never
-        touches an Owner gate.
-        """
-        try:
-            clean_slug = validate_subject_slug(slug)
-            note = str(payload.get('note') or '').strip()
-            if not note:
-                raise HTTPException(status_code=400, detail='note is required')
-            category = str(payload.get('category') or 'feedback').strip().lower()
-            if category not in ('feedback', 'correction', 'idea'):
-                raise HTTPException(status_code=400, detail='category must be feedback, correction or idea')
-            suggestion = store.record_suggestion(
-                subject_slug=clean_slug,
-                step=str(payload.get('step') or 'studio'),
-                category=category,
-                payload={'note': note, 'pinned_by': 'owner', 'source': 'presence-bar'},
-            )
-            return {'ok': True, 'suggestion': suggestion}
-        except ValueError as exc:
-            raise HTTPException(status_code=400, detail=str(exc))
-
     @router.post('/suggestions/{suggestion_id}/{action}')
     async def resolve_suggestion(suggestion_id: str, action: str) -> Dict[str, Any]:
         if action not in ('apply', 'dismiss'):

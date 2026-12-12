@@ -79,6 +79,9 @@ export function bookFromSubject(subject) {
     errors: Number(subject.error_count || 0),
     encrypted: Number(subject.encrypted_count || 0),
     steps: Array.isArray(subject.steps) ? subject.steps : [],
+    // The registry's domain_profile decides which Library shelf the book sits
+    // on and which pipeline the Level 2 stepper shows. Unknown reads general.
+    domainProfile: subject.domain_profile || 'general',
     // Living spine fields, computed by the backend from the gate ledger:
     // progress_pct drives the spine height, health_state its color and motion.
     progressPct: Number(subject.progress_pct || 0),

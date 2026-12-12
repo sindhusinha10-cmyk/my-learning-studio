@@ -1102,3 +1102,180 @@ code,
 .book-spine-card[data-health='running'] .book-spine__fill {
   animation: spine-drift 2.4s ease-in-out infinite;
 }
+
+/* ------------------------------------------------------------------
+ * Library shelf (domain-grouped) and the presence bar.
+ * Only transform/opacity/stroke-dashoffset animate; colors are tokens.
+ * ------------------------------------------------------------------ */
+.shelf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.shelf-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.shelf-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+.shelf-section__hint {
+  margin-left: auto;
+}
+.shelf-row {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.shelf-card {
+  display: flex;
+  flex-direction: column;
+  outline-offset: 3px;
+}
+.progress-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.progress-ring svg {
+  display: block;
+}
+.progress-ring__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text);
+}
+@media (max-width: 767px) {
+  .shelf-row { grid-template-columns: 1fr; }
+}
+
+/* Live agent presence bar: one chip per running agent plus an Owner chip. */
+.presence-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  width: fit-content;
+  max-width: 100%;
+}
+.presence-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: default;
+}
+.presence-chip--action {
+  cursor: pointer;
+  transition: background 140ms ease, transform 120ms ease;
+}
+.presence-chip--action:hover {
+  background: var(--muted-bg);
+}
+.presence-chip--action:active {
+  transform: scale(0.97);
+}
+.presence-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--success);
+  flex: 0 0 8px;
+}
+.presence-dot--busy {
+  background: var(--accent);
+  animation: presence-breathe 1.6s ease-in-out infinite;
+}
+.presence-dot--owner {
+  background: var(--warn);
+}
+.presence-dot--idle {
+  background: var(--muted-foreground);
+}
+.presence-dot--offline {
+  background: var(--border);
+}
+.pin-inbox {
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  max-height: 8.5rem;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+.pin-inbox li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text);
+}
+.pin-inbox li:last-child {
+  border-bottom: none;
+}
+.pin-inbox__status {
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+@keyframes presence-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.82); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presence-dot--busy { animation: none; }
+}
+
+/* Feedback pin popover: anchored above the chip, transform/opacity only. */
+.pin-popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 20rem;
+  max-width: min(20rem, 92vw);
+  z-index: 50;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(20, 18, 14, 0.18);
+  transform-origin: bottom right;
+  animation: pin-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes pin-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-popover { animation: none; }
+}

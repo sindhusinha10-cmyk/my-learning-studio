@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { BookOpen, Code2, Newspaper, Library, X } from 'lucide-react';
 import {
   useLiveJson,
   postJson,
@@ -28,16 +29,6 @@ function useEscapeKey(openFlags, onClose) {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [openFlags, onClose]);
-}
-
-function useStaggeredItems(count, enabled = true) {
-  return useMemo(() => {
-    if (!enabled) return Array(count).fill('');
-    return Array.from({ length: count }, (_, i) => ({
-      style: { animationDelay: `${i * 60}ms` },
-      className: 'stagger-item',
-    }));
-  }, [count, enabled]);
 }
 
 // Matches the media query index.css uses for the mobile layout (max-width 767px).
@@ -77,8 +68,59 @@ function GateDots({ steps }) {
 }
 
 /* ============================================================================
- * 1. WorkspaceHome (Level 1 Library)
+ * 1. WorkspaceHome (Level 1 Library Shelf)
  * ============================================================================ */
+// One shelf section per domain_profile. Order is fixed so the shelf reads the
+// same on every load; a profile the backend adds later still renders, at the end,
+// under its raw id.
+const DOMAIN_SECTIONS = [
+  { id: 'exam_psc', label: 'PSC Exam Preparation', icon: BookOpen, hint: 'Syllabus-driven books for competitive exams' },
+  { id: 'technical_comic', label: 'Technical Comics', icon: Code2, hint: 'Illustrated technical explainers' },
+  { id: 'current_affairs', label: 'Current Affairs', icon: Newspaper, hint: 'Live and time-bound material' },
+  { id: 'general', label: 'General Library', icon: Library, hint: 'Everything else in the corpus' },
+];
+
+function domainSectionFor(book) {
+  const profile = String(book.domainProfile || 'general');
+  return DOMAIN_SECTIONS.find((s) => s.id === profile) || {
+    id: profile,
+    label: profile.replace(/_/g, ' '),
+    icon: Library,
+    hint: '',
+  };
+}
+
+// Progress ring: a single SVG circle whose dash offset is the progress percent.
+// Only the offset transitions, so the animation stays on the GPU.
+function ProgressRing({ percent = 0, health = 'healthy', size = 44 }) {
+  const pct = Math.max(0, Math.min(100, Number(percent) || 0));
+  const stroke = 4;
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const ringColor = health === 'error' ? 'var(--danger)' : health === 'owner' ? 'var(--warn)' : health === 'running' ? 'var(--accent)' : 'var(--success)';
+  return (
+    <span className="progress-ring" style={{ width: size, height: size }} aria-hidden="true">
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--muted-bg)" strokeWidth={stroke} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke={ringColor}
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c - (pct / 100) * c}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          style={{ transition: 'stroke-dashoffset 420ms cubic-bezier(0.16, 1, 0.3, 1)' }}
+        />
+      </svg>
+      <span className="progress-ring__label">{pct}%</span>
+    </span>
+  );
+}
+
 export function WorkspaceHome({
   books = [],
   activeBookSlug = null,
@@ -150,34 +192,69 @@ export function WorkspaceHome({
     setDownloaded(true);
   }
 
-  const staggerItems = useStaggeredItems(books.length);
+  const visibleBooks = useMemo(
+    () => books.filter((book) => book.slug !== 'gate-a-409-subject' && !(book.slug === 'other' && book.booksTotal === 0)),
+    [books]
+  );
+  const sections = useMemo(() => {
+    const grouped = new Map();
+    for (const book of visibleBooks) {
+      const section = domainSectionFor(book);
+      if (!grouped.has(section.id)) grouped.set(section.id, { ...section, books: [] });
+      grouped.get(section.id).books.push(book);
+    }
+    // Known sections keep their fixed order and render only when populated;
+    // unknown profiles follow in first-seen order.
+    const ordered = [];
+    for (const known of DOMAIN_SECTIONS) {
+      if (grouped.has(known.id)) ordered.push(grouped.get(known.id));
+      grouped.delete(known.id);
+    }
+    for (const rest of grouped.values()) ordered.push(rest);
+    return ordered;
+  }, [visibleBooks]);
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 panel-animate">
+    <div className="space-y-5">
+      <div className="shelf-head panel-animate">
         <div>
-          <h2 className="text-lg font-bold tracking-tight text-[var(--text)]">
-            Editorial Desk Library
+          <span className="eyebrow">Library</span>
+          <h2 className="text-xl font-bold tracking-tight text-[var(--text)]">
+            Book &amp; Series Shelf
           </h2>
           <p className="text-xs text-[var(--muted-foreground)]">
-            Select a book workspace or create a new book.
+            {visibleBooks.length} book{visibleBooks.length === 1 ? '' : 's'} across {sections.length || 0} shelf
+            {sections.length === 1 ? '' : 'ves'}. A book opens at its latest workspace.
           </p>
         </div>
-        <button type="button" onClick={() => setWizardOpen((v) => !v)} className="btn btn-primary">
-          {wizardOpen ? 'Close Wizard' : '+ New Book Wizard'}
+        <button type="button" onClick={() => setWizardOpen(true)} className="btn btn-primary">
+          + Add Source / New Book
         </button>
       </div>
 
       {wizardOpen && (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            downloadProfile();
+        <div
+          className="drawer-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="New Book Wizard"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setWizardOpen(false);
           }}
-          className="card grid grid-cols-1 gap-4 lg:grid-cols-2 panel-animate"
         >
-          <div className="space-y-3">
-            <h3 className="text-sm font-bold text-[var(--text)]">New Book Wizard (book_profile.yaml)</h3>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              downloadProfile();
+            }}
+            className="drawer-panel space-y-3"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-[var(--text)]">New Book (book_profile.yaml)</h3>
+              <button type="button" onClick={() => setWizardOpen(false)} className="btn text-[11px]" aria-label="Close new book wizard">
+                <X size={13} /> Close
+              </button>
+            </div>
             <div>
               <label className="mb-1 block text-xs font-semibold text-[var(--muted-foreground)]">
                 Book Title
@@ -202,7 +279,7 @@ export function WorkspaceHome({
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="auto-generated-slug"
-                  className="field  text-xs"
+                  className="field text-xs"
                 />
               </div>
               <div>
@@ -227,7 +304,7 @@ export function WorkspaceHome({
                 value={seriesId}
                 onChange={(e) => setSeriesId(e.target.value)}
                 placeholder="optional series id"
-                className="field  text-xs"
+                className="field text-xs"
               />
             </div>
 
@@ -241,7 +318,7 @@ export function WorkspaceHome({
                   value={repoInput}
                   onChange={(e) => setRepoInput(e.target.value)}
                   placeholder="https://github.com/org/repo"
-                  className="field  text-xs flex-1"
+                  className="field text-xs flex-1"
                 />
                 <button type="button" onClick={addRepoLink} className="btn btn-accent text-xs">
                   Add
@@ -251,7 +328,7 @@ export function WorkspaceHome({
                 {codeRepoLinks.map((link, idx) => (
                   <li
                     key={`${link}-${idx}`}
-                    className="flex items-center justify-between rounded bg-[var(--muted-bg)] px-2 py-1  text-[11px] text-[var(--muted-foreground)] stagger-item"
+                    className="flex items-center justify-between rounded bg-[var(--muted-bg)] px-2 py-1 text-[11px] text-[var(--muted-foreground)] stagger-item"
                   >
                     <span className="truncate">{link}</span>
                     <button
@@ -266,8 +343,17 @@ export function WorkspaceHome({
               </ul>
             </div>
 
-            <div className="space-y-1.5 pt-1">
-              <button type="submit" className="btn btn-success w-full">
+            <div className="card-2 flex flex-col">
+              <span className="mb-1.5 text-[11px] font-semibold text-[var(--muted-foreground)]">
+                Live Preview: book_profile.yaml
+              </span>
+              <pre className="max-h-52 flex-1 overflow-auto rounded bg-[var(--text)] p-3 text-[11px] leading-relaxed text-[var(--on-primary)]">
+                {yamlPreview}
+              </pre>
+            </div>
+
+            <div className="space-y-1.5">
+              <button type="submit" className="btn btn-success w-full min-h-[44px]">
                 Download book_profile.yaml
               </button>
               <p className="text-[11px] text-[var(--muted-foreground)]">
@@ -281,97 +367,91 @@ export function WorkspaceHome({
                 </p>
               )}
             </div>
-          </div>
-
-          <div className="card-2 flex flex-col">
-            <span className="mb-1.5  text-[11px] font-semibold text-[var(--muted-foreground)]">
-              Live Preview: book_profile.yaml
-            </span>
-            <pre className="flex-1 overflow-x-auto rounded bg-[var(--text)] p-3  text-[11px] leading-relaxed text-[var(--on-primary)]">
-              {yamlPreview}
-            </pre>
-          </div>
-        </form>
+          </form>
+        </div>
       )}
 
-      {books.length === 0 ? (
+      {visibleBooks.length === 0 ? (
         <EmptyState
           title="No subjects registered"
           detail="The backend registry returned no subjects. Ingest a source under Step 0 or register a subject, then reload."
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 stagger-in">
-          {books
-            .filter((book) => book.slug !== 'gate-a-409-subject' && !(book.slug === 'other' && book.booksTotal === 0))
-            .map((book, index) => {
-            const isCurrent = book.slug === activeBookSlug;
-            const acceptance = acceptanceBySlug[book.slug] || null;
-            const progress = computeBookProgress(book, acceptance);
-            const stagger = staggerItems[index];
-            // Living spine: backend progress_pct drives the height and health_state
-            // drives the color and motion. Falls back to the local gate math.
-            const healthState = book.healthState || 'healthy';
-            const spinePct = Math.max(22, Math.min(100, Number(book.progressPct || progress.percent || 0)));
-            return (
-              <article
-                key={book.slug}
-                data-health={healthState}
-                onClick={() => onSelectBook && onSelectBook(book.slug)}
-                className={`card book-spine-card cursor-pointer transition ${
-                  isCurrent ? 'ring-2 ring-[var(--ring)]' : 'hover:border-[var(--accent-2)] hover:shadow-md'
-                }`}
-                style={stagger?.style}
-              >
-                <span className="book-spine" aria-hidden="true">
-                  <span className="book-spine__fill" style={{ height: `${spinePct}%` }} />
-                </span>
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className="badge book-health-badge" data-health={healthState}>
-                    {healthState === 'error' ? 'ERROR' : healthState === 'owner' ? 'NEEDS OWNER' : healthState === 'running' ? 'RUNNING' : 'HEALTHY'}
+        sections.map((section) => {
+          const SectionIcon = section.icon;
+          return (
+            <section key={section.id} aria-label={section.label} className="shelf-section">
+              <div className="shelf-section__head">
+                <SectionIcon size={15} aria-hidden="true" />
+                <h3 className="text-sm font-bold tracking-tight text-[var(--text)]">{section.label}</h3>
+                <span className="badge">{section.books.length}</span>
+                {section.hint && (
+                  <span className="shelf-section__hint text-[11px] text-[var(--muted-foreground)]">
+                    {section.hint}
                   </span>
-                  <GateDots steps={book.steps} />
-                </div>
-
-                <h3 className="text-sm font-bold leading-snug text-[var(--text)]">{book.title}</h3>
-                {book.description && (
-                  <p className="mt-1 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
-                    {book.description}
-                  </p>
                 )}
+              </div>
+              <div className="shelf-row stagger-in">
+                {section.books.map((book) => {
+                  const isCurrent = book.slug === activeBookSlug;
+                  const acceptance = acceptanceBySlug[book.slug] || null;
+                  const progress = computeBookProgress(book, acceptance);
+                  const healthState = book.healthState || 'healthy';
+                  const ringPct = Math.max(0, Math.min(100, Number(book.progressPct || progress.percent || 0)));
+                  return (
+                    <article
+                      key={book.slug}
+                      data-health={healthState}
+                      onClick={() => onSelectBook && onSelectBook(book.slug)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          if (onSelectBook) onSelectBook(book.slug);
+                        }
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      className={`card shelf-card cursor-pointer transition focus-ring ${
+                        isCurrent ? 'ring-2 ring-[var(--ring)]' : 'hover:border-[var(--accent-2)] hover:shadow-md'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <h4 className="truncate text-sm font-bold leading-snug text-[var(--text)]">{book.title}</h4>
+                          {book.description && (
+                            <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                              {book.description}
+                            </p>
+                          )}
+                        </div>
+                        <ProgressRing percent={ringPct} health={healthState} />
+                      </div>
 
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  <span className="badge">
-                    {book.mdReady}/{book.booksTotal} sources with MD
-                  </span>
-                  {book.encrypted > 0 && <span className="badge badge-warn">Encrypted: {book.encrypted}</span>}
-                  {book.running > 0 && <span className="badge badge-warn">Running: {book.running}</span>}
-                  {book.queued > 0 && <span className="badge">Queued: {book.queued}</span>}
-                  {book.errors > 0 && <span className="badge badge-danger">Errors: {book.errors}</span>}
-                </div>
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        <span className="badge book-health-badge" data-health={healthState}>
+                          {healthState === 'error' ? 'ERROR' : healthState === 'owner' ? 'NEEDS OWNER' : healthState === 'running' ? 'RUNNING' : 'HEALTHY'}
+                        </span>
+                        <span className="badge">
+                          {book.mdReady}/{book.booksTotal} sources with MD
+                        </span>
+                        {book.running > 0 && <span className="badge badge-warn">Running: {book.running}</span>}
+                        {book.errors > 0 && <span className="badge badge-danger">Errors: {book.errors}</span>}
+                      </div>
 
-                <div className="mt-3">
-                  <div className="mb-1 flex justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
-                    <span className="truncate">{progress.stage}</span>
-                    <span className="font-semibold text-[var(--text)]">{progress.percent}%</span>
-                  </div>
-                  <div className="progress-bar">
-                    <div className="progress-bar__fill" style={{ width: `${progress.percent}%` }} />
-                  </div>
-                  {progress.capped && (
-                    <p className="mt-1 text-[10px] text-[var(--warn)]">
-                      Capped at {progress.percent}% (gate math says {progress.rawPercent}%) because the
-                      Step 1 TOC is not accepted by the Owner yet.
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-2.5 flex items-center justify-end text-[10px] text-[var(--muted-foreground)]">
-                  <span>{progress.tocAccepted ? 'TOC accepted' : 'Awaiting Owner'}</span>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                      <div className="mt-2.5 flex items-center justify-between gap-2 text-[10px] text-[var(--muted-foreground)]">
+                        <span className="truncate">{progress.stage}</span>
+                        <span className="flex items-center gap-1.5">
+                          <GateDots steps={book.steps} />
+                          <span>{progress.tocAccepted ? 'TOC accepted' : 'Awaiting Owner'}</span>
+                        </span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })
       )}
     </div>
   );

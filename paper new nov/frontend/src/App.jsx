@@ -202,7 +202,13 @@ export default function App() {
   }, [theme]);
 
   const checkNow = useCallback(async () => {
-    await Promise.all([refresh(), refreshAiStatus(), refreshSubjectData()]);
+    // Sequential on purpose. The step0 server has a small listen backlog, so a
+    // parallel burst of state / AI / catalog requests overflowed it and the
+    // browser saw net::ERR_CONNECTION_REFUSED on /api/state and /api/catalog.
+    // One request at a time keeps the burst inside the backlog.
+    await refresh();
+    await refreshAiStatus();
+    await refreshSubjectData();
     setLastCheckedAt(new Date());
   }, [refresh, refreshAiStatus, refreshSubjectData]);
 
