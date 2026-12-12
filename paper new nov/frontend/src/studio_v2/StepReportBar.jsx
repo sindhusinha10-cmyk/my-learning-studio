@@ -189,6 +189,7 @@ export default function StepReportBar({
                 ? parseCounts(activeDetail.data?.summary)
                 : null
             }
+            checks={Array.isArray(activeDetail.data?.checks) ? activeDetail.data.checks : []}
             found={[
               activeDetail.data?.summary,
               activeDetail.data?.agent ? `Recorded by ${activeDetail.data.agent}` : '',

@@ -35,6 +35,7 @@ export default function SubstepReportCard({
   badge = '',
   badgeTone = 'idle',
   testing = null,
+  checks = [],
   found = [],
   left = [],
   traceHref = '',
@@ -76,6 +77,35 @@ export default function SubstepReportCard({
           </p>
         )}
       </div>
+
+      {checks.length > 0 && (
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Check Breakdown
+          </p>
+          <ul className="mt-0.5 space-y-0.5">
+            {checks.map((check, idx) => (
+              <li key={idx} className="flex flex-wrap items-baseline gap-1.5 text-[11px]">
+                <span
+                  className={
+                    check.ok === true
+                      ? 'badge badge-ok text-[9px]'
+                      : check.ok === false
+                        ? 'badge badge-danger text-[9px]'
+                        : 'badge text-[9px]'
+                  }
+                >
+                  {check.ok === true ? 'PASS' : check.ok === false ? 'FAIL' : 'NOT RUN'}
+                </span>
+                <span className="font-medium text-[var(--text)]">{check.name}</span>
+                {check.detail && (
+                  <span className="text-[10px] text-[var(--muted-foreground)]">{check.detail}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div>
         <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
