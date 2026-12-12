@@ -642,32 +642,34 @@ try {
       .then(() => true)
       .catch(() => false);
     check('report bar: Open Full Reports opens the Reports Hub', hubShown);
+    await finishScenario(page, track, 'step 1 report bar');
 
-    // Back to the book workspace for the Step 1 panels.
-    await page.goto(`${base}#/books/economy/1`, { waitUntil: 'networkidle' });
-    await page.getByText('Step 1 Evidence').first().waitFor({ timeout: 10000 });
+    // A fresh page: the Reports Hub view persists on this hash, so the Step 1
+    // workspace checks run in their own session.
+    const { page: p2, track: t2 } = await openPage(browser);
+    await p2.goto(`${base}#/books/economy/1`, { waitUntil: 'networkidle' });
+    await p2.getByText('Step 1 Evidence').first().waitFor({ timeout: 10000 });
 
     // 3. Coverage Analysis panel is fed by the live evidence payload.
-    check('step 1: evidence panel renders', (await page.getByText('Step 1 Evidence').count()) > 0);
-    check('step 1: coverage KPI shows 88%', (await page.getByText('88%').count()) > 0);
-    const filterGroup = page.getByRole('group', { name: 'Filter units' });
-    check('step 1: unit table lists both units', (await page.getByText('Monetary Policy').count()) > 0);
+    check('step 1: evidence panel renders', (await p2.getByText('Step 1 Evidence').count()) > 0);
+    check('step 1: coverage KPI shows 88%', (await p2.getByText('88%').count()) > 0);
+    const filterGroup = p2.getByRole('group', { name: 'Filter units' });
+    check('step 1: unit table lists both units', (await p2.getByText('Monetary Policy').count()) > 0);
     await filterGroup.getByRole('button', { name: /^Covered/ }).click();
     check(
       'step 1: covered filter narrows the unit table',
-      (await page.getByText('Monetary Policy').count()) === 0
+      (await p2.getByText('Monetary Policy').count()) === 0
     );
 
     // 4. TOC node shows its real child count and source book, never bare "0 children".
-    const tocLine = page.getByText('Fiscal Policy', { exact: false }).first();
-    await tocLine.waitFor({ timeout: 10000 });
-    check('step 1: TOC top node shows 1 children', (await page.getByText('1 children').count()) > 0);
-    check('step 1: TOC node shows its source book', (await page.getByText('Indian Economy', { exact: false }).count()) > 0);
+    await p2.getByText('Fiscal Policy', { exact: false }).first().waitFor({ timeout: 10000 });
+    check('step 1: TOC top node shows 1 children', (await p2.getByText('1 children').count()) > 0);
+    check('step 1: TOC node shows its source book', (await p2.getByText('Indian Economy', { exact: false }).count()) > 0);
 
     // 5. Empty suggestions stay hidden.
-    check('step 1: empty proactive suggestions box is hidden', (await page.getByText(/Proactive Suggestions/).count()) === 0);
+    check('step 1: empty proactive suggestions box is hidden', (await p2.getByText(/Proactive Suggestions/).count()) === 0);
 
-    await finishScenario(page, track, 'step 1 evidence');
+    await finishScenario(p2, t2, 'step 1 evidence');
 
     subjectsPayload = SUBJECTS;
     step1StatePayload = { nodes: [], acceptance_status: 'PENDING_M4_REVIEW', consolidated_id: null, generated_at: '2026-12-12' };

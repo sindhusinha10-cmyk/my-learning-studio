@@ -8,15 +8,15 @@ applies_to: step3-quality-gate, webapp-engineering
 
 # Debugging
 
-This skill equips an AI agent with a systematic methodology for diagnosing and resolving software bugs. Rather than guessing at fixes, the agent follows a structured process — reproduce, isolate, diagnose, fix, verify — to find root causes and produce reliable corrections. It handles a wide range of bug categories including logic errors, runtime exceptions, race conditions, memory leaks, and performance regressions across multiple languages and runtime environments.
+This skill equips an AI agent with a systematic methodology for diagnosing and resolving software bugs. Rather than guessing at fixes, the agent follows a structured process - reproduce, isolate, diagnose, fix, verify - to find root causes and produce reliable corrections. It handles a wide range of bug categories including logic errors, runtime exceptions, race conditions, memory leaks, and performance regressions across multiple languages and runtime environments.
 
 ## Workflow
 
 1. **Reproduce the problem.** Confirm the bug is observable and repeatable. Gather the exact error message, stack trace, log output, or description of unexpected behavior. Identify the minimum input or sequence of steps that triggers the issue. If the bug is intermittent, note the frequency and any environmental conditions (load, timing, specific data) that correlate with its appearance.
 
-2. **Isolate the fault location.** Use the stack trace, error message, and code structure to narrow down the region of code responsible. Trace data flow backward from the point of failure to find where the value diverged from expectations. Eliminate unrelated code paths by checking whether the bug persists when components are stubbed out or bypassed. For large codebases, use binary search strategies — disable half the system, check if the bug still occurs, and repeat.
+2. **Isolate the fault location.** Use the stack trace, error message, and code structure to narrow down the region of code responsible. Trace data flow backward from the point of failure to find where the value diverged from expectations. Eliminate unrelated code paths by checking whether the bug persists when components are stubbed out or bypassed. For large codebases, use binary search strategies - disable half the system, check if the bug still occurs, and repeat.
 
-3. **Diagnose the root cause.** Once the faulty region is identified, determine exactly why the code misbehaves. Common root causes include: incorrect assumptions about input (null, empty, out-of-range), state mutation from a concurrent thread, stale cache or memoized value, incorrect operator precedence, missing await on an async call, or a dependency version incompatibility. Distinguish the root cause from its symptoms — a NullPointerException is a symptom; the root cause may be a missing validation three function calls earlier.
+3. **Diagnose the root cause.** Once the faulty region is identified, determine exactly why the code misbehaves. Common root causes include: incorrect assumptions about input (null, empty, out-of-range), state mutation from a concurrent thread, stale cache or memoized value, incorrect operator precedence, missing await on an async call, or a dependency version incompatibility. Distinguish the root cause from its symptoms - a NullPointerException is a symptom; the root cause may be a missing validation three function calls earlier.
 
 4. **Develop and apply the fix.** Write the smallest change that addresses the root cause without introducing side effects. If the fix involves changing a shared interface, trace all callers to ensure compatibility. Prefer defensive fixes that handle the error class broadly (e.g., adding input validation) over narrow patches that only address the single observed failure.
 
@@ -38,16 +38,16 @@ This skill equips an AI agent with a systematic methodology for diagnosing and r
 Provide one or more of the following inputs:
 
 - **Code snippet or file path** containing the buggy code.
-- **Error message or stack trace** — paste the full output, not a summary.
-- **Description of unexpected behavior** — what you expected versus what happened.
-- **Steps to reproduce** — the exact commands, inputs, or user actions that trigger the bug.
-- **Logs** — relevant log output from before and during the failure.
+- **Error message or stack trace** - paste the full output, not a summary.
+- **Description of unexpected behavior** - what you expected versus what happened.
+- **Steps to reproduce** - the exact commands, inputs, or user actions that trigger the bug.
+- **Logs** - relevant log output from before and during the failure.
 
 The more context you provide, the faster and more accurately the agent can diagnose the issue.
 
 ## Examples
 
-### Example 1 — Debugging a race condition in Python async code
+### Example 1 - Debugging a race condition in Python async code
 
 **Bug report:** "Sometimes the response is missing the `user_profile` field, but only under load."
 
@@ -109,7 +109,7 @@ async def fetch_user(session, user_id):
 
 The per-key lock ensures only one coroutine fetches a given user at a time. Others wait and then read from the cache.
 
-### Example 2 — Debugging a memory leak in a Node.js server
+### Example 2 - Debugging a memory leak in a Node.js server
 
 **Bug report:** "Server memory usage grows from 150 MB to 2 GB over 24 hours, then crashes with OOM."
 
@@ -140,7 +140,7 @@ app.listen(3000);
 
 **Agent diagnosis:**
 
-The `requestLog` array is a module-level variable that grows without bound. Every incoming request appends an object containing a full copy of the request headers. At 1000 requests per minute with an average header size of 2 KB, this accumulates roughly 2.8 GB per day — matching the reported OOM timeline.
+The `requestLog` array is a module-level variable that grows without bound. Every incoming request appends an object containing a full copy of the request headers. At 1000 requests per minute with an average header size of 2 KB, this accumulates roughly 2.8 GB per day - matching the reported OOM timeline.
 
 **Root cause:** Unbounded in-memory array that is never pruned or rotated.
 
@@ -166,7 +166,7 @@ app.use((req, res, next) => {
 });
 ```
 
-Key changes: (1) cap the array at a fixed size and evict the oldest entry, (2) stop storing full headers — log only what is needed, (3) for production use, replace the in-memory array with a proper logging pipeline (e.g., write to a log file or send to an external service).
+Key changes: (1) cap the array at a fixed size and evict the oldest entry, (2) stop storing full headers - log only what is needed, (3) for production use, replace the in-memory array with a proper logging pipeline (e.g., write to a log file or send to an external service).
 
 **Verification:** Run a load test with `autocannon -d 60 http://localhost:3000/health` and monitor memory via `process.memoryUsage()`. Memory should plateau at the cap size rather than climbing linearly.
 

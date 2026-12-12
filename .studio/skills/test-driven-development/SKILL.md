@@ -59,7 +59,7 @@ Implement fresh from tests. Period.
 - Write ONLY enough code to make that one test pass.
 - Run the FULL suite after every change, not just the new test.
 - Refactor only when all tests are green.
-- Never skip the failing-test step — it is the proof that your test can detect a real failure.
+- Never skip the failing-test step - it is the proof that your test can detect a real failure.
 
 ## When NOT to Use
 

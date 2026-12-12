@@ -193,6 +193,119 @@
     {
       "level": 1,
       "title": "Official Language and Constitutional Schedules"
+    },
+    {
+      "level": 1,
+      "title": "Union and Its Territory and Citizenship",
+      "id": "topic-union-and-its-territory-and-citizenship",
+      "subtopics": [
+        "Union of States and the Territory of India",
+        "Admission and Establishment of New States",
+        "Alteration of Boundaries and Names of States",
+        "Citizenship under the Constitution",
+        "Citizenship Act 1955 and Its Amendments",
+        "Overseas Citizenship",
+        "Domicile and Special Provisions"
+      ],
+      "aliases": [
+        "Union and Its Territory",
+        "Citizenship",
+        "Territory of India"
+      ],
+      "keywords": [
+        "union",
+        "territory",
+        "citizenship",
+        "states reorganisation",
+        "article 3",
+        "domicile"
+      ]
+    },
+    {
+      "level": 1,
+      "title": "Non-Constitutional and Statutory Bodies",
+      "id": "topic-non-constitutional-and-statutory-bodies",
+      "subtopics": [
+        "National Human Rights Commission",
+        "State Human Rights Commission",
+        "Central Bureau of Investigation",
+        "Central Vigilance Commission",
+        "Lokpal and Lokayukta",
+        "NITI Aayog",
+        "National Commission for Women",
+        "Central Information Commission"
+      ],
+      "aliases": [
+        "Statutory Bodies",
+        "Non Constitutional Bodies",
+        "NHRC",
+        "SHRC",
+        "CBI",
+        "CVC",
+        "Lokpal",
+        "NITI Aayog"
+      ],
+      "keywords": [
+        "nhrc",
+        "shrc",
+        "cbi",
+        "cvc",
+        "lokpal",
+        "niti aayog",
+        "statutory body",
+        "human rights commission"
+      ]
+    },
+    {
+      "level": 1,
+      "title": "High Courts, Subordinate Courts and Tribunals",
+      "id": "topic-high-courts-subordinate-courts-and-tribunals",
+      "subtopics": [
+        "High Courts and Their Jurisdiction",
+        "Subordinate Courts and the District Judiciary",
+        "Tribunals under Article 323A and 323B",
+        "Administrative Tribunals",
+        "State Administrative Tribunals",
+        "Alternative Dispute Resolution"
+      ],
+      "aliases": [
+        "High Court",
+        "Subordinate Courts",
+        "Tribunals"
+      ],
+      "keywords": [
+        "high court",
+        "subordinate court",
+        "tribunal",
+        "district court",
+        "article 323a",
+        "article 323b"
+      ]
+    },
+    {
+      "level": 1,
+      "title": "Madhya Pradesh Polity and Governance",
+      "id": "topic-madhya-pradesh-polity-and-governance",
+      "subtopics": [
+        "Madhya Pradesh Legislative Assembly",
+        "Chief Minister and the State Cabinet",
+        "Governor of Madhya Pradesh",
+        "Madhya Pradesh High Court",
+        "Panchayati Raj and Urban Local Bodies in the State",
+        "Divisions, Districts and Administrative Structure"
+      ],
+      "aliases": [
+        "MP Polity",
+        "Madhya Pradesh Government"
+      ],
+      "keywords": [
+        "madhya pradesh",
+        "mp assembly",
+        "bhopal",
+        "jabalpur",
+        "indore",
+        "panchayat"
+      ]
     }
   ]
 }

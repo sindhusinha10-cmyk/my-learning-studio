@@ -10,7 +10,6 @@ import {
   fetchAcceptance,
   bookFromSubject,
   stepperFromGates,
-  substepsFromGates,
   deriveReportFromGates,
   stopIdForStep,
   postJson,
@@ -336,7 +335,6 @@ export default function StudioShell({
     [baseStops, gateSteps, tocAccepted]
   );
 
-  const substeps = useMemo(() => substepsFromGates(gateSteps), [gateSteps]);
   const report = useMemo(() => deriveReportFromGates({ steps: gateSteps }), [gateSteps]);
 
   const pendingOwnerStep = useMemo(
@@ -857,6 +855,20 @@ export default function StudioShell({
           )}
         </Suspense>
 
+        {/* Live agent dock: a docked bottom bar inside the content column, so
+            it reserves its own space instead of floating over the TOC or the
+            chapter reader. Collapsed by default when idle. */}
+        <LiveAgentDock
+          activeJobId={activeJobId}
+          apiBase={apiBase}
+          ownerGatePending={Boolean(pendingOwnerStep)}
+          defaultCollapsed
+          onReviewAndDecide={() => {
+            const stopId = pendingOwnerStep ? stopIdForStep(pendingOwnerStep.step) : null;
+            if (stopId) setActiveStop(stopId);
+          }}
+        />
+
         {promptOpen && !isMobile && (
           <Suspense fallback={null}>
             {/* PromptRunnerModal is owned elsewhere: block its mutating Run
@@ -992,19 +1004,6 @@ export default function StudioShell({
         onPrompt={() => setPromptOpen(true)}
         onAlerts={() => (isMobile ? setNotificationsSheetOpen((v) => !v) : setBellOpen((v) => !v))}
       />
-
-      {/* Collapsible SSE Live Agent Dock (Level 2 only) */}
-      {routeLevel === 2 && (
-        <LiveAgentDock
-          activeJobId={activeJobId}
-          apiBase={apiBase}
-          ownerGatePending={Boolean(pendingOwnerStep)}
-          onReviewAndDecide={() => {
-            const stopId = pendingOwnerStep ? stopIdForStep(pendingOwnerStep.step) : null;
-            if (stopId) setActiveStop(stopId);
-          }}
-        />
-      )}
 
       {/* Ctrl+K Quick-Jump Modal */}
       {quickJumpOpen && (

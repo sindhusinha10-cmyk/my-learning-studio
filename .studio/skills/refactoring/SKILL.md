@@ -12,13 +12,13 @@ This skill guides an AI agent through the disciplined process of restructuring e
 
 ## Workflow
 
-1. **Identify Code Smells**: Scan the target code for common quality issues — long functions, deeply nested conditionals, duplicated logic, overly broad variable scoping, magic numbers, dead code, and large parameter lists. Flag each smell with its location and a brief explanation of why it harms the codebase.
+1. **Identify Code Smells**: Scan the target code for common quality issues - long functions, deeply nested conditionals, duplicated logic, overly broad variable scoping, magic numbers, dead code, and large parameter lists. Flag each smell with its location and a brief explanation of why it harms the codebase.
 
 2. **Select Refactoring Patterns**: For every identified smell, choose the most appropriate refactoring pattern. Common patterns include Extract Method, Rename Symbol, Simplify Conditional, Inline Variable, Replace Magic Number with Named Constant, Remove Dead Code, and Introduce Parameter Object. Explain the trade-offs and expected improvement for each proposed change.
 
 3. **Plan the Change Order**: Determine a safe sequence for applying refactorings. Prefer small, independent changes that can each be verified in isolation. Group related changes (e.g., extracting a helper then renaming it) and avoid interleaving unrelated transformations that make rollback difficult.
 
-4. **Apply Refactorings**: Transform the code one pattern at a time. Preserve the original public API and behavior. Use language-idiomatic constructs — list comprehensions in Python, destructuring in JavaScript, pattern matching in Rust, etc.
+4. **Apply Refactorings**: Transform the code one pattern at a time. Preserve the original public API and behavior. Use language-idiomatic constructs - list comprehensions in Python, destructuring in JavaScript, pattern matching in Rust, etc.
 
 5. **Run Tests and Verify**: Execute the existing test suite after each transformation. If no tests exist, generate lightweight unit tests covering the refactored paths before and after the change. Confirm that all tests pass and that no regressions have been introduced.
 
@@ -40,7 +40,7 @@ Provide the code you want refactored along with an optional goal such as "reduce
 
 ## Examples
 
-### Example 1 — Extract Method and Simplify Conditionals (Python)
+### Example 1 - Extract Method and Simplify Conditionals (Python)
 
 **User Request**: "This function is too long and the nested ifs are hard to follow. Refactor it."
 
@@ -91,7 +91,7 @@ def _notify_and_log(user):
 
 **Patterns applied**: Extract Method, Flatten Nested Conditionals (guard clauses).
 
-### Example 2 — Remove Duplication and Introduce Constants (TypeScript)
+### Example 2 - Remove Duplication and Introduce Constants (TypeScript)
 
 **User Request**: "Clean up this Express route handler. There's a lot of repetition."
 

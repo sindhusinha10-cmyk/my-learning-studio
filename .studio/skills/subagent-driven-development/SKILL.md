@@ -37,7 +37,7 @@ Conversation memory does not survive compaction. In real sessions, controllers t
 
 - Each plan owns a workspace: at skill start, run this skill's `bash scripts/sdd-workspace PLAN_FILE` by its absolute path, from the working tree you're executing in -- it prints the plan's git-ignored directory (under `<repo-root>/.superpowers/sdd/`), home to every artifact for THIS plan: ledger, briefs, reports, review packages. Another plan's directory is never yours to read or write.
 - Check for this plan's ledger at `<workspace>/progress.md`. If one exists, read `references/resuming.md` before anything else: it says whose ledger it is and where to resume.
-- Create the ledger with its identity as the first line: `# SDD ledger — plan: <plan file path>`.
+- Create the ledger with its identity as the first line: `# SDD ledger - plan: <plan file path>`.
 - The ledger is your recovery map: the commits it names exist in git even when your context no longer remembers creating them. After compaction, trust the ledger and `git log` over your own recollection.
 - `git clean -fdx` will destroy the workspace (it's git-ignored scratch); if that happens, recover from `git log`.
 
