@@ -187,6 +187,47 @@
           "200": { "description": "Read-only story_seed.json payload" }
         }
       }
+    },
+    "/api/v2/books/{slug}/pipeline-manifest": {
+      "get": {
+        "operationId": "getPipelineManifest",
+        "summary": "Get dynamic pipeline steps for a book's profile (exam_psc, technical_comic, current_affairs, general) for Level 2 breadcrumb",
+        "parameters": [
+          { "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pipeline manifest with profile and steps array",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["ok", "slug", "profile", "steps"],
+                  "properties": {
+                    "ok": { "type": "boolean", "const": true },
+                    "slug": { "type": "string" },
+                    "profile": { "type": "string", "enum": ["exam_psc", "technical_comic", "current_affairs", "general"] },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "short", "label", "status"],
+                        "properties": {
+                          "id": { "type": "string" },
+                          "short": { "type": "string" },
+                          "label": { "type": "string" },
+                          "status": { "type": "string", "enum": ["complete", "active", "idle", "failed"] }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": { "description": "Subject not found" }
+        }
+      }
     }
   }
 }

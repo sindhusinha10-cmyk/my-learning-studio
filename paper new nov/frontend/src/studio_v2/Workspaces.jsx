@@ -1,65 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
-
-const PROFILE_BADGE_MAP = {
-  exam_psc: 'badge-accent',
-  technical: 'badge-ok',
-  general: 'badge',
-  current_affairs: 'badge-warn',
-};
-
-const INITIAL_BOOKS = [
-  {
-    slug: 'mppsc-polity-2026',
-    title: 'MPPSC Polity & Governance 2026',
-    profile: 'exam_psc',
-    series_id: 'series_mppsc_core',
-    progress: 78,
-    stale: false,
-    locked: true,
-    quarantined: 1,
-    updatedAt: '2026-12-11',
-    leadAgent: 'Kilo + Researcher 2',
-  },
-  {
-    slug: 'distributed-systems-field-guide',
-    title: 'Distributed Systems Field Guide',
-    profile: 'technical',
-    series_id: 'series_eng_handbook',
-    progress: 52,
-    stale: true,
-    locked: false,
-    quarantined: 0,
-    updatedAt: '2026-12-08',
-    leadAgent: 'Qoder + Aniket',
-  },
-  {
-    slug: 'india-economy-digest-q4',
-    title: 'India Economy & Budget Digest Q4',
-    profile: 'current_affairs',
-    series_id: 'series_ca_quarterly',
-    progress: 91,
-    stale: false,
-    locked: true,
-    quarantined: 0,
-    updatedAt: '2026-12-10',
-    leadAgent: 'Researcher 2 + Local Worker',
-  },
-  {
-    slug: 'deccan-urban-history',
-    title: 'Deccan Urban History Reader',
-    profile: 'general',
-    series_id: 'series_general_essays',
-    progress: 34,
-    stale: false,
-    locked: false,
-    quarantined: 2,
-    updatedAt: '2026-12-09',
-    leadAgent: 'Aniket + Kilo',
-  },
-];
+import {
+  useLiveJson,
+  postJson,
+  postForm,
+  formatBytes,
+  computeBookProgress,
+} from './library.js';
+import { ErrorBanner, LoadingRow, EmptyState } from './LiveState.jsx';
 
 /* ============================================================================
- * Shared: ESC key handler hook
+ * Shared hooks
  * ============================================================================ */
 function useEscapeKey(openFlags, onClose) {
   useEffect(() => {
@@ -87,38 +37,64 @@ function useStaggeredItems(count, enabled = true) {
   }, [count, enabled]);
 }
 
+function stepDotClass(status) {
+  if (status === 'PASSED') return 'bg-[var(--success)]';
+  if (status === 'FAILED') return 'bg-[var(--danger)]';
+  if (status === 'LOCKED') return 'bg-[var(--accent)]';
+  return 'bg-[var(--muted-foreground)]/40';
+}
+
+function GateDots({ steps }) {
+  const list = Array.isArray(steps) ? steps : [];
+  if (!list.length) return null;
+  return (
+    <span className="flex items-center gap-1" aria-label="Gate states">
+      {list.map((s) => (
+        <span
+          key={s.step}
+          title={`${s.label || s.step}: ${s.status}`}
+          className={`h-1.5 w-1.5 rounded-full ${stepDotClass(s.status)}`}
+        />
+      ))}
+    </span>
+  );
+}
+
 /* ============================================================================
- * 1. WorkspaceHome
+ * 1. WorkspaceHome (Level 1 Library)
  * ============================================================================ */
 export function WorkspaceHome({
-  books = INITIAL_BOOKS,
-  activeBookSlug = 'mppsc-polity-2026',
+  books = [],
+  activeBookSlug = null,
   onSelectBook = null,
-  onCreateBook = null,
+  acceptanceBySlug = {},
+  apiBase = '',
 }) {
-  const [localBooks, setLocalBooks] = useState(books);
   const [wizardOpen, setWizardOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
   const [profile, setProfile] = useState('exam_psc');
-  const [seriesId, setSeriesId] = useState('series_mppsc_core');
+  const [seriesId, setSeriesId] = useState('');
   const [repoInput, setRepoInput] = useState('');
-  const [codeRepoLinks, setCodeRepoLinks] = useState([
-    'https://github.com/org/book-scripts',
-  ]);
+  const [codeRepoLinks, setCodeRepoLinks] = useState([]);
+  const [downloaded, setDownloaded] = useState(false);
 
   useEscapeKey({ wizardOpen }, () => setWizardOpen(false));
 
   const yamlPreview = useMemo(() => {
-    const safeSlug = slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'untitled-book';
-    const reposYaml = codeRepoLinks.length
-      ? codeRepoLinks.map((r) => `  - "${r}"`).join('\n')
-      : '  []';
+    const safeSlug =
+      slug ||
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') ||
+      'untitled-book';
+    const reposYaml = codeRepoLinks.length ? codeRepoLinks.map((r) => `  - "${r}"`).join('\n') : '  []';
     return [
       `slug: "${safeSlug}"`,
       `title: "${title || 'Untitled Book'}"`,
       `profile: "${profile}"`,
-      `series_id: "${seriesId || 'default_series'}"`,
+      `series_id: "${seriesId}"`,
       'code_repo_links:',
       reposYaml,
       'owner_gates:',
@@ -138,39 +114,20 @@ export function WorkspaceHome({
     setCodeRepoLinks((prev) => prev.filter((_, i) => i !== idx));
   }
 
-  function handleWizardSubmit(e) {
-    e.preventDefault();
-    const derivedSlug =
-      slug.trim() ||
-      title
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') ||
-      `book-${Date.now()}`;
-    const created = {
-      slug: derivedSlug,
-      title: title.trim() || derivedSlug,
-      profile,
-      series_id: seriesId.trim() || 'default_series',
-      code_repo_links: codeRepoLinks,
-      book_profile_yaml: yamlPreview,
-      progress: 0,
-      stale: false,
-      locked: false,
-      quarantined: 0,
-      updatedAt: '2026-12-12',
-      leadAgent: 'Kilo + Local Worker',
-    };
-    setLocalBooks((prev) => [created, ...prev]);
-    if (onCreateBook) onCreateBook(created);
-    if (onSelectBook) onSelectBook(created.slug);
-    setWizardOpen(false);
-    setTitle('');
-    setSlug('');
+  // The backend exposes no subject-creation endpoint, so the wizard drafts the
+  // profile file only. It never fabricates a book card in the Library.
+  function downloadProfile() {
+    const blob = new Blob([`${yamlPreview}\n`], { type: 'text/yaml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'book_profile.yaml';
+    a.click();
+    URL.revokeObjectURL(url);
+    setDownloaded(true);
   }
 
-  const staggerItems = useStaggeredItems(localBooks.length);
+  const staggerItems = useStaggeredItems(books.length);
 
   return (
     <div className="space-y-4">
@@ -180,27 +137,24 @@ export function WorkspaceHome({
             Editorial Desk Library
           </h2>
           <p className="text-xs text-[var(--muted-foreground)]">
-            Select a book workspace or launch the + New Book Wizard for book_profile.yaml.
+            Select a book workspace or create a new book.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => setWizardOpen((v) => !v)}
-          className="btn btn-primary"
-        >
+        <button type="button" onClick={() => setWizardOpen((v) => !v)} className="btn btn-primary">
           {wizardOpen ? 'Close Wizard' : '+ New Book Wizard'}
         </button>
       </div>
 
       {wizardOpen && (
         <form
-          onSubmit={handleWizardSubmit}
+          onSubmit={(e) => {
+            e.preventDefault();
+            downloadProfile();
+          }}
           className="card grid grid-cols-1 gap-4 lg:grid-cols-2 panel-animate"
         >
           <div className="space-y-3">
-            <h3 className="text-sm font-bold text-[var(--text)]">
-              New Book Wizard (book_profile.yaml)
-            </h3>
+            <h3 className="text-sm font-bold text-[var(--text)]">New Book Wizard (book_profile.yaml)</h3>
             <div>
               <label className="mb-1 block text-xs font-semibold text-[var(--muted-foreground)]">
                 Book Title
@@ -232,11 +186,7 @@ export function WorkspaceHome({
                 <label className="mb-1 block text-xs font-semibold text-[var(--muted-foreground)]">
                   Profile
                 </label>
-                <select
-                  value={profile}
-                  onChange={(e) => setProfile(e.target.value)}
-                  className="field"
-                >
+                <select value={profile} onChange={(e) => setProfile(e.target.value)} className="field">
                   <option value="exam_psc">exam_psc</option>
                   <option value="technical">technical</option>
                   <option value="general">general</option>
@@ -253,7 +203,7 @@ export function WorkspaceHome({
                 type="text"
                 value={seriesId}
                 onChange={(e) => setSeriesId(e.target.value)}
-                placeholder="series_mppsc_core"
+                placeholder="optional series id"
                 className="field font-mono text-xs"
               />
             </div>
@@ -270,11 +220,7 @@ export function WorkspaceHome({
                   placeholder="https://github.com/org/repo"
                   className="field font-mono text-xs flex-1"
                 />
-                <button
-                  type="button"
-                  onClick={addRepoLink}
-                  className="btn btn-accent text-xs"
-                >
+                <button type="button" onClick={addRepoLink} className="btn btn-accent text-xs">
                   Add
                 </button>
               </div>
@@ -297,13 +243,20 @@ export function WorkspaceHome({
               </ul>
             </div>
 
-            <div className="pt-1">
-              <button
-                type="submit"
-                className="btn btn-success w-full"
-              >
-                Create Book &amp; Write book_profile.yaml
+            <div className="space-y-1.5 pt-1">
+              <button type="submit" className="btn btn-success w-full">
+                Download book_profile.yaml
               </button>
+              <p className="text-[11px] text-[var(--muted-foreground)]">
+                The backend has no subject-creation endpoint yet, so this wizard only drafts the
+                profile file. Hand it to the Owner to register the subject; it appears in the
+                Library after the next scan.
+              </p>
+              {downloaded && (
+                <p className="text-[11px] font-semibold text-[var(--success)]">
+                  book_profile.yaml downloaded.
+                </p>
+              )}
             </div>
           </div>
 
@@ -318,75 +271,77 @@ export function WorkspaceHome({
         </form>
       )}
 
-      <div className="card-grid stagger-in">
-        {localBooks.map((book, index) => {
-          const isCurrent = book.slug === activeBookSlug;
-          const stagger = staggerItems[index];
-          return (
-            <article
-              key={book.slug}
-              onClick={() => onSelectBook && onSelectBook(book.slug)}
-              className={`card cursor-pointer transition ${
-                isCurrent
-                  ? 'ring-2 ring-[var(--ring)]'
-                  : 'hover:border-[var(--accent-2)] hover:shadow-md'
-              }`}
-              style={stagger?.style}
-            >
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <span className={`badge ${PROFILE_BADGE_MAP[book.profile] || PROFILE_BADGE_MAP.general}`}>
-                  {book.profile}
-                </span>
-                <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
-                  {book.updatedAt}
-                </span>
-              </div>
-
-              <h3 className="text-sm font-bold leading-snug text-[var(--text)]">
-                {book.title}
-              </h3>
-              <p className="mt-0.5 font-mono text-[11px] text-[var(--muted-foreground)]">
-                {book.slug} | {book.series_id}
-              </p>
-
-              <div className="mt-3 flex flex-wrap gap-1.5 stagger-in">
-                {book.stale && (
-                  <span className="badge badge-warn stagger-item">
-                    Stale Sources
+      {books.length === 0 ? (
+        <EmptyState
+          title="No subjects registered"
+          detail="The backend registry returned no subjects. Ingest a source under Step 0 or register a subject, then reload."
+        />
+      ) : (
+        <div className="card-grid stagger-in">
+          {books.map((book, index) => {
+            const isCurrent = book.slug === activeBookSlug;
+            const acceptance = acceptanceBySlug[book.slug] || null;
+            const progress = computeBookProgress(book, acceptance);
+            const stagger = staggerItems[index];
+            return (
+              <article
+                key={book.slug}
+                onClick={() => onSelectBook && onSelectBook(book.slug)}
+                className={`card cursor-pointer transition ${
+                  isCurrent ? 'ring-2 ring-[var(--ring)]' : 'hover:border-[var(--accent-2)] hover:shadow-md'
+                }`}
+                style={stagger?.style}
+              >
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className={progress.rollup.tone === 'badge-danger' ? 'badge badge-danger' : progress.rollup.tone === 'badge-ok' ? 'badge badge-ok' : 'badge badge-warn'}>
+                    {progress.rollup.label}
                   </span>
-                )}
-                {book.locked && (
-                  <span className="badge badge-ok stagger-item">
-                    human_locked
-                  </span>
-                )}
-                {book.quarantined > 0 && (
-                  <span className="badge badge-danger stagger-item">
-                    Quarantine: {book.quarantined}
-                  </span>
-                )}
-              </div>
-
-              <div className="mt-3">
-                <div className="mb-1 flex justify-between text-[11px] text-[var(--muted-foreground)]">
-                  <span>Pipeline Progress</span>
-                  <span className="font-mono font-semibold text-[var(--text)]">{book.progress}%</span>
+                  <GateDots steps={book.steps} />
                 </div>
-                <div className="progress-bar">
-                  <div
-                    className="progress-bar__fill"
-                    style={{ width: `${book.progress}%` }}
-                  />
-                </div>
-              </div>
 
-              <div className="mt-2.5 text-[10px] text-[var(--muted-foreground)]">
-                Lead: {book.leadAgent}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+                <h3 className="text-sm font-bold leading-snug text-[var(--text)]">{book.title}</h3>
+                <p className="mt-0.5 font-mono text-[11px] text-[var(--muted-foreground)]">{book.slug}</p>
+                {book.description && (
+                  <p className="mt-1 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                    {book.description}
+                  </p>
+                )}
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  <span className="badge">
+                    {book.mdReady}/{book.booksTotal} sources with MD
+                  </span>
+                  {book.encrypted > 0 && <span className="badge badge-warn">Encrypted: {book.encrypted}</span>}
+                  {book.running > 0 && <span className="badge badge-warn">Running: {book.running}</span>}
+                  {book.queued > 0 && <span className="badge">Queued: {book.queued}</span>}
+                  {book.errors > 0 && <span className="badge badge-danger">Errors: {book.errors}</span>}
+                </div>
+
+                <div className="mt-3">
+                  <div className="mb-1 flex justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+                    <span className="truncate">{progress.stage}</span>
+                    <span className="font-mono font-semibold text-[var(--text)]">{progress.percent}%</span>
+                  </div>
+                  <div className="progress-bar">
+                    <div className="progress-bar__fill" style={{ width: `${progress.percent}%` }} />
+                  </div>
+                  {progress.capped && (
+                    <p className="mt-1 text-[10px] text-[var(--warn)]">
+                      Capped at {progress.percent}% (gate math says {progress.rawPercent}%) because the
+                      Step 1 TOC is not accepted by the Owner yet.
+                    </p>
+                  )}
+                </div>
+
+                <div className="mt-2.5 flex items-center justify-between text-[10px] text-[var(--muted-foreground)]">
+                  <span>TOC gate: {acceptance ? acceptance.status : 'unknown'}</span>
+                  <span>{progress.tocAccepted ? 'TOC accepted' : 'Awaiting Owner'}</span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -394,57 +349,57 @@ export function WorkspaceHome({
 /* ============================================================================
  * 2. WorkspaceSources (Step 0)
  * ============================================================================ */
-export function WorkspaceSources() {
+export function WorkspaceSources({ subject = null, apiBase = '' }) {
+  const linked = useLiveJson(
+    apiBase,
+    subject ? `/api/step0/linked-materials?subject=${encodeURIComponent(subject)}` : null
+  );
+  const quarantine = useLiveJson(
+    apiBase,
+    subject ? `/api/v2/subjects/${encodeURIComponent(subject)}/quarantine` : null
+  );
+  const [uploadState, setUploadState] = useState({ busy: false, error: null, message: '' });
   const [dragging, setDragging] = useState(false);
-  const [files, setFiles] = useState([
-    { id: 'src_1', name: 'constitution_bare_act_2026.pdf', pages: 184, ocrScore: 98.2, status: 'verified', worker: 'Local Worker' },
-    { id: 'src_2', name: 'mppsc_pyq_2018_2025.pdf', pages: 92, ocrScore: 94.6, status: 'verified', worker: 'Local Worker' },
-    { id: 'src_3', name: 'economic_survey_tables_ch4.pdf', pages: 41, ocrScore: 86.1, status: 'review', worker: 'Kilo' },
-  ]);
-  const [quarantine, setQuarantine] = useState([
-    { id: 'q_1', name: 'scanned_gazette_1973_blur.pdf', ocrScore: 41.3, reason: 'Low OCR confidence (< 65%) and skewed scan lines' },
-    { id: 'q_2', name: 'encrypted_annexure_b.pdf', ocrScore: 0, reason: 'Password-protected PDF; requires clean export' },
-  ]);
 
-  const fileStagger = useStaggeredItems(files.length);
-  const quarantineStagger = useStaggeredItems(quarantine.length);
+  const books = Array.isArray(linked.data?.books) ? linked.data.books : [];
+  const mdReady = books.filter((b) => b.md_ready).length;
+  const tickets = Array.isArray(quarantine.data?.tickets) ? quarantine.data.tickets : [];
 
-  function ingestFileList(fileList) {
-    if (!fileList || !fileList.length) return;
-    const incoming = Array.from(fileList).map((f, i) => ({
-      id: `src_new_${Date.now()}_${i}`,
-      name: f.name,
-      pages: Math.max(1, Math.round((f.size || 24000) / 12000)),
-      ocrScore: 95.0,
-      status: 'queued',
-      worker: 'Local Worker',
-    }));
-    setFiles((prev) => [...incoming, ...prev]);
+  async function ingestFiles(fileList) {
+    if (!subject || !fileList || !fileList.length) return;
+    setUploadState({ busy: true, error: null, message: '' });
+    const messages = [];
+    let lastError = null;
+    for (const file of Array.from(fileList)) {
+      const form = new FormData();
+      form.append('subject', subject);
+      form.append('file', file);
+      try {
+        const res = await postForm(apiBase, '/api/step0/ingest', form);
+        const scan = res.scan || {};
+        messages.push(`${file.name}: ${res.ok === false ? res.error || 'rejected' : 'ingested'}${scan.books_total !== undefined ? ` (library now ${scan.books_total} books)` : ''}`);
+      } catch (err) {
+        lastError = `${file.name}: ${err.message}`;
+      }
+    }
+    setUploadState({ busy: false, error: lastError, message: messages.join(' | ') });
+    linked.reload();
+    quarantine.reload();
   }
 
-  function handleDrop(e) {
-    e.preventDefault();
-    setDragging(false);
-    ingestFileList(e.dataTransfer?.files);
-  }
-
-  function releaseFromQuarantine(item) {
-    setQuarantine((prev) => prev.filter((q) => q.id !== item.id));
-    setFiles((prev) => [
-      {
-        id: `rel_${item.id}`,
-        name: item.name,
-        pages: 28,
-        ocrScore: Math.max(item.ocrScore, 78.0),
-        status: 're-ocr_queued',
-        worker: 'Local Worker',
-      },
-      ...prev,
-    ]);
-  }
-
-  function discardQuarantine(id) {
-    setQuarantine((prev) => prev.filter((q) => q.id !== id));
+  async function rescan() {
+    setUploadState({ busy: true, error: null, message: '' });
+    try {
+      const scan = await postJson(apiBase, '/api/scan', {});
+      setUploadState({
+        busy: false,
+        error: null,
+        message: `Scan complete: ${scan.books_total ?? 0} books, ${scan.subjects_total ?? scan.subjects?.length ?? 0} subjects.`,
+      });
+      linked.reload();
+    } catch (err) {
+      setUploadState({ busy: false, error: `Rescan failed: ${err.message}`, message: '' });
+    }
   }
 
   return (
@@ -456,144 +411,113 @@ export function WorkspaceSources() {
             setDragging(true);
           }}
           onDragLeave={() => setDragging(false)}
-          onDrop={handleDrop}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragging(false);
+            ingestFiles(e.dataTransfer?.files);
+          }}
           className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition duration-200 ${
             dragging
               ? 'border-[var(--primary)] bg-[var(--muted-bg)] scale-[1.01]'
               : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--muted-foreground)]'
           }`}
         >
-          <p className="text-sm font-bold text-[var(--text)]">
-            Step 0 Drag &amp; Drop Source Ingest
-          </p>
+          <p className="text-sm font-bold text-[var(--text)]">Step 0 Drag &amp; Drop Source Ingest</p>
           <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-            Drop PDF, Markdown, DOCX, or JSON reference packs here for Local Worker OCR &amp; checksum verification.
+            Drop PDF, Markdown, DOCX, or JSON reference packs for Local Worker OCR and checksum
+            verification. Ingest is written to the backend for {subject || 'no subject selected'}.
           </p>
-          <label className="mt-3 cursor-pointer btn btn-primary">
-            Browse Local Files
+          <label className={`mt-3 cursor-pointer btn btn-primary ${uploadState.busy ? 'opacity-50' : ''}`}>
+            {uploadState.busy ? 'Ingesting...' : 'Browse Local Files'}
             <input
               type="file"
               multiple
               className="hidden"
-              onChange={(e) => ingestFileList(e.target.files)}
+              disabled={uploadState.busy || !subject}
+              onChange={(e) => ingestFiles(e.target.files)}
             />
           </label>
+          {uploadState.message && (
+            <p className="mt-2 text-[11px] text-[var(--success)]">{uploadState.message}</p>
+          )}
+          {uploadState.error && (
+            <div className="mt-2 w-full">
+              <ErrorBanner message={uploadState.error} />
+            </div>
+          )}
         </div>
 
         <div className="card panel-animate">
-          <div className="mb-3 flex items-center justify-between">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-[var(--text)]">
-              Ingested Corpus &amp; OCR Quality Scores ({files.length})
+              Linked Corpus ({books.length} books, {mdReady} with MD text)
             </h3>
-            <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
-              Gate Threshold: &gt;= 85% OCR
-            </span>
+            <button type="button" onClick={rescan} disabled={uploadState.busy} className="btn text-xs">
+              Rescan Library
+            </button>
           </div>
-          <div className="table-wrapper">
-            <table className="w-full text-left text-xs stagger-in">
-              <thead>
-                <tr className="border-b border-[var(--border)] text-[11px] uppercase text-[var(--muted-foreground)]">
-                  <th className="py-2 pr-3">Source File</th>
-                  <th className="py-2 pr-3">Pages</th>
-                  <th className="py-2 pr-3">OCR Quality</th>
-                  <th className="py-2 pr-3">Status</th>
-                  <th className="py-2">Worker</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border)]">
-                {files.map((f, index) => {
-                  const stagger = fileStagger[index];
-                  return (
-                    <tr key={f.id} style={stagger?.style} className="stagger-item">
-                      <td className="py-2 pr-3 font-mono font-medium text-[var(--text)]">
-                        {f.name}
-                      </td>
-                      <td className="py-2 pr-3 font-mono text-[var(--muted-foreground)]">{f.pages}</td>
+          {linked.loading && <LoadingRow label="Loading linked materials..." />}
+          {linked.error && <ErrorBanner message={linked.error} onRetry={linked.reload} />}
+          {!linked.loading && !linked.error && books.length === 0 && (
+            <EmptyState title="No linked materials" detail="The backend reports no source books for this subject yet." />
+          )}
+          {books.length > 0 && (
+            <div className="table-wrapper">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[var(--border)] text-[11px] uppercase text-[var(--muted-foreground)]">
+                    <th className="py-2 pr-3">Source Book</th>
+                    <th className="py-2 pr-3">Type</th>
+                    <th className="py-2 pr-3">MD Ready</th>
+                    <th className="py-2">Linked</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border)]">
+                  {books.map((b) => (
+                    <tr key={b.book_id}>
+                      <td className="py-2 pr-3 font-medium text-[var(--text)]">{b.title}</td>
+                      <td className="py-2 pr-3 text-[var(--muted-foreground)]">{b.material_type}</td>
                       <td className="py-2 pr-3">
-                        <div className="flex items-center gap-2">
-                          <div className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted-bg)]">
-                            <div
-                              className={`h-full rounded-full transition-all duration-300 ${
-                                f.ocrScore >= 90
-                                  ? 'bg-[var(--success)]'
-                                  : f.ocrScore >= 80
-                                  ? 'bg-[var(--accent)]'
-                                  : 'bg-[var(--danger)]'
-                              }`}
-                              style={{ width: `${f.ocrScore}%` }}
-                            />
-                          </div>
-                          <span className="font-mono font-semibold text-[var(--text)]">
-                            {f.ocrScore.toFixed(1)}%
-                          </span>
-                        </div>
-                      </td>
-                      <td className="py-2 pr-3">
-                        <span className="badge">
-                          {f.status}
+                        <span className={b.md_ready ? 'badge badge-ok' : 'badge badge-warn'}>
+                          {b.md_ready ? 'ready' : 'missing'}
                         </span>
                       </td>
-                      <td className="py-2 text-[var(--muted-foreground)]">{f.worker}</td>
+                      <td className="py-2 font-mono text-[var(--muted-foreground)]">{b.linked_count}</td>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
 
       <aside className="card panel-animate" style={{ borderColor: 'var(--danger)', backgroundColor: 'color-mix(in srgb, var(--danger) 5%, var(--surface))' }}>
         <div className="mb-3 flex items-center justify-between">
           <h3 className="text-sm font-bold" style={{ color: 'var(--danger)' }}>
-            Quarantine Inbox ({quarantine.length})
+            Quarantine Inbox ({tickets.length})
           </h3>
-          <span className="badge badge-danger">
-            Step 0D Gate
-          </span>
+          <span className="badge badge-danger">Step 0D Gate</span>
         </div>
-
-        {quarantine.length === 0 ? (
-          <p className="text-xs text-[var(--muted-foreground)]">
-            Quarantine Inbox is clear. All ingested documents passed OCR checks.
-          </p>
-        ) : (
-          <ul className="space-y-2.5 stagger-in">
-            {quarantine.map((item, index) => {
-              const stagger = quarantineStagger[index];
-              return (
-                <li
-                  key={item.id}
-                  className="rounded-lg border bg-[var(--surface)] p-3 text-xs transition hover:shadow-sm"
-                  style={{ borderColor: 'var(--danger)', ...stagger?.style }}
-                >
-                  <div className="font-mono font-semibold text-[var(--text)]">
-                    {item.name}
-                  </div>
-                  <div className="mt-1 text-[11px]" style={{ color: 'var(--danger)' }}>
-                    OCR: {item.ocrScore}% - {item.reason}
-                  </div>
-                  <div className="mt-2.5 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => releaseFromQuarantine(item)}
-                      className="btn btn-primary text-[11px]"
-                    >
-                      Retry OCR &amp; Release
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => discardQuarantine(item.id)}
-                      className="btn btn-danger text-[11px]"
-                    >
-                      Discard
-                    </button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+        {quarantine.loading && <LoadingRow label="Loading quarantine..." />}
+        {quarantine.error && <ErrorBanner message={quarantine.error} onRetry={quarantine.reload} />}
+        {!quarantine.loading && !quarantine.error && tickets.length === 0 && (
+          <p className="text-xs text-[var(--muted-foreground)]">Quarantine Inbox is clear.</p>
         )}
+        <ul className="space-y-2.5">
+          {tickets.map((t) => (
+            <li key={t.ticket_id} className="rounded-lg border bg-[var(--surface)] p-3 text-xs" style={{ borderColor: 'var(--danger)' }}>
+              <div className="font-mono font-semibold text-[var(--text)]">{t.file_path}</div>
+              <div className="mt-1 text-[11px]" style={{ color: 'var(--danger)' }}>
+                {t.reason_code} | {t.status}
+              </div>
+              {t.detail && <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">{t.detail}</p>}
+              <div className="mt-1 font-mono text-[10px] text-[var(--muted-foreground)]">
+                {t.ticket_id} | {t.created_at}
+              </div>
+            </li>
+          ))}
+        </ul>
       </aside>
     </div>
   );
@@ -602,263 +526,169 @@ export function WorkspaceSources() {
 /* ============================================================================
  * 3. WorkspaceStoryToc (Step 1)
  * ============================================================================ */
-const STORY_JSON_SEED = {
-  book_premise:
-    'A structured, claim-grounded synthesis of MPPSC Polity & Governance anchored in Bare Act provisions and 2018-2025 PYQs.',
-  target_reader: 'State PSC mains and prelims aspirants seeking verifiable constitutional citations.',
-  narrative_arc: [
-    { act: 'Part I', beat: 'Constitutional Foundations & Federal Balance', chapters: ['Ch.01', 'Ch.02', 'Ch.03'] },
-    { act: 'Part II', beat: 'Executive, Legislature & State Machinery', chapters: ['Ch.04', 'Ch.05', 'Ch.06'] },
-    { act: 'Part III', beat: 'Local Self-Government & Constitutional Bodies', chapters: ['Ch.07', 'Ch.08'] },
-  ],
-};
+export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
+  const q = subject ? `?subject=${encodeURIComponent(subject)}` : '';
+  const state = useLiveJson(apiBase, subject ? `/api/step1/state${q}` : null);
+  const prepared = useLiveJson(apiBase, subject ? `/api/step1/prepared-toc${q}` : null);
+  const acceptance = useLiveJson(apiBase, subject ? `/api/step1/acceptance-status${q}` : null);
+  const [signer, setSigner] = useState('');
+  const [acknowledge, setAcknowledge] = useState(false);
+  const [acceptState, setAcceptState] = useState({ busy: false, error: null, message: '' });
 
-const SKELETON_JSON_SEED = {
-  schema_version: '2.1',
-  generated_by: 'Aniket + Researcher 2',
-  chapters: [
-    { id: 'ch01', title: 'Historical Underpinnings & Constituent Assembly', est_words: 4200, claims: 38 },
-    { id: 'ch02', title: 'Preamble, Fundamental Rights & DPSP', est_words: 5100, claims: 52 },
-    { id: 'ch03', title: 'Centre-State Relations & Cooperative Federalism', est_words: 4600, claims: 44 },
-    { id: 'ch04', title: 'Governor, Chief Minister & State Council', est_words: 3900, claims: 35 },
-  ],
-};
+  const nodes = Array.isArray(state.data?.nodes) ? state.data.nodes : [];
+  const topNodes = nodes.filter((n) => n.level === 1);
+  const acc = acceptance.data || null;
 
-const TOC_DIFF_SEED = [
-  { op: 'keep', line: 'Ch.01 Historical Underpinnings & Constituent Assembly' },
-  { op: 'keep', line: 'Ch.02 Preamble, Fundamental Rights & DPSP' },
-  { op: 'remove', line: 'Ch.03 Misc. Constitutional Amendments (merged into Ch.02 & Ch.08)' },
-  { op: 'add', line: 'Ch.03 Centre-State Relations & Cooperative Federalism (new PYQ weightage)' },
-  { op: 'add', line: 'Ch.04 Governor, Chief Minister & State Council' },
-];
-
-const GAPS_1E_SEED = [
-  { id: 'gap_1', severity: 'High', topic: '73rd & 74th Amendment PESA Act provisions in MP', assignee: 'Researcher 2' },
-  { id: 'gap_2', severity: 'Medium', topic: 'State Finance Commission 2025 recommendations', assignee: 'Qoder' },
-];
-
-export function WorkspaceStoryToc() {
-  const [activeTab, setActiveTab] = useState('story'); // 'story' | 'skeleton'
-  const [skeletonLoaded, setSkeletonLoaded] = useState(false);
-  const [gapDrawerOpen, setGapDrawerOpen] = useState(false);
-  const [tocFrozen, setTocFrozen] = useState(false);
-  const [resolvedGaps, setResolvedGaps] = useState({});
-
-  useEscapeKey({ gapDrawerOpen }, () => setGapDrawerOpen(false));
-
-  const gapStagger = useStaggeredItems(GAPS_1E_SEED.length);
-  const narrativeStagger = useStaggeredItems(STORY_JSON_SEED.narrative_arc.length);
-
-  function openSkeletonTab() {
-    setActiveTab('skeleton');
-    if (!skeletonLoaded) {
-      setSkeletonLoaded(true);
+  async function acceptToc() {
+    if (!subject || !signer.trim()) return;
+    setAcceptState({ busy: true, error: null, message: '' });
+    try {
+      const res = await postJson(apiBase, '/api/step1/prepared-toc/accept', {
+        subject,
+        accepted_by: signer.trim(),
+        acknowledge_blockers: acknowledge,
+      });
+      setAcceptState({
+        busy: false,
+        error: null,
+        message: `TOC accepted (${res.status || 'accepted'}) by ${signer.trim()}.`,
+      });
+      acceptance.reload();
+      state.reload();
+    } catch (err) {
+      setAcceptState({ busy: false, error: `Accept failed: ${err.message}`, message: '' });
     }
   }
 
   return (
-    <div className="space-y-4">
-      <div className="card flex flex-wrap items-center justify-between gap-2 panel-animate">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setActiveTab('story')}
-            className={`btn transition-colors duration-200 ${
-              activeTab === 'story'
-                ? 'btn-primary'
-                : ''
-            }`}
-          >
-            Primary: story.json (Story-First)
-          </button>
-          <button
-            type="button"
-            onClick={openSkeletonTab}
-            className={`btn transition-colors duration-200 ${
-              activeTab === 'skeleton'
-                ? 'btn-primary'
-                : ''
-            }`}
-          >
-            Lazy Tab: skeleton.json
-          </button>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setGapDrawerOpen((v) => !v)}
-          className="btn btn-warn transition-colors duration-200"
-        >
-          {gapDrawerOpen ? 'Hide 1E Gap Drawer' : `1E Gap Drawer (${GAPS_1E_SEED.length})`}
-        </button>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
-          {activeTab === 'story' ? (
-            <div className="card panel-animate">
-              <div className="mb-2 flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[var(--text)]">
-                  story.json - Narrative Architecture
-                </h3>
-                <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
-                  Step 1A | Researcher 2
-                </span>
-              </div>
-              <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-                {STORY_JSON_SEED.book_premise}
-              </p>
-              <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                Target Reader: {STORY_JSON_SEED.target_reader}
-              </p>
-
-              <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-3 stagger-in">
-                {STORY_JSON_SEED.narrative_arc.map((part, index) => {
-                  const stagger = narrativeStagger[index];
-                  return (
-                    <div
-                      key={part.act}
-                      className="card-2 stagger-item"
-                      style={stagger?.style}
-                    >
-                      <div className="font-mono text-[11px] font-bold text-[var(--accent)]">
-                        {part.act}
-                      </div>
-                      <div className="mt-1 text-xs font-semibold text-[var(--text)]">
-                        {part.beat}
-                      </div>
-                      <div className="mt-2 flex flex-wrap gap-1 stagger-in">
-                        {part.chapters.map((ch) => (
-                          <span
-                            key={ch}
-                            className="badge stagger-item"
-                          >
-                            {ch}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ) : (
-            <div className="card panel-animate">
-              <div className="mb-2 flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[var(--text)]">
-                  skeleton.json (Lazy-Loaded Structure)
-                </h3>
-                <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
-                  v{SKELETON_JSON_SEED.schema_version} | {SKELETON_JSON_SEED.generated_by}
-                </span>
-              </div>
-              <ul className="divide-y divide-[var(--border)] text-xs stagger-in">
-                {SKELETON_JSON_SEED.chapters.map((ch, index) => (
-                  <li key={ch.id} className="flex items-center justify-between py-2 stagger-item" style={{ animationDelay: `${index * 40}ms` }}>
-                    <div>
-                      <span className="mr-2 font-mono font-bold text-[var(--muted-foreground)]">
-                        {ch.id}
-                      </span>
-                      <span className="font-semibold text-[var(--text)]">{ch.title}</span>
-                    </div>
-                    <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
-                      {ch.est_words} words | {ch.claims} claims
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className="card panel-animate">
-            <h3 className="mb-2 text-sm font-bold text-[var(--text)]">
-              Pre-Accept TOC Diff (Step 1D)
-            </h3>
-            <div className="space-y-1 font-mono text-xs stagger-in">
-              {TOC_DIFF_SEED.map((row, idx) => (
-                <div
-                  key={idx}
-                  className={`rounded px-2.5 py-1 stagger-item`}
-                  style={{ animationDelay: `${idx * 40}ms` }}
-                >
-                  <span className="mr-2 font-bold">
-                    {row.op === 'add' ? '+' : row.op === 'remove' ? '-' : ' '}
-                  </span>
-                  {row.line}
-                </div>
-              ))}
-            </div>
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="space-y-4 lg:col-span-2">
+        <div className="card panel-animate">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-bold text-[var(--text)]">Step 1 TOC State</h3>
+            <span className="badge">{state.data?.acceptance_status || 'loading'}</span>
           </div>
-        </div>
-
-        <aside className="space-y-4">
-          {gapDrawerOpen && (
-            <div
-              className="card panel-animate"
-              style={{ borderColor: 'var(--accent)', backgroundColor: 'color-mix(in srgb, var(--accent) 10%, var(--surface))' }}
-            >
-              <h3 className="text-sm font-bold" style={{ color: 'var(--warn)' }}>
-                1E Gap Drawer
-              </h3>
-              <p className="mt-0.5 text-[11px]" style={{ color: 'var(--warn)' }}>
-                Detected syllabus or source gaps before TOC Freeze.
+          {state.loading && <LoadingRow label="Loading Step 1 state..." />}
+          {state.error && <ErrorBanner message={state.error} onRetry={state.reload} />}
+          {state.data && (
+            <>
+              <p className="text-xs text-[var(--muted-foreground)]">
+                Nodes: {nodes.length} ({topNodes.length} top level) | consolidated id:{' '}
+                {state.data.consolidated_id ?? 'none'} | generated {state.data.generated_at}
               </p>
-              <ul className="mt-3 space-y-2 stagger-in">
-                {GAPS_1E_SEED.map((gap, index) => {
-                  const stagger = gapStagger[index];
+              <ul className="mt-3 max-h-80 space-y-1 overflow-y-auto text-xs">
+                {topNodes.map((n) => {
+                  const children = nodes.filter((c) => c.parent_id === n.id);
                   return (
-                    <li
-                      key={gap.id}
-                      className="card-2 text-xs stagger-item"
-                      style={{ borderColor: 'var(--accent)', ...stagger?.style }}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span style={{ color: 'var(--warn)', fontWeight: 600 }}>{gap.severity}</span>
+                    <li key={n.id} className="rounded border border-[var(--border)] px-2.5 py-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-[var(--text)]">{n.title}</span>
                         <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
-                          {gap.assignee}
+                          {children.length} children
                         </span>
                       </div>
-                      <p className="mt-1 text-[var(--text)]">{gap.topic}</p>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setResolvedGaps((prev) => ({ ...prev, [gap.id]: true }))
-                        }
-                        className="mt-2 btn btn-primary text-[11px]"
-                      >
-                        {resolvedGaps[gap.id] ? 'Dispatched' : `Dispatch to ${gap.assignee}`}
-                      </button>
                     </li>
                   );
                 })}
               </ul>
+            </>
+          )}
+        </div>
+
+        <div className="card panel-animate">
+          <h3 className="mb-2 text-sm font-bold text-[var(--text)]">Prepared TOC</h3>
+          {prepared.loading && <LoadingRow label="Loading prepared TOC..." />}
+          {prepared.error && <ErrorBanner message={prepared.error} onRetry={prepared.reload} />}
+          {prepared.data && (
+            <dl className="grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
+              <div>
+                <dt className="text-[var(--muted-foreground)]">Books in TOC</dt>
+                <dd className="font-mono font-semibold text-[var(--text)]">{prepared.data.book_count}</dd>
+              </div>
+              <div>
+                <dt className="text-[var(--muted-foreground)]">TOC sha256</dt>
+                <dd className="truncate font-mono text-[11px] text-[var(--text)]">
+                  {prepared.data.prepared_toc_sha256}
+                </dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-[var(--muted-foreground)]">Path</dt>
+                <dd className="font-mono text-[11px] text-[var(--text)]">{prepared.data.prepared_toc_path}</dd>
+              </div>
+            </dl>
+          )}
+        </div>
+      </div>
+
+      <aside className="space-y-4">
+        <div className="card panel-animate" style={{ borderColor: 'var(--primary)', backgroundColor: 'color-mix(in srgb, var(--primary) 5%, var(--surface))' }}>
+          <h3 className="text-sm font-bold text-[var(--text)]">Acceptance Status</h3>
+          {acceptance.loading && <LoadingRow label="Loading acceptance..." />}
+          {acceptance.error && <ErrorBanner message={acceptance.error} onRetry={acceptance.reload} />}
+          {acc && (
+            <div className="mt-2 space-y-1 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="text-[var(--muted-foreground)]">Status</span>
+                <span className={acc.is_accepted ? 'badge badge-ok' : 'badge badge-warn'}>
+                  {acc.acceptance_status}
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-[var(--muted-foreground)]">Accepted</span>
+                <span className="font-mono text-[var(--text)]">{String(acc.is_accepted)}</span>
+              </div>
+              {acc.is_stale && (
+                <p className="rounded bg-[var(--warn)]/10 px-2 py-1 text-[11px] text-[var(--warn)]">
+                  Stale: {acc.staleness_reason || 'the consolidated TOC no longer matches the prepared TOC'}
+                </p>
+              )}
+              {acc.accepted_by && (
+                <p className="text-[11px] text-[var(--muted-foreground)]">
+                  Accepted by {acc.accepted_by} at {acc.accepted_at}
+                </p>
+              )}
             </div>
           )}
+        </div>
 
-          <div className="card panel-animate" style={{ borderColor: 'var(--primary)', backgroundColor: 'color-mix(in srgb, var(--primary) 5%, var(--surface))' }}>
-            <h3 className="text-sm font-bold text-[var(--text)]">
-              Manual Accept &amp; Freeze TOC Bar (Step 1F)
-            </h3>
-            <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-              Freezing locks chapter IDs and dispatches Step 2 Claim Extraction to Researcher 2 and Aniket.
-            </p>
-            <div className="mt-3 flex items-center justify-between gap-2">
-              <span
-                className={`badge transition-colors duration-200 ${tocFrozen ? 'badge-ok' : 'badge-warn'}`}
-              >
-                {tocFrozen ? 'TOC FROZEN' : 'Awaiting Owner Freeze'}
-              </span>
-              <button
-                type="button"
-                onClick={() => setTocFrozen((v) => !v)}
-                className={`btn transition-colors duration-200 ${tocFrozen ? '' : 'btn-success'}`}
-              >
-                {tocFrozen ? 'Unlock TOC' : 'Accept & Freeze TOC'}
-              </button>
-            </div>
+        <div className="card panel-animate" style={{ borderColor: 'var(--primary)', backgroundColor: 'color-mix(in srgb, var(--primary) 5%, var(--surface))' }}>
+          <h3 className="text-sm font-bold text-[var(--text)]">Manual Accept &amp; Freeze TOC (Step 1F)</h3>
+          <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+            Freezing locks chapter IDs and dispatches Step 2 claim extraction. This is a manual Owner
+            gate and is never auto-signed.
+          </p>
+          <div className="mt-3 space-y-2">
+            <input
+              type="text"
+              value={signer}
+              onChange={(e) => setSigner(e.target.value)}
+              placeholder="Owner name / initials"
+              className="field text-xs"
+            />
+            <label className="flex items-start gap-2 text-[11px] text-[var(--muted-foreground)]">
+              <input
+                type="checkbox"
+                checked={acknowledge}
+                onChange={(e) => setAcknowledge(e.target.checked)}
+                className="mt-0.5"
+              />
+              <span>Acknowledge blockers (only when the backend reports open blockers).</span>
+            </label>
+            <button
+              type="button"
+              disabled={acceptState.busy || !signer.trim()}
+              onClick={acceptToc}
+              className="btn btn-success w-full text-xs"
+            >
+              {acceptState.busy ? 'Accepting...' : 'Accept & Freeze TOC'}
+            </button>
+            {acceptState.message && (
+              <p className="text-[11px] font-semibold text-[var(--success)]">{acceptState.message}</p>
+            )}
+            {acceptState.error && <ErrorBanner message={acceptState.error} />}
           </div>
-        </aside>
-      </div>
+        </div>
+      </aside>
     </div>
   );
 }
@@ -866,187 +696,96 @@ export function WorkspaceStoryToc() {
 /* ============================================================================
  * 4. WorkspaceClaimsPilot (Step 2 & Step 2.5)
  * ============================================================================ */
-const INITIAL_ORPHANS = [
-  { id: 'cl_901', cluster: 'Judicial Review Dates', count: 4, suggestedChapter: 'Ch.02', status: 'unassigned' },
-  { id: 'cl_902', cluster: 'MP Panchayati Raj 1993 Amendments', count: 6, suggestedChapter: 'Ch.07', status: 'unassigned' },
-  { id: 'cl_903', cluster: 'Finance Commission Devolution Ratios', count: 3, suggestedChapter: 'Ch.03', status: 'unassigned' },
-];
+export function WorkspaceClaimsPilot({ subject = null, apiBase = '' }) {
+  const q = subject ? `?subject=${encodeURIComponent(subject)}` : '';
+  const bookQ = subject ? `?book_id=${encodeURIComponent(subject)}` : '';
+  const state = useLiveJson(apiBase, subject ? `/api/step2/state${q}` : null);
+  const proposals = useLiveJson(apiBase, subject ? `/api/step2/proposals${bookQ}` : null);
+  const conflicts = useLiveJson(apiBase, subject ? `/api/step2/conflicts${bookQ}` : null);
+  const omissions = useLiveJson(apiBase, subject ? `/api/step2/omissions${bookQ}` : null);
 
-const INITIAL_CA_BINDINGS = [
-  { slot: 'ca_01', topic: 'Union Budget 2026-27 Capex Highlights', chapter: 'Ch.03', bound: true },
-  { slot: 'ca_02', topic: '16th Finance Commission Interim Note', chapter: 'Ch.03', bound: true },
-  { slot: 'ca_03', topic: 'Supreme Court Federalism Rulings 2025-26', chapter: 'Ch.02', bound: true },
-  { slot: 'ca_04', topic: 'MP State Economic Survey 2026 Indicators', chapter: 'Ch.06', bound: false },
-  { slot: 'ca_05', topic: 'Digital Governance & e-Vidhan Rollout', chapter: 'Ch.04', bound: true },
-  { slot: 'ca_06', topic: 'Electoral & Delimitation Commission Updates', chapter: 'Ch.08', bound: false },
-];
-
-export function WorkspaceClaimsPilot() {
-  const [orphans, setOrphans] = useState(INITIAL_ORPHANS);
-  const [caBindings, setCaBindings] = useState(INITIAL_CA_BINDINGS);
-  const [pilotApproved, setPilotApproved] = useState(false);
-
-  const orphanStagger = useStaggeredItems(orphans.length);
-  const caStagger = useStaggeredItems(INITIAL_CA_BINDINGS.length);
-
-  function assignOrphan(id) {
-    setOrphans((prev) =>
-      prev.map((o) => (o.id === id ? { ...o, status: 'assigned' } : o))
-    );
-  }
-
-  function toggleCaBinding(slot) {
-    setCaBindings((prev) =>
-      prev.map((c) => (c.slot === slot ? { ...c, bound: !c.bound } : c))
-    );
-  }
+  const checklist = Array.isArray(state.data?.c2_checklist) ? state.data.c2_checklist : [];
+  const lists = [
+    { key: 'proposals', title: 'Claim Proposals', res: proposals, items: proposals.data?.proposals },
+    { key: 'conflicts', title: 'Conflicts', res: conflicts, items: conflicts.data?.conflicts },
+    { key: 'omissions', title: 'Omissions', res: omissions, items: omissions.data?.omissions },
+  ];
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="card panel-animate">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[var(--text)]">
-              Step 2 Orphan Cluster Triage
-            </h3>
-            <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
-              Aniket + Researcher 2
-            </span>
-          </div>
-          <ul className="space-y-2 stagger-in">
-            {orphans.map((o, index) => {
-              const stagger = orphanStagger[index];
-              return (
-                <li
-                  key={o.id}
-                  className="flex flex-wrap items-center justify-between gap-2 card-2 text-xs stagger-item"
-                  style={stagger?.style}
-                >
-                  <div>
-                    <span className="font-semibold text-[var(--text)]">{o.cluster}</span>
-                    <span className="ml-2 font-mono text-[11px] text-[var(--muted-foreground)]">
-                      ({o.count} claims &rarr; {o.suggestedChapter})
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => assignOrphan(o.id)}
-                    className={`btn text-[11px] transition-colors duration-200 ${
-                      o.status === 'assigned' ? 'btn-success' : 'btn-primary'
-                    }`}
-                  >
-                    {o.status === 'assigned' ? 'Assigned' : `Bind to ${o.suggestedChapter}`}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+      <div className="card panel-animate">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-[var(--text)]">Step 2 Claim Extraction State</h3>
+          <span className="badge">{state.data?.status || 'loading'}</span>
         </div>
-
-        <div className="card panel-animate">
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[var(--text)]">
-              Current-Affairs Bindings (ca_01..06)
-            </h3>
-            <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
-              Step 2C | Qoder
-            </span>
-          </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 stagger-in">
-            {INITIAL_CA_BINDINGS.map((item, index) => {
-              const stagger = caStagger[index];
-              return (
-                <div
-                  key={item.slot}
-                  className="card-2 flex flex-col justify-between text-xs stagger-item"
-                  style={stagger?.style}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold" style={{ color: 'var(--secondary)' }}>
-                      {item.slot}
-                    </span>
-                    <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
-                      {item.chapter}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">{item.topic}</p>
-                  <button
-                    type="button"
-                    onClick={() => toggleCaBinding(item.slot)}
-                    className={`mt-2 self-start badge transition-colors duration-200 ${caBindings.find(c => c.slot === item.slot)?.bound ? 'badge-ok' : 'badge-warn'}`}
-                  >
-                    {caBindings.find(c => c.slot === item.slot)?.bound ? 'Bound' : 'Bind Slot'}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        {state.loading && <LoadingRow label="Loading Step 2 state..." />}
+        {state.error && <ErrorBanner message={state.error} onRetry={state.reload} />}
+        {state.data && (
+          <p className="text-xs text-[var(--muted-foreground)]">
+            Passages: {state.data.total_passages} | Claims: {state.data.total_claims} | Conflicts:{' '}
+            {state.data.total_conflicts} | Omissions: {state.data.total_omissions}
+          </p>
+        )}
       </div>
 
-      <section className="card panel-animate" style={{ borderColor: 'var(--border)' }}>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 className="text-sm font-bold text-[var(--text)]">
-              Step 2.5 - 2-Chapter Split-Screen Pilot Calibration Lab
-            </h3>
-            <p className="text-xs text-[var(--muted-foreground)]">
-              Calibrate tone, exam density, and grounding across two representative chapters before full Steps 3-4 batch run.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setPilotApproved((v) => !v)}
-            className={`btn transition-colors duration-200 ${pilotApproved ? 'btn-success' : 'btn-primary'}`}
-          >
-            {pilotApproved ? 'Pilot Calibration Locked' : 'Approve Pilot Calibration'}
-          </button>
-        </div>
+      <div className="card panel-animate">
+        <h3 className="mb-2 text-sm font-bold text-[var(--text)]">C2 Claim Checklist</h3>
+        {checklist.length === 0 && !state.loading && (
+          <EmptyState title="No checklist" detail="The backend returned no C2 checklist for this subject." />
+        )}
+        <ul className="space-y-2 text-xs">
+          {checklist.map((item) => (
+            <li key={item.id} className="card-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-[var(--text)]">
+                  {item.id}: {item.question}
+                </span>
+                <span
+                  className={
+                    item.verdict === 'PASS'
+                      ? 'badge badge-ok'
+                      : item.verdict === 'FAIL'
+                      ? 'badge badge-danger'
+                      : 'badge badge-warn'
+                  }
+                >
+                  {item.verdict}
+                </span>
+              </div>
+              <div className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+                Required evidence: {item.evidence_required}
+              </div>
+              <div className="mt-1 text-[11px] text-[var(--muted-foreground)]">{item.evidence}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 stagger-in">
-          <div className="card-2 stagger-item">
-            <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-bold text-[var(--text)]">
-                Pilot A: Ch.01 Constitutional Foundations
-              </span>
-              <span className="badge badge-ok">
-                Grounded 99.1%
-              </span>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {lists.map((l) => {
+          const items = Array.isArray(l.items) ? l.items : [];
+          return (
+            <div key={l.key} className="card panel-animate">
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="text-sm font-bold text-[var(--text)]">{l.title}</h3>
+                <span className="badge">{items.length}</span>
+              </div>
+              {l.res.loading && <LoadingRow label={`Loading ${l.title.toLowerCase()}...`} />}
+              {l.res.error && <ErrorBanner message={l.res.error} onRetry={l.res.reload} />}
+              {!l.res.loading && !l.res.error && items.length === 0 && (
+                <p className="text-xs text-[var(--muted-foreground)]">Nothing recorded.</p>
+              )}
+              <ul className="max-h-64 space-y-1.5 overflow-y-auto">
+                {items.map((item, idx) => (
+                  <li key={item.id || idx} className="rounded border border-[var(--border)] bg-[var(--muted-bg)] p-2 font-mono text-[10px] text-[var(--muted-foreground)]">
+                    {typeof item === 'string' ? item : JSON.stringify(item)}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-              Article 1 defines India as a Union of States. The Drafting Committee deliberated 114 days across 11 sessions, balancing parliamentary accountability with federal flexibility.
-            </p>
-            <div className="mt-2.5 flex gap-2 font-mono text-[10px] text-[var(--muted-foreground)]">
-              <span>Readability: 8.6/10</span>
-              <span>|</span>
-              <span>PYQ Density: High</span>
-              <span>|</span>
-              <span>Agent: Kilo</span>
-            </div>
-          </div>
-
-          <div className="card-2 stagger-item" style={{ animationDelay: '60ms' }}>
-            <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-bold text-[var(--text)]">
-                Pilot B: Ch.03 Centre-State Relations
-              </span>
-              <span className="badge badge-ok">
-                Grounded 97.4%
-              </span>
-            </div>
-            <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-              Seventh Schedule divides legislative subjects across Union, State, and Concurrent lists. Inter-State Council (Article 263) anchors cooperative dispute resolution alongside ca_01 fiscal transfers.
-            </p>
-            <div className="mt-2.5 flex gap-2 font-mono text-[10px] text-[var(--muted-foreground)]">
-              <span>Readability: 8.4/10</span>
-              <span>|</span>
-              <span>PYQ Density: High</span>
-              <span>|</span>
-              <span>Agent: Aniket</span>
-            </div>
-          </div>
-        </div>
-      </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -1054,156 +793,48 @@ export function WorkspaceClaimsPilot() {
 /* ============================================================================
  * 5. WorkspaceEditorialVisual (Steps 3-4 Combined)
  * ============================================================================ */
-const INITIAL_CHAPTERS = [
-  {
-    id: 'ch01',
-    title: 'Ch.01 Constitutional Foundations',
-    status: 'approved',
-    locked: true,
-    flags: 0,
-    style: 'Editorial Serif',
-    twinBlocks: [
-      { id: 'b1', text: 'The Constituent Assembly held its first sitting on 9 December 1946 with Sachchidananda Sinha as interim President.', grounded: true, locked: true },
-      { id: 'b2', text: 'Objective Resolution moved by Jawaharlal Nehru on 13 December 1946 shaped the Preamble.', grounded: true, locked: true },
-    ],
-    examCompanion: 'Prelims Focus: 9 Dec 1946 (First Sitting), 26 Nov 1949 (Adoption), 26 Jan 1950 (Commencement). 3 PYQs matched.',
-  },
-  {
-    id: 'ch06',
-    title: 'Ch.06 State Executive & Legislature',
-    status: 'needs_review',
-    locked: false,
-    flags: 2,
-    style: 'Editorial Serif',
-    twinBlocks: [
-      { id: 'b3', text: 'Article 153 mandates a Governor for each State, though the 7th Constitutional Amendment permits one Governor for two or more States.', grounded: true, locked: true },
-      { id: 'b4', text: 'Discretionary powers under Article 163 have expanded in 14 recent state budget sessions across central India.', grounded: false, locked: false },
-      { id: 'b5', text: 'State Legislative Council strength cannot exceed one-third of the Legislative Assembly total membership (Article 171).', grounded: true, locked: false },
-    ],
-    examCompanion: 'Mains 10-Marker Prompt: Examine the constitutional limits of Governor discretionary power under Article 163 with recent Supreme Court jurisprudence.',
-  },
-  {
-    id: 'ch07',
-    title: 'Ch.07 Panchayati Raj & PESA',
-    status: 'flagged',
-    locked: false,
-    flags: 1,
-    style: 'Documentary Compact',
-    twinBlocks: [
-      { id: 'b6', text: 'The 73rd Amendment inserted Part IX and the Eleventh Schedule listing 29 functional items for Panchayats.', grounded: true, locked: false },
-      { id: 'b7', text: 'PESA 1996 extends Gram Sabha consent requirements to minor forest produce in Scheduled V areas.', grounded: false, locked: false },
-    ],
-    examCompanion: 'Prelims Trap: Eleventh Schedule = 29 items (Panchayats); Twelfth Schedule = 18 items (Municipalities).',
-  },
-];
-
-const PROVENANCE_ASSETS = [
-  { id: 'vis_1', label: 'Constituent Assembly Archival Photo (1949)', pill: 'REAL ARCHIVAL', tone: 'badge-ok' },
-  { id: 'vis_2', label: 'Seventh Schedule Distribution Chart', pill: 'DATA SVG', tone: 'badge' },
-  { id: 'vis_3', label: 'Gram Sabha Civic Scene Illustration', pill: 'AI IMAGINATION - DISCLOSED', tone: 'badge-warn' },
-];
-
 export function WorkspaceEditorialVisual({
-  selectedIndex = 1,
+  subject = null,
+  apiBase = '',
+  selectedIndex = 0,
   onSelectIndex = null,
   lastTriageAction = null,
 }) {
-  const [chapters, setChapters] = useState(INITIAL_CHAPTERS);
+  const q = subject ? `?subject=${encodeURIComponent(subject)}` : '';
+  const state = useLiveJson(apiBase, subject ? `/api/step3/state${q}` : null);
   const [filterText, setFilterText] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  const [viewFile, setViewFile] = useState('twin'); // 'twin' | 'exam_companion'
-  const [showStoryboard, setShowStoryboard] = useState(false);
-  const [xrayLens, setXrayLens] = useState(true);
-  const [editingBlockId, setEditingBlockId] = useState(null);
-  const [draftText, setDraftText] = useState('');
-  const [actionToast, setActionToast] = useState('');
-  const [mapLayer1, setMapLayer1] = useState('Bhopal, Indore, Jabalpur, Gwalior');
-  const [mapLayer2, setMapLayer2] = useState('Scheduled V PESA Districts (20)');
-  const [attemptVersion, setAttemptVersion] = useState('v2_vs_v1');
+  const [viewFile, setViewFile] = useState('twin');
 
-  const openFlags = { showStoryboard, editingBlockId: !!editingBlockId };
-  useEscapeKey(openFlags, () => {
-    if (editingBlockId) setEditingBlockId(null);
-    if (showStoryboard) setShowStoryboard(false);
-  });
+  const chapters = Array.isArray(state.data?.chapters) ? state.data.chapters : [];
+  const filteredChapters = useMemo(
+    () =>
+      chapters.filter((ch) => {
+        const matchesText = String(ch.name || '').toLowerCase().includes(filterText.toLowerCase());
+        const matchesStatus =
+          statusFilter === 'all' ||
+          (statusFilter === 'stale' && ch.freshness_badge !== 'FRESH') ||
+          (statusFilter === 'fresh' && ch.freshness_badge === 'FRESH') ||
+          (statusFilter === 'companion' && ch.has_exam_companion);
+        return matchesText && matchesStatus;
+      }),
+    [chapters, filterText, statusFilter]
+  );
 
-  const provenanceStagger = useStaggeredItems(PROVENANCE_ASSETS.length);
-
-  const filteredChapters = useMemo(() => {
-    return chapters.filter((ch) => {
-      const matchesText = ch.title.toLowerCase().includes(filterText.toLowerCase());
-      const matchesStatus = statusFilter === 'all' || ch.status === statusFilter;
-      return matchesText && matchesStatus;
-    });
-  }, [chapters, filterText, statusFilter]);
-
-  const activeChapter =
-    filteredChapters[selectedIndex] || filteredChapters[0] || chapters[0];
-
-  const chapterStagger = useStaggeredItems(filteredChapters.length);
-  const blockStagger = useStaggeredItems(activeChapter?.twinBlocks?.length || 0);
-
-  function triggerInlineAction(actionType) {
-    if (!activeChapter) return;
-    if (actionType === 'approve') {
-      setChapters((prev) =>
-        prev.map((c) =>
-          c.id === activeChapter.id ? { ...c, status: 'approved', flags: 0 } : c
-        )
-      );
-      setActionToast(`Approved ${activeChapter.id}`);
-    } else if (actionType === 'edit_lock') {
-      const firstBlock = activeChapter.twinBlocks[0];
-      if (firstBlock) {
-        setEditingBlockId(firstBlock.id);
-        setDraftText(firstBlock.text);
-      }
-      setActionToast(`Inline Edit + Lock opened for ${activeChapter.id}`);
-    } else if (actionType === 'switch_style') {
-      setChapters((prev) =>
-        prev.map((c) =>
-          c.id === activeChapter.id
-            ? {
-                ...c,
-                style:
-                  c.style === 'Editorial Serif'
-                    ? 'Documentary Compact'
-                    : 'Editorial Serif',
-              }
-            : c
-        )
-      );
-      setActionToast(`Switched style for ${activeChapter.id}`);
-    } else if (actionType === 'return_4d') {
-      setChapters((prev) =>
-        prev.map((c) =>
-          c.id === activeChapter.id ? { ...c, status: 'flagged' } : c
-        )
-      );
-      setActionToast(`Returned ${activeChapter.id} to Step 4D Layout Compose (Local Worker)`);
-    }
-  }
-
-  function saveInlineEditAndLock(blockId) {
-    setChapters((prev) =>
-      prev.map((c) => {
-        if (c.id !== activeChapter.id) return c;
-        return {
-          ...c,
-          locked: true,
-          twinBlocks: c.twinBlocks.map((b) =>
-            b.id === blockId ? { ...b, text: draftText, locked: true, grounded: true } : b
-          ),
-        };
-      })
-    );
-    setEditingBlockId(null);
-    setActionToast(`Saved & set human_locked on ${blockId}`);
-  }
+  const activeChapter = filteredChapters[selectedIndex] || filteredChapters[0] || null;
+  const activeName =
+    viewFile === 'exam_companion' && activeChapter?.exam_companion_name
+      ? activeChapter.exam_companion_name
+      : activeChapter?.name;
+  const chapterFile = useLiveJson(
+    apiBase,
+    subject && activeName
+      ? `/api/step3/chapter?name=${encodeURIComponent(activeName)}&subject=${encodeURIComponent(subject)}`
+      : null
+  );
 
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-      {/* Left Filterable Chapter Rail */}
       <aside className="card panel-animate xl:col-span-3">
         <div className="mb-2 flex items-center justify-between">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
@@ -1221,7 +852,7 @@ export function WorkspaceEditorialVisual({
         />
 
         <div className="mb-3 flex flex-wrap gap-1">
-          {['all', 'needs_review', 'approved', 'flagged'].map((st) => (
+          {['all', 'stale', 'fresh', 'companion'].map((st) => (
             <button
               key={st}
               type="button"
@@ -1233,36 +864,35 @@ export function WorkspaceEditorialVisual({
           ))}
         </div>
 
-        <ul className="space-y-1.5 stagger-in">
+        {state.loading && <LoadingRow label="Loading chapters..." />}
+        {state.error && <ErrorBanner message={state.error} onRetry={state.reload} />}
+        {!state.loading && !state.error && filteredChapters.length === 0 && (
+          <EmptyState title="No chapters" detail="The backend has no rendered chapters for this subject." />
+        )}
+
+        <ul className="max-h-[32rem] space-y-1.5 overflow-y-auto">
           {filteredChapters.map((ch, idx) => {
-            const isActive = ch.id === activeChapter?.id;
-            const stagger = chapterStagger[idx];
+            const isActive = activeChapter && ch.chapter_id === activeChapter.chapter_id;
             return (
-              <li key={ch.id} style={stagger?.style} className="stagger-item">
+              <li key={ch.chapter_id}>
                 <button
                   type="button"
                   onClick={() => onSelectIndex && onSelectIndex(idx)}
-                  className={`w-full text-left rounded-lg border px-2.5 py-2 text-xs transition-all duration-200 ${
+                  className={`w-full rounded-lg border px-2.5 py-2 text-left text-xs transition-all duration-200 ${
                     isActive
                       ? 'border-[var(--primary)] bg-[var(--muted-bg)] font-semibold shadow-sm'
                       : 'border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--muted-bg)]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="truncate text-[var(--text)]">{ch.title}</span>
-                    {ch.locked && (
-                      <span className="badge badge-ok text-[9px]">
-                        LOCK
-                      </span>
-                    )}
+                    <span className="truncate text-[var(--text)]">{ch.name}</span>
+                    {ch.has_exam_companion && <span className="badge text-[9px]">EXAM</span>}
                   </div>
                   <div className="mt-1 flex items-center justify-between text-[10px] text-[var(--muted-foreground)]">
-                    <span>{ch.status}</span>
-                    {ch.flags > 0 && (
-                      <span className="font-semibold text-[var(--warn)]">
-                        {ch.flags} P11/Grounding
-                      </span>
-                    )}
+                    <span>{formatBytes(ch.bytes)}</span>
+                    <span className={ch.freshness_badge === 'FRESH' ? 'text-[var(--success)]' : 'text-[var(--warn)]'}>
+                      {ch.freshness_badge || 'UNKNOWN'}
+                    </span>
                   </div>
                 </button>
               </li>
@@ -1271,297 +901,68 @@ export function WorkspaceEditorialVisual({
         </ul>
       </aside>
 
-      {/* Center Editorial Desk Canvas */}
-      <main className="space-y-3 card panel-animate xl:col-span-5">
+      <main className="space-y-3 card panel-animate xl:col-span-9">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
           <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-0.5 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setViewFile('twin')}
               className={`rounded-md px-2.5 py-1 transition-colors duration-200 ${
-                viewFile === 'twin'
-                  ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                  : 'text-[var(--muted-foreground)]'
+                viewFile === 'twin' ? 'bg-[var(--primary)] text-[var(--on-primary)]' : 'text-[var(--muted-foreground)]'
               }`}
             >
-              .twin.html
+              chapter.html
             </button>
             <button
               type="button"
               onClick={() => setViewFile('exam_companion')}
-              className={`rounded-md px-2.5 py-1 transition-colors duration-200 ${
-                viewFile === 'exam_companion'
-                  ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                  : 'text-[var(--muted-foreground)]'
+              disabled={!activeChapter?.has_exam_companion}
+              className={`rounded-md px-2.5 py-1 transition-colors duration-200 disabled:opacity-40 ${
+                viewFile === 'exam_companion' ? 'bg-[var(--primary)] text-[var(--on-primary)]' : 'text-[var(--muted-foreground)]'
               }`}
             >
               .exam_companion.html
             </button>
           </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setShowStoryboard((v) => !v)}
-              className={`btn text-[11px] transition-colors duration-200 ${showStoryboard ? 'btn-primary' : ''}`}
+          <div className="flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+            {lastTriageAction && <span className="font-mono">{lastTriageAction}</span>}
+            <a
+              className="btn text-[11px]"
+              href={`#/legacy/step3${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`}
             >
-              Documentary Storyboard Filmstrip
-            </button>
-            <button
-              type="button"
-              onClick={() => setXrayLens((v) => !v)}
-              className={`btn text-[11px] transition-colors duration-200 ${xrayLens ? 'btn-warn' : ''}`}
-            >
-              X-Ray Grounding Lens {xrayLens ? 'ON' : 'OFF'}
-            </button>
+              Open Legacy Step 3
+            </a>
           </div>
         </div>
 
-        {showStoryboard && (
-          <div className="card-2 panel-animate">
-            <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-              Documentary Storyboard Filmstrip ({activeChapter?.id})
+        {activeChapter ? (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-bold text-[var(--text)]">{activeName}</span>
+              <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
+                updated {activeChapter.updated_at} | {activeChapter.freshness_badge}
+              </span>
             </div>
-            <div className="grid grid-cols-3 gap-2 text-[11px] stagger-in">
-              <div className="card-2 stagger-item">
-                <div className="font-mono text-[10px] text-[var(--muted-foreground)]">Frame 01</div>
-                <div className="font-semibold text-[var(--text)]">Opening Archival Plate</div>
-              </div>
-              <div className="card-2 stagger-item" style={{ animationDelay: '60ms' }}>
-                <div className="font-mono text-[10px] text-[var(--muted-foreground)]">Frame 02</div>
-                <div className="font-semibold text-[var(--text)]">Article Flow DATA SVG</div>
-              </div>
-              <div className="card-2 stagger-item" style={{ animationDelay: '120ms' }}>
-                <div className="font-mono text-[10px] text-[var(--muted-foreground)]">Frame 03</div>
-                <div className="font-semibold text-[var(--text)]">2-Layer Regional Map</div>
-              </div>
-            </div>
-          </div>
+            {chapterFile.loading && <LoadingRow label="Loading chapter HTML..." />}
+            {chapterFile.error && <ErrorBanner message={chapterFile.error} onRetry={chapterFile.reload} />}
+            {chapterFile.data?.html && (
+              <iframe
+                title={activeName}
+                srcDoc={chapterFile.data.html}
+                sandbox=""
+                className="w-full rounded-lg border border-[var(--border)] bg-white"
+                style={{ minHeight: 520 }}
+              />
+            )}
+            <p className="text-[11px] text-[var(--muted-foreground)]">
+              Chapter edit, lock and return actions stay in the legacy Step 3 view until the v2
+              chapter endpoints are mounted on this server.
+            </p>
+          </>
+        ) : (
+          <EmptyState title="No chapter selected" detail="Pick a chapter from the rail." />
         )}
-
-        <div className="card-2">
-          <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="font-bold text-[var(--text)]">{activeChapter?.title}</span>
-            <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
-              Style: {activeChapter?.style}
-            </span>
-          </div>
-
-          {viewFile === 'twin' ? (
-            <div className="space-y-3 text-sm leading-relaxed text-[var(--text)] stagger-in">
-              {activeChapter?.twinBlocks.map((block, bIdx) => {
-                const isUngroundedHighlight = xrayLens && !block.grounded;
-                const isEditing = editingBlockId === block.id;
-                const stagger = blockStagger[bIdx];
-                return (
-                  <div
-                    key={block.id}
-                    className={`rounded-lg p-2.5 transition-all duration-200 ${
-                      isUngroundedHighlight
-                        ? 'border border-[var(--accent)] bg-[var(--accent)]/10'
-                        : 'bg-[var(--surface)]/80'
-                    }`}
-                    style={stagger?.style}
-                  >
-                    <div className="mb-1 flex items-center justify-between text-[10px]">
-                      <span className="font-mono text-[var(--muted-foreground)]">{block.id}</span>
-                      <div className="flex items-center gap-1.5">
-                        {isUngroundedHighlight && (
-                          <span className="badge badge-danger text-[9px]">
-                            UNGROUNDED CLAIM
-                          </span>
-                        )}
-                        {block.locked && (
-                          <span
-                            title="human_locked"
-                            className="badge badge-ok"
-                          >
-                            [LOCK] human_locked
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {isEditing ? (
-                      <div className="space-y-2 panel-animate">
-                        <textarea
-                          rows={3}
-                          value={draftText}
-                          onChange={(e) => setDraftText(e.target.value)}
-                          className="field"
-                          autoFocus
-                        />
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            onClick={() => saveInlineEditAndLock(block.id)}
-                            className="btn btn-success text-xs"
-                          >
-                            Save &amp; Lock
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setEditingBlockId(null)}
-                            className="btn text-xs"
-                          >
-                            Cancel
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="text-xs leading-relaxed text-[var(--text)]">
-                        {block.text}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="card-2 text-xs leading-relaxed text-[var(--text)] panel-animate">
-              <div className="mb-1 font-mono text-[10px] font-bold uppercase" style={{ color: 'var(--secondary)' }}>
-                Exam Companion Sidecar (.exam_companion.html)
-              </div>
-              <p>{activeChapter?.examCompanion}</p>
-            </div>
-          )}
-        </div>
-
-        {/* 4 Inline Actions Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => triggerInlineAction('approve')}
-              className="btn btn-success text-xs"
-            >
-              Approve [A]
-            </button>
-            <button
-              type="button"
-              onClick={() => triggerInlineAction('edit_lock')}
-              className="btn btn-primary text-xs"
-            >
-              Inline Edit + Lock [E]
-            </button>
-            <button
-              type="button"
-              onClick={() => triggerInlineAction('switch_style')}
-              className="btn text-xs"
-            >
-              Switch Style
-            </button>
-            <button
-              type="button"
-              onClick={() => triggerInlineAction('return_4d')}
-              className="btn btn-danger text-xs"
-            >
-              Return to 4D [R]
-            </button>
-          </div>
-          {(actionToast || lastTriageAction) && (
-            <span className="font-mono text-[11px] text-[var(--muted-foreground)] panel-animate">
-              {actionToast || lastTriageAction}
-            </span>
-          )}
-        </div>
       </main>
-
-      {/* Right Inspector */}
-      <aside className="space-y-3 card panel-animate xl:col-span-4">
-        <div>
-          <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-            Step 4B Provenance Pills
-          </h3>
-          <ul className="space-y-1.5 stagger-in">
-            {PROVENANCE_ASSETS.map((asset, index) => {
-              const stagger = provenanceStagger[index];
-              return (
-                <li
-                  key={asset.id}
-                  className="flex flex-wrap items-center justify-between gap-1.5 card-2 text-xs stagger-item"
-                  style={stagger?.style}
-                >
-                  <span className="text-[var(--text)]">{asset.label}</span>
-                  <span className={`badge ${asset.tone}`}>
-                    {asset.pill}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        <div className="border-t border-[var(--border)] pt-3">
-          <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-            2-Layer Map Label Editor (Step 4C)
-          </h3>
-          <div className="space-y-2 text-xs">
-            <div>
-              <label className="mb-0.5 block font-mono text-[10px] text-[var(--muted-foreground)]">
-                Layer 1 - Base Geographic Labels
-              </label>
-              <input
-                type="text"
-                value={mapLayer1}
-                onChange={(e) => setMapLayer1(e.target.value)}
-                className="field text-xs"
-              />
-            </div>
-            <div>
-              <label className="mb-0.5 block font-mono text-[10px] text-[var(--muted-foreground)]">
-                Layer 2 - Thematic / Exam Callout Labels
-              </label>
-              <input
-                type="text"
-                value={mapLayer2}
-                onChange={(e) => setMapLayer2(e.target.value)}
-                className="field text-xs"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-[var(--border)] pt-3">
-          <div className="mb-1.5 flex items-center justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-              Attempt Diff Viewer
-            </h3>
-            <select
-              value={attemptVersion}
-              onChange={(e) => setAttemptVersion(e.target.value)}
-              className="field font-mono text-[10px]"
-            >
-              <option value="v2_vs_v1">Attempt v2 (Aniket) vs v1 (Kilo)</option>
-              <option value="v3_vs_v2">Attempt v3 (Qoder) vs v2 (Aniket)</option>
-            </select>
-          </div>
-          <div className="space-y-1 card-2 font-mono text-[11px] panel-animate">
-            <div style={{ color: 'var(--danger)' }}>- Discretionary powers grew broadly in recent years.</div>
-            <div style={{ color: 'var(--success)' }}>
-              + Discretionary powers under Article 163 cite Nabam Rebia (2016).
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-[var(--border)] pt-3">
-          <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-            ai_judge &amp; P11 Compliance Flags
-          </h3>
-          <div className="grid grid-cols-2 gap-2 text-xs stagger-in">
-            <div className="card-2 stagger-item" style={{ borderColor: 'var(--success)' }}>
-              <div className="font-mono text-[10px] text-[var(--success)]">ai_judge</div>
-              <div className="text-sm font-bold text-[var(--success)]">9.1 / 10</div>
-            </div>
-            <div className="card-2 stagger-item" style={{ animationDelay: '60ms', borderColor: 'var(--accent)' }}>
-              <div className="font-mono text-[10px] text-[var(--warn)]">P11 Flags</div>
-              <div className="text-sm font-bold text-[var(--warn)]">
-                {activeChapter?.flags || 0} Open
-              </div>
-            </div>
-          </div>
-        </div>
-      </aside>
     </div>
   );
 }
@@ -1569,257 +970,245 @@ export function WorkspaceEditorialVisual({
 /* ============================================================================
  * 6. WorkspaceRelease (Step 5)
  * ============================================================================ */
-const PREFLIGHT_CHECKS = [
-  { id: 'pf_1', name: 'Bleed & Trim Box (3mm CMYK Print)', status: 'PASS', detail: '300 DPI verified' },
-  { id: 'pf_2', name: 'Embedded Fonts & Subsets', status: 'PASS', detail: '100% embedded' },
-  { id: 'pf_3', name: 'Broken Cross-References / Anchors', status: 'PASS', detail: '0 broken links' },
-  { id: 'pf_4', name: 'Grounding & P11 Provenance Disclosure', status: 'PASS', detail: 'All AI visuals labeled' },
-];
-
-const MANIFEST_ITEMS = [
-  { file: 'mppsc-polity-2026-digital.pdf', size: '14.2 MB', sha256: '8f4a9c2e1b7d03a5f6c8e9d2b1a4f7c3e6d9a2b5' },
-  { file: 'mppsc-polity-2026-print-cmyk.pdf', size: '38.6 MB', sha256: '3c7e1a9d4f2b80c6a5e1d9f3b7c2a4e8d1f6b3a9' },
-  { file: 'story_seed_export.json', size: '184 KB', sha256: 'd2b4f8a1c6e930b7d5a2c4f8e1b6a9d3c7e2f4b8' },
-];
-
-export function WorkspaceRelease({
-  bookSlug = 'mppsc-polity-2026',
-  apiBase = '',
-}) {
-  const [proofMode, setProofMode] = useState('split'); // 'split' | 'digital' | 'print'
+export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
+  const subject = bookSlug;
+  const q = subject ? `?subject=${encodeURIComponent(subject)}` : '';
+  const state = useLiveJson(apiBase, subject ? `/api/step5/state${q}` : null);
+  const signoff = useLiveJson(apiBase, subject ? `/api/step5/signoff-manifest${q}` : null);
+  const book = useLiveJson(apiBase, subject ? `/api/step4/book${q}` : null);
   const [signerName, setSignerName] = useState('');
   const [checksConfirmed, setChecksConfirmed] = useState(false);
-  const [signedOff, setSignedOff] = useState(false);
-  const [version, setVersion] = useState('v1.0');
-  const [errataNote, setErrataNote] = useState('');
-  const [errataLog, setErrataLog] = useState([
-    { id: 'err_1', version: 'v1.0', note: 'Initial release candidate assembled by Local Worker & Qoder.' },
-  ]);
-  const [seedExportState, setSeedExportState] = useState('idle');
-  const [seedJsonPreview, setSeedJsonPreview] = useState(null);
+  const [signState, setSignState] = useState({ busy: false, error: null, result: null });
+  const [errata, setErrata] = useState({ chapter_id: '', block_id: '', new_content: '', reason: '', busy: false, error: null, result: null });
+  const [seedExport, setSeedExport] = useState({ busy: false, error: null, json: null });
 
-  const openFlags = { seedJsonPreview: !!seedJsonPreview };
-  useEscapeKey(openFlags, () => setSeedJsonPreview(null));
+  const verdict = state.data?.verdict || null;
+  const reasons = Array.isArray(state.data?.reasons) ? state.data.reasons : [];
+  const checkers = state.data?.checkers || null;
+  const artifacts = Array.isArray(state.data?.manifest?.artifacts) ? state.data.manifest.artifacts : [];
+  const badArtifacts = artifacts.filter((a) => !a.ok);
+  const chapterSignoffs = Object.values(signoff.data?.manifest?.chapters || {});
+  const summary = signoff.data?.manifest?.summary || null;
 
-  const preflightStagger = useStaggeredItems(PREFLIGHT_CHECKS.length);
-  const manifestStagger = useStaggeredItems(MANIFEST_ITEMS.length);
-  const errataStagger = useStaggeredItems(errataLog.length);
-
-  function applyErrataPatch(e) {
-    e.preventDefault();
-    if (!errataNote.trim()) return;
-    const nextVersion = version === 'v1.0' ? 'v1.1' : 'v1.2';
-    setVersion(nextVersion);
-    setErrataLog((prev) => [
-      { id: `err_${Date.now()}`, version: nextVersion, note: errataNote.trim() },
-      ...prev,
-    ]);
-    setErrataNote('');
+  async function signRelease() {
+    if (!subject || !signerName.trim()) return;
+    setSignState({ busy: true, error: null, result: null });
+    try {
+      const res = await postJson(apiBase, '/api/step5/sign-off', {
+        subject,
+        signed_by: signerName.trim(),
+      });
+      setSignState({ busy: false, error: null, result: res });
+      state.reload();
+    } catch (err) {
+      setSignState({ busy: false, error: `Sign-off failed: ${err.message}`, result: null });
+    }
   }
 
-  async function handleExportStorySeed() {
-    setSeedExportState('loading');
-    const url = `${apiBase}/api/v2/books/${encodeURIComponent(bookSlug)}/export-story-seed`;
+  async function signChapter(ch) {
+    if (!subject || !signerName.trim() || !ch.chapter_sha256) return;
+    setSignState({ busy: true, error: null, result: null });
     try {
-      const res = await fetch(url, { method: 'GET' });
+      const res = await postJson(apiBase, '/api/step5/sign-off', {
+        subject,
+        chapter_id: ch.chapter_id,
+        chapter_sha256: ch.chapter_sha256,
+        status: 'SIGNED',
+        signed_by: signerName.trim(),
+      });
+      setSignState({ busy: false, error: null, result: res });
+      signoff.reload();
+    } catch (err) {
+      setSignState({ busy: false, error: `Chapter sign-off failed: ${err.message}`, result: null });
+    }
+  }
+
+  async function applyErrata(e) {
+    e.preventDefault();
+    if (!subject) return;
+    setErrata((prev) => ({ ...prev, busy: true, error: null, result: null }));
+    try {
+      const res = await postJson(apiBase, `/api/v2/books/${encodeURIComponent(subject)}/errata`, {
+        chapter_id: errata.chapter_id.trim(),
+        block_id: errata.block_id.trim(),
+        new_content: errata.new_content,
+        reason: errata.reason.trim(),
+      });
+      setErrata((prev) => ({ ...prev, busy: false, error: null, result: res }));
+      book.reload();
+      state.reload();
+    } catch (err) {
+      setErrata((prev) => ({ ...prev, busy: false, error: `Errata patch failed: ${err.message}`, result: null }));
+    }
+  }
+
+  async function exportStorySeed() {
+    if (!subject) return;
+    setSeedExport({ busy: true, error: null, json: null });
+    try {
+      const res = await fetch(`${apiBase}/api/v2/books/${encodeURIComponent(subject)}/export-story-seed`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      setSeedJsonPreview(JSON.stringify(data, null, 2));
-      setSeedExportState('done');
-    } catch (_err) {
-      const fallback = {
-        book_slug: bookSlug,
-        version,
-        exported_from: url,
-        agents_credited: ['Kilo', 'Aniket', 'Qoder', 'Researcher 2', 'Local Worker'],
-        story_seed_ready: true,
-      };
-      setSeedJsonPreview(JSON.stringify(fallback, null, 2));
-      setSeedExportState('fallback');
+      setSeedExport({ busy: false, error: null, json: JSON.stringify(data, null, 2) });
+    } catch (err) {
+      setSeedExport({ busy: false, error: `Story seed export failed: ${err.message}`, json: null });
     }
   }
 
   return (
     <div className="space-y-4">
-      {/* Live Split-Proof View */}
       <section className="card panel-animate">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[var(--text)]">
-              Step 5 Live Split-Proof View (Digital vs Print PDF)
-            </h3>
+            <h3 className="text-sm font-bold text-[var(--text)]">Step 5 Release Gate</h3>
             <p className="text-xs text-[var(--muted-foreground)]">
-              Compare RGB Digital PDF and CMYK Print PDF side-by-side before final sign-off.
+              Verdict and reasons come from the backend gate. Manual Owner sign-off is required and
+              is never auto-signed.
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-0.5 text-xs font-semibold">
-              {['split', 'digital', 'print'].map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setProofMode(m)}
-                  className={`rounded-md px-2.5 py-1 capitalize transition-colors duration-200 ${
-                    proofMode === m
-                      ? 'bg-[var(--primary)] text-[var(--on-primary)]'
-                      : 'text-[var(--muted-foreground)]'
-                  }`}
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
+            <span
+              className={
+                verdict === 'ACCEPTED'
+                  ? 'badge badge-ok'
+                  : verdict === 'REJECTED'
+                  ? 'badge badge-danger'
+                  : 'badge badge-warn'
+              }
+            >
+              {verdict || 'loading'}
+            </span>
             <button
               type="button"
-              onClick={handleExportStorySeed}
-              disabled={seedExportState === 'loading'}
+              onClick={exportStorySeed}
+              disabled={seedExport.busy}
               className="btn"
               style={{ backgroundColor: 'var(--secondary)', borderColor: 'var(--secondary)' }}
             >
-              {seedExportState === 'loading'
-                ? 'Exporting...'
-                : 'Export Story Seed JSON'}
+              {seedExport.busy ? 'Exporting...' : 'Export Story Seed JSON'}
             </button>
           </div>
         </div>
 
-        <div
-          className={`grid grid-cols-1 gap-3 transition-all duration-300 ${
-            proofMode === 'split' ? 'md:grid-cols-2' : ''
-          }`}
-        >
-          {(proofMode === 'split' || proofMode === 'digital') && (
-            <div className="card panel-animate">
-              <div className="mb-2 flex items-center justify-between text-xs">
-                <span className="font-bold text-[var(--text)]">
-                  Digital PDF Preview (RGB / Interactive TOC)
-                </span>
-                <span className="font-mono text-[10px] text-[var(--success)]">
-                  14.2 MB | Tagged
-                </span>
-              </div>
-              <div className="card-2 text-xs leading-relaxed text-[var(--text)]">
-                <div className="font-mono text-base font-bold">
-                  Chapter 6: State Executive &amp; Legislature
-                </div>
-                <p className="mt-2 text-[var(--muted-foreground)]">
-                  Hyperlinked Bare Act footnotes active. Warm paper digital screen palette verified for tablet and e-reader contrast.
-                </p>
-              </div>
-            </div>
-          )}
+        {state.loading && <LoadingRow label="Loading Step 5 state..." />}
+        {state.error && <ErrorBanner message={state.error} onRetry={state.reload} />}
+        {reasons.length > 0 && (
+          <ul className="mb-2 space-y-1 text-xs" style={{ color: 'var(--danger)' }}>
+            {reasons.map((r, i) => (
+              <li key={i}>{r}</li>
+            ))}
+          </ul>
+        )}
+        {checkers && (
+          <p className="text-xs text-[var(--muted-foreground)]">
+            Checkers: {checkers.ok ? 'all ok' : `failed ${Array.isArray(checkers.failed) ? checkers.failed.join(', ') : 'unknown'}`}{' '}
+            ({checkers.count} total)
+          </p>
+        )}
+        {artifacts.length > 0 && (
+          <p className="text-xs text-[var(--muted-foreground)]">
+            Manifest artifacts: {artifacts.length - badArtifacts.length}/{artifacts.length} verified.
+          </p>
+        )}
 
-          {(proofMode === 'split' || proofMode === 'print') && (
-            <div className="card panel-animate" style={{ animationDelay: '60ms' }}>
-              <div className="mb-2 flex items-center justify-between text-xs">
-                <span className="font-bold text-[var(--text)]">
-                  Print PDF Preview (CMYK / 3mm Bleed + Crop Marks)
-                </span>
-                <span className="font-mono text-[10px] text-[var(--warn)]">
-                  38.6 MB | 300 DPI
-                </span>
-              </div>
-              <div className="card-2 border-2 border-dashed border-[var(--border)] text-xs leading-relaxed text-[var(--text)]">
-                <div className="font-mono text-base font-bold">
-                  Chapter 6: State Executive &amp; Legislature
-                </div>
-                <p className="mt-2 text-[var(--muted-foreground)]">
-                  Gutter margin 18mm, outer trim 12mm. Monochrome-safe DATA SVG stroke weights validated for offset press.
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {seedJsonPreview && (
-          <div className="mt-3 card panel-animate" style={{ backgroundColor: 'var(--text)', borderColor: 'var(--border)' }}>
-            <div className="mb-1 flex items-center justify-between text-[11px] text-[var(--on-primary)]">
-              <span className="font-mono">
-                GET /api/v2/books/{bookSlug}/export-story-seed ({seedExportState})
-              </span>
-              <button
-                type="button"
-                onClick={() => setSeedJsonPreview(null)}
-                className="text-[var(--accent-2)] hover:underline"
-              >
-                Close
-              </button>
-            </div>
+        {seedExport.error && <div className="mt-2"><ErrorBanner message={seedExport.error} /></div>}
+        {seedExport.json && (
+          <div className="mt-3 rounded-lg p-2" style={{ backgroundColor: 'var(--text)' }}>
             <pre className="max-h-40 overflow-auto font-mono text-[11px] text-[var(--on-primary)]">
-              {seedJsonPreview}
+              {seedExport.json}
             </pre>
           </div>
         )}
       </section>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {/* 5B-Preflight Scorecard + SHA-256 Manifest */}
         <div className="space-y-4 lg:col-span-2">
           <div className="card panel-animate">
-            <h3 className="mb-2 text-sm font-bold text-[var(--text)]">
-              5B-Preflight Scorecard
-            </h3>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 stagger-in">
-              {PREFLIGHT_CHECKS.map((chk, index) => {
-                const stagger = preflightStagger[index];
-                return (
-                  <div
-                    key={chk.id}
-                    className="flex items-center justify-between card-2 text-xs stagger-item"
-                    style={{ borderColor: 'var(--success)', ...stagger?.style }}
-                  >
-                    <div>
-                      <div className="font-semibold text-[var(--text)]">{chk.name}</div>
-                      <div className="text-[11px] text-[var(--muted-foreground)]">{chk.detail}</div>
-                    </div>
-                    <span className="badge badge-ok">
-                      {chk.status}
-                    </span>
+            <h3 className="mb-2 text-sm font-bold text-[var(--text)]">Rendered Artifacts</h3>
+            {book.loading && <LoadingRow label="Loading Step 4 artifacts..." />}
+            {book.error && <ErrorBanner message={book.error} onRetry={book.reload} />}
+            {book.data && (
+              <dl className="grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
+                <div>
+                  <dt className="text-[var(--muted-foreground)]">Chapters</dt>
+                  <dd className="font-mono text-[var(--text)]">{book.data.chapter_count}</dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--muted-foreground)]">Book HTML</dt>
+                  <dd className="font-mono text-[var(--text)]">
+                    {book.data.book?.exists ? `${formatBytes(book.data.book.bytes)} | dashes ok: ${String(book.data.book.dashes_ok)}` : 'missing'}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--muted-foreground)]">PDF</dt>
+                  <dd className="font-mono text-[var(--text)]">
+                    {book.data.pdf?.exists ? formatBytes(book.data.pdf.bytes) : 'missing'}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--muted-foreground)]">PDF engine</dt>
+                  <dd className="font-mono text-[var(--text)]">
+                    {book.data.pdf?.engine_available ? 'available' : 'unavailable'}
+                  </dd>
+                </div>
+                {book.data.pdf?.exists && (
+                  <div className="sm:col-span-2">
+                    <a
+                      className="btn text-xs"
+                      href={`${apiBase}/api/step4/pdf${q}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Open PDF
+                    </a>
                   </div>
-                );
-              })}
-            </div>
+                )}
+              </dl>
+            )}
           </div>
 
-          <div className="card panel-animate" style={{ animationDelay: '100ms' }}>
-            <h3 className="mb-2 text-sm font-bold text-[var(--text)]">
-              SHA-256 Release Manifest (Step 5C)
-            </h3>
-            <div className="table-wrapper">
-              <table className="w-full text-left font-mono text-[11px] stagger-in">
-                <thead>
-                  <tr className="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                    <th className="py-1.5 pr-3">File</th>
-                    <th className="py-1.5 pr-3">Size</th>
-                    <th className="py-1.5">SHA-256 Digest</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border)]">
-                  {MANIFEST_ITEMS.map((item, index) => {
-                    const stagger = manifestStagger[index];
-                    return (
-                      <tr key={item.file} style={stagger?.style} className="stagger-item">
-                        <td className="py-1.5 pr-3 font-semibold text-[var(--text)]">
-                          {item.file}
-                        </td>
-                        <td className="py-1.5 pr-3 text-[var(--muted-foreground)]">{item.size}</td>
-                        <td className="py-1.5 text-[var(--muted-foreground)]">{item.sha256}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+          <div className="card panel-animate">
+            <h3 className="mb-2 text-sm font-bold text-[var(--text)]">Chapter Sign-Off Manifest</h3>
+            {signoff.loading && <LoadingRow label="Loading sign-off manifest..." />}
+            {signoff.error && <ErrorBanner message={signoff.error} onRetry={signoff.reload} />}
+            {summary && (
+              <p className="mb-2 text-xs text-[var(--muted-foreground)]">
+                {summary.signed} signed | {summary.pending} pending | {summary.pending_re_signoff} pending re-signoff |{' '}
+                {summary.rejected} rejected | all signed: {String(summary.all_signed)}
+              </p>
+            )}
+            {!signoff.loading && !signoff.error && chapterSignoffs.length === 0 && (
+              <EmptyState title="No chapter sign-offs" detail="The manifest has no chapter entries yet." />
+            )}
+            <ul className="space-y-1.5 text-xs">
+              {chapterSignoffs.map((ch) => (
+                <li key={ch.chapter_id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--border)] px-2.5 py-1.5">
+                  <div className="min-w-0">
+                    <div className="truncate font-mono text-[11px] text-[var(--text)]">{ch.chapter_id}</div>
+                    <div className="text-[10px] text-[var(--muted-foreground)]">
+                      {ch.status} | {ch.signed_by || 'unsigned'} | {String(ch.chapter_sha256 || '').slice(0, 16)}
+                    </div>
+                  </div>
+                  {ch.status !== 'SIGNED' && ch.chapter_sha256 && (
+                    <button
+                      type="button"
+                      disabled={!signerName.trim() || signState.busy}
+                      onClick={() => signChapter(ch)}
+                      className="btn btn-success text-[11px]"
+                    >
+                      Sign
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Manual Owner Sign-Off + P15 Errata Patcher */}
         <div className="space-y-4">
           <div className="card panel-animate" style={{ borderColor: 'var(--primary)', backgroundColor: 'color-mix(in srgb, var(--primary) 5%, var(--surface))' }}>
-            <h3 className="text-sm font-bold text-[var(--text)]">
-              Manual Owner Sign-Off (Step 5D)
-            </h3>
-            <div className="mt-2.5 space-y-2 text-xs stagger-in">
+            <h3 className="text-sm font-bold text-[var(--text)]">Manual Owner Sign-Off (Step 5D)</h3>
+            <div className="mt-2.5 space-y-2 text-xs">
               <input
                 type="text"
                 value={signerName}
@@ -1834,61 +1223,70 @@ export function WorkspaceRelease({
                   onChange={(e) => setChecksConfirmed(e.target.checked)}
                   className="mt-0.5"
                 />
-                <span>
-                  I verify 5B-Preflight, SHA-256 digests, and Step 4B provenance disclosures.
-                </span>
+                <span>I verify the preflight, SHA-256 digests, and provenance disclosures.</span>
               </label>
               <button
                 type="button"
-                disabled={!checksConfirmed || !signerName.trim()}
-                onClick={() => setSignedOff(true)}
+                disabled={!checksConfirmed || !signerName.trim() || signState.busy}
+                onClick={signRelease}
                 className="btn btn-success w-full text-xs"
               >
-                {signedOff
-                  ? `Signed Off by ${signerName} (${version})`
-                  : 'Sign & Lock Release'}
+                {signState.busy ? 'Signing...' : 'Sign & Lock Release'}
               </button>
+              {signState.error && <ErrorBanner message={signState.error} />}
+              {signState.result && (
+                <p className="text-[11px] text-[var(--muted-foreground)]">
+                  Backend verdict after sign-off: {signState.result.verdict || signState.result.status || 'recorded'}
+                </p>
+              )}
             </div>
           </div>
 
-          <form
-            onSubmit={applyErrataPatch}
-            className="card panel-animate"
-          >
-            <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[var(--text)]">
-                P15 Errata Patcher
-              </h3>
-              <span className="badge">
-                {version} &rarr; {version === 'v1.0' ? 'v1.1' : 'v1.2'}
-              </span>
+          <form onSubmit={applyErrata} className="card panel-animate">
+            <h3 className="mb-2 text-sm font-bold text-[var(--text)]">P15 Errata Patcher</h3>
+            <div className="space-y-2">
+              <input
+                type="text"
+                required
+                value={errata.chapter_id}
+                onChange={(e) => setErrata((prev) => ({ ...prev, chapter_id: e.target.value }))}
+                placeholder="chapter_id"
+                className="field font-mono text-xs"
+              />
+              <input
+                type="text"
+                required
+                value={errata.block_id}
+                onChange={(e) => setErrata((prev) => ({ ...prev, block_id: e.target.value }))}
+                placeholder="block_id"
+                className="field font-mono text-xs"
+              />
+              <textarea
+                rows={2}
+                required
+                value={errata.new_content}
+                onChange={(e) => setErrata((prev) => ({ ...prev, new_content: e.target.value }))}
+                placeholder="New block content"
+                className="field text-xs"
+              />
+              <input
+                type="text"
+                required
+                value={errata.reason}
+                onChange={(e) => setErrata((prev) => ({ ...prev, reason: e.target.value }))}
+                placeholder="Reason for the patch"
+                className="field text-xs"
+              />
+              <button type="submit" disabled={errata.busy} className="btn w-full text-xs">
+                {errata.busy ? 'Applying...' : 'Apply Errata Patch'}
+              </button>
+              {errata.error && <ErrorBanner message={errata.error} />}
+              {errata.result && (
+                <pre className="max-h-32 overflow-auto rounded bg-[var(--text)] p-2 font-mono text-[10px] text-[var(--on-primary)]">
+                  {JSON.stringify(errata.result, null, 2)}
+                </pre>
+              )}
             </div>
-            <textarea
-              rows={2}
-              value={errataNote}
-              onChange={(e) => setErrataNote(e.target.value)}
-              placeholder="Describe targeted errata patch (e.g. Ch.06 p.84 Article 163 citation date)..."
-              className="field text-xs"
-            />
-            <button
-              type="submit"
-              className="mt-2 btn w-full text-xs"
-            >
-              Apply P15 Patch &amp; Bump Version
-            </button>
-            <ul className="mt-2.5 space-y-1 text-[11px] text-[var(--muted-foreground)] stagger-in">
-              {errataLog.map((entry, index) => {
-                const stagger = errataStagger[index];
-                return (
-                  <li key={entry.id} className="card-2 text-xs stagger-item" style={stagger?.style}>
-                    <span className="mr-1.5 font-mono font-bold text-[var(--text)]">
-                      {entry.version}
-                    </span>
-                    {entry.note}
-                  </li>
-                );
-              })}
-            </ul>
           </form>
         </div>
       </div>

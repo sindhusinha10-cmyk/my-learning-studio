@@ -1,187 +1,123 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { useLiveJson, postJson } from './library.js';
+import { ErrorBanner, LoadingRow, EmptyState } from './LiveState.jsx';
 
-export const DEFAULT_SUGGESTIONS = [
-  {
-    id: 'sug_01',
-    title: 'Bind 3 orphan claims to ca_04 budget timeline',
-    rationale: 'Researcher 2 matched 3 unlinked Step 2 claims to current-affairs slot ca_04.',
-    step: 'Step 2 Claims',
-    agent: 'Researcher 2',
-    impact: 'High',
-  },
-  {
-    id: 'sug_02',
-    title: 'Replace ungrounded chart in Ch.06 with DATA SVG',
-    rationale: 'Qoder P11 check flagged a raster graphic without verified archival provenance.',
-    step: 'Step 4B Visuals',
-    agent: 'Qoder',
-    impact: 'Medium',
-  },
-  {
-    id: 'sug_03',
-    title: 'Lock Ch.03 prose after Aniket editorial polish',
-    rationale: 'Zero grounding warnings and readability score 8.4/10 on Pilot Calibration baseline.',
-    step: 'Step 3 Editorial',
-    agent: 'Aniket',
-    impact: 'Low',
-  },
-];
-
-const IMPACT_STYLES = {
-  High: 'badge-danger',
-  Medium: 'badge-warn',
-  Low: 'badge-ok',
-};
-
+// Live proactive suggestions for one subject. Rows come straight from
+// GET /api/v2/subjects/{slug}/suggestions; apply/dismiss hit the backend and a
+// failure is shown verbatim, never reported as a local success.
 export default function SuggestionCards({
-  suggestions = DEFAULT_SUGGESTIONS,
+  subject = null,
   apiBase = '',
   onApplied = null,
   onDismissed = null,
 }) {
-  const [items, setItems] = useState(suggestions);
+  const path = subject
+    ? `/api/v2/subjects/${encodeURIComponent(subject)}/suggestions?status=OPEN`
+    : null;
+  const { data, error, loading, reload } = useLiveJson(apiBase, path);
   const [busyId, setBusyId] = useState(null);
-  const [statusMap, setStatusMap] = useState({});
-  const [entranceDone, setEntranceDone] = useState(false);
+  const [actionError, setActionError] = useState(null);
+  const [resolved, setResolved] = useState({});
 
-  // Trigger entrance animation
-  useEffect(() => {
-    if (items.length > 0) {
-      requestAnimationFrame(() => setEntranceDone(true));
-    }
-  }, [items.length]);
-
-  // ESC key to dismiss any busy state
-  useEffect(() => {
-    function handleEscape(e) {
-      if (e.key === 'Escape' && busyId) {
-        setBusyId(null);
-      }
-    }
-    window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, [busyId]);
+  const items = Array.isArray(data?.suggestions) ? data.suggestions : [];
 
   async function handleAction(id, action) {
     setBusyId(id);
-    const endpoint = `${apiBase}/api/v2/suggestions/${encodeURIComponent(id)}/${action}`;
+    setActionError(null);
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ suggestion_id: id, action }),
+      await postJson(apiBase, `/api/v2/suggestions/${encodeURIComponent(id)}/${action}`, {
+        suggestion_id: id,
+        action,
       });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-      setStatusMap((prev) => ({
-        ...prev,
-        [id]: { state: action === 'apply' ? 'applied' : 'dismissed', note: 'Synced with server' },
-      }));
-    } catch (_err) {
-      // Graceful offline/local preview fallback so UI remains responsive
-      setStatusMap((prev) => ({
-        ...prev,
-        [id]: {
-          state: action === 'apply' ? 'applied' : 'dismissed',
-          note: 'Queued locally (offline fallback)',
-        },
-      }));
+      setResolved((prev) => ({ ...prev, [id]: action === 'apply' ? 'applied' : 'dismissed' }));
+      if (action === 'apply' && onApplied) onApplied(id);
+      if (action === 'dismiss' && onDismissed) onDismissed(id);
+      reload();
+    } catch (err) {
+      setActionError(`${action} failed for ${id}: ${err.message}`);
     } finally {
       setBusyId(null);
-      if (action === 'apply' && onApplied) {
-        onApplied(id);
-      }
-      if (action === 'dismiss') {
-        if (onDismissed) onDismissed(id);
-        setItems((prev) => prev.filter((item) => item.id !== id));
-      }
     }
-  }
-
-  if (!items.length) {
-    return (
-      <div className="card panel-animate">
-        <div className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--muted-bg)] px-4 py-3 text-xs text-[var(--muted-foreground)]">
-          No pending proactive suggestions. Kilo, Aniket, Qoder, Researcher 2, and local workers are standing by.
-        </div>
-      </div>
-    );
   }
 
   return (
     <section aria-label="Proactive Suggestions" className="space-y-2">
       <div className="flex items-center justify-between">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-          Proactive 1-Click Suggestions ({items.length})
+          Proactive Suggestions ({items.length})
         </h3>
         <span className="text-[11px] text-[var(--muted-foreground)]">
-          POST /api/v2/suggestions/&#123;id&#125;/apply &amp; /dismiss
+          GET /api/v2/subjects/&#123;slug&#125;/suggestions
         </span>
       </div>
 
-      <div className={`card-grid stagger-in ${entranceDone ? '' : 'opacity-0'}`}>
-        {items.map((item, idx) => {
-          const st = statusMap[item.id];
-          const isBusy = busyId === item.id;
-          const isApplied = st?.state === 'applied';
+      {loading && <LoadingRow label="Loading suggestions..." />}
+      {error && <ErrorBanner message={error} onRetry={reload} />}
+      {actionError && <ErrorBanner message={actionError} />}
+      {!loading && !error && items.length === 0 && (
+        <EmptyState
+          title="No open suggestions"
+          detail="The backend has no OPEN suggestions for this subject right now."
+        />
+      )}
 
-          return (
-            <article
-              key={item.id}
-              className="card flex flex-col justify-between panel-animate hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
-              style={{ animationDelay: `${idx * 80}ms` }}
-            >
-              <div>
-                <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <span className="badge">
-                    {item.step}
-                  </span>
-                  <span className="badge">
-                    {item.agent}
-                  </span>
-                </div>
-                <h4 className="text-sm font-semibold leading-snug text-[var(--text)]">
-                  {item.title}
-                </h4>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--muted-foreground)]">
-                  {item.rationale}
-                </p>
-              </div>
-
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
-                {isApplied ? (
-                  <span className="text-xs font-semibold text-[var(--success)] panel-animate">
-                    Applied ({st.note})
-                  </span>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={isBusy}
-                      onClick={() => handleAction(item.id, 'apply')}
-                      className="btn btn-primary text-xs disabled:opacity-50"
-                    >
-                      {isBusy ? 'Working...' : 'Apply'}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isBusy}
-                      onClick={() => handleAction(item.id, 'dismiss')}
-                      className="btn text-xs disabled:opacity-50"
-                    >
-                      Dismiss
-                    </button>
+      {items.length > 0 && (
+        <div className="card-grid stagger-in">
+          {items.map((item, idx) => {
+            const isBusy = busyId === item.id;
+            const outcome = resolved[item.id];
+            const payload =
+              typeof item.payload === 'string' ? item.payload : JSON.stringify(item.payload || {});
+            return (
+              <article
+                key={item.id}
+                className="card flex flex-col justify-between panel-animate hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+                style={{ animationDelay: `${idx * 80}ms` }}
+              >
+                <div>
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="badge">{item.step || 'step'}</span>
+                    <span className="badge">{item.category || 'general'}</span>
                   </div>
-                )}
-                <span className={`badge text-[10px] font-medium uppercase tracking-wide ${IMPACT_STYLES[item.impact] || 'badge'}`}>
-                  {item.impact}
-                </span>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+                  <p className="break-words font-mono text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                    {payload.length > 220 ? `${payload.slice(0, 220)}...` : payload}
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] text-[var(--muted-foreground)]">
+                    {item.id} | {item.status} | {item.created_at}
+                  </p>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
+                  {outcome ? (
+                    <span className="text-xs font-semibold text-[var(--success)]">
+                      {outcome === 'applied' ? 'Applied' : 'Dismissed'} (server confirmed)
+                    </span>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleAction(item.id, 'apply')}
+                        className="btn btn-primary text-xs disabled:opacity-50"
+                      >
+                        {isBusy ? 'Working...' : 'Apply'}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        onClick={() => handleAction(item.id, 'dismiss')}
+                        className="btn text-xs disabled:opacity-50"
+                      >
+                        Dismiss
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

@@ -545,4 +545,78 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
             headers={'Cache-Control': 'no-cache', 'Connection': 'keep-alive', 'X-Accel-Buffering': 'no'},
         )
 
+    # --- Pipeline Manifest (Spec 13 Level 2 breadcrumb) ---
+    @router.get('/books/{slug}/pipeline-manifest')
+    async def get_pipeline_manifest(slug: str) -> Dict[str, Any]:
+        """Return dynamic pipeline steps for a book's profile.
+
+        Used by StudioShell Level 2 breadcrumb to render the stepper.
+        Profile-specific steps come from the subject's profile (exam_psc, technical_comic,
+        current_affairs, general) with standardized step IDs.
+        """
+        try:
+            clean_slug = validate_subject_slug(slug)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+
+        # Resolve the profile from the subject registry when it has an entry.
+        # Books can exist on disk for a slug the registry has not listed yet, so
+        # an absent entry falls back to the general profile rather than a 404:
+        # the manifest drives UI navigation, not data access, and the workspace
+        # must still render for a known-on-disk book.
+        subject = None
+        for item in store.list_subjects_fast(active_only=False):
+            if item.get('slug') == clean_slug:
+                subject = item
+                break
+
+        profile = (subject or {}).get('domain_profile') or 'general'
+        # The DB registry stores the technical profile as 'technical'; the UI
+        # names it technical_comic. Normalize so both resolve to one manifest.
+        if profile == 'technical':
+            profile = 'technical_comic'
+
+        # Profile-specific pipeline step definitions
+        PIPELINE_BY_PROFILE = {
+            'exam_psc': [
+                {'id': 'home', 'short': 'Home', 'label': 'Library', 'status': 'complete'},
+                {'id': '0', 'short': '0', 'label': 'Sources & OCR', 'status': 'complete'},
+                {'id': '1', 'short': '1', 'label': 'TOC & Skeleton', 'status': 'complete'},
+                {'id': '2', 'short': '2', 'label': 'Evidence & Claims', 'status': 'complete'},
+                {'id': '2.5', 'short': '2.5', 'label': 'Pilot Calibration', 'status': 'complete'},
+                {'id': '3-4', 'short': '3-4', 'label': 'Editorial & Visuals', 'status': 'active'},
+                {'id': '5', 'short': '5', 'label': 'Release Gate', 'status': 'idle'},
+            ],
+            'technical_comic': [
+                {'id': 'home', 'short': 'Home', 'label': 'Library', 'status': 'complete'},
+                {'id': '0', 'short': '0', 'label': 'Sources & Specs', 'status': 'complete'},
+                {'id': '1', 'short': '1', 'label': 'Architecture & TOC', 'status': 'complete'},
+                {'id': '2', 'short': '2', 'label': 'Claims & Diagrams', 'status': 'complete'},
+                {'id': '2.5', 'short': '2.5', 'label': 'Pilot Chapter', 'status': 'complete'},
+                {'id': '3-4', 'short': '3-4', 'label': 'Editorial & Visuals', 'status': 'active'},
+                {'id': '5', 'short': '5', 'label': 'Release Gate', 'status': 'idle'},
+            ],
+            'current_affairs': [
+                {'id': 'home', 'short': 'Home', 'label': 'Library', 'status': 'complete'},
+                {'id': '0', 'short': '0', 'label': 'Sources & Feeds', 'status': 'complete'},
+                {'id': '1', 'short': '1', 'label': 'Narrative & TOC', 'status': 'complete'},
+                {'id': '2', 'short': '2', 'label': 'Claims & Verification', 'status': 'complete'},
+                {'id': '2.5', 'short': '2.5', 'label': 'Pilot Issue', 'status': 'complete'},
+                {'id': '3-4', 'short': '3-4', 'label': 'Editorial & Visuals', 'status': 'active'},
+                {'id': '5', 'short': '5', 'label': 'Release Gate', 'status': 'idle'},
+            ],
+            'general': [
+                {'id': 'home', 'short': 'Home', 'label': 'Library', 'status': 'complete'},
+                {'id': '0', 'short': '0', 'label': 'Sources & Ingest', 'status': 'complete'},
+                {'id': '1', 'short': '1', 'label': 'TOC & Structure', 'status': 'complete'},
+                {'id': '2', 'short': '2', 'label': 'Claims & Evidence', 'status': 'complete'},
+                {'id': '2.5', 'short': '2.5', 'label': 'Pilot Calibration', 'status': 'complete'},
+                {'id': '3-4', 'short': '3-4', 'label': 'Editorial & Visuals', 'status': 'active'},
+                {'id': '5', 'short': '5', 'label': 'Release Gate', 'status': 'idle'},
+            ],
+        }
+
+        steps = PIPELINE_BY_PROFILE.get(profile, PIPELINE_BY_PROFILE['general'])
+        return {'ok': True, 'slug': clean_slug, 'profile': profile, 'steps': steps}
+
     return router

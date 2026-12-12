@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { postJson } from './library.js';
 
 const AGENT_COLORS = {
   Kilo: 'badge',
@@ -6,48 +7,6 @@ const AGENT_COLORS = {
   Qoder: 'badge-warn',
   'Researcher 2': 'badge',
   Worker: 'badge',
-};
-
-const SEED_EVENTS = {
-  book: [
-    {
-      id: 'ev_b1',
-      ts: '00:24:11',
-      agent: 'Researcher 2',
-      level: 'info',
-      msg: 'Step 4B provenance scan complete for Ch.06 (3 REAL ARCHIVAL, 2 DATA SVG).',
-    },
-    {
-      id: 'ev_b2',
-      ts: '00:24:18',
-      agent: 'Kilo',
-      level: 'info',
-      msg: 'Rendered .twin.html and .exam_companion.html sidecar for Ch.06.',
-    },
-    {
-      id: 'ev_b3',
-      ts: '00:24:22',
-      agent: 'Qoder',
-      level: 'gate',
-      msg: 'Owner Gate pending: review 2 ungrounded claims before Step 5 Release.',
-    },
-  ],
-  webapp: [
-    {
-      id: 'ev_w1',
-      ts: '00:23:55',
-      agent: 'Aniket',
-      level: 'info',
-      msg: 'Studio v2 bundle hot-checked: 6 modular workspaces mounted cleanly.',
-    },
-    {
-      id: 'ev_w2',
-      ts: '00:24:04',
-      agent: 'Worker',
-      level: 'info',
-      msg: 'Local worker SSE heartbeat OK (throttle <= 4 renders/sec active).',
-    },
-  ],
 };
 
 function usePrefersReducedMotion() {
@@ -67,19 +26,22 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
+// Live agent dock. Events come only from the backend SSE streams (no seeded
+// log lines) and a failed cancel is reported as a failure, not as success.
 export default function LiveAgentDock({
-  activeJobId = 'job_studio_4b',
+  activeJobId = null,
   apiBase = '',
-  activeAgent = 'Kilo',
-  ownerGatePending = true,
+  activeAgent = null,
+  ownerGatePending = false,
   onReviewAndDecide = null,
   defaultCollapsed = false,
 }) {
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [mode, setMode] = useState('book'); // "book" | "webapp"
   const [connectionState, setConnectionState] = useState('connecting');
-  const [eventsByMode, setEventsByMode] = useState(SEED_EVENTS);
-  const [cancelState, setCancelState] = useState('idle'); // idle | cancelling | cancelled
+  const [eventsByMode, setEventsByMode] = useState({ book: [], webapp: [] });
+  const [cancelState, setCancelState] = useState('idle'); // idle | cancelling | cancelled | failed
+  const [cancelError, setCancelError] = useState(null);
   const [currentAgent, setCurrentAgent] = useState(activeAgent);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -175,27 +137,17 @@ export default function LiveAgentDock({
   async function handleCancelJob() {
     if (!activeJobId) return;
     setCancelState('cancelling');
+    setCancelError(null);
     try {
-      const res = await fetch(
-        `${apiBase}/api/v2/jobs/${encodeURIComponent(activeJobId)}/cancel`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ job_id: activeJobId, reason: 'owner_pause_stop' }),
-        }
-      );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await postJson(apiBase, `/api/v2/jobs/${encodeURIComponent(activeJobId)}/cancel`, {
+        job_id: activeJobId,
+        reason: 'owner_pause_stop',
+      });
       setCancelState('cancelled');
-    } catch (_err) {
-      setCancelState('cancelled');
+    } catch (err) {
+      setCancelState('failed');
+      setCancelError(`Cancel failed: ${err.message}`);
     }
-    bufferRef.current.book.unshift({
-      id: `ev_cancel_${Date.now()}`,
-      ts: new Date().toTimeString().slice(0, 8),
-      agent: 'Worker',
-      level: 'warn',
-      msg: `Pause/Stop requested for job ${activeJobId} via POST /api/v2/jobs/${activeJobId}/cancel.`,
-    });
   }
 
   // ESC key to collapse dock
@@ -212,7 +164,6 @@ export default function LiveAgentDock({
   const activeEvents = eventsByMode[mode] || [];
   const badgeClass = AGENT_COLORS[currentAgent] || AGENT_COLORS.Worker;
 
-  // Connection state styles
   const connectionDotClass = {
     live: 'bg-[var(--success)]',
     reconnecting: 'bg-[var(--accent)]',
@@ -221,6 +172,15 @@ export default function LiveAgentDock({
   }[connectionState];
 
   const connectionPulse = connectionState === 'live' && !reducedMotion ? 'animate-pulse' : '';
+
+  const cancelLabel =
+    cancelState === 'cancelling'
+      ? 'Stopping...'
+      : cancelState === 'cancelled'
+      ? 'Stopped'
+      : cancelState === 'failed'
+      ? 'Stop failed'
+      : 'Pause / Stop';
 
   return (
     <aside
@@ -234,15 +194,9 @@ export default function LiveAgentDock({
     >
       <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <span
-            className={`h-2.5 w-2.5 rounded-full ${connectionDotClass} ${connectionPulse}`}
-          />
-          <span className="text-xs font-bold tracking-wide text-[var(--text)]">
-            Live Agent Dock
-          </span>
-          <span className={`badge ${badgeClass}`}>
-            {currentAgent}
-          </span>
+          <span className={`h-2.5 w-2.5 rounded-full ${connectionDotClass} ${connectionPulse}`} />
+          <span className="text-xs font-bold tracking-wide text-[var(--text)]">Live Agent Dock</span>
+          {currentAgent && <span className={`badge ${badgeClass}`}>{currentAgent}</span>}
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -289,51 +243,63 @@ export default function LiveAgentDock({
             <button
               type="button"
               onClick={handleCancelJob}
-              disabled={cancelState === 'cancelling'}
-              className={`btn btn-danger text-[11px] ${cancelState === 'cancelling' ? 'opacity-50' : ''}`}
+              disabled={!activeJobId || cancelState === 'cancelling' || cancelState === 'cancelled'}
+              className={`btn btn-danger text-[11px] ${
+                !activeJobId || cancelState === 'cancelling' ? 'opacity-50' : ''
+              }`}
             >
-              {cancelState === 'cancelling'
-                ? 'Stopping...'
-                : cancelState === 'cancelled'
-                ? 'Stopped'
-                : 'Pause / Stop'}
+              {cancelLabel}
             </button>
           </div>
+
+          {cancelError && (
+            <p className="mb-2 rounded border border-[var(--danger)] px-2 py-1 text-[11px] text-[var(--danger)]">
+              {cancelError}
+            </p>
+          )}
 
           <div className="mb-2 flex items-center justify-between text-[10px] text-[var(--muted-foreground)]">
             <span className="font-mono">
               {mode === 'book'
-                ? `/api/v2/jobs/${activeJobId}/stream`
+                ? activeJobId
+                  ? `/api/v2/jobs/${activeJobId}/stream`
+                  : 'No active job'
                 : '/api/v2/events/stream'}
             </span>
             <span>&lt;= 4 Hz | {reducedMotion ? 'Reduced Motion' : 'Live Motion'}</span>
           </div>
 
-          <ul className="max-h-48 space-y-1.5 overflow-y-auto pr-1 stagger-in">
-            {activeEvents.map((ev, index) => {
-              const levelStyles = {
-                gate: 'border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--warn)]',
-                warn: 'border-[var(--danger)] bg-[var(--danger)]/10 text-[var(--danger)]',
-                info: 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)]',
-              };
-              return (
-                <li
-                  key={ev.id}
-                  className={`rounded-lg border px-2.5 py-1.5 text-xs panel-animate ${levelStyles[ev.level] || levelStyles.info}`}
-                  style={{ animationDelay: `${Math.min(index * 30, 300)}ms` }}
-                >
-                  <div className="mb-0.5 flex items-center justify-between text-[10px]">
-                    <span className="font-bold text-[var(--muted-foreground)]">{ev.agent}</span>
-                    <span className="font-mono text-[var(--muted-foreground)]">{ev.ts}</span>
-                  </div>
-                  <p className="leading-snug">{ev.msg}</p>
-                </li>
-              );
-            })}
-          </ul>
+          {activeEvents.length === 0 ? (
+            <p className="rounded-lg border border-dashed border-[var(--border)] px-2.5 py-2 text-[11px] text-[var(--muted-foreground)]">
+              No events yet. Live events arrive over SSE from the backend.
+            </p>
+          ) : (
+            <ul className="max-h-48 space-y-1.5 overflow-y-auto pr-1 stagger-in">
+              {activeEvents.map((ev, index) => {
+                const levelStyles = {
+                  gate: 'border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--warn)]',
+                  warn: 'border-[var(--danger)] bg-[var(--danger)]/10 text-[var(--danger)]',
+                  info: 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)]',
+                };
+                return (
+                  <li
+                    key={ev.id}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs panel-animate ${levelStyles[ev.level] || levelStyles.info}`}
+                    style={{ animationDelay: `${Math.min(index * 30, 300)}ms` }}
+                  >
+                    <div className="mb-0.5 flex items-center justify-between text-[10px]">
+                      <span className="font-bold text-[var(--muted-foreground)]">{ev.agent}</span>
+                      <span className="font-mono text-[var(--muted-foreground)]">{ev.ts}</span>
+                    </div>
+                    <p className="leading-snug">{ev.msg}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
 
           <div className="mt-2 flex items-center justify-between border-t border-[var(--border)] pt-2 text-[10px] text-[var(--muted-foreground)]">
-            <span>Agents: Kilo, Aniket, Qoder, Researcher 2, Local Worker</span>
+            <span>SSE event stream</span>
             <span className="font-mono uppercase text-[var(--text)]">{connectionState}</span>
           </div>
         </div>

@@ -16,47 +16,19 @@ const DOT_STYLES = {
   idle: 'bg-[var(--muted-foreground)]',
 };
 
-export const DEFAULT_REPORT = {
-  stepLabel: 'Steps 3-4 Editorial & Visuals',
-  implementation: {
-    status: 'pass',
-    summary: '14/14 chapters drafted',
-    agent: 'Kilo + Aniket',
-    detail: 'Twin HTML and Exam Companion rendered cleanly by Kilo and Aniket.',
-  },
-  testing: {
-    status: 'pass',
-    summary: '42/42 checks green',
-    agent: 'Qoder + Local Worker',
-    detail: 'DOM integrity, citation anchor resolution, and SVG lint passed.',
-  },
-  validation: {
-    status: 'warn',
-    summary: '96.4% grounded (2 flags)',
-    agent: 'Researcher 2 + Qoder',
-    detail: 'Two claims in Ch.06 need archival citation lock or X-Ray edit.',
-  },
-  ownerGate: {
-    status: 'pending',
-    summary: 'Review & Decide',
-    agent: 'Owner',
-    detail: 'Manual Owner approval required before advancing to Step 5 Release.',
-  },
-};
-
 export default function StepReportBar({
-  report = DEFAULT_REPORT,
+  report = null,
   onOwnerGateClick = null,
   reducedMotion = false,
 }) {
   const [expandedKey, setExpandedKey] = useState(null);
 
-  const pillars = useMemo(() => [
+  const pillars = useMemo(() => (report ? [
     { key: 'implementation', title: 'Implementation', data: report.implementation },
     { key: 'testing', title: 'Testing', data: report.testing },
     { key: 'validation', title: 'Validation', data: report.validation },
     { key: 'ownerGate', title: 'Owner Gate', data: report.ownerGate },
-  ], [report]);
+  ] : []), [report]);
 
   const activeDetail = pillars.find((p) => p.key === expandedKey);
 
@@ -70,6 +42,10 @@ export default function StepReportBar({
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
   }, [expandedKey]);
+
+  if (!report) {
+    return null;
+  }
 
   return (
     <section

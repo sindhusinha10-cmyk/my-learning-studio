@@ -221,3 +221,40 @@ def test_list_quarantine_tickets(client, store):
     assert body['tickets'][0]['reason_code'] == 'BROKEN_CMAP'
     open_only = client.get('/api/v2/subjects/economy/quarantine', params={'status': 'OPEN'})
     assert open_only.json()['count'] == 1
+
+
+# --------------------------------------------------------------------------
+# Pipeline manifest (Spec 13 Level 2 breadcrumb)
+# --------------------------------------------------------------------------
+def test_pipeline_manifest_all_profiles(client, store):
+    """Each profile resolves to its manifest with the full 7-step ladder."""
+    cases = [
+        ('economy', 'exam_psc', 'exam_psc'),
+        ('tech', 'technical', 'technical_comic'),
+        ('ca', 'current_affairs', 'current_affairs'),
+        ('gen', 'general', 'general'),
+    ]
+    for slug, db_profile, api_profile in cases:
+        store.upsert_subject(slug, domain_profile=db_profile)
+        resp = client.get(f'/api/v2/books/{slug}/pipeline-manifest')
+        assert resp.status_code == 200, slug
+        body = resp.json()
+        assert body['ok'] is True
+        assert body['slug'] == slug
+        assert body['profile'] == api_profile
+        ids = [s['id'] for s in body['steps']]
+        assert ids == ['home', '0', '1', '2', '2.5', '3-4', '5']
+
+
+def test_pipeline_manifest_unregistered_slug_falls_back_to_general(client):
+    """A book known on disk but not in the registry still renders navigation."""
+    resp = client.get('/api/v2/books/not-yet-registered/pipeline-manifest')
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body['profile'] == 'general'
+    assert len(body['steps']) == 7
+
+
+def test_pipeline_manifest_rejects_invalid_slug(client):
+    resp = client.get('/api/v2/books/Bad%20Slug/pipeline-manifest')
+    assert resp.status_code == 400

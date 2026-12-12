@@ -3,7 +3,17 @@ import LiveAgentDock from './LiveAgentDock.jsx';
 import SubstepPipelineTrack from './SubstepPipelineTrack.jsx';
 import StepReportBar from './StepReportBar.jsx';
 import SuggestionCards from './SuggestionCards.jsx';
-import { Home, ChevronRight, Book, Search, Sun, Moon, Settings, Layers } from 'lucide-react';
+import { ErrorBanner, LoadingRow } from './LiveState.jsx';
+import {
+  fetchSubjects,
+  fetchAcceptance,
+  bookFromSubject,
+  stepperFromGates,
+  substepsFromGates,
+  deriveReportFromGates,
+  stopIdForStep,
+} from './library.js';
+import { Home, ChevronRight, Book, Search, Sun } from 'lucide-react';
 
 const LazyWorkspaceHome = React.lazy(() =>
   import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceHome }))
@@ -24,29 +34,16 @@ const LazyWorkspaceRelease = React.lazy(() =>
   import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceRelease }))
 );
 
-const DEFAULT_BOOKS = [
-  { slug: 'mppsc-polity-2026', title: 'MPPSC Polity & Governance 2026', profile: 'exam_psc' },
-  { slug: 'distributed-systems-field-guide', title: 'Distributed Systems Field Guide', profile: 'technical' },
-  { slug: 'india-economy-digest-q4', title: 'India Economy & Budget Digest Q4', profile: 'current_affairs' },
-  { slug: 'deccan-urban-history', title: 'Deccan Urban History Reader', profile: 'general' },
-];
-
-const PROFILE_STYLES = {
-  exam_psc: 'badge-accent',
-  technical: 'badge-ok',
-  general: 'badge',
-  current_affairs: 'badge-warn',
-};
-
-// 7-Stop Stepper: Home + 6 pipeline stops
-const STEPPER_STOPS = [
-  { id: 'home', short: 'Home', label: 'Library', status: 'complete' },
-  { id: '0', short: '0', label: 'Sources', status: 'complete' },
-  { id: '1', short: '1', label: 'Story & TOC', status: 'complete' },
-  { id: '2', short: '2', label: 'Claims', status: 'complete' },
-  { id: '2.5', short: '2.5', label: 'Pilot', status: 'complete' },
-  { id: '3-4', short: '3-4', label: 'Editorial & Visuals', status: 'active' },
-  { id: '5', short: '5', label: 'Release', status: 'idle' },
+// 7-Stop Stepper: Home + 6 pipeline stops. Statuses are derived from the gate
+// ledger (stepperFromGates), never hardcoded.
+const LIBRARY_STOPS = [
+  { id: 'home', short: 'Home', label: 'Library' },
+  { id: '0', short: '0', label: 'Sources' },
+  { id: '1', short: '1', label: 'Story & TOC' },
+  { id: '2', short: '2', label: 'Claims' },
+  { id: '2.5', short: '2.5', label: 'Pilot' },
+  { id: '3-4', short: '3-4', label: 'Editorial & Visuals' },
+  { id: '5', short: '5', label: 'Release' },
 ];
 
 function statusDotClass(status) {
@@ -56,58 +53,115 @@ function statusDotClass(status) {
   return 'status-dot status-dot--idle';
 }
 
-// Level 1: Pipeline steps for book workspace (from API manifest)
-const PIPELINE_STEPS_DEFAULT = [
-  { id: 'home', short: 'Home', label: 'Library', status: 'complete' },
-  { id: '0', short: '0', label: 'Sources', status: 'complete' },
-  { id: '1', short: '1', label: 'Story & TOC', status: 'complete' },
-  { id: '2', short: '2', label: 'Claims', status: 'complete' },
-  { id: '2.5', short: '2.5', label: 'Pilot', status: 'complete' },
-  { id: '3-4', short: '3-4', label: 'Editorial & Visuals', status: 'active' },
-  { id: '5', short: '5', label: 'Release', status: 'idle' },
-];
-
 export default function StudioShell({
-  initialStop = '3-4',
+  initialStop = 'home',
   apiBase = '',
-  activeJobId = 'job_studio_4b',
-  initialSubject = 'economy',
+  activeJobId = null,
+  initialSubject = null,
   routeLevel = 2,
   bookSlug = null,
   pipelineManifest = null,
   onNavigateBook = null,
   onNavigateLibrary = null,
 }) {
-  const [books, setBooks] = useState(DEFAULT_BOOKS);
-  const [activeBookSlug, setActiveBookSlug] = useState(bookSlug || DEFAULT_BOOKS[0].slug);
+  const [books, setBooks] = useState([]);
+  const [booksError, setBooksError] = useState(null);
+  const [booksLoading, setBooksLoading] = useState(true);
+  const [acceptanceBySlug, setAcceptanceBySlug] = useState({});
+  const [activeBookSlug, setActiveBookSlug] = useState(bookSlug || null);
   const [activeStop, setActiveStop] = useState(initialStop);
   const [quickJumpOpen, setQuickJumpOpen] = useState(false);
   const [quickJumpQuery, setQuickJumpQuery] = useState('');
-  const [routerPopoverOpen, setRouterPopoverOpen] = useState(false);
-  const [selectedChapterIdx, setSelectedChapterIdx] = useState(1);
-  const [lastTriageAction, setLastTriageAction] = useState('');
+  const [selectedChapterIdx, setSelectedChapterIdx] = useState(0);
   const [selectedSubstep, setSelectedSubstep] = useState(null);
   const [mounted, setMounted] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [matteTheme, setMatteTheme] = useState('warm'); // 'warm' | 'cool'
 
+  const loadBooks = useCallback(async () => {
+    setBooksLoading(true);
+    setBooksError(null);
+    try {
+      const subjects = await fetchSubjects(apiBase);
+      const mapped = subjects.map(bookFromSubject);
+      setBooks(mapped);
+      const entries = await Promise.all(
+        mapped.map(async (b) => [b.slug, await fetchAcceptance(apiBase, b.slug)])
+      );
+      const next = {};
+      for (const [slug, acc] of entries) if (acc) next[slug] = acc;
+      setAcceptanceBySlug(next);
+    } catch (err) {
+      setBooks([]);
+      setAcceptanceBySlug({});
+      setBooksError((err && err.message) || 'Request failed');
+    } finally {
+      setBooksLoading(false);
+    }
+  }, [apiBase]);
+
+  useEffect(() => {
+    loadBooks();
+  }, [loadBooks]);
+
+  // The route owns the stop and the book: navigating to a new hash must move
+  // this shell, not only the first render.
+  useEffect(() => {
+    setActiveStop(initialStop);
+  }, [initialStop]);
+
+  useEffect(() => {
+    if (bookSlug) setActiveBookSlug(bookSlug);
+  }, [bookSlug]);
+
   const activeBook = useMemo(
-    () => books.find((b) => b.slug === activeBookSlug) || books[0],
+    () => books.find((b) => b.slug === activeBookSlug) || null,
     [books, activeBookSlug]
   );
 
-  // Build dynamic pipeline steps from manifest for Level 2
-  const pipelineSteps = useMemo(() => {
+  const activeAcceptance = activeBookSlug ? acceptanceBySlug[activeBookSlug] || null : null;
+  const tocAccepted = Boolean(activeAcceptance && activeAcceptance.isAccepted);
+
+  // Re-read the Owner TOC gate whenever the workspace changes, so an accept
+  // made in Step 1 is reflected in the stepper and progress caps.
+  useEffect(() => {
+    if (!activeBookSlug) return undefined;
+    let cancelled = false;
+    fetchAcceptance(apiBase, activeBookSlug).then((acc) => {
+      if (!cancelled && acc) {
+        setAcceptanceBySlug((prev) => ({ ...prev, [activeBookSlug]: acc }));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [apiBase, activeBookSlug, activeStop]);
+
+  const baseStops = useMemo(() => {
     if (routeLevel === 2 && pipelineManifest?.steps) {
-      return pipelineManifest.steps.map((s, idx) => ({
+      return pipelineManifest.steps.map((s) => ({
         id: s.id,
         short: s.short || s.id,
         label: s.label || s.id,
-        status: idx === 0 ? 'active' : s.status || 'idle',
       }));
     }
-    return STEPPER_STOPS;
+    return LIBRARY_STOPS;
   }, [routeLevel, pipelineManifest]);
+
+  const gateSteps = useMemo(() => activeBook?.steps || [], [activeBook]);
+
+  const pipelineSteps = useMemo(
+    () => stepperFromGates(baseStops, gateSteps, tocAccepted),
+    [baseStops, gateSteps, tocAccepted]
+  );
+
+  const substeps = useMemo(() => substepsFromGates(gateSteps), [gateSteps]);
+  const report = useMemo(() => deriveReportFromGates({ steps: gateSteps }), [gateSteps]);
+
+  const pendingOwnerStep = useMemo(
+    () => gateSteps.find((s) => s.locked && !s.accepted) || null,
+    [gateSteps]
+  );
 
   useEffect(() => {
     setMounted(true);
@@ -118,7 +172,7 @@ export default function StudioShell({
     return () => mediaQuery.removeEventListener('change', handler);
   }, []);
 
-  // Ctrl+K Quick-Jump & Keyboard Triage Shortcuts (J/K/A/E/R)
+  // Ctrl+K Quick-Jump only: no label-only triage shortcuts.
   useEffect(() => {
     function handleKeyDown(e) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -127,58 +181,27 @@ export default function StudioShell({
         return;
       }
       if (e.key === 'Escape') {
-        // Global ESC: close any open overlay
-        if (quickJumpOpen) {
-          setQuickJumpOpen(false);
-        }
-        if (routerPopoverOpen) {
-          setRouterPopoverOpen(false);
-        }
-        return;
-      }
-
-      const tag = (e.target && e.target.tagName) || '';
-      const isEditable =
-        tag === 'INPUT' ||
-        tag === 'TEXTAREA' ||
-        tag === 'SELECT' ||
-        Boolean(e.target && e.target.isContentEditable);
-      if (isEditable || e.ctrlKey || e.metaKey || e.altKey) {
-        return;
-      }
-
-      const key = e.key.toLowerCase();
-      if (key === 'j') {
-        setSelectedChapterIdx((idx) => Math.min(idx + 1, 2));
-        setLastTriageAction('Shortcut J: Next chapter');
-      } else if (key === 'k') {
-        setSelectedChapterIdx((idx) => Math.max(idx - 1, 0));
-        setLastTriageAction('Shortcut K: Previous chapter');
-      } else if (key === 'a') {
-        setLastTriageAction('Shortcut A: Approved current item');
-      } else if (key === 'e') {
-        setLastTriageAction('Shortcut E: Inline Edit + Lock toggled');
-      } else if (key === 'r') {
-        setLastTriageAction('Shortcut R: Returned item to Step 4D');
+        setQuickJumpOpen(false);
       }
     }
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [quickJumpOpen, routerPopoverOpen]);
+  }, []);
 
   const quickJumpTargets = useMemo(() => {
     const items = [
-      ...pipelineSteps.map((s) => ({
-        id: `stop_${s.id}`,
-        group: 'Workspace',
-        label: `${s.short} ${s.label}`,
-        run: () => setActiveStop(s.id),
-      })),
+      ...(routeLevel === 2
+        ? pipelineSteps.map((s) => ({
+            id: `stop_${s.id}`,
+            group: 'Workspace',
+            label: `${s.short} ${s.label}`,
+            run: () => setActiveStop(s.id),
+          }))
+        : []),
       ...books.map((b) => ({
         id: `book_${b.slug}`,
         group: 'Book',
-        label: `${b.title} (${b.profile})`,
+        label: b.title,
         run: () => {
           setActiveBookSlug(b.slug);
           if (routeLevel === 1 && onNavigateBook) {
@@ -192,29 +215,19 @@ export default function StudioShell({
     const q = quickJumpQuery.trim().toLowerCase();
     if (!q) return items;
     return items.filter(
-      (it) =>
-        it.label.toLowerCase().includes(q) || it.group.toLowerCase().includes(q)
+      (it) => it.label.toLowerCase().includes(q) || it.group.toLowerCase().includes(q)
     );
   }, [books, quickJumpQuery, pipelineSteps, routeLevel, onNavigateBook]);
 
-  function handleBookCreated(newBook) {
-    setBooks((prev) => [
-      { slug: newBook.slug, title: newBook.title, profile: newBook.profile },
-      ...prev,
-    ]);
-    setActiveBookSlug(newBook.slug);
-    if (routeLevel === 1 && onNavigateBook) {
-      onNavigateBook(newBook.slug, '3-4');
-    } else {
-      setActiveStop('3-4');
-    }
-  }
-
+  // Level 2 routes are book workspaces: no Library grid under a book route.
   function renderActiveWorkspace() {
-    if (activeStop === 'home') {
+    if (activeStop === 'home' && routeLevel === 1) {
       return (
         <LazyWorkspaceHome
+          books={books}
           activeBookSlug={activeBookSlug}
+          acceptanceBySlug={acceptanceBySlug}
+          apiBase={apiBase}
           onSelectBook={(slug) => {
             setActiveBookSlug(slug);
             if (routeLevel === 1 && onNavigateBook) {
@@ -223,27 +236,27 @@ export default function StudioShell({
               setActiveStop('3-4');
             }
           }}
-          onCreateBook={handleBookCreated}
         />
       );
     }
     if (activeStop === '0') {
-      return <LazyWorkspaceSources />;
+      return <LazyWorkspaceSources subject={activeBookSlug} apiBase={apiBase} />;
     }
     if (activeStop === '1') {
-      return <LazyWorkspaceStoryToc />;
+      return <LazyWorkspaceStoryToc subject={activeBookSlug} apiBase={apiBase} />;
     }
     if (activeStop === '2' || activeStop === '2.5') {
-      return <LazyWorkspaceClaimsPilot />;
+      return <LazyWorkspaceClaimsPilot subject={activeBookSlug} apiBase={apiBase} />;
     }
     if (activeStop === '5') {
       return <LazyWorkspaceRelease bookSlug={activeBookSlug} apiBase={apiBase} />;
     }
     return (
       <LazyWorkspaceEditorialVisual
+        subject={activeBookSlug}
+        apiBase={apiBase}
         selectedIndex={selectedChapterIdx}
         onSelectIndex={setSelectedChapterIdx}
-        lastTriageAction={lastTriageAction}
       />
     );
   }
@@ -266,15 +279,15 @@ export default function StudioShell({
     borderBottom: `1px solid ${borderColor}`,
   };
 
-  const navStyle = {
-    background: `${surfaceColor}DD`,
-    borderBottom: `1px solid ${borderColor}`,
-  };
+  const currentStop = pipelineSteps.find((s) => s.id === activeStop);
 
   return (
     <div style={shellStyle} className="font-mono">
       {/* Persistent Top Shell */}
-      <header style={headerStyle} className="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-[var(--surface)]/80">
+      <header
+        style={headerStyle}
+        className="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-[var(--surface)]/80"
+      >
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
           {/* Level 1: Library branding */}
           {routeLevel === 1 && (
@@ -282,7 +295,9 @@ export default function StudioShell({
               <span className="font-mono text-base font-bold tracking-tight" style={{ color: textColor }}>
                 Editorial Desk
               </span>
-              <span className="text-[10px] text-[var(--muted-foreground)] uppercase tracking-wider">Library</span>
+              <span className="text-[10px] text-[var(--muted-foreground)] uppercase tracking-wider">
+                Library
+              </span>
             </div>
           )}
 
@@ -299,30 +314,35 @@ export default function StudioShell({
                 <span>Library</span>
               </button>
               <ChevronRight size={12} style={{ color: mutedColor }} />
-              <span style={{ fontWeight: 600, color: textColor }}>{activeBook?.title}</span>
-              <span className={`badge ${PROFILE_STYLES[activeBook?.profile] || PROFILE_STYLES.general}`}>
-                {activeBook?.profile}
+              <span style={{ fontWeight: 600, color: textColor }}>
+                {activeBook?.title || bookSlug || initialSubject || 'Unknown book'}
               </span>
+              {pipelineManifest?.profile && (
+                <span className="badge">{pipelineManifest.profile}</span>
+              )}
               <ChevronRight size={12} style={{ color: mutedColor }} />
-              <span className="text-xs font-medium" style={{ color: mutedColor }}>{activeStop}</span>
+              <span className="text-xs font-medium" style={{ color: mutedColor }}>
+                {currentStop ? `${currentStop.short} ${currentStop.label}` : activeStop}
+              </span>
             </div>
           )}
 
           {/* Pipeline Stepper (Level 2 only) / Quick Actions (Level 1) */}
           {routeLevel === 2 ? (
-            // Level 2: Full 7-stop stepper
             <nav aria-label="Pipeline Stepper" className="flex flex-wrap items-center gap-1">
               {pipelineSteps.map((stop, idx) => {
                 const isCurrent = activeStop === stop.id;
                 const prevStop = pipelineSteps[idx - 1];
                 const isPrevComplete = prevStop && prevStop.status === 'complete';
+                const isLocked = !isPrevComplete && idx > 0 && stop.status !== 'active';
                 return (
                   <React.Fragment key={stop.id}>
                     <button
                       type="button"
                       onClick={() => setActiveStop(stop.id)}
-                      disabled={!isPrevComplete && idx > 0 && stop.status !== 'active'}
-                      className={`stepper-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all duration-300 ease-out focus-ring relative overflow-hidden ${isCurrent
+                      disabled={isLocked}
+                      className={`stepper-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all duration-300 ease-out focus-ring relative overflow-hidden ${
+                        isCurrent
                           ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)] shadow-[0_0_0_2px_var(--primary)]'
                           : stop.status === 'complete'
                           ? 'border-[var(--success)] bg-[var(--success)]/10 text-[var(--success)] hover:bg-[var(--success)]/20'
@@ -330,44 +350,60 @@ export default function StudioShell({
                           ? 'border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)]/20'
                           : stop.status === 'failed'
                           ? 'border-[var(--danger)] bg-[var(--danger)]/10 text-[var(--danger)] hover:bg-[var(--danger)]/20'
-                          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:bg-[var(--muted-bg)]'}`}
+                          : 'border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:bg-[var(--muted-bg)]'
+                      }`}
                       style={{
                         animationDelay: reducedMotion || !mounted ? '0ms' : `${idx * 60}ms`,
-                        opacity: (!isPrevComplete && idx > 0 && stop.status !== 'active') ? 0.5 : 1,
-                        pointerEvents: (!isPrevComplete && idx > 0 && stop.status !== 'active') ? 'none' : 'auto',
+                        opacity: isLocked ? 0.5 : 1,
+                        pointerEvents: isLocked ? 'none' : 'auto',
                       }}
                     >
-                      {/* Progress ring for active step */}
                       {isCurrent && (
-                        <span className="stepper-progress-ring absolute inset-0 -m-1 rounded-lg border-2 border-[var(--primary)]/30" aria-hidden="true" />
+                        <span
+                          className="stepper-progress-ring absolute inset-0 -m-1 rounded-lg border-2 border-[var(--primary)]/30"
+                          aria-hidden="true"
+                        />
                       )}
 
-                      {/* Status dot with state-specific animations */}
-                      <span className={`status-dot h-2 w-2 rounded-full relative flex-shrink-0 ${statusDotClass(stop.status)} flex-shrink-0`}>
-                        {/* Complete: checkmark appears */}
+                      <span className={`status-dot h-2 w-2 rounded-full relative flex-shrink-0 ${statusDotClass(stop.status)}`}>
                         {stop.status === 'complete' && (
-                          <span className="status-dot__check absolute -top-[2px] -left-[2px] text-[8px] leading-none text-[var(--on-primary)]" aria-hidden="true">✓</span>
+                          <span
+                            className="status-dot__check absolute -top-[2px] -left-[2px] text-[8px] leading-none text-[var(--on-primary)]"
+                            aria-hidden="true"
+                          >
+                            ✓
+                          </span>
                         )}
-                        {/* Active: pulsing ring */}
                         {stop.status === 'active' && (
-                          <span className="status-dot__pulse absolute inset-[-4px] rounded-full border-2 border-[var(--accent)] animate-pulse-ring" aria-hidden="true" />
+                          <span
+                            className="status-dot__pulse absolute inset-[-4px] rounded-full border-2 border-[var(--accent)] animate-pulse-ring"
+                            aria-hidden="true"
+                          />
                         )}
-                        {/* Failed: shake on mount */}
                         {stop.status === 'failed' && (
-                          <span className="status-dot__shake absolute inset-[-2px] rounded-full border border-[var(--danger)] animate-shake" aria-hidden="true" />
+                          <span
+                            className="status-dot__shake absolute inset-[-2px] rounded-full border border-[var(--danger)] animate-shake"
+                            aria-hidden="true"
+                          />
                         )}
                       </span>
-                      <span>
-                        {stop.id === 'home' ? stop.label : `${stop.short} ${stop.label}`}
-                      </span>
+                      <span>{stop.id === 'home' ? stop.label : `${stop.short} ${stop.label}`}</span>
 
-                      {/* Locked indicator for future steps */}
-                      {!isPrevComplete && idx > 0 && stop.status !== 'active' && (
-                        <span className="ml-1 font-mono text-[9px] text-[var(--muted-foreground)]" aria-label="Complete previous step to unlock">🔒</span>
+                      {isLocked && (
+                        <span
+                          className="ml-1 font-mono text-[9px] text-[var(--muted-foreground)]"
+                          aria-label="Complete previous step to unlock"
+                        >
+                          🔒
+                        </span>
                       )}
                     </button>
                     {idx < pipelineSteps.length - 1 && (
-                      <span aria-hidden="true" className="text-[10px] text-[var(--muted-foreground)] stepper-arrow" style={{ animationDelay: reducedMotion || !mounted ? '0ms' : `${(idx + 0.5) * 60}ms` }}>
+                      <span
+                        aria-hidden="true"
+                        className="text-[10px] text-[var(--muted-foreground)] stepper-arrow"
+                        style={{ animationDelay: reducedMotion || !mounted ? '0ms' : `${(idx + 0.5) * 60}ms` }}
+                      >
                         &rarr;
                       </span>
                     )}
@@ -376,7 +412,7 @@ export default function StudioShell({
               })}
             </nav>
           ) : (
-            // Level 1: Quick actions - Library, Quick Intake, Series & Repos, Reports, Settings/Vault, Ctrl+K, Matte toggle
+            // Level 1 quick actions: only real actions are wired.
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -388,42 +424,17 @@ export default function StudioShell({
               </button>
               <button
                 type="button"
-                onClick={() => { setActiveStop('home'); setQuickJumpOpen(true); }}
+                onClick={() => setQuickJumpOpen(true)}
                 className="btn text-xs"
               >
                 <Search size={12} /> Quick Intake
               </button>
-              <button
-                type="button"
-                onClick={() => { /* Series & Repos */ }}
-                className="btn text-xs"
-              >
-                <Layers size={12} /> Series &amp; Repos
-              </button>
-              <button
-                type="button"
-                onClick={() => { /* Reports */ }}
-                className="btn text-xs"
-              >
-                <Book size={12} /> Reports
-              </button>
-              <button
-                type="button"
-                onClick={() => { /* Settings/Vault */ }}
-                className="btn text-xs"
-              >
-                <Settings size={12} /> Settings
-              </button>
-              <button
-                type="button"
-                onClick={() => setQuickJumpOpen(true)}
-                className="btn text-xs"
-              >
+              <button type="button" onClick={() => setQuickJumpOpen(true)} className="btn text-xs">
                 Ctrl+K
               </button>
               <button
                 type="button"
-                onClick={() => setMatteTheme(t => t === 'warm' ? 'cool' : 'warm')}
+                onClick={() => setMatteTheme((t) => (t === 'warm' ? 'cool' : 'warm'))}
                 className="btn text-xs"
                 aria-label={matteTheme === 'warm' ? 'Switch to Cool Matte' : 'Switch to Warm Matte Paper'}
                 title={matteTheme === 'warm' ? 'Cool Matte' : 'Warm Matte Paper (#F6F3EC)'}
@@ -433,18 +444,9 @@ export default function StudioShell({
             </div>
           )}
 
-          {/* Free-Model Router Health Pill + Ctrl+K Trigger (Level 2 only) */}
+          {/* Ctrl+K trigger (Level 2 only) */}
           {routeLevel === 2 && (
             <div className="relative flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setRouterPopoverOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
-              >
-                <span className="h-2 w-2 rounded-full bg-emerald-600" />
-                <span>Free-Model Router: Healthy</span>
-              </button>
-
               <button
                 type="button"
                 onClick={() => setQuickJumpOpen(true)}
@@ -452,28 +454,6 @@ export default function StudioShell({
               >
                 Ctrl+K
               </button>
-
-              {routerPopoverOpen && (
-                <div className="absolute right-0 top-10 z-50 w-72 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-xs shadow-lg panel-animate">
-                  <div className="mb-1.5 flex items-center justify-between font-bold text-[var(--text)]">
-                    <span>Free-Model Router Health</span>
-                    <button
-                      type="button"
-                      onClick={() => setRouterPopoverOpen(false)}
-                      className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--text)]"
-                    >
-                      Close
-                    </button>
-                  </div>
-                  <ul className="space-y-1 text-[11px] text-[var(--muted-foreground)]">
-                    <li>Kilo Route: Online (142ms)</li>
-                    <li>Aniket Route: Online (168ms)</li>
-                    <li>Qoder Route: Online (154ms)</li>
-                    <li>Researcher 2: Online (189ms)</li>
-                    <li>Local Workers: 4/4 Ready</li>
-                  </ul>
-                </div>
-              )}
             </div>
           )}
         </div>
@@ -484,49 +464,25 @@ export default function StudioShell({
         {routeLevel === 2 && (
           <>
             <SubstepPipelineTrack
+              substeps={substeps}
               activeStepFilter={activeStop === '2.5' ? null : activeStop}
               selectedSubstepId={selectedSubstep?.id || null}
               onSelectSubstep={(item) => setSelectedSubstep(item)}
             />
 
             <StepReportBar
+              report={report}
               onOwnerGateClick={() => setActiveStop('5')}
             />
 
-            <SuggestionCards apiBase={apiBase} />
+            <SuggestionCards subject={activeBookSlug} apiBase={apiBase} />
           </>
         )}
 
-        {/* Keyboard Triage Shortcuts Bar (Level 2 only) */}
-        {routeLevel === 2 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E6DFD2] bg-[#F3EFE6]/70 px-3 py-1.5 text-[11px] text-[#475569]">
-            <div className="flex flex-wrap items-center gap-3 font-mono">
-              <span>
-                <strong className="text-[#1E293B]">J</strong> Next
-              </span>
-              <span>
-                <strong className="text-[#1E293B]">K</strong> Prev
-              </span>
-              <span>
-                <strong className="text-[#1E293B]">A</strong> Approve
-              </span>
-              <span>
-                <strong className="text-[#1E293B]">E</strong> Inline Edit + Lock
-              </span>
-              <span>
-                <strong className="text-[#1E293B]">R</strong> Return to 4D
-              </span>
-              <span>
-                <strong className="text-[#1E293B]">Ctrl+K</strong> Quick-Jump
-              </span>
-            </div>
-            {lastTriageAction && (
-              <span className="font-mono font-semibold text-[#1E293B]">
-                {lastTriageAction}
-              </span>
-            )}
-          </div>
+        {routeLevel === 2 && booksError && (
+          <ErrorBanner message={booksError} onRetry={loadBooks} />
         )}
+        {routeLevel === 2 && booksLoading && <LoadingRow label="Loading subjects from the backend..." />}
 
         {/* React.lazy Workspace Switcher */}
         <Suspense
@@ -545,9 +501,11 @@ export default function StudioShell({
         <LiveAgentDock
           activeJobId={activeJobId}
           apiBase={apiBase}
-          activeAgent="Kilo"
-          ownerGatePending={activeStop !== '5'}
-          onReviewAndDecide={() => setActiveStop('5')}
+          ownerGatePending={Boolean(pendingOwnerStep)}
+          onReviewAndDecide={() => {
+            const stopId = pendingOwnerStep ? stopIdForStep(pendingOwnerStep.step) : null;
+            if (stopId) setActiveStop(stopId);
+          }}
         />
       )}
 
@@ -584,26 +542,32 @@ export default function StudioShell({
               placeholder="Jump to workspace, step, or book..."
               className="mb-3 w-full rounded-lg border border-[#1E293B] bg-white px-3 py-2 text-sm text-[#1E293B] focus:outline-none"
             />
-            <ul className="max-h-64 space-y-1 overflow-y-auto">
-              {quickJumpTargets.map((item) => (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      item.run();
-                      setQuickJumpOpen(false);
-                      setQuickJumpQuery('');
-                    }}
-                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-[#1E293B] hover:bg-[#EFECE4]"
-                  >
-                    <span className="font-semibold">{item.label}</span>
-                    <span className="rounded bg-white px-2 py-0.5 font-mono text-[10px] text-[#64748B]">
-                      {item.group}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {quickJumpTargets.length === 0 ? (
+              <p className="px-3 py-2 text-xs text-[#64748B]">
+                No matching workspace, step or book.
+              </p>
+            ) : (
+              <ul className="max-h-64 space-y-1 overflow-y-auto">
+                {quickJumpTargets.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        item.run();
+                        setQuickJumpOpen(false);
+                        setQuickJumpQuery('');
+                      }}
+                      className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-[#1E293B] hover:bg-[#EFECE4]"
+                    >
+                      <span className="font-semibold">{item.label}</span>
+                      <span className="rounded bg-white px-2 py-0.5 font-mono text-[10px] text-[#64748B]">
+                        {item.group}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       )}
