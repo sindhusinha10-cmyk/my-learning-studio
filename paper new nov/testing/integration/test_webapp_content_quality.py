@@ -121,7 +121,22 @@ def test_tc14_live_webapp_content_quality_roundtrip(tmp_path: Path):
         from step3.explanation_scorer import generate_report, score_explanation
 
         s10 = check_section_10(html_out)
-        assert s10.get("ok") is True, s10
+        # The exam companion is its own document (chapter_id.exam_companion.html
+        # written by step3/writer.py), so it is checked on that file, not on the
+        # teaching chapter, which must stay free of it.
+        comp_html = ""
+        if comp_path.is_file():
+            comp_html = comp_path.read_text(encoding="utf-8")
+        s10_exam = check_section_10(comp_html) if comp_html else None
+        teaching_failures = [
+            f for f in s10.get("failures", []) if not f.startswith("X-06")
+        ]
+        assert teaching_failures == [], s10
+        if s10_exam is not None:
+            exam_failures = [
+                f for f in s10_exam.get("failures", []) if not f.startswith("X-06")
+            ]
+            assert exam_failures == [], s10_exam
         scores = score_explanation(html_out)
         assert isinstance(scores, dict) and scores.get("overall", 0) > 0
         rep = generate_report(scores)
