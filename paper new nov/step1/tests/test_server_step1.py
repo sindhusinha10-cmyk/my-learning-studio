@@ -22,6 +22,11 @@ class FakeStore:
     def __init__(self, run_dir, root):
         self.jobs = {'j1': {'id': 'j1', 'book_id': 'b1', 'run_dir': str(run_dir), 'created_at': '2026-01-01'}}
         self.catalog = {'b1': {'title': 'Book One', 'relative_path': 'history/book.pdf'}}
+        # server.build_handler persists the CSRF token under store.storage; the
+        # real Store exposes it, so the double must too. The run directory is a
+        # tmp_path, never the live runtime directory.
+        self.storage = Path(run_dir).parent / 'step0_storage'
+        self.storage.mkdir(parents=True, exist_ok=True)
         self.service = Step1Service(self, root=root)
 
     def read(self, path, fallback=None):
@@ -101,7 +106,9 @@ def test_step1_routes_require_token_and_export_packet(tmp_path, monkeypatch):
             m = re.search(r'name="csrf-token"\s+content="([^"]+)"', html)
         assert m, 'csrf token not found in root html'
         token = m.group(1)
-        state = json.load(_get(port, '/api/step1/state'))
+        # Step 1 state is scoped to one subject: an unscoped read is refused
+        # (server._step1_root never serves the legacy shared root).
+        state = json.load(_get(port, '/api/step1/state?subject=polity'))
         assert state['acceptance_status'] == 'PENDING_M4_REVIEW'
         assert state['is_accepted_toc'] is False
         try:

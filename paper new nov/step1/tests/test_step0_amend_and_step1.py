@@ -377,6 +377,11 @@ def _load_server_module():
 
 
 class _AmendFakeStore:
+    # server.build_handler persists the CSRF token under store.storage; the real
+    # Store exposes it, so the double must too. It is set by _serve_amend_server
+    # to a directory under the test's tmp repo, never the live runtime directory.
+    storage = None
+
     def read(self, path, fallback=None):
         try:
             return json.loads(Path(path).read_text(encoding='utf-8'))
@@ -397,7 +402,10 @@ def _serve_amend_server(repo, monkeypatch):
     monkeypatch.setattr(server, 'PROJECT', nov, raising=False)
     monkeypatch.setattr(server, 'RUNTIME', nov / 'runtime', raising=False)
     monkeypatch.delenv('STEP0_PASSWORD', raising=False)
-    httpd = ThreadingHTTPServer(('127.0.0.1', 0), server.build_handler(_AmendFakeStore()))
+    store = _AmendFakeStore()
+    store.storage = repo / 'runtime' / 'step0'
+    store.storage.mkdir(parents=True, exist_ok=True)
+    httpd = ThreadingHTTPServer(('127.0.0.1', 0), server.build_handler(store))
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
     port = httpd.server_address[1]
