@@ -20,10 +20,13 @@ SERVER_LOG = os.environ.get("STUDIO_E2E_SERVER_LOG") or os.path.join(
 # The step0 server can take minutes to boot on this box (catalog scan of the
 # runtime tree), so wait generously instead of giving up after a few seconds.
 READINESS_SECONDS = float(os.environ.get("STUDIO_E2E_READY_SECONDS", "600"))
+# /api/subjects answers only after the server has indexed the whole catalog,
+# so a single probe needs more than a second or two to see a cold server.
+PROBE_SECONDS = float(os.environ.get("STUDIO_E2E_PROBE_SECONDS", "120"))
 
 def _server_reachable(timeout=1.5):
     try:
-        urllib.request.urlopen(SERVER_URL + "/api/subjects", timeout=timeout)
+        urllib.request.urlopen(SERVER_URL + "/api/subjects", timeout=max(timeout, PROBE_SECONDS))
         return True
     except Exception:
         return False
