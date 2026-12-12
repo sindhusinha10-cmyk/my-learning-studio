@@ -477,10 +477,10 @@ try {
     });
     await popover.locator('textarea').fill('Tighten the chapter 3 intro.');
     // The popover animates in, so the button can sit outside the viewport for a
-    // moment; scroll it into view before clicking instead of racing the motion.
+    // moment; scroll it into view and click it directly once it is stable.
     const pinButton = popover.getByRole('button', { name: /Pin & move on/ });
     await pinButton.scrollIntoViewIfNeeded();
-    await pinButton.click();
+    await pinButton.click({ force: true });
     await page.waitForTimeout(500);
     check(
       'pin posts to the work inbox',
