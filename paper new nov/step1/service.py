@@ -2017,12 +2017,19 @@ class Step1Service:
             # Two kinds of stored heading are not body text, and neither is a
             # promotion. A printed contents row names its own provenance, and a
             # canonical topic node is design, so its label was never in a book.
-            # Both are counted and reported, never hidden.
-            page_fallback = str(book.get('toc_origin') or '').strip().casefold() in PAGE_HEADING_ORIGINS
+            # Both are counted and reported, never hidden. A merged node can be
+            # sourced from several books, so the page-heading fallback is
+            # declared per item when ANY of its source books declares it, not
+            # only the book under test.
+            fallback_books = {str(other.get('book_id')) for other in book_records
+                              if str(other.get('toc_origin') or '').strip().casefold()
+                              in PAGE_HEADING_ORIGINS}
             promoted = [item for item in unpromoted
-                        if not self._heading_has_other_provenance(item, page_fallback)]
+                        if not self._heading_has_other_provenance(
+                            item, bool(fallback_books.intersection(source_book_ids(item))))]
             for item in unpromoted:
-                if self._heading_has_other_provenance(item, page_fallback):
+                if self._heading_has_other_provenance(
+                        item, bool(fallback_books.intersection(source_book_ids(item)))):
                     name = str(item.get('source') or item.get('kind') or '')
                     exempted[name if name != 'page_heading' else 'page_heading (declared fallback)'] += 1
             if not promoted:

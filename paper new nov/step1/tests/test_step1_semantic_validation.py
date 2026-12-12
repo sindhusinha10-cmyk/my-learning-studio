@@ -464,6 +464,21 @@ def test_page_heading_fallback_is_declared_in_the_book_record(service, tmp_path)
     assert 'page_heading (declared fallback)' in check['detail']
 
 
+def test_merged_page_heading_node_uses_the_fallback_declared_by_its_origin_book(service, tmp_path):
+    # A merged node is sourced from two books. The origin book declares the
+    # page-heading fallback; the second book is headingless and does not.
+    # The node is still a disclosed fallback, not a promotion.
+    books = [_headingless_book(tmp_path), dict(book_id=BAD_BOOK, title='Origin Book',
+                                               toc_origin='page_headings')]
+    node = _node('n1', 'Regional Rural Banks', book_id=BOOK)
+    node['source'] = 'page_heading'
+    node['source_map'] = [dict(book_id=BOOK, sheet_start=1, sheet_end=1),
+                          dict(book_id=BAD_BOOK, sheet_start=2, sheet_end=2)]
+    check = _check(service._validate_deterministic(_toc([], books=books), _skeleton([node])),
+                   'promoted_body_headings')
+    assert check['ok'] is True
+
+
 def test_an_undeclared_row_in_a_headingless_book_still_fails(service, tmp_path):
     books = [_headingless_book(tmp_path)]
     row = _row('r1', 'Issues Related to the Constitution')
