@@ -338,6 +338,9 @@ export function deriveReportFromGates(gateData) {
       title,
       status: r.tampered ? 'fail' : REPORT_STATUS[r.status] || 'pending',
       summary,
+      // A stale report is shown as stale, never folded into a green PASS.
+      stale: Boolean(r.stale),
+      tampered: Boolean(r.tampered),
       counts: hasCounts ? counts : null,
       // Per-check rows for the inline breakdown; empty when the report shape
       // carries none, so the bar never shows an invented checklist.

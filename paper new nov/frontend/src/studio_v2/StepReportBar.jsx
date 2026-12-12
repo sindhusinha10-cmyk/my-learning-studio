@@ -52,16 +52,18 @@ export function parseCounts(summary) {
 
 // Every counted pillar is colored from its own pass counts, never from the
 // step's rolled-up status: all passing is GREEN, mixed results are AMBER,
-// and everything failing is CRIMSON. Pillars without a ratio fall back to
-// their own status tone.
+// and everything failing is CRIMSON. A stale or tampered report is never
+// green, and a partial count (some passed, some pending) is amber even when
+// nothing failed. Pillars without a ratio fall back to their own status tone.
 function toneFor(pillar) {
   const status = pillar.data?.status || 'idle';
   if (status === 'fail') return 'danger';
+  if (pillar.data?.stale || pillar.data?.tampered) return 'warn';
   const counts = parseCounts(pillar.data?.summary);
   if (counts && counts.total > 0) {
-    if (counts.failed === 0) return 'success';
     if (counts.failed >= counts.total || counts.passed === 0) return 'danger';
-    return 'warn';
+    if (counts.failed > 0 || counts.passed < counts.total) return 'warn';
+    return 'success';
   }
   return STATUS_TONE[status] || STATUS_TONE.idle;
 }
@@ -200,6 +202,7 @@ export default function StepReportBar({
                 : []
             }
             traceHref={reportsHref}
+            traceLabel="Open Allure Report"
             onClose={() => setExpandedKey(null)}
           />
         </div>

@@ -634,7 +634,7 @@ try {
     check('report bar: clicking a pill opens its check breakdown', (await page.getByText('critic review').count()) > 0);
 
     // 2. Open Full Reports routes into the in-app Reports Hub.
-    await page.getByRole('link', { name: /Open Detailed Allure Report/ }).click();
+    await page.getByRole('link', { name: /Open detailed Allure report/i }).click();
     const hubShown = await page
       .getByText('Reports', { exact: false })
       .first()
