@@ -1,138 +1,12 @@
 {
   "totals": {
-    "passed": 16,
-    "failed": 2,
+    "passed": 38,
+    "failed": 4,
     "skipped": 8,
-    "total": 26,
-    "generated_at": "2026-12-12T11:58:13.506702+00:00"
+    "total": 50,
+    "generated_at": "2026-12-12T14:03:58.038681+00:00"
   },
   "tests": [
-    {
-      "title": "test_studio_v2_no_console_or_network_errors[390x844-dark]",
-      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
-      "status": "failed",
-      "raw_status": "failed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "09c643a8-d0c7-4b1b-8536-1da531f5262f-result.json"
-    },
-    {
-      "title": "test_reports_dual_view_switch[light]",
-      "full_name": "test_studio_v2_e2e#test_reports_dual_view_switch",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "15d2838a-aa20-4d84-a17e-f1fca9d9bfd0-result.json"
-    },
-    {
-      "title": "test_studio_v2_no_console_or_network_errors[390x844-light]",
-      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "1b4dbc84-9eef-4b7d-9597-48658f3357fb-result.json"
-    },
-    {
-      "title": "test_accessibility_no_serious_contrast_violations[Settings-light]",
-      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
-      "status": "skipped",
-      "raw_status": "skipped",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "1ea182ec-418d-47ae-9b91-79dfad616529-result.json"
-    },
-    {
-      "title": "test_studio_v2_no_console_or_network_errors[412x915-dark]",
-      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "24996bc4-75c5-42b3-b20f-43ad4c445393-result.json"
-    },
-    {
-      "title": "test_settings_vault_composer_crewai[light]",
-      "full_name": "test_studio_v2_e2e#test_settings_vault_composer_crewai",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "316a115f-c291-4498-9e42-051a21ce440e-result.json"
-    },
-    {
-      "title": "test_notification_bell_deep_links[dark]",
-      "full_name": "test_studio_v2_e2e#test_notification_bell_deep_links",
-      "status": "skipped",
-      "raw_status": "skipped",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "33cc1cb2-ac84-443e-848d-509c363c5994-result.json"
-    },
-    {
-      "title": "test_reports_dual_view_switch[dark]",
-      "full_name": "test_studio_v2_e2e#test_reports_dual_view_switch",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "3f02ab7e-9634-4925-914c-dd56e7039a34-result.json"
-    },
-    {
-      "title": "test_accessibility_no_serious_contrast_violations[Reports-light]",
-      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
-      "status": "skipped",
-      "raw_status": "skipped",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "4534619c-c6ca-484e-9862-818aae01dbfe-result.json"
-    },
-    {
-      "title": "test_library_cards_match_api_subjects[dark]",
-      "full_name": "test_studio_v2_e2e#test_library_cards_match_api_subjects",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "562aef23-d782-449e-860b-755f7073b84c-result.json"
-    },
-    {
-      "title": "test_mobile_layout_and_no_horizontal_scroll[412x915-light]",
-      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "5d0f61a4-54c1-41b3-9df6-e1bd249de8c8-result.json"
-    },
-    {
-      "title": "test_library_cards_match_api_subjects[light]",
-      "full_name": "test_studio_v2_e2e#test_library_cards_match_api_subjects",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "69352028-d3a5-43f1-a843-3f960416c8bd-result.json"
-    },
-    {
-      "title": "test_accessibility_no_serious_contrast_violations[Settings-dark]",
-      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
-      "status": "skipped",
-      "raw_status": "skipped",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "811a561f-8f05-455f-a42c-09261a6204ac-result.json"
-    },
-    {
-      "title": "test_mobile_layout_and_no_horizontal_scroll[390x844-light]",
-      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "8a99a5fa-6e9b-4e37-9bbb-ad1e4c491e5d-result.json"
-    },
     {
       "title": "test_studio_v2_no_console_or_network_errors[desktop-1440x900-light]",
       "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
@@ -140,79 +14,25 @@
       "raw_status": "passed",
       "user_story": "playwright",
       "suite": "test_studio_v2_e2e",
-      "source": "93b06e65-7a02-40e6-9c17-fb21c5aa248f-result.json"
+      "source": "01be6c03-3631-4d39-9633-14c26c53f959-result.json"
     },
     {
-      "title": "test_settings_vault_composer_crewai[dark]",
-      "full_name": "test_studio_v2_e2e#test_settings_vault_composer_crewai",
+      "title": "test_gate_a_409_subject_absent_from_dom[390x844-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_gate_a_409_subject_absent_from_dom",
       "status": "passed",
       "raw_status": "passed",
       "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "9800772f-a77c-4b75-95df-ac39d0227cec-result.json"
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "0d22f104-d119-4019-ab76-4215f4bd9a10-result.json"
     },
     {
-      "title": "test_accessibility_no_serious_contrast_violations[Library-light]",
-      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
-      "status": "skipped",
-      "raw_status": "skipped",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "a1c34404-e81b-4b12-8b4a-3ec9f68a2287-result.json"
-    },
-    {
-      "title": "test_desktop_rail_hover_expands[dark]",
-      "full_name": "test_studio_v2_e2e#test_desktop_rail_hover_expands",
+      "title": "test_no_card_shows_failed_and_healthy[390x844-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_no_card_shows_failed_and_healthy",
       "status": "passed",
       "raw_status": "passed",
       "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "bc717049-c3ba-494f-bdc4-6a038a52d159-result.json"
-    },
-    {
-      "title": "test_notification_bell_deep_links[light]",
-      "full_name": "test_studio_v2_e2e#test_notification_bell_deep_links",
-      "status": "skipped",
-      "raw_status": "skipped",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "c459b3c1-f75c-4337-9088-2f2cdcb65100-result.json"
-    },
-    {
-      "title": "test_studio_v2_no_console_or_network_errors[412x915-light]",
-      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "d2e2afea-4222-45e2-8891-b9e67973faa5-result.json"
-    },
-    {
-      "title": "test_studio_v2_no_console_or_network_errors[desktop-1440x900-dark]",
-      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
-      "status": "failed",
-      "raw_status": "failed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "e0f50dab-420c-441e-a734-108db78e363d-result.json"
-    },
-    {
-      "title": "test_mobile_layout_and_no_horizontal_scroll[412x915-dark]",
-      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "e224e24d-4ad3-46b7-a7ac-edf63e1bc9b3-result.json"
-    },
-    {
-      "title": "test_mobile_layout_and_no_horizontal_scroll[390x844-dark]",
-      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
-      "status": "passed",
-      "raw_status": "passed",
-      "user_story": "playwright",
-      "suite": "test_studio_v2_e2e",
-      "source": "efaba309-9622-4db6-bdd7-8e1cebfcf435-result.json"
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "1094fc60-eb3e-4afd-b241-e0bce88a1226-result.json"
     },
     {
       "title": "test_accessibility_no_serious_contrast_violations[Reports-dark]",
@@ -221,16 +41,52 @@
       "raw_status": "skipped",
       "user_story": "playwright",
       "suite": "test_studio_v2_e2e",
-      "source": "f10c6b2c-ebcf-4fed-9bd1-cb9bd795590d-result.json"
+      "source": "10f1cede-1333-4c9e-9c2e-f20fd4571fbd-result.json"
     },
     {
-      "title": "test_desktop_rail_hover_expands[light]",
-      "full_name": "test_studio_v2_e2e#test_desktop_rail_hover_expands",
+      "title": "test_no_legacy_or_qa_test_documents[390x844-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_no_legacy_or_qa_test_documents",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "1e22d22e-4040-4c98-9225-8b16f4afd6c2-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Reports-light]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "1e75674c-bcc7-4704-ab66-01ecc99f17c3-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Library-light]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "20bf79d3-a79a-4160-b5cb-03c7148861cd-result.json"
+    },
+    {
+      "title": "test_mobile_layout_and_no_horizontal_scroll[412x915-dark]",
+      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
       "status": "passed",
       "raw_status": "passed",
       "user_story": "playwright",
       "suite": "test_studio_v2_e2e",
-      "source": "f47b1131-9434-466e-bbf8-b059ec1cf16c-result.json"
+      "source": "330ac02a-397d-4976-bb2a-d66d0c24b50d-result.json"
+    },
+    {
+      "title": "test_prompt_runner_provider_skills_mcp[390x844-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_prompt_runner_provider_skills_mcp",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "38052cdc-29bf-438c-b389-e616644a5765-result.json"
     },
     {
       "title": "test_accessibility_no_serious_contrast_violations[Library-dark]",
@@ -239,7 +95,367 @@
       "raw_status": "skipped",
       "user_story": "playwright",
       "suite": "test_studio_v2_e2e",
-      "source": "fdc13113-bcd6-44de-aaf0-d93ac5917fca-result.json"
+      "source": "396092b6-9469-45ba-980b-a093fd03cbf3-result.json"
+    },
+    {
+      "title": "test_locked_steps_render_lock_screen[390x844-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_locked_steps_render_lock_screen",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "3c951ab1-3bd9-4ae7-8992-06cc40ce16a4-result.json"
+    },
+    {
+      "title": "test_no_legacy_or_qa_test_documents[desktop-1440x900-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_no_legacy_or_qa_test_documents",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "3efbaf38-f5dd-4292-9e58-b6287c92e739-result.json"
+    },
+    {
+      "title": "test_reports_dual_view_switch[light]",
+      "full_name": "test_studio_v2_e2e#test_reports_dual_view_switch",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "40bd152d-f60c-42ec-95af-d4bacf22568c-result.json"
+    },
+    {
+      "title": "test_no_card_shows_failed_and_healthy[desktop-1440x900-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_no_card_shows_failed_and_healthy",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "4cac4618-f8bb-4828-8136-e5c45c3765c0-result.json"
+    },
+    {
+      "title": "test_reports_hub_blueprints_ai_thought_planned_vs_delivered[desktop-1440x900-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_reports_hub_blueprints_ai_thought_planned_vs_delivered",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "5e796484-b545-4d8b-8a20-1640c561662c-result.json"
+    },
+    {
+      "title": "test_no_card_shows_failed_and_healthy[desktop-1440x900-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_no_card_shows_failed_and_healthy",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "6d3d1bf4-0bb6-4f18-a1fb-8f0c286e7b8c-result.json"
+    },
+    {
+      "title": "test_prompt_runner_provider_skills_mcp[390x844-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_prompt_runner_provider_skills_mcp",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "704a67ba-28ef-435a-9b5b-0f81fae74944-result.json"
+    },
+    {
+      "title": "test_locked_steps_render_lock_screen[desktop-1440x900-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_locked_steps_render_lock_screen",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "70e267eb-13b8-42fc-af7d-5a66c8df8933-result.json"
+    },
+    {
+      "title": "test_prompt_runner_provider_skills_mcp[desktop-1440x900-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_prompt_runner_provider_skills_mcp",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "7933f6f1-6423-4f16-a8b6-85c3e91a8e32-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[412x915-light]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "7d0fea04-c738-46d3-89e9-5905ecdc0685-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Settings-dark]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "8523b255-1a05-4943-bf27-f83184ed7efd-result.json"
+    },
+    {
+      "title": "test_notification_bell_deep_links[light]",
+      "full_name": "test_studio_v2_e2e#test_notification_bell_deep_links",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "8791a2a0-c24e-43c8-b823-fa432508635b-result.json"
+    },
+    {
+      "title": "test_mobile_layout_and_no_horizontal_scroll[390x844-light]",
+      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "8e91f5aa-549c-43dc-987e-1a6a94c8368b-result.json"
+    },
+    {
+      "title": "test_gate_a_409_subject_absent_from_dom[390x844-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_gate_a_409_subject_absent_from_dom",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "92a3faa1-9684-497d-bb3c-6b58d6b0d023-result.json"
+    },
+    {
+      "title": "test_no_legacy_or_qa_test_documents[390x844-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_no_legacy_or_qa_test_documents",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "94a572d3-da7c-4a02-a584-327605d043c9-result.json"
+    },
+    {
+      "title": "test_desktop_rail_hover_expands[dark]",
+      "full_name": "test_studio_v2_e2e#test_desktop_rail_hover_expands",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "9e9f2658-3243-4a65-92af-29594de6da7b-result.json"
+    },
+    {
+      "title": "test_locked_steps_render_lock_screen[desktop-1440x900-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_locked_steps_render_lock_screen",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "a51ab6d3-fd3a-45a5-8f9d-545adb120439-result.json"
+    },
+    {
+      "title": "test_no_legacy_or_qa_test_documents[desktop-1440x900-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_no_legacy_or_qa_test_documents",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "aa99e5ed-10f2-467d-a745-21f72f844cb0-result.json"
+    },
+    {
+      "title": "test_reports_hub_blueprints_ai_thought_planned_vs_delivered[desktop-1440x900-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_reports_hub_blueprints_ai_thought_planned_vs_delivered",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "abc46642-5ee2-4c6b-891a-069d774669d9-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[desktop-1440x900-dark]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "aeec2cca-c7f7-48c7-980d-4520829ee748-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Settings-light]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "b1deb289-0e2d-44f7-b006-00739f8cbfe1-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[390x844-dark]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "b3777094-fcd8-4b37-a28f-d3d25ac98d18-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[412x915-dark]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "b8fd6f91-758a-4894-9658-ee79802d235b-result.json"
+    },
+    {
+      "title": "test_prompt_runner_provider_skills_mcp[desktop-1440x900-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_prompt_runner_provider_skills_mcp",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "c7e8cbde-df05-41e8-848a-e6126d6c5a67-result.json"
+    },
+    {
+      "title": "test_reports_hub_blueprints_ai_thought_planned_vs_delivered[390x844-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_reports_hub_blueprints_ai_thought_planned_vs_delivered",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "c87eb253-8a9b-4ae2-80a7-6c4a731bead2-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[390x844-light]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "c8dbe79d-3efa-4e3c-96a1-0c5c6e985dae-result.json"
+    },
+    {
+      "title": "test_settings_vault_composer_crewai[dark]",
+      "full_name": "test_studio_v2_e2e#test_settings_vault_composer_crewai",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "ca16f346-308c-47ed-bb71-1f56197e0ec3-result.json"
+    },
+    {
+      "title": "test_no_card_shows_failed_and_healthy[390x844-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_no_card_shows_failed_and_healthy",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "cba19ff7-240c-4602-82ba-a1fccd129603-result.json"
+    },
+    {
+      "title": "test_desktop_rail_hover_expands[light]",
+      "full_name": "test_studio_v2_e2e#test_desktop_rail_hover_expands",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "d035d661-e7c2-492e-90c2-83cbed459937-result.json"
+    },
+    {
+      "title": "test_gate_a_409_subject_absent_from_dom[desktop-1440x900-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_gate_a_409_subject_absent_from_dom",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "d186da10-06a8-4439-9803-ae4eabd36f02-result.json"
+    },
+    {
+      "title": "test_reports_dual_view_switch[dark]",
+      "full_name": "test_studio_v2_e2e#test_reports_dual_view_switch",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "d4e03aad-4690-4a7f-94d4-9027fb0afcb6-result.json"
+    },
+    {
+      "title": "test_gate_a_409_subject_absent_from_dom[desktop-1440x900-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_gate_a_409_subject_absent_from_dom",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "d74f2feb-c35e-4a6f-a2a9-4020915d0272-result.json"
+    },
+    {
+      "title": "test_mobile_layout_and_no_horizontal_scroll[412x915-light]",
+      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "d9a847cc-094d-4124-bdb0-4c74d6dc0065-result.json"
+    },
+    {
+      "title": "test_settings_vault_composer_crewai[light]",
+      "full_name": "test_studio_v2_e2e#test_settings_vault_composer_crewai",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "da499aba-5a69-4d1f-b6d5-52a019284998-result.json"
+    },
+    {
+      "title": "test_mobile_layout_and_no_horizontal_scroll[390x844-dark]",
+      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "e290e1a5-4da5-4249-8824-f867cbe75f5e-result.json"
+    },
+    {
+      "title": "test_notification_bell_deep_links[dark]",
+      "full_name": "test_studio_v2_e2e#test_notification_bell_deep_links",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "e563dbb2-9e3a-4602-bf6d-723c295593a9-result.json"
+    },
+    {
+      "title": "test_library_cards_match_api_subjects[dark]",
+      "full_name": "test_studio_v2_e2e#test_library_cards_match_api_subjects",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "e5cd4e62-b6a7-4708-aaf9-fde32f9568c7-result.json"
+    },
+    {
+      "title": "test_locked_steps_render_lock_screen[390x844-light]",
+      "full_name": "test_studio_v2_ux_regressions#test_locked_steps_render_lock_screen",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "e9eb61f3-4f14-459b-acf5-3e0ef3ad567c-result.json"
+    },
+    {
+      "title": "test_reports_hub_blueprints_ai_thought_planned_vs_delivered[390x844-dark]",
+      "full_name": "test_studio_v2_ux_regressions#test_reports_hub_blueprints_ai_thought_planned_vs_delivered",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_ux_regressions",
+      "source": "f04817d4-e267-4363-aad0-744dd514c3d2-result.json"
+    },
+    {
+      "title": "test_library_cards_match_api_subjects[light]",
+      "full_name": "test_studio_v2_e2e#test_library_cards_match_api_subjects",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "f2db0483-965b-48fd-a680-75e23ec3376d-result.json"
     }
   ]
 }

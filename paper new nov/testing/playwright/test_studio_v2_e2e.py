@@ -129,6 +129,19 @@ def test_library_cards_match_api_subjects(theme):
         # Subject id -> backend fields, to cross-check what a card shows.
         by_id = {s.get("subject_id"): s for s in payload.get("subjects", [])}
 
+        # The shelf deliberately hides two registry entries (see the card filter
+        # in studio_v2/Workspaces.jsx): the gate-a-409-subject fixture created by
+        # test_live_409_lock_collision.py, and the empty "other" bucket. The
+        # visible set must be exactly the API set minus those two, so the shelf
+        # still renders one card per real subject with no hardcoded numbers.
+        hidden = {
+            sid
+            for sid, s in by_id.items()
+            if sid == "gate-a-409-subject"
+            or (sid == "other" and int(s.get("books_total") or 0) == 0)
+        }
+        expected = expected - len(hidden)
+
         _rail_button(page, "Library").click()
         page.wait_for_timeout(600)
 
@@ -141,6 +154,11 @@ def test_library_cards_match_api_subjects(theme):
             "n => document.querySelectorAll('article.book-spine-card').length === n", arg=expected, timeout=15000
         )
         assert cards.count() == expected, "card count " + str(cards.count()) + " != API count " + str(expected)
+
+        # The hidden fixtures must never reach the DOM.
+        body_text = page.locator("body").inner_text()
+        assert "gate-a-409-subject" not in body_text, "gate-a-409-subject leaked into the shelf"
+        assert "Gate A 409 subject" not in body_text, "Gate A 409 subject leaked into the shelf"
 
         badges = page.locator("article.book-spine-card .book-health-badge")
         assert badges.count() == expected, "every card carries exactly one health badge"
