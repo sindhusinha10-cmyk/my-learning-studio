@@ -1,4 +1,5 @@
 import csv
+import os
 import shutil
 import subprocess
 import sys
@@ -77,11 +78,16 @@ class Architecture06AuditTests(unittest.TestCase):
         self.temp.cleanup()
 
     def run_audit(self, *extra):
+        # The audit prints rupee signs (U+20B9). On a Windows cp1252 console
+        # that print raises UnicodeEncodeError and aborts the audit, so the
+        # child is pinned to UTF-8 instead of the locale code page.
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
         return subprocess.run(
             [sys.executable, str(AUDIT_SCRIPT), "--root", str(self.root), *extra],
             text=True,
             capture_output=True,
             check=False,
+            env=env,
         )
 
     def test_current_control_ledgers_are_structurally_valid(self):
