@@ -839,16 +839,170 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
   );
 }
 
+/* ----------------------------------------------------------------------------
+ * Step 2 shared registers (claims pilot and pilot calibration)
+ * ------------------------------------------------------------------------- */
+function verdictBadgeClass(verdict) {
+  if (verdict === 'PASS') return 'badge badge-ok';
+  if (verdict === 'FAIL' || verdict === 'BLOCKED') return 'badge badge-danger';
+  return 'badge badge-warn';
+}
+
+// Small labeled definition list for the real fields of one register item. Empty
+// values are dropped so a missing field never renders as a blank row.
+function KeyValueList({ fields }) {
+  const rows = (fields || []).filter(
+    (f) => f && f.value !== undefined && f.value !== null && f.value !== ''
+  );
+  if (!rows.length) return null;
+  return (
+    <dl className="mt-1.5 grid grid-cols-1 gap-x-3 gap-y-0.5 text-[10px] sm:grid-cols-2">
+      {rows.map((f) => (
+        <div key={f.label} className="flex min-w-0 gap-1.5">
+          <dt className="flex-shrink-0 text-[var(--muted-foreground)]">{f.label}</dt>
+          <dd className="truncate text-[var(--text)]" title={String(f.value)}>
+            {String(f.value)}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+// C2-01..C2-12 checklist, shared by Step 2 and Step 2.5 so both read the same
+// verdict vocabulary and badge colors.
+function C2Checklist({ items }) {
+  if (items.length === 0) {
+    return <EmptyState title="No checklist" detail="The backend returned no C2 checklist for this subject." />;
+  }
+  return (
+    <ul className="space-y-2 text-xs">
+      {items.map((item) => (
+        <li key={item.id} className="card-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold text-[var(--text)]">
+              {item.id}: {item.question}
+            </span>
+            <span className={verdictBadgeClass(item.verdict)}>{item.verdict}</span>
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+            Required evidence: {item.evidence_required}
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--muted-foreground)]">{item.evidence}</div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// One structured card per proposal, conflict or omission. Fields mirror the
+// payloads returned by GET /api/step2/proposals, /conflicts and /omissions.
+function RegisterItemCard({ kind, item, onApply, applying, applyDisabledReason }) {
+  if (typeof item === 'string') {
+    return (
+      <li className="rounded border border-[var(--border)] bg-[var(--muted-bg)] p-2 text-[10px] text-[var(--muted-foreground)]">
+        {item}
+      </li>
+    );
+  }
+  const nested = Array.isArray(item.proposals) && item.proposals[0] ? item.proposals[0] : {};
+  let title = '';
+  let primary = '';
+  let badge = 'badge';
+  let badgeText = '';
+  let fields = [];
+  if (kind === 'proposals') {
+    title = item.proposal_id || 'proposal';
+    primary = nested.rationale || item.reason || 'No rationale recorded.';
+    badgeText = item.applied ? 'APPLIED' : String(item.status || 'unknown').toUpperCase();
+    badge = item.applied || item.status === 'ok'
+      ? 'badge badge-ok'
+      : item.status === 'failed'
+      ? 'badge badge-danger'
+      : 'badge badge-warn';
+    fields = [
+      { label: 'Lane', value: item.lane },
+      { label: 'Model', value: [item.provider, item.model_used].filter(Boolean).join(' / ') },
+      { label: 'Confidence', value: nested.confidence },
+      { label: 'Node', value: nested.node_id },
+      { label: 'Block', value: nested.block_id },
+      { label: 'Created', value: item.created_at },
+    ];
+  } else if (kind === 'conflicts') {
+    title = item.conflict_id || 'conflict';
+    primary = `${item.entity || 'Entity'}: ${item.value_1 ?? '?'} vs ${item.value_2 ?? '?'}`;
+    badgeText = 'CONFLICT';
+    badge = 'badge badge-warn';
+    fields = [
+      { label: 'Field', value: item.conflicting_field },
+      { label: 'Claim 1', value: item.claim_id_1 },
+      { label: 'Claim 2', value: item.claim_id_2 },
+      { label: 'Node', value: item.node_id },
+      { label: 'Page 1', value: item.page_1 },
+      { label: 'Page 2', value: item.page_2 },
+    ];
+  } else {
+    title = item.omission_id || 'omission';
+    primary = item.reason || 'Omission recorded.';
+    badgeText = String(item.type || 'OMISSION').toUpperCase();
+    badge = 'badge badge-warn';
+    fields = [
+      { label: 'Type', value: item.type },
+      { label: 'Block', value: item.block_id },
+      { label: 'Node', value: item.node_id },
+    ];
+  }
+  return (
+    <li className="rounded border border-[var(--border)] bg-[var(--surface)] p-2">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <span className="truncate text-[10px] font-semibold text-[var(--muted-foreground)]" title={title}>
+          {title}
+        </span>
+        <span className={badge}>{badgeText}</span>
+      </div>
+      <p className="mt-1 text-[11px] leading-relaxed text-[var(--text)]">{primary}</p>
+      <KeyValueList fields={fields} />
+      {kind === 'proposals' ? (
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => onApply && onApply(item)}
+            disabled={Boolean(applying) || Boolean(applyDisabledReason) || Boolean(item.applied)}
+            title={applyDisabledReason || (item.applied ? 'This proposal is already applied.' : undefined)}
+            className="btn btn-primary text-[10px] min-h-[44px] md:min-h-0"
+          >
+            {applying ? 'Applying...' : 'Apply'}
+          </button>
+          <button
+            type="button"
+            disabled
+            title="Not available: the Step 2 backend has no dismiss endpoint for proposals."
+            className="btn text-[10px] min-h-[44px] md:min-h-0"
+          >
+            Dismiss
+          </button>
+        </div>
+      ) : (
+        <p className="mt-1 text-[10px] text-[var(--muted-foreground)]">
+          Read-only: the backend exposes no resolve endpoint for {kind}.
+        </p>
+      )}
+    </li>
+  );
+}
+
 /* ============================================================================
- * 4. WorkspaceClaimsPilot (Step 2 & Step 2.5)
+ * 4. WorkspaceClaimsPilot (Step 2)
  * ============================================================================ */
 export function WorkspaceClaimsPilot({ subject = null, apiBase = '' }) {
+  const online = useOnline();
   const q = subject ? `?subject=${encodeURIComponent(subject)}` : '';
   const bookQ = subject ? `?book_id=${encodeURIComponent(subject)}` : '';
   const state = useLiveJson(apiBase, subject ? `/api/step2/state${q}` : null);
   const proposals = useLiveJson(apiBase, subject ? `/api/step2/proposals${bookQ}` : null);
   const conflicts = useLiveJson(apiBase, subject ? `/api/step2/conflicts${bookQ}` : null);
   const omissions = useLiveJson(apiBase, subject ? `/api/step2/omissions${bookQ}` : null);
+  const [applyState, setApplyState] = useState({ busyId: null, error: null, message: '' });
 
   const checklist = Array.isArray(state.data?.c2_checklist) ? state.data.c2_checklist : [];
   const lists = [
@@ -856,6 +1010,34 @@ export function WorkspaceClaimsPilot({ subject = null, apiBase = '' }) {
     { key: 'conflicts', title: 'Conflicts', res: conflicts, items: conflicts.data?.conflicts },
     { key: 'omissions', title: 'Omissions', res: omissions, items: omissions.data?.omissions },
   ];
+
+  // POST /api/step2/apply-ai maps to Step2Service.apply_ai_maps: it applies only
+  // proposals whose status is ok and skips already-applied ones.
+  async function applyProposal(item) {
+    if (!subject || !item || !item.proposal_id) return;
+    setApplyState({ busyId: item.proposal_id, error: null, message: '' });
+    try {
+      const res = await postJson(apiBase, '/api/step2/apply-ai', {
+        book_id: subject,
+        proposal_ids: [item.proposal_id],
+        subject,
+      });
+      setApplyState({
+        busyId: null,
+        error: null,
+        message: `Applied ${res?.applied ?? 0}, skipped ${res?.skipped ?? 0}.`,
+      });
+      proposals.reload();
+    } catch (err) {
+      setApplyState({ busyId: null, error: `Apply failed: ${err.message}`, message: '' });
+    }
+  }
+
+  const applyDisabledReason = !online
+    ? 'Offline: reconnect before applying a proposal.'
+    : !subject
+    ? 'Select a book before applying a proposal.'
+    : '';
 
   return (
     <div className="space-y-4">
@@ -876,36 +1058,17 @@ export function WorkspaceClaimsPilot({ subject = null, apiBase = '' }) {
 
       <div className="card panel-animate">
         <h3 className="mb-2 text-sm font-bold text-[var(--text)]">C2 Claim Checklist</h3>
-        {checklist.length === 0 && !state.loading && (
-          <EmptyState title="No checklist" detail="The backend returned no C2 checklist for this subject." />
+        {state.loading ? (
+          <LoadingRow label="Loading C2 checklist..." />
+        ) : (
+          <C2Checklist items={checklist} />
         )}
-        <ul className="space-y-2 text-xs">
-          {checklist.map((item) => (
-            <li key={item.id} className="card-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[var(--text)]">
-                  {item.id}: {item.question}
-                </span>
-                <span
-                  className={
-                    item.verdict === 'PASS'
-                      ? 'badge badge-ok'
-                      : item.verdict === 'FAIL'
-                      ? 'badge badge-danger'
-                      : 'badge badge-warn'
-                  }
-                >
-                  {item.verdict}
-                </span>
-              </div>
-              <div className="mt-1 text-[11px] text-[var(--muted-foreground)]">
-                Required evidence: {item.evidence_required}
-              </div>
-              <div className="mt-1 text-[11px] text-[var(--muted-foreground)]">{item.evidence}</div>
-            </li>
-          ))}
-        </ul>
       </div>
+
+      {applyState.message && (
+        <p className="text-[11px] font-semibold text-[var(--success)]">{applyState.message}</p>
+      )}
+      {applyState.error && <ErrorBanner message={applyState.error} />}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {lists.map((l) => {
@@ -923,9 +1086,14 @@ export function WorkspaceClaimsPilot({ subject = null, apiBase = '' }) {
               )}
               <ul className="max-h-64 space-y-1.5 overflow-y-auto">
                 {items.map((item, idx) => (
-                  <li key={item.id || idx} className="rounded border border-[var(--border)] bg-[var(--muted-bg)] p-2  text-[10px] text-[var(--muted-foreground)]">
-                    {typeof item === 'string' ? item : JSON.stringify(item)}
-                  </li>
+                  <RegisterItemCard
+                    key={(item && (item.id || item.proposal_id || item.conflict_id || item.omission_id)) || idx}
+                    kind={l.key}
+                    item={item}
+                    onApply={applyProposal}
+                    applying={applyState.busyId === (item && item.proposal_id)}
+                    applyDisabledReason={applyDisabledReason}
+                  />
                 ))}
               </ul>
             </div>

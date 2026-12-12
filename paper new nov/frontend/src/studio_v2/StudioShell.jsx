@@ -64,15 +64,6 @@ function statusDotClass(status) {
 }
 
 // Gate step -> stepper stop id (mirrors STOP_BY_STEP in library.js).
-const STOP_BY_GATE_STEP = {
-  step0: '0',
-  step1: '1',
-  step2: '2',
-  step3: '3-4',
-  step4: '3-4',
-  step5: '5',
-};
-
 // Where a book click should land. Returns '1' (TOC) when the book's TOC is not
 // accepted: acceptance unknown counts as not accepted, the safe non-skipping
 // route. Once accepted, lands on the furthest non-locked gate step, falling
@@ -84,7 +75,9 @@ function landingStopFor(slug, acceptanceBySlug, books) {
   const steps = Array.isArray(book && book.steps) ? book.steps : [];
   let landing = '0';
   for (const s of steps) {
-    if (!s.locked) landing = STOP_BY_GATE_STEP[s.step] || landing;
+    if (s.locked) continue;
+    const stopId = stopIdForStep(s.step);
+    if (stopId) landing = stopId;
   }
   return landing;
 }
