@@ -30,7 +30,28 @@ from routers import (  # noqa: E402
     scaffold_subject_workspace,
     verify_geo_catalog,
 )
-import pipeline_state  # noqa: E402
+
+
+def _load_step0_pipeline_state():
+    """Load step0/pipeline_state.py by path.
+
+    A plain ``import pipeline_state`` is not reliable in a combined pytest run:
+    another test module can put its own ``pipeline_state.py`` (for example
+    tools/pipeline_state.py) on sys.path first, and the cached module then wins
+    over the canonical step0 one. Loading by explicit file path pins the module
+    this suite is written against.
+    """
+    name = "step0_pipeline_state"
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, STEP0_DIR / "pipeline_state.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+pipeline_state = _load_step0_pipeline_state()
 
 
 class TestSystemHealthHelpers(unittest.TestCase):
