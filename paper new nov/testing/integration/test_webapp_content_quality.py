@@ -54,7 +54,10 @@ def _post_json(url: str, payload: dict, token: str) -> dict:
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=10) as r:
+    # Step 3 generation runs the full writer pipeline (several seconds on a
+    # warm run, much longer on a cold one), so a 10s socket timeout is too
+    # tight for a live POST.
+    with urllib.request.urlopen(req, timeout=180) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -101,7 +104,7 @@ def test_tc14_live_webapp_content_quality_roundtrip(tmp_path: Path):
         gen = _post_json(f"{base}/api/step3/generate", {"chapter_data": chapter_data}, token)
         assert gen.get("ok") or gen.get("chapter_id") == ch_id or ch_path.is_file()
 
-        with urllib.request.urlopen(f"{base}/api/step3/chapter?name={ch_id}.html", timeout=5) as r:
+        with urllib.request.urlopen(f"{base}/api/step3/chapter?name={ch_id}.html", timeout=60) as r:
             assert r.status == 200
             ch_res = json.loads(r.read().decode("utf-8"))
         html_out = ch_res.get("html", "")
