@@ -32,8 +32,10 @@ for p in (ROOT, STEP0_DIR):
 
 
 def _live_server_up(base: str = "http://127.0.0.1:8089") -> bool:
+    # /api/state on a busy live server can take a few seconds: a 2s probe
+    # sometimes timed out and made the live tests skip at random.
     try:
-        with urllib.request.urlopen(f"{base}/api/state", timeout=2) as r:
+        with urllib.request.urlopen(f"{base}/api/state", timeout=15) as r:
             return r.status == 200
     except Exception:
         return False
