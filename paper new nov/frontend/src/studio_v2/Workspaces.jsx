@@ -1139,16 +1139,52 @@ export function WorkspaceEditorialVisual({
                 updated {activeChapter.updated_at} | {activeChapter.freshness_badge}
               </span>
             </div>
+            {isLocked && (
+              <p className="flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] px-2.5 py-1.5 text-[11px] text-[var(--muted-foreground)]">
+                <Lock size={12} aria-hidden="true" />
+                {humanLocked
+                  ? 'Chapter is human_locked. Errata and triage actions are blocked (HTTP 423); only the Owner can unlock.'
+                  : 'Local lock guard on: chapter actions are disabled in this view until you unlock. This is not saved.'}
+              </p>
+            )}
+            {xrayOn && (
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] px-2.5 py-1.5 text-[11px]">
+                <span className="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                  Grounding
+                </span>
+                <dl className="mt-1 grid grid-cols-1 gap-x-4 gap-y-0.5 sm:grid-cols-2">
+                  {xrayFacts.map((f) => (
+                    <div key={f.label} className="flex min-w-0 gap-1.5">
+                      <dt className="flex-shrink-0 text-[var(--muted-foreground)]">{f.label}</dt>
+                      <dd className="truncate text-[var(--text)]" title={String(f.value)}>
+                        {String(f.value)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
             {chapterFile.loading && <LoadingRow label="Loading chapter HTML..." />}
             {chapterFile.error && <ErrorBanner message={chapterFile.error} onRetry={chapterFile.reload} />}
-            {chapterFile.data?.html && (
-              <iframe
-                title={activeName}
-                srcDoc={chapterFile.data.html}
-                sandbox=""
-                className="w-full rounded-lg border border-[var(--border)] bg-white"
-                style={{ minHeight: 520 }}
+            {legacyChapterBlocked && !chapterFile.loading && (
+              <EmptyState
+                title="Legacy chapter hidden"
+                detail="This file is archived legacy or QA scratch HTML, so the v2 reader does not render it. Open a current twin chapter instead."
               />
+            )}
+            {chapterFile.data?.html && !legacyChapterBlocked && (
+              <div
+                className={xrayOn ? 'xray-on' : undefined}
+                style={xrayOn ? { outline: '2px dashed var(--accent)', outlineOffset: 2, borderRadius: 8 } : undefined}
+              >
+                <iframe
+                  title={activeName}
+                  srcDoc={chapterFile.data.html}
+                  sandbox=""
+                  className="w-full rounded-lg border border-[var(--border)] bg-white"
+                  style={{ minHeight: 520 }}
+                />
+              </div>
             )}
             <p className="text-[11px] text-[var(--muted-foreground)]">
               Chapter edit, lock and return actions stay in the legacy Step 3 view until the v2
