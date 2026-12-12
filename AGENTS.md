@@ -2,7 +2,11 @@
 
 - ONLY Canonical Server: `paper new nov/step0/server.py` on Port `8089`.
 - ONLY Canonical UI: `paper new nov/frontend/src/studio_v2/` served at `http://localhost:8089/#/home`.
-- Deprecated and Archived (NEVER RUN): `webapp/` (port 3000), `subjects/polity/app.py` (port 8095), `paper new nov/backend/step0_backend/`, `work/researcher-2/auditor3-coordination/`, and the legacy `HomeView.jsx`.
+- Deprecated and Archived (NEVER RUN): `webapp/` (port 3000), `subjects/polity/app.py` (port 8095), `work/researcher-2/auditor3-coordination/`, and the legacy `HomeView.jsx`.
+- NOT deprecated: `paper new nov/backend/step0_backend/` is a LIVE library dependency of the
+  canonical pipeline. It is imported by `paper new nov/step1/service.py`,
+  `paper new nov/step2/service.py`, `paper new nov/backend/migrations/env.py` and the backend
+  tests. Never move, archive, or delete it. It is a module, not a server, and must not be started.
 - Drive Sync Isolation: NEVER install `node_modules`, `.venv`, caches, or a live SQLite DB inside the Drive-synced repo folder.
 
 The deprecated items listed above have been moved to `_legacy_archive/`. They are
