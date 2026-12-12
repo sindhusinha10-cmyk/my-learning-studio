@@ -410,33 +410,6 @@ export function progressFromGates(subject, tocAccepted) {
   return { percent: tocAccepted ? rawPercent : Math.min(rawPercent, 19), rawPercent, capped };
 }
 
-// Map the gate ledger to the substep rail: one node per gate step, never the
-// static 0A..5E demo list.
-export function substepsFromGates(gateSteps) {
-  const list = Array.isArray(gateSteps) ? gateSteps : [];
-  // A failed gate blocks the pipeline: nothing further is "active".
-  const hasFailure = list.some((s) => s.status === 'FAILED');
-  let activeTaken = hasFailure;
-  return list.map((s) => {
-    let status;
-    if (s.status === 'PASSED') status = 'complete';
-    else if (s.status === 'FAILED') status = 'failed';
-    else if (!activeTaken) {
-      status = 'active';
-      activeTaken = true;
-    } else status = 'idle';
-    return {
-      id: s.step,
-      step: STOP_BY_STEP[s.step] || s.step,
-      label: s.label || s.step,
-      status,
-      gate: s.status === 'PASSED' ? 'pass' : s.status === 'FAILED' ? 'fail' : 'pending',
-      agent: s.accepted ? 'Owner accepted' : s.locked ? 'Owner lock' : 'System',
-      duration: s.status || 'PENDING',
-    };
-  });
-}
-
 // Which stepper stop a gate step belongs to (used by Review & Decide).
 export function stopIdForStep(step) {
   return STOP_BY_STEP[step] || null;

@@ -1630,7 +1630,7 @@ export function WorkspaceEditorialVisual({
   // parse the same HTML string on the parent side with DOMParser and render a
   // list of blocks below the iframe when X-Ray is on.
   const chapterBlocks = useMemo(() => {
-    const html = chapterFile.data?.html;
+    const html = chapterHtml;
     if (!xrayOn || !html || typeof window === 'undefined' || !window.DOMParser) return [];
     const doc = new window.DOMParser().parseFromString(html, 'text/html');
     const nodes = doc.body ? doc.body.querySelectorAll('p, li, h1, h2, h3, h4, h5, h6') : [];
@@ -1646,7 +1646,7 @@ export function WorkspaceEditorialVisual({
       });
     });
     return blocks;
-  }, [chapterFile.data?.html, xrayOn]);
+  }, [chapterHtml, xrayOn]);
 
   const pinKey = (chapterName, targetId) => `${chapterName || ''}::${targetId}`;
   const isPinned = (targetId) =>
@@ -1838,14 +1838,14 @@ export function WorkspaceEditorialVisual({
                 detail="This file is archived legacy or QA scratch HTML, so the v2 reader does not render it. Open a current twin chapter instead."
               />
             )}
-            {chapterFile.data?.html && !legacyChapterBlocked && (
+            {chapterHtml && !legacyChapterBlocked && (
               <div
                 className={xrayOn ? 'xray-on' : undefined}
                 style={xrayOn ? { outline: '2px dashed var(--accent)', outlineOffset: 2, borderRadius: 8 } : undefined}
               >
                 <iframe
                   title={activeName}
-                  srcDoc={chapterFile.data.html}
+                  srcDoc={chapterHtml}
                   // allow-scripts only: no allow-same-origin, so the chapter
                   // runs its own scripts but can never reach this origin,
                   // storage or the parent DOM.
@@ -1855,7 +1855,7 @@ export function WorkspaceEditorialVisual({
                 />
               </div>
             )}
-            {xrayOn && chapterFile.data?.html && !legacyChapterBlocked && (
+            {xrayOn && chapterHtml && !legacyChapterBlocked && (
               <div className="card-2 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
