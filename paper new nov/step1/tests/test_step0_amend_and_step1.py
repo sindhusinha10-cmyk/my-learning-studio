@@ -429,7 +429,9 @@ def _request_json(port, method, path, body=None, token=None):
         headers['X-Step0-Token'] = token
     request = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(request, timeout=10) as response:
+        # The amend route scans the work tree; under a full-suite load 10s was
+        # occasionally not enough and the test failed with a socket timeout.
+        with urllib.request.urlopen(request, timeout=60) as response:
             raw = response.read().decode('utf-8')
             return response.status, (json.loads(raw) if raw else {})
     except urllib.error.HTTPError as error:

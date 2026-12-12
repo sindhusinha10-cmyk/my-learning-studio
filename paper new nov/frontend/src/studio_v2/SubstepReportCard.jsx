@@ -1,0 +1,110 @@
+import React from 'react';
+
+// Shared 4-section report card for one substep or one report pillar.
+// Every value is passed in by the caller: nothing here is invented when the
+// backend has no data, and an empty section says so in words.
+
+const TONE_BADGE = {
+  pass: 'badge badge-ok',
+  fail: 'badge badge-danger',
+  paused: 'badge badge-warn',
+  live: 'badge substep-badge--live',
+  waiting: 'badge substep-badge--waiting',
+  idle: 'badge',
+};
+
+function BulletList({ items, empty }) {
+  if (!items || items.length === 0) {
+    return <p className="text-[11px] text-[var(--muted-foreground)]">{empty}</p>;
+  }
+  return (
+    <ul className="space-y-1">
+      {items.map((item, idx) => (
+        <li key={idx} className="flex gap-1.5 text-[11px] leading-snug text-[var(--text)]">
+          <span aria-hidden="true" className="mt-[3px] h-1 w-1 flex-shrink-0 rounded-full bg-[var(--muted-foreground)]" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function SubstepReportCard({
+  title,
+  code = '',
+  badge = '',
+  badgeTone = 'idle',
+  testing = null,
+  found = [],
+  left = [],
+  traceHref = '',
+  traceLabel = 'View Full Allure & Trace Report',
+  onClose = null,
+}) {
+  return (
+    <div
+      className="card-2 panel-animate space-y-2.5"
+      role="dialog"
+      aria-label={`${code ? `${code} ` : ''}${title || 'Substep'} report`}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          {code && <span className="badge font-bold">{code}</span>}
+          <span className="text-xs font-bold text-[var(--text)]">{title || 'Substep'}</span>
+          {badge && <span className={TONE_BADGE[badgeTone] || TONE_BADGE.idle}>{badge}</span>}
+        </div>
+        {onClose && (
+          <button type="button" onClick={onClose} className="btn text-[11px]">
+            Close
+          </button>
+        )}
+      </div>
+
+      <div>
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+          Testing &amp; Validation
+        </p>
+        {testing ? (
+          <p className="mt-0.5 text-[11px] text-[var(--text)]">
+            {testing.summary || `${testing.passed ?? 0}/${testing.total ?? 0} checks passed`}
+            {testing.failed ? ` | ${testing.failed} failing` : ' | nothing failing'}
+          </p>
+        ) : (
+          <p className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
+            No testing or validation counts recorded for this substep yet.
+          </p>
+        )}
+      </div>
+
+      <div>
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+          What It Found
+        </p>
+        <div className="mt-0.5">
+          <BulletList items={found} empty="Nothing recorded yet." />
+        </div>
+      </div>
+
+      <div>
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+          What Is Left / Blocked
+        </p>
+        <div className="mt-0.5">
+          <BulletList items={left} empty="Nothing left or blocked." />
+        </div>
+      </div>
+
+      <div className="border-t border-[var(--border)] pt-2">
+        {traceHref ? (
+          <a href={traceHref} className="btn btn-primary text-[11px]">
+            {traceLabel} -&gt;
+          </a>
+        ) : (
+          <span className="text-[11px] text-[var(--muted-foreground)]">
+            No Allure or trace report is available for this substep yet.
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
