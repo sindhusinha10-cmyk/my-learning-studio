@@ -59,9 +59,10 @@ def test_tc01_book_md_index_positive():
             # this host cannot read, and only the relative entries are the
             # local contract.
             continue
-        # The index stores a path relative to the repository root; resolve it
-        # exactly as the server does.
-        assert (ROOT / stored).is_file(), "md_ready entry has no readable book.md: " + stored.as_posix()
+        # book_index_loader stores md_path relative to the repository root
+        # (REPO_ROOT), which is the parent of paper new nov/.
+        assert (ROOT.parent / stored).is_file(), \
+            "md_ready entry has no readable book.md: " + stored.as_posix()
 
 
 @allure.feature("Step 0 - Security & Encryption Honesty")
