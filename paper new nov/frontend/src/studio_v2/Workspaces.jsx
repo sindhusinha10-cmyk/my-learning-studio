@@ -956,6 +956,10 @@ export function WorkspaceEditorialVisual({
   // patches (HTTP 423) and exposes no endpoint to set or clear the flag, so
   // this never pretends to persist: it only disables actions in this pane.
   const [lockGuard, setLockGuard] = useState(false);
+  // Pinned paragraphs state (session only, keyed by chapter name + paragraph index)
+  const [pinnedParagraphs, setPinnedParagraphs] = useState({});
+  // Popover state for pinning a paragraph
+  const [pinPopover, setPinPopover] = useState(null); // { chapterName, paraIdx, targetId, fullText, displayText, rect }
   const isMobile = useIsMobile();
   const [mobilePane, setMobilePane] = useState('reader'); // chapters | reader | suggestions
 

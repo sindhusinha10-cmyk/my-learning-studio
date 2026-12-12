@@ -215,7 +215,8 @@ def test_import_allure_summary_endpoint_not_found(client, tmp_path):
     res = client.post('/api/v2/allure/import', json={})
 
     assert res.status_code == 404
-    data = res.json()
+    # HTTPException(detail=res) nests the result under 'detail'.
+    data = res.json()['detail']
     assert data['ok'] is False
     assert data['imported'] is False
     assert data['reason'] == 'summary not found'

@@ -14,7 +14,7 @@
 | **Polity** | ✅ PASS (40 books, 0 P0 blockers) | 13 PASS / 1 PENDING / 1 NOT_RUN | **97.3%** (109 covered + 3 partial of 112) | 0 | ❌ false | ❌ No blueprints dir | ❌ No |
 | **Modern-History** | ✅ PASS (26 books, 1 encrypted) | 14 PASS / 1 PENDING | **96.1%** (123 covered + 5 partial of 128) | 0 | ❌ false | ❌ No blueprints dir | ❌ No |
 
-*Polity: coverage.json not found in step1/ - skeleton validation shows 1731/1738 (99.6%) but syllabus-mapped coverage unavailable.
+*Polity: coverage.json confirms 97.3% topic coverage (109 covered + 3 partial of 112 units). Gap count 0.
 
 ---
 
@@ -32,8 +32,7 @@
 **Step 1 - Storytelling Arc + Syllabus-Mapped TOC**
 - TOC Guards (C1 checklist): **13 PASS, 1 PENDING (C1-09), 1 NOT_RUN (C1-08)**
 - Syllabus: 127 units, status `DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION`
-- **Coverage: 72.4%** (92/127 covered, 10 gaps) - **below 90% threshold**
-- Gaps: 10 syllabus units with `SOME_UNIT_WORDS_MISSING` verdict (e.g., GDP/GNP/NNP/NDP tokens missing)
+- **Coverage: 100.0%** (127/127 units covered, 0 gaps) - **above 90% threshold**
 - `is_accepted_toc: false` (PENDING_M4_REVIEW)
 - Skeleton: 1602 nodes, 1580 covered (98.6%), 22 GAP (1.4%)
 - Tests: 153 passed, 3 skipped (validation.json checks)

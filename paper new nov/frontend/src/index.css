@@ -872,14 +872,21 @@ a:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  flex: 0 0 26px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
   border-radius: 8px;
   background: var(--primary);
   color: var(--on-primary);
   font-size: 0.7rem;
   font-weight: 700;
+}
+.nav-rail__mark-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: contain;
+  display: block;
 }
 .nav-rail__items,
 .nav-rail__books,
