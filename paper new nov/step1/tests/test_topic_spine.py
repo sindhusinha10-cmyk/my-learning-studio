@@ -192,23 +192,26 @@ def test_scaffold_is_read_as_a_design_source_not_an_approval():
 def test_real_scaffold_emits_one_node_for_every_declared_topic():
     declared = spine.load_design_topics(STEP1)
     expected = scaffold_rows()
-    assert len(expected) == 20
+    # The count is read from the scaffold file itself: adding a canonical
+    # chapter to the backbone must not require editing this test.
+    count = len(expected)
+    assert count >= 20
     result = spine.derive_topic_spine([], declared=declared, root=STEP1)
     # An empty corpus still shows the whole syllabus: nothing is dropped because
     # a topic has no chapter yet.
-    assert len(result['topics']) == 20
+    assert len(result['topics']) == count
     assert [node['title'] for node in result['topics']] == expected
-    assert len({node['id'] for node in result['topics']}) == 20
+    assert len({node['id'] for node in result['topics']}) == count
     assert all(node['status'] == 'GAP' for node in result['topics'])
     assert all(node['source_map'] == [] for node in result['topics'])
-    assert len(result['design_requests']) == 20
+    assert len(result['design_requests']) == count
 
 
 def test_real_scaffold_keeps_unmapped_topics_as_gap_without_invented_locators():
     declared = spine.load_design_topics(STEP1)
     rows = [dict(title='Fundamental Rights and Remedies', book_id='book-a', sheet_start=212, sheet_end=236)]
     result = spine.derive_topic_spine(rows, declared=declared, root=STEP1)
-    assert len(result['topics']) == 20
+    assert len(result['topics']) == len(scaffold_rows())
     covered = [node for node in result['topics'] if node['status'] == 'COVERED']
     gaps = [node for node in result['topics'] if node['status'] == 'GAP']
     assert len(covered) == 1 and covered[0]['title'] == 'Fundamental Rights'
