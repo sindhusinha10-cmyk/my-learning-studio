@@ -1,4 +1,4 @@
-# Skill Index — Consolidated `.studio/skills/`
+# Skill Index - Consolidated `.studio/skills/`
 
 ## Mandatory UI Visual Gate
 

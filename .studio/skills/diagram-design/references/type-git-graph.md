@@ -51,8 +51,8 @@ dark: false
 
 Rules:
 
-- `lanes` contains 2–5 entries. Main/trunk is first and draws on top. One lane is a timeline; more than five is two diagrams.
-- `commits` contains 4–16 entries on a shared column grid. Fewer than four cannot show a branch-off and a merge; more than sixteen needs an overview plus a zoom.
+- `lanes` contains 2-5 entries. Main/trunk is first and draws on top. One lane is a timeline; more than five is two diagrams.
+- `commits` contains 4-16 entries on a shared column grid. Fewer than four cannot show a branch-off and a merge; more than sixteen needs an overview plus a zoom.
 - A merge commit declares exactly two parents. Both parents sit on earlier columns and on different lanes. A merge drawn as a plain line with no merge commit is a different (wrong) grammar.
 - At most two commits are `focal: true`. Typical focals are the hotfix and the tagged release.
 - `tag` is optional and names an existing commit. Tags are small outlined labels above that commit, not a fifth lane.
@@ -66,8 +66,8 @@ The canonical `doc-wide` canvas is `1280×720`. All structural coordinates sit o
 ```text
 outer_x          = 80
 lane_label_x     = 88
-lane_ys (2–3)    = 240, 380, 520        # 140px pitch
-lane_ys (4–5)    = 216, 312, 408, 504, 600   # 96px pitch, the minimum
+lane_ys (2-3)    = 240, 380, 520        # 140px pitch
+lane_ys (4-5)    = 216, 312, 408, 504, 600   # 96px pitch, the minimum
 col_origin       = 280
 col_pitch        = 120                  # maximum; shrink for wide graphs (below)
 col_x(i)         = col_origin + i * col_pitch
@@ -93,15 +93,15 @@ Time reads left to right on the column grid. Every commit sits on its lane's `y`
 
 - A commit is a small filled dot at `(col_x(i), lane_y)`.
 - A merge commit is the same dot plus a thin outline ring, and it is the only vertex with two incoming connectors.
-- Leave most commits unlabelled. Name the merge, the hotfix, or the tag — not every hash.
+- Leave most commits unlabelled. Name the merge, the hotfix, or the tag - not every hash.
 
 ### Connectors
 
 - On-lane history is a horizontal run along the rail (`M x1,y H x2`).
-- A **branch-off** leaves the parent at the parent's column: vertical first, then horizontal on the child lane (`M px,py V cy H cx`). Dropping after a run along the parent rail reads as branching from a column with no commit. The whole path is that elbow — extra corners, a later diagonal, or a second `M` are not a connection.
+- A **branch-off** leaves the parent at the parent's column: vertical first, then horizontal on the child lane (`M px,py V cy H cx`). Dropping after a run along the parent rail reads as branching from a column with no commit. The whole path is that elbow - extra corners, a later diagonal, or a second `M` are not a connection.
 - A **merge** runs on the source lane and turns into the merge dot at the merge column: horizontal then vertical (`M sx,sy H mx V my`). Rising at the source column and then running along the destination rail is indistinguishable from that rail.
 - No connector segment may be collinear with a lane line other than the source or child lane it is drawing. Two connectors may meet at a commit; they must not share a vertical or horizontal run. Cut a release branch from a later main commit than the feature merge so the two verticals do not occupy the same ink.
-- Two commits must not share a lane and a column. Two commits must not share a column if a merge would have to pass through the other — move the merge one column later.
+- Two commits must not share a lane and a column. Two commits must not share a column if a merge would have to pass through the other - move the merge one column later.
 - Empty columns are allowed. Column `i` still sits at `col_origin + i × col_pitch`; an unused index does not stretch the gap between occupied dots.
 - Bake corners as one continuous `M/H/V/L` path; a slant with an arrowhead is not (SKILL.md §6).
 - Connectors never run right-to-left. Parent columns are strictly earlier than the child.
@@ -126,9 +126,9 @@ Do not assign a rainbow of lane colours. Branch identity is the name at the rail
 
 Use a bottom strip when the focal dots need a key. The canonical examples show:
 
-- muted dot — `Commit`
-- coral dot — `Hotfix / release`
-- outlined chip — `Tag`
+- muted dot - `Commit`
+- coral dot - `Hotfix / release`
+- outlined chip - `Tag`
 
 If the title already names the tagged release and the coral dots are obvious, drop the legend.
 
@@ -136,8 +136,8 @@ If the title already names the tagged release and the coral dots are obvious, dr
 
 ## 5. Reproducibility checklist
 
-1. Lane count is 2–5, main on top, rails at least 96px apart, every rail inside the canvas (140px pitch for 2–3 lanes, 96px from y=216 for 4–5).
-2. Commit count is 4–16. Every dot sits on its lane `y` and on the shared column grid. Two commits do not share a lane and a column. Unused column indices keep the same pitch.
+1. Lane count is 2-5, main on top, rails at least 96px apart, every rail inside the canvas (140px pitch for 2-3 lanes, 96px from y=216 for 4-5).
+2. Commit count is 4-16. Every dot sits on its lane `y` and on the shared column grid. Two commits do not share a lane and a column. Unused column indices keep the same pitch.
 3. Every merge commit has exactly two incoming connectors from earlier columns on different lanes.
 4. A branch is the whole parent-column-then-child-lane elbow. A merge is the whole source-lane-then-merge-column elbow. No second `M`, no later diagonal, no extra corners. No segment runs along a lane it is not drawing. Two connectors do not share a run. No connector runs right-to-left. Elbows are orthogonal, never a marked diagonal.
 5. Tags attach to an existing commit. At most two commits wear coral, including fills set by `style` or inherited from an ancestor.
@@ -151,8 +151,8 @@ If the title already names the tagged release and the coral dots are obvious, dr
 The checker reads attributes, so every mark binds itself to a lane, a column, and (for connectors and tags) the commits it names.
 
 - **Bindings.** Each commit is a `<circle data-commit>` with `data-lane` and `data-column`. Merge commits also carry `data-kind="merge"`. Each connector is a `<path data-from data-to>` whose `d` is an absolute `M/H/V/L` elbow. Each tag is a `<text data-tag data-commit>`. Each lane has one `<line data-lane data-y>` rail and one `<text data-lane>` label.
-- **Geometry.** Every commit `cy` matches its lane `data-y`; every commit `cx` matches its column on one shared pitch (`col_origin + i × pitch`, so unused column indices do not stretch the gap). Two commits must not share a lane and a column. Merge commits have exactly two incoming connectors; those sources are earlier columns on different lanes. Connector endpoints land on the named commits; no `x` in the path decreases. Each connector is one continuous orthogonal `M/H/V/L` elbow — a second moveto or an unsupported command is not a connection. A branch connector's whole route is vertical at the parent column then horizontal on the child lane; a merge connector's whole route is horizontal on the source lane then vertical at the merge column. A horizontal segment may sit on the lane it is drawing, not on another rail. Two connectors may meet at a commit, not share a segment. A connector touches no commit dot other than the two it names. Tags sit above the commit they name. Lanes do not overlap, and every lane rail sits inside the root `viewBox` height with room for a commit radius. At most two commit fills are the accent, read from the `fill` attribute, an inline `style`, or the nearest ancestor.
-- **Unpositioned geometry.** Coordinates are raw attributes. A `transform`, an inline `style` that moves a mark, or a `<style>` rule with `transform` / geometry properties is a finding. Bound marks that are hidden (display, visibility, zero opacity) still count, so they fail rather than pass quietly — including a `<style>` rule that hides a bound mark or its parent. A connector with no visible stroke (`stroke="none"`, a transparent color, or `stroke-width="0"`, set inline or inherited) is hidden too and fails, as does a commit dot with no visible paint (`fill="none"` or transparent and no visible stroke).
+- **Geometry.** Every commit `cy` matches its lane `data-y`; every commit `cx` matches its column on one shared pitch (`col_origin + i × pitch`, so unused column indices do not stretch the gap). Two commits must not share a lane and a column. Merge commits have exactly two incoming connectors; those sources are earlier columns on different lanes. Connector endpoints land on the named commits; no `x` in the path decreases. Each connector is one continuous orthogonal `M/H/V/L` elbow - a second moveto or an unsupported command is not a connection. A branch connector's whole route is vertical at the parent column then horizontal on the child lane; a merge connector's whole route is horizontal on the source lane then vertical at the merge column. A horizontal segment may sit on the lane it is drawing, not on another rail. Two connectors may meet at a commit, not share a segment. A connector touches no commit dot other than the two it names. Tags sit above the commit they name. Lanes do not overlap, and every lane rail sits inside the root `viewBox` height with room for a commit radius. At most two commit fills are the accent, read from the `fill` attribute, an inline `style`, or the nearest ancestor.
+- **Unpositioned geometry.** Coordinates are raw attributes. A `transform`, an inline `style` that moves a mark, or a `<style>` rule with `transform` / geometry properties is a finding. Bound marks that are hidden (display, visibility, zero opacity) still count, so they fail rather than pass quietly - including a `<style>` rule that hides a bound mark or its parent. A connector with no visible stroke (`stroke="none"`, a transparent color, or `stroke-width="0"`, set inline or inherited) is hidden too and fails, as does a commit dot with no visible paint (`fill="none"` or transparent and no visible stroke).
 - **Vocabulary treaty.** `data-commit` on a `<circle>` is this contract. `data-value` (beeswarm), `data-q1` (box plot), `data-span` (arc diagram), `data-size` (bubble), `data-series` (slopegraph), and `data-ranks` (bump) are never bound here.
 
 A minimal four-commit figure that passes:
@@ -195,6 +195,6 @@ A `gitGraph` block imports through [import-mermaid.md](import-mermaid.md). The e
 
 ## Examples
 
-- `assets/example-git-graph.html` — minimal light.
-- `assets/example-git-graph-dark.html` — minimal dark with the same topology.
-- `assets/example-git-graph-full.html` — full editorial with unchanged geometry.
+- `assets/example-git-graph.html` - minimal light.
+- `assets/example-git-graph-dark.html` - minimal dark with the same topology.
+- `assets/example-git-graph-full.html` - full editorial with unchanged geometry.

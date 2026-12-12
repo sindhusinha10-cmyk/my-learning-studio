@@ -36,7 +36,7 @@ dark: false
 
 Rules:
 
-- `steps` contains 3–7 entries. Fewer than three is a list; more than seven needs grouping or a second diagram.
+- `steps` contains 3-7 entries. Fewer than three is a list; more than seven needs grouping or a second diagram.
 - Exactly one step is `focal: true`. It is the decision, transformation, or risk the figure exists to emphasize.
 - `number` is two digits for fewer than 100 steps (`01`, `02`, …) so the rail scans evenly.
 - `description` is one or two short lines, each no longer than 26 characters at the standard ramp. Rewrite rather than shrink.
@@ -69,7 +69,7 @@ legend_rule_y    = 600
 legend_y         = 636
 ```
 
-This yields a 224px stage for 3–5 steps, 184px for 6, and 160px for 7. Keep `stage_w` on the 4px grid, center the combined rail, and preserve at least 24px between description columns. If copy does not fit the narrower six- or seven-stage columns, widen the canvas or rewrite the copy; do not reduce the type ramp.
+This yields a 224px stage for 3-5 steps, 184px for 6, and 160px for 7. Keep `stage_w` on the 4px grid, center the combined rail, and preserve at least 24px between description columns. If copy does not fit the narrower six- or seven-stage columns, widen the canvas or rewrite the copy; do not reduce the type ramp.
 
 ### Rail
 
@@ -103,7 +103,7 @@ This yields a 224px stage for 3–5 steps, 184px for 6, and 160px for 7. Keep `s
 
 One step is focal. Treat its number, guide, rail segment, medallion outline/icon, and title as one visual unit. All remaining steps stay neutral.
 
-Do not assign a different hue to every step. The familiar five-color infographic treatment turns sequence into a legend-reading task and conflicts with the global 1–2 accent rule. If stages genuinely encode categories rather than order, use a chart or another type whose color carries data.
+Do not assign a different hue to every step. The familiar five-color infographic treatment turns sequence into a legend-reading task and conflicts with the global 1-2 accent rule. If stages genuinely encode categories rather than order, use a chart or another type whose color carries data.
 
 ---
 
@@ -111,9 +111,9 @@ Do not assign a different hue to every step. The familiar five-color infographic
 
 Use a bottom strip only when the focal state needs explanation. The canonical examples show:
 
-- neutral outlined medallion — `Stage`
-- accent outlined medallion — `Focal stage`
-- italic note — `Equal spacing shows order, not elapsed time.`
+- neutral outlined medallion - `Stage`
+- accent outlined medallion - `Focal stage`
+- italic note - `Equal spacing shows order, not elapsed time.`
 
 If the title or subtitle already names the focal stage and the distinction is obvious, remove the legend.
 
@@ -121,7 +121,7 @@ If the title or subtitle already names the focal stage and the distinction is ob
 
 ## 5. Reproducibility checklist
 
-1. Step count is 3–7 and exactly one entry is focal.
+1. Step count is 3-7 and exactly one entry is focal.
 2. Step origins, segment widths, medallion centers, and copy anchors derive from §2.
 3. The rail is contiguous; there are no gaps, arrowheads, or diagonal connectors.
 4. Every medallion has an opaque paper mask beneath its outline.

@@ -10,7 +10,7 @@ Load this file for `.puml`, `.plantuml`, `.pu`, or Markdown containing fenced `p
 
 ---
 
-## Step 1 — Extract the IR
+## Step 1 - Extract the IR
 
 Never read a `.puml` file with Read as if it were prose. Locate the installed skill directory, then run:
 
@@ -33,13 +33,13 @@ Sequence edges are numbered in source order (the `#` column). Each fragment bran
 
 If the extractor exits 2, report its message verbatim and stop. Do not render the source, paste it into an online editor, or shell out to PlantUML as a fallback.
 
-## Step 2 — Set the four dials
+## Step 2 - Set the four dials
 
 Set `--format`, `--size`, `--detail`, and `--audience` from [`output-spec.md`](output-spec.md) before drawing. Infer what the destination makes obvious, and ask once if a choice changes the result materially. The digest's `budget:` line determines whether the requested combination fits.
 
 Command-level flags are `--format`, `--size`, `--detail`, `--audience`, optional `--type`, `--diagram`, `--variant`, and `--output`.
 
-## Step 3 — Pick the target type
+## Step 3 - Pick the target type
 
 Kind is a strong content signal. Override it only when the content disagrees, and state the override in one line.
 
@@ -50,15 +50,15 @@ Kind is a strong content signal. Override it only when the content disagrees, an
 
 **Load the chosen `type-*.md` before drawing.** Its layout conventions win over anything the source did.
 
-## Step 4 — Build the semantic model
+## Step 4 - Build the semantic model
 
 1. Name the story in one sentence.
 2. Apply the requested detail level using [`output-spec.md` §3](output-spec.md)'s degrade ladder. Start with unconnected nodes, then the digest's collapsible groups.
-3. Pick 1–2 focal nodes using the hubs as evidence, not as an automatic answer.
+3. Pick 1-2 focal nodes using the hubs as evidence, not as an automatic answer.
 4. Rewrite labels for the audience. Preserve proper nouns and meaning; strip Creole/HTML to the digest's plain text.
 5. Preserve sequence order, activation spans, combined fragments, class members, relationship kind, cardinality, and navigability.
 
-## Step 5 — Redraw
+## Step 5 - Redraw
 
 - Start from a blank `viewBox` selected by the size preset. PlantUML positions do not exist in the source, and a renderer's positions must not be recreated.
 - Discard source colors, fonts, sprites, and `skinparam` / `!theme`. One accent plus the ink ramp replaces the source skin.
@@ -66,12 +66,12 @@ Kind is a strong content signal. Override it only when the content disagrees, an
 - Reroute all connections with the SKILL.md §6 connector rules.
 - Do not add a component merely to fill space. Imports remain bounded by source meaning.
 
-## Step 6 — Deliver
+## Step 6 - Deliver
 
 1. Write the self-contained HTML.
 2. Run the SKILL.md §9 taste gate and [`output-spec.md` §6](output-spec.md) checklist.
 3. Export SVG/PNG only when requested, following [`export.md`](export.md).
-4. Report the fidelity ledger: source count, drawn count, and every merge, collapse, or drop — the extractor's `discarded:` line (skinparam, refused includes) is the starting inventory.
+4. Report the fidelity ledger: source count, drawn count, and every merge, collapse, or drop - the extractor's `discarded:` line (skinparam, refused includes) is the starting inventory.
 
 ---
 
@@ -100,7 +100,7 @@ Several `@startuml`…`@enduml` regions in one file, or several fenced `plantuml
 
 ## Trust boundary
 
-Parse bounded text only. These constructs **count into the discard ledger and fail closed** with `include not inlined` (exit 2) — do not walk the filesystem or the network:
+Parse bounded text only. These constructs **count into the discard ledger and fail closed** with `include not inlined` (exit 2) - do not walk the filesystem or the network:
 
 `!include`, `!includeurl`, `!includesub`, `!import`, `!theme` from a URL, `!function` / `!procedure` bodies that would run, `%load_json`, and `!define` that expand to includes.
 

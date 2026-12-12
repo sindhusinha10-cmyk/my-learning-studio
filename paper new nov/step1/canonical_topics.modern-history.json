@@ -142,16 +142,16 @@
       "part": "Nationalism, Revolution and the Constitution"
     },
     {
-      "title": "Communalism, Separate Electorates and the Demand for Pakistan",
-      "part": "Nationalism, Revolution and the Constitution"
-    },
-    {
       "title": "Gandhi, Non-Cooperation and Civil Disobedience",
       "part": "The Gandean Era and the Ending of Colonial Rule"
     },
     {
       "title": "The 1930s: Provinces, Parties and Politics",
       "part": "The Gandean Era and the Ending of Colonial Rule"
+    },
+    {
+      "title": "Communalism, Separate Electorates and the Demand for Pakistan",
+      "part": "Nationalism, Revolution and the Constitution"
     },
     {
       "title": "The Second World War and Quit India",
@@ -186,6 +186,14 @@
         "jabalpur",
         "malwa",
         "bundelkhand"
+      ],
+      "subtopics": [
+        "Congress Organisation in the Central Provinces and Berar",
+        "The Nagpur Congress Session of 1920 and the Region",
+        "Non-Cooperation and Civil Disobedience in the Region",
+        "Flag Satyagraha, Salt Agitations and Local Repression",
+        "The Tripuri Congress Session of 1939",
+        "Quit India in the Region and Movements in the Princely States"
       ]
     },
     {

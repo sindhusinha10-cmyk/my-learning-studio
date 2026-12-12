@@ -1,13 +1,13 @@
 # Gantt Chart
 
-**Best for:** project plans and roadmaps — tasks with explicit start and end dates, grouped into phases. Use when the reader needs to see temporal overlap, parallel tracks, and milestone sequencing at a glance.
+**Best for:** project plans and roadmaps - tasks with explicit start and end dates, grouped into phases. Use when the reader needs to see temporal overlap, parallel tracks, and milestone sequencing at a glance.
 
 For task durations, critical paths and total float, use [Schedule network](type-schedule-network.md). Its fixed ES/EF/LS/LF grid and acyclic finish-to-start contract are separate from this view.
 
 ## Layout conventions
 
-- **Left label column:** x=20–200 (180px). Task names in the `node-name` role at 11px 600. Phase labels as `eyebrow` 7px above each group.
-- **Timeline area:** x=200–960 (760px). Time axis runs left→right.
+- **Left label column:** x=20-200 (180px). Task names in the `node-name` role at 11px 600. Phase labels as `eyebrow` 7px above each group.
+- **Timeline area:** x=200-960 (760px). Time axis runs left→right.
 - **Row height:** 40px per task. Each bar occupies h=24px centered in the row (8px top padding).
 - **Time axis:** `arrow-label` role 8px week/month labels at x=200+i×pitch, y=56 (just above first task row). A hairline separator at y=64.
 - **Phase grouping:** a subtle zone rect (same pattern as architecture zone) behind each phase's rows, with an eyebrow label in the top-left margin. Use `ink @ 0.02` fill, `ink @ 0.10` stroke.
@@ -42,6 +42,6 @@ Duration in pixels: `(end_week - start_week) × pitch`. Pitch = timeline_width /
 
 ## Examples
 
-- `assets/example-gantt.html` — minimal light
-- `assets/example-gantt-dark.html` — minimal dark
-- `assets/example-gantt-full.html` — full editorial
+- `assets/example-gantt.html` - minimal light
+- `assets/example-gantt-dark.html` - minimal dark
+- `assets/example-gantt-full.html` - full editorial

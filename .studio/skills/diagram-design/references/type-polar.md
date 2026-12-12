@@ -1,6 +1,6 @@
 # Polar Chart
 
-**Best for:** one quantitative series across 4–8 categories whose clockwise order is meaningful.
+**Best for:** one quantitative series across 4-8 categories whose clockwise order is meaningful.
 
 ## Input contract
 
@@ -11,14 +11,14 @@ scale:
   min: 0
   max: 100
 categories:
-  - { label: "00–03", value: 32 }
-  - { label: "03–06", value: 18 }
-  - { label: "06–09", value: 24 }
-  - { label: "09–12", value: 58 }
-  - { label: "12–15", value: 100, focal: true }
-  - { label: "15–18", value: 82 }
-  - { label: "18–21", value: 76 }
-  - { label: "21–24", value: 45 }
+  - { label: "00-03", value: 32 }
+  - { label: "03-06", value: 18 }
+  - { label: "06-09", value: 24 }
+  - { label: "09-12", value: 58 }
+  - { label: "12-15", value: 100, focal: true }
+  - { label: "15-18", value: 82 }
+  - { label: "18-21", value: 76 }
+  - { label: "21-24", value: 45 }
 start_angle: -90
 clockwise: true
 source_note: "Illustrative normalized workload profile"
@@ -29,7 +29,7 @@ Validation rules:
 1. `scale.min` is exactly `0`; truncated radial scales are invalid.
 2. `scale.max` is finite and greater than `0`.
 3. Every value is finite and satisfies `0 <= value <= scale.max`.
-4. Category labels are unique after trimming and category count is 4–8.
+4. Category labels are unique after trimming and category count is 4-8.
 5. At most one category is focal.
 6. Categories retain input order; sorting by value would destroy circular meaning.
 
@@ -61,7 +61,7 @@ For `v = 0`, `radius_i = 0`. Render no value ray and no endpoint marker. Keep th
 Version 1 supports:
 
 - one quantitative series;
-- 4–8 equally spaced categories in a meaningful clockwise order;
+- 4-8 equally spaced categories in a meaningful clockwise order;
 - a shared linear scale with `min = 0` and `max > 0`;
 - five circular grid rings at 20%, 40%, 60%, 80%, and 100%;
 - one optional focal category rendered with the accent token;
@@ -106,7 +106,7 @@ The minimal examples use the full 1000×520 canvas. The full-editorial example p
 
 ## Complexity budget
 
-- 4–8 categories.
+- 4-8 categories.
 - Exactly one quantitative series.
 - At most one focal category.
 - Five grid rings and one numeric value label per category. Numeric labels must be visible through their ancestors: ancestor `display="none"` and zero opacity suppress descendants, while an explicit child `visibility="visible"` can restore inherited hidden visibility.
@@ -131,6 +131,6 @@ The minimal examples use the full 1000×520 canvas. The full-editorial example p
 
 ## Examples
 
-- `assets/example-polar.html` — minimal light.
-- `assets/example-polar-dark.html` — minimal dark with the same dataset and geometry.
-- `assets/example-polar-full.html` — full editorial with three unequal summary cards and unchanged chart geometry.
+- `assets/example-polar.html` - minimal light.
+- `assets/example-polar-dark.html` - minimal dark with the same dataset and geometry.
+- `assets/example-polar-full.html` - full editorial with three unequal summary cards and unchanged chart geometry.

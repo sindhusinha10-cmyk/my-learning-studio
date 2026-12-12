@@ -1,6 +1,6 @@
 # SBGN
 
-**Best for:** a biological process as a bipartite species/process graph — carotenoid cleavage, a signalling cascade, a metabolic map — where each reaction is a process node, each molecule is a species node, and every arc has a role (consumption, production, reversible, modulation). Use when the reader must see *what is consumed, what is produced, and inside which compartment*.
+**Best for:** a biological process as a bipartite species/process graph - carotenoid cleavage, a signalling cascade, a metabolic map - where each reaction is a process node, each molecule is a species node, and every arc has a role (consumption, production, reversible, modulation). Use when the reader must see *what is consumed, what is produced, and inside which compartment*.
 
 **Not this type:**
 
@@ -67,14 +67,14 @@ The file has exactly one `<svg data-diagram="sbgn">`. Process squares are 32×32
 
 ## Anti-patterns
 
-- A species–species arrow with no process node — that is a flowchart, and it hides the reaction.
+- A species-species arrow with no process node - that is a flowchart, and it hides the reaction.
 - A database or architecture box used as a macromolecule.
-- Colour as the only distinction between consumption and modulation — the markers must differ, because greyscale still has to tell them apart.
-- Importing SBML or SBGN-ML in this skill — author from the prompt; an extractor is a later, separate surface.
-- Flattening the compartment into a caption (`all of this is cytosol`) — the compartment is a glyph.
+- Colour as the only distinction between consumption and modulation - the markers must differ, because greyscale still has to tell them apart.
+- Importing SBML or SBGN-ML in this skill - author from the prompt; an extractor is a later, separate surface.
+- Flattening the compartment into a caption (`all of this is cytosol`) - the compartment is a glyph.
 
 ## Examples
 
-- `assets/example-sbgn.html` — Bruno carotenoid cleavage, minimal light
-- `assets/example-sbgn-dark.html` — identical IDs, topology, and coordinates, dark
-- `assets/example-sbgn-full.html` — full editorial treatment of the same map
+- `assets/example-sbgn.html` - Bruno carotenoid cleavage, minimal light
+- `assets/example-sbgn-dark.html` - identical IDs, topology, and coordinates, dark
+- `assets/example-sbgn-full.html` - full editorial treatment of the same map

@@ -12,7 +12,7 @@ Use two diagnostic modes:
 
 - **Installed-skill mode** (default): check the runtime and the resolved skill
   installation. Do not require maintainer-only repository files. This mode
-  still runs every host-aware check below — install-channel detection,
+  still runs every host-aware check below - install-channel detection,
   marketplace version alignment, Pi pinning, and the Cowork mirror check all
   diagnose installed skills, not just maintainer checkouts.
 - **Maintainer-checkout mode**: use this only when the resolved installation
@@ -23,9 +23,9 @@ Use two diagnostic modes:
 
 Optional flags:
 
-- `--strict` — treat warnings as failures in the final summary.
-- `--json` — print a machine-readable JSON report in addition to human summary.
-- `--host <claude-code|cowork|codex|cursor|pi|auto>` — select the host profile
+- `--strict` - treat warnings as failures in the final summary.
+- `--json` - print a machine-readable JSON report in addition to human summary.
+- `--host <claude-code|cowork|codex|cursor|pi|auto>` - select the host profile
   the diagnostics target. Default is `auto`.
 
 If no flags are provided, run in standard mode with `--host auto`.
@@ -54,12 +54,12 @@ path under a host plugin directory (`.claude/plugins`, `.codex/plugins`,
 other rule: the marketplace packages the repository root, so those installs
 carry every maintainer marker and can carry `.git` metadata.
 
-- `maintainer-checkout` — all maintainer markers above are present.
-- `git` — `.git` metadata exists at the installation root (editable installs,
+- `maintainer-checkout` - all maintainer markers above are present.
+- `git` - `.git` metadata exists at the installation root (editable installs,
   `pi install <git-url>` checkouts).
-- `marketplace` — the installation path contains a marketplace cache segment
+- `marketplace` - the installation path contains a marketplace cache segment
   (`plugins`, `plugin-cache`, `marketplace`, `marketplaces`).
-- `copied` — none of the above (agent-installed or hand-copied skill
+- `copied` - none of the above (agent-installed or hand-copied skill
   directories).
 
 ## Required checks
@@ -97,18 +97,18 @@ Run all checks in this order and report each as `pass`, `warn`, or `fail`.
 - Report the resolved host profile and install channel with their evidence.
 - Print the matching update/reinstall recipe (all cited from the README Install
   section):
-  - `marketplace` + `claude-code` — enable auto-update via `/plugin` →
+  - `marketplace` + `claude-code` - enable auto-update via `/plugin` →
     **Marketplaces** → **diagram-design**, run `/reload-plugins` when prompted;
     reinstall with `/plugin install diagram-design@diagram-design`.
-  - `marketplace` + `codex` — `codex plugin marketplace upgrade diagram-design`,
+  - `marketplace` + `codex` - `codex plugin marketplace upgrade diagram-design`,
     then start a new session.
-  - `marketplace` + `cowork` — updates sync from the organization's private
+  - `marketplace` + `cowork` - updates sync from the organization's private
     mirror when a plugin version-bump PR merges to its default branch.
-  - `git` + `pi` — `pi update --extensions`, then `/reload` in an open session.
-  - `git` (other hosts) — `git pull` in the checkout, then reload the skill.
-  - `copied` — replace the copied `skills/diagram-design` directory from a
+  - `git` + `pi` - `pi update --extensions`, then `/reload` in an open session.
+  - `git` (other hosts) - `git pull` in the checkout, then reload the skill.
+  - `copied` - replace the copied `skills/diagram-design` directory from a
     newer checkout (for `cursor`, re-running the agent install also works).
-  - `maintainer-checkout` — `git pull` and re-run the CONTRIBUTING gates.
+  - `maintainer-checkout` - `git pull` and re-run the CONTRIBUTING gates.
 - This check is informational (`pass`); it exists so warn/fail checks can
   reference a concrete recipe.
 
@@ -152,7 +152,7 @@ Run all checks in this order and report each as `pass`, `warn`, or `fail`.
 - Read the full version from the installed `.claude-plugin/plugin.json` and
   advise confirming the active plugin version the host reports (for example
   `/plugin` in Claude Code) equals it before debugging stale-behavior
-  reports — marketplace auto-update can lag until the session reloads.
+  reports - marketplace auto-update can lag until the session reloads.
 - `SKILL.md` `metadata.version` declares only MAJOR.MINOR (for example `2.6`
   against a `2.6.136` package), so compare it to the manifest at MAJOR.MINOR
   only; `warn` with the reinstall recipe when those differ. Without a readable

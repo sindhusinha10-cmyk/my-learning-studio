@@ -8,9 +8,9 @@ and cycles. A schedule network's box grid carries computed timings, not fan-in.
 
 ## Input and calculation
 
-The initial contract is a connected DAG of 2–8 tasks, at most 12 directed links
+The initial contract is a connected DAG of 2-8 tasks, at most 12 directed links
 and five precedence ranks. Durations are positive decimals, with at most nine
-integer digits and six fractional digits; one lowercase unit of 1–8 letters is
+integer digits and six fractional digits; one lowercase unit of 1-8 letters is
 explicit. No calendars, resource constraints, deadlines, lag/lead, probabilistic
 PERT estimates or zero-duration milestones. Reject these rather than guessing.
 A task's name has at most 18 ASCII letters/digits/spaces/hyphens; split a dense
@@ -38,7 +38,7 @@ share x; rank is the longest predecessor chain, increasing left to right. Rank
 spacing is at least box width plus 40px. Multiple starts/ends are valid.
 
 Task and precedence groups must be direct children of the root SVG. Every task
-has one paper rectangle, first in its group: width 192–240px (equal
+has one paper rectangle, first in its group: width 192-240px (equal
 across the view), height 176px, `rx="4"`. Text uses explicit house ink and
 `Geist Mono, monospace`. The repeated labelled schedule grid is:
 
@@ -85,7 +85,7 @@ scanner does not claim these open-head groups.
 
 The fragment illustrates bindings, not a complete valid page. All eight fields
 above are required once per task, with `data-schedule-field` equal to the field
-name. IDs are unique uppercase identifiers of 1–6 letters/digits/hyphens, starting
+name. IDs are unique uppercase identifiers of 1-6 letters/digits/hyphens, starting
 with a letter. Each link is a `g` with `data-schedule-link="finish-to-start"`,
 `data-from`, `data-to`, recomputed `data-critical="true|false"` and
 `data-diagram-role="precedence"`, containing exactly the shaft and open head.
@@ -141,6 +141,6 @@ these bound SVG fields and the truth of input estimates are not certified.
 
 ## Examples
 
-- `assets/example-schedule-network.html` — minimal light; finish 9 days, C float 1.
-- `assets/example-schedule-network-dark.html` — the same task graph on dark paper.
-- `assets/example-schedule-network-full.html` — the same graph with reading notes.
+- `assets/example-schedule-network.html` - minimal light; finish 9 days, C float 1.
+- `assets/example-schedule-network-dark.html` - the same task graph on dark paper.
+- `assets/example-schedule-network-full.html` - the same graph with reading notes.

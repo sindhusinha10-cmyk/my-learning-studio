@@ -1291,6 +1291,7 @@ function ownerGateBadge(status) {
 }
 
 export function WorkspacePilotCalibration({ subject = null, apiBase = '', book = null }) {
+  const online = useOnline();
   const q = subject ? `?subject=${encodeURIComponent(subject)}` : '';
   const state = useLiveJson(apiBase, subject ? `/api/step2/state${q}` : null);
   const gates = useLiveJson(apiBase, subject ? `/api/pipeline/gates?subject=${encodeURIComponent(subject)}` : null);
@@ -1403,6 +1404,73 @@ export function WorkspacePilotCalibration({ subject = null, apiBase = '', book =
       </div>
 
       <div className="card panel-animate">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-[var(--text)]">Calibration Readiness</h3>
+          <button
+            type="button"
+            onClick={runDryRun}
+            disabled={dryRun.busy || !subject || !online}
+            title={!online ? 'Offline: reconnect to run the dry-run' : undefined}
+            className="btn text-xs min-h-[44px] md:min-h-0"
+          >
+            {dryRun.busy ? 'Running...' : 'Run Offline Dry-Run'}
+          </button>
+        </div>
+        {calibration.loading && <LoadingRow label="Loading pilot calibration..." />}
+        {calibration.error && <ErrorBanner message={calibration.error} onRetry={calibration.reload} />}
+        {cal && (
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span
+              className={
+                cal.state === 'PASS'
+                  ? 'badge badge-ok'
+                  : cal.state === 'FAIL'
+                    ? 'badge badge-danger'
+                    : cal.state === 'READY'
+                      ? 'badge badge-warn'
+                      : 'badge'
+              }
+            >
+              {cal.state}
+            </span>
+            <span className="badge">
+              benchmark {cal.benchmark?.present ? 'present' : 'missing'}
+            </span>
+            <span className="badge">
+              {cal.benchmark?.metadata?.gold_set_count ?? 0} gold cases
+            </span>
+            <span className="badge">
+              results {cal.results?.present ? cal.results?.summary?.calibration_verdict || 'recorded' : 'not run'}
+            </span>
+            <span className="badge">{cal.pilot_outputs?.length || 0} pilot outputs</span>
+            <span className="text-[var(--muted-foreground)]">
+              Owner gate: {cal.owner_gate?.status || 'PENDING_M4_REVIEW'} (never auto-signed)
+            </span>
+          </div>
+        )}
+        {dryRun.error && <div className="mt-2"><ErrorBanner message={dryRun.error} /></div>}
+        {calChecks.length > 0 && (
+          <ul className="mt-2 space-y-1 text-[11px]">
+            {calChecks.map((c, idx) => (
+              <li key={c.name || idx} className="flex flex-wrap items-baseline gap-1.5">
+                <span className={c.ok ? 'badge badge-ok text-[9px]' : 'badge badge-danger text-[9px]'}>
+                  {c.ok ? 'OK' : 'BLOCKED'}
+                </span>
+                <span className="font-medium text-[var(--text)]">{c.name}</span>
+                <span className="text-[var(--muted-foreground)]">{c.detail}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {dryRun.result && (
+          <p className="mt-2 text-[10px] text-[var(--muted-foreground)]">
+            Dry-run: offline {String(dryRun.result.offline)} | paid AI calls {dryRun.result.paid_ai_calls} |
+            {' '}candidates {dryRun.result.candidates?.length || 0} | overall {dryRun.result.ok ? 'ready' : 'blocked'}
+          </p>
+        )}
+      </div>
+
+      <div className="card panel-animate">
         <h3 className="mb-2 text-sm font-bold text-[var(--text)]">Pilot Calibration Owner Gate</h3>
         {gates.loading && <LoadingRow label="Loading gate ledger..." />}
         {gates.error && <ErrorBanner message={gates.error} onRetry={gates.reload} />}
@@ -1487,7 +1555,9 @@ export function WorkspaceEditorialVisual({
   const [pinNote, setPinNote] = useState('');
   const [pinState, setPinState] = useState({ busy: false, error: null });
   const isMobile = useIsMobile();
-  const [mobilePane, setMobilePane] = useState('reader'); // chapters | reader | suggestions
+  // On a phone, open on the chapter list first: the reader pane is useless
+  // until a chapter is picked, and the list is what the user came for.
+  const [mobilePane, setMobilePane] = useState(isMobile ? 'chapters' : 'reader'); // chapters | reader | suggestions
 
   const chapters = Array.isArray(state.data?.chapters) ? state.data.chapters : [];
   const filteredChapters = useMemo(
@@ -1503,6 +1573,13 @@ export function WorkspaceEditorialVisual({
       }),
     [chapters, filterText, statusFilter]
   );
+
+  // The chapter filter changes the list under selectedIndex; reset to the
+  // first match so the reader never points at a chapter that was filtered out
+  // (or, worse, a different chapter than the one highlighted in the list).
+  useEffect(() => {
+    if (selectedIndex !== 0 && onSelectIndex) onSelectIndex(0);
+  }, [filterText, statusFilter]);
 
   const activeChapter = filteredChapters[selectedIndex] || filteredChapters[0] || null;
   const activeName =
@@ -1763,7 +1840,10 @@ export function WorkspaceEditorialVisual({
                 <iframe
                   title={activeName}
                   srcDoc={chapterFile.data.html}
-                  sandbox=""
+                  // allow-scripts only: no allow-same-origin, so the chapter
+                  // runs its own scripts but can never reach this origin,
+                  // storage or the parent DOM.
+                  sandbox="allow-scripts"
                   className="w-full rounded-lg border border-[var(--border)] bg-white"
                   style={{ minHeight: 520 }}
                 />
@@ -1949,6 +2029,14 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
   const state = useLiveJson(apiBase, subject ? `/api/step5/state${q}` : null);
   const signoff = useLiveJson(apiBase, subject ? `/api/step5/signoff-manifest${q}` : null);
   const book = useLiveJson(apiBase, subject ? `/api/step4/book${q}` : null);
+  const media = useLiveJson(
+    apiBase,
+    subject ? `/api/v2/subjects/${encodeURIComponent(subject)}/media-provenance` : null
+  );
+  const chapterList = useLiveJson(apiBase, subject ? `/api/step3/state${q}` : null);
+  const chapters = Array.isArray(chapterList.data?.chapters) ? chapterList.data.chapters : [];
+  const mediaSummary = media.data?.summary || null;
+  const mediaFiles = Array.isArray(media.data?.files) ? media.data.files : [];
   const [signerName, setSignerName] = useState('');
   const [checksConfirmed, setChecksConfirmed] = useState(false);
   const [signState, setSignState] = useState({ busy: false, error: null, result: null });
@@ -2022,7 +2110,18 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
       const res = await fetch(`${apiBase}/api/v2/books/${encodeURIComponent(subject)}/export-story-seed`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      setSeedExport({ busy: false, error: null, json: JSON.stringify(data, null, 2) });
+      const json = JSON.stringify(data, null, 2);
+      setSeedExport({ busy: false, error: null, json });
+      // Real download: a Blob URL saved as a file, not just text on screen.
+      const blob = new Blob([json], { type: 'application/json' });
+      const href = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = `${subject}-story-seed.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(href);
     } catch (err) {
       setSeedExport({ busy: false, error: `Story seed export failed: ${err.message}`, json: null });
     }
