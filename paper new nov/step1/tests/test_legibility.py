@@ -160,7 +160,11 @@ def test_a_skeleton_node_with_an_unreadable_title_is_not_coverage():
                      sheet_start=40, sheet_end=44, source='toc')])
     skeleton = skeleton_builder.build_skeleton(toc, legacy=None, generated_at='2026-12-09T00:00:00Z')
     nodes = {node['title']: node for node in skeleton['nodes']}
-    garbled = nodes[GARBLED]
+    # The stored title is cleaned (NFKC and dot-leader rules) after the
+    # legibility pass, so the refusal is found by its status, not by the raw
+    # fixture string.
+    garbled = [node for node in skeleton['nodes']
+               if node['status'] == legibility.UNLEGIBLE_STATUS][0]
     assert garbled['status'] == legibility.UNLEGIBLE_STATUS
     assert garbled['unlegible_book_id'] == BOOK_ID
     assert 'U+2044' in garbled['unlegible_codepoints']
@@ -192,5 +196,10 @@ def test_a_topic_never_inherits_coverage_from_an_unreadable_child():
     topic = [node for node in skeleton['nodes'] if node['id'] == 'topic-constitution'][0]
     assert topic['status'] != 'COVERED'
     assert topic['source_map'] == []
-    child = [node for node in skeleton['nodes'] if node.get('title') == GARBLED][0]
+    # The stored title is cleaned after the legibility pass, so the child is
+    # found by its refusal status rather than the raw fixture string.
+    children = [node for node in skeleton['nodes']
+                if node['status'] == legibility.UNLEGIBLE_STATUS and node['id'] != 'topic-constitution']
+    assert children
+    child = children[0]
     assert child['status'] == legibility.UNLEGIBLE_STATUS

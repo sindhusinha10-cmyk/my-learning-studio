@@ -103,16 +103,26 @@ def test_unknown_subject_without_units_reports_unmeasured(tmp_path):
     rows = [row('toc-a', 'Loose chapter', 'book-p', 10, 30)]
     write_subject(tmp_path, nodes, rows)
     # A slug with no registered syllabus tree and no topic node in the skeleton.
-    # Economy, modern-history and polity all have a tree now, so they can no longer
-    # stand for the unmeasured case.
-    result = story_coverage.run(tmp_path, 'geography')
-    assert result['coverage'] is None
+    # Geography has a tree now, so a slug that is not registered at all stands
+    # for the unmeasured case.
+    result = story_coverage.run(tmp_path, 'no-such-subject')
+    # The run still writes an explicit empty coverage record (an honest
+    # disclosure) instead of returning None: no syllabus tree and no topic
+    # nodes means zero units, not silence.
+    coverage = result['coverage']
+    assert coverage is not None
+    assert coverage['syllabus'] is None
+    assert coverage['totals']['units'] == 0
+    assert coverage['rows'] == []
     assert 'not' in result['units_note'].lower() or result['units_note']
     # A subject with no story segment and no topic node has an empty
     # denominator, so the story gates report NOT_RUN instead of a pass.
     assert result['gates']['ok'] is False
+    assert result['gates']['checks']
     assert all(check['state'] == 'NOT_RUN' for check in result['gates']['checks'])
-    assert not (tmp_path / 'coverage.json').exists()
+    # The coverage record is disclosed, but it carries no mapped unit.
+    written = json.loads((tmp_path / 'coverage.json').read_text(encoding='utf-8'))
+    assert written['rows'] == []
 
 
 def test_run_is_deterministic(tmp_path):

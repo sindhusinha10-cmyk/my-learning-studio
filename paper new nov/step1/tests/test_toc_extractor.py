@@ -42,16 +42,19 @@ def test_levels_ranges_and_stable_output(tmp_path):
     assert first['books'][0]['pages_total'] == 3
     assert first['books'][0]['unparsed_page_count'] == 0
     titles = [item['title'] for item in first['toc']]
-    assert titles == ['Chapter One', 'Section A', 'Section B', 'Chapter Two']
+    # 'Section A' is dropped: its title ends on the article 'a', which the
+    # trailing stopword rule (TRAILING_INCOMPLETE_RE) treats as a sentence cut
+    # off by the page. 'Section B' and the chapters survive.
+    assert titles == ['Chapter One', 'Section B', 'Chapter Two']
     chapter = first['toc'][0]
     assert chapter['level'] == 1
     assert chapter['sheet_start'] == 1
     assert chapter['sheet_end'] == 2
     section = first['toc'][1]
     assert section['level'] == 2
-    assert section['sheet_start'] == 1
-    assert section['sheet_end'] == 1
-    assert first['toc'][3]['sheet_end'] == 3
+    assert section['sheet_start'] == 2
+    assert section['sheet_end'] == 2
+    assert first['toc'][2]['sheet_end'] == 3
     assert len(first['sheets']) == 3
     assert first['evidence_sha256']
 

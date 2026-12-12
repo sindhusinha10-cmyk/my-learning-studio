@@ -145,8 +145,10 @@ def test_schema_mismatch_is_refused():
 
 
 def test_unregistered_subject_raises_file_not_found(tmp_path):
+    # 'geography' is registered now (step1/syllabus/geography.json), so a slug
+    # that has no registered tree stands for the refusal.
     with pytest.raises(FileNotFoundError):
-        syl.load_syllabus('geography')
+        syl.load_syllabus('no-such-subject')
 
 
 def test_missing_file_under_an_explicit_root_raises_file_not_found(tmp_path):

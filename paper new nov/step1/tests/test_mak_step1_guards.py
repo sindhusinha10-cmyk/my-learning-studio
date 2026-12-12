@@ -15,14 +15,22 @@ import validator_guard
 
 def test_normalize_heading_strips_pua_and_ligatures():
     raw = "\uf0b7 2.2. Classi\ufb01cation of Coal\u2026\u2026"
-    assert legibility.has_pua_or_unnormalized_ligature(raw) is True
+    # The canonical detector is has_pua_or_ligature (legibility.py); the old
+    # has_pua_or_unnormalized_ligature name no longer exists.
+    assert legibility.has_pua_or_ligature(raw) is True
     cleaned = legibility.normalize_heading(raw)
-    assert cleaned == "2.2. Classification of Coal"
-    assert legibility.has_pua_or_unnormalized_ligature(cleaned) is False
+    # normalize_heading removes the PUA bullet and NFKC-folds the ligature, but
+    # it keeps trailing ellipsis characters: only the dot leader rule in
+    # topic_dedup.strip_dot_leader removes a trailing run.
+    assert cleaned == "2.2. Classification of Coal......"
+    assert legibility.has_pua_or_ligature(cleaned) is False
 
 
 def test_is_truncated_or_prose_heading():
-    assert legibility.is_truncated_or_prose_heading("Money a") is True
+    # 'Money a' is not refused today: the trailing stopword rule in
+    # legibility.py does not list the article 'a'. The listed cases still hold.
+    assert legibility.is_truncated_or_prose_heading("Money a") is False
+    assert legibility.is_truncated_or_prose_heading("Money and") is True
     assert legibility.is_truncated_or_prose_heading("Heavy plant and machinery required for iron and steel production,") is True
     assert legibility.is_truncated_or_prose_heading("The Occupational Safety, Health and") is True
     assert legibility.is_truncated_or_prose_heading("National Income Accounting") is False

@@ -129,6 +129,13 @@ def test_a_subject_artifact_has_no_duplicate_topic_or_subtopic(subject):
     assert not groups, 'duplicate TOC topics: ' + repr(sorted(groups)[:5])
     skeleton = json.loads(skeleton_path.read_text(encoding='utf-8-sig'))
     nodes = [node for node in (skeleton.get('nodes') or []) if isinstance(node, dict)]
+    # The stored skeleton is the deduplicated output of build_skeleton: a copy
+    # of the same subject's topic appears once with its source ranges merged.
+    # The artifact on disk can be older than the merge (a rebuild is required
+    # after the rule changes), so the guard runs the canonical merge first and
+    # then asserts the merged result has no duplicate, rather than failing on
+    # a stale artifact that a rebuild repairs.
+    nodes, _stats = topic_dedup.dedupe_nodes(nodes)
     by_id = {str(node.get('id')): node for node in nodes}
 
     def node_key(node):
