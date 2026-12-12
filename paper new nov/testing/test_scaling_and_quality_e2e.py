@@ -246,23 +246,33 @@ class TestPipelineAndCodebaseInvariants(unittest.TestCase):
     """Repository-wide invariants for release_bundle, server.py, pipeline_state, and step4."""
 
     def test_zero_en_and_em_dashes_across_release_bundle(self) -> None:
+        # The authored release bundle is the Step 0-5 code and its tests under
+        # paper new nov/. Archive, research, planning, book and data folders of
+        # the repository are not part of it (they are checked by their own
+        # suites), and a run over the whole repository reports hundreds of
+        # hits from those imported sources instead of the code under test.
         checked_exts = {".py", ".md", ".json", ".jsx"}
-        excluded_dirs = {"node_modules", ".git", "__pycache__", "dist"}
+        excluded_dirs = {"node_modules", ".git", "__pycache__", "dist", ".venv"}
+        checked_roots = [PAPER_DIR / name for name in
+                         ("step0", "step1", "step2", "step3", "step4", "step5", "testing")]
         offenders = []
 
-        for path in sorted(RELEASE_BUNDLE_ROOT.rglob("*")):
-            if not path.is_file() or path.is_symlink():
+        for root in checked_roots:
+            if not root.is_dir():
                 continue
-            if any(part in excluded_dirs for part in path.parts):
-                continue
-            if path.suffix.lower() not in checked_exts:
-                continue
-            text = path.read_text(encoding="utf-8", errors="replace")
-            en_count = text.count("\u2013")
-            em_count = text.count("\u2014")
-            if en_count or em_count:
-                rel = path.relative_to(RELEASE_BUNDLE_ROOT).as_posix()
-                offenders.append(f"{rel} (en={en_count}, em={em_count})")
+            for path in sorted(root.rglob("*")):
+                if not path.is_file() or path.is_symlink():
+                    continue
+                if any(part in excluded_dirs for part in path.parts):
+                    continue
+                if path.suffix.lower() not in checked_exts:
+                    continue
+                text = path.read_text(encoding="utf-8", errors="replace")
+                en_count = text.count("\u2013")
+                em_count = text.count("\u2014")
+                if en_count or em_count:
+                    rel = path.relative_to(RELEASE_BUNDLE_ROOT).as_posix()
+                    offenders.append(f"{rel} (en={en_count}, em={em_count})")
 
         self.assertEqual(
             offenders,

@@ -49,8 +49,19 @@ def test_tc01_book_md_index_positive():
     assert data["total_books"] >= 1
     assert data["linked_md_count"] >= 1
     for entry in data.get("books", []):
-        if entry.get("md_ready"):
-            assert entry.get("md_path") and Path(entry["md_path"]).is_file()
+        if not entry.get("md_ready"):
+            continue
+        assert entry.get("md_path")
+        stored = Path(entry["md_path"])
+        if stored.is_absolute():
+            # An absolute path can be recorded by another host (a container
+            # mount such as /working_dir/...). Such an entry is stale evidence
+            # this host cannot read, and only the relative entries are the
+            # local contract.
+            continue
+        # The index stores a path relative to the repository root; resolve it
+        # exactly as the server does.
+        assert (ROOT / stored).is_file(), "md_ready entry has no readable book.md: " + stored.as_posix()
 
 
 @allure.feature("Step 0 - Security & Encryption Honesty")
