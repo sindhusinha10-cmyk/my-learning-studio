@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Code2, Newspaper, Library, X } from 'lucide-react';
+import { BookOpen, Code2, Newspaper, Library, X, Lock, ScanEye } from 'lucide-react';
 import {
   useLiveJson,
   postJson,
@@ -227,8 +227,10 @@ export function WorkspaceHome({
             {sections.length === 1 ? '' : 'ves'}. A book opens at its latest workspace.
           </p>
         </div>
+        {/* The only New Book CTA on the Library view. The Topbar "+ New Book"
+            raises wizardSignal and reuses this same wizard. */}
         <button type="button" onClick={() => setWizardOpen(true)} className="btn btn-primary">
-          + Add Source / New Book
+          + New Book
         </button>
       </div>
 
@@ -949,6 +951,11 @@ export function WorkspaceEditorialVisual({
   const [filterText, setFilterText] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewFile, setViewFile] = useState('twin');
+  const [xrayOn, setXrayOn] = useState(false);
+  // Local-only lock guard. The backend enforces human_locked only on errata
+  // patches (HTTP 423) and exposes no endpoint to set or clear the flag, so
+  // this never pretends to persist: it only disables actions in this pane.
+  const [lockGuard, setLockGuard] = useState(false);
   const isMobile = useIsMobile();
   const [mobilePane, setMobilePane] = useState('reader'); // chapters | reader | suggestions
 
@@ -978,6 +985,32 @@ export function WorkspaceEditorialVisual({
       ? `/api/step3/chapter?name=${encodeURIComponent(activeName)}&subject=${encodeURIComponent(subject)}`
       : null
   );
+
+  const humanLocked = Boolean(activeChapter && activeChapter.human_locked);
+  const isLocked = humanLocked || lockGuard;
+
+  // Never render archived legacy chapter HTML or QA scratch files in the v2
+  // reader. Checked against both the requested name and the served payload.
+  const LEGACY_CHAPTER_RE = /^(legacy-.*\.html|_qa_test_.*\.html)$/i;
+  const servedName = String(chapterFile.data?.name || '');
+  const legacyChapterBlocked = Boolean(
+    activeName &&
+      (LEGACY_CHAPTER_RE.test(String(activeName)) || LEGACY_CHAPTER_RE.test(servedName))
+  );
+
+  // Grounding metadata the X-Ray lens can show, restricted to fields the
+  // chapter object actually carries. Nothing is fetched for this.
+  const xrayFacts = activeChapter
+    ? [
+        { label: 'Chapter', value: activeChapter.name },
+        { label: 'Updated', value: activeChapter.updated_at },
+        { label: 'Freshness', value: activeChapter.freshness_badge },
+        { label: 'Evidence', value: activeChapter.freshness?.latest_evidence_sha256 },
+        { label: 'Current', value: activeChapter.freshness?.latest_current_sha256 },
+        { label: 'Bytes', value: activeChapter.bytes != null ? formatBytes(activeChapter.bytes) : null },
+        { label: 'Exam companion', value: activeChapter.exam_companion_name },
+      ].filter((f) => f.value !== null && f.value !== undefined && f.value !== '')
+    : [];
 
   const chaptersPane = (
       <aside className="card panel-animate xl:col-span-3">
@@ -1071,14 +1104,30 @@ export function WorkspaceEditorialVisual({
               .exam_companion.html
             </button>
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
             {lastTriageAction && <span className="">{lastTriageAction}</span>}
-            <a
-              className="btn text-[11px]"
-              href={`#/legacy/step3${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`}
+            <button
+              type="button"
+              onClick={() => setXrayOn((v) => !v)}
+              aria-pressed={xrayOn}
+              className={`btn inline-flex items-center gap-1 text-[11px] ${xrayOn ? 'btn-primary' : ''}`}
             >
-              Open Legacy Step 3
-            </a>
+              <ScanEye size={12} aria-hidden="true" /> X-Ray
+            </button>
+            <button
+              type="button"
+              onClick={() => setLockGuard((v) => !v)}
+              aria-pressed={isLocked}
+              disabled={humanLocked}
+              title={
+                humanLocked
+                  ? 'Chapter is human_locked. Unlocking needs the Owner (errata patches return HTTP 423).'
+                  : 'Local guard only: disables this chapter actions until unlocked. Nothing is saved.'
+              }
+              className={`btn inline-flex items-center gap-1 text-[11px] ${isLocked ? 'btn-danger' : ''}`}
+            >
+              <Lock size={12} aria-hidden="true" /> {isLocked ? 'Locked' : 'Unlock'}
+            </button>
           </div>
         </div>
 
