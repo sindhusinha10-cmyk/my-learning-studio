@@ -14,7 +14,7 @@ import {
   stopIdForStep,
   postJson,
 } from './library.js';
-import { Home, ChevronRight, Book, Search, Sun, Bell, Lock, Unlock } from 'lucide-react';
+import { Home, ChevronRight, Book, Search, Sun, Bell, Lock, Unlock, Plus } from 'lucide-react';
 import NavRail from './NavRail.jsx';
 import MobileTabBar from './MobileTabBar.jsx';
 import BottomSheet from './BottomSheet.jsx';
@@ -87,6 +87,7 @@ export default function StudioShell({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [matteTheme, setMatteTheme] = useState('warm'); // 'warm' | 'cool'
   const [shellView, setShellView] = useState('library'); // library | reports | series | prompt | settings
+  const [wizardSignal, setWizardSignal] = useState(0);
   const [promptOpen, setPromptOpen] = useState(false);
   const [vaultStatus, setVaultStatus] = useState(null);
   const [notifications, setNotifications] = useState([]);
@@ -373,6 +374,7 @@ export default function StudioShell({
           books={books}
           activeBookSlug={activeBookSlug}
           acceptanceBySlug={acceptanceBySlug}
+          wizardSignal={wizardSignal}
           apiBase={apiBase}
           onSelectBook={(slug) => {
             setActiveBookSlug(slug);
@@ -625,34 +627,14 @@ export default function StudioShell({
               })}
             </nav>
           ) : (
-            // Level 1 quick actions: only real actions are wired.
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveStop('home')}
-                className="btn text-xs"
-                style={{ background: 'var(--primary)', borderColor: 'var(--primary)', color: 'var(--on-primary)' }}
-              >
-                <Book size={12} /> Library
-              </button>
+                        // Level 1 quick actions: airy layout.
+            <div className="flex items-center gap-2 max-md:hidden">
               <button
                 type="button"
                 onClick={() => setQuickJumpOpen(true)}
-                className="btn text-xs"
+                className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--muted-foreground)] hover:bg-[var(--muted-bg)] focus-ring"
               >
-                <Search size={12} /> Quick Intake
-              </button>
-              <button type="button" onClick={() => setQuickJumpOpen(true)} className="btn text-xs">
                 Ctrl+K
-              </button>
-              <button
-                type="button"
-                onClick={() => setMatteTheme((t) => (t === 'warm' ? 'cool' : 'warm'))}
-                className="btn text-xs"
-                aria-label={matteTheme === 'warm' ? 'Switch to Cool Matte' : 'Switch to Warm Matte Paper'}
-                title={matteTheme === 'warm' ? 'Cool Matte' : 'Warm Matte Paper (#F6F3EC)'}
-              >
-                <Sun size={12} /> {matteTheme === 'warm' ? 'Warm' : 'Cool'}
               </button>
             </div>
           )}
@@ -669,8 +651,17 @@ export default function StudioShell({
               </button>
             </div>
           )}
-          {/* AI / Vault lock pill and notification bell */}
+          {/* AI / Vault lock pill, Bell, and + New Book */}
           <div className="relative flex items-center gap-2">
+            {!isMobile && (
+              <button
+                type="button"
+                onClick={() => { setActiveStop("home"); setWizardSignal((n) => n + 1); }}
+                className="btn btn-primary text-xs flex items-center gap-1.5"
+              >
+                <Plus size={14} /> New Book
+              </button>
+            )}
             <button
               type="button"
               onClick={() => (isMobile ? setVaultSheetOpen(true) : setShellView('settings'))}

@@ -13,6 +13,273 @@ function asList(value) {
 }
 const PIPELINE_STEPS = ['step0', 'step1', 'step2', 'step3', 'step4', 'step5'];
 
+// --- AI test-design trace --------------------------------------------------
+// The Allure importer stores the ai_thought label of a result file in the
+// ai_thought_test_design column of allure_test_cases, which /api/v2/allure/runs
+// returns inside run.cases. A payload that calls the same thing ai_thought_test
+// is read too, so no trace is dropped for a naming difference.
+function testDesignThought(testCase) {
+  if (!testCase || typeof testCase !== 'object') return '';
+  const value = testCase.ai_thought_test_design || testCase.ai_thought_test || '';
+  return String(value || '').trim();
+}
+
+function TestDesignTraceSection({ runs, loading, error, onRetry }) {
+  if (loading) {
+    return (
+      <section className="card space-y-2" aria-label="What AI Thought While Creating Each Test Case">
+        <h3 className="text-sm font-bold text-[var(--text)]">What AI Thought While Creating Each Test Case</h3>
+        <LoadingRow label="Loading AI test-design trace..." />
+      </section>
+    );
+  }
+  if (error) {
+    return (
+      <section className="card space-y-2" aria-label="What AI Thought While Creating Each Test Case">
+        <h3 className="text-sm font-bold text-[var(--text)]">What AI Thought While Creating Each Test Case</h3>
+        <ErrorBanner message={error} onRetry={onRetry} />
+      </section>
+    );
+  }
+  const rows = [];
+  for (const run of runs) {
+    for (const testCase of asList(run.cases)) {
+      if (!testCase || typeof testCase !== 'object') continue;
+      rows.push({ run, testCase, thought: testDesignThought(testCase) });
+    }
+  }
+  const withTrace = rows.filter((row) => row.thought);
+  return (
+    <section className="card space-y-2" aria-label="What AI Thought While Creating Each Test Case">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-sm font-bold text-[var(--text)]">What AI Thought While Creating Each Test Case</h3>
+        <span className="badge">{withTrace.length} of {rows.length} test case(s) carry a trace</span>
+      </div>
+      {rows.length === 0 ? (
+        <EmptyState
+          title="No AI test-design trace recorded"
+          detail="No Allure test case has been imported for this scope yet."
+        />
+      ) : withTrace.length === 0 ? (
+        <EmptyState
+          title="No AI test-design trace recorded"
+          detail="The imported Allure test cases carry no test-design thought. Only result files with an ai_thought label record one."
+        />
+      ) : (
+        <ul className="space-y-1.5">
+          {withTrace.map((row, idx) => (
+            <li key={row.testCase.case_id || idx} className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11px]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-[var(--text)]">{row.testCase.name || row.testCase.case_id}</span>
+                <span className="flex gap-1.5">
+                  <span className="badge">{row.run.run_id || 'run'}</span>
+                  {row.testCase.status && <span className="badge">{row.testCase.status}</span>}
+                  {row.testCase.linked_ac_id && <span className="badge">{row.testCase.linked_ac_id}</span>}
+                </span>
+              </div>
+              <pre className="mt-1 whitespace-pre-wrap break-words font-[var(--sans)] text-[var(--muted-foreground)]">{row.thought}</pre>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+// --- Planned vs. Delivered -------------------------------------------------
+// The traceability report carries planned_vs_delivered per user story. It is an
+// object with planned / delivered / gap, each either free text or a list of
+// items. Lists are diffed item by item; free text is shown as recorded, with
+// the status taken from the gap field only. Nothing is inferred beyond that.
+function readPlannedVsDelivered(story) {
+  if (!story || typeof story !== 'object') return null;
+  const value = story.planned_vs_delivered;
+  if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  if (typeof value === 'string' && value.trim().startsWith('{')) {
+    try {
+      const parsed = JSON.parse(value);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+    } catch (_err) {
+      // Not JSON: fall through to "not recorded".
+    }
+  }
+  return null;
+}
+
+function toItemList(value) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => (typeof item === 'string' ? item : JSON.stringify(item)))
+    .map((item) => String(item || '').trim())
+    .filter(Boolean);
+}
+
+function toText(value) {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'string') return value.trim();
+  if (Array.isArray(value)) return toItemList(value).join(' / ');
+  return String(value);
+}
+
+function itemKey(text) {
+  return String(text || '').trim().toLowerCase();
+}
+
+function diffItems(plannedItems, deliveredItems) {
+  const deliveredKeys = new Set(deliveredItems.map(itemKey));
+  const plannedKeys = new Set(plannedItems.map(itemKey));
+  return {
+    delivered: plannedItems.filter((item) => deliveredKeys.has(itemKey(item))),
+    missing: plannedItems.filter((item) => !deliveredKeys.has(itemKey(item))),
+    extra: deliveredItems.filter((item) => !plannedKeys.has(itemKey(item))),
+  };
+}
+
+function PlannedVsDeliveredSection({ features, hasSlug, loading, error, onRetry }) {
+  const heading = (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <h3 className="text-sm font-bold text-[var(--text)]">Planned vs. Delivered</h3>
+    </div>
+  );
+  if (!hasSlug) {
+    return (
+      <section className="card space-y-2" aria-label="Planned vs. Delivered">
+        {heading}
+        <EmptyState
+          title="Pick a book"
+          detail="The planned versus delivered comparison is reported per book. Select one above."
+        />
+      </section>
+    );
+  }
+  if (loading) {
+    return (
+      <section className="card space-y-2" aria-label="Planned vs. Delivered">
+        {heading}
+        <LoadingRow label="Loading planned versus delivered comparison..." />
+      </section>
+    );
+  }
+  if (error) {
+    return (
+      <section className="card space-y-2" aria-label="Planned vs. Delivered">
+        {heading}
+        <ErrorBanner message={error} onRetry={onRetry} />
+      </section>
+    );
+  }
+  const rows = [];
+  for (const feature of features) {
+    for (const story of asList(feature.stories)) {
+      const pvd = readPlannedVsDelivered(story);
+      if (!pvd) continue;
+      const plannedItems = toItemList(pvd.planned);
+      const deliveredItems = toItemList(pvd.delivered);
+      const itemMode = plannedItems.length > 0 || deliveredItems.length > 0;
+      rows.push({
+        story,
+        feature,
+        itemMode,
+        diff: itemMode ? diffItems(plannedItems, deliveredItems) : null,
+        plannedText: toText(pvd.planned),
+        deliveredText: toText(pvd.delivered),
+        gapText: toText(pvd.gap),
+      });
+    }
+  }
+  if (rows.length === 0) {
+    return (
+      <section className="card space-y-2" aria-label="Planned vs. Delivered">
+        {heading}
+        <EmptyState
+          title="No planned versus delivered comparison recorded"
+          detail="No user story in this traceability report carries a planned_vs_delivered entry."
+        />
+      </section>
+    );
+  }
+  return (
+    <section className="card space-y-2" aria-label="Planned vs. Delivered">
+      {heading}
+      <ul className="space-y-2">
+        {rows.map((row, idx) => (
+          <li key={row.story.story_id || idx} className="rounded-lg border border-[var(--border)] p-2.5 text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[var(--text)]">
+                {row.story.title || row.story.story_id}
+              </span>
+              <span className="flex gap-1.5">
+                <span className="badge">{row.feature.feature_name || row.feature.feature_id || 'unassigned'}</span>
+                {row.story.status && <span className="badge">{row.story.status}</span>}
+              </span>
+            </div>
+            {row.itemMode ? (
+              <div className="mt-2 grid gap-1.5 sm:grid-cols-3">
+                <div className="rounded-lg border border-[var(--border)] px-2.5 py-1.5">
+                  <div className="font-semibold text-[var(--text)]">
+                    Delivered <span className="badge badge-ok">{row.diff.delivered.length}</span>
+                  </div>
+                  {row.diff.delivered.length === 0 ? (
+                    <p className="mt-1 text-[var(--muted-foreground)]">None.</p>
+                  ) : (
+                    <ul className="mt-1 list-disc pl-4 text-[var(--muted-foreground)]">
+                      {row.diff.delivered.map((item, i) => <li key={i}>{item}</li>)}
+                    </ul>
+                  )}
+                </div>
+                <div className="rounded-lg border border-[var(--border)] px-2.5 py-1.5">
+                  <div className="font-semibold text-[var(--text)]">
+                    Missing <span className="badge badge-danger">{row.diff.missing.length}</span>
+                  </div>
+                  {row.diff.missing.length === 0 ? (
+                    <p className="mt-1 text-[var(--muted-foreground)]">None.</p>
+                  ) : (
+                    <ul className="mt-1 list-disc pl-4 text-[var(--muted-foreground)]">
+                      {row.diff.missing.map((item, i) => <li key={i}>{item}</li>)}
+                    </ul>
+                  )}
+                </div>
+                <div className="rounded-lg border border-[var(--border)] px-2.5 py-1.5">
+                  <div className="font-semibold text-[var(--text)]">
+                    Extra <span className="badge badge-warn">{row.diff.extra.length}</span>
+                  </div>
+                  {row.diff.extra.length === 0 ? (
+                    <p className="mt-1 text-[var(--muted-foreground)]">None.</p>
+                  ) : (
+                    <ul className="mt-1 list-disc pl-4 text-[var(--muted-foreground)]">
+                      {row.diff.extra.map((item, i) => <li key={i}>{item}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                <div className="rounded-lg border border-[var(--border)] px-2.5 py-1.5">
+                  <div className="font-semibold text-[var(--text)]">Planned</div>
+                  <div className="text-[var(--muted-foreground)]">{row.plannedText || 'Not recorded.'}</div>
+                </div>
+                <div className="rounded-lg border border-[var(--border)] px-2.5 py-1.5">
+                  <div className="font-semibold text-[var(--text)]">Delivered</div>
+                  <div className="text-[var(--muted-foreground)]">{row.deliveredText || 'Not recorded.'}</div>
+                </div>
+              </div>
+            )}
+            {row.gapText && (
+              <p className="mt-1.5 text-[var(--muted-foreground)]">
+                <span className="font-semibold text-[var(--text)]">Gap: </span>
+                {row.gapText}
+              </p>
+            )}
+            {!row.itemMode && !row.gapText && (
+              <p className="mt-1.5 text-[var(--muted-foreground)]">No gap recorded for this story.</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 // Per-step blueprints for the pipeline view: Image, SVG, Writing and the
 // AI Thought vs Delivered pair. Rendered as text only (never as raw HTML).
 // Each step gets its own hook instance through this child component.
@@ -99,6 +366,13 @@ export default function ReportsHub({ apiBase = '', books = [], initialSlug = nul
     }
     return map;
   }, [runs, slug]);
+
+  // Same book scoping as runsByStep, kept whole so the test-design trace can
+  // read every imported case.
+  const scopedRuns = useMemo(
+    () => runs.filter((run) => !(slug && run.subject_slug && run.subject_slug !== slug)),
+    [runs, slug]
+  );
 
   const storyCount = features.reduce((n, f) => n + asList(f.stories).length, 0);
 
@@ -279,6 +553,20 @@ export default function ReportsHub({ apiBase = '', books = [], initialSlug = nul
           })}
         </ul>
       )}
+
+      <TestDesignTraceSection
+        runs={scopedRuns}
+        loading={allure.loading}
+        error={allure.error}
+        onRetry={allure.reload}
+      />
+      <PlannedVsDeliveredSection
+        features={features}
+        hasSlug={Boolean(slug)}
+        loading={traceability.loading}
+        error={traceability.error}
+        onRetry={traceability.reload}
+      />
     </section>
   );
 }

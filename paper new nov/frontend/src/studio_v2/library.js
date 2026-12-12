@@ -82,7 +82,13 @@ export function bookFromSubject(subject) {
     // Living spine fields, computed by the backend from the gate ledger:
     // progress_pct drives the spine height, health_state its color and motion.
     progressPct: Number(subject.progress_pct || 0),
-    healthState: subject.health_state || 'healthy',
+    healthState: (subject.steps || []).some(s => s.status === 'FAILED') || (subject.quarantine_count || 0) > 0
+      ? 'error'
+      : (subject.needs_owner || !subject.is_accepted_toc)
+      ? 'owner'
+      : (subject.running_count || 0) > 0
+      ? 'running'
+      : 'healthy',
     needsOwner: Boolean(subject.needs_owner),
     quarantineCount: Number(subject.quarantine_count || 0),
     sourcesCount: Number(subject.sources_count || 0),

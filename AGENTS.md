@@ -1,3 +1,16 @@
+# CANONICAL STACK LOCK - READ THIS FIRST
+
+- ONLY Canonical Server: `paper new nov/step0/server.py` on Port `8089`.
+- ONLY Canonical UI: `paper new nov/frontend/src/studio_v2/` served at `http://localhost:8089/#/home`.
+- Deprecated and Archived (NEVER RUN): `webapp/` (port 3000), `subjects/polity/app.py` (port 8095), `paper new nov/backend/step0_backend/`, `work/researcher-2/auditor3-coordination/`, and the legacy `HomeView.jsx`.
+- Drive Sync Isolation: NEVER install `node_modules`, `.venv`, caches, or a live SQLite DB inside the Drive-synced repo folder.
+
+The deprecated items listed above have been moved to `_legacy_archive/`. They are
+archived history only. Never start, import, or restore them. Any runbook, prompt, or
+doc that still names port 3000 or port 8095 is stale and must not be followed.
+
+---
+
 # AGENTS.md - Thin Vendor-Neutral Studio Adapter
 
 Every coding agent (Kilo, Aniket, Qoder, Researcher 2, and all background or IDE workers) MUST treat `.studio/NORTH-STAR.md` as the single immutable source of truth.

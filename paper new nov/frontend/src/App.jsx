@@ -29,8 +29,8 @@ const HOME_HASH = '#/home';
 const STUDIO_HASH = '#/studio-v2';
 const LEGACY_HASH = '#/legacy';
 
-// Lazy load legacy views so Studio v2 stays lean
-const HomeView = React.lazy(() => import('./views/HomeView.jsx'));
+// Lazy load legacy step views so Studio v2 stays lean.
+// The legacy home fallback is retired: / and /#/home render studio_v2 only.
 const Step0View = React.lazy(() => import('./views/Step0View.jsx'));
 const Step1View = React.lazy(() => import('./views/Step1View.jsx'));
 const Step2View = React.lazy(() => import('./views/Step2View.jsx'));

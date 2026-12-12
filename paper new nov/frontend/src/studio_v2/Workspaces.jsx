@@ -84,6 +84,7 @@ export function WorkspaceHome({
   activeBookSlug = null,
   onSelectBook = null,
   acceptanceBySlug = {},
+  wizardSignal = 0,
   apiBase = '',
 }) {
   const [wizardOpen, setWizardOpen] = useState(false);
@@ -96,6 +97,12 @@ export function WorkspaceHome({
   const [downloaded, setDownloaded] = useState(false);
 
   useEscapeKey({ wizardOpen }, () => setWizardOpen(false));
+
+  // The Topbar "+ New Book" raises wizardSignal instead of reaching into this
+  // workspace, so the wizard still lives in one place.
+  useEffect(() => {
+    if (wizardSignal > 0) setWizardOpen(true);
+  }, [wizardSignal]);
 
   const yamlPreview = useMemo(() => {
     const safeSlug =
@@ -293,8 +300,10 @@ export function WorkspaceHome({
           detail="The backend registry returned no subjects. Ingest a source under Step 0 or register a subject, then reload."
         />
       ) : (
-        <div className="card-grid stagger-in">
-          {books.map((book, index) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 stagger-in">
+          {books
+            .filter((book) => book.slug !== 'gate-a-409-subject' && !(book.slug === 'other' && book.booksTotal === 0))
+            .map((book, index) => {
             const isCurrent = book.slug === activeBookSlug;
             const acceptance = acceptanceBySlug[book.slug] || null;
             const progress = computeBookProgress(book, acceptance);
@@ -317,9 +326,6 @@ export function WorkspaceHome({
                   <span className="book-spine__fill" style={{ height: `${spinePct}%` }} />
                 </span>
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <span className={progress.rollup.tone === 'badge-danger' ? 'badge badge-danger' : progress.rollup.tone === 'badge-ok' ? 'badge badge-ok' : 'badge badge-warn'}>
-                    {progress.rollup.label}
-                  </span>
                   <span className="badge book-health-badge" data-health={healthState}>
                     {healthState === 'error' ? 'ERROR' : healthState === 'owner' ? 'NEEDS OWNER' : healthState === 'running' ? 'RUNNING' : 'HEALTHY'}
                   </span>
@@ -327,7 +333,6 @@ export function WorkspaceHome({
                 </div>
 
                 <h3 className="text-sm font-bold leading-snug text-[var(--text)]">{book.title}</h3>
-                <p className="mt-0.5  text-[11px] text-[var(--muted-foreground)]">{book.slug}</p>
                 {book.description && (
                   <p className="mt-1 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
                     {book.description}
@@ -361,7 +366,7 @@ export function WorkspaceHome({
                 </div>
 
                 <div className="mt-2.5 flex items-center justify-between text-[10px] text-[var(--muted-foreground)]">
-                  <span>TOC gate: {acceptance ? acceptance.status : 'unknown'}</span>
+                  <span>{progress.stage}</span>
                   <span>{progress.tocAccepted ? 'TOC accepted' : 'Awaiting Owner'}</span>
                 </div>
               </article>
