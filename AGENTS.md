@@ -34,3 +34,14 @@ Every coding agent (Kilo, Aniket, Qoder, Researcher 2, and all background or IDE
 - Owner gates (`step0_accept`, `step1_accept_toc`, `pilot_calibration`, `step5_signoff`) remain `PENDING_M4_REVIEW` with `auto_signed: false` until manually signed by the Owner.
 - Single active DB outside Drive sync (`runtime/factory.db` SQLite WAL locally, or Neon Postgres when `NEON_DATABASE_URL` is set).
 - Per-`<slug>` isolation under `work/<slug>/`; never overwrite `human_locked: true` Owner edits.
+
+## Environment & Process Policy (AVD vs. Legion Desktop)
+- **On AVD (Azure Virtual Desktop - restricted/managed environment):**
+  - NEVER install auto-startup scripts, Task Scheduler jobs, or persistent background daemons. Server start/stop is strictly manual.
+  - Bind strictly to loopback `127.0.0.1:8089` (NEVER `0.0.0.0`).
+  - Run all Playwright checks strictly `headless: true` and launch Windows test helpers with `CREATE_NO_WINDOW` on ephemeral ports (e.g. `18089`) so no visible CMD/browser popups appear and live `127.0.0.1:8089` is never killed or restarted.
+- **On Personal Legion Desktop (`LEGION`):**
+  - Optional auto-start shortcuts, visible Playwright debugging (`headless: false`), and Tailscale/LAN `--host 0.0.0.0` (strictly with `STEP0_PASSWORD` set) are permitted.
+- **Universal Agent Rules (Both Machines):**
+  - Reason from first principles, verify real paths before editing, deploy parallel subagents on strictly disjoint file slices, and independently verify claims before committing.
+  - Pull/rebase first, stage only your own slice, never touch another agent's uncommitted files, keep `node_modules`/`.venv`/DB outside Drive-synced folders, never stage/commit `secrets.env`, and check `/api/v2/work-inbox` for open Owner notes.
