@@ -50,19 +50,18 @@ export function parseCounts(summary) {
   return { summary: text, passed, total, failed };
 }
 
-// Testing and Validation are colored from their pass counts, never from the
-// overall status alone: all passing is GREEN even when the pillar status is
-// amber-ish, mixed results are AMBER, and everything failing is CRIMSON.
+// Every counted pillar is colored from its own pass counts, never from the
+// step's rolled-up status: all passing is GREEN, mixed results are AMBER,
+// and everything failing is CRIMSON. Pillars without a ratio fall back to
+// their own status tone.
 function toneFor(pillar) {
   const status = pillar.data?.status || 'idle';
-  if (pillar.key === 'testing' || pillar.key === 'validation') {
-    if (status === 'fail') return 'danger';
-    const counts = parseCounts(pillar.data?.summary);
-    if (counts && counts.total > 0) {
-      if (counts.failed === 0) return 'success';
-      if (counts.failed >= counts.total || counts.passed === 0) return 'danger';
-      return 'warn';
-    }
+  if (status === 'fail') return 'danger';
+  const counts = parseCounts(pillar.data?.summary);
+  if (counts && counts.total > 0) {
+    if (counts.failed === 0) return 'success';
+    if (counts.failed >= counts.total || counts.passed === 0) return 'danger';
+    return 'warn';
   }
   return STATUS_TONE[status] || STATUS_TONE.idle;
 }
