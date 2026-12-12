@@ -63,6 +63,34 @@ function statusDotClass(status) {
   return 'status-dot status-dot--idle';
 }
 
+// Compute the landing step for a book based on its acceptance and gate state.
+// Returns '1' if TOC is not accepted (or acceptance unknown), otherwise the
+// furthest non-locked step id from the book's steps, falling back to '0'.
+function landingStopFor(slug, acceptanceBySlug, books) {
+  const acceptance = acceptanceBySlug[slug];
+  if (!acceptance || acceptance.isAccepted !== true) return '1';
+  const book = books.find((b) => b.slug === slug);
+  if (!book || !Array.isArray(book.steps) || !book.steps.length) return '0';
+  // Find the last step that is not LOCKED (status !== 'LOCKED')
+  // We traverse steps in order and track the last non-locked one.
+  let lastNonLocked = '0';
+  for (const s of book.steps) {
+    if (s.status !== 'LOCKED') {
+      // Map step to stop id using STOP_BY_STEP from library.js
+      const stepToStop = {
+        step0: '0',
+        step1: '1',
+        step2: '2',
+        step3: '3-4',
+        step4: '3-4',
+        step5: '5',
+      };
+      lastNonLocked = stepToStop[s.step] || lastNonLocked;
+    }
+  }
+  return lastNonLocked;
+}
+
 // Stops that stay locked until the Owner approves the Step 1 TOC. Sources (0),
 // TOC (1) and the Library (home) stay reachable without the gate.
 const TOC_GATED_STOPS = new Set(['2', '2.5', '3-4', '5']);
