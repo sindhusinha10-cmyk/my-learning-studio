@@ -380,8 +380,10 @@ try {
     const hasChapter = await iframe.waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
     check(`${label}: Step 3-4 reader renders chapter content`, hasChapter);
 
-    const xray = page.getByRole('button', { name: 'X-Ray' });
-    const lock = page.getByRole('button', { name: 'Unlock' });
+    const xray = page.getByRole('button', { name: 'X-Ray', exact: true });
+    // exact: the stepper buttons carry the aria-label "Complete previous step
+    // to unlock", which would otherwise match a loose "Unlock" name.
+    const lock = page.getByRole('button', { name: 'Unlock', exact: true });
     check(`${label}: X-Ray button is visible`, await xray.isVisible());
     check(`${label}: Lock button is visible`, await lock.isVisible());
 
@@ -395,7 +397,7 @@ try {
 
     await lock.click();
     const locked = await page
-      .getByRole('button', { name: 'Locked' })
+      .getByRole('button', { name: 'Locked', exact: true })
       .waitFor({ timeout: 3000 })
       .then(() => true)
       .catch(() => false);
