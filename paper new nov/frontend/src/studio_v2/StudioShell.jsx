@@ -63,6 +63,14 @@ function statusDotClass(status) {
   return 'status-dot status-dot--idle';
 }
 
+// Stops that stay locked until the Owner approves the Step 1 TOC. Sources (0),
+// TOC (1) and the Library (home) stay reachable without the gate.
+const TOC_GATED_STOPS = new Set(['2', '2.5', '3-4', '5']);
+
+function isStopLocked(stopId, tocAccepted) {
+  return !tocAccepted && TOC_GATED_STOPS.has(stopId);
+}
+
 export default function StudioShell({
   initialStop = 'home',
   apiBase = '',
@@ -258,6 +266,21 @@ export default function StudioShell({
   const activeAcceptance = activeBookSlug ? acceptanceBySlug[activeBookSlug] || null : null;
   const tocAccepted = Boolean(activeAcceptance && activeAcceptance.isAccepted);
 
+  // Level 2 book routes carry a stale ?subject= from older links. The book is
+  // already in the path, so drop only that param and keep everything else.
+  useEffect(() => {
+    if (routeLevel !== 2 || typeof window === 'undefined') return;
+    const rawHash = String(window.location.hash || '');
+    const qIndex = rawHash.indexOf('?');
+    if (qIndex < 0) return;
+    const params = new URLSearchParams(rawHash.slice(qIndex + 1));
+    if (!params.has('subject')) return;
+    params.delete('subject');
+    const rest = params.toString();
+    const nextHash = rawHash.slice(0, qIndex) + (rest ? `?${rest}` : '');
+    window.history.replaceState(null, '', nextHash);
+  }, [routeLevel, initialStop, bookSlug]);
+
   // Re-read the Owner TOC gate whenever the workspace changes, so an accept
   // made in Step 1 is reflected in the stepper and progress caps.
   useEffect(() => {
@@ -374,6 +397,18 @@ export default function StudioShell({
 
   // Level 2 routes are book workspaces: no Library grid under a book route.
   function renderActiveWorkspace() {
+    if (routeLevel === 2 && isStopLocked(activeStop, tocAccepted)) {
+      return (
+        <div className="card flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
+          <Lock size={28} aria-hidden="true" style={{ color: 'var(--muted-foreground)' }} />
+          <h2 className="text-lg font-bold tracking-tight text-[var(--text)]">Step Locked</h2>
+          <p className="text-xs text-[var(--muted-foreground)]">Approve Step 1 TOC First</p>
+          <button type="button" onClick={() => setActiveStop('1')} className="btn btn-primary mt-2">
+            Go to Step 1: TOC &amp; Structure
+          </button>
+        </div>
+      );
+    }
     if (activeStop === 'home' && routeLevel === 1) {
       return (
         <LazyWorkspaceHome
