@@ -658,6 +658,11 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
   const state = useLiveJson(apiBase, subject ? `/api/step1/state${q}` : null);
   const prepared = useLiveJson(apiBase, subject ? `/api/step1/prepared-toc${q}` : null);
   const acceptance = useLiveJson(apiBase, subject ? `/api/step1/acceptance-status${q}` : null);
+  const evidence = useLiveJson(
+    apiBase,
+    subject ? `/api/v2/subjects/${encodeURIComponent(subject)}/step1/evidence` : null
+  );
+  const [selectedTocNode, setSelectedTocNode] = useState(null);
   const [signer, setSigner] = useState('');
   const [acknowledge, setAcknowledge] = useState(false);
   const [acceptState, setAcceptState] = useState({ busy: false, error: null, message: '' });
@@ -746,6 +751,31 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
                 <dd className="text-[11px] text-[var(--text)]">{prepared.data.prepared_toc_path}</dd>
               </div>
             </dl>
+          )}
+        </div>
+
+        <Step1EvidencePanel subject={subject} apiBase={apiBase} />
+
+        <div className="card panel-animate">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-bold text-[var(--text)]">TOC to Book Passage</h3>
+            <span className="text-[10px] text-[var(--muted-foreground)]">
+              Click a node to expand its source book and matched units
+            </span>
+          </div>
+          {evidence.loading && <LoadingRow label="Loading TOC linkage..." />}
+          {evidence.error && <ErrorBanner message={evidence.error} onRetry={evidence.reload} />}
+          {evidence.data && (
+            <TocSourceTree
+              tree={evidence.data.tree || []}
+              units={evidence.data.coverage?.rows || []}
+              onSelectNode={setSelectedTocNode}
+            />
+          )}
+          {selectedTocNode && (
+            <p className="mt-1.5 text-[10px] text-[var(--muted-foreground)]">
+              Selected: {selectedTocNode.title || selectedTocNode.id}
+            </p>
           )}
         </div>
       </div>
