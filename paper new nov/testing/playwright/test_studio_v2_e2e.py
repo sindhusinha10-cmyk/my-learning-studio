@@ -149,9 +149,11 @@ def test_library_cards_match_api_subjects(theme):
             assert page.get_by_text("No subjects registered").count() > 0, "expected the empty state"
             return
 
-        cards = page.locator("article.book-spine-card")
+        # The shelf renders each book as article.card.shelf-card (Workspaces.jsx);
+        # book-spine-card is only a CSS remnant.
+        cards = page.locator("article.shelf-card")
         page.wait_for_function(
-            "n => document.querySelectorAll('article.book-spine-card').length === n", arg=expected, timeout=15000
+            "n => document.querySelectorAll('article.shelf-card').length === n", arg=expected, timeout=15000
         )
         assert cards.count() == expected, "card count " + str(cards.count()) + " != API count " + str(expected)
 
