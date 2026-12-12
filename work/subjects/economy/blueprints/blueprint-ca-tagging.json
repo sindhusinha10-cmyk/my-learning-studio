@@ -1,0 +1,777 @@
+{
+  "schema": "step1.ca_tagging.v1",
+  "subject": "economy",
+  "syllabus": "paper new nov/step1/syllabus/economy.json",
+  "syllabus_status": "DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION",
+  "generated_at": "2026-12-12T11:54:36Z",
+  "rule": "false when a unit is pinned to a fixed text, a procedure or a past event; true when it names a live or period-dependent topic; true by default",
+  "totals": {
+    "units": 127,
+    "ca_applicable": 123,
+    "static_only": 4
+  },
+  "units": [
+    {
+      "unit_id": "t-1-s1",
+      "title": "Concepts of GDP, GNP, NNP and NDP",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-1-s2",
+      "title": "Methods of Measuring National Income",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-1-s3",
+      "title": "Nominal and Real GDP and the GDP Deflator",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-1-s4",
+      "title": "Per Capita Income and Its Limitations",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-1-s5",
+      "title": "Circular Flow and the Three Sectors of the Economy",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-1-s6",
+      "title": "Problems of National Income Estimation in India",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-2-s1",
+      "title": "Absolute and Relative Poverty",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-2-s2",
+      "title": "Poverty Lines and the Estimation Committees",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (committees)"
+    },
+    {
+      "unit_id": "t-2-s3",
+      "title": "Multidimensional Poverty and Non-Monetary Deprivation",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-2-s4",
+      "title": "Measurement of Inequality: Lorenz Curve and Gini Coefficient",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-2-s5",
+      "title": "Human Development Index and Its Components",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-2-s6",
+      "title": "Limits of Income and Index Measures as Proxies for Welfare",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s1",
+      "title": "Objectives and Background of Economic Planning in India",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s2",
+      "title": "The Five Year Plans and Their Record",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s3",
+      "title": "Shift to NITI Aayog and the Debate on Planning Today",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (today)"
+    },
+    {
+      "unit_id": "t-3-s4",
+      "title": "Inclusive Growth and Shared Prosperity",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s5",
+      "title": "Sustainable Development and the Sustainable Development Goals in India",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-4-s1",
+      "title": "Recent Growth Trends and the Debate on the Revised Series of Estimates",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (recent)"
+    },
+    {
+      "unit_id": "t-4-s2",
+      "title": "Main Proposals of the Current Union Budget",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (current)"
+    },
+    {
+      "unit_id": "t-4-s3",
+      "title": "Recent Changes in Tax, Labour and Banking Rules",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (recent)"
+    },
+    {
+      "unit_id": "t-4-s4",
+      "title": "India's Trade and External Position in the Current Period",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (current)"
+    },
+    {
+      "unit_id": "t-4-s5",
+      "title": "Global Economic Developments That Affect India",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-5-s1",
+      "title": "Size, Growth and Distribution of Population",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-5-s2",
+      "title": "Age Structure and the Demographic Dividend",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-5-s3",
+      "title": "Fertility, Mortality and Migration",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-5-s4",
+      "title": "National Population Policy and Related Programmes",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-5-s5",
+      "title": "Census and Its Limits as a Source of Economic Data",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-6-s1",
+      "title": "Working Population, Labour Force and Participation Rate",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-6-s2",
+      "title": "Female Labour Force Participation and Its Decline",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-6-s3",
+      "title": "Main and Marginal Workers, Formal and Informal Employment",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-6-s4",
+      "title": "Types of Unemployment: Structural, Frictional, Seasonal and Disguised",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-6-s5",
+      "title": "Measurement of Unemployment: Periodic Surveys and Their Problems",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-7-s1",
+      "title": "Wage Determination, Minimum Wages and Living Wage",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-7-s2",
+      "title": "Trade Unions and the Settlement of Industrial Disputes",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-7-s3",
+      "title": "Factories Act and the Older Labour Law Framework",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-7-s4",
+      "title": "The Labour Codes and Their Provisions",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-7-s5",
+      "title": "Social Security, Pension and Health Cover for Workers",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-8-s1",
+      "title": "Land Tenure Before Independence and the Case for Reform",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (reform)"
+    },
+    {
+      "unit_id": "t-8-s2",
+      "title": "Abolition of Intermediaries and Tenancy Legislation",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-8-s3",
+      "title": "Ceiling on Holdings, Consolidation and Distribution",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-8-s4",
+      "title": "Regional Variation in the Outcome of Land Reforms",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-8-s5",
+      "title": "Size Distribution of Holdings, Fragmentation and Land Records",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-9-s1",
+      "title": "Kharif, Rabi and Zaid: Major Crops and Their Distribution",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-9-s2",
+      "title": "Changes in Cropping Pattern and the Food Grain and Cash Crop Balance",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-9-s3",
+      "title": "Sources of Irrigation: Surface, Groundwater and Water Use Efficiency",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-9-s4",
+      "title": "The Green Revolution: Technology, Spread and Regional Limits",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (spread)"
+    },
+    {
+      "unit_id": "t-9-s5",
+      "title": "High Yielding Varieties, Fertilisers and Soil Health",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-10-s1",
+      "title": "Institutional and Non-Institutional Rural Credit",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-10-s2",
+      "title": "Role of NABARD, Cooperatives and Commercial Banks",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-10-s3",
+      "title": "Farm Credit Cards and Crop Insurance",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-10-s4",
+      "title": "Minimum Support Price and Public Procurement",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-10-s5",
+      "title": "Farm Marketing: Market Committees, Electronic Trading and Contract Farming",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (committees)"
+    },
+    {
+      "unit_id": "t-11-s1",
+      "title": "Public Distribution System and the National Food Security Act",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-11-s2",
+      "title": "Buffer Stocks, Procurement and the Role of the Food Corporation",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-11-s3",
+      "title": "Nutrition Security and Supplementary Feeding Programmes",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-11-s4",
+      "title": "Livestock, Dairy and Poultry: Structure and the White Revolution",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-11-s5",
+      "title": "Fisheries and Forestry: Marine and Inland Production, Forest Cover and Wasteland",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-12-s1",
+      "title": "Industrial Structure at the Time of Independence",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-12-s2",
+      "title": "Industrial Policy Resolutions of 1948 and 1956",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-12-s3",
+      "title": "Licensing, the Monopolies Act and Public Sector Expansion",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-12-s4",
+      "title": "Role, Contribution and Performance of the Public Sector",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (performance)"
+    },
+    {
+      "unit_id": "t-12-s5",
+      "title": "Disinvestment and the Privatisation Debate",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (disinvestment)"
+    },
+    {
+      "unit_id": "t-12-s6",
+      "title": "Liberalisation from 1991 and Its Effect on Industrial Growth",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (liberalisation)"
+    },
+    {
+      "unit_id": "t-13-s1",
+      "title": "Definition and Classification of Micro, Small and Medium Enterprises",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-13-s2",
+      "title": "Contribution and Problems of the Small and Medium Sector",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-13-s3",
+      "title": "Distribution of Major Minerals and Mining Activity",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-13-s4",
+      "title": "Mining Regulation, Royalty and Environmental Limits",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-13-s5",
+      "title": "Energy Mix: Coal, Oil, Gas, Hydro, Nuclear and Renewables",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s1",
+      "title": "Road Transport and National Highways",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s2",
+      "title": "Railways: Network, Reform and Freight Traffic",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (reform)"
+    },
+    {
+      "unit_id": "t-14-s3",
+      "title": "Ports, Shipping and Inland Waterways",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s4",
+      "title": "Civil Aviation and Air Connectivity",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s5",
+      "title": "Logistics Costs and the National Logistics Framework",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s6",
+      "title": "Telecommunications, Digital Public Infrastructure and Urban Services",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (digital)"
+    },
+    {
+      "unit_id": "t-15-s1",
+      "title": "Functions of Money and the Measures of Money Supply",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-15-s2",
+      "title": "High Powered Money and the Credit Creation Process",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-15-s3",
+      "title": "Demand Pull and Cost Push Inflation",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-15-s4",
+      "title": "Measurement of Inflation: Consumer and Wholesale Price Indices",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-15-s5",
+      "title": "The Inflation Targeting Framework and the Monetary Policy Committee",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-16-s1",
+      "title": "Structure of the Banking System and the Role of the Reserve Bank",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-16-s2",
+      "title": "Nationalisation, Branch Expansion and Their Results",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-16-s3",
+      "title": "Priority Sector Lending and Its Targets",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-16-s4",
+      "title": "Non-Performing Assets: Causes, Scale and Resolution",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-16-s5",
+      "title": "Financial Inclusion, Payment Banks and Last Mile Banking",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s1",
+      "title": "Primary and Secondary Markets, Exchanges and Indices",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s2",
+      "title": "Securities Regulation and Investor Protection",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s3",
+      "title": "Government Securities, Corporate Bonds and Mutual Funds",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s4",
+      "title": "Insurance and Pension Regulation",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s5",
+      "title": "Digital Payments, the Unified Payments Interface and the Central Bank Digital Currency",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (digital)"
+    },
+    {
+      "unit_id": "t-18-s1",
+      "title": "Structure of the Budget and the Fiscal Year",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (budget)"
+    },
+    {
+      "unit_id": "t-18-s2",
+      "title": "Revenue and Capital Receipts",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-18-s3",
+      "title": "Revenue and Capital Expenditure",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-18-s4",
+      "title": "Fiscal, Revenue and Primary Deficits",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-18-s5",
+      "title": "Fiscal Responsibility Law and How It Has Worked",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (how it has worked)"
+    },
+    {
+      "unit_id": "t-18-s6",
+      "title": "Public Debt, Liabilities and Debt Management",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-19-s1",
+      "title": "Direct and Indirect Taxes and Their Economic Effects",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-19-s2",
+      "title": "Income Tax and Corporate Tax in India",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-19-s3",
+      "title": "The Goods and Services Tax: Design, Rates and Outstanding Issues",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (outstanding issues)"
+    },
+    {
+      "unit_id": "t-19-s4",
+      "title": "Customs Duty, Cesses and Other Levies",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-19-s5",
+      "title": "Tax Reform, the Tax to GDP Ratio and Compliance",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (reform)"
+    },
+    {
+      "unit_id": "t-19-s6",
+      "title": "Centre-State Financial Relations and the Finance Commission",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (financial relations)"
+    },
+    {
+      "unit_id": "t-20-s1",
+      "title": "Current Account, Capital Account and the Balance of Payments",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (current)"
+    },
+    {
+      "unit_id": "t-20-s2",
+      "title": "Composition and Direction of Foreign Trade",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-20-s3",
+      "title": "Foreign Trade Policy and Export Promotion",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-20-s4",
+      "title": "Exchange Rate Arrangements and the Managed Float",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-20-s5",
+      "title": "Foreign Exchange Reserves and External Borrowings",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-21-s1",
+      "title": "Foreign Direct Investment: Policy, Sources and Performance",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (performance)"
+    },
+    {
+      "unit_id": "t-21-s2",
+      "title": "Foreign Portfolio Investment and Capital Account Convertibility",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-21-s3",
+      "title": "Foreign Aid and Grants and Their Conditions",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-21-s4",
+      "title": "The International Monetary Fund and the World Bank",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-21-s5",
+      "title": "The World Trade Organization, Trade Rounds and Groupings Such as G20 and BRICS",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-22-s1",
+      "title": "Land Use, Rainfed Farming and the Cropping Pattern of the State",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-22-s2",
+      "title": "Major Food and Cash Crops and Their Regions",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-22-s3",
+      "title": "Irrigation Potential Created, Command Area Development and Groundwater",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-22-s4",
+      "title": "Procurement, Minimum Support Price Operations and Food Security in the State",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-22-s5",
+      "title": "Livestock, Dairy, Fisheries and Minor Forest Produce in the Tribal Economy",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-23-s1",
+      "title": "Location of Mineral Deposits in the State",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-23-s2",
+      "title": "Mining, Quarrying and Their Environmental Limits",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-23-s3",
+      "title": "Industrial Regions, Centres, Parks and Investment Zones",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-23-s4",
+      "title": "Small and Medium Enterprise Promotion and Self-Employment",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-23-s5",
+      "title": "Power Generation, Transmission and the Performance of Distribution Companies",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (performance)"
+    },
+    {
+      "unit_id": "t-24-s1",
+      "title": "Roads, Rail Connectivity and Air Services in the State",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-24-s2",
+      "title": "Telecommunications, Digital Services and Urban Development",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (digital)"
+    },
+    {
+      "unit_id": "t-24-s3",
+      "title": "Population, Literacy and Education Indicators of the State",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-24-s4",
+      "title": "Health, Nutrition and Child Development Indicators",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-24-s5",
+      "title": "Human Development Standing of the State and Regional Disparity",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-24-s6",
+      "title": "State Budget, Own Revenue, Central Transfers and State Planning",
+      "ca_applicable": true,
+      "reason": "names a live or period-dependent topic (budget)"
+    }
+  ]
+}

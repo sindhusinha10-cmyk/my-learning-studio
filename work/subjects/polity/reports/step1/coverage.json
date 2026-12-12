@@ -5,7 +5,13 @@
     "file": "step1/syllabus/polity.json",
     "units": 112,
     "status": "DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION",
-    "title": "MPPSC State Service Examination: Polity syllabus tree"
+    "title": "MPPSC State Service Examination: Polity syllabus tree",
+    "exam_id": "mppsc-2026",
+    "exam_title": "State Service Examination 2026",
+    "exam_date": "2026-01-05",
+    "exam_url": "https://mppsc.mp.gov.in/uploads/syllabus/Exam_Plan_and_Syllabus_State_Service_Examination_2026_Dated_05_01_2026.pdf",
+    "content_sha256": "dd7ff27fb30c7709fe4f31438dfd99ea96448f617f970437b5795c7b6b07f4c0",
+    "paper_title": ""
   },
   "rows": [
     {
@@ -15,11 +21,16 @@
       "subtopic": "Regulating Act and Early Constitutional Development",
       "story_segment": "seg-1",
       "story_title": "",
-      "matched_row_id": "toc-2c940c5896ea3d5b",
+      "matched_row_id": "toc-7c29f14a97e69b29",
       "matched_row_title": "7.1. Historical background",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 224,
+          "sheet_end": 224
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 224,
           "sheet_end": 224
         }
@@ -51,13 +62,13 @@
           "regulating"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -67,11 +78,16 @@
       "subtopic": "Government of India Acts of 1919 and 1935",
       "story_segment": "seg-1",
       "story_title": "",
-      "matched_row_id": "toc-2c940c5896ea3d5b",
+      "matched_row_id": "toc-7c29f14a97e69b29",
       "matched_row_title": "7.1. Historical background",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 224,
+          "sheet_end": 224
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 224,
           "sheet_end": 224
         }
@@ -102,13 +118,13 @@
           "constitution"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -157,13 +173,13 @@
           "historical"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -211,13 +227,13 @@
           "historical"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -266,13 +282,13 @@
           "historical"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -282,11 +298,16 @@
       "subtopic": "Enactment and Commencement of the Constitution",
       "story_segment": "seg-1",
       "story_title": "",
-      "matched_row_id": "toc-2c940c5896ea3d5b",
+      "matched_row_id": "toc-7c29f14a97e69b29",
       "matched_row_title": "7.1. Historical background",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 224,
+          "sheet_end": 224
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 224,
           "sheet_end": 224
         }
@@ -315,13 +336,13 @@
           "enactment"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -331,11 +352,26 @@
       "subtopic": "Text and Components of the Preamble",
       "story_segment": "seg-2",
       "story_title": "",
-      "matched_row_id": "toc-3d9088e3a428427d",
+      "matched_row_id": "toc-4c215ca89dc9da46",
       "matched_row_title": "4.1.1. Preamble",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 22,
+          "sheet_end": 22
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 22,
+          "sheet_end": 22
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 22,
+          "sheet_end": 22
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 22,
           "sheet_end": 22
         }
@@ -362,7 +398,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": false,
-      "part_check": "UNIT_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -376,11 +412,26 @@
       "subtopic": "Sovereign, Socialist, Secular, Democratic Republic",
       "story_segment": "seg-2",
       "story_title": "",
-      "matched_row_id": "toc-3d9088e3a428427d",
+      "matched_row_id": "toc-4c215ca89dc9da46",
       "matched_row_title": "4.1.1. Preamble",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 22,
+          "sheet_end": 22
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 22,
+          "sheet_end": 22
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 22,
+          "sheet_end": 22
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 22,
           "sheet_end": 22
         }
@@ -410,7 +461,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": false,
-      "part_check": "UNIT_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -424,11 +475,16 @@
       "subtopic": "Ideals of Justice, Liberty, Equality and Fraternity",
       "story_segment": "seg-2",
       "story_title": "",
-      "matched_row_id": "toc-9a373fae4af6553a",
+      "matched_row_id": "toc-0816b7bd2fea113f",
       "matched_row_title": "1.2.2. Principle of Natural justice",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 156,
+          "sheet_end": 156
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 156,
           "sheet_end": 156
         }
@@ -458,7 +514,7 @@
       },
       "status": "PARTIAL",
       "part_conflict": false,
-      "part_check": "UNIT_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": false,
       "verdict": "PARTLY",
@@ -472,7 +528,7 @@
       "subtopic": "Preamble as Part of the Constitution",
       "story_segment": "seg-1",
       "story_title": "Historical Background and Making of the Constitution",
-      "matched_row_id": "toc-239b9c306d9464f9",
+      "matched_row_id": "toc-8c058fbfb53f90e2",
       "matched_row_title": "5. Preamble as an Aid to the Interpretation of the Constitution",
       "evidence": [
         {
@@ -502,7 +558,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -516,7 +572,7 @@
       "subtopic": "Amendability of the Preamble",
       "story_segment": "seg-2",
       "story_title": "Preamble",
-      "matched_row_id": "toc-57be39529d766197",
+      "matched_row_id": "toc-80986f944ac01aaa",
       "matched_row_title": "4. Amendability of the Preamble",
       "evidence": [
         {
@@ -546,7 +602,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -594,7 +650,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -608,11 +664,16 @@
       "subtopic": "Parliamentary System of Government",
       "story_segment": "seg-3",
       "story_title": "",
-      "matched_row_id": "toc-0762c6f033b2d29d",
+      "matched_row_id": "toc-57179eadc5ba002e",
       "matched_row_title": "6.4. Principles on which the Cabinet system of Government functions",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 33,
+          "sheet_end": 33
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 33,
           "sheet_end": 33
         }
@@ -640,13 +701,13 @@
           "salient"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -661,6 +722,21 @@
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 5,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 5,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 5,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 5,
           "sheet_end": 5
         }
@@ -690,7 +766,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -704,13 +780,18 @@
       "subtopic": "Limited Government and Judicial Review",
       "story_segment": "seg-3",
       "story_title": "",
-      "matched_row_id": "toc-be01951f159cd7bb",
+      "matched_row_id": "toc-21220b9bd1995774",
       "matched_row_title": "1.9.6. Power of Judicial Review (Art. 13 and Art. 226)",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
           "sheet_start": 215,
           "sheet_end": 215
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 213,
+          "sheet_end": 213
         }
       ],
       "link": {
@@ -737,13 +818,13 @@
           "salient"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -753,11 +834,26 @@
       "subtopic": "Single Citizenship and Integrated Judiciary",
       "story_segment": "seg-3",
       "story_title": "",
-      "matched_row_id": "toc-757fe7da86ce5fc3",
+      "matched_row_id": "toc-123ef103bfe3b312",
       "matched_row_title": "2.1. Article 5- Citizenship at the commencement of the Constitution",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 109,
+          "sheet_end": 109
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 109,
+          "sheet_end": 109
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 108,
+          "sheet_end": 108
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 109,
           "sheet_end": 109
         }
@@ -786,13 +882,13 @@
           "single"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -807,6 +903,11 @@
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 18,
+          "sheet_end": 18
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 18,
           "sheet_end": 18
         }
@@ -835,13 +936,13 @@
           "salient"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -851,7 +952,7 @@
       "subtopic": "Right to Equality",
       "story_segment": "seg-4",
       "story_title": "Fundamental Rights",
-      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_id": "toc-7132cd2ef74a7434",
       "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
@@ -884,7 +985,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -898,7 +999,7 @@
       "subtopic": "Right to Freedom",
       "story_segment": "seg-4",
       "story_title": "Fundamental Rights",
-      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_id": "toc-7132cd2ef74a7434",
       "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
@@ -930,7 +1031,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -944,7 +1045,7 @@
       "subtopic": "Right against Exploitation",
       "story_segment": "seg-4",
       "story_title": "Fundamental Rights",
-      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_id": "toc-7132cd2ef74a7434",
       "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
@@ -977,7 +1078,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -991,7 +1092,7 @@
       "subtopic": "Right to Freedom of Religion",
       "story_segment": "seg-4",
       "story_title": "Fundamental Rights",
-      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_id": "toc-7132cd2ef74a7434",
       "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
@@ -1025,7 +1126,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -1039,7 +1140,7 @@
       "subtopic": "Cultural and Educational Rights",
       "story_segment": "seg-4",
       "story_title": "Fundamental Rights",
-      "matched_row_id": "toc-ec1bff97c4ad3e05",
+      "matched_row_id": "toc-7132cd2ef74a7434",
       "matched_row_title": "3. Understanding Fundamental Rights",
       "evidence": [
         {
@@ -1072,7 +1173,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -1086,11 +1187,26 @@
       "subtopic": "Right to Constitutional Remedies",
       "story_segment": "seg-4",
       "story_title": "",
-      "matched_row_id": "toc-78c6e0736e5c6688",
+      "matched_row_id": "toc-9205d3f5557cfc96",
       "matched_row_title": "2.4. Constitutional Rights",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 142,
+          "sheet_end": 142
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 142,
+          "sheet_end": 142
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 142,
+          "sheet_end": 142
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 142,
           "sheet_end": 142
         }
@@ -1120,7 +1236,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -1134,11 +1250,26 @@
       "subtopic": "Features and Classification of Directive Principles",
       "story_segment": "seg-5",
       "story_title": "",
-      "matched_row_id": "toc-7465b5a2c5e3a06b",
+      "matched_row_id": "toc-05a9cb462cec9f26",
       "matched_row_title": "11.13. Directive Principles of State Policy",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 43,
           "sheet_end": 43
         }
@@ -1168,13 +1299,13 @@
           "classification"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1184,11 +1315,26 @@
       "subtopic": "Socialistic Principles",
       "story_segment": "seg-5",
       "story_title": "",
-      "matched_row_id": "toc-7465b5a2c5e3a06b",
+      "matched_row_id": "toc-05a9cb462cec9f26",
       "matched_row_title": "11.13. Directive Principles of State Policy",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 43,
           "sheet_end": 43
         }
@@ -1218,13 +1364,13 @@
           "socialistic"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1234,11 +1380,26 @@
       "subtopic": "Gandhian Principles",
       "story_segment": "seg-5",
       "story_title": "",
-      "matched_row_id": "toc-7465b5a2c5e3a06b",
+      "matched_row_id": "toc-05a9cb462cec9f26",
       "matched_row_title": "11.13. Directive Principles of State Policy",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 43,
           "sheet_end": 43
         }
@@ -1268,13 +1429,13 @@
           "gandhian"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1284,11 +1445,26 @@
       "subtopic": "Liberal and Intellectual Principles",
       "story_segment": "seg-5",
       "story_title": "",
-      "matched_row_id": "toc-7465b5a2c5e3a06b",
+      "matched_row_id": "toc-05a9cb462cec9f26",
       "matched_row_title": "11.13. Directive Principles of State Policy",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 43,
+          "sheet_end": 43
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 43,
           "sheet_end": 43
         }
@@ -1319,13 +1495,13 @@
           "liberal"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1335,7 +1511,7 @@
       "subtopic": "Relationship between Fundamental Rights and Directive Principles",
       "story_segment": "seg-5",
       "story_title": "Directive Principles of State Policy",
-      "matched_row_id": "toc-a7b6edd370ea9395",
+      "matched_row_id": "toc-55713d8776adf92e",
       "matched_row_title": "7. Difference between Directive Principles of State Policy and Fundamental Rights",
       "evidence": [
         {
@@ -1375,7 +1551,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -1389,7 +1565,7 @@
       "subtopic": "Implementation of Directive Principles",
       "story_segment": "seg-5",
       "story_title": "Directive Principles of State Policy",
-      "matched_row_id": "toc-463f27e38ecea4e1",
+      "matched_row_id": "toc-97f8868beb446aa5",
       "matched_row_title": "8. Implementation of Directive Principles of State Policy",
       "evidence": [
         {
@@ -1425,7 +1601,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -1439,7 +1615,7 @@
       "subtopic": "Origin and Insertion of Fundamental Duties",
       "story_segment": "seg-6",
       "story_title": "Fundamental Duties",
-      "matched_row_id": "toc-dd0fb4238ad88d85",
+      "matched_row_id": "toc-0967d0d9409650af",
       "matched_row_title": "1. Genesis of Fundamental Duties in India",
       "evidence": [
         {
@@ -1472,7 +1648,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -1486,7 +1662,7 @@
       "subtopic": "List of Fundamental Duties",
       "story_segment": "seg-6",
       "story_title": "Fundamental Duties",
-      "matched_row_id": "toc-59ade30c41ce1c5e",
+      "matched_row_id": "toc-547af9ada0c6eddc",
       "matched_row_title": "2. List of Fundamental Duties",
       "evidence": [
         {
@@ -1518,7 +1694,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -1532,7 +1708,7 @@
       "subtopic": "Nature and Scope of Fundamental Duties",
       "story_segment": "seg-6",
       "story_title": "Fundamental Duties",
-      "matched_row_id": "toc-947c765a23f7499d",
+      "matched_row_id": "toc-443e6daf485766cc",
       "matched_row_title": "3. Nature of Fundamental Duties",
       "evidence": [
         {
@@ -1566,7 +1742,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -1580,7 +1756,7 @@
       "subtopic": "Enforcement of Fundamental Duties",
       "story_segment": "seg-6",
       "story_title": "Fundamental Duties",
-      "matched_row_id": "toc-9f1eb5620641105e",
+      "matched_row_id": "toc-d2941096c87fada1",
       "matched_row_title": "4. Enforcement of Fundamental Duties",
       "evidence": [
         {
@@ -1612,7 +1788,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -1626,13 +1802,13 @@
       "subtopic": "Significance of Fundamental Duties",
       "story_segment": "seg-6",
       "story_title": "Fundamental Duties",
-      "matched_row_id": "toc-b7228590a78d48d7",
+      "matched_row_id": "toc-fd96c83cc9bc337c",
       "matched_row_title": "7. Significance of Fundamental Duties",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
           "sheet_start": 235,
-          "sheet_end": 235
+          "sheet_end": 236
         }
       ],
       "link": {
@@ -1658,7 +1834,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -1672,43 +1848,43 @@
       "subtopic": "Procedure for Amendment of the Constitution",
       "story_segment": "seg-7",
       "story_title": "",
-      "matched_row_id": "toc-90f9131233fe98c3",
-      "matched_row_title": "2.7.1. Forty-second Amendment of the Constitution, 1976",
+      "matched_row_id": "toc-1b915fdf8e5e383f",
+      "matched_row_title": "Procedure for Amendment of the Constitution",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 18,
-          "sheet_end": 18
+          "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "amendment",
-          "constitution"
+          "constitution",
+          "procedure"
         ],
-        "shared_count": 2,
+        "shared_count": 3,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 3,
-        "tokens_found_count": 2,
-        "text_match_pct": 66.7,
+        "tokens_found_count": 3,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "amendment",
-          "constitution"
-        ],
-        "tokens_missing": [
+          "constitution",
           "procedure"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1718,44 +1894,44 @@
       "subtopic": "Amendment by Simple Majority",
       "story_segment": "seg-7",
       "story_title": "",
-      "matched_row_id": "toc-90f9131233fe98c3",
-      "matched_row_title": "2.7.1. Forty-second Amendment of the Constitution, 1976",
+      "matched_row_id": "toc-3feab2f4aa5aa0e1",
+      "matched_row_title": "Amendment by Simple Majority",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 18,
-          "sheet_end": 18
+          "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "amendment",
-          "constitution"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 4,
-        "tokens_found_count": 2,
-        "text_match_pct": 50.0,
-        "tokens_found": [
-          "amendment",
-          "constitution"
-        ],
-        "tokens_missing": [
           "majority",
           "simple"
-        ]
+        ],
+        "shared_count": 3,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 4,
+        "tokens_found_count": 4,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "amendment",
+          "constitution",
+          "majority",
+          "simple"
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1765,44 +1941,44 @@
       "subtopic": "Amendment by Special Majority",
       "story_segment": "seg-7",
       "story_title": "",
-      "matched_row_id": "toc-90f9131233fe98c3",
-      "matched_row_title": "2.7.1. Forty-second Amendment of the Constitution, 1976",
+      "matched_row_id": "toc-9f32ee3303da645e",
+      "matched_row_title": "Amendment by Special Majority",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 18,
-          "sheet_end": 18
+          "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "amendment",
-          "constitution"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 4,
-        "tokens_found_count": 2,
-        "text_match_pct": 50.0,
-        "tokens_found": [
-          "amendment",
-          "constitution"
-        ],
-        "tokens_missing": [
           "majority",
           "special"
-        ]
+        ],
+        "shared_count": 3,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 4,
+        "tokens_found_count": 4,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "amendment",
+          "constitution",
+          "majority",
+          "special"
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1812,45 +1988,45 @@
       "subtopic": "Ratification by State Legislatures",
       "story_segment": "seg-7",
       "story_title": "",
-      "matched_row_id": "toc-90f9131233fe98c3",
-      "matched_row_title": "2.7.1. Forty-second Amendment of the Constitution, 1976",
+      "matched_row_id": "toc-12e48edd1aa4f813",
+      "matched_row_title": "Ratification by State Legislatures",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 18,
-          "sheet_end": 18
+          "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "amendment",
-          "constitution"
+          "legislatures",
+          "ratification",
+          "state"
         ],
-        "shared_count": 2,
+        "shared_count": 3,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 5,
-        "tokens_found_count": 3,
-        "text_match_pct": 60.0,
+        "tokens_found_count": 5,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "amendment",
           "constitution",
-          "legislatures"
-        ],
-        "tokens_missing": [
+          "legislatures",
           "ratification",
           "state"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1860,46 +2036,47 @@
       "subtopic": "Scope and Limits of the Amending Power",
       "story_segment": "seg-7",
       "story_title": "",
-      "matched_row_id": "toc-90f9131233fe98c3",
-      "matched_row_title": "2.7.1. Forty-second Amendment of the Constitution, 1976",
+      "matched_row_id": "toc-0112ee0c5b72d958",
+      "matched_row_title": "Scope and Limits of the Amending Power",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 18,
-          "sheet_end": 18
+          "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "amendment",
-          "constitution"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 6,
-        "tokens_found_count": 3,
-        "text_match_pct": 50.0,
-        "tokens_found": [
-          "amendment",
-          "constitution",
-          "power"
-        ],
-        "tokens_missing": [
           "amending",
           "limits",
+          "power",
           "scope"
-        ]
+        ],
+        "shared_count": 4,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 6,
+        "tokens_found_count": 6,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "amending",
+          "amendment",
+          "constitution",
+          "limits",
+          "power",
+          "scope"
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1909,13 +2086,13 @@
       "subtopic": "Origins of the Basic Structure Doctrine",
       "story_segment": "seg-8",
       "story_title": "",
-      "matched_row_id": "toc-e173e22bb62280f9",
-      "matched_row_title": "6.2.6. Doctrine of Basic Structure",
+      "matched_row_id": "toc-f0692887519fec3a",
+      "matched_row_title": "Origins of the Basic Structure Doctrine",
       "evidence": [
         {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 151,
-          "sheet_end": 151
+          "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2
         }
       ],
       "link": {
@@ -1923,31 +2100,31 @@
         "shared_tokens": [
           "basic",
           "doctrine",
+          "origins",
           "structure"
         ],
-        "shared_count": 3,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 4,
-        "tokens_found_count": 3,
-        "text_match_pct": 75.0,
+        "tokens_found_count": 4,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "basic",
           "doctrine",
+          "origins",
           "structure"
         ],
-        "tokens_missing": [
-          "origins"
-        ]
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -1957,46 +2134,46 @@
       "subtopic": "Judicial Pronouncements on the Basic Structure",
       "story_segment": "seg-8",
       "story_title": "",
-      "matched_row_id": "toc-e173e22bb62280f9",
-      "matched_row_title": "6.2.6. Doctrine of Basic Structure",
+      "matched_row_id": "toc-8eb8ee595d2cd48b",
+      "matched_row_title": "Judicial Pronouncements on the Basic Structure",
       "evidence": [
         {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 151,
-          "sheet_end": 151
+          "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "basic",
-          "doctrine",
+          "judicial",
+          "pronouncements",
           "structure"
         ],
-        "shared_count": 3,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 5,
-        "tokens_found_count": 4,
-        "text_match_pct": 80.0,
+        "tokens_found_count": 5,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "basic",
           "doctrine",
           "judicial",
+          "pronouncements",
           "structure"
         ],
-        "tokens_missing": [
-          "pronouncements"
-        ]
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2006,11 +2183,26 @@
       "subtopic": "Elements of the Basic Structure",
       "story_segment": "seg-8",
       "story_title": "",
-      "matched_row_id": "toc-e173e22bb62280f9",
+      "matched_row_id": "toc-6ddb9f3f70d3f594",
       "matched_row_title": "6.2.6. Doctrine of Basic Structure",
       "evidence": [
         {
           "book_id": "393955fe70ad39bd73997f30",
+          "sheet_start": 151,
+          "sheet_end": 151
+        },
+        {
+          "book_id": "a28fcdc1c45405c0e08e0bcd",
+          "sheet_start": 151,
+          "sheet_end": 151
+        },
+        {
+          "book_id": "c0eb0027dcdf81474e1ea5e0",
+          "sheet_start": 151,
+          "sheet_end": 151
+        },
+        {
+          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 151,
           "sheet_end": 151
         }
@@ -2038,13 +2230,13 @@
           "elements"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2054,23 +2246,24 @@
       "subtopic": "Judicial Review and the Basic Structure",
       "story_segment": "seg-8",
       "story_title": "",
-      "matched_row_id": "toc-e173e22bb62280f9",
-      "matched_row_title": "6.2.6. Doctrine of Basic Structure",
+      "matched_row_id": "toc-2c7be506c4a098a3",
+      "matched_row_title": "Judicial Review and the Basic Structure",
       "evidence": [
         {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 151,
-          "sheet_end": 151
+          "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "basic",
-          "doctrine",
+          "judicial",
+          "review",
           "structure"
         ],
-        "shared_count": 3,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
         "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
@@ -2086,13 +2279,13 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2102,23 +2295,24 @@
       "subtopic": "Basic Structure and Constitutional Amendments",
       "story_segment": "seg-8",
       "story_title": "",
-      "matched_row_id": "toc-e173e22bb62280f9",
-      "matched_row_title": "6.2.6. Doctrine of Basic Structure",
+      "matched_row_id": "toc-a3ec13ecf0dbee68",
+      "matched_row_title": "Basic Structure and Constitutional Amendments",
       "evidence": [
         {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 151,
-          "sheet_end": 151
+          "book_id": "pol_res_01_amendments_basic_structure_ca_2024_2026",
+          "sheet_start": 2,
+          "sheet_end": 2
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
+          "amendments",
           "basic",
-          "doctrine",
+          "constitutional",
           "structure"
         ],
-        "shared_count": 3,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
         "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
@@ -2134,13 +2328,13 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2150,45 +2344,45 @@
       "subtopic": "Election and Qualifications of the President",
       "story_segment": "seg-9",
       "story_title": "",
-      "matched_row_id": "toc-b0648d26e270e7bd",
-      "matched_row_title": "3.2.2. Election of the President",
+      "matched_row_id": "toc-d8af841f279f6666",
+      "matched_row_title": "Election and Qualifications of the President",
       "evidence": [
         {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 15,
-          "sheet_end": 15
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "election",
-          "president"
+          "president",
+          "qualifications"
         ],
-        "shared_count": 2,
+        "shared_count": 3,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 5,
-        "tokens_found_count": 4,
-        "text_match_pct": 80.0,
+        "tokens_found_count": 5,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "election",
           "executive",
           "president",
-          "qualifications"
-        ],
-        "tokens_missing": [
+          "qualifications",
           "union"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2203,6 +2397,11 @@
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 7,
+          "sheet_end": 7
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 7,
           "sheet_end": 7
         }
@@ -2230,13 +2429,13 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2246,11 +2445,16 @@
       "subtopic": "Vice-President of India",
       "story_segment": "seg-9",
       "story_title": "",
-      "matched_row_id": "toc-ca3750c81120063a",
+      "matched_row_id": "toc-d8be0efd7d08f116",
       "matched_row_title": "3.8. Comparison with the USA Vice President",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 25,
+          "sheet_end": 25
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 25,
           "sheet_end": 25
         }
@@ -2277,13 +2481,13 @@
           "union"
         ]
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
+      "counts_as_coverage": true,
       "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2293,46 +2497,47 @@
       "subtopic": "Prime Minister and Council of Ministers",
       "story_segment": "seg-9",
       "story_title": "",
-      "matched_row_id": "toc-0abe1b0ddd51dcff",
-      "matched_row_title": "4.3.1. In Relation to the Council of Ministers",
+      "matched_row_id": "toc-67dbd3a9a801ad35",
+      "matched_row_title": "Prime Minister and Council of Ministers",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 27,
-          "sheet_end": 27
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "council",
-          "ministers"
+          "minister",
+          "ministers",
+          "prime"
         ],
-        "shared_count": 2,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 6,
-        "tokens_found_count": 5,
-        "text_match_pct": 83.3,
+        "tokens_found_count": 6,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "council",
+          "executive",
           "minister",
           "ministers",
           "prime",
           "union"
         ],
-        "tokens_missing": [
-          "executive"
-        ]
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2342,45 +2547,45 @@
       "subtopic": "Cabinet Committees and the Cabinet Secretariat",
       "story_segment": "seg-9",
       "story_title": "",
-      "matched_row_id": "toc-964ac648e60d5398",
-      "matched_row_title": "6.2. Cabinet Committees",
+      "matched_row_id": "toc-a150c57e8646eb62",
+      "matched_row_title": "Cabinet Committees and the Cabinet Secretariat",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 32,
-          "sheet_end": 32
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "cabinet",
-          "committees"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 5,
-        "tokens_found_count": 3,
-        "text_match_pct": 60.0,
-        "tokens_found": [
-          "cabinet",
           "committees",
           "secretariat"
         ],
-        "tokens_missing": [
+        "shared_count": 3,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 5,
+        "tokens_found_count": 5,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "cabinet",
+          "committees",
           "executive",
+          "secretariat",
           "union"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2389,22 +2594,23 @@
       "topic": "Union Executive",
       "subtopic": "Attorney General of India",
       "story_segment": "seg-9",
-      "story_title": "",
-      "matched_row_id": "toc-b1b4b6bb9a42dd72",
-      "matched_row_title": "2.6.1. Executive Powers",
+      "story_title": "Union Executive",
+      "matched_row_id": "toc-7663a5a700bb28ca",
+      "matched_row_title": "Union Executive, State Executive, Parliament and State Legislatures",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 7,
-          "sheet_end": 8
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 1,
+          "sheet_end": 2
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "executive"
+          "executive",
+          "union"
         ],
-        "shared_count": 1,
+        "shared_count": 2,
         "scope": "SATISFIED",
         "text_checked": "READ",
         "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
@@ -2418,27 +2624,32 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
+      "status": "COVERED",
       "part_conflict": false,
-      "part_check": "UNIT_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-10-s1",
       "topic_id": "t-10",
       "topic": "State Executive",
       "subtopic": "Appointment and Powers of the Governor",
-      "story_segment": "seg-17",
+      "story_segment": "seg-10",
       "story_title": "",
-      "matched_row_id": "toc-f55cb05726b0cc7f",
+      "matched_row_id": "toc-2c71932939f0acd4",
       "matched_row_title": "3.4. Borrowing Powers of State Government",
       "evidence": [
         {
           "book_id": "054d5bee03a129878f337a3f",
+          "sheet_start": 23,
+          "sheet_end": 23
+        },
+        {
+          "book_id": "ce650bd90c248a77604c3dd8",
           "sheet_start": 23,
           "sheet_end": 23
         }
@@ -2468,25 +2679,30 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
       "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-      "story_segment_source": "sheet_range"
+      "story_segment_source": "syllabus_topic_title"
     },
     {
       "unit_id": "t-10-s2",
       "topic_id": "t-10",
       "topic": "State Executive",
       "subtopic": "Discretionary Powers of the Governor",
-      "story_segment": "seg-17",
+      "story_segment": "seg-10",
       "story_title": "",
-      "matched_row_id": "toc-f55cb05726b0cc7f",
+      "matched_row_id": "toc-2c71932939f0acd4",
       "matched_row_title": "3.4. Borrowing Powers of State Government",
       "evidence": [
         {
           "book_id": "054d5bee03a129878f337a3f",
+          "sheet_start": 23,
+          "sheet_end": 23
+        },
+        {
+          "book_id": "ce650bd90c248a77604c3dd8",
           "sheet_start": 23,
           "sheet_end": 23
         }
@@ -2516,84 +2732,88 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
       "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-      "story_segment_source": "sheet_range"
+      "story_segment_source": "syllabus_topic_title"
     },
     {
       "unit_id": "t-10-s3",
       "topic_id": "t-10",
       "topic": "State Executive",
       "subtopic": "Chief Minister and Council of Ministers",
-      "story_segment": "",
+      "story_segment": "seg-10",
       "story_title": "",
-      "matched_row_id": "toc-0abe1b0ddd51dcff",
-      "matched_row_title": "4.3.1. In Relation to the Council of Ministers",
+      "matched_row_id": "toc-b51dba304bdf67b3",
+      "matched_row_title": "Chief Minister and Council of Ministers",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 27,
-          "sheet_end": 27
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
+          "chief",
           "council",
+          "minister",
           "ministers"
         ],
-        "shared_count": 2,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 6,
-        "tokens_found_count": 5,
-        "text_match_pct": 83.3,
+        "tokens_found_count": 6,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "chief",
           "council",
+          "executive",
           "minister",
           "ministers",
           "state"
         ],
-        "tokens_missing": [
-          "executive"
-        ]
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "syllabus_topic_title"
     },
     {
       "unit_id": "t-10-s4",
       "topic_id": "t-10",
       "topic": "State Executive",
       "subtopic": "State Cabinet and Its Functions",
-      "story_segment": "",
+      "story_segment": "seg-10",
       "story_title": "",
-      "matched_row_id": "toc-d87da4c7990d8aa4",
-      "matched_row_title": "6.1. Functions of the Cabinet",
+      "matched_row_id": "toc-cd0a3d7417e401f0",
+      "matched_row_title": "State Cabinet and Its Functions",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 31,
-          "sheet_end": 31
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "cabinet",
-          "functions"
+          "functions",
+          "its",
+          "state"
         ],
-        "shared_count": 2,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
         "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
@@ -2609,22 +2829,23 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "syllabus_topic_title"
     },
     {
       "unit_id": "t-10-s5",
       "topic_id": "t-10",
       "topic": "State Executive",
       "subtopic": "Advocate General of the State",
-      "story_segment": "seg-5",
-      "story_title": "Directive Principles of State Policy",
-      "matched_row_id": "toc-dabe6b4d338f91f0",
+      "story_segment": "seg-10",
+      "story_title": "State Executive",
+      "matched_row_id": "toc-772f0872cfd96a5c",
       "matched_row_title": "11. Advocate General of State",
       "evidence": [
         {
@@ -2656,7 +2877,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -2668,13 +2889,18 @@
       "topic_id": "t-11",
       "topic": "Parliament",
       "subtopic": "Composition of the Rajya Sabha",
-      "story_segment": "seg-10",
+      "story_segment": "seg-11",
       "story_title": "",
-      "matched_row_id": "toc-09d807d6303ca09d",
+      "matched_row_id": "toc-947beb20f7606604",
       "matched_row_title": "1.2. Rajya Sabha: Composition",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 76,
+          "sheet_end": 76
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 76,
           "sheet_end": 76
         }
@@ -2701,13 +2927,13 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2715,13 +2941,18 @@
       "topic_id": "t-11",
       "topic": "Parliament",
       "subtopic": "Composition of the Lok Sabha",
-      "story_segment": "seg-10",
+      "story_segment": "seg-11",
       "story_title": "",
-      "matched_row_id": "toc-113627ecfd526693",
+      "matched_row_id": "toc-528de2fc32b4a6b6",
       "matched_row_title": "1.3. Lok Sabha: Composition",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 76,
+          "sheet_end": 77
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 76,
           "sheet_end": 77
         }
@@ -2748,13 +2979,13 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2762,9 +2993,9 @@
       "topic_id": "t-11",
       "topic": "Parliament",
       "subtopic": "Sessions and Legislative Procedure",
-      "story_segment": "seg-10",
+      "story_segment": "seg-11",
       "story_title": "Parliament",
-      "matched_row_id": "toc-349dfdf42b431d8f",
+      "matched_row_id": "toc-d48d6b7bc6f9846d",
       "matched_row_title": "8. Legislative Procedure in Parliament",
       "evidence": [
         {
@@ -2798,7 +3029,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -2810,9 +3041,9 @@
       "topic_id": "t-11",
       "topic": "Parliament",
       "subtopic": "Budgetary and Financial Procedure",
-      "story_segment": "seg-10",
+      "story_segment": "seg-11",
       "story_title": "Parliament",
-      "matched_row_id": "toc-349dfdf42b431d8f",
+      "matched_row_id": "toc-d48d6b7bc6f9846d",
       "matched_row_title": "8. Legislative Procedure in Parliament",
       "evidence": [
         {
@@ -2845,7 +3076,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -2857,13 +3088,18 @@
       "topic_id": "t-11",
       "topic": "Parliament",
       "subtopic": "Parliamentary Committees",
-      "story_segment": "seg-10",
+      "story_segment": "seg-11",
       "story_title": "",
-      "matched_row_id": "toc-e8c1d9536b3a4ea3",
+      "matched_row_id": "toc-2137a69c68fbcd19",
       "matched_row_title": "12.1. Important Parliamentary Committees",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 110,
+          "sheet_end": 110
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 110,
           "sheet_end": 110
         }
@@ -2888,13 +3124,13 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2902,46 +3138,47 @@
       "topic_id": "t-11",
       "topic": "Parliament",
       "subtopic": "Privileges of Parliament and Its Members",
-      "story_segment": "seg-10",
+      "story_segment": "seg-11",
       "story_title": "",
-      "matched_row_id": "toc-31c932741d203735",
-      "matched_row_title": "4.1. Qualifications for Members of Parliament and Members of State Legislature",
+      "matched_row_id": "toc-d599874ad6c7deee",
+      "matched_row_title": "Privileges of Parliament and Its Members",
       "evidence": [
         {
-          "book_id": "323729517b34af4a17a8794d",
-          "sheet_start": 48,
-          "sheet_end": 48
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 2,
+          "sheet_end": 2
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
+          "its",
           "members",
-          "parliament"
+          "parliament",
+          "privileges"
         ],
-        "shared_count": 2,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 4,
-        "tokens_found_count": 3,
-        "text_match_pct": 75.0,
+        "tokens_found_count": 4,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "its",
           "members",
-          "parliament"
-        ],
-        "tokens_missing": [
+          "parliament",
           "privileges"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2949,14 +3186,19 @@
       "topic_id": "t-12",
       "topic": "State Legislature",
       "subtopic": "Composition of the Legislative Assembly",
-      "story_segment": "seg-11",
+      "story_segment": "seg-12",
       "story_title": "",
-      "matched_row_id": "toc-f8807bc4c5389545",
+      "matched_row_id": "toc-755f6b3f7da6ba97",
       "matched_row_title": "1.7. Legislative Procedure in State Legislature",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
           "sheet_start": 143,
+          "sheet_end": 144
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 140,
           "sheet_end": 144
         }
       ],
@@ -2970,27 +3212,26 @@
         "shared_count": 3,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 5,
-        "tokens_found_count": 4,
-        "text_match_pct": 80.0,
+        "tokens_found_count": 5,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "assembly",
+          "composition",
           "legislative",
           "legislature",
           "state"
         ],
-        "tokens_missing": [
-          "composition"
-        ]
+        "tokens_missing": []
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
-      "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -2998,14 +3239,19 @@
       "topic_id": "t-12",
       "topic": "State Legislature",
       "subtopic": "Composition of the Legislative Council",
-      "story_segment": "seg-11",
+      "story_segment": "seg-12",
       "story_title": "",
-      "matched_row_id": "toc-f8807bc4c5389545",
+      "matched_row_id": "toc-755f6b3f7da6ba97",
       "matched_row_title": "1.7. Legislative Procedure in State Legislature",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
           "sheet_start": 143,
+          "sheet_end": 144
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 140,
           "sheet_end": 144
         }
       ],
@@ -3019,27 +3265,26 @@
         "shared_count": 3,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 5,
-        "tokens_found_count": 4,
-        "text_match_pct": 80.0,
+        "tokens_found_count": 5,
+        "text_match_pct": 100.0,
         "tokens_found": [
+          "composition",
           "council",
           "legislative",
           "legislature",
           "state"
         ],
-        "tokens_missing": [
-          "composition"
-        ]
+        "tokens_missing": []
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
-      "verdict": "PARTLY",
-      "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -3047,14 +3292,19 @@
       "topic_id": "t-12",
       "topic": "State Legislature",
       "subtopic": "Legislative Procedure in the State Legislature",
-      "story_segment": "seg-11",
+      "story_segment": "seg-12",
       "story_title": "",
-      "matched_row_id": "toc-f8807bc4c5389545",
+      "matched_row_id": "toc-755f6b3f7da6ba97",
       "matched_row_title": "1.7. Legislative Procedure in State Legislature",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
           "sheet_start": 143,
+          "sheet_end": 144
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 140,
           "sheet_end": 144
         }
       ],
@@ -3083,7 +3333,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3095,13 +3345,18 @@
       "topic_id": "t-12",
       "topic": "State Legislature",
       "subtopic": "Presiding Officers of the State Legislature",
-      "story_segment": "seg-11",
+      "story_segment": "seg-12",
       "story_title": "",
-      "matched_row_id": "toc-8a2da989a8e3db3b",
+      "matched_row_id": "toc-a54c75eba0e41e91",
       "matched_row_title": "1.5. Presiding Officers of State Legislature",
       "evidence": [
         {
           "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 142,
+          "sheet_end": 142
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
           "sheet_start": 142,
           "sheet_end": 142
         }
@@ -3131,7 +3386,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3143,45 +3398,45 @@
       "topic_id": "t-12",
       "topic": "State Legislature",
       "subtopic": "Committees of the State Legislature",
-      "story_segment": "seg-11",
+      "story_segment": "seg-12",
       "story_title": "",
-      "matched_row_id": "toc-993faa70801427fe",
-      "matched_row_title": "3.1.3. In Relation to State Legislature",
+      "matched_row_id": "toc-f43fe8da0d601e61",
+      "matched_row_title": "Committees of the State Legislature",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 52,
-          "sheet_end": 52
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 2,
+          "sheet_end": 2
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
+          "committees",
           "legislature",
           "state"
         ],
-        "shared_count": 2,
+        "shared_count": 3,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 3,
-        "tokens_found_count": 2,
-        "text_match_pct": 66.7,
+        "tokens_found_count": 3,
+        "text_match_pct": 100.0,
         "tokens_found": [
+          "committees",
           "legislature",
           "state"
         ],
-        "tokens_missing": [
-          "committees"
-        ]
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -3189,46 +3444,46 @@
       "topic_id": "t-13",
       "topic": "Supreme Court and Judiciary",
       "subtopic": "Composition of the Supreme Court",
-      "story_segment": "seg-12",
+      "story_segment": "seg-13",
       "story_title": "",
-      "matched_row_id": "toc-84c4d804f0658785",
-      "matched_row_title": "2.2. Seat of Supreme Court",
+      "matched_row_id": "toc-b69b8855e01c8983",
+      "matched_row_title": "Composition of the Supreme Court",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 157,
-          "sheet_end": 157
+          "book_id": "pol_res_03_judiciary_criminal_laws_landmark_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
+          "composition",
           "court",
           "supreme"
         ],
-        "shared_count": 2,
+        "shared_count": 3,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 4,
-        "tokens_found_count": 2,
-        "text_match_pct": 50.0,
+        "tokens_found_count": 4,
+        "text_match_pct": 100.0,
         "tokens_found": [
+          "composition",
           "court",
+          "judiciary",
           "supreme"
         ],
-        "tokens_missing": [
-          "composition",
-          "judiciary"
-        ]
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -3236,49 +3491,50 @@
       "topic_id": "t-13",
       "topic": "Supreme Court and Judiciary",
       "subtopic": "Original, Appellate and Advisory Jurisdiction",
-      "story_segment": "seg-12",
+      "story_segment": "seg-13",
       "story_title": "",
-      "matched_row_id": "toc-84c4d804f0658785",
-      "matched_row_title": "2.2. Seat of Supreme Court",
+      "matched_row_id": "toc-077a253129cc6222",
+      "matched_row_title": "Original, Appellate and Advisory Jurisdiction",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 157,
-          "sheet_end": 157
+          "book_id": "pol_res_03_judiciary_criminal_laws_landmark_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "court",
-          "supreme"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 7,
-        "tokens_found_count": 3,
-        "text_match_pct": 42.9,
-        "tokens_found": [
-          "appellate",
-          "court",
-          "supreme"
-        ],
-        "tokens_missing": [
           "advisory",
-          "judiciary",
+          "appellate",
           "jurisdiction",
           "original"
-        ]
+        ],
+        "shared_count": 4,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 7,
+        "tokens_found_count": 7,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "advisory",
+          "appellate",
+          "court",
+          "judiciary",
+          "jurisdiction",
+          "original",
+          "supreme"
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -3286,50 +3542,50 @@
       "topic_id": "t-13",
       "topic": "Supreme Court and Judiciary",
       "subtopic": "Judicial Review and Writ Jurisdiction",
-      "story_segment": "seg-12",
+      "story_segment": "seg-13",
       "story_title": "",
-      "matched_row_id": "toc-22fb8c109d44f630",
-      "matched_row_title": "11.8.3. Independence of Judiciary and Judicial Review",
+      "matched_row_id": "toc-e92df7d9e0ba45c0",
+      "matched_row_title": "Judicial Review and Writ Jurisdiction",
       "evidence": [
         {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 40,
-          "sheet_end": 40
+          "book_id": "pol_res_03_judiciary_criminal_laws_landmark_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "judicial",
-          "judiciary",
-          "review"
+          "jurisdiction",
+          "review",
+          "writ"
         ],
-        "shared_count": 3,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 7,
-        "tokens_found_count": 5,
-        "text_match_pct": 71.4,
+        "tokens_found_count": 7,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "court",
           "judicial",
           "judiciary",
-          "review",
-          "supreme"
-        ],
-        "tokens_missing": [
           "jurisdiction",
+          "review",
+          "supreme",
           "writ"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -3337,9 +3593,9 @@
       "topic_id": "t-13",
       "topic": "Supreme Court and Judiciary",
       "subtopic": "High Courts in the States",
-      "story_segment": "seg-12",
+      "story_segment": "seg-13",
       "story_title": "Supreme Court and Judiciary",
-      "matched_row_id": "toc-a7d26481eb09c165",
+      "matched_row_id": "toc-5cb8d93194776c3c",
       "matched_row_title": "9. Comparison between the Supreme Court and High Court",
       "evidence": [
         {
@@ -3375,7 +3631,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3387,48 +3643,49 @@
       "topic_id": "t-13",
       "topic": "Supreme Court and Judiciary",
       "subtopic": "Subordinate Courts and the District Judiciary",
-      "story_segment": "seg-12",
+      "story_segment": "seg-13",
       "story_title": "",
-      "matched_row_id": "toc-84c4d804f0658785",
-      "matched_row_title": "2.2. Seat of Supreme Court",
+      "matched_row_id": "toc-9ee028a9301ccc54",
+      "matched_row_title": "Subordinate Courts and the District Judiciary",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 157,
-          "sheet_end": 157
+          "book_id": "pol_res_03_judiciary_criminal_laws_landmark_2024_2026",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "court",
-          "supreme"
+          "courts",
+          "district",
+          "judiciary",
+          "subordinate"
         ],
-        "shared_count": 2,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 6,
-        "tokens_found_count": 4,
-        "text_match_pct": 66.7,
+        "tokens_found_count": 6,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "court",
           "courts",
+          "district",
+          "judiciary",
           "subordinate",
           "supreme"
         ],
-        "tokens_missing": [
-          "district",
-          "judiciary"
-        ]
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -3436,9 +3693,9 @@
       "topic_id": "t-13",
       "topic": "Supreme Court and Judiciary",
       "subtopic": "Independence of the Judiciary",
-      "story_segment": "seg-12",
+      "story_segment": "seg-13",
       "story_title": "Supreme Court and Judiciary",
-      "matched_row_id": "toc-e520b5cdd030594e",
+      "matched_row_id": "toc-8c2ba58c9f435414",
       "matched_row_title": "5. Independence of Supreme Court",
       "evidence": [
         {
@@ -3471,7 +3728,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3483,10 +3740,10 @@
       "topic_id": "t-14",
       "topic": "Centre-State Relations",
       "subtopic": "Legislative Relations between Centre and States",
-      "story_segment": "seg-13",
+      "story_segment": "seg-14",
       "story_title": "Centre-State Relations",
-      "matched_row_id": "toc-a35175f84513e0a4",
-      "matched_row_title": "3. CENTRE-STATE RELATIONS __________",
+      "matched_row_id": "toc-214d9d80eb9e2251",
+      "matched_row_title": "3. CENTRE-STATE RELATIONS",
       "evidence": [
         {
           "book_id": "054d5bee03a129878f337a3f",
@@ -3520,7 +3777,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3532,10 +3789,10 @@
       "topic_id": "t-14",
       "topic": "Centre-State Relations",
       "subtopic": "Administrative Relations between Centre and States",
-      "story_segment": "seg-13",
+      "story_segment": "seg-14",
       "story_title": "Centre-State Relations",
-      "matched_row_id": "toc-a35175f84513e0a4",
-      "matched_row_title": "3. CENTRE-STATE RELATIONS __________",
+      "matched_row_id": "toc-214d9d80eb9e2251",
+      "matched_row_title": "3. CENTRE-STATE RELATIONS",
       "evidence": [
         {
           "book_id": "054d5bee03a129878f337a3f",
@@ -3569,7 +3826,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3581,10 +3838,10 @@
       "topic_id": "t-14",
       "topic": "Centre-State Relations",
       "subtopic": "Financial Relations and Distribution of Revenue",
-      "story_segment": "seg-13",
+      "story_segment": "seg-14",
       "story_title": "Centre-State Relations",
-      "matched_row_id": "toc-a35175f84513e0a4",
-      "matched_row_title": "3. CENTRE-STATE RELATIONS __________",
+      "matched_row_id": "toc-214d9d80eb9e2251",
+      "matched_row_title": "3. CENTRE-STATE RELATIONS",
       "evidence": [
         {
           "book_id": "054d5bee03a129878f337a3f",
@@ -3619,7 +3876,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3631,10 +3888,10 @@
       "topic_id": "t-14",
       "topic": "Centre-State Relations",
       "subtopic": "Inter-State Council and Cooperative Federalism",
-      "story_segment": "seg-13",
+      "story_segment": "seg-14",
       "story_title": "Centre-State Relations",
-      "matched_row_id": "toc-a35175f84513e0a4",
-      "matched_row_title": "3. CENTRE-STATE RELATIONS __________",
+      "matched_row_id": "toc-214d9d80eb9e2251",
+      "matched_row_title": "3. CENTRE-STATE RELATIONS",
       "evidence": [
         {
           "book_id": "054d5bee03a129878f337a3f",
@@ -3670,7 +3927,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3682,10 +3939,10 @@
       "topic_id": "t-14",
       "topic": "Centre-State Relations",
       "subtopic": "Inter-State Trade, Commerce and Water Disputes",
-      "story_segment": "seg-13",
+      "story_segment": "seg-14",
       "story_title": "Centre-State Relations",
-      "matched_row_id": "toc-a35175f84513e0a4",
-      "matched_row_title": "3. CENTRE-STATE RELATIONS __________",
+      "matched_row_id": "toc-214d9d80eb9e2251",
+      "matched_row_title": "3. CENTRE-STATE RELATIONS",
       "evidence": [
         {
           "book_id": "054d5bee03a129878f337a3f",
@@ -3722,7 +3979,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3734,10 +3991,10 @@
       "topic_id": "t-14",
       "topic": "Centre-State Relations",
       "subtopic": "Sarkaria and Punchhi Commission Recommendations",
-      "story_segment": "seg-13",
+      "story_segment": "seg-14",
       "story_title": "Centre-State Relations",
-      "matched_row_id": "toc-a35175f84513e0a4",
-      "matched_row_title": "3. CENTRE-STATE RELATIONS __________",
+      "matched_row_id": "toc-214d9d80eb9e2251",
+      "matched_row_title": "3. CENTRE-STATE RELATIONS",
       "evidence": [
         {
           "book_id": "054d5bee03a129878f337a3f",
@@ -3773,7 +4030,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3785,7 +4042,7 @@
       "topic_id": "t-15",
       "topic": "Emergency Provisions",
       "subtopic": "National Emergency",
-      "story_segment": "seg-14",
+      "story_segment": "seg-15",
       "story_title": "Emergency Provisions",
       "matched_row_id": "toc-8e3e6939f898a0a0",
       "matched_row_title": "2. National Emergency (Article 352)",
@@ -3818,7 +4075,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3830,13 +4087,18 @@
       "topic_id": "t-15",
       "topic": "Emergency Provisions",
       "subtopic": "President's Rule and State Emergency",
-      "story_segment": "seg-14",
+      "story_segment": "seg-15",
       "story_title": "",
-      "matched_row_id": "toc-2bcdb15d60cb4f3a",
+      "matched_row_id": "toc-0f87985ff82a14da",
       "matched_row_title": "3.3. Difference between National Emergency & President rule",
       "evidence": [
         {
           "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 8,
+          "sheet_end": 8
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
           "sheet_start": 8,
           "sheet_end": 8
         }
@@ -3866,7 +4128,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3878,13 +4140,18 @@
       "topic_id": "t-15",
       "topic": "Emergency Provisions",
       "subtopic": "Financial Emergency",
-      "story_segment": "seg-14",
+      "story_segment": "seg-15",
       "story_title": "",
-      "matched_row_id": "toc-4b7ce23df21ae7ad",
+      "matched_row_id": "toc-31b398d94e8c7dcc",
       "matched_row_title": "4.3. Effects of Financial Emergency",
       "evidence": [
         {
           "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 12,
+          "sheet_end": 12
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
           "sheet_start": 12,
           "sheet_end": 12
         }
@@ -3911,7 +4178,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -3923,13 +4190,18 @@
       "topic_id": "t-15",
       "topic": "Emergency Provisions",
       "subtopic": "Grounds and Procedure for Proclamation",
-      "story_segment": "seg-14",
+      "story_segment": "seg-15",
       "story_title": "",
       "matched_row_id": "toc-07deee0e9f1b28f0",
       "matched_row_title": "2.1. Grounds for National Emergency",
       "evidence": [
         {
           "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 3,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
           "sheet_start": 3,
           "sheet_end": 3
         }
@@ -3959,7 +4231,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -3971,9 +4243,9 @@
       "topic_id": "t-15",
       "topic": "Emergency Provisions",
       "subtopic": "Effect of Emergency on Fundamental Rights",
-      "story_segment": "seg-14",
+      "story_segment": "seg-15",
       "story_title": "Emergency Provisions",
-      "matched_row_id": "toc-f88372176d15e5a3",
+      "matched_row_id": "toc-fc46218aa474075e",
       "matched_row_title": "5. Criticisms of Emergency Provisions",
       "evidence": [
         {
@@ -4006,7 +4278,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -4018,7 +4290,7 @@
       "topic_id": "t-16",
       "topic": "Local Self-Government",
       "subtopic": "Evolution of Panchayati Raj in India",
-      "story_segment": "seg-15",
+      "story_segment": "seg-16",
       "story_title": "",
       "matched_row_id": "toc-1325789eb47a4263",
       "matched_row_title": "PART-V LOCAL GOVERNMENT PANCHAYATI RAJ (PART IX; 11TH SCHEDULE)",
@@ -4054,13 +4326,13 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -4068,58 +4340,58 @@
       "topic_id": "t-16",
       "topic": "Local Self-Government",
       "subtopic": "Constitutional Provisions on Panchayats",
-      "story_segment": "seg-15",
-      "story_title": "",
-      "matched_row_id": "toc-63f70ce9b885d31d",
-      "matched_row_title": "LEGISLATURE/LOCAL GOVERNMENT ____",
+      "story_segment": "seg-16",
+      "story_title": "Local Self-Government",
+      "matched_row_id": "toc-1c1a9bda553ed920",
+      "matched_row_title": "Elections, Fiscal Federalism (16th Finance Commission) and Local Self-Government",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 15,
-          "sheet_end": 15
+          "book_id": "pol_res_04_elections_federalism_16th_fc_local_bodies",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "government",
-          "local"
+          "local",
+          "self"
         ],
-        "shared_count": 2,
+        "shared_count": 3,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 6,
-        "tokens_found_count": 2,
-        "text_match_pct": 33.3,
+        "tokens_found_count": 6,
+        "text_match_pct": 100.0,
         "tokens_found": [
-          "government",
-          "local"
-        ],
-        "tokens_missing": [
           "constitutional",
+          "government",
+          "local",
           "panchayats",
           "provisions",
           "self"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-16-s3",
       "topic_id": "t-16",
       "topic": "Local Self-Government",
       "subtopic": "Urban Local Bodies and Municipalities",
-      "story_segment": "seg-15",
+      "story_segment": "seg-16",
       "story_title": "Local Self-Government",
-      "matched_row_id": "toc-d5e3da4de73efa0a",
+      "matched_row_id": "toc-cc39a1cc11fd6fc2",
       "matched_row_title": "4. Urban Local Bodies (ULBs)",
       "evidence": [
         {
@@ -4154,7 +4426,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -4166,49 +4438,50 @@
       "topic_id": "t-16",
       "topic": "Local Self-Government",
       "subtopic": "District Planning and Rural Development",
-      "story_segment": "seg-15",
+      "story_segment": "seg-16",
       "story_title": "",
-      "matched_row_id": "toc-63f70ce9b885d31d",
-      "matched_row_title": "LEGISLATURE/LOCAL GOVERNMENT ____",
+      "matched_row_id": "toc-3697ab9e5a60d0e3",
+      "matched_row_title": "District Planning and Rural Development",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 15,
-          "sheet_end": 15
+          "book_id": "pol_res_04_elections_federalism_16th_fc_local_bodies",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "government",
-          "local"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 7,
-        "tokens_found_count": 2,
-        "text_match_pct": 28.6,
-        "tokens_found": [
-          "government",
-          "local"
-        ],
-        "tokens_missing": [
           "development",
           "district",
           "planning",
+          "rural"
+        ],
+        "shared_count": 4,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 7,
+        "tokens_found_count": 7,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "development",
+          "district",
+          "government",
+          "local",
+          "planning",
           "rural",
           "self"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -4216,97 +4489,100 @@
       "topic_id": "t-16",
       "topic": "Local Self-Government",
       "subtopic": "Finance Commission for Panchayats",
-      "story_segment": "seg-15",
-      "story_title": "",
-      "matched_row_id": "toc-63f70ce9b885d31d",
-      "matched_row_title": "LEGISLATURE/LOCAL GOVERNMENT ____",
+      "story_segment": "seg-16",
+      "story_title": "Local Self-Government",
+      "matched_row_id": "toc-1c1a9bda553ed920",
+      "matched_row_title": "Elections, Fiscal Federalism (16th Finance Commission) and Local Self-Government",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 15,
-          "sheet_end": 15
+          "book_id": "pol_res_04_elections_federalism_16th_fc_local_bodies",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "government",
-          "local"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 6,
-        "tokens_found_count": 2,
-        "text_match_pct": 33.3,
-        "tokens_found": [
-          "government",
-          "local"
-        ],
-        "tokens_missing": [
           "commission",
           "finance",
+          "government",
+          "local",
+          "self"
+        ],
+        "shared_count": 5,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 6,
+        "tokens_found_count": 6,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "commission",
+          "finance",
+          "government",
+          "local",
           "panchayats",
           "self"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-16-s6",
       "topic_id": "t-16",
       "topic": "Local Self-Government",
       "subtopic": "Reservation of Seats in Local Bodies",
-      "story_segment": "seg-15",
+      "story_segment": "seg-16",
       "story_title": "",
-      "matched_row_id": "toc-63f70ce9b885d31d",
-      "matched_row_title": "LEGISLATURE/LOCAL GOVERNMENT ____",
+      "matched_row_id": "toc-aa6f662583a0c75b",
+      "matched_row_title": "Reservation of Seats in Local Bodies",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 15,
-          "sheet_end": 15
+          "book_id": "pol_res_04_elections_federalism_16th_fc_local_bodies",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "government",
-          "local"
+          "bodies",
+          "local",
+          "reservation",
+          "seats"
         ],
-        "shared_count": 2,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 6,
-        "tokens_found_count": 2,
-        "text_match_pct": 33.3,
+        "tokens_found_count": 6,
+        "text_match_pct": 100.0,
         "tokens_found": [
-          "government",
-          "local"
-        ],
-        "tokens_missing": [
           "bodies",
+          "government",
+          "local",
           "reservation",
           "seats",
           "self"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -4314,13 +4590,18 @@
       "topic_id": "t-17",
       "topic": "Constitutional Bodies",
       "subtopic": "Election Commission of India",
-      "story_segment": "seg-16",
+      "story_segment": "seg-17",
       "story_title": "",
-      "matched_row_id": "toc-4a28bd0de8dabc01",
+      "matched_row_id": "toc-8bcbfa2060ef3815",
       "matched_row_title": "7.1. Independence of the Election Commission",
       "evidence": [
         {
           "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 67,
+          "sheet_end": 67
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
           "sheet_start": 67,
           "sheet_end": 67
         }
@@ -4348,7 +4629,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -4362,7 +4643,7 @@
       "subtopic": "Union Public Service Commission",
       "story_segment": "seg-9",
       "story_title": "Union Executive",
-      "matched_row_id": "toc-f4e4e700a5c3fbfb",
+      "matched_row_id": "toc-0abeb6db91b6478a",
       "matched_row_title": "2. Union Public Service Commission",
       "evidence": [
         {
@@ -4399,7 +4680,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4413,7 +4694,7 @@
       "subtopic": "State Public Service Commission",
       "story_segment": "seg-5",
       "story_title": "Directive Principles of State Policy",
-      "matched_row_id": "toc-615262a251d86d51",
+      "matched_row_id": "toc-dc3587be6401186c",
       "matched_row_title": "3. State Public Service Commission",
       "evidence": [
         {
@@ -4450,7 +4731,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4462,9 +4743,9 @@
       "topic_id": "t-17",
       "topic": "Constitutional Bodies",
       "subtopic": "Comptroller and Auditor General of India",
-      "story_segment": "seg-16",
+      "story_segment": "seg-17",
       "story_title": "",
-      "matched_row_id": "toc-94a399c011b52cd8",
+      "matched_row_id": "toc-60e09140aa684ee2",
       "matched_row_title": "9. Comptroller and Auditor General of India",
       "evidence": [
         {
@@ -4497,7 +4778,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4509,9 +4790,9 @@
       "topic_id": "t-17",
       "topic": "Constitutional Bodies",
       "subtopic": "Finance Commission",
-      "story_segment": "seg-16",
+      "story_segment": "seg-17",
       "story_title": "",
-      "matched_row_id": "toc-1eced75bb0d3f9a3",
+      "matched_row_id": "toc-3cd08fc2a9641d5f",
       "matched_row_title": "4. Finance Commission",
       "evidence": [
         {
@@ -4543,7 +4824,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -4555,9 +4836,9 @@
       "topic_id": "t-17",
       "topic": "Constitutional Bodies",
       "subtopic": "National Commission for Scheduled Castes and Scheduled Tribes",
-      "story_segment": "seg-18",
+      "story_segment": "seg-19",
       "story_title": "Special Provisions and Scheduled Areas",
-      "matched_row_id": "toc-f5a70978e907cf1f",
+      "matched_row_id": "toc-692cefe8fe8e1d62",
       "matched_row_title": "Problems faced by Scheduled Castes and Scheduled Tribes, Religious",
       "evidence": [
         {
@@ -4594,7 +4875,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4606,15 +4887,20 @@
       "topic_id": "t-18",
       "topic": "Elections and Political Parties",
       "subtopic": "Election Machinery and Conduct of Elections",
-      "story_segment": "seg-17",
+      "story_segment": "seg-18",
       "story_title": "",
-      "matched_row_id": "toc-7c6800e96cf95bf7",
+      "matched_row_id": "toc-81de4fd41b0361f7",
       "matched_row_title": "7.5.1. Funding to Political Parties & Electoral Bonds",
       "evidence": [
         {
           "book_id": "323729517b34af4a17a8794d",
           "sheet_start": 70,
           "sheet_end": 70
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
+          "sheet_start": 70,
+          "sheet_end": 71
         }
       ],
       "link": {
@@ -4643,7 +4929,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4655,15 +4941,20 @@
       "topic_id": "t-18",
       "topic": "Elections and Political Parties",
       "subtopic": "Electoral Reforms and Representation of the People Acts",
-      "story_segment": "seg-17",
+      "story_segment": "seg-18",
       "story_title": "",
-      "matched_row_id": "toc-7c6800e96cf95bf7",
+      "matched_row_id": "toc-81de4fd41b0361f7",
       "matched_row_title": "7.5.1. Funding to Political Parties & Electoral Bonds",
       "evidence": [
         {
           "book_id": "323729517b34af4a17a8794d",
           "sheet_start": 70,
           "sheet_end": 70
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
+          "sheet_start": 70,
+          "sheet_end": 71
         }
       ],
       "link": {
@@ -4694,7 +4985,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "FULL",
@@ -4706,9 +4997,9 @@
       "topic_id": "t-18",
       "topic": "Elections and Political Parties",
       "subtopic": "Election Disputes and Corrupt Practices",
-      "story_segment": "seg-17",
+      "story_segment": "seg-18",
       "story_title": "Elections and Political Parties",
-      "matched_row_id": "toc-17d69d9916552f42",
+      "matched_row_id": "toc-56acb565116044ff",
       "matched_row_title": "13. Disputes Regarding Elections",
       "evidence": [
         {
@@ -4744,7 +5035,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4756,9 +5047,9 @@
       "topic_id": "t-18",
       "topic": "Elections and Political Parties",
       "subtopic": "Registration and Recognition of Political Parties",
-      "story_segment": "seg-17",
+      "story_segment": "seg-18",
       "story_title": "Elections and Political Parties",
-      "matched_row_id": "toc-8cb078f7892a2441",
+      "matched_row_id": "toc-b077dcad9e9d8f1e",
       "matched_row_title": "9. Recognition of Parties",
       "evidence": [
         {
@@ -4792,7 +5083,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4804,13 +5095,18 @@
       "topic_id": "t-18",
       "topic": "Elections and Political Parties",
       "subtopic": "Anti-Defection Provisions",
-      "story_segment": "seg-17",
+      "story_segment": "seg-18",
       "story_title": "",
-      "matched_row_id": "toc-e92ecc0bd00e7993",
-      "matched_row_title": "5.2. Anti-defection Law ________________",
+      "matched_row_id": "toc-0e9bfdd7bd43b38c",
+      "matched_row_title": "5.2. Anti-defection Law",
       "evidence": [
         {
           "book_id": "054d5bee03a129878f337a3f",
+          "sheet_start": 37,
+          "sheet_end": 37
+        },
+        {
+          "book_id": "ce650bd90c248a77604c3dd8",
           "sheet_start": 37,
           "sheet_end": 37
         }
@@ -4841,7 +5137,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "MATCHED",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4853,49 +5149,50 @@
       "topic_id": "t-18",
       "topic": "Elections and Political Parties",
       "subtopic": "Party System and Coalition Politics",
-      "story_segment": "seg-17",
+      "story_segment": "seg-18",
       "story_title": "",
-      "matched_row_id": "toc-4def85c9268e6198",
-      "matched_row_title": "4.6. Impact of Coalition Politics on the office of PM",
+      "matched_row_id": "toc-7a45083f27b9051f",
+      "matched_row_title": "Party System and Coalition Politics",
       "evidence": [
         {
-          "book_id": "1ac7b5ef63d41cf38914f195",
-          "sheet_start": 28,
-          "sheet_end": 28
+          "book_id": "pol_res_04_elections_federalism_16th_fc_local_bodies",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
           "coalition",
-          "politics"
+          "party",
+          "politics",
+          "system"
         ],
-        "shared_count": 2,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 7,
-        "tokens_found_count": 4,
-        "text_match_pct": 57.1,
+        "tokens_found_count": 7,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "coalition",
+          "elections",
           "parties",
           "party",
-          "politics"
-        ],
-        "tokens_missing": [
-          "elections",
           "political",
+          "politics",
           "system"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -4903,9 +5200,9 @@
       "topic_id": "t-19",
       "topic": "Special Provisions and Scheduled Areas",
       "subtopic": "Provisions for Scheduled Castes and Scheduled Tribes",
-      "story_segment": "seg-18",
+      "story_segment": "seg-19",
       "story_title": "Special Provisions and Scheduled Areas",
-      "matched_row_id": "toc-f23b5db34ef30446",
+      "matched_row_id": "toc-074e517ba7956c47",
       "matched_row_title": "3. The provisions of the Panchayats (Extension to the Scheduled Areas) Act (PESA), 1996",
       "evidence": [
         {
@@ -4941,7 +5238,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -4953,9 +5250,9 @@
       "topic_id": "t-19",
       "topic": "Special Provisions and Scheduled Areas",
       "subtopic": "Scheduled Areas and Tribal Areas",
-      "story_segment": "seg-18",
+      "story_segment": "seg-19",
       "story_title": "Special Provisions and Scheduled Areas",
-      "matched_row_id": "toc-f23b5db34ef30446",
+      "matched_row_id": "toc-074e517ba7956c47",
       "matched_row_title": "3. The provisions of the Panchayats (Extension to the Scheduled Areas) Act (PESA), 1996",
       "evidence": [
         {
@@ -4990,7 +5287,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -5002,51 +5299,53 @@
       "topic_id": "t-19",
       "topic": "Special Provisions and Scheduled Areas",
       "subtopic": "Special Provisions for Certain States and Union Territories",
-      "story_segment": "seg-18",
+      "story_segment": "seg-19",
       "story_title": "",
-      "matched_row_id": "toc-1239c24b14fc720b",
-      "matched_row_title": "3.5.3. Manner of filling seats in the Council of States allotted to Union territories",
+      "matched_row_id": "toc-bbe60fb99145c80b",
+      "matched_row_title": "Special Provisions for Certain States and Union Territories",
       "evidence": [
         {
-          "book_id": "323729517b34af4a17a8794d",
-          "sheet_start": 44,
-          "sheet_end": 44
+          "book_id": "pol_res_05_special_provisions_languages_schedules",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "states",
-          "territories",
-          "union"
-        ],
-        "shared_count": 3,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 8,
-        "tokens_found_count": 5,
-        "text_match_pct": 62.5,
-        "tokens_found": [
           "certain",
           "provisions",
+          "special",
           "states",
           "territories",
           "union"
         ],
-        "tokens_missing": [
+        "shared_count": 6,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 8,
+        "tokens_found_count": 8,
+        "text_match_pct": 100.0,
+        "tokens_found": [
           "areas",
+          "certain",
+          "provisions",
           "scheduled",
-          "special"
-        ]
+          "special",
+          "states",
+          "territories",
+          "union"
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
       "story_segment_source": "syllabus_topic_title"
     },
     {
@@ -5054,9 +5353,9 @@
       "topic_id": "t-19",
       "topic": "Special Provisions and Scheduled Areas",
       "subtopic": "Fifth Schedule and Sixth Schedule Areas",
-      "story_segment": "seg-18",
+      "story_segment": "seg-19",
       "story_title": "Special Provisions and Scheduled Areas",
-      "matched_row_id": "toc-f23b5db34ef30446",
+      "matched_row_id": "toc-074e517ba7956c47",
       "matched_row_title": "3. The provisions of the Panchayats (Extension to the Scheduled Areas) Act (PESA), 1996",
       "evidence": [
         {
@@ -5093,7 +5392,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -5105,9 +5404,9 @@
       "topic_id": "t-19",
       "topic": "Special Provisions and Scheduled Areas",
       "subtopic": "Protection of Linguistic and Religious Minorities",
-      "story_segment": "seg-18",
+      "story_segment": "seg-19",
       "story_title": "Special Provisions and Scheduled Areas",
-      "matched_row_id": "toc-e5f108200ddd256c",
+      "matched_row_id": "toc-79045d3d7f8e9df3",
       "matched_row_title": "8. Special Officer for Linguistic Minorities",
       "evidence": [
         {
@@ -5145,7 +5444,7 @@
       },
       "status": "COVERED",
       "part_conflict": false,
-      "part_check": "ROW_HAS_NO_PART",
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
       "counts_as_coverage": true,
       "verdict": "PARTLY",
@@ -5157,24 +5456,27 @@
       "topic_id": "t-20",
       "topic": "Official Language and Constitutional Schedules",
       "subtopic": "Language Provisions of the Constitution",
-      "story_segment": "seg-19",
-      "story_title": "",
-      "matched_row_id": "toc-6bf927cc367ef5d0",
-      "matched_row_title": "1.6. Official Language ___________________",
+      "story_segment": "seg-20",
+      "story_title": "Official Language and Constitutional Schedules",
+      "matched_row_id": "toc-fc1e252181ced0f1",
+      "matched_row_title": "Special Provisions, Official Language and Constitutional Schedules",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 9,
-          "sheet_end": 9
+          "book_id": "pol_res_05_special_provisions_languages_schedules",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
+          "constitutional",
           "language",
-          "official"
+          "official",
+          "provisions",
+          "schedules"
         ],
-        "shared_count": 2,
+        "shared_count": 5,
         "scope": "SATISFIED",
         "text_checked": "READ",
         "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
@@ -5191,136 +5493,140 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-20-s2",
       "topic_id": "t-20",
       "topic": "Official Language and Constitutional Schedules",
       "subtopic": "Official Language and the Language Commission",
-      "story_segment": "seg-19",
-      "story_title": "",
-      "matched_row_id": "toc-6bf927cc367ef5d0",
-      "matched_row_title": "1.6. Official Language ___________________",
+      "story_segment": "seg-20",
+      "story_title": "Official Language and Constitutional Schedules",
+      "matched_row_id": "toc-fc1e252181ced0f1",
+      "matched_row_title": "Special Provisions, Official Language and Constitutional Schedules",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 9,
-          "sheet_end": 9
+          "book_id": "pol_res_05_special_provisions_languages_schedules",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "language",
-          "official"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 5,
-        "tokens_found_count": 4,
-        "text_match_pct": 80.0,
-        "tokens_found": [
           "constitutional",
           "language",
           "official",
           "schedules"
         ],
-        "tokens_missing": [
-          "commission"
-        ]
+        "shared_count": 4,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 5,
+        "tokens_found_count": 5,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "commission",
+          "constitutional",
+          "language",
+          "official",
+          "schedules"
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-20-s3",
       "topic_id": "t-20",
       "topic": "Official Language and Constitutional Schedules",
       "subtopic": "Protection of Regional Languages",
-      "story_segment": "seg-19",
-      "story_title": "",
-      "matched_row_id": "toc-6bf927cc367ef5d0",
-      "matched_row_title": "1.6. Official Language ___________________",
+      "story_segment": "seg-20",
+      "story_title": "Official Language and Constitutional Schedules",
+      "matched_row_id": "toc-fc1e252181ced0f1",
+      "matched_row_title": "Special Provisions, Official Language and Constitutional Schedules",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 9,
-          "sheet_end": 9
+          "book_id": "pol_res_05_special_provisions_languages_schedules",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
+          "constitutional",
           "language",
-          "official"
+          "official",
+          "schedules"
         ],
-        "shared_count": 2,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
         "tokens_total": 7,
-        "tokens_found_count": 5,
-        "text_match_pct": 71.4,
+        "tokens_found_count": 7,
+        "text_match_pct": 100.0,
         "tokens_found": [
           "constitutional",
           "language",
           "languages",
           "official",
+          "protection",
+          "regional",
           "schedules"
         ],
-        "tokens_missing": [
-          "protection",
-          "regional"
-        ]
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-20-s4",
       "topic_id": "t-20",
       "topic": "Official Language and Constitutional Schedules",
       "subtopic": "First and Second Schedules",
-      "story_segment": "seg-19",
-      "story_title": "",
-      "matched_row_id": "toc-6bf927cc367ef5d0",
-      "matched_row_title": "1.6. Official Language ___________________",
+      "story_segment": "seg-20",
+      "story_title": "Official Language and Constitutional Schedules",
+      "matched_row_id": "toc-fc1e252181ced0f1",
+      "matched_row_title": "Special Provisions, Official Language and Constitutional Schedules",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 9,
-          "sheet_end": 9
+          "book_id": "pol_res_05_special_provisions_languages_schedules",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
+          "constitutional",
           "language",
-          "official"
+          "official",
+          "schedules"
         ],
-        "shared_count": 2,
+        "shared_count": 4,
         "scope": "SATISFIED",
         "text_checked": "READ",
         "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
@@ -5337,132 +5643,135 @@
         ],
         "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-20-s5",
       "topic_id": "t-20",
       "topic": "Official Language and Constitutional Schedules",
       "subtopic": "Third, Fourth and Fifth Schedules",
-      "story_segment": "seg-19",
-      "story_title": "",
-      "matched_row_id": "toc-6bf927cc367ef5d0",
-      "matched_row_title": "1.6. Official Language ___________________",
+      "story_segment": "seg-20",
+      "story_title": "Official Language and Constitutional Schedules",
+      "matched_row_id": "toc-fc1e252181ced0f1",
+      "matched_row_title": "Special Provisions, Official Language and Constitutional Schedules",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 9,
-          "sheet_end": 9
+          "book_id": "pol_res_05_special_provisions_languages_schedules",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "language",
-          "official"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 7,
-        "tokens_found_count": 4,
-        "text_match_pct": 57.1,
-        "tokens_found": [
           "constitutional",
           "language",
           "official",
           "schedules"
         ],
-        "tokens_missing": [
+        "shared_count": 4,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 7,
+        "tokens_found_count": 7,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "constitutional",
           "fifth",
           "fourth",
+          "language",
+          "official",
+          "schedules",
           "third"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     },
     {
       "unit_id": "t-20-s6",
       "topic_id": "t-20",
       "topic": "Official Language and Constitutional Schedules",
       "subtopic": "Sixth to Twelfth Schedules",
-      "story_segment": "seg-19",
-      "story_title": "",
-      "matched_row_id": "toc-6bf927cc367ef5d0",
-      "matched_row_title": "1.6. Official Language ___________________",
+      "story_segment": "seg-20",
+      "story_title": "Official Language and Constitutional Schedules",
+      "matched_row_id": "toc-fc1e252181ced0f1",
+      "matched_row_title": "Special Provisions, Official Language and Constitutional Schedules",
       "evidence": [
         {
-          "book_id": "054d5bee03a129878f337a3f",
-          "sheet_start": 9,
-          "sheet_end": 9
+          "book_id": "pol_res_05_special_provisions_languages_schedules",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "link": {
         "locator": "PRESENT",
         "shared_tokens": [
-          "language",
-          "official"
-        ],
-        "shared_count": 2,
-        "scope": "SATISFIED",
-        "text_checked": "READ",
-        "fully_covered": "SOME_UNIT_WORDS_MISSING",
-        "tokens_total": 6,
-        "tokens_found_count": 4,
-        "text_match_pct": 66.7,
-        "tokens_found": [
           "constitutional",
           "language",
           "official",
           "schedules"
         ],
-        "tokens_missing": [
+        "shared_count": 4,
+        "scope": "SATISFIED",
+        "text_checked": "READ",
+        "fully_covered": "ALL_UNIT_WORDS_IN_LINKED_RANGE",
+        "tokens_total": 6,
+        "tokens_found_count": 6,
+        "text_match_pct": 100.0,
+        "tokens_found": [
+          "constitutional",
+          "language",
+          "official",
+          "schedules",
           "sixth",
           "twelfth"
-        ]
+        ],
+        "tokens_missing": []
       },
-      "status": "PARTIAL",
-      "part_conflict": true,
-      "part_check": "CONFLICT",
+      "status": "COVERED",
+      "part_conflict": false,
+      "part_check": "RULE_OFF",
       "provenance": "REAL",
-      "counts_as_coverage": false,
-      "verdict": "PARTLY",
-      "verdict_reason": "the syllabus part does not match the chapter section path",
-      "story_segment_source": "syllabus_topic_title"
+      "counts_as_coverage": true,
+      "verdict": "FULL",
+      "verdict_reason": "every unit word found in the linked sheets",
+      "story_segment_source": "matched_row_children"
     }
   ],
   "totals": {
     "units": 112,
-    "covered_real": 55,
-    "partial": 57,
+    "covered_real": 109,
+    "partial": 3,
     "gap": 0,
-    "topic_coverage_pct": 49.1,
-    "fiction_segments": 1,
+    "topic_coverage_pct": 97.3,
+    "fiction_segments": 0,
     "segments": 20,
-    "part_conflict_units": 53,
-    "part_unchecked_units": 40,
+    "part_conflict_units": 0,
+    "part_unchecked_units": 0,
     "link_scope_refused": 0,
     "link_locator_missing": 0,
     "text_checked_units": 112,
     "text_unavailable_units": 0,
-    "word_complete_units": 29,
+    "word_complete_units": 58,
     "word_absent_units": 0
   },
+  "generated_at": "2026-12-11T15:26:40Z",
   "link_audit": {
     "schema": "step1.link_audit.v1",
     "md_dir": "book_md",
@@ -5470,32 +5779,47 @@
   },
   "story": {
     "units": 112,
-    "full": 18,
-    "partly": 94,
+    "full": 58,
+    "partly": 54,
     "none": 0,
     "segments": 20,
-    "unplaced_units": 2,
-    "unplaced": [
-      {
-        "unit_id": "t-10-s3",
-        "topic": "State Executive",
-        "subtopic": "Chief Minister and Council of Ministers",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-10-s4",
-        "topic": "State Executive",
-        "subtopic": "State Cabinet and Its Functions",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      }
-    ],
+    "unplaced_units": 0,
+    "unplaced": [],
     "placed_by": {
-      "syllabus_topic_title": 70,
-      "sheet_range": 2,
-      "matched_row_children": 38,
+      "syllabus_topic_title": 65,
+      "sheet_range": 0,
+      "matched_row_children": 47,
       "unexplained": 0
     }
+  },
+  "gap_notification": {
+    "schema": "step1.gap_notification.v1",
+    "subject": "polity",
+    "subject_label": "Polity",
+    "domain_type": "exam_psc",
+    "generated_at": "2026-12-11T15:26:40Z",
+    "has_gaps": true,
+    "blocking": false,
+    "summary_counts": {
+      "units": 112,
+      "covered_real": 109,
+      "partial": 3,
+      "gap": 0,
+      "topic_coverage_pct": 97.3
+    },
+    "missing_topics": [
+      {
+        "topic": "Preamble",
+        "gap_units": [],
+        "partial_units": [
+          "Text and Components of the Preamble",
+          "Sovereign, Socialist, Secular, Democratic Republic",
+          "Ideals of Justice, Liberty, Equality and Fraternity"
+        ]
+      }
+    ],
+    "headline": "Polity: 3 thin/partial topic(s) not found in current books (optional to fill)",
+    "user_message": "Heads up for Polity: I could not find full source material for 3 thin/partial topic(s) (including Preamble). If this subject includes state-specific or exam-specific sections (like regional or PSC topics) and you do not have those books right now, that is completely fine. You can continue working with what we already have, upload a PDF or Markdown file later to amend just this subject, or copy the ready-made prompt below if you would rather let an AI search authoritative sources on the internet and draft these sections for you.",
+    "assisted_research_prompt": "Research and create clean, well-sourced Markdown reference material for the subject \"polity\" (Polity) to fill the topics that are currently missing or thin in my library:\n\n- [Needs Deeper Coverage] Preamble: Text and Components of the Preamble; Sovereign, Socialist, Secular, Democratic Republic; Ideals of Justice, Liberty, Equality and Fraternity\n\nInstructions:\n1. Search authoritative, primary, or official sources on the internet for each listed topic (include dates, exact figures, context, real-world impact, and source URLs or document editions; never invent facts or citations).\n2. Save the output as one or more structured Markdown books under work/subjects/polity/books/<book_id>/ with book.md (using clean # and ## headings and <!-- page: N --> markers), pages.json, and step0_meta.json.\n3. Use plain ASCII hyphens instead of en-dash or em-dash characters.\n4. After saving, run incremental Step 0 amend and Step 1 rebuild for \"polity\" only (POST /api/step0/amend-subject or tools/amend_step0_and_step1.py --subject polity), and leave final TOC acceptance for my manual review."
   }
 }

@@ -80,6 +80,21 @@
           "sheet_end": 85
         },
         {
+          "book_id": "52305784c24542e2fd8a5188",
+          "sheet_start": 68,
+          "sheet_end": 521
+        },
+        {
+          "book_id": "52305784c24542e2fd8a5188",
+          "sheet_start": 86,
+          "sheet_end": 86
+        },
+        {
+          "book_id": "52305784c24542e2fd8a5188",
+          "sheet_start": 87,
+          "sheet_end": 87
+        },
+        {
           "book_id": "58033227e2d13b0e2d79f4f4",
           "sheet_start": 44,
           "sheet_end": 44
@@ -336,70 +351,73 @@
         }
       ],
       "children": [
-        "node-ec5cdaa20e1a778b",
-        "node-f24627566a5ce6ef",
-        "node-50e13d56df079dc0",
-        "node-683fb6d07367514d",
-        "node-24c98afc12868832",
-        "node-12d296ecb1f6b233",
-        "node-c902a320b9db1c24",
-        "node-5799f706cc274cf8",
-        "node-422150cd8ce2f67f",
-        "node-24dd7c69ff8728c5",
-        "node-e58781ce83c99b6c",
-        "node-7642273146ce6483",
-        "node-d5bd7a21bf9f5b3e",
-        "node-42a39a225b28b02d",
-        "node-48e069af198ef0cb",
-        "node-8a55e0ef16894ebe",
-        "node-a6b688dab7ad6855",
-        "node-4a93f7e7d3ae85cd",
-        "node-ba57f3294ce0b14e",
-        "node-d0da2c9eb2208ea6",
-        "node-924945e0ccb7957e",
-        "node-34ac2f9c8a1fb2b3",
-        "node-88b310827b7fc7ca",
-        "node-deec6cb9d5bd9898",
-        "node-85d0ec400f7b9eb9",
-        "node-ffdbf076810454a4",
-        "node-34560e802b5b95cf",
-        "node-fdc4eb0b8e76c078",
-        "node-2dc7e37daa1b4f2b",
-        "node-3ad1829203b09bf7",
-        "node-05bd9e96c4f0a152",
-        "node-e801b44a866950e1",
-        "node-ca0b92076c9cfb8d",
-        "node-6f087dadd2ad9572",
-        "node-2c030df4749698a5",
-        "node-bea215a813b1875b",
-        "node-e1683e3155f69d43",
-        "node-e6562a02a08ffa51",
-        "node-420b1407bdb20b96",
-        "node-126ed01fbd523b42",
-        "node-c3b79627b0aa54ef",
-        "node-8660610305d36fd3",
-        "node-acb9657d41acc22e",
-        "node-1ba3c66b0d19c946",
-        "node-76dd65ae4143614a",
-        "node-a5a97703dc4feacd",
-        "node-5af9bc707803052c",
-        "node-f4d7d3ad49a0001d",
-        "node-687d0a992bfc9891",
-        "node-84ef6ebe6005145d",
-        "node-ef030f8570b5c5f8",
-        "node-769f456885cbbd17",
-        "node-44605f1adb1b3afb",
-        "node-16d6f8f453571154",
-        "node-acb6d220a1272e25",
-        "node-36c8a27773c710b4",
-        "node-118dc7c2c3baec41",
-        "node-8c4848f7ee94cbd6",
-        "node-2d5856f6a65ee7a4",
-        "node-23872d39c6abcb41",
-        "node-719ac49664c12395",
-        "node-378cfda7050e3b05",
-        "node-b89fe558551f7ca3",
-        "node-96c696c6604b70f7"
+        "node-1-issues-related-to-constitution",
+        "node-1-provisions-related-to-elections-in-the-indian-",
+        "node-2-british-constitution",
+        "node-3-constitution-of-the-united-states-of-america",
+        "node-4-chinese-constitution",
+        "node-5-french-constitution",
+        "node-6-germany-s-constitution",
+        "node-7-constitution-of-japan",
+        "node-8-constitution-of-canada",
+        "node-9-constitution-of-australia",
+        "node-10-constitution-of-switzerland",
+        "node-12-borrowed-features-of-constitution-from-differ",
+        "node-5-preamble-as-an-aid-to-the-interpretation-of-th",
+        "node-5-2017-federal-constitution",
+        "node-3-constitution-with-many-sources",
+        "node-5-conventions-under-the-constitution",
+        "node-1-provisions-related-to-elections-in-the-indian--2",
+        "node-1-panchayati-raj-in-india-historical-background-",
+        "node-historical-background",
+        "node-making-of-constitution",
+        "node-preamble-of-constitution",
+        "node-indian-constitution-parts-and-schedules",
+        "node-2-british-constitution-2",
+        "node-3-constitution-of-the-united-states-of-america-2",
+        "node-4-chinese-constitution-2",
+        "node-5-french-constitution-2",
+        "node-6-germany-s-constitution-2",
+        "node-7-constitution-of-japan-2",
+        "node-8-constitution-of-canada-2",
+        "node-9-constitution-of-australia-2",
+        "node-10-constitution-of-switzerland-2",
+        "node-12-borrowed-features-of-constitution-from-differ-2",
+        "node-5-preamble-as-an-aid-to-the-interpretation-of-th-2",
+        "node-02-preamble-of-the-indian-constitution",
+        "node-1-panchayati-raj-in-india-historical-background--2",
+        "node-4-sources-of-the-constitution-d33-d",
+        "node-5-parts-of-indian-constitution-d38-d",
+        "node-6-articles-of-the-constitution-d42-d",
+        "node-2-british-constitution-3",
+        "node-3-constitution-of-the-united-states-of-america-3",
+        "node-4-chinese-constitution-3",
+        "node-5-french-constitution-3",
+        "node-6-germany-s-constitution-3",
+        "node-7-constitution-of-japan-3",
+        "node-8-constitution-of-canada-3",
+        "node-9-constitution-of-australia-3",
+        "node-10-constitution-of-switzerland-3",
+        "node-12-borrowed-features-of-constitution-from-differ-3",
+        "node-5-preamble-as-an-aid-to-the-interpretation-of-th-3",
+        "node-the-nature-of-the-indian-constitution",
+        "node-q-constitution-of-municipalities",
+        "node-supremacy-of-the-constitution",
+        "node-1-issues-related-to-constitution-2",
+        "node-1-panchayati-raj-in-india-historical-background--3",
+        "node-2-british-constitution-4",
+        "node-3-constitution-of-the-united-states-of-america-4",
+        "node-4-chinese-constitution-4",
+        "node-5-french-constitution-4",
+        "node-6-germany-s-constitution-4",
+        "node-7-constitution-of-japan-4",
+        "node-8-constitution-of-canada-4",
+        "node-9-constitution-of-australia-4",
+        "node-10-constitution-of-switzerland-4",
+        "node-12-borrowed-features-of-constitution-from-differ-4",
+        "node-5-preamble-as-an-aid-to-the-interpretation-of-th-4",
+        "node-preamble-of-the-constitution",
+        "node-2-basic-features-of-the-constitution"
       ]
     },
     {
@@ -481,19 +499,19 @@
         }
       ],
       "children": [
-        "node-673d2f015a23e556",
-        "node-71be19225d4fd9fd",
-        "node-a514b90724e1ea89",
-        "node-88ce488dcf0065b2",
-        "node-3e59aaefc3ea3219",
-        "node-cebb283433a220fa",
-        "node-17390eb43e357ab7",
-        "node-3004cf339a0a02d8",
-        "node-257f9e5249484b63",
-        "node-569027353e41a4cf",
-        "node-05b0c6ad69d3a51e",
-        "node-b5449396c96ebfbb",
-        "node-f21c4bed6e34951e"
+        "node-2-key-words-in-the-preamble",
+        "node-3-status-of-the-preamble",
+        "node-4-amendability-of-the-preamble",
+        "node-2-key-words-in-the-preamble-2",
+        "node-3-status-of-the-preamble-2",
+        "node-4-amendability-of-the-preamble-2",
+        "node-8-the-preamble-d62-d",
+        "node-2-key-words-in-the-preamble-3",
+        "node-3-status-of-the-preamble-3",
+        "node-4-amendability-of-the-preamble-3",
+        "node-2-key-words-in-the-preamble-4",
+        "node-3-status-of-the-preamble-4",
+        "node-4-amendability-of-the-preamble-4"
       ]
     },
     {
@@ -515,7 +533,7 @@
         }
       ],
       "children": [
-        "node-368b12636e1c3f33"
+        "node-salient-features-of-constitution"
       ]
     },
     {
@@ -752,54 +770,54 @@
         }
       ],
       "children": [
-        "node-ade0a1ac6947c3e0",
-        "node-d1b01a239aeb59e5",
-        "node-b837cfb61588d8b5",
-        "node-4e40005ccad7947f",
-        "node-3b4a10060118d88a",
-        "node-0d5392f58b08cc73",
-        "node-2e866d1715c9e33d",
-        "node-6d49ab607b30596e",
-        "node-bc55fd5094e73e00",
-        "node-145bdb08838a75c0",
-        "node-3afb6941b5df6db1",
-        "node-8a8556e6678a2b07",
-        "node-05c7fe07bbeba73f",
-        "node-355f429f2f432fcc",
-        "node-7200073000e4daf2",
-        "node-95aa6724d0e8390d",
-        "node-1767857b60c838cf",
-        "node-16c34947986f6f7d",
-        "node-c6fbe1e3cbda1ebd",
-        "node-b05cddd9c91819df",
-        "node-2707275571973d19",
-        "node-62b0a99edca10dbc",
-        "node-a78496da33482e3f",
-        "node-6c513848ac54bd96",
-        "node-049942caa8186d7d",
-        "node-a61dd5e36fecaac0",
-        "node-ce913a026ad620b4",
-        "node-220c2b411d2589f3",
-        "node-d5ed103b66354986",
-        "node-638e2baa8c357b05",
-        "node-6721338439bc1dc2",
-        "node-746dbd41b622dbf7",
-        "node-fbb9364dbd1cbe57",
-        "node-4e3f7616d3a52b75",
-        "node-8fb721b65f9a6f68",
-        "node-325e888855a21115",
-        "node-12240c7d4fc35e40",
-        "node-2f01859b94f7f0b1",
-        "node-63b442425b273698",
-        "node-833fabdb1a807326",
-        "node-581fb6b832dcab52",
-        "node-7aed8b9335d31641",
-        "node-d83f209ea3121cb6",
-        "node-c62bbd8b1cc57c44",
-        "node-e4d3cecdb4b28a6d",
-        "node-3b39d9aedd7d8523",
-        "node-3986b23e42f7b768",
-        "node-f6b0808afc93201a"
+        "node-4-national-human-rights-commission-nhrc",
+        "node-5-state-human-rights-commission-shrc",
+        "node-1-concept-of-rights",
+        "node-2-categories-of-rights",
+        "node-3-understanding-fundamental-rights",
+        "node-4-evolution-of-fundamental-rights",
+        "node-5-classes-of-fundamental-rights",
+        "node-6-details-of-fundamental-rights",
+        "node-7-are-fundamental-rights-absolute",
+        "node-8-criticism-of-fundamental-rights",
+        "node-6-relation-with-fundamental-rights",
+        "node-3-fundamental-rights",
+        "node-4-national-human-rights-commission-nhrc-2",
+        "node-5-state-human-rights-commission-shrc-2",
+        "node-1-concept-of-rights-2",
+        "node-2-categories-of-rights-2",
+        "node-3-understanding-fundamental-rights-2",
+        "node-4-evolution-of-fundamental-rights-2",
+        "node-5-classes-of-fundamental-rights-2",
+        "node-6-details-of-fundamental-rights-2",
+        "node-7-are-fundamental-rights-absolute-2",
+        "node-8-criticism-of-fundamental-rights-2",
+        "node-6-relation-with-fundamental-rights-2",
+        "node-03-fundamental-rights",
+        "node-13-fundamental-rights-d105-d",
+        "node-1-concept-of-rights-3",
+        "node-2-categories-of-rights-3",
+        "node-3-understanding-fundamental-rights-3",
+        "node-4-evolution-of-fundamental-rights-3",
+        "node-5-classes-of-fundamental-rights-3",
+        "node-6-details-of-fundamental-rights-3",
+        "node-7-are-fundamental-rights-absolute-3",
+        "node-8-criticism-of-fundamental-rights-3",
+        "node-6-relation-with-fundamental-rights-3",
+        "node-funamental-rights",
+        "node-right-to-work-and-labour-rights",
+        "node-1-concept-of-rights-4",
+        "node-2-categories-of-rights-4",
+        "node-3-understanding-fundamental-rights-4",
+        "node-4-evolution-of-fundamental-rights-4",
+        "node-5-classes-of-fundamental-rights-4",
+        "node-6-details-of-fundamental-rights-4",
+        "node-7-are-fundamental-rights-absolute-4",
+        "node-8-criticism-of-fundamental-rights-4",
+        "node-6-relation-with-fundamental-rights-4",
+        "node-3-fundamental-rights-2",
+        "node-5-fundamental-rights-vs-directive-principle",
+        "node-30-environment-vs-tribal-rights"
       ]
     },
     {
@@ -825,21 +843,6 @@
           "sheet_end": 94
         },
         {
-          "book_id": "323729517b34af4a17a8794d",
-          "sheet_start": 102,
-          "sheet_end": 102
-        },
-        {
-          "book_id": "323729517b34af4a17a8794d",
-          "sheet_start": 102,
-          "sheet_end": 103
-        },
-        {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 243,
-          "sheet_end": 243
-        },
-        {
           "book_id": "393955fe70ad39bd73997f30",
           "sheet_start": 244,
           "sheet_end": 251
@@ -863,21 +866,6 @@
           "book_id": "58033227e2d13b0e2d79f4f4",
           "sheet_start": 93,
           "sheet_end": 94
-        },
-        {
-          "book_id": "58033227e2d13b0e2d79f4f4",
-          "sheet_start": 102,
-          "sheet_end": 102
-        },
-        {
-          "book_id": "58033227e2d13b0e2d79f4f4",
-          "sheet_start": 102,
-          "sheet_end": 103
-        },
-        {
-          "book_id": "a28fcdc1c45405c0e08e0bcd",
-          "sheet_start": 243,
-          "sheet_end": 243
         },
         {
           "book_id": "a28fcdc1c45405c0e08e0bcd",
@@ -906,11 +894,6 @@
         },
         {
           "book_id": "c0eb0027dcdf81474e1ea5e0",
-          "sheet_start": 243,
-          "sheet_end": 243
-        },
-        {
-          "book_id": "c0eb0027dcdf81474e1ea5e0",
           "sheet_start": 244,
           "sheet_end": 251
         },
@@ -936,11 +919,6 @@
         },
         {
           "book_id": "e9827b7d3bb6a114c448ed5a",
-          "sheet_start": 243,
-          "sheet_end": 243
-        },
-        {
-          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 244,
           "sheet_end": 251
         },
@@ -956,34 +934,26 @@
         }
       ],
       "children": [
-        "node-fb0f85f1e642d9c1",
-        "node-605884eebd9442bf",
-        "node-ead3ec1fa6bbdc25",
-        "node-a4e0fa6fadb89b8d",
-        "node-d003079cbba6cfc8",
-        "node-32f4fda0a2a38712",
-        "node-4a9d58d7792f6c3c",
-        "node-7befe2a0332d12cc",
-        "node-fa9978ec2c01818e",
-        "node-1a46d77ab69eaaaf",
-        "node-1f43822da58f0a31",
-        "node-ca4e1a6d72db75ba",
-        "node-ee522d00d46dff14",
-        "node-eace59da10832ee5",
-        "node-354ad35b67d438ee",
-        "node-7c547ee7bf106357",
-        "node-24a537e162cc2682",
-        "node-d3175a23128edd5a",
-        "node-963e8eb0e1c00941",
-        "node-1ec55ca1c0b29a2f",
-        "node-33dbed769355615e",
-        "node-9fdc74fc814c4157",
-        "node-9228a9b9ef5945b6",
-        "node-1b18cd64c6df726c",
-        "node-aba58809d0ef878f",
-        "node-22307f6da77c5aa5",
-        "node-f1a6dd629544f5f2",
-        "node-b09cbc092e49e1d9"
+        "node-3-state-emergency-articles-356-and-365",
+        "node-3-state-public-service-commission",
+        "node-5-classification-and-details-of-directive-princi",
+        "node-7-difference-between-directive-principles-of-sta",
+        "node-8-implementation-of-directive-principles-of-stat",
+        "node-3-state-emergency-articles-356-and-365-2",
+        "node-3-state-public-service-commission-2",
+        "node-5-classification-and-details-of-directive-princi-2",
+        "node-7-difference-between-directive-principles-of-sta-2",
+        "node-8-implementation-of-directive-principles-of-stat-2",
+        "node-04-directive-principles-of-state-policy",
+        "node-14-directive-principles-of-d136-d",
+        "node-5-classification-and-details-of-directive-princi-3",
+        "node-7-difference-between-directive-principles-of-sta-3",
+        "node-8-implementation-of-directive-principles-of-stat-3",
+        "node-directive-principles-of-state-policy",
+        "node-state-government",
+        "node-5-classification-and-details-of-directive-princi-4",
+        "node-7-difference-between-directive-principles-of-sta-4",
+        "node-8-implementation-of-directive-principles-of-stat-4"
       ]
     },
     {
@@ -1016,7 +986,7 @@
         {
           "book_id": "393955fe70ad39bd73997f30",
           "sheet_start": 235,
-          "sheet_end": 235
+          "sheet_end": 236
         },
         {
           "book_id": "a28fcdc1c45405c0e08e0bcd",
@@ -1036,7 +1006,7 @@
         {
           "book_id": "a28fcdc1c45405c0e08e0bcd",
           "sheet_start": 235,
-          "sheet_end": 235
+          "sheet_end": 236
         },
         {
           "book_id": "aac0e26b87630a961351857b",
@@ -1056,7 +1026,7 @@
         {
           "book_id": "c0eb0027dcdf81474e1ea5e0",
           "sheet_start": 233,
-          "sheet_end": 234
+          "sheet_end": 236
         },
         {
           "book_id": "c0eb0027dcdf81474e1ea5e0",
@@ -1086,36 +1056,36 @@
         {
           "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 235,
-          "sheet_end": 235
+          "sheet_end": 236
         }
       ],
       "children": [
-        "node-e8f6ac76f23e71b0",
-        "node-75d648d63b5c4a63",
-        "node-bf69a32182f7a250",
-        "node-e7b7eed72ff5cf46",
-        "node-2dfe3a6af679881c",
-        "node-20286245104aff00",
-        "node-772d15a353a09dab",
-        "node-ada41997d64ca68e",
-        "node-55f964a7eb1c5940",
-        "node-bafb6a72d094f9ba",
-        "node-7c17fd6dddbcdab7",
-        "node-8e20e52429a573ad",
-        "node-78d358efde6d1bae",
-        "node-8f67b510b729b59e",
-        "node-a632b1c113d17af4",
-        "node-b0ac83040a1a3b65",
-        "node-28930c4a810cf865",
-        "node-0c489f48695f8183",
-        "node-d50cfb20a995d327",
-        "node-f0624dbe1fd45a1b",
-        "node-f5388a1873acec4d",
-        "node-7353a4e9fd9c9c8c",
-        "node-49a6af6cffaa6578",
-        "node-ee5334a754d542f4",
-        "node-c2447f5d4aa64ab4",
-        "node-35a7120a18754530"
+        "node-1-genesis-of-fundamental-duties-in-india",
+        "node-2-list-of-fundamental-duties",
+        "node-3-nature-of-fundamental-duties",
+        "node-4-enforcement-of-fundamental-duties",
+        "node-6-criticism-of-fundamental-duties",
+        "node-7-significance-of-fundamental-duties",
+        "node-1-genesis-of-fundamental-duties-in-india-2",
+        "node-2-list-of-fundamental-duties-2",
+        "node-3-nature-of-fundamental-duties-2",
+        "node-4-enforcement-of-fundamental-duties-2",
+        "node-6-criticism-of-fundamental-duties-2",
+        "node-7-significance-of-fundamental-duties-2",
+        "node-05-fundamental-duties",
+        "node-1-genesis-of-fundamental-duties-in-india-3",
+        "node-2-list-of-fundamental-duties-3",
+        "node-3-nature-of-fundamental-duties-3",
+        "node-4-enforcement-of-fundamental-duties-3",
+        "node-6-criticism-of-fundamental-duties-3",
+        "node-7-significance-of-fundamental-duties-3",
+        "node-fundamental-duties",
+        "node-1-genesis-of-fundamental-duties-in-india-4",
+        "node-2-list-of-fundamental-duties-4",
+        "node-3-nature-of-fundamental-duties-4",
+        "node-4-enforcement-of-fundamental-duties-4",
+        "node-6-criticism-of-fundamental-duties-4",
+        "node-7-significance-of-fundamental-duties-4"
       ]
     },
     {
@@ -1167,13 +1137,13 @@
         }
       ],
       "children": [
-        "node-1c84431046cc2144",
-        "node-51848775b6f9bb65",
-        "node-86434195925f7a33",
-        "node-07f3da4306af8721",
-        "node-a9ed9c108ca010e9",
-        "node-d7663fc3a3be6965",
-        "node-db812e0c91a04643"
+        "node-8-citizenship-amendment-act-2019",
+        "node-amendment-of-the-constitution",
+        "node-8-citizenship-amendment-act-2019-2",
+        "node-8-citizenship-amendment-act-2019-3",
+        "node-amendment-to-the-constitution",
+        "node-th-amendment-act",
+        "node-8-citizenship-amendment-act-2019-4"
       ]
     },
     {
@@ -1245,18 +1215,18 @@
         }
       ],
       "children": [
-        "node-665cd9a1f97b416b",
-        "node-7783ebe7aea6823f",
-        "node-18a19e42d995a2ef",
-        "node-5461705755e6ae34",
-        "node-4ef53b2de9105cde",
-        "node-1627df0c216bc604",
-        "node-609d7cce5e58f288",
-        "node-9ef51b37ea6f6c14",
-        "node-a51efb9e743147c8",
-        "node-d1d98555a06724b6",
-        "node-532dc0aaa36bfaec",
-        "node-74c9e6943f777965"
+        "node-1-existing-organizational-structure",
+        "node-2-structure-within-the-departments",
+        "node-7-strengths-and-weaknesses-of-the-existing-struc",
+        "node-1-structure-of-parliament",
+        "node-5-doctrine-of-separation-of-powers-in-india",
+        "node-basic-structure-of-the-constitution",
+        "node-1-existing-organizational-structure-2",
+        "node-2-structure-within-the-departments-2",
+        "node-7-strengths-and-weaknesses-of-the-existing-struc-2",
+        "node-1-structure-of-parliament-2",
+        "node-5-doctrine-of-separation-of-powers-in-india-2",
+        "node-5-doctrine-of-separation-of-powers-in-india-3"
       ]
     },
     {
@@ -1309,7 +1279,7 @@
         {
           "book_id": "cb1ea93a7ffecc4d0541d37c",
           "sheet_start": 384,
-          "sheet_end": 396
+          "sheet_end": 434
         },
         {
           "book_id": "e9827b7d3bb6a114c448ed5a",
@@ -1320,24 +1290,166 @@
           "book_id": "fe8bbdbf8784f5e44f997e24",
           "sheet_start": 8,
           "sheet_end": 8
+        },
+        {
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 1,
+          "sheet_end": 2
         }
       ],
       "children": [
-        "node-64660e61abd3670f",
-        "node-d4eb8514d949f1fc",
-        "node-0df4bb7a37d7286f",
-        "node-566d7c531caf1724",
-        "node-89dcc669e48fd83c",
-        "node-7599b3bc5938719a",
-        "node-af1b8ea19bce61d9",
-        "node-11fa5acb3ad99928",
-        "node-fdef47afa60d1419",
-        "node-f14da37ed4982053"
+        "node-2-union-public-service-commission",
+        "node-2-evolution-of-states-and-union-territories",
+        "node-2-union-public-service-commission-2",
+        "node-union-and-its-territory",
+        "node-2-evolution-of-states-and-union-territories-2",
+        "node-11-states-and-union-d90-d",
+        "node-2-evolution-of-states-and-union-territories-3",
+        "node-separation-from-executive",
+        "node-2-evolution-of-states-and-union-territories-4",
+        "node-berubari-union-case-1960",
+        "node-union-executive-state-executive-parliament-and-s"
       ]
     },
     {
       "id": "seg-10",
       "order": 10,
+      "part": "Part III Union and state government",
+      "title": "State Executive",
+      "beat": "The Governor, the Chief Minister and the state ministers, mirroring the Union arrangement.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "subjects": [
+        "polity"
+      ],
+      "source_map": [
+        {
+          "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 4,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 44,
+          "sheet_end": 44
+        },
+        {
+          "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 44,
+          "sheet_end": 53
+        },
+        {
+          "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 65,
+          "sheet_end": 65
+        },
+        {
+          "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 102,
+          "sheet_end": 102
+        },
+        {
+          "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 102,
+          "sheet_end": 103
+        },
+        {
+          "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 104,
+          "sheet_end": 104
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
+          "sheet_start": 102,
+          "sheet_end": 102
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
+          "sheet_start": 102,
+          "sheet_end": 103
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
+          "sheet_start": 104,
+          "sheet_end": 104
+        },
+        {
+          "book_id": "6e5a1938f61ed0b4173aa913",
+          "sheet_start": 6,
+          "sheet_end": 40
+        },
+        {
+          "book_id": "6e5a1938f61ed0b4173aa913",
+          "sheet_start": 37,
+          "sheet_end": 37
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 4,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 44,
+          "sheet_end": 44
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 44,
+          "sheet_end": 53
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 65,
+          "sheet_end": 65
+        },
+        {
+          "book_id": "b1ae75c6a4b53a7af964037a",
+          "sheet_start": 12,
+          "sheet_end": 178
+        },
+        {
+          "book_id": "b1ae75c6a4b53a7af964037a",
+          "sheet_start": 218,
+          "sheet_end": 218
+        },
+        {
+          "book_id": "fe8bbdbf8784f5e44f997e24",
+          "sheet_start": 35,
+          "sheet_end": 35
+        }
+      ],
+      "children": [
+        "node-4-prime-minister",
+        "node-6-cabinet",
+        "node-2-governor",
+        "node-3-chief-minister",
+        "node-4-council-of-ministers",
+        "node-5-the-advocate-general",
+        "node-5-empowered-group-of-ministers",
+        "node-11-advocate-general-of-state",
+        "node-12-inter-state-council",
+        "node-13-goods-and-services-tax-gst-council",
+        "node-11-advocate-general-of-state-2",
+        "node-12-inter-state-council-2",
+        "node-13-goods-and-services-tax-gst-council-2",
+        "node-prime-minister-and-chief-minister",
+        "node-council-of-ministers",
+        "node-4-prime-minister-2",
+        "node-6-cabinet-2",
+        "node-2-governor-2",
+        "node-3-chief-minister-2",
+        "node-4-council-of-ministers-2",
+        "node-5-the-advocate-general-2",
+        "node-5-empowered-group-of-ministers-2",
+        "node-18-the-council-of-ministers-d183-d",
+        "node-27-the-governor-d319-d",
+        "node-8-role-of-governor"
+      ]
+    },
+    {
+      "id": "seg-11",
+      "order": 11,
       "part": "Part III Union and state government",
       "title": "Parliament",
       "beat": "Lok Sabha, Rajya Sabha, law making, the budget and the committees that scrutinise spending.",
@@ -1376,11 +1488,6 @@
           "book_id": "1ac7b5ef63d41cf38914f195",
           "sheet_start": 116,
           "sheet_end": 119
-        },
-        {
-          "book_id": "52305784c24542e2fd8a5188",
-          "sheet_start": 212,
-          "sheet_end": 521
         },
         {
           "book_id": "8ea0a6a00a9be7e434c3227c",
@@ -1434,28 +1541,27 @@
         }
       ],
       "children": [
-        "node-57dd5c9bdd69db1c",
-        "node-f3f52f4ec9474782",
-        "node-82ccbb6a273e187b",
-        "node-f36db7945c8ea082",
-        "node-97027640344e1bd3",
-        "node-a3f027de06dcdb7d",
-        "node-0b3703acec02b710",
-        "node-3e00a53c92e4b861",
-        "node-2137adb4956b4f08",
-        "node-5d2f9170eda30d9f",
-        "node-ef85b5ab7c47d272",
-        "node-09ee5ead348761fa",
-        "node-67b4c675230be0fc",
-        "node-6e9c054ea1149b66",
-        "node-80c59f68bc5598a5",
-        "node-be8fe311475c3ddc",
-        "node-a66a0f2f45d99439"
+        "node-4-membership-of-parliament",
+        "node-5-presiding-officers-of-the-parliament",
+        "node-6-leaders-in-parliament",
+        "node-8-legislative-procedure-in-parliament",
+        "node-14-sovereignty-of-parliament",
+        "node-15-functions-role-and-issues-concerning-parliame",
+        "node-4-membership-of-parliament-2",
+        "node-5-presiding-officers-of-the-parliament-2",
+        "node-6-leaders-in-parliament-2",
+        "node-8-legislative-procedure-in-parliament-2",
+        "node-14-sovereignty-of-parliament-2",
+        "node-15-functions-role-and-issues-concerning-parliame-2",
+        "node-21-the-parliament-1-d211-d",
+        "node-22-the-parliament-2-d230-d",
+        "node-23-the-parliament-3-d242-d",
+        "node-indian-parliament"
       ]
     },
     {
-      "id": "seg-11",
-      "order": 11,
+      "id": "seg-12",
+      "order": 12,
       "part": "Part III Union and state government",
       "title": "State Legislature",
       "beat": "State assemblies and councils, their composition, law making powers and the Governor role.",
@@ -1492,16 +1598,16 @@
         }
       ],
       "children": [
-        "node-7c15451d2fa710c7",
-        "node-3be0631532e33c20",
-        "node-6460d0c2fa7aa760",
-        "node-305707f1092dd8c1",
-        "node-e45c6bd9bdf09fc4"
+        "node-1-state-legislature",
+        "node-1-parliament-state-legislature-local-bodies",
+        "node-1-state-legislature-2",
+        "node-09-parliament-and-state-legislature",
+        "node-28-the-state-legislature-d330-d"
       ]
     },
     {
-      "id": "seg-12",
-      "order": 12,
+      "id": "seg-13",
+      "order": 13,
       "part": "Part III Union and state government",
       "title": "Supreme Court and Judiciary",
       "beat": "The Supreme Court and High Courts, how judges are appointed and the writs they issue.",
@@ -1623,35 +1729,35 @@
         }
       ],
       "children": [
-        "node-4cd4dc38d5c67249",
-        "node-9293a0b444c86b5e",
-        "node-c1794ff3bd46d01f",
-        "node-b4d981bf6b70b879",
-        "node-11462e892b7f3f1c",
-        "node-37f01023cd52ae88",
-        "node-938e355d7bb6296c",
-        "node-05a31df88c444f00",
-        "node-6dcfad57bd1c36ac",
-        "node-f506c90a670a8f64",
-        "node-f532850f9c4716ac",
-        "node-3d2e35799437107a",
-        "node-3801ed16ad0c62b7",
-        "node-b542053eac4485b3",
-        "node-d28e928a92f78bcd",
-        "node-4e6dadbc432d4e6e",
-        "node-ef2789c5e7e8728b",
-        "node-07c4ebadc35fdcfb",
-        "node-248c1f4254581821",
-        "node-eb1a9f2ad491fcfb",
-        "node-02716ded9a01c254",
-        "node-d13258aa8cb3e44d",
-        "node-18277aa2e03d7891",
-        "node-329be675f8444ca6"
+        "node-4-judiciary",
+        "node-3-judges-of-supreme-court",
+        "node-4-procedure-of-supreme-court",
+        "node-5-independence-of-supreme-court",
+        "node-6-jurisdiction-of-supreme-court",
+        "node-7-supreme-court-advocates",
+        "node-10-articles-related-to-the-supreme-court",
+        "node-1-high-court",
+        "node-9-comparison-between-the-supreme-court-and-high-",
+        "node-2-judiciary",
+        "node-supreme-court-and-high-court",
+        "node-3-judges-of-supreme-court-2",
+        "node-4-procedure-of-supreme-court-2",
+        "node-5-independence-of-supreme-court-2",
+        "node-6-jurisdiction-of-supreme-court-2",
+        "node-7-supreme-court-advocates-2",
+        "node-10-articles-related-to-the-supreme-court-2",
+        "node-1-high-court-2",
+        "node-9-comparison-between-the-supreme-court-and-high--2",
+        "node-10-judiciary",
+        "node-26-the-supreme-court-d294-d",
+        "node-29-the-high-court-d346-d",
+        "node-indian-judiciary",
+        "node-4-judiciary-2"
       ]
     },
     {
-      "id": "seg-13",
-      "order": 13,
+      "id": "seg-14",
+      "order": 14,
       "part": "Part IV Federalism and local government",
       "title": "Centre-State Relations",
       "beat": "Legislative, administrative and financial relations between the Union and the states.",
@@ -1682,28 +1788,22 @@
           "sheet_end": 30
         },
         {
-          "book_id": "cb1ea93a7ffecc4d0541d37c",
-          "sheet_start": 397,
-          "sheet_end": 418
-        },
-        {
           "book_id": "ce650bd90c248a77604c3dd8",
           "sheet_start": 21,
           "sheet_end": 21
         }
       ],
       "children": [
-        "node-69abf565ce580f9b",
-        "node-d2213fb0477fd51f",
-        "node-291a4027f9b271e8",
-        "node-80a0db652e220f03",
-        "node-bf76619ccc4235d3",
-        "node-04e798bda30c8467"
+        "node-3-centre-state-relations",
+        "node-center-state-relations",
+        "node-inter-state-relations",
+        "node-30-the-centre-state-d355-d",
+        "node-3-centre-state-relations-2"
       ]
     },
     {
-      "id": "seg-14",
-      "order": 14,
+      "id": "seg-15",
+      "order": 15,
       "part": "Part IV Federalism and local government",
       "title": "Emergency Provisions",
       "beat": "National, state and financial emergency: the grounds, the procedure and the effects.",
@@ -1790,26 +1890,26 @@
         }
       ],
       "children": [
-        "node-a4687a856b15c8ba",
-        "node-79b610e42d022883",
-        "node-c0a99aca9bf97afc",
-        "node-4c0db890b7327317",
-        "node-f4223c3a461f8556",
-        "node-9fc7d73d36168c89",
-        "node-fc081429f636002c",
-        "node-1b1f237ba6c92f70",
-        "node-e01237bbbe0003ee",
-        "node-377db81f8b804de7",
-        "node-c919c67991195c1a",
-        "node-738e68ffe343c4d8",
-        "node-fd212a26e903c0c5",
-        "node-d48c831af3baa66b",
-        "node-12e8e471a1054be4"
+        "node-2-national-emergency-article-352",
+        "node-4-financial-emergency-article-360",
+        "node-5-criticisms-of-emergency-provisions",
+        "node-6-important-articles-related-to-emergency-provis",
+        "node-2-constitutional-provisions",
+        "node-2-national-emergency-article-352-2",
+        "node-4-financial-emergency-article-360-2",
+        "node-5-criticisms-of-emergency-provisions-2",
+        "node-6-important-articles-related-to-emergency-provis-2",
+        "node-emergency-provisions",
+        "node-2-constitutional-provisions-2",
+        "node-31-emergency-provisions-d366-d",
+        "node-2-constitutional-provisions-3",
+        "node-emergency-provisions-2",
+        "node-2-constitutional-provisions-4"
       ]
     },
     {
-      "id": "seg-15",
-      "order": 15,
+      "id": "seg-16",
+      "order": 16,
       "part": "Part IV Federalism and local government",
       "title": "Local Self-Government",
       "beat": "Panchayats and municipal bodies, their elected tiers, functions and state finance commissions.",
@@ -1868,25 +1968,31 @@
           "book_id": "d7f39a8f153df0fe2068e35f",
           "sheet_start": 130,
           "sheet_end": 133
+        },
+        {
+          "book_id": "pol_res_04_elections_federalism_16th_fc_local_bodies",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "children": [
-        "node-771fdf18bfcd31a2",
-        "node-8ccfcc9ec76a9bf5",
-        "node-eda5af5ba6bb46d0",
-        "node-e8eac43076631dbd",
-        "node-f66f4702624a369e",
-        "node-c8f08d0366d7d471",
-        "node-f498540846f3840b",
-        "node-b8df82ab59cdf17b",
-        "node-ee3eedd1601c6a64",
-        "node-b1ed8c666c533eb6",
-        "node-c28a8e9d3a55728b"
+        "node-8-recommendations-at-various-levels-of-governmen",
+        "node-15-process-of-election-to-local-bodies",
+        "node-15-process-of-election-to-local-bodies-2",
+        "node-4-urban-local-bodies-ulbs",
+        "node-8-recommendations-at-various-levels-of-governmen-2",
+        "node-11-local-government",
+        "node-4-urban-local-bodies-ulbs-2",
+        "node-central-government",
+        "node-panchayati-raj-and-local-governance",
+        "node-local-authority-means-municipal-boards-panchayat",
+        "node-4-urban-local-bodies-ulbs-3",
+        "node-elections-fiscal-federalism-16th-finance-commiss"
       ]
     },
     {
-      "id": "seg-16",
-      "order": 16,
+      "id": "seg-17",
+      "order": 17,
       "part": "Part V Elections, bodies and language",
       "title": "Constitutional Bodies",
       "beat": "The Election Commission, Comptroller and Auditor General, Public Service Commissions and peers.",
@@ -1998,32 +2104,32 @@
         }
       ],
       "children": [
-        "node-048ac904fb97a702",
-        "node-4736d3dd13135e88",
-        "node-6448259dcfc32a3b",
-        "node-1f72e7f4cc806450",
-        "node-97a2bb472b8f276b",
-        "node-217d9c45550dd224",
-        "node-4c0ae6476d26d9b3",
-        "node-0e8c529bcf4e1c1f",
-        "node-b6e490c749596e35",
-        "node-6c054d90ae636f70",
-        "node-db4dd307fdbae837",
-        "node-d20b0521a4627758",
-        "node-39ef9b62e8e012cd",
-        "node-be14feb29c2cb4c5",
-        "node-b2bba4172d0b3c42",
-        "node-bfb2e5e75a372dbb",
-        "node-3450e4f6c30f4bd5",
-        "node-7fde2a8d9569bfcd",
-        "node-f8c3169f2d71b1b1",
-        "node-a6cfb8f5cd569d94",
-        "node-351ba74f23566ba6"
+        "node-1-quasi-judicial-bodies-in-india",
+        "node-11-features-wise-constitutional-comparison-schem",
+        "node-1-constitutional-provision-article-1-4-part-i",
+        "node-9-directives-and-constitutional-amendments",
+        "node-1-quasi-judicial-bodies-in-india-2",
+        "node-constitutional-bodies",
+        "node-non-constitutional-bodies",
+        "node-11-features-wise-constitutional-comparison-schem-2",
+        "node-1-constitutional-provision-article-1-4-part-i-2",
+        "node-9-directives-and-constitutional-amendments-2",
+        "node-13-constitutional-and-statutory-bodies",
+        "node-1-the-constitutional-d9-d",
+        "node-38-constitutional-d434-d",
+        "node-11-features-wise-constitutional-comparison-schem-3",
+        "node-1-constitutional-provision-article-1-4-part-i-3",
+        "node-9-directives-and-constitutional-amendments-3",
+        "node-constitutional-bodies-2",
+        "node-non-constitutional-bodies-2",
+        "node-11-features-wise-constitutional-comparison-schem-4",
+        "node-1-constitutional-provision-article-1-4-part-i-4",
+        "node-9-directives-and-constitutional-amendments-4"
       ]
     },
     {
-      "id": "seg-17",
-      "order": 17,
+      "id": "seg-18",
+      "order": 18,
       "part": "Part V Elections, bodies and language",
       "title": "Elections and Political Parties",
       "beat": "How elections are run, what the Election Commission does and how parties contest power.",
@@ -2170,40 +2276,40 @@
         }
       ],
       "children": [
-        "node-5c259b19315fa725",
-        "node-bb03a084230ed1d7",
-        "node-83e13d3c0f6ed270",
-        "node-0ee4937b410eac1d",
-        "node-765134f7c6984552",
-        "node-4bc8ad1e8a6649e8",
-        "node-5da27872d0d00fe3",
-        "node-d388f1f6a391d752",
-        "node-8d393aebaac29e30",
-        "node-8bb5b555f309210b",
-        "node-a107303fe1a600e5",
-        "node-650841c8e1b9cdff",
-        "node-b5fcf975da0af40e",
-        "node-39694e046b3b9e33",
-        "node-d48aa8a8f2788744",
-        "node-6a5ba838cb9b2b93",
-        "node-fcf452c09dbafde1",
-        "node-cd28c8f682ea1f6a",
-        "node-c5443f50829de251",
-        "node-e049b55ecee13949",
-        "node-14c13b5dbc864650",
-        "node-e71dc09af1752f7f",
-        "node-1b854bc4c2d7083e",
-        "node-0a137185a7501d07",
-        "node-d17cafc4eb9b0e62",
-        "node-96b129c8e6ccd6a6",
-        "node-a09292d2a0095f0f",
-        "node-a68ccc1cae16d1f1",
-        "node-5b07b569b63c5f89"
+        "node-5-elections",
+        "node-2-system-of-elections",
+        "node-3-delimitation-of-constituencies-for-elections-t",
+        "node-9-recognition-of-parties",
+        "node-13-disputes-regarding-elections",
+        "node-16-conducting-elections-to-municipalities",
+        "node-17-identifying-problem-areas-with-elections-in-i",
+        "node-19-general-elections-2014-factsheet",
+        "node-6-landmark-judgments-on-issues-around-elections",
+        "node-7-other-important-issues-related-to-elections-an",
+        "node-4-elections",
+        "node-3-delimitation-of-constituencies-for-elections-t-2",
+        "node-9-recognition-of-parties-2",
+        "node-13-disputes-regarding-elections-2",
+        "node-16-conducting-elections-to-municipalities-2",
+        "node-17-identifying-problem-areas-with-elections-in-i-2",
+        "node-19-general-elections-2014-factsheet-2",
+        "node-6-landmark-judgments-on-issues-around-elections-2",
+        "node-7-other-important-issues-related-to-elections-an-2",
+        "node-4-pressure-groups-and-political-parties",
+        "node-2-system-of-elections-2",
+        "node-12-elections",
+        "node-4-pressure-groups-and-political-parties-2",
+        "node-37-political-parties-d422-d",
+        "node-political-parties",
+        "node-k-elections-to-the-panchayats",
+        "node-za-elections-to-the-municipalities",
+        "node-5-elections-2",
+        "node-4-pressure-groups-and-political-parties-3"
       ]
     },
     {
-      "id": "seg-18",
-      "order": 18,
+      "id": "seg-19",
+      "order": 19,
       "part": "Part IV Federalism and local government",
       "title": "Special Provisions and Scheduled Areas",
       "beat": "Special provisions for scheduled areas and certain states, and their administration.",
@@ -2250,18 +2356,18 @@
         }
       ],
       "children": [
-        "node-4ec9cb090262802a",
-        "node-42b734e987be43b7",
-        "node-f6a0a02c854e67c2",
-        "node-aaa2b8fcd8ed47e4",
-        "node-84c661b141f6ec6f",
-        "node-7f8eb5c96d3cd01d",
-        "node-d7541969b37013a8"
+        "node-8-special-officer-for-linguistic-minorities",
+        "node-8-special-officer-for-linguistic-minorities-2",
+        "node-3-the-provisions-of-the-panchayats-extension-to-",
+        "node-3-the-provisions-of-the-panchayats-extension-to--2",
+        "node-35-temporary-transitional-and-special-d407-d",
+        "node-problems-faced-by-scheduled-castes-and-scheduled",
+        "node-3-the-provisions-of-the-panchayats-extension-to--3"
       ]
     },
     {
-      "id": "seg-19",
-      "order": 19,
+      "id": "seg-20",
+      "order": 20,
       "part": "Part V Elections, bodies and language",
       "title": "Official Language and Constitutional Schedules",
       "beat": "Language provisions, and the schedules that list states, powers and recognised languages.",
@@ -2285,42 +2391,22 @@
           "book_id": "cb1ea93a7ffecc4d0541d37c",
           "sheet_start": 7,
           "sheet_end": 7
+        },
+        {
+          "book_id": "pol_res_05_special_provisions_languages_schedules",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "children": [
-        "node-543844ad83e55cfc",
-        "node-2b3550fb8f990edc",
-        "node-e6f25b884b1cc4ce"
+        "node-7-schedules-d51-d",
+        "node-39-official-language-d452-d",
+        "node-official-language",
+        "node-special-provisions-official-language-and-constit"
       ]
-    },
-    {
-      "segment_id": "seg-f20",
-      "order": 20,
-      "part": "Fiction frames",
-      "topic_id": "topic-state-executive",
-      "title": "A frame without a source: State Executive",
-      "beat": "No book in this library covers State Executive; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "polity"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f20"
     }
   ],
-  "unframed_topics": [
-    {
-      "topic_id": "topic-state-executive",
-      "title": "State Executive"
-    }
-  ],
+  "unframed_topics": [],
   "fiction_refused": [],
   "coverage_by_segment": [
     {
@@ -2396,6 +2482,21 @@
           "book_id": "393955fe70ad39bd73997f30",
           "sheet_start": 80,
           "sheet_end": 85
+        },
+        {
+          "book_id": "52305784c24542e2fd8a5188",
+          "sheet_start": 68,
+          "sheet_end": 521
+        },
+        {
+          "book_id": "52305784c24542e2fd8a5188",
+          "sheet_start": 86,
+          "sheet_end": 86
+        },
+        {
+          "book_id": "52305784c24542e2fd8a5188",
+          "sheet_start": 87,
+          "sheet_end": 87
         },
         {
           "book_id": "58033227e2d13b0e2d79f4f4",
@@ -2659,7 +2760,7 @@
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Regulating Act and Early Constitutional Development",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -2667,7 +2768,7 @@
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Government of India Acts of 1919 and 1935",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -2675,7 +2776,7 @@
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Cabinet Mission Plan and Formation of the Constituent Assembly",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -2683,7 +2784,7 @@
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Objectives Resolution and Constituent Assembly Debates",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -2691,7 +2792,7 @@
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Committees of the Constituent Assembly and the Drafting Process",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -2699,7 +2800,7 @@
           "topic": "Historical Background and Making of the Constitution",
           "subtopic": "Enactment and Commencement of the Constitution",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -2857,7 +2958,7 @@
           "topic": "Salient Features of the Constitution",
           "subtopic": "Parliamentary System of Government",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -2873,7 +2974,7 @@
           "topic": "Salient Features of the Constitution",
           "subtopic": "Limited Government and Judicial Review",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -2881,7 +2982,7 @@
           "topic": "Salient Features of the Constitution",
           "subtopic": "Single Citizenship and Integrated Judiciary",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -2889,7 +2990,7 @@
           "topic": "Salient Features of the Constitution",
           "subtopic": "Emergency Provisions and Flexibility of Amendment",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         }
       ],
@@ -3201,21 +3302,6 @@
           "sheet_end": 94
         },
         {
-          "book_id": "323729517b34af4a17a8794d",
-          "sheet_start": 102,
-          "sheet_end": 102
-        },
-        {
-          "book_id": "323729517b34af4a17a8794d",
-          "sheet_start": 102,
-          "sheet_end": 103
-        },
-        {
-          "book_id": "393955fe70ad39bd73997f30",
-          "sheet_start": 243,
-          "sheet_end": 243
-        },
-        {
           "book_id": "393955fe70ad39bd73997f30",
           "sheet_start": 244,
           "sheet_end": 251
@@ -3239,21 +3325,6 @@
           "book_id": "58033227e2d13b0e2d79f4f4",
           "sheet_start": 93,
           "sheet_end": 94
-        },
-        {
-          "book_id": "58033227e2d13b0e2d79f4f4",
-          "sheet_start": 102,
-          "sheet_end": 102
-        },
-        {
-          "book_id": "58033227e2d13b0e2d79f4f4",
-          "sheet_start": 102,
-          "sheet_end": 103
-        },
-        {
-          "book_id": "a28fcdc1c45405c0e08e0bcd",
-          "sheet_start": 243,
-          "sheet_end": 243
         },
         {
           "book_id": "a28fcdc1c45405c0e08e0bcd",
@@ -3282,11 +3353,6 @@
         },
         {
           "book_id": "c0eb0027dcdf81474e1ea5e0",
-          "sheet_start": 243,
-          "sheet_end": 243
-        },
-        {
-          "book_id": "c0eb0027dcdf81474e1ea5e0",
           "sheet_start": 244,
           "sheet_end": 251
         },
@@ -3312,11 +3378,6 @@
         },
         {
           "book_id": "e9827b7d3bb6a114c448ed5a",
-          "sheet_start": 243,
-          "sheet_end": 243
-        },
-        {
-          "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 244,
           "sheet_end": 251
         },
@@ -3337,7 +3398,7 @@
           "topic": "Directive Principles of State Policy",
           "subtopic": "Features and Classification of Directive Principles",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -3345,7 +3406,7 @@
           "topic": "Directive Principles of State Policy",
           "subtopic": "Socialistic Principles",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -3353,7 +3414,7 @@
           "topic": "Directive Principles of State Policy",
           "subtopic": "Gandhian Principles",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -3361,7 +3422,7 @@
           "topic": "Directive Principles of State Policy",
           "subtopic": "Liberal and Intellectual Principles",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -3381,14 +3442,6 @@
           "placed_by": "matched_row_children"
         },
         {
-          "unit_id": "t-10-s5",
-          "topic": "State Executive",
-          "subtopic": "Advocate General of the State",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "matched_row_children"
-        },
-        {
           "unit_id": "t-17-s3",
           "topic": "Constitutional Bodies",
           "subtopic": "State Public Service Commission",
@@ -3398,7 +3451,7 @@
         }
       ],
       "full": 1,
-      "partly": 7,
+      "partly": 6,
       "none": 0
     },
     {
@@ -3428,7 +3481,7 @@
         {
           "book_id": "393955fe70ad39bd73997f30",
           "sheet_start": 235,
-          "sheet_end": 235
+          "sheet_end": 236
         },
         {
           "book_id": "a28fcdc1c45405c0e08e0bcd",
@@ -3448,7 +3501,7 @@
         {
           "book_id": "a28fcdc1c45405c0e08e0bcd",
           "sheet_start": 235,
-          "sheet_end": 235
+          "sheet_end": 236
         },
         {
           "book_id": "aac0e26b87630a961351857b",
@@ -3468,7 +3521,7 @@
         {
           "book_id": "c0eb0027dcdf81474e1ea5e0",
           "sheet_start": 233,
-          "sheet_end": 234
+          "sheet_end": 236
         },
         {
           "book_id": "c0eb0027dcdf81474e1ea5e0",
@@ -3498,7 +3551,7 @@
         {
           "book_id": "e9827b7d3bb6a114c448ed5a",
           "sheet_start": 235,
-          "sheet_end": 235
+          "sheet_end": 236
         }
       ],
       "units": [
@@ -3597,45 +3650,45 @@
           "unit_id": "t-7-s1",
           "topic": "Amendment of the Constitution",
           "subtopic": "Procedure for Amendment of the Constitution",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-7-s2",
           "topic": "Amendment of the Constitution",
           "subtopic": "Amendment by Simple Majority",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-7-s3",
           "topic": "Amendment of the Constitution",
           "subtopic": "Amendment by Special Majority",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-7-s4",
           "topic": "Amendment of the Constitution",
           "subtopic": "Ratification by State Legislatures",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-7-s5",
           "topic": "Amendment of the Constitution",
           "subtopic": "Scope and Limits of the Amending Power",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         }
       ],
-      "full": 0,
-      "partly": 5,
+      "full": 5,
+      "partly": 0,
       "none": 0
     },
     {
@@ -3708,16 +3761,16 @@
           "unit_id": "t-8-s1",
           "topic": "Basic Structure Doctrine",
           "subtopic": "Origins of the Basic Structure Doctrine",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-8-s2",
           "topic": "Basic Structure Doctrine",
           "subtopic": "Judicial Pronouncements on the Basic Structure",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -3725,28 +3778,28 @@
           "topic": "Basic Structure Doctrine",
           "subtopic": "Elements of the Basic Structure",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-8-s4",
           "topic": "Basic Structure Doctrine",
           "subtopic": "Judicial Review and the Basic Structure",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-8-s5",
           "topic": "Basic Structure Doctrine",
           "subtopic": "Basic Structure and Constitutional Amendments",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         }
       ],
-      "full": 0,
-      "partly": 5,
+      "full": 4,
+      "partly": 1,
       "none": 0
     },
     {
@@ -3796,7 +3849,7 @@
         {
           "book_id": "cb1ea93a7ffecc4d0541d37c",
           "sheet_start": 384,
-          "sheet_end": 396
+          "sheet_end": 434
         },
         {
           "book_id": "e9827b7d3bb6a114c448ed5a",
@@ -3807,6 +3860,11 @@
           "book_id": "fe8bbdbf8784f5e44f997e24",
           "sheet_start": 8,
           "sheet_end": 8
+        },
+        {
+          "book_id": "pol_res_02_union_state_exec_parliament_ca",
+          "sheet_start": 1,
+          "sheet_end": 2
         }
       ],
       "units": [
@@ -3814,16 +3872,16 @@
           "unit_id": "t-9-s1",
           "topic": "Union Executive",
           "subtopic": "Election and Qualifications of the President",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-9-s2",
           "topic": "Union Executive",
           "subtopic": "Powers and Functions of the President",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -3831,32 +3889,32 @@
           "topic": "Union Executive",
           "subtopic": "Vice-President of India",
           "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-9-s4",
           "topic": "Union Executive",
           "subtopic": "Prime Minister and Council of Ministers",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-9-s5",
           "topic": "Union Executive",
           "subtopic": "Cabinet Committees and the Cabinet Secretariat",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-9-s6",
           "topic": "Union Executive",
           "subtopic": "Attorney General of India",
-          "verdict": "PARTLY",
-          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
-          "placed_by": "syllabus_topic_title"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-17-s2",
@@ -3867,13 +3925,164 @@
           "placed_by": "matched_row_children"
         }
       ],
-      "full": 0,
-      "partly": 7,
+      "full": 5,
+      "partly": 2,
       "none": 0
     },
     {
       "segment_id": "seg-10",
       "order": 10,
+      "title": "State Executive",
+      "part": "Part III Union and state government",
+      "beat": "The Governor, the Chief Minister and the state ministers, mirroring the Union arrangement.",
+      "provenance": "REAL",
+      "fiction_note": "",
+      "source_map": [
+        {
+          "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 4,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 44,
+          "sheet_end": 44
+        },
+        {
+          "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 44,
+          "sheet_end": 53
+        },
+        {
+          "book_id": "1ac7b5ef63d41cf38914f195",
+          "sheet_start": 65,
+          "sheet_end": 65
+        },
+        {
+          "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 102,
+          "sheet_end": 102
+        },
+        {
+          "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 102,
+          "sheet_end": 103
+        },
+        {
+          "book_id": "323729517b34af4a17a8794d",
+          "sheet_start": 104,
+          "sheet_end": 104
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
+          "sheet_start": 102,
+          "sheet_end": 102
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
+          "sheet_start": 102,
+          "sheet_end": 103
+        },
+        {
+          "book_id": "58033227e2d13b0e2d79f4f4",
+          "sheet_start": 104,
+          "sheet_end": 104
+        },
+        {
+          "book_id": "6e5a1938f61ed0b4173aa913",
+          "sheet_start": 6,
+          "sheet_end": 40
+        },
+        {
+          "book_id": "6e5a1938f61ed0b4173aa913",
+          "sheet_start": 37,
+          "sheet_end": 37
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 4,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 44,
+          "sheet_end": 44
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 44,
+          "sheet_end": 53
+        },
+        {
+          "book_id": "8ea0a6a00a9be7e434c3227c",
+          "sheet_start": 65,
+          "sheet_end": 65
+        },
+        {
+          "book_id": "b1ae75c6a4b53a7af964037a",
+          "sheet_start": 12,
+          "sheet_end": 178
+        },
+        {
+          "book_id": "b1ae75c6a4b53a7af964037a",
+          "sheet_start": 218,
+          "sheet_end": 218
+        },
+        {
+          "book_id": "fe8bbdbf8784f5e44f997e24",
+          "sheet_start": 35,
+          "sheet_end": 35
+        }
+      ],
+      "units": [
+        {
+          "unit_id": "t-10-s1",
+          "topic": "State Executive",
+          "subtopic": "Appointment and Powers of the Governor",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
+        },
+        {
+          "unit_id": "t-10-s2",
+          "topic": "State Executive",
+          "subtopic": "Discretionary Powers of the Governor",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "syllabus_topic_title"
+        },
+        {
+          "unit_id": "t-10-s3",
+          "topic": "State Executive",
+          "subtopic": "Chief Minister and Council of Ministers",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "syllabus_topic_title"
+        },
+        {
+          "unit_id": "t-10-s4",
+          "topic": "State Executive",
+          "subtopic": "State Cabinet and Its Functions",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "syllabus_topic_title"
+        },
+        {
+          "unit_id": "t-10-s5",
+          "topic": "State Executive",
+          "subtopic": "Advocate General of the State",
+          "verdict": "PARTLY",
+          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "placed_by": "matched_row_children"
+        }
+      ],
+      "full": 2,
+      "partly": 3,
+      "none": 0
+    },
+    {
+      "segment_id": "seg-11",
+      "order": 11,
       "title": "Parliament",
       "part": "Part III Union and state government",
       "beat": "Lok Sabha, Rajya Sabha, law making, the budget and the committees that scrutinise spending.",
@@ -3909,11 +4118,6 @@
           "book_id": "1ac7b5ef63d41cf38914f195",
           "sheet_start": 116,
           "sheet_end": 119
-        },
-        {
-          "book_id": "52305784c24542e2fd8a5188",
-          "sheet_start": 212,
-          "sheet_end": 521
         },
         {
           "book_id": "8ea0a6a00a9be7e434c3227c",
@@ -3971,16 +4175,16 @@
           "unit_id": "t-11-s1",
           "topic": "Parliament",
           "subtopic": "Composition of the Rajya Sabha",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-11-s2",
           "topic": "Parliament",
           "subtopic": "Composition of the Lok Sabha",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -4003,26 +4207,26 @@
           "unit_id": "t-11-s5",
           "topic": "Parliament",
           "subtopic": "Parliamentary Committees",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-11-s6",
           "topic": "Parliament",
           "subtopic": "Privileges of Parliament and Its Members",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         }
       ],
-      "full": 0,
-      "partly": 6,
+      "full": 4,
+      "partly": 2,
       "none": 0
     },
     {
-      "segment_id": "seg-11",
-      "order": 11,
+      "segment_id": "seg-12",
+      "order": 12,
       "title": "State Legislature",
       "part": "Part III Union and state government",
       "beat": "State assemblies and councils, their composition, law making powers and the Governor role.",
@@ -4060,16 +4264,16 @@
           "unit_id": "t-12-s1",
           "topic": "State Legislature",
           "subtopic": "Composition of the Legislative Assembly",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-12-s2",
           "topic": "State Legislature",
           "subtopic": "Composition of the Legislative Council",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -4092,18 +4296,18 @@
           "unit_id": "t-12-s5",
           "topic": "State Legislature",
           "subtopic": "Committees of the State Legislature",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         }
       ],
-      "full": 2,
-      "partly": 3,
+      "full": 5,
+      "partly": 0,
       "none": 0
     },
     {
-      "segment_id": "seg-12",
-      "order": 12,
+      "segment_id": "seg-13",
+      "order": 13,
       "title": "Supreme Court and Judiciary",
       "part": "Part III Union and state government",
       "beat": "The Supreme Court and High Courts, how judges are appointed and the writs they issue.",
@@ -4226,24 +4430,24 @@
           "unit_id": "t-13-s1",
           "topic": "Supreme Court and Judiciary",
           "subtopic": "Composition of the Supreme Court",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-13-s2",
           "topic": "Supreme Court and Judiciary",
           "subtopic": "Original, Appellate and Advisory Jurisdiction",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-13-s3",
           "topic": "Supreme Court and Judiciary",
           "subtopic": "Judicial Review and Writ Jurisdiction",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -4258,8 +4462,8 @@
           "unit_id": "t-13-s5",
           "topic": "Supreme Court and Judiciary",
           "subtopic": "Subordinate Courts and the District Judiciary",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -4271,13 +4475,13 @@
           "placed_by": "matched_row_children"
         }
       ],
-      "full": 1,
-      "partly": 5,
+      "full": 5,
+      "partly": 1,
       "none": 0
     },
     {
-      "segment_id": "seg-13",
-      "order": 13,
+      "segment_id": "seg-14",
+      "order": 14,
       "title": "Centre-State Relations",
       "part": "Part IV Federalism and local government",
       "beat": "Legislative, administrative and financial relations between the Union and the states.",
@@ -4303,11 +4507,6 @@
           "book_id": "b1ae75c6a4b53a7af964037a",
           "sheet_start": 9,
           "sheet_end": 30
-        },
-        {
-          "book_id": "cb1ea93a7ffecc4d0541d37c",
-          "sheet_start": 397,
-          "sheet_end": 418
         },
         {
           "book_id": "ce650bd90c248a77604c3dd8",
@@ -4370,8 +4569,8 @@
       "none": 0
     },
     {
-      "segment_id": "seg-14",
-      "order": 14,
+      "segment_id": "seg-15",
+      "order": 15,
       "title": "Emergency Provisions",
       "part": "Part IV Federalism and local government",
       "beat": "National, state and financial emergency: the grounds, the procedure and the effects.",
@@ -4501,8 +4700,8 @@
       "none": 0
     },
     {
-      "segment_id": "seg-15",
-      "order": 15,
+      "segment_id": "seg-16",
+      "order": 16,
       "title": "Local Self-Government",
       "part": "Part IV Federalism and local government",
       "beat": "Panchayats and municipal bodies, their elected tiers, functions and state finance commissions.",
@@ -4558,6 +4757,11 @@
           "book_id": "d7f39a8f153df0fe2068e35f",
           "sheet_start": 130,
           "sheet_end": 133
+        },
+        {
+          "book_id": "pol_res_04_elections_federalism_16th_fc_local_bodies",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "units": [
@@ -4565,17 +4769,17 @@
           "unit_id": "t-16-s1",
           "topic": "Local Self-Government",
           "subtopic": "Evolution of Panchayati Raj in India",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-16-s2",
           "topic": "Local Self-Government",
           "subtopic": "Constitutional Provisions on Panchayats",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
-          "placed_by": "syllabus_topic_title"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-16-s3",
@@ -4589,34 +4793,34 @@
           "unit_id": "t-16-s4",
           "topic": "Local Self-Government",
           "subtopic": "District Planning and Rural Development",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
           "unit_id": "t-16-s5",
           "topic": "Local Self-Government",
           "subtopic": "Finance Commission for Panchayats",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
-          "placed_by": "syllabus_topic_title"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-16-s6",
           "topic": "Local Self-Government",
           "subtopic": "Reservation of Seats in Local Bodies",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         }
       ],
-      "full": 1,
-      "partly": 5,
+      "full": 6,
+      "partly": 0,
       "none": 0
     },
     {
-      "segment_id": "seg-16",
-      "order": 16,
+      "segment_id": "seg-17",
+      "order": 17,
       "title": "Constitutional Bodies",
       "part": "Part V Elections, bodies and language",
       "beat": "The Election Commission, Comptroller and Auditor General, Public Service Commissions and peers.",
@@ -4755,8 +4959,8 @@
       "none": 0
     },
     {
-      "segment_id": "seg-17",
-      "order": 17,
+      "segment_id": "seg-18",
+      "order": 18,
       "title": "Elections and Political Parties",
       "part": "Part V Elections, bodies and language",
       "beat": "How elections are run, what the Election Commission does and how parties contest power.",
@@ -4901,22 +5105,6 @@
       ],
       "units": [
         {
-          "unit_id": "t-10-s1",
-          "topic": "State Executive",
-          "subtopic": "Appointment and Powers of the Governor",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-10-s2",
-          "topic": "State Executive",
-          "subtopic": "Discretionary Powers of the Governor",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
           "unit_id": "t-18-s1",
           "topic": "Elections and Political Parties",
           "subtopic": "Election Machinery and Conduct of Elections",
@@ -4960,18 +5148,18 @@
           "unit_id": "t-18-s6",
           "topic": "Elections and Political Parties",
           "subtopic": "Party System and Coalition Politics",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         }
       ],
-      "full": 1,
-      "partly": 7,
+      "full": 2,
+      "partly": 4,
       "none": 0
     },
     {
-      "segment_id": "seg-18",
-      "order": 18,
+      "segment_id": "seg-19",
+      "order": 19,
       "title": "Special Provisions and Scheduled Areas",
       "part": "Part IV Federalism and local government",
       "beat": "Special provisions for scheduled areas and certain states, and their administration.",
@@ -5043,8 +5231,8 @@
           "unit_id": "t-19-s3",
           "topic": "Special Provisions and Scheduled Areas",
           "subtopic": "Special Provisions for Certain States and Union Territories",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
           "placed_by": "syllabus_topic_title"
         },
         {
@@ -5064,13 +5252,13 @@
           "placed_by": "matched_row_children"
         }
       ],
-      "full": 0,
-      "partly": 6,
+      "full": 1,
+      "partly": 5,
       "none": 0
     },
     {
-      "segment_id": "seg-19",
-      "order": 19,
+      "segment_id": "seg-20",
+      "order": 20,
       "title": "Official Language and Constitutional Schedules",
       "part": "Part V Elections, bodies and language",
       "beat": "Language provisions, and the schedules that list states, powers and recognised languages.",
@@ -5091,6 +5279,11 @@
           "book_id": "cb1ea93a7ffecc4d0541d37c",
           "sheet_start": 7,
           "sheet_end": 7
+        },
+        {
+          "book_id": "pol_res_05_special_provisions_languages_schedules",
+          "sheet_start": 1,
+          "sheet_end": 1
         }
       ],
       "units": [
@@ -5098,97 +5291,68 @@
           "unit_id": "t-20-s1",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Language Provisions of the Constitution",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
-          "placed_by": "syllabus_topic_title"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-20-s2",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Official Language and the Language Commission",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
-          "placed_by": "syllabus_topic_title"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-20-s3",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Protection of Regional Languages",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
-          "placed_by": "syllabus_topic_title"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-20-s4",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "First and Second Schedules",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
-          "placed_by": "syllabus_topic_title"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-20-s5",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Third, Fourth and Fifth Schedules",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
-          "placed_by": "syllabus_topic_title"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         },
         {
           "unit_id": "t-20-s6",
           "topic": "Official Language and Constitutional Schedules",
           "subtopic": "Sixth to Twelfth Schedules",
-          "verdict": "PARTLY",
-          "verdict_reason": "the syllabus part does not match the chapter section path",
-          "placed_by": "syllabus_topic_title"
+          "verdict": "FULL",
+          "verdict_reason": "every unit word found in the linked sheets",
+          "placed_by": "matched_row_children"
         }
       ],
-      "full": 0,
-      "partly": 6,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f20",
-      "order": 20,
-      "title": "A frame without a source: State Executive",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers State Executive; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
+      "full": 6,
       "partly": 0,
       "none": 0
     }
   ],
   "coverage_summary": {
     "units": 112,
-    "full": 18,
-    "partly": 94,
+    "full": 58,
+    "partly": 54,
     "none": 0,
     "segments": 20,
-    "unplaced_units": 2,
-    "unplaced": [
-      {
-        "unit_id": "t-10-s3",
-        "topic": "State Executive",
-        "subtopic": "Chief Minister and Council of Ministers",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-10-s4",
-        "topic": "State Executive",
-        "subtopic": "State Cabinet and Its Functions",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      }
-    ],
+    "unplaced_units": 0,
+    "unplaced": [],
     "placed_by": {
-      "syllabus_topic_title": 70,
-      "sheet_range": 2,
-      "matched_row_children": 38,
+      "syllabus_topic_title": 65,
+      "sheet_range": 0,
+      "matched_row_children": 47,
       "unexplained": 0
     }
   }

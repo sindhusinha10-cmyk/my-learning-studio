@@ -1,0 +1,687 @@
+{
+  "schema": "step1.ca_tagging.v1",
+  "subject": "polity",
+  "syllabus": "paper new nov/step1/syllabus/polity.json",
+  "syllabus_status": "DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION",
+  "generated_at": "2026-12-12T11:54:36Z",
+  "rule": "false when a unit is pinned to a fixed text, a procedure or a past event; true when it names a live or period-dependent topic; true by default",
+  "totals": {
+    "units": 112,
+    "ca_applicable": 65,
+    "static_only": 47
+  },
+  "units": [
+    {
+      "unit_id": "t-1-s1",
+      "title": "Regulating Act and Early Constitutional Development",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (early)"
+    },
+    {
+      "unit_id": "t-1-s2",
+      "title": "Government of India Acts of 1919 and 1935",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (of 1919)"
+    },
+    {
+      "unit_id": "t-1-s3",
+      "title": "Cabinet Mission Plan and Formation of the Constituent Assembly",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-1-s4",
+      "title": "Objectives Resolution and Constituent Assembly Debates",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-1-s5",
+      "title": "Committees of the Constituent Assembly and the Drafting Process",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (committees)"
+    },
+    {
+      "unit_id": "t-1-s6",
+      "title": "Enactment and Commencement of the Constitution",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (enactment)"
+    },
+    {
+      "unit_id": "t-2-s1",
+      "title": "Text and Components of the Preamble",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-2-s2",
+      "title": "Sovereign, Socialist, Secular, Democratic Republic",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-2-s3",
+      "title": "Ideals of Justice, Liberty, Equality and Fraternity",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-2-s4",
+      "title": "Preamble as Part of the Constitution",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-2-s5",
+      "title": "Amendability of the Preamble",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s1",
+      "title": "Written Constitution and Its Length",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s2",
+      "title": "Parliamentary System of Government",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s3",
+      "title": "Federal Structure with Unitary Features",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s4",
+      "title": "Limited Government and Judicial Review",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s5",
+      "title": "Single Citizenship and Integrated Judiciary",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-3-s6",
+      "title": "Emergency Provisions and Flexibility of Amendment",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-4-s1",
+      "title": "Right to Equality",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-4-s2",
+      "title": "Right to Freedom",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-4-s3",
+      "title": "Right against Exploitation",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-4-s4",
+      "title": "Right to Freedom of Religion",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-4-s5",
+      "title": "Cultural and Educational Rights",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (rights)"
+    },
+    {
+      "unit_id": "t-4-s6",
+      "title": "Right to Constitutional Remedies",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-5-s1",
+      "title": "Features and Classification of Directive Principles",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (principles)"
+    },
+    {
+      "unit_id": "t-5-s2",
+      "title": "Socialistic Principles",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (principles)"
+    },
+    {
+      "unit_id": "t-5-s3",
+      "title": "Gandhian Principles",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (principles)"
+    },
+    {
+      "unit_id": "t-5-s4",
+      "title": "Liberal and Intellectual Principles",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (principles)"
+    },
+    {
+      "unit_id": "t-5-s5",
+      "title": "Relationship between Fundamental Rights and Directive Principles",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (principles)"
+    },
+    {
+      "unit_id": "t-5-s6",
+      "title": "Implementation of Directive Principles",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (principles)"
+    },
+    {
+      "unit_id": "t-6-s1",
+      "title": "Origin and Insertion of Fundamental Duties",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (origin)"
+    },
+    {
+      "unit_id": "t-6-s2",
+      "title": "List of Fundamental Duties",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (duties)"
+    },
+    {
+      "unit_id": "t-6-s3",
+      "title": "Nature and Scope of Fundamental Duties",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (duties)"
+    },
+    {
+      "unit_id": "t-6-s4",
+      "title": "Enforcement of Fundamental Duties",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (duties)"
+    },
+    {
+      "unit_id": "t-6-s5",
+      "title": "Significance of Fundamental Duties",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (duties)"
+    },
+    {
+      "unit_id": "t-7-s1",
+      "title": "Procedure for Amendment of the Constitution",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (procedure)"
+    },
+    {
+      "unit_id": "t-7-s2",
+      "title": "Amendment by Simple Majority",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-7-s3",
+      "title": "Amendment by Special Majority",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-7-s4",
+      "title": "Ratification by State Legislatures",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-7-s5",
+      "title": "Scope and Limits of the Amending Power",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-8-s1",
+      "title": "Origins of the Basic Structure Doctrine",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (origins)"
+    },
+    {
+      "unit_id": "t-8-s2",
+      "title": "Judicial Pronouncements on the Basic Structure",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-8-s3",
+      "title": "Elements of the Basic Structure",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-8-s4",
+      "title": "Judicial Review and the Basic Structure",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-8-s5",
+      "title": "Basic Structure and Constitutional Amendments",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-9-s1",
+      "title": "Election and Qualifications of the President",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (qualifications)"
+    },
+    {
+      "unit_id": "t-9-s2",
+      "title": "Powers and Functions of the President",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (powers and functions)"
+    },
+    {
+      "unit_id": "t-9-s3",
+      "title": "Vice-President of India",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-9-s4",
+      "title": "Prime Minister and Council of Ministers",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-9-s5",
+      "title": "Cabinet Committees and the Cabinet Secretariat",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (committees)"
+    },
+    {
+      "unit_id": "t-9-s6",
+      "title": "Attorney General of India",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-10-s1",
+      "title": "Appointment and Powers of the Governor",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (appointment)"
+    },
+    {
+      "unit_id": "t-10-s2",
+      "title": "Discretionary Powers of the Governor",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-10-s3",
+      "title": "Chief Minister and Council of Ministers",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-10-s4",
+      "title": "State Cabinet and Its Functions",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-10-s5",
+      "title": "Advocate General of the State",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-11-s1",
+      "title": "Composition of the Rajya Sabha",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (composition of)"
+    },
+    {
+      "unit_id": "t-11-s2",
+      "title": "Composition of the Lok Sabha",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (composition of)"
+    },
+    {
+      "unit_id": "t-11-s3",
+      "title": "Sessions and Legislative Procedure",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (procedure)"
+    },
+    {
+      "unit_id": "t-11-s4",
+      "title": "Budgetary and Financial Procedure",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (procedure)"
+    },
+    {
+      "unit_id": "t-11-s5",
+      "title": "Parliamentary Committees",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (committees)"
+    },
+    {
+      "unit_id": "t-11-s6",
+      "title": "Privileges of Parliament and Its Members",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (privileges)"
+    },
+    {
+      "unit_id": "t-12-s1",
+      "title": "Composition of the Legislative Assembly",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (composition of)"
+    },
+    {
+      "unit_id": "t-12-s2",
+      "title": "Composition of the Legislative Council",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (composition of)"
+    },
+    {
+      "unit_id": "t-12-s3",
+      "title": "Legislative Procedure in the State Legislature",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (procedure)"
+    },
+    {
+      "unit_id": "t-12-s4",
+      "title": "Presiding Officers of the State Legislature",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (presiding)"
+    },
+    {
+      "unit_id": "t-12-s5",
+      "title": "Committees of the State Legislature",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (committees)"
+    },
+    {
+      "unit_id": "t-13-s1",
+      "title": "Composition of the Supreme Court",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (composition of)"
+    },
+    {
+      "unit_id": "t-13-s2",
+      "title": "Original, Appellate and Advisory Jurisdiction",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (jurisdiction)"
+    },
+    {
+      "unit_id": "t-13-s3",
+      "title": "Judicial Review and Writ Jurisdiction",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (jurisdiction)"
+    },
+    {
+      "unit_id": "t-13-s4",
+      "title": "High Courts in the States",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-13-s5",
+      "title": "Subordinate Courts and the District Judiciary",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-13-s6",
+      "title": "Independence of the Judiciary",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s1",
+      "title": "Legislative Relations between Centre and States",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s2",
+      "title": "Administrative Relations between Centre and States",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s3",
+      "title": "Financial Relations and Distribution of Revenue",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (financial relations)"
+    },
+    {
+      "unit_id": "t-14-s4",
+      "title": "Inter-State Council and Cooperative Federalism",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s5",
+      "title": "Inter-State Trade, Commerce and Water Disputes",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-14-s6",
+      "title": "Sarkaria and Punchhi Commission Recommendations",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-15-s1",
+      "title": "National Emergency",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-15-s2",
+      "title": "President's Rule and State Emergency",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-15-s3",
+      "title": "Financial Emergency",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-15-s4",
+      "title": "Grounds and Procedure for Proclamation",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (procedure)"
+    },
+    {
+      "unit_id": "t-15-s5",
+      "title": "Effect of Emergency on Fundamental Rights",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (rights)"
+    },
+    {
+      "unit_id": "t-16-s1",
+      "title": "Evolution of Panchayati Raj in India",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (evolution)"
+    },
+    {
+      "unit_id": "t-16-s2",
+      "title": "Constitutional Provisions on Panchayats",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (constitutional provisions)"
+    },
+    {
+      "unit_id": "t-16-s3",
+      "title": "Urban Local Bodies and Municipalities",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-16-s4",
+      "title": "District Planning and Rural Development",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-16-s5",
+      "title": "Finance Commission for Panchayats",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-16-s6",
+      "title": "Reservation of Seats in Local Bodies",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s1",
+      "title": "Election Commission of India",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s2",
+      "title": "Union Public Service Commission",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s3",
+      "title": "State Public Service Commission",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s4",
+      "title": "Comptroller and Auditor General of India",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s5",
+      "title": "Finance Commission",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-17-s6",
+      "title": "National Commission for Scheduled Castes and Scheduled Tribes",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-18-s1",
+      "title": "Election Machinery and Conduct of Elections",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (election machinery)"
+    },
+    {
+      "unit_id": "t-18-s2",
+      "title": "Electoral Reforms and Representation of the People Acts",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-18-s3",
+      "title": "Election Disputes and Corrupt Practices",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-18-s4",
+      "title": "Registration and Recognition of Political Parties",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (registration and recognition)"
+    },
+    {
+      "unit_id": "t-18-s5",
+      "title": "Anti-Defection Provisions",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (anti-defection)"
+    },
+    {
+      "unit_id": "t-18-s6",
+      "title": "Party System and Coalition Politics",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-19-s1",
+      "title": "Provisions for Scheduled Castes and Scheduled Tribes",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-19-s2",
+      "title": "Scheduled Areas and Tribal Areas",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-19-s3",
+      "title": "Special Provisions for Certain States and Union Territories",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-19-s4",
+      "title": "Fifth Schedule and Sixth Schedule Areas",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-19-s5",
+      "title": "Protection of Linguistic and Religious Minorities",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-20-s1",
+      "title": "Language Provisions of the Constitution",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-20-s2",
+      "title": "Official Language and the Language Commission",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-20-s3",
+      "title": "Protection of Regional Languages",
+      "ca_applicable": true,
+      "reason": "no static marker; kept current-affairs applicable by default"
+    },
+    {
+      "unit_id": "t-20-s4",
+      "title": "First and Second Schedules",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (first and second)"
+    },
+    {
+      "unit_id": "t-20-s5",
+      "title": "Third, Fourth and Fifth Schedules",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (schedules)"
+    },
+    {
+      "unit_id": "t-20-s6",
+      "title": "Sixth to Twelfth Schedules",
+      "ca_applicable": false,
+      "reason": "pinned to a fixed text, procedure or past event (schedules)"
+    }
+  ]
+}
