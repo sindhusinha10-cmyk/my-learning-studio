@@ -70,6 +70,191 @@ const SUBJECTS = [
   },
 ];
 
+// GET /api/step1/state for the Step 1 evidence scenario: one top-level node
+// with a child, so the TOC list can be checked for a real child count.
+const STEP1_STATE = {
+  nodes: [
+    { id: 'n1', parent_id: null, level: 1, title: 'Fiscal Policy', source_map: [] },
+    { id: 'n2', parent_id: 'n1', level: 2, title: 'Budget', source_map: [] },
+  ],
+  acceptance_status: 'PENDING_M4_REVIEW',
+  consolidated_id: 'c1',
+  generated_at: '2026-12-12',
+};
+
+// GET /api/v2/subjects/:slug/step1/evidence (step1.evidence.v1). Two units,
+// one TOC node with a passage, and a CA blueprint so every panel has data.
+const STEP1_EVIDENCE = {
+  ok: true,
+  subject: 'economy',
+  schema_version: 'step1.evidence.v1',
+  generated_at: '2026-12-12T00:00:00Z',
+  acceptance_status: 'PENDING_M4_REVIEW',
+  books: [{ book_id: 'book_econ', title: 'Indian Economy' }],
+  units: [
+    {
+      unit_id: 'u1',
+      title: 'Fiscal Policy - Budget',
+      topic: 'Fiscal Policy',
+      subtopic: 'Budget',
+      status: 'COVERED',
+      verdict: 'FULL',
+      ca_applicable: true,
+      matched_toc_nodes: [{ id: 'toc1', title: 'Fiscal Policy' }],
+      evidence: [],
+    },
+    {
+      unit_id: 'u2',
+      title: 'Monetary Policy',
+      topic: 'Monetary Policy',
+      subtopic: '',
+      status: 'PARTIAL',
+      verdict: 'PARTIAL',
+      ca_applicable: false,
+      matched_toc_nodes: [],
+      evidence: [],
+    },
+  ],
+  toc_nodes: [],
+  notes: [],
+  coverage: {
+    source: 'coverage.json',
+    totals: { units: 2, covered_real: 1, partial: 1, gap: 0, topic_coverage_pct: 87.5 },
+    coverage_pct: 87.5,
+    covered_real: 1,
+    partial: 1,
+    gaps: 0,
+    units: 2,
+    ca_applicable_count: 1,
+    rows: [
+      {
+        unit_id: 'u1',
+        topic: 'Fiscal Policy',
+        subtopic: 'Budget',
+        status: 'COVERED',
+        verdict: 'FULL',
+        counts_as_coverage: true,
+        matched_row_id: 'toc1',
+        matched_row_title: 'Fiscal Policy',
+        evidence: [],
+        ca_applicable: true,
+        ca_reason: 'current budget',
+      },
+      {
+        unit_id: 'u2',
+        topic: 'Monetary Policy',
+        subtopic: '',
+        status: 'PARTIAL',
+        verdict: 'PARTIAL',
+        counts_as_coverage: false,
+        matched_row_id: null,
+        matched_row_title: '',
+        evidence: [],
+        ca_applicable: false,
+        ca_reason: '',
+      },
+    ],
+  },
+  ca_tagging: { source: 'blueprint-ca-tagging.json', totals: { units: 2, ca_applicable: 1 } },
+  validation: { source: 'validation.json', ok: true, passed: 1, total: 1, acceptance_status: 'PENDING_M4_REVIEW', checks: [] },
+  tree: [
+    {
+      id: 'n1',
+      parent_id: null,
+      level: 1,
+      title: 'Fiscal Policy',
+      child_count: 1,
+      passages: [{ book_id: 'book_econ', book_title: 'Indian Economy', sheet_start: 2, sheet_end: 2, printed_label: null }],
+      coverage_units: [{ unit_id: 'u1', topic: 'Fiscal Policy', status: 'COVERED' }],
+      ca_applicable: true,
+      children: [
+        {
+          id: 'n2',
+          parent_id: 'n1',
+          level: 2,
+          title: 'Budget',
+          child_count: 0,
+          passages: [],
+          coverage_units: [],
+          ca_applicable: false,
+          children: [],
+        },
+      ],
+    },
+  ],
+  node_count: 2,
+  toc_row_count: 1,
+  toc_rows_linked: 1,
+};
+
+// A gate ledger with a mixed Step 1 report: implementation 1/2, testing and
+// validation 14/14. The report bar must color each pillar by its own counts.
+const GATE_STEPS_MIXED = [
+  {
+    step: 'step1',
+    label: 'Step 1 TOC',
+    status: 'PASSED',
+    locked: false,
+    accepted: false,
+    reports: {
+      implementation: {
+        status: 'PASSED',
+        label: 'Implementation',
+        counts: { passed: 1, total: 2, failed: 1 },
+        checks: [
+          { check: 'skeleton built', ok: true, detail: '' },
+          { check: 'critic review', ok: false, detail: 'coverage below target' },
+        ],
+        recorded_at: '2026-12-12',
+        sha256: 'a'.repeat(64),
+      },
+      testing: {
+        status: 'PASSED',
+        label: 'Testing',
+        counts: { passed: 14, total: 14, failed: 0 },
+        checks: [],
+        recorded_at: '2026-12-12',
+        sha256: 'b'.repeat(64),
+      },
+      validation: {
+        status: 'PASSED',
+        label: 'Validation',
+        counts: { passed: 14, total: 14, failed: 0 },
+        checks: [],
+        recorded_at: '2026-12-12',
+        sha256: 'c'.repeat(64),
+      },
+    },
+  },
+];
+
+const SUBJECTS_WITH_STEPS = SUBJECTS.map((s, i) =>
+  i === 0 ? { ...s, steps: GATE_STEPS_MIXED } : s
+);
+
+const SUBJECTS_EMPTY = [
+  {
+    subject_id: 'economy',
+    label: 'Economy',
+    domain_profile: 'exam_psc',
+    steps: [],
+    progress_pct: 62,
+    is_accepted_toc: true,
+    books_total: 1,
+    books_with_md: 1,
+  },
+  {
+    subject_id: 'polity',
+    label: 'Polity',
+    domain_profile: 'exam_psc',
+    steps: [],
+    progress_pct: 30,
+    is_accepted_toc: true,
+    running_count: 1,
+    books_total: 1,
+  },
+];
+
 const failures = [];
 function check(name, ok, extra = '') {
   if (ok) {

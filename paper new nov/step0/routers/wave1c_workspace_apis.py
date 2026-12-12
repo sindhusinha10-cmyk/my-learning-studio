@@ -27,6 +27,20 @@ _DEVA_MARK_RE = re.compile(r"[\u093e-\u094d\u0962\u0963]")
 _DEVA_BASE_RE = re.compile(r"[\u0900-\u0939\u0958-\u095f\u0960-\u0961\u0966-\u096f]")
 _TOKEN_RE = re.compile(r"\S+")
 
+# Kruti Dev and other legacy ASCII Hindi fonts map Devanagari glyphs onto Latin
+# code points, so a broken CMap leaks token shapes that plain English prose and
+# plain numbers never produce. The detector below is deterministic and narrow.
+_LEGACY_TOKEN_RE = re.compile(r"^[A-Za-z]{2,12}$")
+_LEGACY_SINGLE_CAP_RE = re.compile(r"^[A-Z]$")
+_LEGACY_VOWELS = frozenset("aeiou")
+# Legitimate lowercase-then-uppercase unit and symbol pairs that must never be
+# treated as mojibake.
+_LEGACY_ALLOWLIST = frozenset({
+    "pH", "mV", "dB", "kW", "mW", "kV", "mA", "uA", "nA", "kJ", "mJ", "mL",
+    "uL", "pK", "mS", "uS", "kN", "mN", "hP", "gB", "mB", "kB", "eV", "keV",
+    "MeV", "kPa", "mHz", "kHz",
+})
+
 # Stdlib side routing hints. step0/server.py forwards these paths into the
 # mounted FastAPI app so the live server serves them through the same app.
 WAVE1C_STEP0_GET_PATHS: Tuple[str, ...] = ("/api/step0/ocr-health",)
@@ -467,6 +481,70 @@ def _token_unreadable(token: str) -> bool:
     return (readable / len(core)) < 0.5
 
 
+def _legacy_shape(token: str) -> str:
+    """Classify a raw token as a Kruti Dev / legacy ASCII Hindi glyph shape.
+
+    Returns one of "cluster", "pair", "bare_cap", "bare_caps" or "". Tokens
+    carrying digits, list markers such as "B." and normal English words return
+    "" so plain prose and plain numbers are never flagged.
+    """
+    if _LEGACY_SINGLE_CAP_RE.match(token) and token not in ("A", "I"):
+        return "bare_cap"
+    core = token.strip("()[]{}<>\"'`.,;:!?*_-+=|/\\~^")
+    if not _LEGACY_TOKEN_RE.match(core) or core in _LEGACY_ALLOWLIST:
+        return ""
+    upper = sum(1 for ch in core if ch.isupper())
+    lower = sum(1 for ch in core if ch.islower())
+    vowels = sum(1 for ch in core.lower() if ch in _LEGACY_VOWELS)
+    if upper >= 2 and lower >= 1 and vowels <= 1:
+        # PDFs, NGOs, URLs and TVs are normal English acronym plurals.
+        if core[:-1].isupper() and core[-1].lower() == "s":
+            return ""
+        return "cluster"
+    if (
+        len(core) == 2
+        and upper == 1
+        and lower == 1
+        and vowels == 0
+        and core[0].islower()
+        and core[1].isupper()
+    ):
+        return "pair"
+    if upper == len(core) and 2 <= len(core) <= 4 and vowels == 0:
+        return "bare_caps"
+    return ""
+
+
+_LEGACY_NEIGHBOURS = frozenset({"bare_cap", "bare_caps", "cluster", "pair"})
+
+
+def _legacy_mojibake_count(tokens: List[str]) -> int:
+    """Count tokens with a Kruti Dev / legacy ASCII Hindi glyph shape.
+
+    Three deterministic shapes are counted:
+      1. mixed case consonant clusters such as HaTRT
+      2. lowercase then uppercase vowel free pairs such as kZ
+      3. isolated single capital letters such as the T in T TGT T, plus any
+         vowel free all caps token of length 2 to 4 sitting next to one
+
+    A shape only counts when it has a legacy neighbour, so a lone capital letter
+    in ordinary prose (for example "section T applies") stays unflagged.
+    """
+    shapes = [_legacy_shape(tok) for tok in tokens]
+    count = 0
+    for index, shape in enumerate(shapes):
+        if not shape:
+            continue
+        left = shapes[index - 1] if index > 0 else ""
+        right = shapes[index + 1] if index + 1 < len(shapes) else ""
+        if shape in ("cluster", "pair"):
+            if left in _LEGACY_NEIGHBOURS or right in _LEGACY_NEIGHBOURS:
+                count += 1
+        elif left in _LEGACY_NEIGHBOURS or right in _LEGACY_NEIGHBOURS:
+            count += 1
+    return count
+
+
 def _scan_ocr_text(text: str) -> Dict[str, int]:
     total_chars = len(text)
     line_count = text.count("\n")
@@ -479,10 +557,12 @@ def _scan_ocr_text(text: str) -> Dict[str, int]:
     broken_deva = max(0, deva_marks - deva_bases)
     tokens = _TOKEN_RE.findall(text)
     unreadable = sum(1 for tok in tokens if _token_unreadable(tok))
+    legacy_mojibake = _legacy_mojibake_count(tokens)
     return {
         "line_count": line_count,
         "char_count": total_chars,
-        "broken_glyph_count": replacement + cid + broken_deva,
+        "broken_glyph_count": replacement + cid + broken_deva + legacy_mojibake,
+        "legacy_mojibake_count": legacy_mojibake,
         "token_count": len(tokens),
         "unreadable_token_count": unreadable,
     }
