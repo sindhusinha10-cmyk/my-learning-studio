@@ -1555,9 +1555,12 @@ export function WorkspaceEditorialVisual({
   const [pinNote, setPinNote] = useState('');
   const [pinState, setPinState] = useState({ busy: false, error: null });
   const isMobile = useIsMobile();
+  const [mobilePane, setMobilePane] = useState('reader'); // chapters | reader | suggestions
   // On a phone, open on the chapter list first: the reader pane is useless
   // until a chapter is picked, and the list is what the user came for.
-  const [mobilePane, setMobilePane] = useState(isMobile ? 'chapters' : 'reader'); // chapters | reader | suggestions
+  useEffect(() => {
+    if (isMobile) setMobilePane((prev) => (prev === 'reader' ? 'chapters' : prev));
+  }, [isMobile]);
 
   const chapters = Array.isArray(state.data?.chapters) ? state.data.chapters : [];
   const filteredChapters = useMemo(
@@ -1586,12 +1589,15 @@ export function WorkspaceEditorialVisual({
     viewFile === 'exam_companion' && activeChapter?.exam_companion_name
       ? activeChapter.exam_companion_name
       : activeChapter?.name;
-  const chapterFile = useLiveJson(
-    apiBase,
+  // Keyed by chapter + view so switching chapters (or the exam companion)
+  // refetches; a reload of the same URL keeps the previous HTML on screen
+  // instead of flashing the loading state.
+  const chapterUrl =
     subject && activeName
       ? `/api/step3/chapter?name=${encodeURIComponent(activeName)}&subject=${encodeURIComponent(subject)}`
-      : null
-  );
+      : null;
+  const chapterFile = useLiveJson(apiBase, chapterUrl);
+  const chapterHtml = chapterFile.data?.html || '';
 
   const humanLocked = Boolean(activeChapter && activeChapter.human_locked);
   const isLocked = humanLocked || lockGuard;

@@ -1415,8 +1415,19 @@ code,
   word-break: break-word;
 }
 
+/* Docked live agent bar. It sits in normal flow (never fixed), so it cannot
+   overlap the TOC or the chapter reader; collapsed it is a single header row. */
+.live-dock {
+  max-height: 22rem;
+  overflow: hidden;
+}
+.live-dock > div:first-child {
+  flex-wrap: wrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .substep-badge--live,
   .substep-progress__fill,
   .substep-progress__fill--live { animation: none; transition: none; }
+  .live-dock { transition: none; }
 }
