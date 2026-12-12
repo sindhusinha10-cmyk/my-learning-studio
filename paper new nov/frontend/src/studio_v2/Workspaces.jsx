@@ -1056,7 +1056,9 @@ export function WorkspaceEditorialVisual({
                 <button
                   type="button"
                   onClick={() => onSelectIndex && onSelectIndex(idx)}
-                  className={`w-full rounded-lg border px-2.5 py-2 text-left text-xs transition-all duration-200 ${
+                  disabled={isLocked}
+                  title={isLocked ? 'Chapter actions locked. Unlocking needs the Owner.' : undefined}
+                  className={`w-full rounded-lg border px-2.5 py-2 text-left text-xs transition-all duration-200 disabled:opacity-60 ${
                     isActive
                       ? 'border-[var(--primary)] bg-[var(--muted-bg)] font-semibold shadow-sm'
                       : 'border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--muted-bg)]'
@@ -1096,7 +1098,7 @@ export function WorkspaceEditorialVisual({
             <button
               type="button"
               onClick={() => setViewFile('exam_companion')}
-              disabled={!activeChapter?.has_exam_companion}
+              disabled={!activeChapter?.has_exam_companion || isLocked}
               className={`rounded-md px-2.5 py-1 transition-colors duration-200 disabled:opacity-40 ${
                 viewFile === 'exam_companion' ? 'bg-[var(--primary)] text-[var(--on-primary)]' : 'text-[var(--muted-foreground)]'
               }`}
