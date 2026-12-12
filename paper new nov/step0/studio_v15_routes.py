@@ -403,7 +403,7 @@ def register_vault_routes(router, store: FactoryDBStore) -> None:
     def _session():
         if VaultSession is None:
             raise HTTPException(status_code=503, detail='Vault module is not available in this install.')
-        return VaultSession
+        return VaultSession.get_instance()
 
     @router.get('/vault/status')
     async def vault_status() -> Dict[str, Any]:
@@ -415,6 +415,7 @@ def register_vault_routes(router, store: FactoryDBStore) -> None:
     @router.post('/vault/unlock')
     async def vault_unlock(payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
         try:
+            from studio.security.vault_session import VaultError as SessionVaultError, VaultRateLimitedError
             return _session().unlock(
                 password=str(payload.get('password') or ''),
                 slot_answer=str(payload.get('slot_answer') or ''),
@@ -422,8 +423,11 @@ def register_vault_routes(router, store: FactoryDBStore) -> None:
             )
         except VaultUnavailable as exc:
             raise HTTPException(status_code=503, detail=str(exc))
-        except Exception as exc:
-            raise HTTPException(status_code=400, detail=str(exc))
+        except VaultRateLimitedError as exc:
+            raise HTTPException(status_code=429, detail=str(exc),
+                                headers={'Retry-After': str(_session().retry_after_seconds())})
+        except SessionVaultError as exc:
+            raise HTTPException(status_code=401, detail=str(exc))
 
     @router.post('/vault/lock')
     async def vault_lock() -> Dict[str, Any]:
@@ -520,7 +524,7 @@ def _safe_vault_status() -> Dict[str, Any]:
     if VaultSession is None:
         return {'vault_unlocked': False, 'internal_ai_enabled': read_internal_ai_enabled()}
     try:
-        status = VaultSession.status()
+        status = VaultSession.get_instance().status()
         return {k: status.get(k) for k in ('vault_unlocked', 'vault_exists', 'configured',
                                           'key_names_masked', 'internal_ai_enabled')}
     except VaultUnavailable:
@@ -552,19 +556,34 @@ def register_prompt_routes(router, store: FactoryDBStore) -> None:
         scope = str(payload.get('scope') or 'full_book')
         if scope not in SCOPES:
             raise HTTPException(status_code=400, detail='scope must be step1, blueprint or full_book')
+
+        provider = str(payload.get('provider') or 'cloud')
+        allowed_providers = ('cloud', 'openrouter', 'freellmapi', 'local')
+        if provider not in allowed_providers:
+            raise HTTPException(status_code=400, detail=f'provider must be one of {allowed_providers}')
+
         if not read_internal_ai_enabled():
             raise HTTPException(status_code=423,
                                 detail='Internal AI is off. Enable it in the AI and Vault settings.')
-        if VaultSession is not None and not VaultSession.is_unlocked() and not local_worker_available():
-            raise HTTPException(status_code=423,
-                                detail='Cloud keys are locked. Unlock the vault or start a Local Worker.')
+
+        # If provider is not local, we must have cloud keys (vault unlocked) or a Local Worker
+        if provider != 'local':
+            session = VaultSession.get_instance() if VaultSession is not None else None
+            unlocked = session.is_unlocked() if session is not None else False
+            if not unlocked and not local_worker_available():
+                raise HTTPException(
+                    status_code=403,
+                    detail='VAULT_LOCKED: Cloud keys are locked. Unlock the vault or start a Local Worker.'
+                )
+
         pending = _owner_gate_pending(clean_slug)
         job = store.create_job(clean_slug, 'crewai_run', step=str(payload.get('step') or ''),
-                               message='CrewAI run (' + scope + ')')
+                               message='CrewAI run (' + scope + ') via ' + provider)
         job_id = job['job_id']
         worker = threading.Thread(target=_run_crew_job, args=(store, job_id, clean_slug, scope),
                                   name='crewai-' + job_id, daemon=True)
         worker.start()
         return {'ok': True, 'job_id': job_id, 'status': 'accepted', 'scope': scope,
+                'provider': provider,
                 'pending_owner_gates': pending,
                 'stream': '/api/v2/jobs/' + job_id + '/stream'}

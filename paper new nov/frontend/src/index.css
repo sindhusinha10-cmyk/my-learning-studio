@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Inter is loaded from the system stack in --sans; no external font import (CSP + offline safe). */
 
 @tailwind base;
 @tailwind components;
@@ -15,10 +15,13 @@
   --accent: #A4563C;
   --accent-2: #C2654A;
   --success: #3D6B5E;
-  --warn: #A8741F;
+  --warn: #8C5A10;
   --danger: #B84A4A;
   --primary: #3D6B5E;
   --on-primary: #FDFBF7;
+  --on-success: #FDFBF7;
+  --on-warn: #FDFBF7;
+  --on-danger: #FDFBF7;
   --secondary: #C2654A;
   --on-secondary: #FDFBF7;
   --card: #FCFBF8;
@@ -44,6 +47,9 @@
   --danger: #D97B6C;
   --primary: #7FA695;
   --on-primary: #14120F;
+  --on-success: #14120F;
+  --on-warn: #14120F;
+  --on-danger: #14120F;
   --secondary: #D47A5E;
   --on-secondary: #14120F;
   --card: #1E1D1A;
@@ -92,6 +98,15 @@ a:focus-visible,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .bottom-sheet {
+    animation: none !important;
+  }
+}
+
+/* Sheet animation for bottom sheets */
+@keyframes sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 
 /* Density scale for dashboard (7/10) -- compact but readable */
@@ -952,10 +967,10 @@ a:focus-visible,
   background: var(--accent-2, #3E7D74);
   animation: spine-breathe 1.8s ease-in-out infinite;
 }
-.book-health-badge[data-health='error'] { background: var(--danger); color: #fff; }
-.book-health-badge[data-health='owner'] { background: var(--warn); color: #fff; }
-.book-health-badge[data-health='running'] { background: var(--accent-2, #3E7D74); color: #fff; }
-.book-health-badge[data-health='healthy'] { background: var(--success); color: #fff; }
+.book-health-badge[data-health='error'] { background: var(--danger); color: var(--on-danger); }
+.book-health-badge[data-health='owner'] { background: var(--warn); color: var(--on-warn); }
+.book-health-badge[data-health='running'] { background: var(--accent); color: var(--on-secondary); }
+.book-health-badge[data-health='healthy'] { background: var(--success); color: var(--on-success); }
 
 @keyframes spine-breathe {
   0%, 100% { opacity: 1; }
@@ -965,4 +980,111 @@ a:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .book-spine-card[data-health='running'] .book-spine__fill { animation: none; }
   .nav-rail__panel, .nav-rail__label, .book-spine__fill { transition: none; }
+}
+
+/* ------------------------------------------------------------------
+ * Spec 16: Mobile layout (US-18/US-19), WCAG AA contrast, overflow.
+ * ------------------------------------------------------------------ */
+
+/* Overflow protection (all widths) */
+.card,
+.card-grid > *,
+.flex > * {
+  min-width: 0;
+}
+
+/* Long slugs / paths wrapping */
+.breadcrumb,
+.path,
+.slug,
+pre,
+code,
+.kpi-card__value,
+.nav-rail__label {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Offline banner */
+.offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 0.4rem 0.75rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--warn);
+  color: var(--on-warn);
+}
+
+/* Mobile layout: max-width 767px */
+@media (max-width: 767px) {
+  /* Hide nav rail on mobile */
+  .nav-rail {
+    display: none;
+  }
+
+  /* Mobile tab bar */
+  .mobile-tab-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    height: 56px;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 30;
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Ensure 44x44px hit area for tab bar items */
+  .mobile-tab-bar > * {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Bottom sheet */
+  .bottom-sheet {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px 16px 0 0;
+    background: var(--surface);
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    animation: sheet-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Card grid collapses to single column on mobile */
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* KPI strip collapses to single column on mobile */
+  .kpi-strip {
+    grid-template-columns: 1fr;
+  }
+
+  /* Editorial multi-column grid collapses to single column */
+  .editorial-grid,
+  .multi-column-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion: disable sheet animation */
+@media (prefers-reduced-motion: reduce) {
+  .bottom-sheet {
+    animation: none !important;
+  }
 }

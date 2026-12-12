@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { useOnline } from './useOnline.js';
 
 const STATUS_STYLES = {
   pass: 'btn-success',
@@ -22,6 +23,7 @@ export default function StepReportBar({
   reducedMotion = false,
 }) {
   const [expandedKey, setExpandedKey] = useState(null);
+  const online = useOnline();
 
   const pillars = useMemo(() => (report ? [
     { key: 'implementation', title: 'Implementation', data: report.implementation },
@@ -66,19 +68,23 @@ export default function StepReportBar({
           {pillars.map((pillar, idx) => {
             const st = pillar.data?.status || 'idle';
             const isGatePending = pillar.key === 'ownerGate' && st === 'pending';
+            const blockedOffline = isGatePending && !online;
             return (
               <button
                 key={pillar.key}
                 type="button"
+                disabled={blockedOffline}
+                title={blockedOffline ? 'Offline: reconnect to accept the Owner gate' : undefined}
                 onClick={() => {
+                  if (blockedOffline) return;
                   if (isGatePending && onOwnerGateClick) {
                     onOwnerGateClick(report);
                   } else {
                     setExpandedKey(expandedKey === pillar.key ? null : pillar.key);
                   }
                 }}
-                className={`btn ${STATUS_STYLES[st] || STATUS_STYLES.idle} stagger-in focus-ring`}
-                style={{ animationDelay: `${150 + idx * 60}ms` }}
+                className={`btn ${STATUS_STYLES[st] || STATUS_STYLES.idle} stagger-in focus-ring max-md:min-h-[44px]`}
+                style={{ animationDelay: `${150 + idx * 60}ms`, opacity: blockedOffline ? 0.5 : 1 }}
               >
                 <span
                   className={`h-2 w-2 rounded-full ${DOT_STYLES[st] || DOT_STYLES.idle} transition-all duration-300 flex-shrink-0`}

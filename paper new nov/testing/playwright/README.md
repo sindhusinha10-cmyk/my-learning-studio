@@ -11,14 +11,21 @@ Nothing under `server.py`, `db/`, or `frontend/src/studio_v2/` is modified.
 - `pytest.ini`  -  pytest configuration and markers
 - `playwright.config.py`  -  shared Playwright config (URL, workspaces, browser)
 - `conftest.py`  -  best-effort Step 0 server lifecycle for live tests
-- `__init__.py`  -  package marker
 - `test_api_ui_route_parity.py`  -  100% API-UI route parity inspection
 - `test_live_409_lock_collision.py`  -  live concurrent 409 lock collision
 - `test_live_423_human_locked.py`  -  live human_locked 423 negative test
 - `test_studio_v2_workspaces_smoke.py`  -  Playwright smoke test across 6 workspaces
+- `test_studio_v2_e2e.py`  -  Spec 16 US-26 E2E: desktop 1440x900 + mobile 390x844 / 412x915, both themes
+- `make_allure_summary.py`  -  merges Allure result files into `testing/allure_summary.json`
 - `route_parity_report.json`  -  generated parity report
 - `human_locked_gap_report.json`  -  generated human_lock gap report
 - `README.md`  -  this file
+
+Note: this directory has no `__init__.py` on purpose. With one, pytest
+imports `conftest.py` as `playwright.conftest`, which shadows the installed
+Playwright package (`ModuleNotFoundError: No module named 'playwright.conftest'`).
+Without it, pytest uses rootdir-relative module names and the real
+`playwright` package stays importable.
 
 ## Test design
 

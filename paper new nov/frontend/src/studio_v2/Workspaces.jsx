@@ -7,6 +7,9 @@ import {
   computeBookProgress,
 } from './library.js';
 import { ErrorBanner, LoadingRow, EmptyState } from './LiveState.jsx';
+import ConfirmGateSheet from './ConfirmGateSheet.jsx';
+import SuggestionCards from './SuggestionCards.jsx';
+import { useOnline } from './useOnline.js';
 
 /* ============================================================================
  * Shared hooks
@@ -35,6 +38,19 @@ function useStaggeredItems(count, enabled = true) {
       className: 'stagger-item',
     }));
   }, [count, enabled]);
+}
+
+// Matches the media query index.css uses for the mobile layout (max-width 767px).
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    setIsMobile(mq.matches);
+    const handler = (e) => setIsMobile(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+  return isMobile;
 }
 
 function stepDotClass(status) {
@@ -361,6 +377,7 @@ export function WorkspaceHome({
  * 2. WorkspaceSources (Step 0)
  * ============================================================================ */
 export function WorkspaceSources({ subject = null, apiBase = '' }) {
+  const online = useOnline();
   const linked = useLiveJson(
     apiBase,
     subject ? `/api/step0/linked-materials?subject=${encodeURIComponent(subject)}` : null
@@ -438,13 +455,16 @@ export function WorkspaceSources({ subject = null, apiBase = '' }) {
             Drop PDF, Markdown, DOCX, or JSON reference packs for Local Worker OCR and checksum
             verification. Ingest is written to the backend for {subject || 'no subject selected'}.
           </p>
-          <label className={`mt-3 cursor-pointer btn btn-primary ${uploadState.busy ? 'opacity-50' : ''}`}>
+          <label
+            className={`mt-3 cursor-pointer btn btn-primary ${uploadState.busy || !online ? 'opacity-50' : ''}`}
+            title={!online ? 'Offline: reconnect to ingest sources' : undefined}
+          >
             {uploadState.busy ? 'Ingesting...' : 'Browse Local Files'}
             <input
               type="file"
               multiple
               className="hidden"
-              disabled={uploadState.busy || !subject}
+              disabled={uploadState.busy || !subject || !online}
               onChange={(e) => ingestFiles(e.target.files)}
             />
           </label>
@@ -463,7 +483,13 @@ export function WorkspaceSources({ subject = null, apiBase = '' }) {
             <h3 className="text-sm font-bold text-[var(--text)]">
               Linked Corpus ({books.length} books, {mdReady} with MD text)
             </h3>
-            <button type="button" onClick={rescan} disabled={uploadState.busy} className="btn text-xs">
+            <button
+              type="button"
+              onClick={rescan}
+              disabled={uploadState.busy || !online}
+              title={!online ? 'Offline: reconnect to rescan the library' : undefined}
+              className="btn text-xs min-h-[44px] md:min-h-0"
+            >
               Rescan Library
             </button>
           </div>
@@ -538,6 +564,8 @@ export function WorkspaceSources({ subject = null, apiBase = '' }) {
  * 3. WorkspaceStoryToc (Step 1)
  * ============================================================================ */
 export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
+  const online = useOnline();
+  const isMobile = useIsMobile();
   const q = subject ? `?subject=${encodeURIComponent(subject)}` : '';
   const state = useLiveJson(apiBase, subject ? `/api/step1/state${q}` : null);
   const prepared = useLiveJson(apiBase, subject ? `/api/step1/prepared-toc${q}` : null);
@@ -545,6 +573,7 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
   const [signer, setSigner] = useState('');
   const [acknowledge, setAcknowledge] = useState(false);
   const [acceptState, setAcceptState] = useState({ busy: false, error: null, message: '' });
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const nodes = Array.isArray(state.data?.nodes) ? state.data.nodes : [];
   const topNodes = nodes.filter((n) => n.level === 1);
@@ -687,9 +716,14 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
             </label>
             <button
               type="button"
-              disabled={acceptState.busy || !signer.trim()}
-              onClick={acceptToc}
-              className="btn btn-success w-full text-xs"
+              disabled={acceptState.busy || !signer.trim() || !online}
+              title={!online ? 'Offline: reconnect to accept the TOC gate' : undefined}
+              onClick={() => {
+                // Mobile: 2-step confirmation before the real accept fires.
+                if (isMobile) setConfirmOpen(true);
+                else acceptToc();
+              }}
+              className="btn btn-success w-full text-xs min-h-[44px] md:min-h-0"
             >
               {acceptState.busy ? 'Accepting...' : 'Accept & Freeze TOC'}
             </button>
@@ -700,6 +734,21 @@ export function WorkspaceStoryToc({ subject = null, apiBase = '' }) {
           </div>
         </div>
       </aside>
+
+      {/* Mobile: 2-step confirmation before the Step 1 Owner accept fires. */}
+      <ConfirmGateSheet
+        isOpen={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        onConfirm={() => {
+          setConfirmOpen(false);
+          acceptToc();
+        }}
+        gateName="Step 1 TOC freeze"
+        bookTitle={subject || ''}
+        tocSha256={prepared.data?.prepared_toc_sha256 || ''}
+        detail="Freezing locks chapter IDs and dispatches Step 2 claim extraction."
+        holdDisabledReason={!online ? 'Offline: reconnect before accepting an Owner gate.' : ''}
+      />
     </div>
   );
 }
@@ -816,6 +865,8 @@ export function WorkspaceEditorialVisual({
   const [filterText, setFilterText] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [viewFile, setViewFile] = useState('twin');
+  const isMobile = useIsMobile();
+  const [mobilePane, setMobilePane] = useState('reader'); // chapters | reader | suggestions
 
   const chapters = Array.isArray(state.data?.chapters) ? state.data.chapters : [];
   const filteredChapters = useMemo(
@@ -844,8 +895,7 @@ export function WorkspaceEditorialVisual({
       : null
   );
 
-  return (
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+  const chaptersPane = (
       <aside className="card panel-animate xl:col-span-3">
         <div className="mb-2 flex items-center justify-between">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
@@ -911,7 +961,9 @@ export function WorkspaceEditorialVisual({
           })}
         </ul>
       </aside>
+  );
 
+  const readerPane = (
       <main className="space-y-3 card panel-animate xl:col-span-9">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
           <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-0.5 text-xs font-semibold">
@@ -974,6 +1026,55 @@ export function WorkspaceEditorialVisual({
           <EmptyState title="No chapter selected" detail="Pick a chapter from the rail." />
         )}
       </main>
+  );
+
+  // Mobile: one column at a time behind a segmented switcher; desktop keeps
+  // the two-column rail + reader layout untouched.
+  if (isMobile) {
+    const PANES = [
+      { id: 'chapters', label: 'Chapters' },
+      { id: 'reader', label: 'Read & Edit' },
+      { id: 'suggestions', label: 'Suggestions' },
+    ];
+    return (
+      <div className="space-y-3">
+        <div
+          role="tablist"
+          aria-label="Editorial workspace sections"
+          className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--border)] bg-[var(--muted-bg)] p-1"
+        >
+          {PANES.map((pane) => (
+            <button
+              key={pane.id}
+              type="button"
+              role="tab"
+              aria-selected={mobilePane === pane.id}
+              onClick={() => setMobilePane(pane.id)}
+              className={`min-h-[44px] rounded-lg px-1 text-xs font-semibold transition-colors duration-200 ${
+                mobilePane === pane.id
+                  ? 'bg-[var(--primary)] text-[var(--on-primary)]'
+                  : 'text-[var(--muted-foreground)]'
+              }`}
+            >
+              {pane.label}
+            </button>
+          ))}
+        </div>
+        {mobilePane === 'chapters' && chaptersPane}
+        {mobilePane === 'reader' && readerPane}
+        {mobilePane === 'suggestions' && (
+          <div className="card panel-animate">
+            <SuggestionCards subject={subject} apiBase={apiBase} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+      {chaptersPane}
+      {readerPane}
     </div>
   );
 }
@@ -982,6 +1083,7 @@ export function WorkspaceEditorialVisual({
  * 6. WorkspaceRelease (Step 5)
  * ============================================================================ */
 export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
+  const online = useOnline();
   const subject = bookSlug;
   const q = subject ? `?subject=${encodeURIComponent(subject)}` : '';
   const state = useLiveJson(apiBase, subject ? `/api/step5/state${q}` : null);
@@ -1092,7 +1194,8 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
             <button
               type="button"
               onClick={exportStorySeed}
-              disabled={seedExport.busy}
+              disabled={seedExport.busy || !online}
+              title={!online ? 'Offline: reconnect to export' : undefined}
               className="btn"
               style={{ backgroundColor: 'var(--secondary)', borderColor: 'var(--secondary)' }}
             >
@@ -1203,9 +1306,9 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
                   {ch.status !== 'SIGNED' && ch.chapter_sha256 && (
                     <button
                       type="button"
-                      disabled={!signerName.trim() || signState.busy}
+                      disabled={!signerName.trim() || signState.busy || !online}
                       onClick={() => signChapter(ch)}
-                      className="btn btn-success text-[11px]"
+                      className="btn btn-success text-[11px] min-h-[44px] md:min-h-0"
                     >
                       Sign
                     </button>
@@ -1238,9 +1341,10 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
               </label>
               <button
                 type="button"
-                disabled={!checksConfirmed || !signerName.trim() || signState.busy}
+                disabled={!checksConfirmed || !signerName.trim() || signState.busy || !online}
+                title={!online ? 'Offline: reconnect to sign off' : undefined}
                 onClick={signRelease}
-                className="btn btn-success w-full text-xs"
+                className="btn btn-success w-full text-xs min-h-[44px] md:min-h-0"
               >
                 {signState.busy ? 'Signing...' : 'Sign & Lock Release'}
               </button>
@@ -1288,7 +1392,7 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
                 placeholder="Reason for the patch"
                 className="field text-xs"
               />
-              <button type="submit" disabled={errata.busy} className="btn w-full text-xs">
+              <button type="submit" disabled={errata.busy || !online} title={!online ? 'Offline: reconnect to apply the patch' : undefined} className="btn w-full text-xs min-h-[44px] md:min-h-0">
                 {errata.busy ? 'Applying...' : 'Apply Errata Patch'}
               </button>
               {errata.error && <ErrorBanner message={errata.error} />}

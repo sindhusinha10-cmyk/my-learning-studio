@@ -6614,7 +6614,11 @@ if __name__ == '__main__':
     parser.add_argument('--source-root', action='append', default=[])
     parser.add_argument('--storage', default=str(PROJECT / 'runtime' / 'step0'))
     parser.add_argument('--book-workers', type=int, choices=[1, 2, 3, 4], default=None)
+    parser.add_argument('--host', default='127.0.0.1', help='Bind address. Anything other than loopback requires STEP0_PASSWORD.')
     args = parser.parse_args()
+    _loopback = {'127.0.0.1', 'localhost', '::1'}
+    if args.host not in _loopback and not os.environ.get('STEP0_PASSWORD'):
+        raise SystemExit('Refusing to bind ' + args.host + ' without STEP0_PASSWORD. Set the Session PIN (HTTP Basic, user owner) first; see docs/MOBILE_ACCESS.md.')
     roots = [Path(s) for s in args.source_root]
     if not roots:
         roots = [PROJECT / 'sources' / 'pdfs']
@@ -6635,9 +6639,11 @@ if __name__ == '__main__':
     from db_store import FactoryDBStore
     FactoryDBStore(repo_root=REPO)
     Thread(target=store.warm_text_probe, daemon=True).start()
-    print('Step 0 on 127.0.0.1:' + str(args.port) + '. Local deterministic extraction; no AI. Private preview only.', flush=True)
+    print('Step 0 on ' + args.host + ':' + str(args.port) + '. Local deterministic extraction; no AI. Private preview only.', flush=True)
+    if args.host not in _loopback:
+        print('LAN exposure: password gate is ON. Use HTTPS (Tailscale/Cloudflare) for the PWA; see docs/MOBILE_ACCESS.md.', flush=True)
     try:
-        server = ThreadingHTTPServer(('127.0.0.1', args.port), build_handler(store))
+        server = ThreadingHTTPServer((args.host, args.port), build_handler(store))
     except OSError:
         # Do not leave a lock behind when the port is unavailable.
         lock_path.unlink(missing_ok=True)

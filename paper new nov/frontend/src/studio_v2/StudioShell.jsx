@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useState, useCallback } from 'react';
+import React, { Suspense, useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import LiveAgentDock from './LiveAgentDock.jsx';
 import SubstepPipelineTrack from './SubstepPipelineTrack.jsx';
 import StepReportBar from './StepReportBar.jsx';
@@ -12,9 +12,14 @@ import {
   substepsFromGates,
   deriveReportFromGates,
   stopIdForStep,
+  postJson,
 } from './library.js';
 import { Home, ChevronRight, Book, Search, Sun, Bell, Lock, Unlock } from 'lucide-react';
 import NavRail from './NavRail.jsx';
+import MobileTabBar from './MobileTabBar.jsx';
+import BottomSheet from './BottomSheet.jsx';
+import ConfirmGateSheet from './ConfirmGateSheet.jsx';
+import { useOnline } from './useOnline.js';
 
 const LazyWorkspaceHome = React.lazy(() =>
   import('./Workspaces.jsx').then((m) => ({ default: m.WorkspaceHome }))
@@ -86,6 +91,15 @@ export default function StudioShell({
   const [vaultStatus, setVaultStatus] = useState(null);
   const [notifications, setNotifications] = useState([]);
   const [bellOpen, setBellOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [notificationsSheetOpen, setNotificationsSheetOpen] = useState(false);
+  const [vaultSheetOpen, setVaultSheetOpen] = useState(false);
+  const [vaultPassword, setVaultPassword] = useState('');
+  const [vaultUnlocking, setVaultUnlocking] = useState(false);
+  const [vaultUnlockError, setVaultUnlockError] = useState(null);
+  const [gateConfirm, setGateConfirm] = useState(null); // { gateName, bookTitle, tocSha256, detail, action }
+  const online = useOnline();
+  const stepperRefs = useRef({});
 
   const loadBooks = useCallback(async () => {
     setBooksLoading(true);
@@ -130,7 +144,20 @@ export default function StudioShell({
     let cancelled = false;
     fetch(`${apiBase}/api/v2/vault/status`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((data) => { if (!cancelled) setVaultStatus(data); })
+      // Keep only the masked status fields: the vault payload may carry more,
+      // and raw keys must never reach component state.
+      .then((data) => {
+        if (!cancelled) {
+          setVaultStatus(
+            data
+              ? {
+                  vault_unlocked: data.vault_unlocked === true,
+                  internal_ai_enabled: data.internal_ai_enabled === true,
+                }
+              : null
+          );
+        }
+      })
       .catch(() => { if (!cancelled) setVaultStatus(null); });
     loadNotifications();
     return () => { cancelled = true; };
@@ -156,6 +183,7 @@ export default function StudioShell({
         setShellView('library');
       }
       setBellOpen(false);
+      setNotificationsSheetOpen(false);
       fetch(`${apiBase}/api/v2/notifications/${encodeURIComponent(note.id)}/read`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -165,6 +193,44 @@ export default function StudioShell({
         .catch(() => {});
     },
     [apiBase, loadNotifications]
+  );
+
+  // Mobile vault unlock: the password lives only in this component's state,
+  // is cleared the moment it is sent, and only masked status is shown after.
+  const closeVaultSheet = useCallback(() => {
+    setVaultSheetOpen(false);
+    setVaultPassword('');
+    setVaultUnlockError(null);
+  }, []);
+
+  const unlockVault = useCallback(
+    async (e) => {
+      if (e) e.preventDefault();
+      const password = vaultPassword;
+      if (!password) return;
+      setVaultPassword('');
+      setVaultUnlocking(true);
+      setVaultUnlockError(null);
+      try {
+        await postJson(apiBase, '/api/v2/vault/unlock', { password });
+        const res = await fetch(`${apiBase}/api/v2/vault/status`);
+        const data = res.ok ? await res.json() : null;
+        setVaultStatus(
+          data
+            ? {
+                vault_unlocked: data.vault_unlocked === true,
+                internal_ai_enabled: data.internal_ai_enabled === true,
+              }
+            : null
+        );
+        setVaultSheetOpen(false);
+      } catch (err) {
+        setVaultUnlockError((err && err.message) || 'Vault unlock failed');
+      } finally {
+        setVaultUnlocking(false);
+      }
+    },
+    [apiBase, vaultPassword]
   );
 
   // The route owns the stop and the book: navigating to a new hash must move
@@ -234,6 +300,23 @@ export default function StudioShell({
     mediaQuery.addEventListener('change', handler);
     return () => mediaQuery.removeEventListener('change', handler);
   }, []);
+
+  // Mobile detection
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px)');
+    setIsMobile(mediaQuery.matches);
+    const handler = (e) => setIsMobile(e.matches);
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, []);
+
+  // Keep the active stepper stop centered in the horizontally scrollable row.
+  useEffect(() => {
+    const el = stepperRefs.current[activeStop];
+    if (el && typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+  }, [activeStop, reducedMotion]);
 
   // Ctrl+K Quick-Jump only: no label-only triage shortcuts.
   useEffect(() => {
@@ -344,6 +427,33 @@ export default function StudioShell({
 
   const currentStop = pipelineSteps.find((s) => s.id === activeStop);
 
+  // One notification list markup shared by the desktop dropdown and the
+  // mobile bottom sheet, so both read the same state and handlers.
+  const notificationList =
+    notifications.length === 0 ? (
+      <p className="px-2 py-1.5 text-[11px] text-[var(--muted-foreground)]">No notifications.</p>
+    ) : (
+      <ul className="max-h-72 space-y-1 overflow-y-auto">
+        {notifications.map((note) => (
+          <li key={note.id}>
+            <button
+              type="button"
+              onClick={() => openNotification(note)}
+              className="w-full min-h-[44px] rounded-lg px-2 py-1.5 text-left hover:bg-[var(--muted-bg)] md:min-h-0"
+            >
+              <span className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-[var(--text)]">{note.title}</span>
+                {!note.is_read && <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--danger)]" />}
+              </span>
+              {note.detail && (
+                <span className="block truncate text-[10px] text-[var(--muted-foreground)]">{note.detail}</span>
+              )}
+            </button>
+          </li>
+        ))}
+      </ul>
+    );
+
   return (
     <div style={shellStyle} className="flex">
       <NavRail
@@ -375,6 +485,11 @@ export default function StudioShell({
         onAddSource={() => setQuickJumpOpen(true)}
       />
       <div className="min-w-0 flex-1">
+      {!online && (
+        <div className="offline-banner" role="status">
+          Offline: Owner gate accepts, AI runs and uploads are disabled until the connection returns.
+        </div>
+      )}
       {/* Persistent Top Shell */}
       <header
         style={headerStyle}
@@ -421,7 +536,10 @@ export default function StudioShell({
 
           {/* Pipeline Stepper (Level 2 only) / Quick Actions (Level 1) */}
           {routeLevel === 2 ? (
-            <nav aria-label="Pipeline Stepper" className="flex flex-wrap items-center gap-1">
+            <nav
+              aria-label="Pipeline Stepper"
+              className="flex items-center gap-1 overflow-x-auto flex-nowrap pb-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-1"
+            >
               {pipelineSteps.map((stop, idx) => {
                 const isCurrent = activeStop === stop.id;
                 const prevStop = pipelineSteps[idx - 1];
@@ -430,10 +548,12 @@ export default function StudioShell({
                 return (
                   <React.Fragment key={stop.id}>
                     <button
+                      ref={(el) => { stepperRefs.current[stop.id] = el; }}
                       type="button"
                       onClick={() => setActiveStop(stop.id)}
                       disabled={isLocked}
-                      className={`stepper-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all duration-300 ease-out focus-ring relative overflow-hidden ${
+                      data-stepper-active={isCurrent}
+                      className={`stepper-btn inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all duration-300 ease-out focus-ring relative overflow-hidden whitespace-nowrap shrink-0 min-h-[44px] md:min-h-0 ${
                         isCurrent
                           ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--on-primary)] shadow-[0_0_0_2px_var(--primary)]'
                           : stop.status === 'complete'
@@ -449,6 +569,7 @@ export default function StudioShell({
                         opacity: isLocked ? 0.5 : 1,
                         pointerEvents: isLocked ? 'none' : 'auto',
                       }}
+                      title={isLocked ? 'Complete previous step to unlock' : ''}
                     >
                       {isCurrent && (
                         <span
@@ -552,8 +673,8 @@ export default function StudioShell({
           <div className="relative flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setShellView('settings')}
-              className="badge inline-flex items-center gap-1.5"
+              onClick={() => (isMobile ? setVaultSheetOpen(true) : setShellView('settings'))}
+              className="badge inline-flex items-center gap-1.5 max-md:min-h-[44px] max-md:px-3"
               title={
                 (vaultStatus && vaultStatus.vault_unlocked
                   ? 'Vault unlocked (RAM only). '
@@ -568,10 +689,10 @@ export default function StudioShell({
             </button>
             <button
               type="button"
-              onClick={() => setBellOpen((v) => !v)}
+              onClick={() => (isMobile ? setNotificationsSheetOpen((v) => !v) : setBellOpen((v) => !v))}
               aria-label={'Notifications, ' + unreadCount + ' unread'}
-              aria-expanded={bellOpen}
-              className="relative rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted-bg)] focus-ring"
+              aria-expanded={isMobile ? notificationsSheetOpen : bellOpen}
+              className="relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted-bg)] focus-ring md:min-h-0 md:min-w-0"
             >
               <Bell size={14} />
               {unreadCount > 0 && (
@@ -580,31 +701,9 @@ export default function StudioShell({
                 </span>
               )}
             </button>
-            {bellOpen && (
+            {bellOpen && !isMobile && (
               <div className="absolute right-0 top-full z-40 mt-1 w-[22rem] max-w-[90vw] rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-xl panel-animate">
-                {notifications.length === 0 ? (
-                  <p className="px-2 py-1.5 text-[11px] text-[var(--muted-foreground)]">No notifications.</p>
-                ) : (
-                  <ul className="max-h-72 space-y-1 overflow-y-auto">
-                    {notifications.map((note) => (
-                      <li key={note.id}>
-                        <button
-                          type="button"
-                          onClick={() => openNotification(note)}
-                          className="w-full rounded-lg px-2 py-1.5 text-left hover:bg-[var(--muted-bg)]"
-                        >
-                          <span className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-semibold text-[var(--text)]">{note.title}</span>
-                            {!note.is_read && <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--danger)]" />}
-                          </span>
-                          {note.detail && (
-                            <span className="block truncate text-[10px] text-[var(--muted-foreground)]">{note.detail}</span>
-                          )}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {notificationList}
               </div>
             )}
           </div>
@@ -612,7 +711,7 @@ export default function StudioShell({
       </header>
 
       {/* Main Content Area */}
-      <div className="mx-auto max-w-[1600px] space-y-4 px-4 pt-4">
+      <div className="mx-auto max-w-[1600px] space-y-4 px-4 pt-4 pb-24 md:pb-4">
         {routeLevel === 2 && (
           <>
             <SubstepPipelineTrack
@@ -624,7 +723,20 @@ export default function StudioShell({
 
             <StepReportBar
               report={report}
-              onOwnerGateClick={() => setActiveStop('5')}
+              onOwnerGateClick={() => {
+                if (isMobile) {
+                  // Mobile: confirm what is being accepted before the gate path opens.
+                  setGateConfirm({
+                    gateName: 'Owner Gate sign-off',
+                    bookTitle: activeBook?.title || activeBookSlug || '',
+                    tocSha256: '',
+                    detail: report?.ownerGate?.detail || '',
+                    action: () => setActiveStop('5'),
+                  });
+                } else {
+                  setActiveStop('5');
+                }
+              }}
             />
 
             <SuggestionCards subject={activeBookSlug} apiBase={apiBase} />
@@ -673,18 +785,141 @@ export default function StudioShell({
           )}
         </Suspense>
 
-        {promptOpen && (
+        {promptOpen && !isMobile && (
           <Suspense fallback={null}>
-            <LazyPromptRunnerModal
-              apiBase={apiBase}
-              bookSlug={activeBookSlug}
-              bookTitle={activeBook ? activeBook.title : ''}
-              onClose={() => setPromptOpen(false)}
-              onJobStarted={() => setPromptOpen(false)}
-            />
+            {/* PromptRunnerModal is owned elsewhere: block its mutating Run
+                button offline from the outside instead of editing it. */}
+            <div
+              title={!online ? 'Offline: reconnect to run CrewAI' : undefined}
+              onClickCapture={(e) => {
+                if (!online && e.target.closest && e.target.closest('.btn-primary')) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }
+              }}
+              className={!online ? '[&_.btn-primary]:pointer-events-none [&_.btn-primary]:opacity-50' : undefined}
+            >
+              <LazyPromptRunnerModal
+                apiBase={apiBase}
+                bookSlug={activeBookSlug}
+                bookTitle={activeBook ? activeBook.title : ''}
+                onClose={() => setPromptOpen(false)}
+                onJobStarted={() => setPromptOpen(false)}
+              />
+            </div>
           </Suspense>
         )}
       </div>
+
+      {/* Mobile: the prompt runner renders inside the bottom sheet; the wrapper
+          neutralizes its own fixed overlay so the sheet stays the only surface. */}
+      {promptOpen && isMobile && (
+        <BottomSheet
+          isOpen
+          onClose={() => setPromptOpen(false)}
+          title="AI Prompt & CrewAI"
+        >
+          <Suspense fallback={null}>
+            <div
+              title={!online ? 'Offline: reconnect to run CrewAI' : undefined}
+              onClickCapture={(e) => {
+                if (!online && e.target.closest && e.target.closest('.btn-primary')) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }
+              }}
+              className={`[&>div]:static [&>div]:bg-transparent [&>div]:p-0 [&>div]:pt-0 [&>div]:backdrop-blur-none ${
+                !online ? '[&_.btn-primary]:pointer-events-none [&_.btn-primary]:opacity-50' : ''
+              }`}
+            >
+              <LazyPromptRunnerModal
+                apiBase={apiBase}
+                bookSlug={activeBookSlug}
+                bookTitle={activeBook ? activeBook.title : ''}
+                onClose={() => setPromptOpen(false)}
+                onJobStarted={() => setPromptOpen(false)}
+              />
+            </div>
+          </Suspense>
+        </BottomSheet>
+      )}
+
+      {/* Mobile notifications sheet: same list and handlers as the desktop dropdown. */}
+      <BottomSheet
+        isOpen={isMobile && notificationsSheetOpen}
+        onClose={() => setNotificationsSheetOpen(false)}
+        title={`Notifications (${unreadCount} unread)`}
+      >
+        {notificationList}
+      </BottomSheet>
+
+      {/* Mobile vault unlock: masked status only; the password is cleared on send. */}
+      <BottomSheet
+        isOpen={isMobile && vaultSheetOpen}
+        onClose={closeVaultSheet}
+        title="Vault unlock"
+      >
+        <form onSubmit={unlockVault} className="space-y-3">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]">
+            {vaultStatus && vaultStatus.vault_unlocked ? <Unlock size={13} /> : <Lock size={13} />}
+            <span>
+              Vault {vaultStatus && vaultStatus.vault_unlocked ? 'unlocked (RAM only)' : 'locked'} | Internal AI{' '}
+              {vaultStatus && vaultStatus.internal_ai_enabled ? 'on' : 'off'}
+            </span>
+          </p>
+          <input
+            type="password"
+            value={vaultPassword}
+            onChange={(e) => setVaultPassword(e.target.value)}
+            placeholder="Vault password"
+            autoComplete="current-password"
+            className="field min-h-[44px] text-sm"
+            aria-label="Vault password"
+          />
+          <button
+            type="submit"
+            disabled={!vaultPassword || vaultUnlocking || !online}
+            title={!online ? 'Offline: reconnect to unlock the vault' : undefined}
+            className="btn btn-primary min-h-[44px] w-full text-sm"
+          >
+            {vaultUnlocking ? 'Unlocking...' : 'Unlock vault'}
+          </button>
+          {vaultUnlockError && <ErrorBanner message={vaultUnlockError} />}
+          <p className="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+            The password is cleared from this screen the moment it is sent and is never stored.
+            Only the masked vault status is shown here.
+          </p>
+        </form>
+      </BottomSheet>
+
+      {/* 2-step confirmation before a manual Owner gate accept (mobile only). */}
+      <ConfirmGateSheet
+        isOpen={Boolean(gateConfirm)}
+        onClose={() => setGateConfirm(null)}
+        onConfirm={() => {
+          const action = gateConfirm?.action;
+          setGateConfirm(null);
+          if (action) action();
+        }}
+        gateName={gateConfirm?.gateName || ''}
+        bookTitle={gateConfirm?.bookTitle || ''}
+        tocSha256={gateConfirm?.tocSha256 || ''}
+        detail={gateConfirm?.detail || ''}
+        holdDisabledReason={!online ? 'Offline: reconnect before accepting an Owner gate.' : ''}
+      />
+
+      <MobileTabBar
+        shellView={
+          isMobile && notificationsSheetOpen ? 'alerts' : promptOpen ? 'prompt' : shellView
+        }
+        onSelect={(id) => {
+          setShellView(id);
+          setNotificationsSheetOpen(false);
+          setPromptOpen(false);
+        }}
+        onPrompt={() => setPromptOpen(true)}
+        onAlerts={() => (isMobile ? setNotificationsSheetOpen((v) => !v) : setBellOpen((v) => !v))}
+      />
 
       {/* Collapsible SSE Live Agent Dock (Level 2 only) */}
       {routeLevel === 2 && (

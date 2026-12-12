@@ -53,7 +53,7 @@ export default function NavRail({
                 onClick={() => onSelect && onSelect(item.id)}
                 aria-current={isActive ? 'page' : undefined}
                 title={item.label}
-                className={`nav-rail__item ${isActive ? 'nav-rail__item--active' : ''}`}
+                className={`nav-rail__item max-md:min-h-[44px] ${isActive ? 'nav-rail__item--active' : ''}`}
               >
                 <Icon size={18} aria-hidden="true" />
                 <span className="nav-rail__label">{item.label}</span>

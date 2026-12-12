@@ -365,7 +365,8 @@ export default function Step4View() {
 
   useEffect(() => { loadState(); }, []);
 
-  const hasDashViolation = bookTitle.includes('\u2014') || bookTitle.includes('\u2013');
+  // Code-point check so the bundle never carries literal en/em dash characters.
+  const hasDashViolation = [...bookTitle].some((ch) => ch.codePointAt(0) === 0x2013 || ch.codePointAt(0) === 0x2014);
 
   const handleAssemble = async () => {
     if (hasDashViolation) {
