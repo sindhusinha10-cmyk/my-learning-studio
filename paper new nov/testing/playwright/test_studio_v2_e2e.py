@@ -162,20 +162,20 @@ def test_library_cards_match_api_subjects(theme):
         assert "gate-a-409-subject" not in body_text, "gate-a-409-subject leaked into the shelf"
         assert "Gate A 409 subject" not in body_text, "Gate A 409 subject leaked into the shelf"
 
-        badges = page.locator("article.book-spine-card .book-health-badge")
+        badges = page.locator("article.shelf-card .book-health-badge")
         assert badges.count() == expected, "every card carries exactly one health badge"
         for i in range(badges.count()):
             text = badges.nth(i).inner_text().strip()
             assert text in HEALTH_BADGES, "unexpected health badge: " + repr(text)
 
         # Every card title comes from an API entry, never a mock name.
-        titles = page.locator("article.book-spine-card h3")
+        titles = page.locator("article.shelf-card h4")
         api_titles = {(s.get("label") or sid) for sid, s in by_id.items()}
         for i in range(cards.count()):
             title = titles.nth(i).inner_text().strip()
             assert title in api_titles, "card title not from API: " + repr(title)
-        # One progress fill per card.
-        percents = page.locator("article.book-spine-card .progress-bar__fill")
+        # One progress ring per card.
+        percents = page.locator("article.shelf-card .progress-ring")
         assert percents.count() == expected
     finally:
         _close(browser)
@@ -232,7 +232,7 @@ def test_mobile_layout_and_no_horizontal_scroll(viewport, theme):
 
         # Book workspace: open the first card, then visit every stop tab
         # (Home, 0, 1, 2, 2.5, 3-4, 5) and check overflow on each.
-        first = page.locator("article.book-spine-card").first
+        first = page.locator("article.shelf-card").first
         if first.count() > 0:
             first.click()
             page.wait_for_timeout(900)

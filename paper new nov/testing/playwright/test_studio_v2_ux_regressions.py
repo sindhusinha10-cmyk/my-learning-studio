@@ -92,9 +92,9 @@ def test_no_card_shows_failed_and_healthy(viewport, theme):
     """No shelf card renders a FAILED badge and a HEALTHY badge together."""
     browser, page, _ = _open_both(viewport=viewport, theme=theme)
     try:
-        page.wait_for_selector("article.book-spine-card", timeout=30000)
+        page.wait_for_selector("article.shelf-card", timeout=30000)
         page.wait_for_timeout(1200)
-        cards = page.locator("article.book-spine-card")
+        cards = page.locator("article.shelf-card")
         assert cards.count() > 0, "shelf rendered no cards"
         for i in range(cards.count()):
             text = cards.nth(i).inner_text().upper()
@@ -116,7 +116,7 @@ def test_gate_a_409_subject_absent_from_dom(viewport, theme):
     """The gate-a-409-subject test fixture never reaches the DOM."""
     browser, page, _ = _open_both(viewport=viewport, theme=theme)
     try:
-        page.wait_for_selector("article.book-spine-card", timeout=30000)
+        page.wait_for_selector("article.shelf-card", timeout=30000)
         page.wait_for_timeout(1500)
         assert page.evaluate("() => document.getElementById('gate-a-409-subject') === null"), (
             "an element with id gate-a-409-subject is present"
@@ -164,7 +164,8 @@ def test_locked_steps_render_lock_screen(viewport, theme):
                 % (stop.replace(".", "_").replace("-", "_"), viewport.get("id", "desktop-1440x900"), theme),
             )
 
-            lock_screen = page.get_by_text("Lock Screen", exact=False)
+            # StudioShell renders "Step Locked" / "Approve Step 1 TOC First".
+            lock_screen = page.get_by_text("Step Locked", exact=False)
             if lock_screen.count() == 0:
                 missing.append(stop)
 
