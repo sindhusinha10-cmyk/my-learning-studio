@@ -2241,6 +2241,77 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
           </div>
 
           <div className="card panel-animate">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-[var(--text)]">Gate C Media Provenance</h3>
+              {media.data?.audit && (
+                <span className={media.data.audit.verdict ? 'badge badge-warn' : 'badge'}>
+                  audit: {media.data.audit.verdict || 'no verdict'}
+                </span>
+              )}
+            </div>
+            {media.loading && <LoadingRow label="Loading media provenance..." />}
+            {media.error && <ErrorBanner message={media.error} onRetry={media.reload} />}
+            {!media.loading && !media.error && media.data && !media.data.manifest_present && (
+              <EmptyState
+                title="No media manifest"
+                detail={media.data.note || 'MEDIA-PROVENANCE-MANIFEST.json has not been generated yet.'}
+              />
+            )}
+            {mediaSummary && (
+              <div className="mb-2 flex flex-wrap gap-1.5 text-[11px]">
+                <span className="badge">{mediaSummary.total} files</span>
+                <span className="badge badge-ok">{mediaSummary.verified} verified</span>
+                <span className={mediaSummary.publishable_blockers > 0 ? 'badge badge-danger' : 'badge'}>
+                  {mediaSummary.publishable_blockers} publishable blockers
+                </span>
+                <span className={mediaSummary.svg_font_violations > 0 ? 'badge badge-warn' : 'badge'}>
+                  {mediaSummary.svg_font_violations} SVG font issues
+                </span>
+                <span className={mediaSummary.svg_xss_not_clean > 0 ? 'badge badge-danger' : 'badge'}>
+                  {mediaSummary.svg_xss_not_clean} SVG XSS unclean
+                </span>
+                <span className="badge">{mediaSummary.pending_owner_attestation} pending attestation</span>
+              </div>
+            )}
+            {mediaFiles.length > 0 && (
+              <div className="table-wrapper max-h-64 overflow-y-auto">
+                <table className="w-full text-left text-[11px]">
+                  <thead>
+                    <tr className="border-b border-[var(--border)] text-[10px] uppercase text-[var(--muted-foreground)]">
+                      <th className="py-1.5 pr-2">File</th>
+                      <th className="py-1.5 pr-2">Role</th>
+                      <th className="py-1.5 pr-2">Publishability</th>
+                      <th className="py-1.5">License</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border)]">
+                    {mediaFiles.map((f, idx) => (
+                      <tr key={`${f.relative_path || idx}`}>
+                        <td className="max-w-[16rem] truncate py-1.5 pr-2 text-[var(--text)]" title={f.relative_path || ''}>
+                          {f.relative_path || '(unnamed)'}
+                        </td>
+                        <td className="py-1.5 pr-2 text-[var(--muted-foreground)]">{f.media_role || '-'}</td>
+                        <td className="py-1.5 pr-2">
+                          <span
+                            className={
+                              /block|fail/i.test(String(f.publishability || ''))
+                                ? 'badge badge-danger'
+                                : 'badge badge-ok'
+                            }
+                          >
+                            {f.publishability || '-'}
+                          </span>
+                        </td>
+                        <td className="py-1.5 text-[var(--muted-foreground)]">{f.license_status || '-'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+
+          <div className="card panel-animate">
             <h3 className="mb-2 text-sm font-bold text-[var(--text)]">Chapter Sign-Off Manifest</h3>
             {signoff.loading && <LoadingRow label="Loading sign-off manifest..." />}
             {signoff.error && <ErrorBanner message={signoff.error} onRetry={signoff.reload} />}
@@ -2319,14 +2390,33 @@ export function WorkspaceRelease({ bookSlug = null, apiBase = '' }) {
           <form onSubmit={applyErrata} className="card panel-animate">
             <h3 className="mb-2 text-sm font-bold text-[var(--text)]">P15 Errata Patcher</h3>
             <div className="space-y-2">
-              <input
-                type="text"
-                required
-                value={errata.chapter_id}
-                onChange={(e) => setErrata((prev) => ({ ...prev, chapter_id: e.target.value }))}
-                placeholder="chapter_id"
-                className="field  text-xs"
-              />
+              {chapters.length > 0 ? (
+                <select
+                  required
+                  value={errata.chapter_id}
+                  onChange={(e) => setErrata((prev) => ({ ...prev, chapter_id: e.target.value }))}
+                  aria-label="Chapter to patch"
+                  className="field text-xs"
+                >
+                  <option value="">Select a chapter...</option>
+                  {chapters.map((ch) => (
+                    <option key={ch.chapter_id} value={ch.chapter_id}>
+                      {ch.chapter_id}
+                      {ch.name ? ` - ${ch.name}` : ''}
+                      {ch.human_locked ? ' (locked)' : ''}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  type="text"
+                  required
+                  value={errata.chapter_id}
+                  onChange={(e) => setErrata((prev) => ({ ...prev, chapter_id: e.target.value }))}
+                  placeholder="chapter_id"
+                  className="field  text-xs"
+                />
+              )}
               <input
                 type="text"
                 required
