@@ -1,26 +1,78 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useOnline } from './useOnline.js';
+import SubstepReportCard from './SubstepReportCard.jsx';
 
-const STATUS_STYLES = {
-  pass: 'btn-success',
+// Status-driven tone for pillars that carry no pass/fail counts
+// (Implementation, Owner Gate) and for summaries without a ratio.
+const STATUS_TONE = {
+  pass: 'success',
+  warn: 'warn',
+  fail: 'danger',
+  pending: 'accent',
+  idle: 'neutral',
+};
+
+const TONE_CLASS = {
+  success: 'btn-success',
   warn: 'btn-warn',
-  fail: 'btn-danger',
-  pending: 'btn-accent',
-  idle: 'btn',
+  danger: 'btn-danger',
+  accent: 'btn-accent',
+  neutral: 'btn',
 };
 
-const DOT_STYLES = {
-  pass: 'bg-[var(--success)]',
+const TONE_DOT = {
+  success: 'bg-[var(--success)]',
   warn: 'bg-[var(--accent)]',
-  fail: 'bg-[var(--danger)]',
-  pending: 'bg-[var(--accent)]',
-  idle: 'bg-[var(--muted-foreground)]',
+  danger: 'bg-[var(--danger)]',
+  accent: 'bg-[var(--accent)]',
+  neutral: 'bg-[var(--muted-foreground)]',
 };
+
+const BADGE_TONE = {
+  pass: 'pass',
+  fail: 'fail',
+  warn: 'paused',
+  pending: 'waiting',
+  idle: 'idle',
+};
+
+// Parse "12/14 passed, 2 failed" (or "14/14 passed") into counts. Returns
+// null when the summary has no ratio, e.g. "ok", "failed" or "No report".
+export function parseCounts(summary) {
+  if (!summary) return null;
+  const text = String(summary);
+  const ratio = text.match(/(\d+)\s*\/\s*(\d+)/);
+  if (!ratio) return null;
+  const passed = Number(ratio[1]);
+  const total = Number(ratio[2]);
+  const failedMatch = text.match(/(\d+)\s+failed/);
+  const failed = failedMatch ? Number(failedMatch[1]) : Math.max(total - passed, 0);
+  return { summary: text, passed, total, failed };
+}
+
+// Testing and Validation are colored from their pass counts, never from the
+// overall status alone: all passing is GREEN even when the pillar status is
+// amber-ish, mixed results are AMBER, and everything failing is CRIMSON.
+function toneFor(pillar) {
+  const status = pillar.data?.status || 'idle';
+  if (pillar.key === 'testing' || pillar.key === 'validation') {
+    if (status === 'fail') return 'danger';
+    const counts = parseCounts(pillar.data?.summary);
+    if (counts && counts.total > 0) {
+      if (counts.failed === 0) return 'success';
+      if (counts.failed >= counts.total || counts.passed === 0) return 'danger';
+      return 'warn';
+    }
+  }
+  return STATUS_TONE[status] || STATUS_TONE.idle;
+}
 
 export default function StepReportBar({
   report = null,
   onOwnerGateClick = null,
   reducedMotion = false,
+  subject = '',
+  step = 'step1',
 }) {
   const [expandedKey, setExpandedKey] = useState(null);
   const online = useOnline();
@@ -33,6 +85,13 @@ export default function StepReportBar({
   ] : []), [report]);
 
   const activeDetail = pillars.find((p) => p.key === expandedKey);
+
+  const reportsHref = useMemo(() => {
+    const params = [];
+    if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+    params.push(`step=${encodeURIComponent(step)}`);
+    return `#/reports?${params.join('&')}`;
+  }, [subject, step]);
 
   // ESC key to close expanded detail
   useEffect(() => {
@@ -52,10 +111,10 @@ export default function StepReportBar({
   return (
     <section
       aria-label="Step Report Bar"
-      className="card stagger-in panel-animate"
+      className={`card ${reducedMotion ? '' : 'stagger-in panel-animate'}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
             Unified Step Report
           </span>
@@ -64,10 +123,14 @@ export default function StepReportBar({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 stagger-in" style={{ animationDelay: '100ms' }}>
+        <div
+          className={`flex flex-wrap items-center gap-2 ${reducedMotion ? '' : 'stagger-in'}`}
+          style={reducedMotion ? undefined : { animationDelay: '100ms' }}
+        >
           {pillars.map((pillar, idx) => {
-            const st = pillar.data?.status || 'idle';
-            const isGatePending = pillar.key === 'ownerGate' && st === 'pending';
+            const status = pillar.data?.status || 'idle';
+            const tone = toneFor(pillar);
+            const isGatePending = pillar.key === 'ownerGate' && status === 'pending';
             const blockedOffline = isGatePending && !online;
             return (
               <button
@@ -75,6 +138,8 @@ export default function StepReportBar({
                 type="button"
                 disabled={blockedOffline}
                 title={blockedOffline ? 'Offline: reconnect to accept the Owner gate' : undefined}
+                aria-expanded={expandedKey === pillar.key}
+                data-state={status}
                 onClick={() => {
                   if (blockedOffline) return;
                   if (isGatePending && onOwnerGateClick) {
@@ -83,11 +148,14 @@ export default function StepReportBar({
                     setExpandedKey(expandedKey === pillar.key ? null : pillar.key);
                   }
                 }}
-                className={`btn ${STATUS_STYLES[st] || STATUS_STYLES.idle} stagger-in focus-ring max-md:min-h-[44px]`}
-                style={{ animationDelay: `${150 + idx * 60}ms`, opacity: blockedOffline ? 0.5 : 1 }}
+                className={`btn ${TONE_CLASS[tone] || TONE_CLASS.neutral} ${reducedMotion ? '' : 'stagger-in'} focus-ring max-md:min-h-[44px]`}
+                style={{
+                  animationDelay: reducedMotion ? undefined : `${150 + idx * 60}ms`,
+                  opacity: blockedOffline ? 0.5 : 1,
+                }}
               >
                 <span
-                  className={`h-2 w-2 rounded-full ${DOT_STYLES[st] || DOT_STYLES.idle} transition-all duration-300 flex-shrink-0`}
+                  className={`h-2 w-2 rounded-full ${TONE_DOT[tone] || TONE_DOT.neutral} flex-shrink-0 ${reducedMotion ? '' : 'transition-all duration-300'}`}
                   style={{
                     transform: expandedKey === pillar.key ? 'scale(1.2)' : 'scale(1)',
                     boxShadow: expandedKey === pillar.key ? '0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent)' : 'none',
@@ -98,30 +166,40 @@ export default function StepReportBar({
               </button>
             );
           })}
+          <a
+            href={reportsHref}
+            className="btn text-[11px]"
+            aria-label={`Open detailed Allure report for ${subject || 'the current subject'} ${step}`}
+          >
+            Open Detailed Allure Report -&gt;
+          </a>
         </div>
       </div>
 
       {activeDetail && (
-        <div className="mt-2.5 panel-animate" role="dialog" aria-label={`${activeDetail.title} detail`}>
-          <div className="card-2 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span className="font-semibold text-[var(--text)]">{activeDetail.title}</span>
-              <span className="mx-1.5 text-[var(--muted-foreground)]">-</span>
-              <span className="text-[var(--muted-foreground)]">{activeDetail.data?.detail}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="badge">
-                Owner/Agent: {activeDetail.data?.agent || 'Local Worker'}
-              </span>
-              <button
-                type="button"
-                onClick={() => setExpandedKey(null)}
-                className="btn text-[11px]"
-              >
-                Close
-              </button>
-            </div>
-          </div>
+        <div className={`mt-2.5 ${reducedMotion ? '' : 'panel-animate'}`}>
+          <SubstepReportCard
+            title={activeDetail.data?.title || activeDetail.title}
+            code={report.stepLabel || ''}
+            badge={String(activeDetail.data?.status || 'idle').toUpperCase()}
+            badgeTone={BADGE_TONE[activeDetail.data?.status] || 'idle'}
+            testing={
+              activeDetail.key === 'testing' || activeDetail.key === 'validation'
+                ? parseCounts(activeDetail.data?.summary)
+                : null
+            }
+            found={[
+              activeDetail.data?.summary,
+              activeDetail.data?.agent ? `Recorded by ${activeDetail.data.agent}` : '',
+            ].filter(Boolean)}
+            left={
+              activeDetail.data?.status !== 'pass'
+                ? [activeDetail.data?.detail].filter(Boolean)
+                : []
+            }
+            traceHref={reportsHref}
+            onClose={() => setExpandedKey(null)}
+          />
         </div>
       )}
     </section>

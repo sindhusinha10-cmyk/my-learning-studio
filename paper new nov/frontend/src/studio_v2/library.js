@@ -327,16 +327,27 @@ export function deriveReportFromGates(gateData) {
   const pillar = (kind, title) => {
     const r = reports[kind];
     if (!r) {
-      return { title, status: 'idle', summary: 'No report', agent: '', detail: 'The backend has no recorded report for this pillar yet.' };
+      return { title, status: 'idle', summary: 'No report', agent: '', counts: null, checks: [], detail: 'The backend has no recorded report for this pillar yet.' };
     }
     const counts = r.counts || {};
-    const summary = counts.total !== undefined
+    const hasCounts = counts.total !== undefined && counts.total !== null;
+    const summary = hasCounts
       ? `${counts.passed ?? 0}/${counts.total} passed${counts.failed ? `, ${counts.failed} failed` : ''}`
       : (r.ok ? 'ok' : 'failed');
     return {
       title,
       status: r.tampered ? 'fail' : REPORT_STATUS[r.status] || 'pending',
       summary,
+      counts: hasCounts ? counts : null,
+      // Per-check rows for the inline breakdown; empty when the report shape
+      // carries none, so the bar never shows an invented checklist.
+      checks: Array.isArray(r.checks)
+        ? r.checks.map((c) => ({
+            name: c.check || c.name || 'check',
+            ok: c.ok === true ? true : c.ok === false ? false : null,
+            detail: c.detail || '',
+          }))
+        : [],
       agent: r.report_id || '',
       detail: `${r.label || title}: ${r.status}${r.stale ? ' (stale)' : ''}${r.tampered ? ' (tampered)' : ''} recorded ${r.recorded_at || 'unknown'}. sha256 ${String(r.sha256 || '').slice(0, 16)}`,
     };
@@ -352,6 +363,8 @@ export function deriveReportFromGates(gateData) {
       title: 'Owner Gate',
       status: gateAccepted ? 'pass' : locked ? 'warn' : step.status === 'FAILED' ? 'fail' : 'pending',
       summary: gateAccepted ? 'Accepted' : locked ? 'Locked (Owner only)' : step.status === 'FAILED' ? 'Blocked by failed report' : 'Review and decide',
+      counts: null,
+      checks: [],
       agent: 'Owner',
       detail: `Gate status ${step.status || 'UNKNOWN'}. ${step.detail || ''} Manual Owner gates are never auto-signed.`,
     },

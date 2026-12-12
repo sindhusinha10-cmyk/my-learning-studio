@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useLiveJson, postJson } from './library.js';
-import { ErrorBanner, LoadingRow, EmptyState } from './LiveState.jsx';
+import { ErrorBanner, LoadingRow } from './LiveState.jsx';
 
 // Live proactive suggestions for one subject. Rows come straight from
 // GET /api/v2/subjects/{slug}/suggestions; apply/dismiss hit the backend and a
@@ -40,26 +40,23 @@ export default function SuggestionCards({
     }
   }
 
+  // Nothing to say: no rows, nothing loading, no error. Stay silent instead
+  // of rendering an empty header and an empty-state card.
+  if (!loading && !error && items.length === 0) {
+    return null;
+  }
+
   return (
     <section aria-label="Proactive Suggestions" className="space-y-2">
       <div className="flex items-center justify-between">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
           Proactive Suggestions ({items.length})
         </h3>
-        <span className="text-[11px] text-[var(--muted-foreground)]">
-          GET /api/v2/subjects/&#123;slug&#125;/suggestions
-        </span>
       </div>
 
+      {actionError && <ErrorBanner message={actionError} />}
       {loading && <LoadingRow label="Loading suggestions..." />}
       {error && <ErrorBanner message={error} onRetry={reload} />}
-      {actionError && <ErrorBanner message={actionError} />}
-      {!loading && !error && items.length === 0 && (
-        <EmptyState
-          title="No open suggestions"
-          detail="The backend has no OPEN suggestions for this subject right now."
-        />
-      )}
 
       {items.length > 0 && (
         <div className="card-grid stagger-in">

@@ -160,6 +160,34 @@ def _json_loads(raw: Any, default: Any) -> Any:
         return default
 
 
+def _step_report_view(step: str, kind: str, row: Optional[Dict[str, Any]], repo_root: Any = None) -> Optional[Dict[str, Any]]:
+    """DB report row plus the canonical file's per-check rows, so the Step Report
+    Bar can show a real check breakdown. The file is the same one the gate reads;
+    its checks are added only when the row does not already carry them."""
+    if not row:
+        return None
+    view = dict(row)
+    payload = view.get('payload')
+    if isinstance(payload, dict) and not view.get('checks'):
+        checks = payload.get('checks')
+        if isinstance(checks, list):
+            view['checks'] = checks
+    if view.get('checks') or repo_root is None:
+        return view
+    try:
+        from subject_reports import read_report
+        report = read_report(Path(repo_root), step, kind, str(view.get('subject_slug') or ''))
+    except Exception:
+        report = None
+    if isinstance(report, dict):
+        checks = report.get('checks')
+        if isinstance(checks, list):
+            view['checks'] = checks
+        if not view.get('counts') and isinstance(report.get('counts'), dict):
+            view['counts'] = report['counts']
+    return view
+
+
 DRIVE_SYNC_HINTS = (
     'google drive',
     'googledrive',
@@ -667,9 +695,9 @@ class FactoryDBStore(ControlPlaneMixin, PresenceAndInboxMixin, TraceabilityMixin
             'acceptance': acceptance,
             'summary': _json_loads(run['summary_json'], {}) if run else {},
             'updated_at': run['finished_at'] if run else None,
-            'implementation': reports['implementation'],
-            'testing': reports['testing'],
-            'validation': reports['validation'],
+            'implementation': _step_report_view(clean_step, 'implementation', reports['implementation'], self.repo_root),
+            'testing': _step_report_view(clean_step, 'testing', reports['testing'], self.repo_root),
+            'validation': _step_report_view(clean_step, 'validation', reports['validation'], self.repo_root),
             'has_implementation': reports['implementation'] is not None,
             'has_testing': reports['testing'] is not None,
             'has_validation': reports['validation'] is not None,
