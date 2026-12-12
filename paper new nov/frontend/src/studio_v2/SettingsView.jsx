@@ -24,6 +24,8 @@ export default function SettingsView({ apiBase = '' }) {
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(null);
   const [logo, setLogo] = useState('');
+  const mountedRef = useRef(true);
+  useEffect(() => () => { mountedRef.current = false; }, []);
 
   useEffect(() => {
     const data = settings.data && settings.data.settings;
@@ -78,6 +80,33 @@ export default function SettingsView({ apiBase = '' }) {
       await putJson(apiBase, '/api/v2/settings', { settings: draft });
       return 'Settings saved.';
     });
+  }
+
+  // Reads a picked .svg into the textarea so the Owner can review it before
+  // saving. The file never leaves this browser except through Save logo.
+  function loadLogoFile(event) {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    if (!file.type.includes('svg') && !file.name.toLowerCase().endsWith('.svg')) {
+      setNotice({ tone: 'error', text: 'Please pick an .svg file.' });
+      return;
+    }
+    if (file.size > 500000) {
+      setNotice({ tone: 'error', text: 'File too large (max 500 KB).' });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (mountedRef.current) setLogo(String(reader.result || ''));
+    };
+    reader.onerror = () => {
+      if (mountedRef.current) {
+        setLogo('');
+        setNotice({ tone: 'error', text: 'Could not read that file.' });
+      }
+    };
+    reader.readAsText(file);
   }
 
   function saveLogo() {
@@ -292,9 +321,25 @@ export default function SettingsView({ apiBase = '' }) {
           <span className="text-[11px] text-[var(--muted-foreground)]">
             {settings.data?.settings?.logo_svg_path || 'No logo saved yet.'}
           </span>
-          <button type="button" onClick={saveLogo} disabled={!logo.trim() || busy === 'logo'} className="btn text-xs">
-            {busy === 'logo' ? 'Saving...' : 'Save logo'}
-          </button>
+          <div className="flex items-center gap-2">
+            <label
+              className="btn cursor-pointer text-xs"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.querySelector('input').click(); } }}
+            >
+              Choose .svg
+              <input
+                type="file"
+                accept=".svg,image/svg+xml"
+                className="sr-only"
+                aria-label="Upload logo SVG file"
+                onChange={loadLogoFile}
+              />
+            </label>
+            <button type="button" onClick={saveLogo} disabled={!logo.trim() || busy === 'logo'} className="btn text-xs">
+              {busy === 'logo' ? 'Saving...' : 'Save logo'}
+            </button>
+          </div>
         </div>
       </div>
     </section>

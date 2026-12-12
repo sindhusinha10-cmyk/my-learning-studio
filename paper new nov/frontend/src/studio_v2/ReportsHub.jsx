@@ -11,6 +11,65 @@ function asList(value) {
   if (value === null || value === undefined || value === '') return [];
   return [value];
 }
+const PIPELINE_STEPS = ['step0', 'step1', 'step2', 'step3', 'step4', 'step5'];
+
+// Per-step blueprints for the pipeline view: Image, SVG, Writing and the
+// AI Thought vs Delivered pair. Rendered as text only (never as raw HTML).
+// Each step gets its own hook instance through this child component.
+function BlueprintBlock({ apiBase, slug, step }) {
+  const live = useLiveJson(
+    apiBase,
+    slug && step
+      ? `/api/v2/subjects/${encodeURIComponent(slug)}/steps/${encodeURIComponent(step)}/blueprints`
+      : null
+  );
+  const data = live.data || {};
+  const parts = [
+    ['Image Blueprint', data.image_blueprint],
+    ['SVG Blueprint', data.svg_blueprint],
+    ['Writing Blueprint', data.writing_blueprint],
+  ].filter(([, value]) => value);
+  const hasAny = parts.length > 0 || data.ai_thought || data.ai_delivered;
+  if (!slug) {
+    return <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">Pick a book to see its blueprints.</p>;
+  }
+  if (live.loading) {
+    return <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">Loading blueprints...</p>;
+  }
+  if (live.error) {
+    return <p className="mt-2 text-[11px] text-[var(--danger)]">Blueprints: {live.error}</p>;
+  }
+  if (!hasAny) {
+    return <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">No blueprints recorded for this step.</p>;
+  }
+  return (
+    <div className="mt-2 space-y-1.5 border-t border-[var(--border)] pt-2">
+      {parts.map(([label, value]) => (
+        <details key={label} className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11px]">
+          <summary className="cursor-pointer font-semibold text-[var(--text)]">{label}</summary>
+          <pre className="mt-1 whitespace-pre-wrap break-words font-[var(--sans)] text-[var(--muted-foreground)]">{String(value)}</pre>
+        </details>
+      ))}
+      {(data.ai_thought || data.ai_delivered) && (
+        <div className="grid gap-1.5 sm:grid-cols-2">
+          <div className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11px]">
+            <div className="font-semibold text-[var(--text)]">AI Thought</div>
+            <div className="text-[var(--muted-foreground)]">{data.ai_thought || 'Not recorded.'}</div>
+          </div>
+          <div className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11px]">
+            <div className="font-semibold text-[var(--text)]">AI Delivered</div>
+            <div className="text-[var(--muted-foreground)]">{data.ai_delivered || 'Not recorded.'}</div>
+          </div>
+        </div>
+      )}
+      {data.svg_font_floor_violated && (
+        <p className="text-[11px] text-[var(--danger)]">
+          SVG text is below the {data.svg_font_floor_px}px print floor.
+        </p>
+      )}
+    </div>
+  );
+}
 
 export default function ReportsHub({ apiBase = '', books = [], initialSlug = null }) {
   const [view, setView] = useState('feature'); // 'feature' | 'pipeline'
@@ -42,6 +101,14 @@ export default function ReportsHub({ apiBase = '', books = [], initialSlug = nul
   }, [runs, slug]);
 
   const storyCount = features.reduce((n, f) => n + asList(f.stories).length, 0);
+
+  // Steps come from the Allure runs; with a book picked and no runs yet,
+  // fall back to the fixed pipeline so its blueprints stay reachable.
+  const stepKeys = useMemo(() => {
+    const keys = Object.keys(runsByStep);
+    if (keys.length) return keys;
+    return slug ? PIPELINE_STEPS : [];
+  }, [runsByStep, slug]);
 
   return (
     <section className="space-y-4" aria-label="Reports and Allure Hub">
@@ -166,44 +233,50 @@ export default function ReportsHub({ apiBase = '', books = [], initialSlug = nul
         <LoadingRow label="Loading Allure runs..." />
       ) : allure.error ? (
         <ErrorBanner message={allure.error} onRetry={allure.reload} />
-      ) : Object.keys(runsByStep).length === 0 ? (
+      ) : stepKeys.length === 0 ? (
         <EmptyState
           title="No Allure runs imported"
           detail="Import results from runtime/testing/allure-results with POST /api/v2/allure/import."
         />
       ) : (
         <ul className="space-y-2">
-          {Object.entries(runsByStep).map(([step, stepRuns]) => (
-            <li key={step} className="card">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-bold text-[var(--text)]">{step}</span>
-                <span className="badge">{stepRuns.length} run(s)</span>
-              </div>
-              <ul className="space-y-1.5">
-                {stepRuns.map((run) => (
-                  <li key={run.run_id} className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11px]">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-semibold text-[var(--text)]">{run.run_id}</span>
-                      <span className="flex gap-1.5">
-                        <span className="badge badge-ok">{run.passed || 0} passed</span>
-                        {(run.failed || 0) > 0 && <span className="badge badge-danger">{run.failed} failed</span>}
-                        {(run.skipped || 0) > 0 && <span className="badge">{run.skipped} skipped</span>}
-                      </span>
-                    </div>
-                    {asList(run.cases)
-                      .filter((c) => c.status === 'failed')
-                      .slice(0, 3)
-                      .map((c) => (
-                        <div key={c.case_id || c.name} className="mt-1 text-[var(--danger)]">
-                          {c.name}
-                          {c.message ? `: ${c.message}` : ''}
+          {stepKeys.map((step) => {
+            const stepRuns = runsByStep[step] || [];
+            return (
+              <li key={step} className="card">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-sm font-bold text-[var(--text)]">{step}</span>
+                  <span className="badge">{stepRuns.length} run(s)</span>
+                </div>
+                {stepRuns.length > 0 && (
+                  <ul className="space-y-1.5">
+                    {stepRuns.map((run) => (
+                      <li key={run.run_id} className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11px]">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-semibold text-[var(--text)]">{run.run_id}</span>
+                          <span className="flex gap-1.5">
+                            <span className="badge badge-ok">{run.passed || 0} passed</span>
+                            {(run.failed || 0) > 0 && <span className="badge badge-danger">{run.failed} failed</span>}
+                            {(run.skipped || 0) > 0 && <span className="badge">{run.skipped} skipped</span>}
+                          </span>
                         </div>
-                      ))}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
+                        {asList(run.cases)
+                          .filter((c) => c.status === 'failed')
+                          .slice(0, 3)
+                          .map((c) => (
+                            <div key={c.case_id || c.name} className="mt-1 text-[var(--danger)]">
+                              {c.name}
+                              {c.message ? `: ${c.message}` : ''}
+                            </div>
+                          ))}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <BlueprintBlock apiBase={apiBase} slug={slug} step={step === 'unassigned' ? null : step} />
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>
