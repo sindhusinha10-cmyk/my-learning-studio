@@ -53,11 +53,12 @@ def test_tc01_book_md_index_positive():
             continue
         assert entry.get("md_path")
         stored = Path(entry["md_path"])
-        if stored.is_absolute():
-            # An absolute path can be recorded by another host (a container
-            # mount such as /working_dir/...). Such an entry is stale evidence
-            # this host cannot read, and only the relative entries are the
-            # local contract.
+        # A path recorded by another host (a container mount such as
+        # /working_dir/..., or another machine's drive) is stale evidence this
+        # host cannot read, and only the entries that name a local file are the
+        # contract. Path.is_absolute() is False for /working_dir/... on Windows,
+        # so a leading slash is checked as well.
+        if stored.is_absolute() or stored.as_posix().startswith("/"):
             continue
         # book_index_loader stores md_path relative to the repository root
         # (REPO_ROOT), which is the parent of paper new nov/.
