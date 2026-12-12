@@ -1,18 +1,18 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { Suspense, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen, FileText, Layers, PenTool, BookCheck, ShieldCheck, Home,
   Settings, Cpu, Lock, Unlock, RefreshCw, Sun, Moon, FileCheck2, ChevronRight, Eye,
-  GitBranch,
+  GitBranch, Book, FolderGit2, BarChart3, Wrench, Search, X,
 } from 'lucide-react';
 import SettingsDrawer from './components/SettingsDrawer.jsx';
-import PipelineProgressionBar from './components/PipelineProgressionBar.jsx';
 import ActivityConsole from './components/ActivityConsole.jsx';
 import ReportsModal from './components/ReportsModal.jsx';
 import { api, ApiContext } from './lib/api.js';
 import {
   STEPS, gateForStep, subjectLabel, subjectSteps, summarizeSubjects,
 } from './lib/subjects.js';
+import StudioShell from './studio_v2/index.js';
 
 const TABS = [
   { id: 'step0', label: 'Step 0: Intake & OCR', icon: BookOpen },
@@ -27,9 +27,9 @@ const TABS = [
 const SUBJECT_KEY = 'mppsc_selected_subject';
 const HOME_HASH = '#/home';
 const STUDIO_HASH = '#/studio-v2';
+const LEGACY_HASH = '#/legacy';
 
-// Views load on demand, so the first bundle carries only the shell. Studio v2
-// is its own lazy chunk behind /studio-v2 and never enters the legacy route.
+// Lazy load legacy views so Studio v2 stays lean
 const HomeView = React.lazy(() => import('./views/HomeView.jsx'));
 const Step0View = React.lazy(() => import('./views/Step0View.jsx'));
 const Step1View = React.lazy(() => import('./views/Step1View.jsx'));
@@ -38,7 +38,62 @@ const Step3View = React.lazy(() => import('./views/Step3View.jsx'));
 const Step4View = React.lazy(() => import('./views/Step4View.jsx'));
 const Step5View = React.lazy(() => import('./views/Step5View.jsx'));
 const LineageView = React.lazy(() => import('./views/LineageView.jsx'));
-const StudioShell = React.lazy(() => import('./studio_v2/index.js'));
+
+/**
+ * Parse URL hash for Two-Level Studio UI routing:
+ * Level 1: /, /#/home, /#/studio-v2 -> Global Library (WorkspaceHome)
+ * Level 2: /#/books/:slug/:step -> Book workspace
+ * Legacy: /#/legacy/:tab?subject=... -> Legacy step views
+ */
+function parseRoute() {
+  const raw = String((typeof window !== 'undefined' && window.location.hash) || '')
+    .replace(/^#\/?/, '')
+    .toLowerCase();
+  const [path, query] = raw.split('?');
+  const params = new URLSearchParams(query || '');
+  const subject = params.get('subject') || null;
+
+  if (!path || path === 'home' || path === 'studio-v2') {
+    return { level: 1, type: 'library', subject };
+  }
+
+  if (path === 'legacy') {
+    return { level: 'legacy', tab: 'step0', subject };
+  }
+
+  // Check for /books/:slug/:step pattern
+  const bookMatch = path.match(/^books\/([^/]+)\/(.+)$/);
+  if (bookMatch) {
+    return { level: 2, type: 'book', slug: bookMatch[1], step: bookMatch[2], subject };
+  }
+
+  // Legacy step tabs
+  const tab = TABS.find((item) => item.id === path);
+  return { level: 'legacy', tab: tab ? tab.id : 'step0', subject };
+}
+
+/**
+ * Build hash for Level 1 (Library)
+ */
+function buildLibraryHash(subject) {
+  return subject ? `#/home?subject=${subject}` : '#/home';
+}
+
+/**
+ * Build hash for Level 2 (Book workspace)
+ */
+function buildBookHash(slug, step, subject) {
+  const base = `#/books/${slug}/${step}`;
+  return subject ? `${base}?subject=${subject}` : base;
+}
+
+/**
+ * Build hash for Legacy views
+ */
+function buildLegacyHash(tab, subject) {
+  const base = `#/legacy/${tab}`;
+  return subject ? `${base}?subject=${subject}` : base;
+}
 
 function readStoredSubject() {
   try {
@@ -48,31 +103,9 @@ function readStoredSubject() {
   }
 }
 
-/**
- * The view lives in the URL hash, so the browser Back button moves between
- * Home and the open step instead of leaving the application. An unknown or
- * empty hash is Home.
- */
-function readRoute() {
-  const raw = String((typeof window !== 'undefined' && window.location.hash) || '')
-    .replace(/^#\/?/, '')
-    .toLowerCase();
-  const [path, query] = raw.split('?');
-  const params = new URLSearchParams(query || '');
-  const subject = params.get('subject') || '';
-  const pathname = String((typeof window !== 'undefined' && window.location.pathname) || '');
-  if (path === 'studio-v2' || pathname === '/studio-v2' || pathname.startsWith('/studio-v2/')) {
-    return { home: false, studio: true, tab: 'step0', subject: subject || null };
-  }
-  const tab = TABS.find((item) => item.id === path);
-  return { home: !tab, studio: false, tab: tab ? tab.id : 'step0', subject: subject || null };
-}
-
 export default function App() {
-  const initialRoute = useMemo(readRoute, []);
-  const [showHome, setShowHome] = useState(initialRoute.home);
-  const [showStudio, setShowStudio] = useState(initialRoute.studio);
-  const [activeTab, setActiveTab] = useState(initialRoute.tab);
+  const initialRoute = useMemo(parseRoute, []);
+  const [route, setRoute] = useState(initialRoute);
   const [selectedSubject, setSelectedSubjectState] = useState(initialRoute.subject || readStoredSubject() || 'polity');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState('ai');
@@ -93,14 +126,11 @@ export default function App() {
   const [subjectCatalogLoaded, setSubjectCatalogLoaded] = useState(false);
   const [pipelinePayload, setPipelinePayload] = useState(null);
   const [inspectLocked, setInspectLocked] = useState({});
-  // Nothing polls unless the reader asks for it. Auto check always starts off,
-  // so opening the app is one load and not a repeating process.
   const [liveChecks, setLiveChecks] = useState(false);
   const [lastCheckedAt, setLastCheckedAt] = useState(null);
-  // Views register an Escape handler for their own dialog. The most recently
-  // registered handler that reports it handled the key wins, so Escape closes
-  // one layer at a time instead of leaving the screen doing nothing.
   const escapeStack = useRef([]);
+  const [pipelineManifest, setPipelineManifest] = useState(null);
+
   const registerEscape = useCallback((handler) => {
     escapeStack.current.push(handler);
     return () => {
@@ -130,11 +160,6 @@ export default function App() {
     }
   }, []);
 
-  /**
-   * Per-subject data. /api/pipeline/subject-status is the contract described in
-   * step0/subject_pipeline.py. It is not served yet, so a 404 falls back to
-   * book counts only and steps 1 to 5 stay NOT_TRACKED.
-   */
   const refreshSubjectData = useCallback(async () => {
     try {
       const catalog = await api.get('/api/catalog');
@@ -161,7 +186,15 @@ export default function App() {
       // Storage may be unavailable; the in-memory selection still applies.
     }
     setInspectLocked({});
-  }, []);
+    // Update URL with new subject
+    if (route.level === 1) {
+      window.location.hash = buildLibraryHash(id);
+    } else if (route.level === 2) {
+      window.location.hash = buildBookHash(route.slug, route.step, id);
+    } else if (route.level === 'legacy') {
+      window.location.hash = buildLegacyHash(route.tab, id);
+    }
+  }, [route]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -183,8 +216,20 @@ export default function App() {
     return () => clearInterval(id);
   }, [liveChecks, checkNow]);
 
-  // Rows follow the backend subject registry once /api/pipeline/subject-status
-  // answers, so a subject created from Smart Intake shows up immediately.
+  // Fetch pipeline manifest for Level 2 book workspace
+  useEffect(() => {
+    if (route.level === 2 && route.slug) {
+      api.get(`/api/v2/books/${encodeURIComponent(route.slug)}/pipeline-manifest`)
+        .then(data => setPipelineManifest(data))
+        .catch(err => {
+          console.error('Failed to load pipeline manifest:', err);
+          setPipelineManifest(null);
+        });
+    } else {
+      setPipelineManifest(null);
+    }
+  }, [route.level, route.slug]);
+
   const subjects = useMemo(() => summarizeSubjects(books, pipelinePayload), [books, pipelinePayload]);
 
   const subjectData = useMemo(() => {
@@ -200,25 +245,23 @@ export default function App() {
   const vaultUnlocked = Boolean(aiInfo?.vault?.unlocked);
   const vaultConfigured = Boolean(aiInfo?.vault?.configured);
 
-  const goHome = useCallback(() => {
-    if (window.location.hash !== HOME_HASH) window.location.hash = HOME_HASH;
-    setShowHome(true);
-    setShowStudio(false);
-  }, []);
-
-  const openStep = useCallback((id) => {
-    const hash = selectedSubject ? `#/${id}?subject=${selectedSubject}` : `#/${id}`;
+  // Navigation handlers
+  const goLibrary = useCallback((subject) => {
+    const hash = buildLibraryHash(subject || selectedSubject);
     if (window.location.hash !== hash) window.location.hash = hash;
-    setActiveTab(id);
-    setShowHome(false);
-    setShowStudio(false);
+    setRoute({ level: 1, type: 'library', subject: subject || selectedSubject });
   }, [selectedSubject]);
 
-  const openStudio = useCallback(() => {
-    const hash = selectedSubject ? `${STUDIO_HASH}?subject=${selectedSubject}` : STUDIO_HASH;
+  const goBook = useCallback((slug, step, subject) => {
+    const hash = buildBookHash(slug, step, subject || selectedSubject);
     if (window.location.hash !== hash) window.location.hash = hash;
-    setShowStudio(true);
-    setShowHome(false);
+    setRoute({ level: 2, type: 'book', slug, step, subject: subject || selectedSubject });
+  }, [selectedSubject]);
+
+  const goLegacy = useCallback((tab, subject) => {
+    const hash = buildLegacyHash(tab, subject || selectedSubject);
+    if (window.location.hash !== hash) window.location.hash = hash;
+    setRoute({ level: 'legacy', tab, subject: subject || selectedSubject });
   }, [selectedSubject]);
 
   // Seed one history entry so the first Back press lands on Home rather than
@@ -226,13 +269,11 @@ export default function App() {
   useEffect(() => {
     if (!window.location.hash) window.history.replaceState(null, '', HOME_HASH);
     const onHashChange = () => {
-      const route = readRoute();
-      setShowHome(route.home);
-      setShowStudio(route.studio);
-      setActiveTab(route.tab);
+      const newRoute = parseRoute();
+      setRoute(newRoute);
       // A subject is always resolved, so a hash without one still lands on the
       // remembered subject instead of an unscoped view.
-      const resolved = route.subject || readStoredSubject() || 'polity';
+      const resolved = newRoute.subject || readStoredSubject() || 'polity';
       setSelectedSubjectState(resolved);
       try { localStorage.setItem(SUBJECT_KEY, resolved); } catch {}
     };
@@ -249,11 +290,11 @@ export default function App() {
       for (let index = escapeStack.current.length - 1; index >= 0; index -= 1) {
         if (escapeStack.current[index]()) return;
       }
-      if (!showHome) goHome();
+      if (route.level !== 1) goLibrary();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [reportsOpen, drawerOpen, activityOpen, showHome, goHome]);
+  }, [reportsOpen, drawerOpen, activityOpen, route.level, goLibrary]);
 
   const openReports = useCallback((stepId) => {
     setReportsStep(stepId || '');
@@ -271,8 +312,8 @@ export default function App() {
     aiStatus,
     setAiStatus,
     vaultUnlocked,
-    activeTab,
-    setActiveTab: openStep,
+    activeTab: route.tab || 'step0',
+    setActiveTab: (tab) => goLegacy(tab),
     setSelectedSubject,
     selectedSubject,
     selectedSummary,
@@ -282,26 +323,59 @@ export default function App() {
     subjectSteps: selectedSteps,
     subjectStepsSource: selectedSource,
     refreshSubjectData,
-    goHome,
-    openStudio,
+    goHome: () => goLibrary(),
+    openStudio: () => goLibrary(),
     registerEscape,
     openReports,
     openSettings: (mode = 'ai') => {
       setDrawerMode(mode);
       setDrawerOpen(true);
     },
+    // Two-level navigation
+    goLibrary,
+    goBook,
+    goLegacy,
+    route,
   };
 
-  if (showStudio) {
+  // Render based on route level
+  if (route.level === 1) {
+    // Level 1: Global Library - StudioShell with initialStop='home'
     return (
       <ApiContext.Provider value={ctx}>
-        <React.Suspense fallback={<div style={{ padding: 24, fontSize: 13 }}>Loading Studio v2...</div>}>
-          <StudioShell initialSubject={selectedSubject || 'economy'} />
+        <React.Suspense fallback={<div style={{ padding: 24, fontSize: 13 }}>Loading Studio v2 Library...</div>}>
+          <StudioShell
+            initialStop="home"
+            apiBase=""
+            initialSubject={selectedSubject || 'economy'}
+            routeLevel={1}
+            onNavigateBook={goBook}
+          />
         </React.Suspense>
       </ApiContext.Provider>
     );
   }
 
+  if (route.level === 2) {
+    // Level 2: Book Workspace - StudioShell with book context
+    return (
+      <ApiContext.Provider value={ctx}>
+        <React.Suspense fallback={<div style={{ padding: 24, fontSize: 13 }}>Loading Book Workspace...</div>}>
+          <StudioShell
+            initialStop={route.step}
+            apiBase=""
+            initialSubject={selectedSubject || 'economy'}
+            routeLevel={2}
+            bookSlug={route.slug}
+            pipelineManifest={pipelineManifest}
+            onNavigateLibrary={goLibrary}
+          />
+        </React.Suspense>
+      </ApiContext.Provider>
+    );
+  }
+
+  // Legacy views (Level 'legacy')
   const ActiveView = {
     step0: Step0View,
     step1: Step1View,
@@ -310,17 +384,15 @@ export default function App() {
     step4: Step4View,
     step5: Step5View,
     lineage: LineageView,
-  }[activeTab] || Step0View;
+  }[route.tab] || Step0View;
 
-  const gate = selectedSubject ? gateForStep(selectedSteps, activeTab) : null;
-  const stepLocked = Boolean(!showHome && selectedSubject && gate && gate.locked && !inspectLocked[activeTab]);
-  // Header numbers come from the selected subject only. There is deliberately
-  // no fallback to the global /api/state counts, so the header can never show
-  // an all-subjects total again.
+  const gate = selectedSubject ? gateForStep(selectedSteps, route.tab) : null;
+  const stepLocked = Boolean(!route.level === 'legacy' && selectedSubject && gate && gate.locked && !inspectLocked[route.tab]);
+
   const headerReady = selectedSummary ? selectedSummary.ready : null;
   const headerEligible = selectedSummary ? selectedSummary.eligible : null;
   const headerJobs = selectedSummary ? selectedSummary.running + selectedSummary.queued : 0;
-  const activeStepIndex = STEPS.findIndex((s) => s.id === activeTab);
+  const activeStepIndex = STEPS.findIndex((s) => s.id === route.tab);
 
   return (
     <ApiContext.Provider value={ctx}>
@@ -329,30 +401,38 @@ export default function App() {
           <div className="flex items-center gap-3 flex-wrap">
             <button
               type="button"
-              onClick={goHome}
+              onClick={() => goLibrary()}
               className="w-8 h-8 rounded-lg flex items-center justify-center"
               style={{ background: 'var(--accent)', border: 'none', cursor: 'pointer' }}
-              aria-label="Go to Home"
-              title="Home"
+              aria-label="Go to Library (Level 1)"
+              title="Library"
             >
-              <Cpu size={18} color="white" />
+              <Book size={18} color="white" />
             </button>
             <h1 className="text-lg font-semibold tracking-tight m-0">Learning Studio</h1>
 
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5" style={{ fontSize: 12, color: 'var(--muted)' }}>
               <button
                 type="button"
-                onClick={goHome}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: showHome ? 'var(--text)' : 'var(--accent-2)', padding: 0, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12 }}
+                onClick={() => goLibrary()}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: route.level === 1 ? 'var(--text)' : 'var(--accent-2)', padding: 0, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12 }}
               >
-                <Home size={12} /> Home
+                <Home size={12} /> Library
               </button>
-              {!showHome && selectedSubject && (
+              {route.level === 2 && (
+                <>
+                  <ChevronRight size={12} />
+                  <span style={{ fontWeight: 600, color: 'var(--text)' }}>{route.slug}</span>
+                  <ChevronRight size={12} />
+                  <span>{route.step}</span>
+                </>
+              )}
+              {route.level === 'legacy' && selectedSubject && (
                 <>
                   <ChevronRight size={12} />
                   <span style={{ fontWeight: 600, color: 'var(--text)' }}>{subjectLabel(selectedSubject)}</span>
                   <ChevronRight size={12} />
-                  <span>{STEPS[activeStepIndex]?.short || activeTab}</span>
+                  <span>{STEPS[activeStepIndex]?.short || route.tab}</span>
                 </>
               )}
             </nav>
@@ -440,13 +520,13 @@ export default function App() {
 
             <button
               type="button"
-              onClick={openStudio}
+              onClick={() => goLibrary()}
               className="btn"
               style={{ padding: '6px 11px', fontSize: 12 }}
-              title="Open the six workspace Studio v2 shell"
+              title="Open the Library (Level 1)"
             >
               <Layers size={14} />
-              <span>Studio v2</span>
+              <span>Library</span>
             </button>
 
             <button
@@ -485,55 +565,51 @@ export default function App() {
           </div>
         </header>
 
-        <nav aria-label="Pipeline Steps" className="flex gap-1.5 px-6 py-2 border-b overflow-x-auto" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
-          <button
-            type="button"
-            aria-current={showHome ? 'page' : undefined}
-            onClick={goHome}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap"
-            style={{ color: showHome ? '#fff' : 'var(--muted)', background: showHome ? 'var(--accent)' : 'transparent', border: 'none', cursor: 'pointer' }}
-          >
-            <Home size={15} />
-            <span>Home</span>
-          </button>
-          {TABS.map(tab => {
-            const Icon = tab.icon;
-            const active = !showHome && activeTab === tab.id;
-            const tabGate = selectedSubject ? gateForStep(selectedSteps, tab.id) : null;
-            const tabLocked = Boolean(selectedSubject && tabGate && tabGate.locked);
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                aria-current={active ? 'page' : undefined}
-                onClick={() => openStep(tab.id)}
-                title={tabLocked ? tabGate.reason : tab.label}
-                className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
-                style={{
-                  color: active ? '#fff' : tabLocked ? 'var(--muted)' : 'var(--muted)',
-                  background: active ? 'var(--accent)' : 'transparent',
-                  border: tabLocked && !active ? '1px dashed var(--border)' : '1px solid transparent',
-                  cursor: 'pointer',
-                }}
-              >
-                {tabLocked ? <Lock size={14} /> : <Icon size={15} />}
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </nav>
+        {route.level === 'legacy' && (
+          <nav aria-label="Pipeline Steps" className="flex gap-1.5 px-6 py-2 border-b overflow-x-auto" style={{ borderColor: 'var(--border)', background: 'var(--surface)' }}>
+            <button
+              type="button"
+              aria-current={route.level === 'legacy' && route.tab === 'step0' ? 'page' : undefined}
+              onClick={() => goLibrary()}
+              className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap"
+              style={{ color: route.level === 1 ? '#fff' : 'var(--muted)', background: route.level === 1 ? 'var(--accent)' : 'transparent', border: 'none', cursor: 'pointer' }}
+            >
+              <Home size={15} />
+              <span>Home</span>
+            </button>
+            {TABS.map(tab => {
+              const Icon = tab.icon;
+              const active = route.level === 'legacy' && route.tab === tab.id;
+              const tabGate = selectedSubject ? gateForStep(selectedSteps, tab.id) : null;
+              const tabLocked = Boolean(selectedSubject && tabGate && tabGate.locked);
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => goLegacy(tab.id)}
+                  title={tabLocked ? tabGate.reason : tab.label}
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
+                  style={{
+                    color: active ? '#fff' : tabLocked ? 'var(--muted)' : 'var(--muted)',
+                    background: active ? 'var(--accent)' : 'transparent',
+                    border: tabLocked && !active ? '1px dashed var(--border)' : '1px solid transparent',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {tabLocked ? <Lock size={14} /> : <Icon size={15} />}
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
 
-        {/*
-          The progression strip reads the selected subject only. It is fed
-          selectedSteps, which is subjects[selectedSubject].steps from
-          /api/pipeline/subject-status, so no step status is shared between
-          subjects and no aggregate stands in for a subject gate.
-        */}
-        {!showHome && (
+        {!route.level === 1 && route.level !== 2 && (
           <PipelineProgressionBar
             steps={selectedSteps}
-            activeTab={activeTab}
-            onNavigate={openStep}
+            activeTab={route.tab}
+            onNavigate={goLegacy}
             subjectId={selectedSubject}
             source={selectedSource}
           />
@@ -541,7 +617,7 @@ export default function App() {
 
         <main className="flex-1 p-6 overflow-auto">
           <div style={{ maxWidth: 1320, margin: '0 auto' }}>
-            {stepLocked && (
+            {route.level === 'legacy' && stepLocked && (
               <div className="alert alert-warn" style={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
                 <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                   <Lock size={15} />
@@ -556,7 +632,7 @@ export default function App() {
                   type="button"
                   className="btn"
                   style={{ padding: '4px 10px', fontSize: 12 }}
-                  onClick={() => setInspectLocked((prev) => ({ ...prev, [activeTab]: true }))}
+                  onClick={() => setInspectLocked((prev) => ({ ...prev, [route.tab]: true }))}
                 >
                   <Eye size={13} /> Inspect anyway (read only)
                 </button>
@@ -564,16 +640,16 @@ export default function App() {
             )}
             <AnimatePresence mode="wait">
               <motion.div
-                key={showHome ? 'home' : activeTab + ':' + (selectedSubject || 'all')}
+                key={route.level === 1 ? 'library' : route.level === 2 ? `book:${route.slug}:${route.step}` : route.tab + ':' + (selectedSubject || 'all')}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.16 }}
-                className={stepLocked ? 'step-locked' : undefined}
-                aria-disabled={stepLocked || undefined}
+                className={route.level === 'legacy' && stepLocked ? 'step-locked' : undefined}
+                aria-disabled={route.level === 'legacy' && stepLocked || undefined}
               >
                 <React.Suspense fallback={<div style={{ padding: 12, fontSize: 12 }}>Loading view...</div>}>
-                  {showHome ? <HomeView /> : <ActiveView />}
+                  {route.level === 1 ? null : <ActiveView />}
                 </React.Suspense>
               </motion.div>
             </AnimatePresence>
