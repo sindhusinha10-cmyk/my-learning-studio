@@ -18,6 +18,18 @@
 
 ---
 
+## Verified Step 1 Standings (2026-12-12)
+
+| Subject | Coverage | Units | Guard tally | Evidence file |
+|---------|----------|-------|-------------|---------------|
+| **Economy** | 100.0% | 127 (127 covered, 0 partial, 0 gap) | 13 recorded: 11 PASS, 1 PENDING, 1 NOT_RUN | `work/subjects/economy/reports/step1/coverage.json` |
+| **Polity** | 97.3% | 112 (109 covered, 3 partial, 0 gap) | 13 recorded: 11 PASS, 1 PENDING, 1 NOT_RUN | `work/subjects/polity/reports/step1/coverage.json` |
+| **Modern-History** | 96.1% | 128 (123 covered, 5 partial, 0 gap) | 13 recorded: 11 PASS, 1 PENDING, 1 NOT_RUN | `work/subjects/modern-history/reports/step1/coverage.json` |
+
+These standings were measured from the `totals` block of each subject's coverage.json (units, covered_real, partial, gap, topic_coverage_pct). The TOC guards column keeps the 17/17 guard definition; the recorded tally is the 13-item c1_checklist in each validation.json.
+
+---
+
 ## Detailed Findings
 
 ### ECONOMY
@@ -62,6 +74,7 @@
 
 **Step 1 - Storytelling Arc + Syllabus-Mapped TOC**
 - TOC Guards (C1 checklist): **13 PASS, 1 PENDING (C1-09), 1 NOT_RUN (C1-08)**
+- **Pipeline state: Step 1 verdict FAILED** (recorded 2026-12-09T22:16:10Z)
 - **Coverage: 97.3%** (109 covered + 3 partial of 112 units, 0 gaps) - **above 90% threshold**
 - Skeleton: 1738 nodes, 1731 covered (99.6%), 7 GAP (0.4%)
 - Gaps: 0 syllabus gaps; 3 partial units (Preamble topics with thin source text)
@@ -117,7 +130,7 @@
 ### Subagent 1: Economy Book
 **Scope:**
 1. **Step 0 Hygiene** - Verify all 136 TOC books have POSIX paths, SHA-256, zero 0-page false completions; quarantine any broken/encrypted/off-syllabus PDFs
-2. **Step 1 Storytelling Arc + TOC** - Apply TEACHING-STANDARD-02.md; strip noisy OCR headings; resolve MP-specific gaps to reach **>=90% syllabus coverage** (currently 72.4%, need +23 units); pass all 17/17 TOC guards
+2. **Step 1 Storytelling Arc + TOC** - Apply TEACHING-STANDARD-02.md; strip noisy OCR headings; keep **>=90% syllabus coverage** (now 100.0%, 127/127 units); pass all 17/17 TOC guards
 3. **Step 1 Blueprint Pack** - Generate: Existing+Current Affairs data binding, SVG/diagram blueprints (>=12px/9pt), image blueprints, writing/storytelling blueprint
 4. **Full Traceability + Allure** - Questions Asked, AI Thought/Actual, Allure test cases linked to US-01/US-06, Planned vs Delivered
 
@@ -131,7 +144,7 @@
 ### Subagent 3: Modern-History Book
 **Scope:**
 1. **Step 0 Hygiene** - Resolve 44 unlinked run directories; extract 10 missing book.md files; handle encrypted Vision_2021 PDF
-2. **Step 1 Storytelling Arc + TOC** - Apply TEACHING-STANDARD-02.md; resolve 8 explicit GAPS.md items; reach **>=90% coverage** (currently 72.7%, need +22 units); pass 17/17 guards
+2. **Step 1 Storytelling Arc + TOC** - Apply TEACHING-STANDARD-02.md; resolve 8 explicit GAPS.md items; keep **>=90% coverage** (now 96.1%, 123 covered + 5 partial of 128 units); pass 17/17 guards
 3. **Step 1 Blueprint Pack** - Generate full pack
 4. **Full Traceability + Allure** - Complete evidence chain
 

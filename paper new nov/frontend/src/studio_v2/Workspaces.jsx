@@ -959,7 +959,9 @@ export function WorkspaceEditorialVisual({
   // Pinned paragraphs state (session only, keyed by chapter name + paragraph index)
   const [pinnedParagraphs, setPinnedParagraphs] = useState({});
   // Popover state for pinning a paragraph
-  const [pinPopover, setPinPopover] = useState(null); // { chapterName, paraIdx, targetId, fullText, displayText, rect }
+  const [pinPopover, setPinPopover] = useState(null); // { chapterName, targetId, fullText, displayText }
+  const [pinNote, setPinNote] = useState('');
+  const [pinState, setPinState] = useState({ busy: false, error: null });
   const isMobile = useIsMobile();
   const [mobilePane, setMobilePane] = useState('reader'); // chapters | reader | suggestions
 
@@ -1043,11 +1045,8 @@ export function WorkspaceEditorialVisual({
   const isPinned = (targetId) =>
     Boolean(pinnedParagraphs[pinKey(activeName, targetId)]);
 
-  const [pinNote, setPinNote] = useState('');
-  const [pinState, setPinState] = useState({ busy: false, error: null });
-
   async function submitPin() {
-    if (!pinPopover) return;
+    if (!pinPopover || !subject) return;
     setPinState({ busy: true, error: null });
     try {
       await postJson(apiBase, '/api/v2/work-inbox', {
@@ -1244,6 +1243,114 @@ export function WorkspaceEditorialVisual({
                   className="w-full rounded-lg border border-[var(--border)] bg-white"
                   style={{ minHeight: 520 }}
                 />
+              </div>
+            )}
+            {xrayOn && chapterFile.data?.html && !legacyChapterBlocked && (
+              <div className="card-2 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                    Pin a block ({chapterBlocks.length})
+                  </span>
+                  <span className="text-[10px] text-[var(--muted-foreground)]">
+                    Click a row to flag it for the work inbox
+                  </span>
+                </div>
+                {chapterBlocks.length === 0 ? (
+                  <p className="text-xs text-[var(--muted-foreground)]">No text blocks found in this chapter.</p>
+                ) : (
+                  <ul className="max-h-72 space-y-1 overflow-y-auto">
+                    {chapterBlocks.map((block) => {
+                      const pinned = isPinned(block.targetId);
+                      return (
+                        <li key={block.targetId}>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPinPopover({
+                                chapterName: activeName,
+                                targetId: block.targetId,
+                                fullText: block.text,
+                                displayText:
+                                  block.text.length > 400 ? `${block.text.slice(0, 400)}...` : block.text,
+                              })
+                            }
+                            className="flex w-full items-start gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-left text-xs transition-[transform,opacity] duration-200 hover:bg-[var(--muted-bg)] focus-ring"
+                            style={{ transform: 'translateZ(0)' }}
+                          >
+                            <span className="mt-0.5 flex-shrink-0 rounded bg-[var(--muted-bg)] px-1 text-[9px] font-bold uppercase text-[var(--muted-foreground)]">
+                              {block.targetId}
+                            </span>
+                            <span className="min-w-0 flex-1 text-[var(--text)]">
+                              <span className="line-clamp-2">
+                                {block.text.length > 160 ? `${block.text.slice(0, 160)}...` : block.text}
+                              </span>
+                            </span>
+                            {pinned && (
+                              <span
+                                className="flex flex-shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-bold"
+                                style={{
+                                  color: 'var(--warn)',
+                                  backgroundColor: 'color-mix(in srgb, var(--warn) 15%, transparent)',
+                                }}
+                              >
+                                <Pin size={9} aria-hidden="true" /> pinned
+                              </span>
+                            )}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            )}
+            {pinPopover && (
+              <div
+                role="dialog"
+                aria-label="Pin block"
+                className="card-2 space-y-2"
+                style={{
+                  borderColor: 'var(--warn)',
+                  backgroundColor: 'color-mix(in srgb, var(--warn) 5%, var(--surface))',
+                }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-[var(--text)]">
+                    <Pin size={12} style={{ color: 'var(--warn)' }} aria-hidden="true" />
+                    Pin {pinPopover.targetId}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPinPopover(null);
+                      setPinNote('');
+                      setPinState({ busy: false, error: null });
+                    }}
+                    className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--text)]"
+                  >
+                    Cancel
+                  </button>
+                </div>
+                <p className="max-h-24 overflow-y-auto rounded bg-[var(--surface)] p-2 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                  {pinPopover.displayText}
+                </p>
+                <input
+                  type="text"
+                  value={pinNote}
+                  onChange={(e) => setPinNote(e.target.value)}
+                  placeholder="Owner note (optional)"
+                  className="field text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={submitPin}
+                  disabled={pinState.busy}
+                  className="btn btn-primary w-full text-xs"
+                  style={{ backgroundColor: 'var(--warn)', borderColor: 'var(--warn)', color: 'var(--on-primary)' }}
+                >
+                  {pinState.busy ? 'Pinning...' : 'Send to Work Inbox'}
+                </button>
+                {pinState.error && <ErrorBanner message={pinState.error} />}
               </div>
             )}
             <p className="text-[11px] text-[var(--muted-foreground)]">

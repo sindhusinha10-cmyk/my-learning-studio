@@ -876,17 +876,23 @@ a:focus-visible,
   height: 36px;
   flex: 0 0 36px;
   border-radius: 8px;
-  background: var(--primary);
+  /* Fixed warm plate: the mark artwork is dark, so it must not invert with
+   * the theme. This keeps the faces legible on the matte dark rail too. */
+  background: #F7F5F0;
   color: var(--on-primary);
   font-size: 0.7rem;
   font-weight: 700;
+  overflow: hidden;
 }
 .nav-rail__mark-img {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
   object-fit: contain;
   display: block;
+}
+/* 36px mark plus the brand row padding must fit the 68px collapsed rail. */
+.nav-rail__panel[data-expanded='false'] .nav-rail__brand {
+  padding: 0 0.4rem;
 }
 .nav-rail__items,
 .nav-rail__books,
