@@ -38,6 +38,7 @@ export default function AgentPresenceBar({
   const presence = useLiveJson(apiBase, presenceQuery);
   const inbox = useLiveJson(apiBase, inboxQuery);
   const [pinned, setPinned] = useState(null);
+  const [flipDown, setFlipDown] = useState(false);
   const [draft, setDraft] = useState('');
   const [taskType, setTaskType] = useState('FIX_FACT');
   const [targetType, setTargetType] = useState('chapter');
@@ -49,6 +50,21 @@ export default function AgentPresenceBar({
   const inboxItems = (Array.isArray(inbox.data?.items) ? inbox.data.items : []).filter((it) =>
     ACTIVE_INBOX_STATUSES.has(String(it.status || '').toUpperCase())
   );
+
+  // The popover opens upward by default; near the top of the page there is no
+  // room above the chip, so it flips below instead of rendering off-screen.
+  useEffect(() => {
+    if (!pinned) {
+      setFlipDown(false);
+      return undefined;
+    }
+    const anchor = popoverRef.current && popoverRef.current.parentElement;
+    if (!anchor) return undefined;
+    const rect = anchor.getBoundingClientRect();
+    const needed = popoverRef.current.offsetHeight + 12;
+    setFlipDown(rect.top < needed && window.innerHeight - rect.bottom > needed);
+    return undefined;
+  }, [pinned]);
 
   useEffect(() => {
     if (!pinned) return undefined;
@@ -135,7 +151,12 @@ export default function AgentPresenceBar({
       </div>
 
       {pinned && (
-        <div ref={popoverRef} className="pin-popover" role="dialog" aria-label="Pin a Work Inbox item">
+        <div
+          ref={popoverRef}
+          className={`pin-popover${flipDown ? ' pin-popover--below' : ''}`}
+          role="dialog"
+          aria-label="Pin a Work Inbox item"
+        >
           <div className="mb-2 flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-[var(--text)]">Mark, feedback &amp; move on</span>
             <button type="button" onClick={() => setPinned(null)} className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--text)]">

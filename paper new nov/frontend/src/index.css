@@ -1285,6 +1285,13 @@ code,
   transform-origin: bottom right;
   animation: pin-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* When the chip is near the top of the page, open below it instead of
+   rendering the popover off-screen above the viewport. */
+.pin-popover--below {
+  top: calc(100% + 8px);
+  bottom: auto;
+  transform-origin: top right;
+}
 @keyframes pin-in {
   from { opacity: 0; transform: translateY(6px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }

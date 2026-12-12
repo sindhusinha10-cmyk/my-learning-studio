@@ -29,6 +29,20 @@ function BulletList({ items, empty }) {
   );
 }
 
+const BULLET_SECTIONS = [
+  ['Found', 'found'],
+  ['Passed', 'passed'],
+  ['Failed', 'failed'],
+  ['Next', 'next'],
+];
+
+function bulletTone(key, text) {
+  if (key !== 'failed') return 'text-[var(--text)]';
+  const value = String(text || '');
+  // "0 failures", "no failures", "none" are good news; anything else is red.
+  return /^\s*(0|none|no)\b/i.test(value) ? 'text-[var(--muted-foreground)]' : 'text-[var(--danger)]';
+}
+
 export default function SubstepReportCard({
   title,
   code = '',
@@ -38,6 +52,7 @@ export default function SubstepReportCard({
   checks = [],
   found = [],
   left = [],
+  bullets = null,
   traceHref = '',
   traceLabel = 'View Full Allure & Trace Report',
   onOpenTrace = null,
@@ -107,14 +122,27 @@ export default function SubstepReportCard({
         </div>
       )}
 
-      <div>
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-          What It Found
-        </p>
-        <div className="mt-0.5">
-          <BulletList items={found} empty="Nothing recorded yet." />
+      {bullets ? (
+        BULLET_SECTIONS.map(([label, key]) => (
+          <div key={key}>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+              {label}
+            </p>
+            <p className={`mt-0.5 text-[11px] leading-snug ${bulletTone(key, bullets[key])}`}>
+              {bullets[key] || 'Nothing recorded.'}
+            </p>
+          </div>
+        ))
+      ) : (
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            What It Found
+          </p>
+          <div className="mt-0.5">
+            <BulletList items={found} empty="Nothing recorded yet." />
+          </div>
         </div>
-      </div>
+      )}
 
       <div>
         <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
