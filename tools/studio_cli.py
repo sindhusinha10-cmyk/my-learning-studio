@@ -80,6 +80,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_claim_w.add_argument('--agent', required=True)
     p_claim_w.add_argument('--ttl', type=int, default=900)
 
+    p_start_w = sub.add_parser('start-work-item')
+    p_start_w.add_argument('--id', required=True)
+    p_start_w.add_argument('--agent', required=True)
+
     p_done_w = sub.add_parser('complete-work-item')
     p_done_w.add_argument('--id', required=True)
     p_done_w.add_argument('--agent', required=True)
@@ -126,6 +130,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         out = mcp.get_work_inbox(args.subject, args.status)
     elif args.cmd == 'claim-work-item':
         out = mcp.claim_work_item(args.id, args.agent, ttl_seconds=args.ttl)
+    elif args.cmd == 'start-work-item':
+        out = mcp.start_work_item(args.id, args.agent)
     elif args.cmd == 'complete-work-item':
         out = mcp.complete_work_item(args.id, args.agent, args.summary, changed_files=args.changed_files)
     elif args.cmd == 'heartbeat-presence':

@@ -100,10 +100,56 @@ def inspect_command(command: str) -> Dict[str, Any]:
     return {'allowed': not violations, 'command': cmd, 'violations': violations}
 
 
+def _read_stdin_payload() -> Dict[str, Any]:
+    """Read a Claude Code hook JSON payload from stdin, or {} when absent."""
+    try:
+        if sys.stdin is None or sys.stdin.isatty():
+            return {}
+        raw = sys.stdin.read()
+    except (OSError, ValueError):
+        return {}
+    if not str(raw or '').strip():
+        return {}
+    try:
+        payload = json.loads(raw)
+    except ValueError:
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def _inspect_hook_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
+    tool_name = str(payload.get('tool_name') or '')
+    tool_input = payload.get('tool_input') or {}
+    if not isinstance(tool_input, dict):
+        tool_input = {}
+    if tool_name == 'Bash':
+        return inspect_command(str(tool_input.get('command') or ''))
+    path = str(tool_input.get('file_path') or tool_input.get('notebook_path') or '')
+    if not path:
+        return {'allowed': True, 'path': '', 'violations': []}
+    text = str(tool_input.get('content') or tool_input.get('new_string') or '')
+    if not text and Path(path).exists():
+        text = Path(path).read_text(encoding='utf-8', errors='ignore')
+    return inspect_write(path, text)
+
+
 def main() -> int:
     if len(sys.argv) < 2:
-        print(json.dumps({'allowed': False, 'error': 'Usage: pre_tool_use.py <file_path>'}))
-        return 2
+        try:
+            payload = _read_stdin_payload()
+            if not payload:
+                print(json.dumps({'allowed': False, 'error': 'Usage: pre_tool_use.py <file_path>'}))
+                return 2
+            res = _inspect_hook_payload(payload)
+            if res['allowed']:
+                return 0
+            print(json.dumps(res))
+            for violation in res.get('violations') or []:
+                print(violation.get('message', ''), file=sys.stderr)
+            return 2
+        except Exception as exc:  # noqa: BLE001
+            print('pre_tool_use hook error: ' + str(exc), file=sys.stderr)
+            return 1
     p = Path(sys.argv[1])
     text = p.read_text(encoding='utf-8', errors='ignore') if p.exists() else ''
     res = inspect_write(str(p), text)

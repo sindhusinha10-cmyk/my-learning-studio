@@ -163,7 +163,9 @@ try {
     JSON.stringify(posted)
   );
 
-  const dashes = await page.evaluate(() => (document.body.innerText.match(/[–—]/g) || []).length);
+  const dashes = await page.evaluate(
+    () => (document.body.innerText.match(new RegExp(`[${String.fromCharCode(0x2013, 0x2014)}]`, 'g')) || []).length
+  );
   check('no en or em dashes in rendered text', dashes === 0, `got ${dashes}`);
 } finally {
   await browser.close();

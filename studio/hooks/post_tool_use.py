@@ -286,7 +286,41 @@ def format_work_inbox_notice(items: List[Dict[str, Any]]) -> str:
     return '\n'.join(lines)
 
 
+def _read_stdin_payload() -> Dict[str, Any]:
+    """Read a Claude Code hook JSON payload from stdin, or {} when absent."""
+    try:
+        if sys.stdin is None or sys.stdin.isatty():
+            return {}
+        raw = sys.stdin.read()
+    except (OSError, ValueError):
+        return {}
+    if not str(raw or '').strip():
+        return {}
+    try:
+        payload = json.loads(raw)
+    except ValueError:
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
 def main(argv: Optional[List[str]] = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    # Hook mode (no CLI args): enrich defaults from the stdin JSON payload.
+    if not argv:
+        try:
+            payload = _read_stdin_payload()
+            if payload:
+                tool_input = payload.get('tool_input') or {}
+                if not isinstance(tool_input, dict):
+                    tool_input = {}
+                slug = str(tool_input.get('slug') or payload.get('slug') or '')
+                argv = [
+                    '--tool-name', str(payload.get('tool_name') or ''),
+                    '--target-path', str(tool_input.get('file_path') or tool_input.get('notebook_path') or ''),
+                    '--slug', slug,
+                ]
+        except Exception:  # noqa: BLE001
+            argv = []
     parser = argparse.ArgumentParser(description='Emit Universal Book Studio PostToolUse heartbeat/event')
     parser.add_argument('--event-type', default='tool.post_use')
     parser.add_argument('--agent-id', default=os.environ.get('STUDIO_AGENT_ID', 'agent'))

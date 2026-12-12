@@ -119,6 +119,18 @@ def test_work_item_claim_conflict_is_409_over_http(client, store):
     assert second.status_code == 409
 
 
+def test_work_item_start_over_http(client, store):
+    item = _make_item(store)
+    claimed = client.post(f"/api/v2/work-inbox/{item['id']}/claim", json={'agent_name': 'agent-a'})
+    assert claimed.status_code == 200
+    started = client.post(f"/api/v2/work-inbox/{item['id']}/start", json={'agent_name': 'agent-a'})
+    assert started.status_code == 200
+    assert started.json()['started'] is True
+    assert started.json()['item']['status'] == 'IN_PROGRESS'
+    again = client.post(f"/api/v2/work-inbox/{item['id']}/start", json={'agent_name': 'agent-a'})
+    assert again.status_code == 409
+
+
 def test_work_item_complete_by_wrong_agent_is_409(store):
     item = _make_item(store)
     store.claim_work_item(item['id'], 'agent-a')

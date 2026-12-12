@@ -184,6 +184,9 @@ class LearningStudioMCP:
     def claim_work_item(self, item_id: str, agent_name: str, ttl_seconds: int = 900) -> Dict[str, Any]:
         return self.store.claim_work_item(item_id, agent_name, ttl_seconds=ttl_seconds)
 
+    def start_work_item(self, item_id: str, agent_name: str) -> Dict[str, Any]:
+        return self.store.start_work_item(item_id, agent_name)
+
     def complete_work_item(
         self,
         item_id: str,
@@ -235,6 +238,7 @@ def list_mcp_tools() -> List[str]:
         'request_owner_gate',
         'get_work_inbox',
         'claim_work_item',
+        'start_work_item',
         'complete_work_item',
         'heartbeat_presence',
     ]
