@@ -408,10 +408,11 @@ export default function StudioShell({
         label: b.title,
         run: () => {
           setActiveBookSlug(b.slug);
+          const landingStop = landingStopFor(b.slug, acceptanceBySlug, books);
           if (routeLevel === 1 && onNavigateBook) {
-            onNavigateBook(b.slug, '3-4');
+            onNavigateBook(b.slug, landingStop);
           } else {
-            setActiveStop('3-4');
+            setActiveStop(landingStop);
           }
         },
       })),
@@ -447,10 +448,11 @@ export default function StudioShell({
           apiBase={apiBase}
           onSelectBook={(slug) => {
             setActiveBookSlug(slug);
+            const landingStop = landingStopFor(slug, acceptanceBySlug, books);
             if (routeLevel === 1 && onNavigateBook) {
-              onNavigateBook(slug, '3-4');
+              onNavigateBook(slug, landingStop);
             } else {
-              setActiveStop('3-4');
+              setActiveStop(landingStop);
             }
           }}
         />
