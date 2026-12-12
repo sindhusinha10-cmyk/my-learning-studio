@@ -439,6 +439,155 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
 
+    @router.get('/subjects/{slug}/step1/evidence')
+    async def get_step1_evidence(slug: str) -> Dict[str, Any]:
+        """Read-only Step 1 evidence: TOC tree, book-passage linkage, coverage, CA tagging.
+
+        Built from the subject's own artifacts under runtime/step1/<slug>/ plus the
+        syllabus and CA-tagging blueprints. A missing artifact is reported as
+        missing, never filled with placeholder rows.
+        """
+        from subject_reports import canonical_slug
+        try:
+            clean_slug = canonical_slug(slug)
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        root = Path(repo_root)
+        project = root / 'paper new nov'
+        step1_dir = project / 'runtime' / 'step1' / clean_slug
+
+        def _read(path: Path) -> Any:
+            try:
+                return json.loads(path.read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                return None
+
+        toc = _read(step1_dir / 'toc.json') or {}
+        skeleton = _read(step1_dir / 'skeleton.json') or {}
+        coverage = _read(step1_dir / 'coverage.json') or {}
+        validation = _read(step1_dir / 'validation.json') or {}
+        ca_blueprint = _read(project / 'work' / 'subjects' / clean_slug / 'blueprints' / 'blueprint-ca-tagging.json') or {}
+
+        book_titles = {
+            str(book.get('book_id')): str(book.get('title') or '')
+            for book in (toc.get('books') or []) if isinstance(book, dict) and book.get('book_id')
+        }
+        toc_rows = [r for r in (toc.get('toc') or []) if isinstance(r, dict)]
+        rows_by_id = {str(r.get('id')): r for r in toc_rows if r.get('id')}
+        nodes = [n for n in (skeleton.get('nodes') or []) if isinstance(n, dict)]
+
+        children = {}
+        for node in nodes:
+            parent = node.get('parent_id')
+            if parent:
+                children.setdefault(str(parent), []).append(node)
+
+        coverage_rows = [r for r in (coverage.get('rows') or []) if isinstance(r, dict)]
+        coverage_by_title = {}
+        for row in coverage_rows:
+            key = str(row.get('topic') or '').strip().lower()
+            if key:
+                coverage_by_title.setdefault(key, []).append(row)
+
+        ca_by_unit = {}
+        for unit in (ca_blueprint.get('units') or []):
+            if isinstance(unit, dict) and unit.get('unit_id'):
+                ca_by_unit[str(unit['unit_id'])] = unit
+
+        def _passages(source_map):
+            out = []
+            for item in source_map or []:
+                if not isinstance(item, dict):
+                    continue
+                book_id = str(item.get('book_id') or '')
+                out.append({
+                    'book_id': book_id,
+                    'book_title': book_titles.get(book_id, ''),
+                    'sheet_start': item.get('sheet_start'),
+                    'sheet_end': item.get('sheet_end'),
+                    'printed_label': item.get('printed_label'),
+                })
+            return out
+
+        def _node(node):
+            node_id = str(node.get('id') or '')
+            kids = children.get(node_id, [])
+            title_key = str(node.get('title') or '').strip().lower()
+            cov = coverage_by_title.get(title_key, [])
+            ca_units = [ca_by_unit[str(row.get('unit_id'))] for row in cov
+                        if str(row.get('unit_id')) in ca_by_unit]
+            return {
+                'id': node_id,
+                'parent_id': node.get('parent_id'),
+                'level': node.get('level'),
+                'title': node.get('title'),
+                'child_count': len(kids),
+                'passages': _passages(node.get('source_map')),
+                'coverage_units': [
+                    {
+                        'unit_id': row.get('unit_id'),
+                        'topic': row.get('topic'),
+                        'subtopic': row.get('subtopic'),
+                        'status': row.get('status'),
+                        'verdict': row.get('verdict'),
+                        'matched_row_id': row.get('matched_row_id'),
+                        'matched_row_title': row.get('matched_row_title'),
+                        'evidence': row.get('evidence') or [],
+                    }
+                    for row in cov
+                ],
+                'ca_applicable': bool(ca_units) and any(u.get('ca_applicable') for u in ca_units),
+                'children': [_node(kid) for kid in kids],
+            }
+
+        tree = [_node(n) for n in nodes if not n.get('parent_id')]
+        totals = coverage.get('totals') or {}
+        checks = [c for c in (validation.get('checks') or []) if isinstance(c, dict)]
+        return {
+            'ok': True,
+            'subject': clean_slug,
+            'schema_version': 'step1.evidence.v1',
+            'generated_at': toc.get('generated_at') or skeleton.get('generated_at') or '',
+            'acceptance_status': skeleton.get('acceptance_status') or 'PENDING_M4_REVIEW',
+            'books': [{'book_id': bid, 'title': title} for bid, title in sorted(book_titles.items())],
+            'coverage': {
+                'source': 'coverage.json' if coverage else 'missing',
+                'totals': totals,
+                'rows': [
+                    {
+                        'unit_id': row.get('unit_id'),
+                        'topic': row.get('topic'),
+                        'subtopic': row.get('subtopic'),
+                        'status': row.get('status'),
+                        'verdict': row.get('verdict'),
+                        'counts_as_coverage': row.get('counts_as_coverage'),
+                        'matched_row_id': row.get('matched_row_id'),
+                        'matched_row_title': row.get('matched_row_title'),
+                        'evidence': row.get('evidence') or [],
+                        'ca_applicable': bool((ca_by_unit.get(str(row.get('unit_id'))) or {}).get('ca_applicable')),
+                        'ca_reason': str((ca_by_unit.get(str(row.get('unit_id'))) or {}).get('reason') or ''),
+                    }
+                    for row in coverage_rows
+                ],
+            },
+            'ca_tagging': {
+                'source': 'blueprint-ca-tagging.json' if ca_blueprint else 'missing',
+                'totals': ca_blueprint.get('totals') or {},
+            },
+            'validation': {
+                'source': 'validation.json' if validation else 'missing',
+                'ok': bool(validation.get('ok')),
+                'passed': sum(1 for c in checks if c.get('ok')),
+                'total': len(checks),
+                'acceptance_status': (validation.get('report') or {}).get('acceptance_status') or '',
+                'checks': checks,
+            },
+            'tree': tree,
+            'node_count': len(nodes),
+            'toc_row_count': len(toc_rows),
+            'toc_rows_linked': sum(1 for r in toc_rows if r.get('id') in rows_by_id and r.get('sources')),
+        }
+
     # --- Proactive Suggestion Engine ---
     @router.get('/subjects/{slug}/suggestions')
     async def list_subject_suggestions(slug: str, step: Optional[str] = None, status: Optional[str] = None) -> Dict[str, Any]:

@@ -1292,3 +1292,124 @@ code,
 @media (prefers-reduced-motion: reduce) {
   .pin-popover { animation: none; }
 }
+
+/* Wave 1C: Step 1 sub-pipeline badges, animated progress fill, coverage
+   panel and TOC source tree. Teal is the LIVE brand color; WAITING_OWNER
+   is a solid amber. All motion is disabled under reduced motion. */
+:root,
+[data-theme="light"] {
+  --live-teal: #0F766E;
+  --live-teal-soft: rgba(15, 118, 110, 0.14);
+  --wait-amber: #B45309;
+  --wait-amber-soft: rgba(180, 83, 9, 0.14);
+}
+[data-theme="dark"] {
+  --live-teal: #5FD0C2;
+  --live-teal-soft: rgba(95, 208, 194, 0.16);
+  --wait-amber: #E0A84E;
+  --wait-amber-soft: rgba(224, 168, 78, 0.16);
+}
+
+.substep-badge--live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--live-teal);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--live-teal);
+  background: var(--live-teal-soft);
+  animation: live-breathe 2.4s ease-in-out infinite;
+}
+.substep-badge--waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--wait-amber);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: var(--wait-amber);
+}
+@keyframes live-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 var(--live-teal-soft); }
+  50% { box-shadow: 0 0 0 4px var(--live-teal-soft); }
+}
+
+.substep-progress {
+  position: relative;
+  height: 6px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--muted-bg);
+  overflow: hidden;
+}
+.substep-progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--success), var(--live-teal));
+  transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.substep-progress__fill--live {
+  background-image: linear-gradient(90deg, var(--success), var(--live-teal)), linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  background-size: 100% 100%, 40% 100%;
+  background-repeat: no-repeat;
+  animation: progress-shimmer 2.2s linear infinite;
+}
+@keyframes progress-shimmer {
+  from { background-position: 0 0, -40% 0; }
+  to { background-position: 0 0, 140% 0; }
+}
+
+.evidence-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  padding: 0.45rem 0.6rem;
+  min-width: 5.5rem;
+}
+.evidence-kpi__value {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+.evidence-kpi__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+}
+
+.toc-tree-node {
+  border-left: 2px solid var(--border);
+  padding-left: 0.5rem;
+}
+.toc-tree-node--matched {
+  border-left-color: var(--success);
+}
+.toc-source-quote {
+  border-left: 2px solid var(--accent);
+  background: var(--muted-bg);
+  padding: 0.35rem 0.5rem;
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--muted-foreground);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .substep-badge--live,
+  .substep-progress__fill,
+  .substep-progress__fill--live { animation: none; transition: none; }
+}

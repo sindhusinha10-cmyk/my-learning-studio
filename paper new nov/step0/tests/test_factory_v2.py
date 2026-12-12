@@ -92,6 +92,78 @@ def test_step_reports_valid_and_invalid_slug(client, store):
 
 
 # --------------------------------------------------------------------------
+# Step 1 evidence (read-only TOC linkage + coverage + CA tagging)
+# --------------------------------------------------------------------------
+def test_step1_evidence_links_nodes_to_books_and_coverage(client, tmp_path):
+    import json
+
+    step1_dir = tmp_path / 'paper new nov' / 'runtime' / 'step1' / 'modern-history'
+    step1_dir.mkdir(parents=True)
+    (step1_dir / 'toc.json').write_text(json.dumps({
+        'generated_at': '2026-12-12T00:00:00Z',
+        'books': [{'book_id': 'book_a', 'title': 'Modern India'}],
+        'toc': [{'id': 'toc-1', 'book_id': 'book_a', 'title': 'Wars', 'sources': [{'book_id': 'book_a'}]}],
+    }), encoding='utf-8')
+    (step1_dir / 'skeleton.json').write_text(json.dumps({
+        'acceptance_status': 'PENDING_M4_REVIEW',
+        'nodes': [
+            {'id': 'n-1', 'parent_id': None, 'level': 1, 'title': 'Wars',
+             'source_map': [{'book_id': 'book_a', 'sheet_start': 4, 'sheet_end': 9}]},
+            {'id': 'n-2', 'parent_id': 'n-1', 'level': 2, 'title': 'Doctrine of Lapse',
+             'source_map': [{'book_id': 'book_a', 'sheet_start': 10, 'sheet_end': 12}]},
+        ],
+    }), encoding='utf-8')
+    (step1_dir / 'coverage.json').write_text(json.dumps({
+        'totals': {'units': 1, 'covered_real': 1, 'partial': 0, 'gap': 0, 'topic_coverage_pct': 100.0},
+        'rows': [{'unit_id': 't-1-s1', 'topic': 'Wars', 'subtopic': 'Doctrine of Lapse',
+                  'status': 'COVERED', 'verdict': 'FULL', 'counts_as_coverage': True,
+                  'matched_row_id': 'toc-1', 'matched_row_title': 'Wars',
+                  'evidence': [{'book_id': 'book_a', 'sheet_start': 10, 'sheet_end': 12}]}],
+    }), encoding='utf-8')
+    (step1_dir / 'validation.json').write_text(json.dumps({
+        'ok': True,
+        'checks': [{'check': 'toc_nodes_complete', 'ok': True, 'detail': 'fine'}],
+    }), encoding='utf-8')
+    ca_dir = tmp_path / 'paper new nov' / 'work' / 'subjects' / 'modern-history' / 'blueprints'
+    ca_dir.mkdir(parents=True)
+    (ca_dir / 'blueprint-ca-tagging.json').write_text(json.dumps({
+        'totals': {'units': 1, 'ca_applicable': 1},
+        'units': [{'unit_id': 't-1-s1', 'title': 'Wars', 'ca_applicable': True, 'reason': 'chronology'}],
+    }), encoding='utf-8')
+
+    resp = client.get('/api/v2/subjects/modern-history/step1/evidence')
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body['ok'] is True
+    assert body['subject'] == 'modern-history'
+    assert body['node_count'] == 2
+    assert body['books'] == [{'book_id': 'book_a', 'title': 'Modern India'}]
+    top = body['tree'][0]
+    assert top['id'] == 'n-1'
+    assert top['child_count'] == 1
+    assert top['passages'][0]['book_title'] == 'Modern India'
+    assert top['coverage_units'][0]['unit_id'] == 't-1-s1'
+    assert top['ca_applicable'] is True
+    assert top['children'][0]['id'] == 'n-2'
+    assert body['coverage']['totals']['topic_coverage_pct'] == 100.0
+    assert body['validation']['passed'] == 1
+    assert body['ca_tagging']['totals']['ca_applicable'] == 1
+
+
+def test_step1_evidence_missing_artifacts_are_reported_not_invented(client, tmp_path):
+    resp = client.get('/api/v2/subjects/modern-history/step1/evidence')
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body['tree'] == []
+    assert body['coverage']['source'] == 'missing'
+    assert body['validation']['source'] == 'missing'
+    assert body['ca_tagging']['source'] == 'missing'
+
+    bad = client.get('/api/v2/subjects/INVALID SLUG/step1/evidence')
+    assert bad.status_code == 400
+
+
+# --------------------------------------------------------------------------
 # Jobs: cancel
 # --------------------------------------------------------------------------
 def test_cancel_job(client, store):
