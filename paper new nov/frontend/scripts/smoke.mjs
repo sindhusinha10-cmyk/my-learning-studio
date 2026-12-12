@@ -476,7 +476,11 @@ try {
       if (req.url().includes('/api/v2/work-inbox') && req.method() === 'POST') posted = req.postDataJSON();
     });
     await popover.locator('textarea').fill('Tighten the chapter 3 intro.');
-    await popover.getByRole('button', { name: /Pin & move on/ }).click();
+    // The popover animates in, so the button can sit outside the viewport for a
+    // moment; scroll it into view before clicking instead of racing the motion.
+    const pinButton = popover.getByRole('button', { name: /Pin & move on/ });
+    await pinButton.scrollIntoViewIfNeeded();
+    await pinButton.click();
     await page.waitForTimeout(500);
     check(
       'pin posts to the work inbox',
