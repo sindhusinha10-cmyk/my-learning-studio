@@ -139,6 +139,20 @@ export default function SubstepPipelineTrack({
     subject ? `/api/v2/subjects/${encodeURIComponent(subject)}/substeps` : null
   );
 
+  // The ledger is a snapshot: refresh it when the workspace changes and when
+  // the tab becomes visible again, so a step that finished elsewhere shows
+  // up without a manual reload.
+  const reloadLedger = ledger.reload;
+  useEffect(() => {
+    if (!subject) return undefined;
+    reloadLedger();
+    function onVisible() {
+      if (document.visibilityState === 'visible') reloadLedger();
+    }
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [subject, reloadLedger]);
+
   const data = ledger.data;
   const allStops = useMemo(() => (Array.isArray(data?.stops) ? data.stops : []), [data]);
 

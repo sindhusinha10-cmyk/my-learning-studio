@@ -356,6 +356,52 @@ const API_ROUTES = [
     () => ({ manifest: { chapters: {}, summary: null } }),
   ],
   [(u) => u.pathname === '/api/step4/book', () => ({ chapter_count: 1, book: { exists: false } })],
+  // Wave 1C workspace APIs.
+  [
+    (u) => /^\/api\/v2\/subjects\/[^/]+\/substeps$/.test(u.pathname),
+    () => SUBSTEPS_LEDGER,
+  ],
+  [
+    (u) => /^\/api\/v2\/subjects\/[^/]+\/media-provenance$/.test(u.pathname),
+    () => MEDIA_PROVENANCE,
+  ],
+  [
+    (u) => /^\/api\/v2\/subjects\/[^/]+\/pilot-calibration$/.test(u.pathname),
+    () => PILOT_CALIBRATION,
+  ],
+  [
+    (u, method) =>
+      /^\/api\/v2\/subjects\/[^/]+\/pilot-calibration\/dry-run$/.test(u.pathname) && method === 'POST',
+    () => ({
+      ok: true,
+      dry_run: true,
+      offline: true,
+      paid_ai_calls: 0,
+      checks: [{ name: 'benchmark_file', ok: true, detail: 'benchmark present' }],
+      candidates: [],
+    }),
+  ],
+  [
+    (u) => u.pathname === '/api/step0/ocr-health',
+    () => ({
+      ok: true,
+      subject: 'economy',
+      status: 'CLEAN',
+      files_total: 1,
+      files_scanned: 1,
+      broken_glyph_count: 0,
+      unreadable_token_count: 0,
+      broken_glyph_ratio_per_1k: 0,
+      unreadable_token_ratio: 0,
+      note: '',
+    }),
+  ],
+  [
+    (u, method) => /^\/api\/step0\/quarantine\/[^/]+\/action$/.test(u.pathname) && method === 'POST',
+    () => ({ ok: true, ticket: { ticket_id: 'qt_1', status: 'EXCLUDE' } }),
+  ],
+  [(u) => /^\/api\/v2\/subjects\/[^/]+\/quarantine$/.test(u.pathname), () => ({ ok: true, tickets: [] })],
+  [(u) => /^\/api\/step0\/linked-materials$/.test(u.pathname), () => ({ ok: true, books: [] })],
 ];
 
 // Open a page with the service worker and SSE disabled, the theme preselected,
