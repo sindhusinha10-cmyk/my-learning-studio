@@ -1,0 +1,176 @@
+# Modern History Blueprint: SVG Diagrams
+# Generated 2026-12-12
+
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "svg-diagrams",
+  "subject": "modern-history",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "SVG diagram specifications for modern history chapters: timelines, maps, battle diagrams and cultural heritage panels. Every diagram is composed from live skeleton nodes and stays legible in print and on mobile.",
+  "diagram_categories": {
+    "chronology-timeline": {
+      "id": "mh-dd-01",
+      "name": "Chronology Timeline",
+      "description": "Vertical or horizontal event strips for a period: acts, wars, movements and founding dates in order.",
+      "subtypes": [
+        {
+          "id": "mh-dd-01-t1",
+          "name": "Company to Crown Timeline",
+          "scale": "span: 1600-1858",
+          "components": [
+            {"component_id": "timeline-1600", "label": "East India Company charter", "year": 1600, "type": "charter"},
+            {"component_id": "timeline-1757", "label": "Battle of Plassey", "year": 1757, "type": "battle"},
+            {"component_id": "timeline-1764", "label": "Battle of Buxar", "year": 1764, "type": "battle"},
+            {"component_id": "timeline-1765", "label": "Diwani of Bengal", "year": 1765, "type": "territorial"},
+            {"component_id": "timeline-1857", "label": "Revolt of 1857", "year": 1857, "type": "revolt"},
+            {"component_id": "timeline-1858", "label": "Crown rule begins", "year": 1858, "type": "administration"}
+          ]
+        },
+        {
+          "id": "mh-dd-01-t2",
+          "name": "National Movement Timeline",
+          "scale": "span: 1885-1947",
+          "components": [
+            {"component_id": "timeline-1885", "label": "Indian National Congress founded", "year": 1885, "type": "organization"},
+            {"component_id": "timeline-1905", "label": "Partition of Bengal", "year": 1905, "type": "administration"},
+            {"component_id": "timeline-1919", "label": "Rowlatt Act, Jallianwala Bagh", "year": 1919, "type": "repression"},
+            {"component_id": "timeline-1920", "label": "Non-Cooperation begins", "year": 1920, "type": "movement"},
+            {"component_id": "timeline-1930", "label": "Dandi March, Salt Satyagraha", "year": 1930, "type": "movement"},
+            {"component_id": "timeline-1942", "label": "Quit India", "year": 1942, "type": "movement"},
+            {"component_id": "timeline-1947", "label": "Independence and Partition", "year": 1947, "type": "outcome"}
+          ]
+        }
+      ],
+      "layout_style": "alternating_left_right",
+      "color_scheme": "ink_on_parchment"
+    },
+    "thematic-map": {
+      "id": "mh-dd-02",
+      "name": "Thematic Map",
+      "description": "Colonial-era and regional maps: presidency growth, 1857 centres, MP districts and cultural heritage sites.",
+      "subtypes": [
+        {
+          "id": "mh-dd-02-t1",
+          "name": "Territorial Expansion Map",
+          "scale": "region: Indian subcontinent",
+          "keywords": ["presidencies", "diwani", "doctrine of lapse", "annexation", "subsidiary alliance"],
+          "components": [
+            {"component_id": "map-bengal", "label": "Bengal Presidency", "type": "region"},
+            {"component_id": "map-madras", "label": "Madras Presidency", "type": "region"},
+            {"component_id": "map-bombay", "label": "Bombay Presidency", "type": "region"},
+            {"component_id": "map-central", "label": "Central India Agency", "type": "region"}
+          ]
+        },
+        {
+          "id": "mh-dd-02-t2",
+          "name": "1857 Centres Map",
+          "scale": "region: north and central India",
+          "keywords": ["meerut", "delhi", "kanpur", "lucknow", "jhansi", "jabalpur"],
+          "components": [
+            {"component_id": "map-meerut", "label": "Meerut", "type": "origin"},
+            {"component_id": "map-delhi", "label": "Delhi", "type": "political_centre"},
+            {"component_id": "map-kanpur", "label": "Kanpur", "type": "flashpoint"},
+            {"component_id": "map-lucknow", "label": "Lucknow", "type": "flashpoint"},
+            {"component_id": "map-jhansi", "label": "Jhansi", "type": "flashpoint"},
+            {"component_id": "map-jabalpur", "label": "Jabalpur", "type": "regional"}
+          ]
+        },
+        {
+          "id": "mh-dd-02-t3",
+          "name": "Madhya Pradesh Heritage Map",
+          "scale": "region: Madhya Pradesh",
+          "keywords": ["madhya pradesh", "malwa", "bundelkhand", "jabalpur", "reorganisation"],
+          "components": [
+            {"component_id": "map-mp-bhopal", "label": "Bhopal", "type": "capital"},
+            {"component_id": "map-mp-jabalpur", "label": "Jabalpur", "type": "city"},
+            {"component_id": "map-mp-indore", "label": "Indore", "type": "city"},
+            {"component_id": "map-mp-gwalior", "label": "Gwalior", "type": "city"},
+            {"component_id": "map-mp-malwa", "label": "Malwa plateau", "type": "region"},
+            {"component_id": "map-mp-bundelkhand", "label": "Bundelkhand", "type": "region"}
+          ]
+        }
+      ],
+      "layout_style": "map_with_legend",
+      "color_scheme": "muted_terrain"
+    },
+    "battle-diagram": {
+      "id": "mh-dd-03",
+      "name": "Battle Diagram",
+      "description": "Force positions, phases and outcomes for the battles a chapter covers.",
+      "subtypes": [
+        {
+          "id": "mh-dd-03-t1",
+          "name": "Plassey Phase Diagram",
+          "scale": "interaction: 1757",
+          "phases": [
+            {"phase_id": "plassey-1", "name": "Initial positions", "actors": ["East India Company", "Nawab of Bengal"]},
+            {"phase_id": "plassey-2", "name": "Defection of Mir Jafar", "actors": ["East India Company", "Mir Jafar's troops"]},
+            {"phase_id": "plassey-3", "name": "Nawab's retreat", "actors": ["Nawab of Bengal", "East India Company"]}
+          ]
+        },
+        {
+          "id": "mh-dd-03-t2",
+          "name": "1857 Siege Structure",
+          "scale": "interaction: 1857",
+          "phases": [
+            {"phase_id": "revolt-1", "name": "Mutiny spreads", "actors": ["sepoys", "British garrison"]},
+            {"phase_id": "revolt-2", "name": "Delhi proclamation", "actors": ["Bahadur Shah Zafar", "sepoys"]},
+            {"phase_id": "revolt-3", "name": "British reconquest", "actors": ["British forces", "rebel groups"]}
+          ]
+        }
+      ],
+      "layout_style": "phase_columns_with_arrows",
+      "color_scheme": "two_side_contrast"
+    },
+    "cultural-heritage": {
+      "id": "mh-dd-04",
+      "name": "Cultural Heritage Panel",
+      "description": "Architecture, monuments, festivals and arts tied to a period or region, drawn as labelled silhouette panels.",
+      "subtypes": [
+        {
+          "id": "mh-dd-04-t1",
+          "name": "Monument Panels",
+          "scale": "region: Madhya Pradesh",
+          "keywords": ["sanchi", "khajuraho", "gwalior fort", "bhimbetka", "orchha"],
+          "components": [
+            {"component_id": "heritage-sanchi", "label": "Sanchi Stupa", "type": "monument"},
+            {"component_id": "heritage-khajuraho", "label": "Khajuraho temples", "type": "monument"},
+            {"component_id": "heritage-gwalior", "label": "Gwalior Fort", "type": "fort"},
+            {"component_id": "heritage-bhimbetka", "label": "Bhimbetka rock shelters", "type": "archaeology"}
+          ]
+        },
+        {
+          "id": "mh-dd-04-t2",
+          "name": "Arts and Crafts Panels",
+          "scale": "region: Madhya Pradesh",
+          "keywords": ["chanderi", "maheshwari", "gond painting", "bhops", "zari"],
+          "components": [
+            {"component_id": "craft-chanderi", "label": "Chanderi weaving", "type": "textile"},
+            {"component_id": "craft-maheshwari", "label": "Maheshwari weaving", "type": "textile"},
+            {"component_id": "craft-gond", "label": "Gond painting", "type": "painting"}
+          ]
+        }
+      ],
+      "layout_style": "grid_panels_with_captions",
+      "color_scheme": "heritage_warm"
+    }
+  },
+  "styling_standards": {
+    "stroke_min_pixels": "12px",
+    "stroke_standard": "2px for main paths, 1px for sub-elements",
+    "font_min_pt": "9pt",
+    "font_standard": "10pt system-ui",
+    "font_weight": "400 for body, 600 for headers",
+    "text_align_horizontal": "center",
+    "transition_in_ms": "300",
+    "animation_on_hover": "fade_in_scale",
+    "svg_max_width_pixels": "2000"
+  },
+  "accessibility_features": {
+    "aria_labels": "true",
+    "screen_reader_tts": "true",
+    "high_contrast_mode": "true",
+    "reduced_motion_respected": "true"
+  },
+  "export_format": "svg"
+}

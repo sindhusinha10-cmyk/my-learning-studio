@@ -1,0 +1,199 @@
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "writing-storytelling",
+  "subject": "economy",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "Writing style, narrative structure and pedagogical storytelling guidelines for economy chapters, following TEACHING-STANDARD-02 (freedom in form, rigor in outcomes).",
+  "narrative_framework": {
+    "approach": "mechanism_first_economic_storytelling",
+    "core_principle": "Each chapter explains what happens, how it happens, why it matters and how the facts relate, grounded in a real mechanism rather than a list of facts.",
+    "form_rule": "The eight-beat pattern is available, not mandated. Form follows evidence and the learner goal for each topic.",
+    "story_arc_template": {
+      "act_1": {
+        "name": "The Economic Question",
+        "purpose": "Present the problem, the measurement or the institutional setting, and define the terms a learner needs before the mechanism.",
+        "length_ratio": 0.25,
+        "elements": [
+          "context",
+          "definitions",
+          "the_measure_or_institution",
+          "first_evidence"
+        ]
+      },
+      "act_2": {
+        "name": "The Mechanism",
+        "purpose": "Explain how the pieces interact: the chain, the feedback, the trade-off, with a worked example and a visual where the relation is hard to hold in the head.",
+        "length_ratio": 0.45,
+        "elements": [
+          "mechanism",
+          "worked_example",
+          "visual_relation",
+          "data_table"
+        ]
+      },
+      "act_3": {
+        "name": "Current Position and Application",
+        "purpose": "Bring the mechanism to 2024-2026 with a sourced and dated current development, then test the learner on an unseen question.",
+        "length_ratio": 0.3,
+        "elements": [
+          "current_development",
+          "mp_linkage",
+          "exam_angle",
+          "transfer_test"
+        ]
+      }
+    },
+    "evidence_rules": [
+      "Every consequential figure carries a source and an as-of date.",
+      "Established fact, consensus, interpretation and uncertainty are visibly distinct.",
+      "Where good sources disagree, the chapter says so."
+    ],
+    "dash_rule": "Zero U+2013 and zero U+2014. Plain ASCII hyphen only."
+  },
+  "topic_style_map": [
+    {
+      "topic": "t-1",
+      "topic_title": "National Income Accounting",
+      "part": "Foundations, Development Strategy and Current Affairs",
+      "recommended_form": "identity_or_flow_explanation_with_one_diagram"
+    },
+    {
+      "topic": "t-2",
+      "topic_title": "Poverty, Inequality and Human Development",
+      "part": "Foundations, Development Strategy and Current Affairs",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-3",
+      "topic_title": "Planning, Development Strategy and Sustainability",
+      "part": "Foundations, Development Strategy and Current Affairs",
+      "recommended_form": "policy_and_history_narrative"
+    },
+    {
+      "topic": "t-4",
+      "topic_title": "Current Economic Affairs",
+      "part": "Foundations, Development Strategy and Current Affairs",
+      "recommended_form": "policy_and_history_narrative"
+    },
+    {
+      "topic": "t-5",
+      "topic_title": "Population and Demography",
+      "part": "Population, Labour and Employment",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-6",
+      "topic_title": "Labour Force, Employment and Unemployment",
+      "part": "Population, Labour and Employment",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-7",
+      "topic_title": "Wages, Labour Legislation and Social Security",
+      "part": "Population, Labour and Employment",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-8",
+      "topic_title": "Land Reforms and Agricultural Structure",
+      "part": "Agriculture and the Rural Economy",
+      "recommended_form": "policy_and_history_narrative"
+    },
+    {
+      "topic": "t-9",
+      "topic_title": "Cropping Patterns, Irrigation and the Green Revolution",
+      "part": "Agriculture and the Rural Economy",
+      "recommended_form": "state_or_sector_narrative_with_season_matrix"
+    },
+    {
+      "topic": "t-10",
+      "topic_title": "Farm Credit, Prices and Marketing",
+      "part": "Agriculture and the Rural Economy",
+      "recommended_form": "state_or_sector_narrative_with_season_matrix"
+    },
+    {
+      "topic": "t-11",
+      "topic_title": "Food Security, Animal Husbandry and Fisheries",
+      "part": "Agriculture and the Rural Economy",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-12",
+      "topic_title": "Industrial Policy, Public Sector and Liberalisation",
+      "part": "Industry, Minerals and Infrastructure",
+      "recommended_form": "policy_and_history_narrative"
+    },
+    {
+      "topic": "t-13",
+      "topic_title": "Small Industry, Minerals and Energy",
+      "part": "Industry, Minerals and Infrastructure",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-14",
+      "topic_title": "Transport, Ports, Digital and Urban Infrastructure",
+      "part": "Industry, Minerals and Infrastructure",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-15",
+      "topic_title": "Money, Inflation and Monetary Policy",
+      "part": "Money, Banking and Financial Markets",
+      "recommended_form": "identity_or_flow_explanation_with_one_diagram"
+    },
+    {
+      "topic": "t-16",
+      "topic_title": "Banking, Bad Loans and Financial Inclusion",
+      "part": "Money, Banking and Financial Markets",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-17",
+      "topic_title": "Capital Markets, Insurance and Digital Payments",
+      "part": "Money, Banking and Financial Markets",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-18",
+      "topic_title": "Government Budget, Deficits and Public Debt",
+      "part": "Public Finance and the External Sector",
+      "recommended_form": "identity_or_flow_explanation_with_one_diagram"
+    },
+    {
+      "topic": "t-19",
+      "topic_title": "Taxation and Fiscal Federalism",
+      "part": "Public Finance and the External Sector",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-20",
+      "topic_title": "Balance of Payments, Trade and the Exchange Rate",
+      "part": "Public Finance and the External Sector",
+      "recommended_form": "identity_or_flow_explanation_with_one_diagram"
+    },
+    {
+      "topic": "t-21",
+      "topic_title": "Foreign Investment, Aid and International Institutions",
+      "part": "Public Finance and the External Sector",
+      "recommended_form": "institutions_and_indicators_narrative"
+    },
+    {
+      "topic": "t-22",
+      "topic_title": "Agriculture and Irrigation in Madhya Pradesh",
+      "part": "Madhya Pradesh Economy and Development",
+      "recommended_form": "state_or_sector_narrative_with_season_matrix"
+    },
+    {
+      "topic": "t-23",
+      "topic_title": "Industry, Minerals and Energy in Madhya Pradesh",
+      "part": "Madhya Pradesh Economy and Development",
+      "recommended_form": "state_or_sector_narrative_with_season_matrix"
+    },
+    {
+      "topic": "t-24",
+      "topic_title": "Infrastructure, Social Indicators and the State Budget",
+      "part": "Madhya Pradesh Economy and Development",
+      "recommended_form": "institutions_and_indicators_narrative"
+    }
+  ]
+}

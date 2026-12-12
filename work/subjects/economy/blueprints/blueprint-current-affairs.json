@@ -1,0 +1,959 @@
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "current-affairs",
+  "subject": "economy",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "Current affairs data bindings: each economy current file bound to its syllabus topic and the textbook evidence that already covers that topic.",
+  "source_dir": "work/subjects/economy/current",
+  "summary": {
+    "current_files": 25,
+    "bound_to_syllabus": 25,
+    "unbound": []
+  },
+  "data_bindings": [
+    {
+      "file": "ca_01_india_national_income_gdp.md",
+      "syllabus_topics": [
+        "t-1"
+      ],
+      "syllabus_topic_title": "National Income Accounting",
+      "syllabus_subtopics": [
+        "t-1-s1",
+        "t-1-s2",
+        "t-1-s3",
+        "t-1-s4",
+        "t-1-s5",
+        "t-1-s6"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "252e31f31fb1c3a0511e33a2",
+          "title": "National Income (1)",
+          "sheet_start": 6,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "252e31f31fb1c3a0511e33a2",
+          "title": "National Income (1)",
+          "sheet_start": 4,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 29,
+          "sheet_end": 31
+        }
+      ],
+      "coverage_units": 6,
+      "coverage_units_credited": 6
+    },
+    {
+      "file": "ca_02_india_poverty_inequality_hdi.md",
+      "syllabus_topics": [
+        "t-2"
+      ],
+      "syllabus_topic_title": "Poverty, Inequality and Human Development",
+      "syllabus_subtopics": [
+        "t-2-s1",
+        "t-2-s2",
+        "t-2-s3",
+        "t-2-s4",
+        "t-2-s5",
+        "t-2-s6"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "bdb48a89da9fe529885ac47e",
+          "title": "Human Development (1)",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "ae3fd1b05cd0487743631050",
+          "title": "Poverty-Inequality--Hunger-Final_1694077655",
+          "sheet_start": 1,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "bdb48a89da9fe529885ac47e",
+          "title": "Human Development (1)",
+          "sheet_start": 2,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "f82e6b4fe485c54c810e8f7a",
+          "title": "Human Development",
+          "sheet_start": 17,
+          "sheet_end": 24
+        }
+      ],
+      "coverage_units": 6,
+      "coverage_units_credited": 6
+    },
+    {
+      "file": "ca_03_india_planning_sustainability_netzero.md",
+      "syllabus_topics": [
+        "t-3"
+      ],
+      "syllabus_topic_title": "Planning, Development Strategy and Sustainability",
+      "syllabus_subtopics": [
+        "t-3-s1",
+        "t-3-s2",
+        "t-3-s3",
+        "t-3-s4",
+        "t-3-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "0bf975cc5434c81cb9ac6568",
+          "title": "NITI Aayog",
+          "sheet_start": 2,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "b6cabcc2a80b00ca84f9e1a8",
+          "title": "Five Year Plans",
+          "sheet_start": 1,
+          "sheet_end": 29
+        },
+        {
+          "book_id": "0bf975cc5434c81cb9ac6568",
+          "title": "NITI Aayog",
+          "sheet_start": 6,
+          "sheet_end": 7
+        },
+        {
+          "book_id": "0adaf5fc49782fa1fd29ed83",
+          "title": "The Indian Economy by Sanjiv Verma (z-lib.org)",
+          "sheet_start": 110,
+          "sheet_end": 123
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_04_india_macro_current_affairs_compendium.md",
+      "syllabus_topics": [
+        "t-4"
+      ],
+      "syllabus_topic_title": "Current Economic Affairs",
+      "syllabus_subtopics": [
+        "t-4-s1",
+        "t-4-s2",
+        "t-4-s3",
+        "t-4-s4",
+        "t-4-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "3b6e275858b4f81b8a2b650e",
+          "title": "Growth-and-Development--FINAL-Final_1694077628",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+          "title": "Union Budget, Direct and Indirect Taxation, Trade and Regulatory Reforms in India (2024 to 2026)",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+          "title": "Union Budget, Direct and Indirect Taxation, Trade and Regulatory Reforms in India (2024 to 2026)",
+          "sheet_start": 3,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "ca_04_mp_governance_districts_river_interlinking_science",
+          "title": "Madhya Pradesh Current Affairs: 55-District Governance, e-District Architecture and Ken-Betwa Interlinking Science",
+          "sheet_start": 1,
+          "sheet_end": 3
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_05_india_population_demography.md",
+      "syllabus_topics": [
+        "t-5"
+      ],
+      "syllabus_topic_title": "Population and Demography",
+      "syllabus_subtopics": [
+        "t-5-s1",
+        "t-5-s2",
+        "t-5-s3",
+        "t-5-s4",
+        "t-5-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "f6cd33ddda6ba0243361427e",
+          "title": "Population-and-Demographic-dividend-Final_1694077676",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "141cf6a7df1519f3631ab61d",
+          "title": "Population 2",
+          "sheet_start": 27,
+          "sheet_end": 29
+        },
+        {
+          "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+          "title": "Demography, Census Data, Wages, Four Labour Codes and Social Security in India",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "252e31f31fb1c3a0511e33a2",
+          "title": "National Income (1)",
+          "sheet_start": 6,
+          "sheet_end": 6
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_06_india_labour_employment_ai.md",
+      "syllabus_topics": [
+        "t-6"
+      ],
+      "syllabus_topic_title": "Labour Force, Employment and Unemployment",
+      "syllabus_subtopics": [
+        "t-6-s1",
+        "t-6-s2",
+        "t-6-s3",
+        "t-6-s4",
+        "t-6-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "0e44883b22022a3731143d55",
+          "title": "Class-24-Unemployment-and-Labour-Reforms-final-File_1694077689",
+          "sheet_start": 1,
+          "sheet_end": 31
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_07_india_wages_labour_codes_social_security.md",
+      "syllabus_topics": [
+        "t-7"
+      ],
+      "syllabus_topic_title": "Wages, Labour Legislation and Social Security",
+      "syllabus_subtopics": [
+        "t-7-s1",
+        "t-7-s2",
+        "t-7-s3",
+        "t-7-s4",
+        "t-7-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+          "title": "Demography, Census Data, Wages, Four Labour Codes and Social Security in India",
+          "sheet_start": 2,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 307,
+          "sheet_end": 308
+        },
+        {
+          "book_id": "eco_res_02_demography_labour_codes_wages_social_security",
+          "title": "Demography, Census Data, Wages, Four Labour Codes and Social Security in India",
+          "sheet_start": 3,
+          "sheet_end": 3
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_08_india_land_reforms_agristack.md",
+      "syllabus_topics": [
+        "t-8"
+      ],
+      "syllabus_topic_title": "Land Reforms and Agricultural Structure",
+      "syllabus_subtopics": [
+        "t-8-s1",
+        "t-8-s2",
+        "t-8-s3",
+        "t-8-s4",
+        "t-8-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 203,
+          "sheet_end": 206
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_09_india_cropping_irrigation_climate_agri.md",
+      "syllabus_topics": [
+        "t-9"
+      ],
+      "syllabus_topic_title": "Cropping Patterns, Irrigation and the Green Revolution",
+      "syllabus_subtopics": [
+        "t-9-s1",
+        "t-9-s2",
+        "t-9-s3",
+        "t-9-s4",
+        "t-9-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "mp_econ_t22_s2_major_crops",
+          "title": "Agriculture and Irrigation in Madhya Pradesh: Major Food and Cash Crops and Their Regions",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "title": "Agriculture, Irrigation, Procurement and the Tribal Economy of Madhya Pradesh",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "title": "Agriculture, Irrigation, Procurement and the Tribal Economy of Madhya Pradesh",
+          "sheet_start": 2,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "eebcfe273463858694a062a7",
+          "title": "Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org)",
+          "sheet_start": 35,
+          "sheet_end": 35
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_10_india_farm_credit_msp_marketing.md",
+      "syllabus_topics": [
+        "t-10"
+      ],
+      "syllabus_topic_title": "Farm Credit, Prices and Marketing",
+      "syllabus_subtopics": [
+        "t-10-s1",
+        "t-10-s2",
+        "t-10-s3",
+        "t-10-s4",
+        "t-10-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "eebcfe273463858694a062a7",
+          "title": "Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org)",
+          "sheet_start": 220,
+          "sheet_end": 220
+        },
+        {
+          "book_id": "d62dd2b2e8d1c3985c29cd23",
+          "title": "31 RBI",
+          "sheet_start": 3,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "title": "VISION IAS MAINS 365 ECONOMY 2020",
+          "sheet_start": 80,
+          "sheet_end": 80
+        },
+        {
+          "book_id": "252e31f31fb1c3a0511e33a2",
+          "title": "National Income (1)",
+          "sheet_start": 9,
+          "sheet_end": 9
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_11_india_food_security_allied_sectors.md",
+      "syllabus_topics": [
+        "t-11"
+      ],
+      "syllabus_topic_title": "Food Security, Animal Husbandry and Fisheries",
+      "syllabus_subtopics": [
+        "t-11-s1",
+        "t-11-s2",
+        "t-11-s3",
+        "t-11-s4",
+        "t-11-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "mp_econ_t22_s4_msp_procurement_food_security",
+          "title": "Agriculture and Irrigation in Madhya Pradesh: Procurement, MSP Operations and Food Security",
+          "sheet_start": 4,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "mp_econ_t22_s4_msp_procurement_food_security",
+          "title": "Agriculture and Irrigation in Madhya Pradesh: Procurement, MSP Operations and Food Security",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "title": "VISION IAS MAINS 365 ECONOMY 2020",
+          "sheet_start": 82,
+          "sheet_end": 82
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_12_india_industry_pli_semiconductors.md",
+      "syllabus_topics": [
+        "t-12"
+      ],
+      "syllabus_topic_title": "Industrial Policy, Public Sector and Liberalisation",
+      "syllabus_subtopics": [
+        "t-12-s1",
+        "t-12-s2",
+        "t-12-s3",
+        "t-12-s4",
+        "t-12-s5",
+        "t-12-s6"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "355945ec093136c87fe75a08",
+          "title": "21 liberalisation and privatisation",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eebcfe273463858694a062a7",
+          "title": "Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org)",
+          "sheet_start": 275,
+          "sheet_end": 275
+        }
+      ],
+      "coverage_units": 6,
+      "coverage_units_credited": 6
+    },
+    {
+      "file": "ca_13_india_msme_critical_minerals_energy.md",
+      "syllabus_topics": [
+        "t-13"
+      ],
+      "syllabus_topic_title": "Small Industry, Minerals and Energy",
+      "syllabus_subtopics": [
+        "t-13-s1",
+        "t-13-s2",
+        "t-13-s3",
+        "t-13-s4",
+        "t-13-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "mp_econ_t23_s1_mineral_deposits",
+          "title": "Industry, Minerals and Energy in Madhya Pradesh: Location of Mineral Deposits",
+          "sheet_start": 1,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "title": "Minerals, Transport Infrastructure, Capital Markets, Insurance and Pension Regulation in India",
+          "sheet_start": 1,
+          "sheet_end": 1
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_14_india_transport_ports_dpi_urban.md",
+      "syllabus_topics": [
+        "t-14"
+      ],
+      "syllabus_topic_title": "Transport, Ports, Digital and Urban Infrastructure",
+      "syllabus_subtopics": [
+        "t-14-s1",
+        "t-14-s2",
+        "t-14-s3",
+        "t-14-s4",
+        "t-14-s5",
+        "t-14-s6"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "title": "VISION IAS MAINS 365 ECONOMY 2020",
+          "sheet_start": 110,
+          "sheet_end": 110
+        },
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "title": "Minerals, Transport Infrastructure, Capital Markets, Insurance and Pension Regulation in India",
+          "sheet_start": 2,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 289,
+          "sheet_end": 289
+        }
+      ],
+      "coverage_units": 6,
+      "coverage_units_credited": 6
+    },
+    {
+      "file": "ca_15_india_money_inflation_rbi_mpc.md",
+      "syllabus_topics": [
+        "t-15"
+      ],
+      "syllabus_topic_title": "Money, Inflation and Monetary Policy",
+      "syllabus_subtopics": [
+        "t-15-s1",
+        "t-15-s2",
+        "t-15-s3",
+        "t-15-s4",
+        "t-15-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "7a9300a845ce067717a803ad",
+          "title": "Money",
+          "sheet_start": 18,
+          "sheet_end": 21
+        },
+        {
+          "book_id": "728a823c4580bea688ce0857",
+          "title": "Indian Economy Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 13,
+          "sheet_end": 46
+        },
+        {
+          "book_id": "688db6816f68265dca1adb7a",
+          "title": "INFLATION (1)",
+          "sheet_start": 2,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "a464a8b959a95611ce8857d5",
+          "title": "Inflation",
+          "sheet_start": 18,
+          "sheet_end": 18
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_16_india_banking_npa_financial_inclusion.md",
+      "syllabus_topics": [
+        "t-16"
+      ],
+      "syllabus_topic_title": "Banking, Bad Loans and Financial Inclusion",
+      "syllabus_subtopics": [
+        "t-16-s1",
+        "t-16-s2",
+        "t-16-s3",
+        "t-16-s4",
+        "t-16-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "96c0d2bb997afbaf8f391af1",
+          "title": "Financial Inclusion",
+          "sheet_start": 12,
+          "sheet_end": 13
+        },
+        {
+          "book_id": "96c0d2bb997afbaf8f391af1",
+          "title": "Financial Inclusion",
+          "sheet_start": 2,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "6e67e8676037110f835738fb",
+          "title": "37 Priority Sector Lending",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "2fe361388bbb055a5f2865a9",
+          "title": "Copy-of-Banking-Final-Final_1694077251",
+          "sheet_start": 20,
+          "sheet_end": 20
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_17_india_capital_markets_insurance_payments.md",
+      "syllabus_topics": [
+        "t-17"
+      ],
+      "syllabus_topic_title": "Capital Markets, Insurance and Digital Payments",
+      "syllabus_subtopics": [
+        "t-17-s1",
+        "t-17-s2",
+        "t-17-s3",
+        "t-17-s4",
+        "t-17-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "title": "Minerals, Transport Infrastructure, Capital Markets, Insurance and Pension Regulation in India",
+          "sheet_start": 3,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "2fe361388bbb055a5f2865a9",
+          "title": "Copy-of-Banking-Final-Final_1694077251",
+          "sheet_start": 22,
+          "sheet_end": 30
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 89,
+          "sheet_end": 89
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_18_india_budget_deficits_public_debt.md",
+      "syllabus_topics": [
+        "t-18"
+      ],
+      "syllabus_topic_title": "Government Budget, Deficits and Public Debt",
+      "syllabus_subtopics": [
+        "t-18-s1",
+        "t-18-s2",
+        "t-18-s3",
+        "t-18-s4",
+        "t-18-s5",
+        "t-18-s6"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "title": "VISION IAS MAINS 365 ECONOMY 2020",
+          "sheet_start": 30,
+          "sheet_end": 30
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 168,
+          "sheet_end": 169
+        }
+      ],
+      "coverage_units": 6,
+      "coverage_units_credited": 6
+    },
+    {
+      "file": "ca_19_india_taxation_fiscal_federalism.md",
+      "syllabus_topics": [
+        "t-19"
+      ],
+      "syllabus_topic_title": "Taxation and Fiscal Federalism",
+      "syllabus_subtopics": [
+        "t-19-s1",
+        "t-19-s2",
+        "t-19-s3",
+        "t-19-s4",
+        "t-19-s5",
+        "t-19-s6"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "07e7d6815deae3c81b9874db",
+          "title": "Taxation-FINAL_1694077297",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_01_union_budget_tax_trade_ca_2024_2026",
+          "title": "Union Budget, Direct and Indirect Taxation, Trade and Regulatory Reforms in India (2024 to 2026)",
+          "sheet_start": 2,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "e1b0c79a99690b37b42e6559",
+          "title": "Budget-and-Fiscal-Policy_1694077426",
+          "sheet_start": 32,
+          "sheet_end": 32
+        },
+        {
+          "book_id": "8750a309dfded2795cd3bc2a",
+          "title": "Introduction- Banking _ Financial Sector",
+          "sheet_start": 18,
+          "sheet_end": 20
+        }
+      ],
+      "coverage_units": 6,
+      "coverage_units_credited": 6
+    },
+    {
+      "file": "ca_20_world_bop_trade_exchange_rate.md",
+      "syllabus_topics": [
+        "t-20"
+      ],
+      "syllabus_topic_title": "Balance of Payments, Trade and the Exchange Rate",
+      "syllabus_subtopics": [
+        "t-20-s1",
+        "t-20-s2",
+        "t-20-s3",
+        "t-20-s4",
+        "t-20-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "def3e57f5883d6b45c5bf680",
+          "title": "External-Sector-Final---Copy_1694077452",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "355945ec093136c87fe75a08",
+          "title": "21 liberalisation and privatisation",
+          "sheet_start": 1,
+          "sheet_end": 1
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_21_world_fdi_multilateral_geoeconomics.md",
+      "syllabus_topics": [
+        "t-21"
+      ],
+      "syllabus_topic_title": "Foreign Investment, Aid and International Institutions",
+      "syllabus_subtopics": [
+        "t-21-s1",
+        "t-21-s2",
+        "t-21-s3",
+        "t-21-s4",
+        "t-21-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "355945ec093136c87fe75a08",
+          "title": "21 liberalisation and privatisation",
+          "sheet_start": 1,
+          "sheet_end": 8
+        },
+        {
+          "book_id": "eebcfe273463858694a062a7",
+          "title": "Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org)",
+          "sheet_start": 280,
+          "sheet_end": 280
+        },
+        {
+          "book_id": "c5133d5eb261767f32fc8119",
+          "title": "Disinvestment",
+          "sheet_start": 19,
+          "sheet_end": 19
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_22_mp_agriculture_irrigation_current.md",
+      "syllabus_topics": [
+        "t-22"
+      ],
+      "syllabus_topic_title": "Agriculture and Irrigation in Madhya Pradesh",
+      "syllabus_subtopics": [
+        "t-22-s1",
+        "t-22-s2",
+        "t-22-s3",
+        "t-22-s4",
+        "t-22-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "mp_econ_t22_s1_land_use_cropping",
+          "title": "Agriculture and Irrigation in Madhya Pradesh: Land Use, Rainfed Farming and Cropping Pattern",
+          "sheet_start": 1,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "title": "Agriculture, Irrigation, Procurement and the Tribal Economy of Madhya Pradesh",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "title": "Agriculture, Irrigation, Procurement and the Tribal Economy of Madhya Pradesh",
+          "sheet_start": 2,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "mp_econ_t22_s5_livestock_dairy_fisheries_mfp",
+          "title": "Agriculture and Irrigation in Madhya Pradesh: Livestock, Dairy, Fisheries and Minor Forest Produce",
+          "sheet_start": 4,
+          "sheet_end": 4
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_23_mp_industry_minerals_energy_current.md",
+      "syllabus_topics": [
+        "t-23"
+      ],
+      "syllabus_topic_title": "Industry, Minerals and Energy in Madhya Pradesh",
+      "syllabus_subtopics": [
+        "t-23-s1",
+        "t-23-s2",
+        "t-23-s3",
+        "t-23-s4",
+        "t-23-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "mp_econ_t23_s1_mineral_deposits",
+          "title": "Industry, Minerals and Energy in Madhya Pradesh: Location of Mineral Deposits",
+          "sheet_start": 1,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "mp_econ_t23_s2_mining_environment",
+          "title": "Industry, Minerals and Energy in Madhya Pradesh: Mining, Quarrying and Environmental Limits",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+          "title": "Industry, Minerals, MSMEs and Power Sector in Madhya Pradesh",
+          "sheet_start": 2,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+          "title": "Industry, Minerals, MSMEs and Power Sector in Madhya Pradesh",
+          "sheet_start": 3,
+          "sheet_end": 3
+        }
+      ],
+      "coverage_units": 5,
+      "coverage_units_credited": 5
+    },
+    {
+      "file": "ca_24_mp_infra_social_state_budget.md",
+      "syllabus_topics": [
+        "t-24"
+      ],
+      "syllabus_topic_title": "Infrastructure, Social Indicators and the State Budget",
+      "syllabus_subtopics": [
+        "t-24-s1",
+        "t-24-s2",
+        "t-24-s3",
+        "t-24-s4",
+        "t-24-s5",
+        "t-24-s6"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "eco_res_03_infrastructure_minerals_capital_markets",
+          "title": "Minerals, Transport Infrastructure, Capital Markets, Insurance and Pension Regulation in India",
+          "sheet_start": 2,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "eebcfe273463858694a062a7",
+          "title": "Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org)",
+          "sheet_start": 38,
+          "sheet_end": 38
+        }
+      ],
+      "coverage_units": 6,
+      "coverage_units_credited": 6
+    },
+    {
+      "file": "ca_25_global_science_tech_economy_frontier.md",
+      "syllabus_topics": [
+        "t-3",
+        "t-13",
+        "t-14",
+        "t-20"
+      ],
+      "syllabus_topic_title": "Planning, Development Strategy and Sustainability",
+      "syllabus_subtopics": [
+        "t-3-s1",
+        "t-3-s2",
+        "t-3-s3",
+        "t-3-s4",
+        "t-3-s5",
+        "t-13-s1",
+        "t-13-s2",
+        "t-13-s3",
+        "t-13-s4",
+        "t-13-s5",
+        "t-14-s1",
+        "t-14-s2",
+        "t-14-s3",
+        "t-14-s4",
+        "t-14-s5",
+        "t-14-s6",
+        "t-20-s1",
+        "t-20-s2",
+        "t-20-s3",
+        "t-20-s4",
+        "t-20-s5"
+      ],
+      "textbook_evidence": [
+        {
+          "book_id": "0bf975cc5434c81cb9ac6568",
+          "title": "NITI Aayog",
+          "sheet_start": 2,
+          "sheet_end": 2
+        },
+        {
+          "book_id": "b6cabcc2a80b00ca84f9e1a8",
+          "title": "Five Year Plans",
+          "sheet_start": 1,
+          "sheet_end": 29
+        },
+        {
+          "book_id": "0bf975cc5434c81cb9ac6568",
+          "title": "NITI Aayog",
+          "sheet_start": 6,
+          "sheet_end": 7
+        },
+        {
+          "book_id": "0adaf5fc49782fa1fd29ed83",
+          "title": "The Indian Economy by Sanjiv Verma (z-lib.org)",
+          "sheet_start": 110,
+          "sheet_end": 123
+        }
+      ],
+      "coverage_units": 21,
+      "coverage_units_credited": 21
+    }
+  ]
+}

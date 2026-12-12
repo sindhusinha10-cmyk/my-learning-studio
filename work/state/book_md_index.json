@@ -2136,7 +2136,7 @@
     {
       "book_id": "358f9779be2cd3358aa64b4f",
       "title": "Modern_History_10000_MCQs",
-      "subject": "exam",
+      "subject": "modern-history",
       "relative_path": "history/resource/exam/Modern_History_10000_MCQs.pdf",
       "pdf_path": "history/resource/exam/Modern_History_10000_MCQs.pdf",
       "status": "COMPLETED",
@@ -2612,7 +2612,7 @@
       "md_sha256": null,
       "pages_done": 0,
       "total_pages": 0,
-      "error": "AESv2 (R=4, P=-1852) user-password encrypted PDF; empty-password decrypt failed (pypdf/qpdf/pdfinfo). Requires Owner-supplied unencrypted copy.",
+      "error": "AESv2 (R=4, P=-1852) user-password encrypted PDF; empty-password decrypt failed (pypdf/qpdf/pdfinfo). Requires Owner-supplied unencrypted copy or approved exclusion.",
       "action_needed": "Owner must supply an authorized unencrypted copy of Vision_2021_Modern_History.pdf or approve exclusion."
     },
     {
@@ -3426,7 +3426,7 @@
     },
     {
       "book_id": "82b100e7ad4c3604dfca207b",
-      "title": "100 Advanced Topics in Ancient, Medieval and Modern Indian Art and Culture Exclusively for Advanced Learning, UPSC (History… (Nandi, Rickbed) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "title": "100 Advanced Topics in Ancient, Medieval and Modern Indian Art and Culture Exclusively for Advanced Learning, UPSC (History\u00e2\u20ac\u00a6 (Nandi, Rickbed) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "subject": "ancient-history",
       "relative_path": "work/subjects/ancient-history/books/82b100e7ad4c3604dfca207b/book.md",
       "pdf_path": "",
@@ -6249,7 +6249,7 @@
     },
     {
       "book_id": "47d55db1b76aabc4beab4140",
-      "title": "A Brief History Of Modern India  Spectrum  Rajiv Ahir  UPSC  Civil Services Exam  State Administrative Exams - 2023 … (Ahir, Rajiv) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "title": "A Brief History Of Modern India  Spectrum  Rajiv Ahir  UPSC  Civil Services Exam  State Administrative Exams - 2023 \u00e2\u20ac\u00a6 (Ahir, Rajiv) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
       "subject": "modern-history",
       "relative_path": "work/subjects/modern-history/books/47d55db1b76aabc4beab4140/book.md",
       "pdf_path": "",
@@ -6967,16 +6967,16 @@
       "linked_md": 7
     },
     "exam": {
-      "total": 5,
-      "linked_md": 2
+      "total": 4,
+      "linked_md": 1
+    },
+    "modern-history": {
+      "total": 49,
+      "linked_md": 24
     },
     "medieval-history": {
       "total": 7,
       "linked_md": 3
-    },
-    "modern-history": {
-      "total": 48,
-      "linked_md": 23
     },
     "language": {
       "total": 4,
@@ -7013,6 +7013,15 @@
     "science": {
       "total": 3,
       "linked_md": 0
+    },
+    "history/ancient": {
+      "total": 1,
+      "linked_md": 0
+    },
+    "history/modern": {
+      "total": 1,
+      "linked_md": 0
     }
-  }
+  },
+  "non_completed_count": 2
 }

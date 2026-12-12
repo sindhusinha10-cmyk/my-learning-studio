@@ -1,0 +1,252 @@
+# Polity Blueprint: Writing & Storytelling
+# Generated 2026-12-12
+
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "writing-storytelling",
+  "subject": "polity",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "Writing style, narrative structure, and pedagogical storytelling guidelines for polity chapters",
+  "narrative_framework": {
+    "approach": "constitutional_storytelling",
+    "core_principle": "Each chapter tells the story of a constitutional principle - its origin, evolution, judicial interpretation, and contemporary relevance",
+    "story_arc_template": {
+      "act_1": {
+        "name": "The Constitutional Question",
+        "purpose": "Present the problem the framers faced and the constitutional text they wrote",
+        "length_ratio": 0.25,
+        "elements": [
+          "historical_context",
+          "framers_debate",
+          "constitutional_text",
+          "initial_implementation"
+        ]
+      },
+      "act_2": {
+        "name": "The Judicial Journey",
+        "purpose": "Trace how courts interpreted and expanded the principle through landmark cases",
+        "length_ratio": 0.45,
+        "elements": [
+          "early_interpretation",
+          "conflicting_views",
+          "landmark_judgments",
+          "doctrine_development"
+        ]
+      },
+      "act_3": {
+        "name": "Contemporary Application",
+        "purpose": "Show how the principle operates today with current affairs",
+        "length_ratio": 0.3,
+        "elements": [
+          "recent_developments",
+          "current_challenges",
+          "comparative_perspective",
+          "future_outlook"
+        ]
+      }
+    }
+  },
+  "chapter_templates": {
+    "fundamental_rights": {
+      "title_pattern": "Article {number}: {Right Name} - {Core Principle}",
+      "story_hooks": [
+        "Begin with a real case where the right was at stake",
+        "Show the tension between individual liberty and state power",
+        "End with a current affairs link"
+      ],
+      "pedagogical_structure": [
+        "textual_analysis",
+        "case_law_progression",
+        "doctrinal_tests",
+        "exceptions_and_limitations",
+        "comparative_brief",
+        "exam_pointers"
+      ]
+    },
+    "directive_principles": {
+      "title_pattern": "Article {number}: {Principle Name} - From Vision to Reality",
+      "story_hooks": [
+        "Start with the framers' social justice vision",
+        "Track judicial push for enforceability",
+        "Connect to current policy implementation"
+      ],
+      "pedagogical_structure": [
+        "philosophical_basis",
+        "judicial_activism",
+        "legislative_implementation",
+        "gap_analysis",
+        "current_status"
+      ]
+    },
+    "federalism": {
+      "title_pattern": "Federalism: {Specific Aspect} - Union-State Dynamics",
+      "story_hooks": [
+        "Present a federalism crisis or tension",
+        "Show constitutional resolution mechanism",
+        "Link to contemporary Centre-State disputes"
+      ],
+      "pedagogical_structure": [
+        "constitutional_distribution",
+        "legislative_relations",
+        "administrative_relations",
+        "financial_relations",
+        "dispute_resolution",
+        "recent_conflicts"
+      ]
+    },
+    "parliament": {
+      "title_pattern": "Parliament: {Function} - Legislative Process and Practice",
+      "story_hooks": [
+        "Follow a real bill through the legislative process",
+        "Show procedural intricacies and political realities",
+        "End with effectiveness analysis"
+      ],
+      "pedagogical_structure": [
+        "composition_and_duration",
+        "legislative_procedure",
+        "financial_business",
+        "parliamentary_committees",
+        "privileges_and_immunities",
+        "recent_reforms"
+      ]
+    },
+    "judiciary": {
+      "title_pattern": "Judiciary: {Institution} - Guardian of the Constitution",
+      "story_hooks": [
+        "Open with a landmark judgment that shaped the institution",
+        "Trace institutional evolution",
+        "Conclude with contemporary challenges"
+      ],
+      "pedagogical_structure": [
+        "constitutional_provisions",
+        "appointment_and_removal",
+        "jurisdiction_and_powers",
+        "landmark_doctrines",
+        "judicial_review",
+        "current_issues"
+      ]
+    },
+    "elections": {
+      "title_pattern": "Elections: {Aspect} - Democratic Process in Action",
+      "story_hooks": [
+        "Narrate a pivotal election that changed democratic practice",
+        "Show institutional response and reform",
+        "Connect to current electoral debates"
+      ],
+      "pedagogical_structure": [
+        "constitutional_framework",
+        "election_commission",
+        "electoral_system",
+        "electoral_reforms",
+        "anti_defection",
+        "recent_elections"
+      ]
+    }
+  },
+  "writing_style_guide": {
+    "tone": "authoritative_yet_accessible",
+    "voice": "active_preferred",
+    "sentence_length": "15-25 words average",
+    "paragraph_length": "3-5 sentences",
+    "jargon_handling": "define_on_first_use",
+    "acronyms": "expand_on_first_use",
+    "citation_style": "inline_article_case_year",
+    "emphasis": "bold_for_key_terms, italic_for_case_names"
+  },
+  "pedagogical_elements": {
+    "opening_hook": {
+      "required": true,
+      "types": ["case_narrative", "historical_vignette", "contemporary_incident", "thought_experiment"],
+      "length": "100-200 words"
+    },
+    "key_takeaway_boxes": {
+      "frequency": "one_per_major_section",
+      "format": "bulleted_summary",
+      "label": "KEY TAKEAWAYS"
+    },
+    "exam_pointers": {
+      "frequency": "one_per_subsection",
+      "format": "question_style",
+      "label": "EXAM FOCUS"
+    },
+    "comparative_notes": {
+      "frequency": "where_relevant",
+      "countries": ["USA", "UK", "Canada", "Australia", "South Africa"],
+      "format": "table_or_bullet"
+    },
+    "current_affairs_links": {
+      "frequency": "one_per_chapter_minimum",
+      "recency_window": "24_months",
+      "format": "sidebar_or_inline_box",
+      "label": "CURRENT CONTEXT"
+    },
+    "mind_maps": {
+      "frequency": "one_per_chapter",
+      "format": "svg_from_blueprint",
+      "placement": "chapter_start"
+    },
+    "revision_checklists": {
+      "frequency": "chapter_end",
+      "format": "numbered_questions",
+      "label": "REVISION CHECKLIST"
+    }
+  },
+  "chapter_structure_standard": {
+    "front_matter": [
+      "chapter_title",
+      "learning_objectives",
+      "key_terms_preview",
+      "mind_map_svg"
+    ],
+    "body_sections": {
+      "count": "4-6_per_chapter",
+      "each_section_contains": [
+        "section_title",
+        "opening_hook",
+        "core_content",
+        "case_illustration",
+        "key_takeaways",
+        "exam_pointers",
+        "current_context_link"
+      ]
+    },
+    "back_matter": [
+      "chapter_summary",
+      "revision_checklist",
+      "practice_questions_mcq",
+      "practice_questions_descriptive",
+      "further_reading",
+      "current_affairs_updates_section"
+    ]
+  },
+  "quality_standards": {
+    "word_count_range": {
+      "fundamental_rights": "4000-6000",
+      "directive_principles": "3000-4500",
+      "federalism": "3500-5000",
+      "parliament": "3500-5000",
+      "judiciary": "4000-5500",
+      "elections": "3000-4500",
+      "other": "2500-4000"
+    },
+    "case_density": "minimum_1_case_per_1000_words",
+    "current_affairs_density": "minimum_1_per_1500_words",
+    "diagram_requirement": "minimum_2_svg_per_chapter",
+    "table_requirement": "minimum_1_comparison_table_per_chapter",
+    "cross_references": "bidirectional_with_skeleton_nodes"
+  },
+  "forbidden_patterns": [
+    "passive_voice_overuse",
+    "undefined_legal_terms",
+    "unsourced_assertions",
+    "exam_centric_without_understanding",
+    "dated_case_law_without_current_status",
+    "political_bias_in_constitutional_interpretation"
+  ],
+  "review_checkpoints": {
+    "draft_complete": "content_and_structure_check",
+    "peer_review": "pedagogical_accuracy_check",
+    "expert_review": "legal_accuracy_check",
+    "final_polish": "style_and_formatting_check"
+  }
+}

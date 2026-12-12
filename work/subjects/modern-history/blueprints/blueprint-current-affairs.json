@@ -1,0 +1,142 @@
+# Modern History Blueprint: Current Affairs
+# Generated 2026-12-12
+
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "current-affairs",
+  "subject": "modern-history",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "Current affairs data bindings and topic mappings for modern history, linking living debates (archives, heritage, memorials, exam syllabus) back to skeleton topics.",
+  "version": "1.0",
+  "ensembles": {
+    "2024": {
+      "id": "ca-2024",
+      "name": "Current Affairs 2024",
+      "version_date": "2024-12-01",
+      "subjects": ["modern-history"],
+      "primary_focus": "archival releases, heritage conservation decisions, textbook revisions"
+    },
+    "2025_Q1": {
+      "id": "ca-2025-q1",
+      "name": "Current Affairs 2025 Q1",
+      "version_date": "2025-03-31",
+      "subjects": ["modern-history"],
+      "primary_focus": "memorial anniversaries, museum openings, examination notifications"
+    },
+    "2025_Q2": {
+      "id": "ca-2025-q2",
+      "name": "Current Affairs 2025 Q2",
+      "version_date": "2025-06-30",
+      "subjects": ["modern-history"],
+      "primary_focus": "syllabus updates, UNESCO heritage news, MP state events"
+    }
+  },
+  "data_bindings": {
+    "sources": [
+      {
+        "id": "ca-source-01",
+        "name": "Press Information Bureau",
+        "type": "government",
+        "source_url": "https://pib.gov.in/",
+        "updated_date": "2025-06-15",
+        "coverage": "official announcements on culture, heritage and education",
+        "topics": ["heritage_decisions", "memorial_announcements", "examination_notices"]
+      },
+      {
+        "id": "ca-source-02",
+        "name": "Archaeological Survey of India",
+        "type": "heritage",
+        "source_url": "https://asi.nic.in/",
+        "updated_date": "2025-06-15",
+        "coverage": "conservation notices and monument listings",
+        "topics": ["protected_monuments", "excavations", "cultural_heritage"]
+      },
+      {
+        "id": "ca-source-03",
+        "name": "National Council of Educational Research and Training",
+        "type": "education",
+        "source_url": "https://ncert.nic.in/",
+        "updated_date": "2025-06-15",
+        "coverage": "textbook and syllabus publications",
+        "topics": ["textbook_revision", "syllabus_change"]
+      },
+      {
+        "id": "ca-source-04",
+        "name": "Government of Madhya Pradesh",
+        "type": "government",
+        "source_url": "https://mp.gov.in/",
+        "updated_date": "2025-06-15",
+        "coverage": "state heritage, reorganisation anniversaries and culture programmes",
+        "topics": ["state_formation", "cultural_heritage", "regional_history"]
+      }
+    ],
+    "topic_mappings": {
+      "topic-madhya-pradesh-in-the-freedom-struggle": {
+        "source_id": "ca-source-04",
+        "update_frequency": "monthly",
+        "topic_area": "regional-freedom-struggle",
+        "keywords": ["madhya pradesh", "jabalpur", "malwa", "bundelkhand", "freedom struggle"]
+      },
+      "topic-mp-formation-reorganisation-cultural-heritage": {
+        "source_id": "ca-source-04",
+        "update_frequency": "monthly",
+        "topic_area": "state-formation-and-heritage",
+        "keywords": ["reorganisation", "formation of mp", "cultural heritage", "state anniversary"]
+      },
+      "topic-wars-treaties-alliances-and-annexations": {
+        "source_id": "ca-source-01",
+        "update_frequency": "quarterly",
+        "topic_area": "colonial-expansion-commemorations",
+        "keywords": ["treaty", "annexation", "lapse", "subsidiary alliance", "anniversary"]
+      },
+      "topic-trade-industry-and-the-drain-of-wealth": {
+        "source_id": "ca-source-01",
+        "update_frequency": "quarterly",
+        "topic_area": "economic-history-debate",
+        "keywords": ["drain", "deindustrialisation", "railways", "tariff", "economic history"]
+      },
+      "topic-famines-and-rural-crisis": {
+        "source_id": "ca-source-01",
+        "update_frequency": "quarterly",
+        "topic_area": "agrarian-history-and-policy",
+        "keywords": ["famine", "agrarian", "indebtedness", "rural crisis"]
+      }
+    }
+  },
+  "predicates": {
+    "freshness_window_days": 365,
+    "jurisdiction_filter": ["India", "Madhya Pradesh"],
+    "age_limit_notification_days": 480,
+    "exclude_corporate_only": true,
+    "legal_verification_required": true,
+    "attribution_required": true
+  },
+  "prerequisites": {
+    "modern_history_syllabus_id": "sub-j-modern-history",
+    "minimum_coverage_percent": 90,
+    "skeleton_artifact": "runtime/step1/modern-history/skeleton.json",
+    "toc_artifact": "runtime/step1/modern-history/toc.json"
+  },
+  "trigger_events": [
+    {
+      "event_name": "heritage_site_listed_or_conserved",
+      "action": "create_vertex",
+      "scope": ["modern-history", "madhya-pradesh"]
+    },
+    {
+      "event_name": "archive_or_memorial_released",
+      "action": "create_vertex",
+      "scope": ["modern-history"]
+    },
+    {
+      "event_name": "examination_syllabus_updated",
+      "action": "refresh_binding",
+      "scope": ["modern-history", "exam"]
+    }
+  ],
+  "metadata": {
+    "author": "Factory System",
+    "creation_tool": "blueprint-craft.md",
+    "creation_prerequisite": "paper new nov/runtime/step1/modern-history/toc.json"
+  }
+}

@@ -1,2115 +1,3780 @@
 {
-  "schema": "step1.story.v1",
-  "subject": "modern-history",
-  "segments": [
+ "schema": "step1.story.v1",
+ "subject": "modern-history",
+ "segments": [
+  {
+   "id": "seg-1",
+   "order": 1,
+   "part": "Part I Company rule: origins and expansion",
+   "title": "Arrival of the European Powers and the East India Company",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
     {
-      "id": "seg-1",
-      "order": 1,
-      "part": "Further topics",
-      "title": "Historical Background and Making of the Constitution",
-      "beat": "Chapters from 4 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 439,
-          "sheet_end": 620
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 372,
-          "sheet_end": 717
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 45,
-          "sheet_end": 45
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 144,
-          "sheet_end": 147
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 95,
-          "sheet_end": 98
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 153,
-          "sheet_end": 156
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 157,
-          "sheet_end": 157
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 157,
-          "sheet_end": 161
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 163,
-          "sheet_end": 168
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 175,
-          "sheet_end": 176
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 177,
-          "sheet_end": 178
-        }
-      ],
-      "children": [
-        "node-44656d606606b6ca",
-        "node-1c5334b41f0f5ca7",
-        "node-6c3470b8bb496f9d",
-        "node-e7bb385c7cb18205",
-        "node-8f01fb4dca06b7db",
-        "node-ffc8cd11337fc456",
-        "node-bfb294dbba15f7e4"
-      ]
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 8,
+     "sheet_end": 13
     },
     {
-      "id": "seg-2",
-      "order": 2,
-      "part": "Further topics",
-      "title": "Fundamental Rights",
-      "beat": "Chapters from 1 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 162,
-          "sheet_end": 162
-        }
-      ],
-      "children": [
-        "node-50bec0c35ee18869"
-      ]
+     "book_id": "7d62cfcf5275723740a44d1c",
+     "sheet_start": 76,
+     "sheet_end": 76
     },
     {
-      "id": "seg-3",
-      "order": 3,
-      "part": "Further topics",
-      "title": "Directive Principles of State Policy",
-      "beat": "Chapters from 4 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 621,
-          "sheet_end": 621
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 718,
-          "sheet_end": 718
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 103,
-          "sheet_end": 110
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 155,
-          "sheet_end": 156
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 169,
-          "sheet_end": 170
-        }
-      ],
-      "children": [
-        "node-ad8bb02168b6c727",
-        "node-4c36daf25dbdffcf",
-        "node-74d3189b0fb0d8cd",
-        "node-91720970e594a778",
-        "node-695fe16a512f49c7"
-      ]
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 169,
+     "sheet_end": 170
     },
     {
-      "id": "seg-4",
-      "order": 4,
-      "part": "Further topics",
-      "title": "Supreme Court and Judiciary",
-      "beat": "Chapters from 1 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 25,
-          "sheet_end": 29
-        }
-      ],
-      "children": [
-        "node-f1ab3dcabf6c0828"
-      ]
-    },
-    {
-      "id": "seg-5",
-      "order": 5,
-      "part": "Further topics",
-      "title": "Centre-State Relations",
-      "beat": "Chapters from 1 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [
-        {
-          "book_id": "fd9e04b4a205eb314a7157bc",
-          "sheet_start": 24,
-          "sheet_end": 26
-        }
-      ],
-      "children": [
-        "node-3f1467e6261f2b2b"
-      ]
-    },
-    {
-      "id": "seg-6",
-      "order": 6,
-      "part": "Further topics",
-      "title": "Local Self-Government",
-      "beat": "Chapters from 6 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 194,
-          "sheet_end": 306
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 333,
-          "sheet_end": 333
-        },
-        {
-          "book_id": "358f9779be2cd3358aa64b4f",
-          "sheet_start": 5,
-          "sheet_end": 14
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 126,
-          "sheet_end": 134
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 156,
-          "sheet_end": 185
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 214,
-          "sheet_end": 214
-        },
-        {
-          "book_id": "79d0176ca08f35975720e177",
-          "sheet_start": 4,
-          "sheet_end": 4
-        },
-        {
-          "book_id": "79d0176ca08f35975720e177",
-          "sheet_start": 9,
-          "sheet_end": 11
-        },
-        {
-          "book_id": "c565c929122349b3ef1187f9",
-          "sheet_start": 7,
-          "sheet_end": 7
-        }
-      ],
-      "children": [
-        "node-00371f441eb85965",
-        "node-fc56b68d0f79bf9f",
-        "node-ec1f24cd0b8e9614",
-        "node-189db6fb706ffe3e",
-        "node-9fe101ee583db6cd",
-        "node-ab45e9c16c698b0c",
-        "node-467a7d778ecb1be9",
-        "node-41ab3add4433911b",
-        "node-983547d19e83b3cb"
-      ]
-    },
-    {
-      "id": "seg-7",
-      "order": 7,
-      "part": "Further topics",
-      "title": "Constitutional Bodies",
-      "beat": "Chapters from 4 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 532,
-          "sheet_end": 532
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 297,
-          "sheet_end": 619
-        },
-        {
-          "book_id": "9d3f4e5d0fd2ec91e0722389",
-          "sheet_start": 76,
-          "sheet_end": 81
-        },
-        {
-          "book_id": "f607ef7169b2ad33e4f8aaed",
-          "sheet_start": 109,
-          "sheet_end": 109
-        }
-      ],
-      "children": [
-        "node-b20a7b1ce2ff34fd",
-        "node-b1ba142eb6eb0f97",
-        "node-25108a3f7f4b1f86",
-        "node-bb0a0f48a4c5775c"
-      ]
-    },
-    {
-      "id": "seg-8",
-      "order": 8,
-      "part": "Further topics",
-      "title": "Elections and Political Parties",
-      "beat": "Chapters from 4 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 435,
-          "sheet_end": 620
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 555,
-          "sheet_end": 734
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 89,
-          "sheet_end": 90
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 154,
-          "sheet_end": 154
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 170,
-          "sheet_end": 174
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 212,
-          "sheet_end": 212
-        },
-        {
-          "book_id": "a87a5724fcf901ace7ff9588",
-          "sheet_start": 364,
-          "sheet_end": 364
-        }
-      ],
-      "children": [
-        "node-278f385ba589c23c",
-        "node-85b0c2f1d8a3dfc5",
-        "node-76b642ab2c59de63",
-        "node-f1729b9b845f68eb",
-        "node-23a0c6375d8bbb68",
-        "node-f122665e6ce98dc4",
-        "node-bc8bcac1fa8f0f85"
-      ]
-    },
-    {
-      "id": "seg-9",
-      "order": 9,
-      "part": "Further topics",
-      "title": "Official Language and Constitutional Schedules",
-      "beat": "Chapters from 1 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 171,
-          "sheet_end": 174
-        }
-      ],
-      "children": [
-        "node-da9054832f70fd41"
-      ]
-    },
-    {
-      "segment_id": "seg-f10",
-      "order": 10,
-      "part": "Fiction frames",
-      "topic_id": "topic-preamble",
-      "title": "A frame without a source: Preamble",
-      "beat": "No book in this library covers Preamble; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f10"
-    },
-    {
-      "segment_id": "seg-f11",
-      "order": 11,
-      "part": "Fiction frames",
-      "topic_id": "topic-salient-features-of-the-constitution",
-      "title": "A frame without a source: Salient Features of the Constitution",
-      "beat": "No book in this library covers Salient Features of the Constitution; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f11"
-    },
-    {
-      "segment_id": "seg-f12",
-      "order": 12,
-      "part": "Fiction frames",
-      "topic_id": "topic-fundamental-duties",
-      "title": "A frame without a source: Fundamental Duties",
-      "beat": "No book in this library covers Fundamental Duties; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f12"
-    },
-    {
-      "segment_id": "seg-f13",
-      "order": 13,
-      "part": "Fiction frames",
-      "topic_id": "topic-amendment-of-the-constitution",
-      "title": "A frame without a source: Amendment of the Constitution",
-      "beat": "No book in this library covers Amendment of the Constitution; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f13"
-    },
-    {
-      "segment_id": "seg-f14",
-      "order": 14,
-      "part": "Fiction frames",
-      "topic_id": "topic-basic-structure-doctrine",
-      "title": "A frame without a source: Basic Structure Doctrine",
-      "beat": "No book in this library covers Basic Structure Doctrine; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 1,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f14"
-    },
-    {
-      "segment_id": "seg-f15",
-      "order": 15,
-      "part": "Fiction frames",
-      "topic_id": "topic-union-executive",
-      "title": "A frame without a source: Union Executive",
-      "beat": "No book in this library covers Union Executive; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f15"
-    },
-    {
-      "segment_id": "seg-f16",
-      "order": 16,
-      "part": "Fiction frames",
-      "topic_id": "topic-state-executive",
-      "title": "A frame without a source: State Executive",
-      "beat": "No book in this library covers State Executive; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f16"
-    },
-    {
-      "segment_id": "seg-f17",
-      "order": 17,
-      "part": "Fiction frames",
-      "topic_id": "topic-parliament",
-      "title": "A frame without a source: Parliament",
-      "beat": "No book in this library covers Parliament; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f17"
-    },
-    {
-      "segment_id": "seg-f18",
-      "order": 18,
-      "part": "Fiction frames",
-      "topic_id": "topic-state-legislature",
-      "title": "A frame without a source: State Legislature",
-      "beat": "No book in this library covers State Legislature; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f18"
-    },
-    {
-      "segment_id": "seg-f19",
-      "order": 19,
-      "part": "Fiction frames",
-      "topic_id": "topic-emergency-provisions",
-      "title": "A frame without a source: Emergency Provisions",
-      "beat": "No book in this library covers Emergency Provisions; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f19"
-    },
-    {
-      "segment_id": "seg-f20",
-      "order": 20,
-      "part": "Fiction frames",
-      "topic_id": "topic-special-provisions-and-scheduled-areas",
-      "title": "A frame without a source: Special Provisions and Scheduled Areas",
-      "beat": "No book in this library covers Special Provisions and Scheduled Areas; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "subjects": [
-        "modern-history"
-      ],
-      "source_map": [],
-      "children": [],
-      "ledger": {
-        "topic_rows": 0,
-        "rows_with_evidence": 0,
-        "checked": true
-      },
-      "id": "seg-f20"
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 23,
+     "sheet_end": 23
     }
-  ],
-  "unframed_topics": [
+   ],
+   "children": [
+    "node-5184aed6119587b5",
+    "node-9c72fb27750c980b",
+    "node-be33f46890ef64dc",
+    "node-695fe16a512f49c7",
+    "node-384ec22fe6254555"
+   ]
+  },
+  {
+   "id": "seg-2",
+   "order": 2,
+   "part": "Part I Company rule: origins and expansion",
+   "title": "From Commerce to Territorial Power",
+   "beat": "Chapters from 2 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
     {
-      "topic_id": "topic-preamble",
-      "title": "Preamble"
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 329,
+     "sheet_end": 329
     },
     {
-      "topic_id": "topic-salient-features-of-the-constitution",
-      "title": "Salient Features of the Constitution"
-    },
-    {
-      "topic_id": "topic-fundamental-duties",
-      "title": "Fundamental Duties"
-    },
-    {
-      "topic_id": "topic-amendment-of-the-constitution",
-      "title": "Amendment of the Constitution"
-    },
-    {
-      "topic_id": "topic-basic-structure-doctrine",
-      "title": "Basic Structure Doctrine"
-    },
-    {
-      "topic_id": "topic-union-executive",
-      "title": "Union Executive"
-    },
-    {
-      "topic_id": "topic-state-executive",
-      "title": "State Executive"
-    },
-    {
-      "topic_id": "topic-parliament",
-      "title": "Parliament"
-    },
-    {
-      "topic_id": "topic-state-legislature",
-      "title": "State Legislature"
-    },
-    {
-      "topic_id": "topic-emergency-provisions",
-      "title": "Emergency Provisions"
-    },
-    {
-      "topic_id": "topic-special-provisions-and-scheduled-areas",
-      "title": "Special Provisions and Scheduled Areas"
+     "book_id": "c565c929122349b3ef1187f9",
+     "sheet_start": 3,
+     "sheet_end": 5
     }
-  ],
-  "fiction_refused": [],
-  "coverage_by_segment": [
+   ],
+   "children": [
+    "node-3bd6e7ac7a982afa",
+    "node-a72416d0e7a54492",
+    "node-ed545f4628d2b5e1"
+   ]
+  },
+  {
+   "id": "seg-3",
+   "order": 3,
+   "part": "Part I Company rule: origins and expansion",
+   "title": "Wars, Treaties, Alliances and Annexations",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
     {
-      "segment_id": "seg-1",
-      "order": 1,
-      "title": "Historical Background and Making of the Constitution",
-      "part": "Further topics",
-      "beat": "Chapters from 4 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 439,
-          "sheet_end": 620
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 372,
-          "sheet_end": 717
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 45,
-          "sheet_end": 45
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 144,
-          "sheet_end": 147
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 95,
-          "sheet_end": 98
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 153,
-          "sheet_end": 156
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 157,
-          "sheet_end": 157
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 157,
-          "sheet_end": 161
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 163,
-          "sheet_end": 168
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 175,
-          "sheet_end": 176
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 177,
-          "sheet_end": 178
-        }
-      ],
-      "units": [
-        {
-          "unit_id": "t-2-s6",
-          "topic": "From Commerce to Territorial Power",
-          "subtopic": "Warren Hastings and the Reconstruction of Company Administration",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-4-s4",
-          "topic": "Land Revenue Systems and the Countryside",
-          "subtopic": "Commercialisation of Agriculture, Cash Crops and Indigo Planting",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-5-s3",
-          "topic": "Trade, Industry and the Drain of Wealth",
-          "subtopic": "Railways, Telegraph and Ports: Aims and Consequences",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-8-s5",
-          "topic": "Religious, Social and Educational Reform",
-          "subtopic": "The Orientalist and Anglicist Controversy and the University System",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-10-s4",
-          "topic": "The British Raj after 1858",
-          "subtopic": "Princely States, Paramountcy and the Political Departments",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-12-s1",
-          "topic": "Constitutional Development from the Regulating Act to 1935",
-          "subtopic": "The Regulating Act of 1773 and the Supreme Court at Calcutta",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-12-s2",
-          "topic": "Constitutional Development from the Regulating Act to 1935",
-          "subtopic": "Pitt's India Act of 1784 and Double Government",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-12-s3",
-          "topic": "Constitutional Development from the Regulating Act to 1935",
-          "subtopic": "The Charter Acts of 1793, 1813, 1833 and 1853",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-12-s4",
-          "topic": "Constitutional Development from the Regulating Act to 1935",
-          "subtopic": "The Indian Councils Acts of 1861, 1892 and 1909",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-12-s7",
-          "topic": "Constitutional Development from the Regulating Act to 1935",
-          "subtopic": "The Government of India Act 1935: Provincial Autonomy and the Proposed Federation",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-13-s6",
-          "topic": "Revolutionary Nationalism",
-          "subtopic": "Subhas Chandra Bose, the Indian National Army and the Red Fort Trials",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-14-s1",
-          "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
-          "subtopic": "The Origins and Working of Separate Electorates",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-14-s2",
-          "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
-          "subtopic": "Communal Organisations and the Politics of Community",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-14-s3",
-          "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
-          "subtopic": "The Two-Nation Theory and the Lahore Resolution of 1940",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-14-s5",
-          "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
-          "subtopic": "League Campaigns, Direct Action and Communal Violence",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-16-s5",
-          "topic": "The 1930s: Provinces, Parties and Politics",
-          "subtopic": "Peasant, Labour and Student Agitations in the 1930s",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-17-s1",
-          "topic": "The Second World War and Quit India",
-          "subtopic": "India's Entry into the War and the War Effort",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-17-s2",
-          "topic": "The Second World War and Quit India",
-          "subtopic": "The August Offer and the Cripps Mission",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-17-s3",
-          "topic": "The Second World War and Quit India",
-          "subtopic": "The Quit India Movement of 1942 and Its Regional Forms",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-17-s4",
-          "topic": "The Second World War and Quit India",
-          "subtopic": "Parallel Governments and Underground Activity",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-18-s1",
-          "topic": "Independence and Partition",
-          "subtopic": "The Wavell Plan and the Simla Conference",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-18-s2",
-          "topic": "Independence and Partition",
-          "subtopic": "The Elections of 1945-46 and the Demand for a Constituent Assembly",
-          "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-18-s3",
-          "topic": "Independence and Partition",
-          "subtopic": "The Cabinet Mission Plan and the Interim Government",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-18-s4",
-          "topic": "Independence and Partition",
-          "subtopic": "The 3 June Plan, Mountbatten and the Transfer of Power",
-          "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-18-s5",
-          "topic": "Independence and Partition",
-          "subtopic": "The Boundary Award, Partition and Mass Migration",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-18-s6",
-          "topic": "Independence and Partition",
-          "subtopic": "The Integration of the Princely States into the Union",
-          "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-20-s2",
-          "topic": "Tribal and Peasant Movements in the Region",
-          "subtopic": "The Halba Rebellion and Early Resistance in Bastar",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        }
-      ],
-      "full": 3,
-      "partly": 24,
-      "none": 0
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 79,
+     "sheet_end": 149
     },
     {
-      "segment_id": "seg-2",
-      "order": 2,
-      "title": "Fundamental Rights",
-      "part": "Further topics",
-      "beat": "Chapters from 1 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "source_map": [
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 162,
-          "sheet_end": 162
-        }
-      ],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 81,
+     "sheet_end": 119
     },
     {
-      "segment_id": "seg-3",
-      "order": 3,
-      "title": "Directive Principles of State Policy",
-      "part": "Further topics",
-      "beat": "Chapters from 4 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 621,
-          "sheet_end": 621
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 718,
-          "sheet_end": 718
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 103,
-          "sheet_end": 110
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 155,
-          "sheet_end": 156
-        },
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 169,
-          "sheet_end": 170
-        }
-      ],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
+     "book_id": "358f9779be2cd3358aa64b4f",
+     "sheet_start": 5,
+     "sheet_end": 5
     },
     {
-      "segment_id": "seg-4",
-      "order": 4,
-      "title": "Supreme Court and Judiciary",
-      "part": "Further topics",
-      "beat": "Chapters from 1 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "source_map": [
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 25,
-          "sheet_end": 29
-        }
-      ],
-      "units": [
-        {
-          "unit_id": "t-4-s2",
-          "topic": "Land Revenue Systems and the Countryside",
-          "subtopic": "The Ryotwari Settlement in the Southern Districts",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-4-s3",
-          "topic": "Land Revenue Systems and the Countryside",
-          "subtopic": "The Mahalwari Settlement in the North-Western Provinces and Central Provinces",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-4-s5",
-          "topic": "Land Revenue Systems and the Countryside",
-          "subtopic": "Landlords, Tenants and Occupancy Rights",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-4-s6",
-          "topic": "Land Revenue Systems and the Countryside",
-          "subtopic": "Forest Laws, Shifting Cultivation and Tribal Displacement",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        }
-      ],
-      "full": 0,
-      "partly": 4,
-      "none": 0
+     "book_id": "358f9779be2cd3358aa64b4f",
+     "sheet_start": 15,
+     "sheet_end": 19
     },
     {
-      "segment_id": "seg-5",
-      "order": 5,
-      "title": "Centre-State Relations",
-      "part": "Further topics",
-      "beat": "Chapters from 1 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "source_map": [
-        {
-          "book_id": "fd9e04b4a205eb314a7157bc",
-          "sheet_start": 24,
-          "sheet_end": 26
-        }
-      ],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
+     "book_id": "358f9779be2cd3358aa64b4f",
+     "sheet_start": 127,
+     "sheet_end": 127
     },
     {
-      "segment_id": "seg-6",
-      "order": 6,
-      "title": "Local Self-Government",
-      "part": "Further topics",
-      "beat": "Chapters from 6 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 194,
-          "sheet_end": 306
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 333,
-          "sheet_end": 333
-        },
-        {
-          "book_id": "358f9779be2cd3358aa64b4f",
-          "sheet_start": 5,
-          "sheet_end": 14
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 126,
-          "sheet_end": 134
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 156,
-          "sheet_end": 185
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 214,
-          "sheet_end": 214
-        },
-        {
-          "book_id": "79d0176ca08f35975720e177",
-          "sheet_start": 4,
-          "sheet_end": 4
-        },
-        {
-          "book_id": "79d0176ca08f35975720e177",
-          "sheet_start": 9,
-          "sheet_end": 11
-        },
-        {
-          "book_id": "c565c929122349b3ef1187f9",
-          "sheet_start": 7,
-          "sheet_end": 7
-        }
-      ],
-      "units": [
-        {
-          "unit_id": "t-3-s3",
-          "topic": "Wars, Treaties, Alliances and Annexations",
-          "subtopic": "The Subsidiary Alliance and the Practice of Paramountcy",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-7-s3",
-          "topic": "Caste, Women and Social Legislation",
-          "subtopic": "Sati, Its Prohibition and the Controversy around It",
-          "verdict": "PARTLY",
-          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-7-s4",
-          "topic": "Caste, Women and Social Legislation",
-          "subtopic": "Widow Remarriage and the Age of Consent Questions",
-          "verdict": "PARTLY",
-          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-7-s5",
-          "topic": "Caste, Women and Social Legislation",
-          "subtopic": "Reform Organisations, Petitions and the Limits of Legislation",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-11-s1",
-          "topic": "The Rise of Indian Nationalism",
-          "subtopic": "Early Political Associations and Public Agitation",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-11-s2",
-          "topic": "The Rise of Indian Nationalism",
-          "subtopic": "The Founding of the Indian National Congress in 1885",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-11-s3",
-          "topic": "The Rise of Indian Nationalism",
-          "subtopic": "The Moderate Phase: Economic Critique and Constitutional Methods",
-          "verdict": "FULL",
-          "verdict_reason": "every unit word found in the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-11-s4",
-          "topic": "The Rise of Indian Nationalism",
-          "subtopic": "The Extremist Phase and the Programme of Lal Bal Pal",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-13-s2",
-          "topic": "Revolutionary Nationalism",
-          "subtopic": "The Ghadar Movement and Overseas Connections",
-          "verdict": "PARTLY",
-          "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-13-s4",
-          "topic": "Revolutionary Nationalism",
-          "subtopic": "Bhagat Singh, Chandrashekhar Azad and the Assembly Case",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-13-s5",
-          "topic": "Revolutionary Nationalism",
-          "subtopic": "The Chittagong Armoury Raid and Surya Sen",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        },
-        {
-          "unit_id": "t-16-s4",
-          "topic": "The 1930s: Provinces, Parties and Politics",
-          "subtopic": "The Congress Ministries and the Resignation of 1939",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "matched_row_children"
-        }
-      ],
-      "full": 1,
-      "partly": 11,
-      "none": 0
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 17,
+     "sheet_end": 17
     },
     {
-      "segment_id": "seg-7",
-      "order": 7,
-      "title": "Constitutional Bodies",
-      "part": "Further topics",
-      "beat": "Chapters from 4 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 532,
-          "sheet_end": 532
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 297,
-          "sheet_end": 619
-        },
-        {
-          "book_id": "9d3f4e5d0fd2ec91e0722389",
-          "sheet_start": 76,
-          "sheet_end": 81
-        },
-        {
-          "book_id": "f607ef7169b2ad33e4f8aaed",
-          "sheet_start": 109,
-          "sheet_end": 109
-        }
-      ],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-8",
-      "order": 8,
-      "title": "Elections and Political Parties",
-      "part": "Further topics",
-      "beat": "Chapters from 4 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "source_map": [
-        {
-          "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
-          "sheet_start": 435,
-          "sheet_end": 620
-        },
-        {
-          "book_id": "2181834e6b81bb240dc87cc2",
-          "sheet_start": 555,
-          "sheet_end": 734
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 89,
-          "sheet_end": 90
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 154,
-          "sheet_end": 154
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 170,
-          "sheet_end": 174
-        },
-        {
-          "book_id": "44b05656ca68852fa67d9cc5",
-          "sheet_start": 212,
-          "sheet_end": 212
-        },
-        {
-          "book_id": "a87a5724fcf901ace7ff9588",
-          "sheet_start": 364,
-          "sheet_end": 364
-        }
-      ],
-      "units": [
-        {
-          "unit_id": "t-10-s5",
-          "topic": "The British Raj after 1858",
-          "subtopic": "The Ilbert Bill Debate and Racial Politics in Administration",
-          "verdict": "PARTLY",
-          "verdict_reason": "credited, but some unit words are missing from the linked sheets",
-          "placed_by": "sheet_range"
-        }
-      ],
-      "full": 0,
-      "partly": 1,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-9",
-      "order": 9,
-      "title": "Official Language and Constitutional Schedules",
-      "part": "Further topics",
-      "beat": "Chapters from 1 book(s) support this topic.",
-      "provenance": "REAL",
-      "fiction_note": "",
-      "source_map": [
-        {
-          "book_id": "c63c45aca3b55c99ff90cba9",
-          "sheet_start": 171,
-          "sheet_end": 174
-        }
-      ],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f10",
-      "order": 10,
-      "title": "A frame without a source: Preamble",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers Preamble; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f11",
-      "order": 11,
-      "title": "A frame without a source: Salient Features of the Constitution",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers Salient Features of the Constitution; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f12",
-      "order": 12,
-      "title": "A frame without a source: Fundamental Duties",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers Fundamental Duties; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f13",
-      "order": 13,
-      "title": "A frame without a source: Amendment of the Constitution",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers Amendment of the Constitution; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f14",
-      "order": 14,
-      "title": "A frame without a source: Basic Structure Doctrine",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers Basic Structure Doctrine; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f15",
-      "order": 15,
-      "title": "A frame without a source: Union Executive",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers Union Executive; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f16",
-      "order": 16,
-      "title": "A frame without a source: State Executive",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers State Executive; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f17",
-      "order": 17,
-      "title": "A frame without a source: Parliament",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers Parliament; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f18",
-      "order": 18,
-      "title": "A frame without a source: State Legislature",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers State Legislature; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f19",
-      "order": 19,
-      "title": "A frame without a source: Emergency Provisions",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers Emergency Provisions; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
-    },
-    {
-      "segment_id": "seg-f20",
-      "order": 20,
-      "title": "A frame without a source: Special Provisions and Scheduled Areas",
-      "part": "Fiction frames",
-      "beat": "No book in this library covers Special Provisions and Scheduled Areas; this frame is an invented bridge and carries no coverage.",
-      "provenance": "FICTIONAL",
-      "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
-      "source_map": [],
-      "units": [],
-      "full": 0,
-      "partly": 0,
-      "none": 0
+     "book_id": "fd9e04b4a205eb314a7157bc",
+     "sheet_start": 13,
+     "sheet_end": 23
     }
-  ],
-  "coverage_summary": {
-    "units": 128,
-    "full": 14,
-    "partly": 102,
-    "none": 12,
-    "segments": 20,
-    "unplaced_units": 84,
-    "unplaced": [
-      {
-        "unit_id": "t-1-s1",
-        "topic": "Arrival of the European Powers and the East India Company",
-        "subtopic": "The Portuguese and the Dutch in the Indian Ocean Trade",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-1-s2",
-        "topic": "Arrival of the European Powers and the East India Company",
-        "subtopic": "The English East India Company: Charter, Directors and Factories",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-1-s3",
-        "topic": "Arrival of the European Powers and the East India Company",
-        "subtopic": "The French East India Company and Its Indian Settlements",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-1-s4",
-        "topic": "Arrival of the European Powers and the East India Company",
-        "subtopic": "Chief Ports and Presidency Towns: Surat, Madras, Bombay and Calcutta",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-1-s5",
-        "topic": "Arrival of the European Powers and the East India Company",
-        "subtopic": "Mughal Sanads and the Company's Dealings with Indian Rulers",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-2-s1",
-        "topic": "From Commerce to Territorial Power",
-        "subtopic": "The Decline of the Mughal Empire and the Rise of Regional States",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-2-s2",
-        "topic": "From Commerce to Territorial Power",
-        "subtopic": "The Carnatic Wars and the Check on French Power",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-2-s3",
-        "topic": "From Commerce to Territorial Power",
-        "subtopic": "The Battle of Plassey of 1757 and Its Consequences",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-2-s4",
-        "topic": "From Commerce to Territorial Power",
-        "subtopic": "The Battle of Buxar of 1764 and the Treaty of Allahabad",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-2-s5",
-        "topic": "From Commerce to Territorial Power",
-        "subtopic": "The Diwani of Bengal and the Dual Government",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-3-s1",
-        "topic": "Wars, Treaties, Alliances and Annexations",
-        "subtopic": "The Anglo-Mysore Wars, Haidar Ali and Tipu Sultan",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-3-s2",
-        "topic": "Wars, Treaties, Alliances and Annexations",
-        "subtopic": "The Anglo-Maratha Wars and the Breakup of Maratha Power",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-3-s4",
-        "topic": "Wars, Treaties, Alliances and Annexations",
-        "subtopic": "The Doctrine of Lapse and the Annexation of Satara, Jhansi and Nagpur",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-3-s5",
-        "topic": "Wars, Treaties, Alliances and Annexations",
-        "subtopic": "The Annexation of Awadh and of Punjab and Sindh",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-3-s6",
-        "topic": "Wars, Treaties, Alliances and Annexations",
-        "subtopic": "The Grounds and Language Used to Justify Annexation",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-4-s1",
-        "topic": "Land Revenue Systems and the Countryside",
-        "subtopic": "The Permanent Settlement and Zamindari in Bengal",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-5-s1",
-        "topic": "Trade, Industry and the Drain of Wealth",
-        "subtopic": "The Deindustrialisation Debate and the Handicraft Sector",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-5-s2",
-        "topic": "Trade, Industry and the Drain of Wealth",
-        "subtopic": "Raw Materials, Imported Manufactures and the Terms of Trade",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-5-s4",
-        "topic": "Trade, Industry and the Drain of Wealth",
-        "subtopic": "Currency, Exchange and the Tariff Debate",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-5-s5",
-        "topic": "Trade, Industry and the Drain of Wealth",
-        "subtopic": "Dadabhai Naoroji and the Drain of Wealth Argument",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-6-s1",
-        "topic": "Famines and Rural Crisis",
-        "subtopic": "The Sequence of Famines under Company and Crown Rule",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-6-s2",
-        "topic": "Famines and Rural Crisis",
-        "subtopic": "Revenue Demand, Export and the Making of Famine",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-6-s3",
-        "topic": "Famines and Rural Crisis",
-        "subtopic": "Famine Codes and Relief Policy",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-6-s4",
-        "topic": "Famines and Rural Crisis",
-        "subtopic": "Debt, Moneylenders and Land Alienation",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-7-s1",
-        "topic": "Caste, Women and Social Legislation",
-        "subtopic": "Caste, Hierarchy and Untouchability in the Colonial Record",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-7-s2",
-        "topic": "Caste, Women and Social Legislation",
-        "subtopic": "The Condition of Women: Marriage, Education and Work",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-8-s1",
-        "topic": "Religious, Social and Educational Reform",
-        "subtopic": "Brahmo Samaj and Raja Rammohan Roy",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-8-s2",
-        "topic": "Religious, Social and Educational Reform",
-        "subtopic": "Ramakrishna Mission and Vivekananda",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-8-s3",
-        "topic": "Religious, Social and Educational Reform",
-        "subtopic": "Arya Samaj, Dayanand Saraswati and Shuddhi",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-8-s4",
-        "topic": "Religious, Social and Educational Reform",
-        "subtopic": "Prarthana Samaj, the Aligarh Movement and Reform in Other Communities",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-8-s6",
-        "topic": "Religious, Social and Educational Reform",
-        "subtopic": "The Vernacular Press, Newspapers and the Growth of Public Opinion",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-9-s1",
-        "topic": "The Revolt of 1857",
-        "subtopic": "Military Grievances, the Rifle Cartridge Episode and the Outbreak",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-9-s2",
-        "topic": "The Revolt of 1857",
-        "subtopic": "Civil Causes: Annexation, Revenue and Rumour",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-9-s3",
-        "topic": "The Revolt of 1857",
-        "subtopic": "Delhi, Kanpur, Lucknow and Jhansi: The Course of the Revolt",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-9-s4",
-        "topic": "The Revolt of 1857",
-        "subtopic": "Leaders, Aims and the Debate over the Nature of the Revolt",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-9-s5",
-        "topic": "The Revolt of 1857",
-        "subtopic": "Regions Outside the Revolt and Support for the Government",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-9-s6",
-        "topic": "The Revolt of 1857",
-        "subtopic": "Suppression, Atrocities and How the Revolt Is Remembered",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-10-s1",
-        "topic": "The British Raj after 1858",
-        "subtopic": "The Queen's Proclamation and the Transfer of Authority",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-10-s2",
-        "topic": "The British Raj after 1858",
-        "subtopic": "The Indian Councils Act of 1861 and the Portfolio System",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-10-s3",
-        "topic": "The British Raj after 1858",
-        "subtopic": "Reorganisation of the Army after 1857",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-11-s5",
-        "topic": "The Rise of Indian Nationalism",
-        "subtopic": "The Partition of Bengal in 1905 and the Swadeshi Movement",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-11-s6",
-        "topic": "The Rise of Indian Nationalism",
-        "subtopic": "The Surat Split, the Home Rule Leagues and the Reunion of the Congress",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-12-s5",
-        "topic": "Constitutional Development from the Regulating Act to 1935",
-        "subtopic": "The Montagu-Chelmsford Reforms and Dyarchy in the Provinces",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-12-s6",
-        "topic": "Constitutional Development from the Regulating Act to 1935",
-        "subtopic": "The Franchise, the Electorates and the Communal Award",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-13-s1",
-        "topic": "Revolutionary Nationalism",
-        "subtopic": "Anushilan Samiti, Jugantar and Early Revolutionary Networks",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-13-s3",
-        "topic": "Revolutionary Nationalism",
-        "subtopic": "The Hindustan Republican Association and the Hindustan Socialist Republican Association",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-14-s4",
-        "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
-        "subtopic": "Congress-League Negotiations and the Failure of Power Sharing",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-15-s1",
-        "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
-        "subtopic": "Early Experiments: Champaran, Kheda and Ahmedabad",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-15-s2",
-        "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
-        "subtopic": "The Rowlatt Act, Punjab Repression and the Jallianwala Bagh Massacre",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-15-s3",
-        "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
-        "subtopic": "The Khilafat Question and the Adoption of Non-Cooperation",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-15-s4",
-        "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
-        "subtopic": "Chauri Chaura, the Swaraj Party and Council Entry",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-15-s5",
-        "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
-        "subtopic": "The Salt March and the Launch of Civil Disobedience",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-15-s6",
-        "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
-        "subtopic": "The Gandhi-Irwin Pact and the Round Table Conferences",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-16-s1",
-        "topic": "The 1930s: Provinces, Parties and Politics",
-        "subtopic": "Civil Disobedience Resumed, Repression and Its Limits",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-16-s2",
-        "topic": "The 1930s: Provinces, Parties and Politics",
-        "subtopic": "The Poona Pact and Depressed Class Politics",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-16-s3",
-        "topic": "The 1930s: Provinces, Parties and Politics",
-        "subtopic": "The Elections of 1937 under the Government of India Act",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-17-s5",
-        "topic": "The Second World War and Quit India",
-        "subtopic": "Wartime Scarcity and the Bengal Famine of 1943",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-19-s1",
-        "topic": "Central India under Colonial Rule",
-        "subtopic": "The Central Provinces and Berar: Formation and Administration",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-19-s2",
-        "topic": "Central India under Colonial Rule",
-        "subtopic": "The Central India Agency, Residencies and Political Control",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-19-s3",
-        "topic": "Central India under Colonial Rule",
-        "subtopic": "Gwalior, Indore, Bhopal, Rewa and the Neighbouring Princely Houses",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-19-s4",
-        "topic": "Central India under Colonial Rule",
-        "subtopic": "Land Revenue and Agrarian Change in the Central Provinces",
-        "verdict": "FULL",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-19-s5",
-        "topic": "Central India under Colonial Rule",
-        "subtopic": "Railways, Coal and the Commercial Opening of the Region",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-20-s1",
-        "topic": "Tribal and Peasant Movements in the Region",
-        "subtopic": "Gond, Bhil, Baiga, Sahariya and Bhilala Communities under Colonial Policy",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-20-s3",
-        "topic": "Tribal and Peasant Movements in the Region",
-        "subtopic": "The Muria and Maria Uprisings and Gunda Dhur",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-20-s4",
-        "topic": "Tribal and Peasant Movements in the Region",
-        "subtopic": "Bhil Uprisings against Moneylenders and Officials",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-20-s5",
-        "topic": "Tribal and Peasant Movements in the Region",
-        "subtopic": "Peasant and Tenants' Agitations in Malwa, Bundelkhand and Chhattisgarh",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-20-s6",
-        "topic": "Tribal and Peasant Movements in the Region",
-        "subtopic": "How Regional Movements Are Placed in the National Narrative",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-21-s1",
-        "topic": "Madhya Pradesh in the Freedom Struggle",
-        "subtopic": "Congress Organisation in the Central Provinces and Berar",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-21-s2",
-        "topic": "Madhya Pradesh in the Freedom Struggle",
-        "subtopic": "The Nagpur Congress Session of 1920 and the Region",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-21-s3",
-        "topic": "Madhya Pradesh in the Freedom Struggle",
-        "subtopic": "Non-Cooperation and Civil Disobedience in the Region",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-21-s4",
-        "topic": "Madhya Pradesh in the Freedom Struggle",
-        "subtopic": "Flag Satyagraha, Salt Agitations and Local Repression",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-21-s5",
-        "topic": "Madhya Pradesh in the Freedom Struggle",
-        "subtopic": "The Tripuri Congress Session of 1939",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-21-s6",
-        "topic": "Madhya Pradesh in the Freedom Struggle",
-        "subtopic": "Quit India in the Region and Movements in the Princely States",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-22-s1",
-        "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
-        "subtopic": "Madhya Pradesh in 1950: Naming, Boundaries and the Part C Arrangement",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-22-s2",
-        "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
-        "subtopic": "Madhya Bharat, Vindhya Pradesh and Bhopal before the Merger",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-22-s3",
-        "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
-        "subtopic": "States Reorganisation and the Addition of Vidarbha in 1956",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-22-s4",
-        "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
-        "subtopic": "The Demand for a Separate Chhattisgarh and Its Creation in 2000",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-22-s5",
-        "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
-        "subtopic": "Languages, Fairs, Sects and Living Cultural Traditions",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-22-s6",
-        "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
-        "subtopic": "Monuments, Sites and Archives of the Region",
-        "verdict": "NONE",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-23-s1",
-        "topic": "Nation Building after Independence",
-        "subtopic": "Consolidation of the Union: Refugees, Order and the Joining of Territories",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-23-s2",
-        "topic": "Nation Building after Independence",
-        "subtopic": "The States Reorganisation Commission and Linguistic Reorganisation",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-23-s3",
-        "topic": "Nation Building after Independence",
-        "subtopic": "Language, Identity and the Reorganisation Debate",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-23-s4",
-        "topic": "Nation Building after Independence",
-        "subtopic": "One Party Dominance, Opposition and the Recent Party System",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      },
-      {
-        "unit_id": "t-23-s5",
-        "topic": "Nation Building after Independence",
-        "subtopic": "The Recent Period: Emergency, Coalition Politics and Later Change",
-        "verdict": "PARTLY",
-        "reason": "no story segment holds the chapter this unit links to"
-      }
-    ],
-    "placed_by": {
-      "syllabus_topic_title": 0,
-      "sheet_range": 43,
-      "matched_row_children": 1,
-      "unexplained": 0
+   ],
+   "children": [
+    "node-d5e3f9b00347abf9",
+    "node-f3981c229f4879b2",
+    "node-76474a0c7cb9ee3b",
+    "node-0ecb4ae1332072ad",
+    "node-30feb2bdcac74f91"
+   ]
+  },
+  {
+   "id": "seg-4",
+   "order": 4,
+   "part": "Part II The colonial economy",
+   "title": "Land Revenue Systems and the Countryside",
+   "beat": "Chapters from 2 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 25,
+     "sheet_end": 29
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 21,
+     "sheet_end": 30
     }
+   ],
+   "children": [
+    "node-f1ab3dcabf6c0828",
+    "node-e9607b80f3949386"
+   ]
+  },
+  {
+   "id": "seg-5",
+   "order": 5,
+   "part": "Part II The colonial economy",
+   "title": "Trade, Industry and the Drain of Wealth",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 282,
+     "sheet_end": 282
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 305,
+     "sheet_end": 305
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 38,
+     "sheet_end": 40
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 96,
+     "sheet_end": 102
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 72,
+     "sheet_end": 73
+    }
+   ],
+   "children": [
+    "node-4ee8714b1255966b",
+    "node-f0afe6a3ea278c6f",
+    "node-50bcbe1be36f126c",
+    "node-8339938665cf80e9"
+   ]
+  },
+  {
+   "id": "seg-6",
+   "order": 6,
+   "part": "Part II The colonial economy",
+   "title": "Caste, Women and Social Legislation",
+   "beat": "Chapters from 2 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 52,
+     "sheet_end": 52
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 56,
+     "sheet_end": 57
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 59,
+     "sheet_end": 59
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 235,
+     "sheet_end": 238
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 239,
+     "sheet_end": 239
+    },
+    {
+     "book_id": "dc79fd64d950b309ca1c4584",
+     "sheet_start": 50,
+     "sheet_end": 50
+    },
+    {
+     "book_id": "dc79fd64d950b309ca1c4584",
+     "sheet_start": 50,
+     "sheet_end": 83
+    }
+   ],
+   "children": [
+    "node-918f33e3abc63317",
+    "node-f0fa4671a997555f",
+    "node-8d93787d07568ec9",
+    "node-e5e00ead55d6f4e5",
+    "node-365ce177f06b99f9",
+    "node-fad9b897843626a1",
+    "node-8deb12aeb068578a"
+   ]
+  },
+  {
+   "id": "seg-7",
+   "order": 7,
+   "part": "Part III Reform movements, the revolt and the Raj",
+   "title": "Religious, Social and Educational Reform",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 219,
+     "sheet_end": 219
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 237,
+     "sheet_end": 255
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 45,
+     "sheet_end": 45
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 45,
+     "sheet_end": 46
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 53,
+     "sheet_end": 54
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 55,
+     "sheet_end": 55
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 58,
+     "sheet_end": 58
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 64,
+     "sheet_end": 64
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 29,
+     "sheet_end": 49
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 72,
+     "sheet_end": 72
+    }
+   ],
+   "children": [
+    "node-fa5df51d608bf1b8",
+    "node-6c3470b8bb496f9d",
+    "node-e8fe34d998a35526",
+    "node-e6ad7f9174f43f7c",
+    "node-7bed1f904f1b8bd9",
+    "node-c75110d56a37cc56",
+    "node-6d281888c969d729",
+    "node-1e5ab6b1c61e6e4b",
+    "node-c08a0ba60e3b9b74"
+   ]
+  },
+  {
+   "id": "seg-8",
+   "order": 8,
+   "part": "Part III Reform movements, the revolt and the Raj",
+   "title": "The Revolt of 1857",
+   "beat": "Chapters from 7 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 42,
+     "sheet_end": 218
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 167,
+     "sheet_end": 167
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 178,
+     "sheet_end": 207
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 188,
+     "sheet_end": 188
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 202,
+     "sheet_end": 202
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 44,
+     "sheet_end": 236
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 178,
+     "sheet_end": 178
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 63,
+     "sheet_end": 63
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 63,
+     "sheet_end": 70
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 67,
+     "sheet_end": 77
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 79,
+     "sheet_end": 79
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 80,
+     "sheet_end": 80
+    },
+    {
+     "book_id": "7d62cfcf5275723740a44d1c",
+     "sheet_start": 34,
+     "sheet_end": 128
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 83,
+     "sheet_end": 124
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 125,
+     "sheet_end": 239
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 240,
+     "sheet_end": 363
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 42,
+     "sheet_end": 45
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 53,
+     "sheet_end": 62
+    },
+    {
+     "book_id": "d789623af1696b08fac73e60",
+     "sheet_start": 4,
+     "sheet_end": 4
+    },
+    {
+     "book_id": "d789623af1696b08fac73e60",
+     "sheet_start": 5,
+     "sheet_end": 7
+    }
+   ],
+   "children": [
+    "node-90ba872fe7d16731",
+    "node-3be33afe2ded9ebb",
+    "node-8fdae17e49a1c936",
+    "node-f1f4ee3f08a6a308",
+    "node-821aff162c859ecf",
+    "node-74b465443e68b9d0",
+    "node-a5b148b2229130d1",
+    "node-f7894a39c285754d",
+    "node-df732c93fedb60c5",
+    "node-7fa1dd60c297e1ab",
+    "node-57db53c611ef3409",
+    "node-8471e007d599d027",
+    "node-94e20a2de394cc91"
+   ]
+  },
+  {
+   "id": "seg-9",
+   "order": 9,
+   "part": "Part III Reform movements, the revolt and the Raj",
+   "title": "The British Raj after 1858",
+   "beat": "Chapters from 8 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 34,
+     "sheet_end": 281
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 52,
+     "sheet_end": 52
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 52,
+     "sheet_end": 166
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 94,
+     "sheet_end": 117
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 118,
+     "sheet_end": 177
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 620,
+     "sheet_end": 620
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 8,
+     "sheet_end": 24
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 41,
+     "sheet_end": 44
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 81,
+     "sheet_end": 84
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 228,
+     "sheet_end": 228
+    },
+    {
+     "book_id": "79d0176ca08f35975720e177",
+     "sheet_start": 4,
+     "sheet_end": 4
+    },
+    {
+     "book_id": "7d62cfcf5275723740a44d1c",
+     "sheet_start": 129,
+     "sheet_end": 215
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 70,
+     "sheet_end": 71
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 92,
+     "sheet_end": 92
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 49,
+     "sheet_end": 52
+    },
+    {
+     "book_id": "fd9e04b4a205eb314a7157bc",
+     "sheet_start": 24,
+     "sheet_end": 26
+    }
+   ],
+   "children": [
+    "node-329e83d5054c74b8",
+    "node-450bd6885308e8e3",
+    "node-8654f54bf19eb1f7",
+    "node-8bdb29ae4c757e44",
+    "node-166ca272f3530f09",
+    "node-615b0e35f2242a9f",
+    "node-4a59f4acdab79cc6",
+    "node-b3f8195926170d89",
+    "node-da66d90cb192242a",
+    "node-7324ce834268df14",
+    "node-8429dc0db9738631",
+    "node-3f1467e6261f2b2b"
+   ]
+  },
+  {
+   "id": "seg-10",
+   "order": 10,
+   "part": "Part IV Nationalism, revolution and the constitution",
+   "title": "The Rise of Indian Nationalism",
+   "beat": "Chapters from 5 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 46,
+     "sheet_end": 269
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 288,
+     "sheet_end": 288
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 48,
+     "sheet_end": 300
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 313,
+     "sheet_end": 340
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 85,
+     "sheet_end": 88
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 117,
+     "sheet_end": 117
+    },
+    {
+     "book_id": "79d0176ca08f35975720e177",
+     "sheet_start": 4,
+     "sheet_end": 4
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 172,
+     "sheet_end": 172
+    }
+   ],
+   "children": [
+    "node-5cd4a4c0c1f9cbb0",
+    "node-5287bd090cb1df53",
+    "node-e616c9bb32d05b59",
+    "node-91cd9818f39a2b01",
+    "node-662ee364d36221b4",
+    "node-a6ad4c6ecba780a2"
+   ]
+  },
+  {
+   "id": "seg-11",
+   "order": 11,
+   "part": "Part IV Nationalism, revolution and the constitution",
+   "title": "Constitutional Development from the Regulating Act to 1935",
+   "beat": "Chapters from 5 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 34,
+     "sheet_end": 531
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 532,
+     "sheet_end": 532
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 35,
+     "sheet_end": 666
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 297,
+     "sheet_end": 619
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 126,
+     "sheet_end": 134
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 156,
+     "sheet_end": 185
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 216,
+     "sheet_end": 216
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 76,
+     "sheet_end": 81
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 84,
+     "sheet_end": 87
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 88,
+     "sheet_end": 91
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 109,
+     "sheet_end": 109
+    }
+   ],
+   "children": [
+    "node-9295d63f060a0af4",
+    "node-b20a7b1ce2ff34fd",
+    "node-189db6fb706ffe3e",
+    "node-9fe101ee583db6cd",
+    "node-8654a5ff7196bc41",
+    "node-25108a3f7f4b1f86",
+    "node-5113dda96624670e",
+    "node-bb0a0f48a4c5775c"
+   ]
+  },
+  {
+   "id": "seg-12",
+   "order": 12,
+   "part": "Part IV Nationalism, revolution and the constitution",
+   "title": "Revolutionary Nationalism",
+   "beat": "Chapters from 3 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 288,
+     "sheet_end": 288
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 341,
+     "sheet_end": 353
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 159,
+     "sheet_end": 159
+    }
+   ],
+   "children": [
+    "node-6339ae9859cf4896",
+    "node-7257ea8989fe7d98"
+   ]
+  },
+  {
+   "id": "seg-13",
+   "order": 13,
+   "part": "Part IV Nationalism, revolution and the constitution",
+   "title": "Communalism, Separate Electorates and the Demand for Pakistan",
+   "beat": "Chapters from 1 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 103,
+     "sheet_end": 110
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 215,
+     "sheet_end": 215
+    }
+   ],
+   "children": [
+    "node-74d3189b0fb0d8cd",
+    "node-7cd4837a24c6fa7c"
+   ]
+  },
+  {
+   "id": "seg-14",
+   "order": 14,
+   "part": "Part V The Gandhian era and the ending of colonial rule",
+   "title": "Gandhi, Non-Cooperation and Civil Disobedience",
+   "beat": "Chapters from 8 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 322,
+     "sheet_end": 335
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 336,
+     "sheet_end": 336
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 472,
+     "sheet_end": 472
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 351,
+     "sheet_end": 390
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 391,
+     "sheet_end": 422
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 433,
+     "sheet_end": 472
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 473,
+     "sheet_end": 473
+    },
+    {
+     "book_id": "358f9779be2cd3358aa64b4f",
+     "sheet_start": 87,
+     "sheet_end": 90
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 135,
+     "sheet_end": 138
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 138,
+     "sheet_end": 172
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 139,
+     "sheet_end": 140
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 144,
+     "sheet_end": 147
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 145,
+     "sheet_end": 182
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 166,
+     "sheet_end": 166
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 175,
+     "sheet_end": 175
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 183,
+     "sheet_end": 183
+    },
+    {
+     "book_id": "95bf457ec97500f059b60143",
+     "sheet_start": 24,
+     "sheet_end": 24
+    },
+    {
+     "book_id": "95bf457ec97500f059b60143",
+     "sheet_start": 25,
+     "sheet_end": 26
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 48,
+     "sheet_end": 54
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 82,
+     "sheet_end": 83
+    },
+    {
+     "book_id": "c565c929122349b3ef1187f9",
+     "sheet_start": 9,
+     "sheet_end": 30
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 113,
+     "sheet_end": 122
+    }
+   ],
+   "children": [
+    "node-751a7f9f1ffed959",
+    "node-1ec2fe5f684607c6",
+    "node-38abb49169ecc4cb",
+    "node-debc428812851735",
+    "node-1f4e9b892172e7f8",
+    "node-c7c708c3f0027c11",
+    "node-71d4ff2b112016f4",
+    "node-8272128e1686a54a",
+    "node-6f6bd2c951da58ea",
+    "node-e7bb385c7cb18205",
+    "node-d14f77a8ac5cff34",
+    "node-ab754dcaa4361d0f",
+    "node-bede25b091381c78",
+    "node-9c7441c96af15524",
+    "node-44d0fa1ecf87f05a",
+    "node-ed7ffb8611e055e2",
+    "node-dbd427230150a5d9",
+    "node-fe2b3069d8487b69",
+    "node-e335f6ac2011c2f8"
+   ]
+  },
+  {
+   "id": "seg-15",
+   "order": 15,
+   "part": "Part V The Gandhian era and the ending of colonial rule",
+   "title": "The 1930s: Provinces, Parties and Politics",
+   "beat": "Chapters from 3 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 229,
+     "sheet_end": 446
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 247,
+     "sheet_end": 490
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 154,
+     "sheet_end": 154
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 170,
+     "sheet_end": 174
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 186,
+     "sheet_end": 194
+    }
+   ],
+   "children": [
+    "node-5791fd51a54cc48f",
+    "node-f1729b9b845f68eb",
+    "node-23a0c6375d8bbb68",
+    "node-c7ca357b0a2e743e"
+   ]
+  },
+  {
+   "id": "seg-16",
+   "order": 16,
+   "part": "Part V The Gandhian era and the ending of colonial rule",
+   "title": "The Second World War and Quit India",
+   "beat": "Chapters from 7 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 288,
+     "sheet_end": 321
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 432,
+     "sheet_end": 432
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 447,
+     "sheet_end": 447
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 465,
+     "sheet_end": 465
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 354,
+     "sheet_end": 354
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 491,
+     "sheet_end": 541
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 542,
+     "sheet_end": 542
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 122,
+     "sheet_end": 123
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 195,
+     "sheet_end": 196
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 200,
+     "sheet_end": 201
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 202,
+     "sheet_end": 203
+    },
+    {
+     "book_id": "95bf457ec97500f059b60143",
+     "sheet_start": 27,
+     "sheet_end": 29
+    },
+    {
+     "book_id": "c565c929122349b3ef1187f9",
+     "sheet_start": 6,
+     "sheet_end": 6
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 109,
+     "sheet_end": 110
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 37,
+     "sheet_end": 86
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 37,
+     "sheet_end": 126
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 37,
+     "sheet_end": 181
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 121,
+     "sheet_end": 131
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 127,
+     "sheet_end": 130
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 132,
+     "sheet_end": 203
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 140,
+     "sheet_end": 141
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 178,
+     "sheet_end": 178
+    }
+   ],
+   "children": [
+    "node-44cbd44bae286387",
+    "node-6ea124def1354fbe",
+    "node-fc421c08f1ee13d5",
+    "node-ae5f02b161341e5d",
+    "node-7d999477d66c8627",
+    "node-2cc4c5c63615f028",
+    "node-b1ffc033db47e5e2",
+    "node-c48eb509efd6fc75",
+    "node-300771887ec6bf1a",
+    "node-e74908aeedc5da6c",
+    "node-ef8db88a580fb4b9",
+    "node-107c84413a5a2cb2",
+    "node-277cf141799d683c",
+    "node-eb40bba0d7e1b98f",
+    "node-55f9026d4883aee5",
+    "node-86841906afaabb4f",
+    "node-5a61b8c78678b1dc",
+    "node-f6316a2e01110747"
+   ]
+  },
+  {
+   "id": "seg-17",
+   "order": 17,
+   "part": "Part V The Gandhian era and the ending of colonial rule",
+   "title": "Independence and Partition",
+   "beat": "Chapters from 9 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 300,
+     "sheet_end": 300
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 447,
+     "sheet_end": 531
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 321,
+     "sheet_end": 321
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 111,
+     "sheet_end": 116
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 217,
+     "sheet_end": 217
+    },
+    {
+     "book_id": "689d5e1b08a7c9960397159e",
+     "sheet_start": 3,
+     "sheet_end": 14
+    },
+    {
+     "book_id": "79d0176ca08f35975720e177",
+     "sheet_start": 7,
+     "sheet_end": 7
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 60,
+     "sheet_end": 69
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 240,
+     "sheet_end": 240
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 426,
+     "sheet_end": 481
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 123,
+     "sheet_end": 125
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 129,
+     "sheet_end": 139
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 140,
+     "sheet_end": 142
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 14,
+     "sheet_end": 177
+    }
+   ],
+   "children": [
+    "node-46c5a18d3be18c0b",
+    "node-b09a57423dcc77cb",
+    "node-6d80c8f1647aec2a",
+    "node-1b6dad6d80a1fbe1",
+    "node-97cf0d4544a74bab",
+    "node-9efedc86ce5014f4",
+    "node-2299f23b0153f04e",
+    "node-798f9e23cd4425ed",
+    "node-acac18fd68e098e2",
+    "node-35eba5499a7e4593",
+    "node-ecd21ff0f53b65cc",
+    "node-d561058c2ced4d06"
+   ]
+  },
+  {
+   "id": "seg-18",
+   "order": 18,
+   "part": "Part VI Madhya Pradesh and the region",
+   "title": "Central India under Colonial Rule",
+   "beat": "Chapters from 3 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 124,
+     "sheet_end": 125
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 63,
+     "sheet_end": 65
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 66,
+     "sheet_end": 92
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 82,
+     "sheet_end": 108
+    }
+   ],
+   "children": [
+    "node-1dd7838289b2c6fe",
+    "node-cc422b52c2935492",
+    "node-5c089de49ed1eaea",
+    "node-5afcf685fbd37317"
+   ]
+  },
+  {
+   "id": "seg-19",
+   "order": 19,
+   "part": "Part VI Madhya Pradesh and the region",
+   "title": "Tribal and Peasant Movements in the Region",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 168,
+     "sheet_end": 879
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 532,
+     "sheet_end": 532
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 834,
+     "sheet_end": 846
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 179,
+     "sheet_end": 805
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 667,
+     "sheet_end": 667
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 756,
+     "sheet_end": 770
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 55,
+     "sheet_end": 55
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 64,
+     "sheet_end": 71
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 72,
+     "sheet_end": 72
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 154,
+     "sheet_end": 169
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 155,
+     "sheet_end": 156
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 221,
+     "sheet_end": 227
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 240,
+     "sheet_end": 245
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 24,
+     "sheet_end": 29
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 93,
+     "sheet_end": 99
+    }
+   ],
+   "children": [
+    "node-116a5db40bce8ac6",
+    "node-7fbf1a20fcd72ce9",
+    "node-3df5d719dcedc9e9",
+    "node-83e7984ec25584f4",
+    "node-ccb25631b6a398b0",
+    "node-9a78c7c817d5ab84",
+    "node-91720970e594a778",
+    "node-ede115def3326222",
+    "node-ea4e2b167081a0a9",
+    "node-8ac6caecf9173bc0"
+   ]
+  },
+  {
+   "id": "seg-20",
+   "order": 20,
+   "part": "Part VI Madhya Pradesh and the region",
+   "title": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
+   "beat": "Chapters from 2 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+     "sheet_start": 1,
+     "sheet_end": 2
+    },
+    {
+     "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+     "sheet_start": 1,
+     "sheet_end": 2
+    }
+   ],
+   "children": [
+    "node-87c5aa7b5a64e4ad",
+    "node-f6b1e90707884f10"
+   ]
+  },
+  {
+   "id": "seg-21",
+   "order": 21,
+   "part": "Part VII After 1947: consolidation and the recent period",
+   "title": "Nation Building after Independence",
+   "beat": "Chapters from 3 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 621,
+     "sheet_end": 621
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 687,
+     "sheet_end": 687
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 171,
+     "sheet_end": 178
+    }
+   ],
+   "children": [
+    "node-f2826d959970e4cf",
+    "node-da9054832f70fd41"
+   ]
+  },
+  {
+   "segment_id": "seg-f22",
+   "order": 22,
+   "part": "Fiction frames",
+   "topic_id": "topic-famines-and-rural-crisis",
+   "title": "A frame without a source: Famines and Rural Crisis",
+   "beat": "No book in this library covers Famines and Rural Crisis; this frame is an invented bridge and carries no coverage.",
+   "provenance": "FICTIONAL",
+   "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [],
+   "children": [],
+   "ledger": {
+    "topic_rows": 0,
+    "rows_with_evidence": 0,
+    "checked": true
+   },
+   "id": "seg-f22"
+  },
+  {
+   "segment_id": "seg-f23",
+   "order": 23,
+   "part": "Fiction frames",
+   "topic_id": "topic-madhya-pradesh-in-the-freedom-struggle",
+   "title": "A frame without a source: Madhya Pradesh in the Freedom Struggle",
+   "beat": "No book in this library covers Madhya Pradesh in the Freedom Struggle; this frame is an invented bridge and carries no coverage.",
+   "provenance": "FICTIONAL",
+   "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+   "subjects": [
+    "modern-history"
+   ],
+   "source_map": [],
+   "children": [],
+   "ledger": {
+    "topic_rows": 0,
+    "rows_with_evidence": 0,
+    "checked": true
+   },
+   "id": "seg-f23"
   }
+ ],
+ "unframed_topics": [
+  {
+   "topic_id": "topic-famines-and-rural-crisis",
+   "title": "Famines and Rural Crisis"
+  },
+  {
+   "topic_id": "topic-madhya-pradesh-in-the-freedom-struggle",
+   "title": "Madhya Pradesh in the Freedom Struggle"
+  }
+ ],
+ "fiction_refused": [],
+ "coverage_by_segment": [
+  {
+   "segment_id": "seg-1",
+   "order": 1,
+   "title": "Arrival of the European Powers and the East India Company",
+   "part": "Part I Company rule: origins and expansion",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 8,
+     "sheet_end": 13
+    },
+    {
+     "book_id": "7d62cfcf5275723740a44d1c",
+     "sheet_start": 76,
+     "sheet_end": 76
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 169,
+     "sheet_end": 170
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 23,
+     "sheet_end": 23
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-1-s1",
+     "topic": "Arrival of the European Powers and the East India Company",
+     "subtopic": "The Portuguese and the Dutch in the Indian Ocean Trade",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-1-s2",
+     "topic": "Arrival of the European Powers and the East India Company",
+     "subtopic": "The English East India Company: Charter, Directors and Factories",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-1-s3",
+     "topic": "Arrival of the European Powers and the East India Company",
+     "subtopic": "The French East India Company and Its Indian Settlements",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-1-s4",
+     "topic": "Arrival of the European Powers and the East India Company",
+     "subtopic": "Chief Ports and Presidency Towns: Surat, Madras, Bombay and Calcutta",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-1-s5",
+     "topic": "Arrival of the European Powers and the East India Company",
+     "subtopic": "Mughal Sanads and the Company's Dealings with Indian Rulers",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 0,
+   "partly": 5,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-2",
+   "order": 2,
+   "title": "From Commerce to Territorial Power",
+   "part": "Part I Company rule: origins and expansion",
+   "beat": "Chapters from 2 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 329,
+     "sheet_end": 329
+    },
+    {
+     "book_id": "c565c929122349b3ef1187f9",
+     "sheet_start": 3,
+     "sheet_end": 5
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-2-s1",
+     "topic": "From Commerce to Territorial Power",
+     "subtopic": "The Decline of the Mughal Empire and the Rise of Regional States",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-2-s2",
+     "topic": "From Commerce to Territorial Power",
+     "subtopic": "The Carnatic Wars and the Check on French Power",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-2-s3",
+     "topic": "From Commerce to Territorial Power",
+     "subtopic": "The Battle of Plassey of 1757 and Its Consequences",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-2-s5",
+     "topic": "From Commerce to Territorial Power",
+     "subtopic": "The Diwani of Bengal and the Dual Government",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-2-s6",
+     "topic": "From Commerce to Territorial Power",
+     "subtopic": "Warren Hastings and the Reconstruction of Company Administration",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 0,
+   "partly": 5,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-3",
+   "order": 3,
+   "title": "Wars, Treaties, Alliances and Annexations",
+   "part": "Part I Company rule: origins and expansion",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 79,
+     "sheet_end": 149
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 81,
+     "sheet_end": 119
+    },
+    {
+     "book_id": "358f9779be2cd3358aa64b4f",
+     "sheet_start": 5,
+     "sheet_end": 5
+    },
+    {
+     "book_id": "358f9779be2cd3358aa64b4f",
+     "sheet_start": 15,
+     "sheet_end": 19
+    },
+    {
+     "book_id": "358f9779be2cd3358aa64b4f",
+     "sheet_start": 127,
+     "sheet_end": 127
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 17,
+     "sheet_end": 17
+    },
+    {
+     "book_id": "fd9e04b4a205eb314a7157bc",
+     "sheet_start": 13,
+     "sheet_end": 23
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-2-s4",
+     "topic": "From Commerce to Territorial Power",
+     "subtopic": "The Battle of Buxar of 1764 and the Treaty of Allahabad",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-3-s1",
+     "topic": "Wars, Treaties, Alliances and Annexations",
+     "subtopic": "The Anglo-Mysore Wars, Haidar Ali and Tipu Sultan",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-3-s2",
+     "topic": "Wars, Treaties, Alliances and Annexations",
+     "subtopic": "The Anglo-Maratha Wars and the Breakup of Maratha Power",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-3-s3",
+     "topic": "Wars, Treaties, Alliances and Annexations",
+     "subtopic": "The Subsidiary Alliance and the Practice of Paramountcy",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-3-s4",
+     "topic": "Wars, Treaties, Alliances and Annexations",
+     "subtopic": "The Doctrine of Lapse and the Annexation of Satara, Jhansi and Nagpur",
+     "verdict": "PARTLY",
+     "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-3-s5",
+     "topic": "Wars, Treaties, Alliances and Annexations",
+     "subtopic": "The Annexation of Awadh and of Punjab and Sindh",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-3-s6",
+     "topic": "Wars, Treaties, Alliances and Annexations",
+     "subtopic": "The Grounds and Language Used to Justify Annexation",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 0,
+   "partly": 7,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-4",
+   "order": 4,
+   "title": "Land Revenue Systems and the Countryside",
+   "part": "Part II The colonial economy",
+   "beat": "Chapters from 2 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 25,
+     "sheet_end": 29
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 21,
+     "sheet_end": 30
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-4-s1",
+     "topic": "Land Revenue Systems and the Countryside",
+     "subtopic": "The Permanent Settlement and Zamindari in Bengal",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-4-s2",
+     "topic": "Land Revenue Systems and the Countryside",
+     "subtopic": "The Ryotwari Settlement in the Southern Districts",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-4-s3",
+     "topic": "Land Revenue Systems and the Countryside",
+     "subtopic": "The Mahalwari Settlement in the North-Western Provinces and Central Provinces",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-4-s4",
+     "topic": "Land Revenue Systems and the Countryside",
+     "subtopic": "Commercialisation of Agriculture, Cash Crops and Indigo Planting",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-4-s5",
+     "topic": "Land Revenue Systems and the Countryside",
+     "subtopic": "Landlords, Tenants and Occupancy Rights",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-4-s6",
+     "topic": "Land Revenue Systems and the Countryside",
+     "subtopic": "Forest Laws, Shifting Cultivation and Tribal Displacement",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 0,
+   "partly": 6,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-5",
+   "order": 5,
+   "title": "Trade, Industry and the Drain of Wealth",
+   "part": "Part II The colonial economy",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 282,
+     "sheet_end": 282
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 305,
+     "sheet_end": 305
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 38,
+     "sheet_end": 40
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 96,
+     "sheet_end": 102
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 72,
+     "sheet_end": 73
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-5-s1",
+     "topic": "Trade, Industry and the Drain of Wealth",
+     "subtopic": "The Deindustrialisation Debate and the Handicraft Sector",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-5-s2",
+     "topic": "Trade, Industry and the Drain of Wealth",
+     "subtopic": "Raw Materials, Imported Manufactures and the Terms of Trade",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-5-s3",
+     "topic": "Trade, Industry and the Drain of Wealth",
+     "subtopic": "Railways, Telegraph and Ports: Aims and Consequences",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-5-s4",
+     "topic": "Trade, Industry and the Drain of Wealth",
+     "subtopic": "Currency, Exchange and the Tariff Debate",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-5-s5",
+     "topic": "Trade, Industry and the Drain of Wealth",
+     "subtopic": "Dadabhai Naoroji and the Drain of Wealth Argument",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 2,
+   "partly": 3,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-6",
+   "order": 6,
+   "title": "Caste, Women and Social Legislation",
+   "part": "Part II The colonial economy",
+   "beat": "Chapters from 2 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 52,
+     "sheet_end": 52
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 56,
+     "sheet_end": 57
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 59,
+     "sheet_end": 59
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 235,
+     "sheet_end": 238
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 239,
+     "sheet_end": 239
+    },
+    {
+     "book_id": "dc79fd64d950b309ca1c4584",
+     "sheet_start": 50,
+     "sheet_end": 50
+    },
+    {
+     "book_id": "dc79fd64d950b309ca1c4584",
+     "sheet_start": 50,
+     "sheet_end": 83
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-7-s1",
+     "topic": "Caste, Women and Social Legislation",
+     "subtopic": "Caste, Hierarchy and Untouchability in the Colonial Record",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-7-s2",
+     "topic": "Caste, Women and Social Legislation",
+     "subtopic": "The Condition of Women: Marriage, Education and Work",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-7-s3",
+     "topic": "Caste, Women and Social Legislation",
+     "subtopic": "Sati, Its Prohibition and the Controversy around It",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-7-s4",
+     "topic": "Caste, Women and Social Legislation",
+     "subtopic": "Widow Remarriage and the Age of Consent Questions",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-7-s5",
+     "topic": "Caste, Women and Social Legislation",
+     "subtopic": "Reform Organisations, Petitions and the Limits of Legislation",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 2,
+   "partly": 3,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-7",
+   "order": 7,
+   "title": "Religious, Social and Educational Reform",
+   "part": "Part III Reform movements, the revolt and the Raj",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 219,
+     "sheet_end": 219
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 237,
+     "sheet_end": 255
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 45,
+     "sheet_end": 45
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 45,
+     "sheet_end": 46
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 53,
+     "sheet_end": 54
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 55,
+     "sheet_end": 55
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 58,
+     "sheet_end": 58
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 64,
+     "sheet_end": 64
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 29,
+     "sheet_end": 49
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 72,
+     "sheet_end": 72
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-8-s1",
+     "topic": "Religious, Social and Educational Reform",
+     "subtopic": "Brahmo Samaj and Raja Rammohan Roy",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-8-s2",
+     "topic": "Religious, Social and Educational Reform",
+     "subtopic": "Ramakrishna Mission and Vivekananda",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-8-s3",
+     "topic": "Religious, Social and Educational Reform",
+     "subtopic": "Arya Samaj, Dayanand Saraswati and Shuddhi",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-8-s4",
+     "topic": "Religious, Social and Educational Reform",
+     "subtopic": "Prarthana Samaj, the Aligarh Movement and Reform in Other Communities",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-8-s5",
+     "topic": "Religious, Social and Educational Reform",
+     "subtopic": "The Orientalist and Anglicist Controversy and the University System",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-8-s6",
+     "topic": "Religious, Social and Educational Reform",
+     "subtopic": "The Vernacular Press, Newspapers and the Growth of Public Opinion",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    }
+   ],
+   "full": 0,
+   "partly": 6,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-8",
+   "order": 8,
+   "title": "The Revolt of 1857",
+   "part": "Part III Reform movements, the revolt and the Raj",
+   "beat": "Chapters from 7 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 42,
+     "sheet_end": 218
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 167,
+     "sheet_end": 167
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 178,
+     "sheet_end": 207
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 188,
+     "sheet_end": 188
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 202,
+     "sheet_end": 202
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 44,
+     "sheet_end": 236
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 178,
+     "sheet_end": 178
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 63,
+     "sheet_end": 63
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 63,
+     "sheet_end": 70
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 67,
+     "sheet_end": 77
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 79,
+     "sheet_end": 79
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 80,
+     "sheet_end": 80
+    },
+    {
+     "book_id": "7d62cfcf5275723740a44d1c",
+     "sheet_start": 34,
+     "sheet_end": 128
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 83,
+     "sheet_end": 124
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 125,
+     "sheet_end": 239
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 240,
+     "sheet_end": 363
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 42,
+     "sheet_end": 45
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 53,
+     "sheet_end": 62
+    },
+    {
+     "book_id": "d789623af1696b08fac73e60",
+     "sheet_start": 4,
+     "sheet_end": 4
+    },
+    {
+     "book_id": "d789623af1696b08fac73e60",
+     "sheet_start": 5,
+     "sheet_end": 7
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-9-s1",
+     "topic": "The Revolt of 1857",
+     "subtopic": "Military Grievances, the Rifle Cartridge Episode and the Outbreak",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-9-s2",
+     "topic": "The Revolt of 1857",
+     "subtopic": "Civil Causes: Annexation, Revenue and Rumour",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-9-s3",
+     "topic": "The Revolt of 1857",
+     "subtopic": "Delhi, Kanpur, Lucknow and Jhansi: The Course of the Revolt",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-9-s4",
+     "topic": "The Revolt of 1857",
+     "subtopic": "Leaders, Aims and the Debate over the Nature of the Revolt",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-9-s5",
+     "topic": "The Revolt of 1857",
+     "subtopic": "Regions Outside the Revolt and Support for the Government",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-9-s6",
+     "topic": "The Revolt of 1857",
+     "subtopic": "Suppression, Atrocities and How the Revolt Is Remembered",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-10-s3",
+     "topic": "The British Raj after 1858",
+     "subtopic": "Reorganisation of the Army after 1857",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    }
+   ],
+   "full": 5,
+   "partly": 2,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-9",
+   "order": 9,
+   "title": "The British Raj after 1858",
+   "part": "Part III Reform movements, the revolt and the Raj",
+   "beat": "Chapters from 8 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 34,
+     "sheet_end": 281
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 52,
+     "sheet_end": 52
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 52,
+     "sheet_end": 166
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 94,
+     "sheet_end": 117
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 118,
+     "sheet_end": 177
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 620,
+     "sheet_end": 620
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 8,
+     "sheet_end": 24
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 41,
+     "sheet_end": 44
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 81,
+     "sheet_end": 84
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 228,
+     "sheet_end": 228
+    },
+    {
+     "book_id": "79d0176ca08f35975720e177",
+     "sheet_start": 4,
+     "sheet_end": 4
+    },
+    {
+     "book_id": "7d62cfcf5275723740a44d1c",
+     "sheet_start": 129,
+     "sheet_end": 215
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 70,
+     "sheet_end": 71
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 92,
+     "sheet_end": 92
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 49,
+     "sheet_end": 52
+    },
+    {
+     "book_id": "fd9e04b4a205eb314a7157bc",
+     "sheet_start": 24,
+     "sheet_end": 26
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-10-s1",
+     "topic": "The British Raj after 1858",
+     "subtopic": "The Queen's Proclamation and the Transfer of Authority",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-10-s2",
+     "topic": "The British Raj after 1858",
+     "subtopic": "The Indian Councils Act of 1861 and the Portfolio System",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-10-s4",
+     "topic": "The British Raj after 1858",
+     "subtopic": "Princely States, Paramountcy and the Political Departments",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-10-s5",
+     "topic": "The British Raj after 1858",
+     "subtopic": "The Ilbert Bill Debate and Racial Politics in Administration",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-23-s1",
+     "topic": "Nation Building after Independence",
+     "subtopic": "Consolidation of the Union: Refugees, Order and the Joining of Territories",
+     "verdict": "PARTLY",
+     "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+     "placed_by": "matched_row_children"
+    }
+   ],
+   "full": 1,
+   "partly": 4,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-10",
+   "order": 10,
+   "title": "The Rise of Indian Nationalism",
+   "part": "Part IV Nationalism, revolution and the constitution",
+   "beat": "Chapters from 5 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 46,
+     "sheet_end": 269
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 288,
+     "sheet_end": 288
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 48,
+     "sheet_end": 300
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 313,
+     "sheet_end": 340
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 85,
+     "sheet_end": 88
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 117,
+     "sheet_end": 117
+    },
+    {
+     "book_id": "79d0176ca08f35975720e177",
+     "sheet_start": 4,
+     "sheet_end": 4
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 172,
+     "sheet_end": 172
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-11-s1",
+     "topic": "The Rise of Indian Nationalism",
+     "subtopic": "Early Political Associations and Public Agitation",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-11-s2",
+     "topic": "The Rise of Indian Nationalism",
+     "subtopic": "The Founding of the Indian National Congress in 1885",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-11-s3",
+     "topic": "The Rise of Indian Nationalism",
+     "subtopic": "The Moderate Phase: Economic Critique and Constitutional Methods",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-11-s4",
+     "topic": "The Rise of Indian Nationalism",
+     "subtopic": "The Extremist Phase and the Programme of Lal Bal Pal",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-11-s6",
+     "topic": "The Rise of Indian Nationalism",
+     "subtopic": "The Surat Split, the Home Rule Leagues and the Reunion of the Congress",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 2,
+   "partly": 3,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-11",
+   "order": 11,
+   "title": "Constitutional Development from the Regulating Act to 1935",
+   "part": "Part IV Nationalism, revolution and the constitution",
+   "beat": "Chapters from 5 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 34,
+     "sheet_end": 531
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 532,
+     "sheet_end": 532
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 35,
+     "sheet_end": 666
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 297,
+     "sheet_end": 619
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 126,
+     "sheet_end": 134
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 156,
+     "sheet_end": 185
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 216,
+     "sheet_end": 216
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 76,
+     "sheet_end": 81
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 84,
+     "sheet_end": 87
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 88,
+     "sheet_end": 91
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 109,
+     "sheet_end": 109
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-12-s1",
+     "topic": "Constitutional Development from the Regulating Act to 1935",
+     "subtopic": "The Regulating Act of 1773 and the Supreme Court at Calcutta",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-12-s2",
+     "topic": "Constitutional Development from the Regulating Act to 1935",
+     "subtopic": "Pitt's India Act of 1784 and Double Government",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-12-s3",
+     "topic": "Constitutional Development from the Regulating Act to 1935",
+     "subtopic": "The Charter Acts of 1793, 1813, 1833 and 1853",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-12-s4",
+     "topic": "Constitutional Development from the Regulating Act to 1935",
+     "subtopic": "The Indian Councils Acts of 1861, 1892 and 1909",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-12-s5",
+     "topic": "Constitutional Development from the Regulating Act to 1935",
+     "subtopic": "The Montagu-Chelmsford Reforms and Dyarchy in the Provinces",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-12-s6",
+     "topic": "Constitutional Development from the Regulating Act to 1935",
+     "subtopic": "The Franchise, the Electorates and the Communal Award",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-12-s7",
+     "topic": "Constitutional Development from the Regulating Act to 1935",
+     "subtopic": "The Government of India Act 1935: Provincial Autonomy and the Proposed Federation",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 0,
+   "partly": 7,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-12",
+   "order": 12,
+   "title": "Revolutionary Nationalism",
+   "part": "Part IV Nationalism, revolution and the constitution",
+   "beat": "Chapters from 3 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 288,
+     "sheet_end": 288
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 341,
+     "sheet_end": 353
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 159,
+     "sheet_end": 159
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-13-s1",
+     "topic": "Revolutionary Nationalism",
+     "subtopic": "Anushilan Samiti, Jugantar and Early Revolutionary Networks",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-13-s2",
+     "topic": "Revolutionary Nationalism",
+     "subtopic": "The Ghadar Movement and Overseas Connections",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-13-s3",
+     "topic": "Revolutionary Nationalism",
+     "subtopic": "The Hindustan Republican Association and the Hindustan Socialist Republican Association",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-13-s4",
+     "topic": "Revolutionary Nationalism",
+     "subtopic": "Bhagat Singh, Chandrashekhar Azad and the Assembly Case",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-13-s5",
+     "topic": "Revolutionary Nationalism",
+     "subtopic": "The Chittagong Armoury Raid and Surya Sen",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-13-s6",
+     "topic": "Revolutionary Nationalism",
+     "subtopic": "Subhas Chandra Bose, the Indian National Army and the Red Fort Trials",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 3,
+   "partly": 3,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-13",
+   "order": 13,
+   "title": "Communalism, Separate Electorates and the Demand for Pakistan",
+   "part": "Part IV Nationalism, revolution and the constitution",
+   "beat": "Chapters from 1 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 103,
+     "sheet_end": 110
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 215,
+     "sheet_end": 215
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-14-s1",
+     "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
+     "subtopic": "The Origins and Working of Separate Electorates",
+     "verdict": "PARTLY",
+     "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-14-s2",
+     "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
+     "subtopic": "Communal Organisations and the Politics of Community",
+     "verdict": "PARTLY",
+     "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-14-s3",
+     "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
+     "subtopic": "The Two-Nation Theory and the Lahore Resolution of 1940",
+     "verdict": "PARTLY",
+     "verdict_reason": "a chapter is linked, but the title match is not proof it teaches the unit",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-14-s4",
+     "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
+     "subtopic": "Congress-League Negotiations and the Failure of Power Sharing",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-14-s5",
+     "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
+     "subtopic": "League Campaigns, Direct Action and Communal Violence",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 0,
+   "partly": 5,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-14",
+   "order": 14,
+   "title": "Gandhi, Non-Cooperation and Civil Disobedience",
+   "part": "Part V The Gandhian era and the ending of colonial rule",
+   "beat": "Chapters from 8 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 322,
+     "sheet_end": 335
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 336,
+     "sheet_end": 336
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 472,
+     "sheet_end": 472
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 351,
+     "sheet_end": 390
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 391,
+     "sheet_end": 422
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 433,
+     "sheet_end": 472
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 473,
+     "sheet_end": 473
+    },
+    {
+     "book_id": "358f9779be2cd3358aa64b4f",
+     "sheet_start": 87,
+     "sheet_end": 90
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 135,
+     "sheet_end": 138
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 138,
+     "sheet_end": 172
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 139,
+     "sheet_end": 140
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 144,
+     "sheet_end": 147
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 145,
+     "sheet_end": 182
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 166,
+     "sheet_end": 166
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 175,
+     "sheet_end": 175
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 183,
+     "sheet_end": 183
+    },
+    {
+     "book_id": "95bf457ec97500f059b60143",
+     "sheet_start": 24,
+     "sheet_end": 24
+    },
+    {
+     "book_id": "95bf457ec97500f059b60143",
+     "sheet_start": 25,
+     "sheet_end": 26
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 48,
+     "sheet_end": 54
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 82,
+     "sheet_end": 83
+    },
+    {
+     "book_id": "c565c929122349b3ef1187f9",
+     "sheet_start": 9,
+     "sheet_end": 30
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 113,
+     "sheet_end": 122
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-15-s1",
+     "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
+     "subtopic": "Early Experiments: Champaran, Kheda and Ahmedabad",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-15-s2",
+     "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
+     "subtopic": "The Rowlatt Act, Punjab Repression and the Jallianwala Bagh Massacre",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-15-s3",
+     "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
+     "subtopic": "The Khilafat Question and the Adoption of Non-Cooperation",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-15-s4",
+     "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
+     "subtopic": "Chauri Chaura, the Swaraj Party and Council Entry",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-15-s5",
+     "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
+     "subtopic": "The Salt March and the Launch of Civil Disobedience",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-15-s6",
+     "topic": "Gandhi, Non-Cooperation and Civil Disobedience",
+     "subtopic": "The Gandhi-Irwin Pact and the Round Table Conferences",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 0,
+   "partly": 6,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-15",
+   "order": 15,
+   "title": "The 1930s: Provinces, Parties and Politics",
+   "part": "Part V The Gandhian era and the ending of colonial rule",
+   "beat": "Chapters from 3 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 229,
+     "sheet_end": 446
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 247,
+     "sheet_end": 490
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 154,
+     "sheet_end": 154
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 170,
+     "sheet_end": 174
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 186,
+     "sheet_end": 194
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-16-s1",
+     "topic": "The 1930s: Provinces, Parties and Politics",
+     "subtopic": "Civil Disobedience Resumed, Repression and Its Limits",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-16-s2",
+     "topic": "The 1930s: Provinces, Parties and Politics",
+     "subtopic": "The Poona Pact and Depressed Class Politics",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-16-s3",
+     "topic": "The 1930s: Provinces, Parties and Politics",
+     "subtopic": "The Elections of 1937 under the Government of India Act",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-16-s4",
+     "topic": "The 1930s: Provinces, Parties and Politics",
+     "subtopic": "The Congress Ministries and the Resignation of 1939",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-16-s5",
+     "topic": "The 1930s: Provinces, Parties and Politics",
+     "subtopic": "Peasant, Labour and Student Agitations in the 1930s",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-19-s4",
+     "topic": "Central India under Colonial Rule",
+     "subtopic": "Land Revenue and Agrarian Change in the Central Provinces",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "matched_row_children"
+    }
+   ],
+   "full": 2,
+   "partly": 4,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-16",
+   "order": 16,
+   "title": "The Second World War and Quit India",
+   "part": "Part V The Gandhian era and the ending of colonial rule",
+   "beat": "Chapters from 7 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 288,
+     "sheet_end": 321
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 432,
+     "sheet_end": 432
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 447,
+     "sheet_end": 447
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 465,
+     "sheet_end": 465
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 354,
+     "sheet_end": 354
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 491,
+     "sheet_end": 541
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 542,
+     "sheet_end": 542
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 122,
+     "sheet_end": 123
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 195,
+     "sheet_end": 196
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 200,
+     "sheet_end": 201
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 202,
+     "sheet_end": 203
+    },
+    {
+     "book_id": "95bf457ec97500f059b60143",
+     "sheet_start": 27,
+     "sheet_end": 29
+    },
+    {
+     "book_id": "c565c929122349b3ef1187f9",
+     "sheet_start": 6,
+     "sheet_end": 6
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 109,
+     "sheet_end": 110
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 37,
+     "sheet_end": 86
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 37,
+     "sheet_end": 126
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 37,
+     "sheet_end": 181
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 121,
+     "sheet_end": 131
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 127,
+     "sheet_end": 130
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 132,
+     "sheet_end": 203
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 140,
+     "sheet_end": 141
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 178,
+     "sheet_end": 178
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-17-s1",
+     "topic": "The Second World War and Quit India",
+     "subtopic": "India's Entry into the War and the War Effort",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-17-s2",
+     "topic": "The Second World War and Quit India",
+     "subtopic": "The August Offer and the Cripps Mission",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-17-s3",
+     "topic": "The Second World War and Quit India",
+     "subtopic": "The Quit India Movement of 1942 and Its Regional Forms",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-17-s4",
+     "topic": "The Second World War and Quit India",
+     "subtopic": "Parallel Governments and Underground Activity",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-17-s5",
+     "topic": "The Second World War and Quit India",
+     "subtopic": "Wartime Scarcity and the Bengal Famine of 1943",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    }
+   ],
+   "full": 0,
+   "partly": 5,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-17",
+   "order": 17,
+   "title": "Independence and Partition",
+   "part": "Part V The Gandhian era and the ending of colonial rule",
+   "beat": "Chapters from 9 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 300,
+     "sheet_end": 300
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 447,
+     "sheet_end": 531
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 321,
+     "sheet_end": 321
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 111,
+     "sheet_end": 116
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 217,
+     "sheet_end": 217
+    },
+    {
+     "book_id": "689d5e1b08a7c9960397159e",
+     "sheet_start": 3,
+     "sheet_end": 14
+    },
+    {
+     "book_id": "79d0176ca08f35975720e177",
+     "sheet_start": 7,
+     "sheet_end": 7
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 60,
+     "sheet_end": 69
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 240,
+     "sheet_end": 240
+    },
+    {
+     "book_id": "a87a5724fcf901ace7ff9588",
+     "sheet_start": 426,
+     "sheet_end": 481
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 123,
+     "sheet_end": 125
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 129,
+     "sheet_end": 139
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 140,
+     "sheet_end": 142
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 14,
+     "sheet_end": 177
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-11-s5",
+     "topic": "The Rise of Indian Nationalism",
+     "subtopic": "The Partition of Bengal in 1905 and the Swadeshi Movement",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-18-s1",
+     "topic": "Independence and Partition",
+     "subtopic": "The Wavell Plan and the Simla Conference",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-18-s2",
+     "topic": "Independence and Partition",
+     "subtopic": "The Elections of 1945-46 and the Demand for a Constituent Assembly",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-18-s3",
+     "topic": "Independence and Partition",
+     "subtopic": "The Cabinet Mission Plan and the Interim Government",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-18-s4",
+     "topic": "Independence and Partition",
+     "subtopic": "The 3 June Plan, Mountbatten and the Transfer of Power",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-18-s5",
+     "topic": "Independence and Partition",
+     "subtopic": "The Boundary Award, Partition and Mass Migration",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-18-s6",
+     "topic": "Independence and Partition",
+     "subtopic": "The Integration of the Princely States into the Union",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "matched_row_children"
+    }
+   ],
+   "full": 4,
+   "partly": 3,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-18",
+   "order": 18,
+   "title": "Central India under Colonial Rule",
+   "part": "Part VI Madhya Pradesh and the region",
+   "beat": "Chapters from 3 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 124,
+     "sheet_end": 125
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 63,
+     "sheet_end": 65
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 66,
+     "sheet_end": 92
+    },
+    {
+     "book_id": "f607ef7169b2ad33e4f8aaed",
+     "sheet_start": 82,
+     "sheet_end": 108
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-19-s1",
+     "topic": "Central India under Colonial Rule",
+     "subtopic": "The Central Provinces and Berar: Formation and Administration",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-19-s2",
+     "topic": "Central India under Colonial Rule",
+     "subtopic": "The Central India Agency, Residencies and Political Control",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-19-s3",
+     "topic": "Central India under Colonial Rule",
+     "subtopic": "Gwalior, Indore, Bhopal, Rewa and the Neighbouring Princely Houses",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-19-s5",
+     "topic": "Central India under Colonial Rule",
+     "subtopic": "Railways, Coal and the Commercial Opening of the Region",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 3,
+   "partly": 1,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-19",
+   "order": 19,
+   "title": "Tribal and Peasant Movements in the Region",
+   "part": "Part VI Madhya Pradesh and the region",
+   "beat": "Chapters from 4 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 168,
+     "sheet_end": 879
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 532,
+     "sheet_end": 532
+    },
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 834,
+     "sheet_end": 846
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 179,
+     "sheet_end": 805
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 667,
+     "sheet_end": 667
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 756,
+     "sheet_end": 770
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 55,
+     "sheet_end": 55
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 64,
+     "sheet_end": 71
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 72,
+     "sheet_end": 72
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 154,
+     "sheet_end": 169
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 155,
+     "sheet_end": 156
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 221,
+     "sheet_end": 227
+    },
+    {
+     "book_id": "44b05656ca68852fa67d9cc5",
+     "sheet_start": 240,
+     "sheet_end": 245
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 24,
+     "sheet_end": 29
+    },
+    {
+     "book_id": "9d3f4e5d0fd2ec91e0722389",
+     "sheet_start": 93,
+     "sheet_end": 99
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-20-s1",
+     "topic": "Tribal and Peasant Movements in the Region",
+     "subtopic": "Gond, Bhil, Baiga, Sahariya and Bhilala Communities under Colonial Policy",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-20-s2",
+     "topic": "Tribal and Peasant Movements in the Region",
+     "subtopic": "The Halba Rebellion and Early Resistance in Bastar",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-20-s3",
+     "topic": "Tribal and Peasant Movements in the Region",
+     "subtopic": "The Muria and Maria Uprisings and Gunda Dhur",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-20-s4",
+     "topic": "Tribal and Peasant Movements in the Region",
+     "subtopic": "Bhil Uprisings against Moneylenders and Officials",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-20-s5",
+     "topic": "Tribal and Peasant Movements in the Region",
+     "subtopic": "Peasant and Tenants' Agitations in Malwa, Bundelkhand and Chhattisgarh",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-20-s6",
+     "topic": "Tribal and Peasant Movements in the Region",
+     "subtopic": "How Regional Movements Are Placed in the National Narrative",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 0,
+   "partly": 6,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-20",
+   "order": 20,
+   "title": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
+   "part": "Part VI Madhya Pradesh and the region",
+   "beat": "Chapters from 2 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "ca_05_mp_heritage_archaeology_hydraulic_science_2024_2026",
+     "sheet_start": 1,
+     "sheet_end": 2
+    },
+    {
+     "book_id": "mh_res_04_mp_cultural_heritage_monuments",
+     "sheet_start": 1,
+     "sheet_end": 2
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-22-s1",
+     "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
+     "subtopic": "Madhya Pradesh in 1950: Naming, Boundaries and the Part C Arrangement",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-22-s2",
+     "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
+     "subtopic": "Madhya Bharat, Vindhya Pradesh and Bhopal before the Merger",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-22-s3",
+     "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
+     "subtopic": "States Reorganisation and the Addition of Vidarbha in 1956",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-22-s4",
+     "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
+     "subtopic": "The Demand for a Separate Chhattisgarh and Its Creation in 2000",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-22-s5",
+     "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
+     "subtopic": "Languages, Fairs, Sects and Living Cultural Traditions",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    },
+    {
+     "unit_id": "t-22-s6",
+     "topic": "Formation, Reorganisation and Cultural Heritage of Madhya Pradesh",
+     "subtopic": "Monuments, Sites and Archives of the Region",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "matched_row_children"
+    }
+   ],
+   "full": 0,
+   "partly": 6,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-21",
+   "order": 21,
+   "title": "Nation Building after Independence",
+   "part": "Part VII After 1947: consolidation and the recent period",
+   "beat": "Chapters from 3 book(s) support this topic.",
+   "provenance": "REAL",
+   "fiction_note": "",
+   "source_map": [
+    {
+     "book_id": "0c55f1f6cfb2c4bb40a6bfb9",
+     "sheet_start": 621,
+     "sheet_end": 621
+    },
+    {
+     "book_id": "2181834e6b81bb240dc87cc2",
+     "sheet_start": 687,
+     "sheet_end": 687
+    },
+    {
+     "book_id": "c63c45aca3b55c99ff90cba9",
+     "sheet_start": 171,
+     "sheet_end": 178
+    }
+   ],
+   "units": [
+    {
+     "unit_id": "t-23-s2",
+     "topic": "Nation Building after Independence",
+     "subtopic": "The States Reorganisation Commission and Linguistic Reorganisation",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-23-s3",
+     "topic": "Nation Building after Independence",
+     "subtopic": "Language, Identity and the Reorganisation Debate",
+     "verdict": "PARTLY",
+     "verdict_reason": "credited, but some unit words are missing from the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-23-s4",
+     "topic": "Nation Building after Independence",
+     "subtopic": "One Party Dominance, Opposition and the Recent Party System",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    },
+    {
+     "unit_id": "t-23-s5",
+     "topic": "Nation Building after Independence",
+     "subtopic": "The Recent Period: Emergency, Coalition Politics and Later Change",
+     "verdict": "FULL",
+     "verdict_reason": "every unit word found in the linked sheets",
+     "placed_by": "syllabus_topic_title"
+    }
+   ],
+   "full": 2,
+   "partly": 2,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-f22",
+   "order": 22,
+   "title": "A frame without a source: Famines and Rural Crisis",
+   "part": "Fiction frames",
+   "beat": "No book in this library covers Famines and Rural Crisis; this frame is an invented bridge and carries no coverage.",
+   "provenance": "FICTIONAL",
+   "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+   "source_map": [],
+   "units": [],
+   "full": 0,
+   "partly": 0,
+   "none": 0
+  },
+  {
+   "segment_id": "seg-f23",
+   "order": 23,
+   "title": "A frame without a source: Madhya Pradesh in the Freedom Struggle",
+   "part": "Fiction frames",
+   "beat": "No book in this library covers Madhya Pradesh in the Freedom Struggle; this frame is an invented bridge and carries no coverage.",
+   "provenance": "FICTIONAL",
+   "fiction_note": "Fictional frame. No source chapter exists in the library for this topic. The title and beat are written by the pipeline, not taken from a book. Nothing in this frame counts as coverage.",
+   "source_map": [],
+   "units": [],
+   "full": 0,
+   "partly": 0,
+   "none": 0
+  }
+ ],
+ "coverage_summary": {
+  "units": 128,
+  "full": 28,
+  "partly": 100,
+  "none": 0,
+  "segments": 23,
+  "unplaced_units": 10,
+  "unplaced": [
+   {
+    "unit_id": "t-6-s1",
+    "topic": "Famines and Rural Crisis",
+    "subtopic": "The Sequence of Famines under Company and Crown Rule",
+    "verdict": "PARTLY",
+    "reason": "no story segment holds the chapter this unit links to"
+   },
+   {
+    "unit_id": "t-6-s2",
+    "topic": "Famines and Rural Crisis",
+    "subtopic": "Revenue Demand, Export and the Making of Famine",
+    "verdict": "PARTLY",
+    "reason": "no story segment holds the chapter this unit links to"
+   },
+   {
+    "unit_id": "t-6-s3",
+    "topic": "Famines and Rural Crisis",
+    "subtopic": "Famine Codes and Relief Policy",
+    "verdict": "PARTLY",
+    "reason": "no story segment holds the chapter this unit links to"
+   },
+   {
+    "unit_id": "t-6-s4",
+    "topic": "Famines and Rural Crisis",
+    "subtopic": "Debt, Moneylenders and Land Alienation",
+    "verdict": "PARTLY",
+    "reason": "no story segment holds the chapter this unit links to"
+   },
+   {
+    "unit_id": "t-21-s1",
+    "topic": "Madhya Pradesh in the Freedom Struggle",
+    "subtopic": "Congress Organisation in the Central Provinces and Berar",
+    "verdict": "PARTLY",
+    "reason": "no story segment holds the chapter this unit links to"
+   },
+   {
+    "unit_id": "t-21-s2",
+    "topic": "Madhya Pradesh in the Freedom Struggle",
+    "subtopic": "The Nagpur Congress Session of 1920 and the Region",
+    "verdict": "PARTLY",
+    "reason": "no story segment holds the chapter this unit links to"
+   },
+   {
+    "unit_id": "t-21-s3",
+    "topic": "Madhya Pradesh in the Freedom Struggle",
+    "subtopic": "Non-Cooperation and Civil Disobedience in the Region",
+    "verdict": "FULL",
+    "reason": "no story segment holds the chapter this unit links to"
+   },
+   {
+    "unit_id": "t-21-s4",
+    "topic": "Madhya Pradesh in the Freedom Struggle",
+    "subtopic": "Flag Satyagraha, Salt Agitations and Local Repression",
+    "verdict": "FULL",
+    "reason": "no story segment holds the chapter this unit links to"
+   },
+   {
+    "unit_id": "t-21-s5",
+    "topic": "Madhya Pradesh in the Freedom Struggle",
+    "subtopic": "The Tripuri Congress Session of 1939",
+    "verdict": "PARTLY",
+    "reason": "no story segment holds the chapter this unit links to"
+   },
+   {
+    "unit_id": "t-21-s6",
+    "topic": "Madhya Pradesh in the Freedom Struggle",
+    "subtopic": "Quit India in the Region and Movements in the Princely States",
+    "verdict": "PARTLY",
+    "reason": "no story segment holds the chapter this unit links to"
+   }
+  ],
+  "placed_by": {
+   "syllabus_topic_title": 93,
+   "sheet_range": 0,
+   "matched_row_children": 25,
+   "unexplained": 0
+  }
+ }
 }

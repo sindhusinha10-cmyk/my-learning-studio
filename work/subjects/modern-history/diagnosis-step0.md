@@ -27,6 +27,8 @@ The saved validation record understates it. That record says blocked_reason NOT_
 
 The saved index does not list this book at all, so Step 0 cannot see the transcript. The title matcher in book_index_loader._match_book_id does resolve 'Vision_2021_Modern_History_unlocked' to c38db46907ebdd9b78be7d9d correctly when called directly (verified). So the matcher is not the fault. The saved index is simply stale with respect to the repair code.
 
+Resolution (2026-12-12): the encrypted original (d4d12604517e87b077bf3ebe) is quarantined in work/state/book_md_index.json with status QUARANTINED_ENCRYPTED and md_ready false. The AESv2 (R=4, P=-1852) user password could not be opened with an empty password by pypdf, qpdf or pdfinfo, so no in-place decrypt is claimed. The usable source is the already extracted unlocked transcript (44b05656ca68852fa67d9cc5, 245 pages, COMPLETED), which stays in the modern-history set. Nothing was deleted; the Owner may supply an unencrypted copy to lift the quarantine.
+
 ## Blocker 2: b20525439a15ce8107181afe (Modern_History_10000_MCQs)
 
 The transcript exists: run directory 358f9779be2cd3358aa64b4f, book.md of 449,100 bytes, plus pages.json (26,720 bytes), 145 PDF sheets.

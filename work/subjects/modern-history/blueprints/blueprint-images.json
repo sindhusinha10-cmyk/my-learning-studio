@@ -1,0 +1,239 @@
+# Modern History Blueprint: Image Assets
+# Generated 2026-12-12
+
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "image-assets",
+  "subject": "modern-history",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "Image asset specifications for modern history chapters: historical figures, period maps, monument photographs and process infographics.",
+  "image_categories": {
+    "photographs": {
+      "id": "mh-img-cat-01",
+      "name": "Historical Figure and Monument Photographs",
+      "specifications": [
+        {
+          "id": "mh-img-ph-01",
+          "title": "Rani Lakshmibai of Jhansi",
+          "description": "Portrait or equestrian statue of Rani Lakshmibai, a central figure of the 1857 revolt",
+          "source_suggestion": "national_archives_museum_reproduction",
+          "alt_text": "Statue of Rani Lakshmibai on horseback",
+          "license": "public_domain_historical",
+          "dimensions": {"width_px": 1200, "height_px": 800, "aspect_ratio": "3:2"},
+          "placement_chapters": ["revolt-of-1857", "revolutionary-nationalism"],
+          "caption_template": "Rani Lakshmibai of Jhansi, a leader of the 1857 revolt"
+        },
+        {
+          "id": "mh-img-ph-02",
+          "title": "Mahatma Gandhi at Dandi",
+          "description": "Gandhi during the Salt Satyagraha, 1930",
+          "source_suggestion": "national_archives_public_domain",
+          "alt_text": "Mahatma Gandhi during the Dandi march",
+          "license": "public_domain_historical",
+          "dimensions": {"width_px": 1200, "height_px": 800, "aspect_ratio": "3:2"},
+          "placement_chapters": ["gandhi-non-cooperation-civil-disobedience"],
+          "caption_template": "Gandhi at Dandi, 1930 - the Salt Satyagraha that opened the Civil Disobedience Movement"
+        },
+        {
+          "id": "mh-img-ph-03",
+          "title": "Jallianwala Bagh Memorial",
+          "description": "The memorial at the Jallianwala Bagh site, Amritsar",
+          "source_suggestion": "asi_museum_reproduction",
+          "alt_text": "Jallianwala Bagh memorial, Amritsar",
+          "license": "public_domain_historical",
+          "dimensions": {"width_px": 1200, "height_px": 800, "aspect_ratio": "3:2"},
+          "placement_chapters": ["rise-of-indian-nationalism"],
+          "caption_template": "Jallianwala Bagh memorial - 1919 massacre under the Rowlatt Act"
+        },
+        {
+          "id": "mh-img-ph-04",
+          "title": "Gwalior Fort",
+          "description": "Exterior view of Gwalior Fort, Madhya Pradesh",
+          "source_suggestion": "asi_public_domain",
+          "alt_text": "Gwalior Fort exterior",
+          "license": "public_domain_historical",
+          "dimensions": {"width_px": 1600, "height_px": 600, "aspect_ratio": "8:3"},
+          "placement_chapters": ["mp-formation-reorganisation-cultural-heritage", "central-india-colonial-rule"],
+          "caption_template": "Gwalior Fort - historic stronghold of Central India"
+        },
+        {
+          "id": "mh-img-ph-05",
+          "title": "Sanchi Stupa",
+          "description": "The great stupa at Sanchi, Madhya Pradesh",
+          "source_suggestion": "asi_public_domain",
+          "alt_text": "Sanchi Stupa",
+          "license": "public_domain_historical",
+          "dimensions": {"width_px": 1200, "height_px": 900, "aspect_ratio": "4:3"},
+          "placement_chapters": ["mp-formation-reorganisation-cultural-heritage"],
+          "caption_template": "Sanchi Stupa - UNESCO World Heritage Site in Madhya Pradesh"
+        },
+        {
+          "id": "mh-img-ph-06",
+          "title": "Subhas Chandra Bose",
+          "description": "Portrait of Subhas Chandra Bose",
+          "source_suggestion": "national_archives_public_domain",
+          "alt_text": "Portrait of Subhas Chandra Bose",
+          "license": "public_domain_historical",
+          "dimensions": {"width_px": 800, "height_px": 1000, "aspect_ratio": "4:5"},
+          "placement_chapters": ["second-world-war-quit-india"],
+          "caption_template": "Subhas Chandra Bose - leader of the Indian National Army"
+        }
+      ]
+    },
+    "maps": {
+      "id": "mh-img-cat-02",
+      "name": "Historical and Regional Maps",
+      "specifications": [
+        {
+          "id": "mh-img-map-01",
+          "title": "India 1857 - Revolt Centres",
+          "description": "Map marking Meerut, Delhi, Kanpur, Lucknow, Jhansi and other 1857 centres",
+          "source_suggestion": "survey_of_india_approved",
+          "alt_text": "Map of 1857 revolt centres across north and central India",
+          "license": "survey_of_india_permitted",
+          "dimensions": {"width_px": 1600, "height_px": 1200, "aspect_ratio": "4:3"},
+          "placement_chapters": ["revolt-of-1857"],
+          "caption_template": "Major centres of the 1857 revolt"
+        },
+        {
+          "id": "mh-img-map-02",
+          "title": "Growth of British India, 1757-1858",
+          "description": "Stages of territorial expansion with dates",
+          "source_suggestion": "survey_of_india_approved",
+          "alt_text": "Map showing the growth of British territories in India",
+          "license": "survey_of_india_permitted",
+          "dimensions": {"width_px": 1600, "height_px": 1200, "aspect_ratio": "4:3"},
+          "placement_chapters": ["from-commerce-to-territorial-power", "wars-treaties-alliances-and-annexations"],
+          "caption_template": "Territorial growth of British India: Company rule to the Crown, 1757-1858"
+        },
+        {
+          "id": "mh-img-map-03",
+          "title": "Madhya Pradesh - Districts and Heritage Sites",
+          "description": "Current MP districts with heritage and freedom-struggle sites marked",
+          "source_suggestion": "survey_of_india_approved",
+          "alt_text": "Map of Madhya Pradesh with heritage and historical sites",
+          "license": "survey_of_india_permitted",
+          "dimensions": {"width_px": 1600, "height_px": 1200, "aspect_ratio": "4:3"},
+          "placement_chapters": ["madhya-pradesh-in-the-freedom-struggle", "mp-formation-reorganisation-cultural-heritage"],
+          "caption_template": "Madhya Pradesh: districts, heritage sites and freedom-struggle centres"
+        },
+        {
+          "id": "mh-img-map-04",
+          "title": "Partition of India, 1947",
+          "description": "India and Pakistan boundaries with major migration routes",
+          "source_suggestion": "survey_of_india_approved",
+          "alt_text": "Map of the 1947 partition of India and Pakistan",
+          "license": "survey_of_india_permitted",
+          "dimensions": {"width_px": 1600, "height_px": 1200, "aspect_ratio": "4:3"},
+          "placement_chapters": ["independence-and-partition"],
+          "caption_template": "The 1947 partition: new borders and mass migration"
+        }
+      ]
+    },
+    "infographics": {
+      "id": "mh-img-cat-03",
+      "name": "Process and Structure Infographics",
+      "specifications": [
+        {
+          "id": "mh-img-inf-01",
+          "title": "Transfer of Power - Crown to Republic",
+          "description": "Flow from Company rule through Crown rule to independence",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Flowchart: Company rule to Crown rule to independence",
+          "license": "original_svg",
+          "dimensions": {"width_px": 1400, "height_px": 1000, "aspect_ratio": "7:5"},
+          "placement_chapters": ["british-raj-after-1858", "independence-and-partition"],
+          "caption_template": "From Company rule to the Crown and then to independence"
+        },
+        {
+          "id": "mh-img-inf-02",
+          "title": "Constitutional Development Chain",
+          "description": "Regulating Act to Government of India Act 1935 as a chain of statutes",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Chain of British constitutional acts in India",
+          "license": "original_svg",
+          "dimensions": {"width_px": 1400, "height_px": 900, "aspect_ratio": "14:9"},
+          "placement_chapters": ["constitutional-development"],
+          "caption_template": "Constitutional development: from the Regulating Act to 1935"
+        },
+        {
+          "id": "mh-img-inf-03",
+          "title": "Reforms - Caste, Women and Education",
+          "description": "Branches of the 19th-century reform movement",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Diagram of social and educational reform movements",
+          "license": "original_svg",
+          "dimensions": {"width_px": 1200, "height_px": 1000, "aspect_ratio": "6:5"},
+          "placement_chapters": ["caste-women-social-legislation", "religious-social-educational-reform"],
+          "caption_template": "Social reform: caste, women's status and education"
+        },
+        {
+          "id": "mh-img-inf-04",
+          "title": "Formation of Madhya Pradesh",
+          "description": "Stages of MP state formation and reorganisation",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Diagram of Madhya Pradesh state formation stages",
+          "license": "original_svg",
+          "dimensions": {"width_px": 1400, "height_px": 1000, "aspect_ratio": "7:5"},
+          "placement_chapters": ["mp-formation-reorganisation-cultural-heritage"],
+          "caption_template": "Stages in the formation and reorganisation of Madhya Pradesh"
+        }
+      ]
+    },
+    "tables_charts": {
+      "id": "mh-img-cat-04",
+      "name": "Comparison Tables and Chronology Charts",
+      "specifications": [
+        {
+          "id": "mh-img-tbl-01",
+          "title": "Moderates vs Extremists vs Revolutionaries",
+          "description": "Comparison of aims, methods and key figures",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Table comparing nationalist approaches",
+          "license": "original_svg",
+          "dimensions": {"width_px": 1400, "height_px": 800, "aspect_ratio": "7:4"},
+          "placement_chapters": ["rise-of-indian-nationalism", "revolutionary-nationalism"],
+          "caption_template": "Approaches to nationalism: moderates, extremists and revolutionaries"
+        },
+        {
+          "id": "mh-img-tbl-02",
+          "title": "Governors-General and Major Policies",
+          "description": "Quick-reference table of key Governors-General and their policies",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Table of Governors-General and policies",
+          "license": "original_svg",
+          "dimensions": {"width_px": 1200, "height_px": 1400, "aspect_ratio": "6:7"},
+          "placement_chapters": ["from-commerce-to-territorial-power", "british-raj-after-1858"],
+          "caption_template": "Governors-General and the policies that shaped British India"
+        },
+        {
+          "id": "mh-img-tbl-03",
+          "title": "Major Acts 1773-1935",
+          "description": "Act, year, key provisions and significance",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Table of major constitutional acts",
+          "license": "original_svg",
+          "dimensions": {"width_px": 1400, "height_px": 1000, "aspect_ratio": "7:5"},
+          "placement_chapters": ["constitutional-development"],
+          "caption_template": "Major constitutional Acts from 1773 to 1935"
+        }
+      ]
+    }
+  },
+  "technical_specifications": {
+    "format_preference": "svg_for_infographics",
+    "fallback_formats": ["png", "webp"],
+    "color_profile": "sRGB",
+    "compression": {"svg": "gzip_compressed", "png": "optimized_pngcrush", "webp": "lossless_quality_90"},
+    "naming_convention": "modern_history_{chapter_id}_{image_id}.{ext}",
+    "versioning": "semantic_version_in_filename",
+    "alt_text_required": true,
+    "caption_required": true
+  },
+  "accessibility": {
+    "high_contrast_variants": true,
+    "dark_mode_compatible": true,
+    "screen_reader_descriptions": true,
+    "color_blind_safe_palette": true
+  }
+}

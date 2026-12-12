@@ -1,0 +1,317 @@
+{
+  "totals": {
+    "passed": 18,
+    "failed": 6,
+    "skipped": 10,
+    "total": 34,
+    "generated_at": "2026-12-12T11:14:23.185825+00:00"
+  },
+  "tests": [
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[desktop-1440x900-light]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "0034768a-d18a-46de-b720-8ec7be48915b-result.json"
+    },
+    {
+      "title": "test_notification_bell_deep_links[dark]",
+      "full_name": "test_studio_v2_e2e#test_notification_bell_deep_links",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "08853311-7adf-4471-ba8b-f880e145fe29-result.json"
+    },
+    {
+      "title": "test_desktop_rail_hover_expands[dark]",
+      "full_name": "test_studio_v2_e2e#test_desktop_rail_hover_expands",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "094a99e5-0a3f-424b-9a66-3f2cfc9ab51e-result.json"
+    },
+    {
+      "title": "test_live_423_human_locked",
+      "full_name": "test_live_423_human_locked#test_live_423_human_locked",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "live",
+      "suite": "test_live_423_human_locked",
+      "source": "174af29c-3989-4dca-a637-340b82c14d27-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Library-dark]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "17784d52-e48d-4764-8b69-bdf8f11fa128-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Library-light]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "2d90994b-f4f2-4b04-b2d8-73855e604ba4-result.json"
+    },
+    {
+      "title": "test_library_cards_match_api_subjects[dark]",
+      "full_name": "test_studio_v2_e2e#test_library_cards_match_api_subjects",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "314065d5-6f62-4ec7-a17b-6ed2b05008ff-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Reports-light]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "43beef56-33f5-4e54-a841-2adc171637b2-result.json"
+    },
+    {
+      "title": "test_story_seed_v1_asset_provenance",
+      "full_name": "test_story_seed_provenance#test_story_seed_v1_asset_provenance",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": null,
+      "suite": "test_story_seed_provenance",
+      "source": "4d9d40c9-023c-49dc-bf46-92a804d76de2-result.json"
+    },
+    {
+      "title": "test_mobile_layout_and_no_horizontal_scroll[412x915-dark]",
+      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "57f67385-210f-4b23-9cd1-5d8d07d20a51-result.json"
+    },
+    {
+      "title": "test_mobile_layout_and_no_horizontal_scroll[390x844-light]",
+      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "6b26d2b0-2ae3-4f1c-8c96-e78e26afeb8b-result.json"
+    },
+    {
+      "title": "test_live_409_lock_collision",
+      "full_name": "test_live_409_lock_collision#test_live_409_lock_collision",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "live",
+      "suite": "test_live_409_lock_collision",
+      "source": "72cf4bfb-bfd5-49af-beeb-db13574c535a-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[390x844-light]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "74e05870-734a-45af-a2ff-06e7990de43d-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[412x915-light]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "7e7db636-6944-46c5-b8d5-27cb092df362-result.json"
+    },
+    {
+      "title": "test_desktop_rail_hover_expands[light]",
+      "full_name": "test_studio_v2_e2e#test_desktop_rail_hover_expands",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "8875b2cc-8577-4118-9c9c-1a0a11ea94af-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[412x915-dark]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "8d78df22-fafe-4573-bea9-a2f5f57ca6fc-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Settings-light]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "8dbf658e-46e0-4a2c-902e-66b1967daa55-result.json"
+    },
+    {
+      "title": "test_api_ui_route_parity",
+      "full_name": "test_api_ui_route_parity#test_api_ui_route_parity",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": null,
+      "suite": "test_api_ui_route_parity",
+      "source": "94f0a6f6-4f3a-4726-8540-b65cc907f512-result.json"
+    },
+    {
+      "title": "test_mobile_layout_and_no_horizontal_scroll[412x915-light]",
+      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "9ceb9bff-b0a4-41c7-baae-30e1b1efc1c8-result.json"
+    },
+    {
+      "title": "test_studio_v2_workspaces_smoke",
+      "full_name": "test_studio_v2_workspaces_smoke#test_studio_v2_workspaces_smoke",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_workspaces_smoke",
+      "source": "9e3257a3-9ad4-4782-af47-6d76b7197294-result.json"
+    },
+    {
+      "title": "test_library_cards_match_api_subjects[light]",
+      "full_name": "test_studio_v2_e2e#test_library_cards_match_api_subjects",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "a0e6eb00-f509-4901-980b-9e837d8702aa-result.json"
+    },
+    {
+      "title": "test_xss_sanitization_through_step3_checkers",
+      "full_name": "test_xss_sanitization#test_xss_sanitization_through_step3_checkers",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": null,
+      "suite": "test_xss_sanitization",
+      "source": "ac508cf3-e1ec-42a1-a0f9-e690c74c8f45-result.json"
+    },
+    {
+      "title": "test_reports_dual_view_switch[dark]",
+      "full_name": "test_studio_v2_e2e#test_reports_dual_view_switch",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "ada8244b-82ce-4256-aa7f-44fad23ac556-result.json"
+    },
+    {
+      "title": "test_reports_dual_view_switch[light]",
+      "full_name": "test_studio_v2_e2e#test_reports_dual_view_switch",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "b2adb8d6-1d09-4394-b3e7-fbf2698250b5-result.json"
+    },
+    {
+      "title": "test_notification_bell_deep_links[light]",
+      "full_name": "test_studio_v2_e2e#test_notification_bell_deep_links",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "c12a7f56-b5b6-46ec-9f49-968c75e3b2f9-result.json"
+    },
+    {
+      "title": "test_svg_font_floor_print_safety",
+      "full_name": "test_svg_font_floor#test_svg_font_floor_print_safety",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": null,
+      "suite": "test_svg_font_floor",
+      "source": "c4acc0ad-70a9-4978-aff5-fb8cdbe9a04d-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Reports-dark]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "c9b070ec-f6ba-4a84-9e4e-76e6338588df-result.json"
+    },
+    {
+      "title": "test_mobile_layout_and_no_horizontal_scroll[390x844-dark]",
+      "full_name": "test_studio_v2_e2e#test_mobile_layout_and_no_horizontal_scroll",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "cb7f5544-728a-403d-a95c-d92dbe3e9c9b-result.json"
+    },
+    {
+      "title": "test_settings_vault_composer_crewai[light]",
+      "full_name": "test_studio_v2_e2e#test_settings_vault_composer_crewai",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "ce01733b-95a4-429d-aaaf-32224bde25c3-result.json"
+    },
+    {
+      "title": "test_settings_vault_composer_crewai[dark]",
+      "full_name": "test_studio_v2_e2e#test_settings_vault_composer_crewai",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "daafe8ab-3a4a-41d6-b811-b937ffd61665-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[desktop-1440x900-dark]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "ecc6d29a-b71f-4987-acfe-a745c5430883-result.json"
+    },
+    {
+      "title": "test_studio_v2_no_console_or_network_errors[390x844-dark]",
+      "full_name": "test_studio_v2_e2e#test_studio_v2_no_console_or_network_errors",
+      "status": "failed",
+      "raw_status": "failed",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "f555e06f-e5c3-46f9-99ac-4c561defb369-result.json"
+    },
+    {
+      "title": "test_preflight_5b_before_rendering",
+      "full_name": "test_preflight_5b#test_preflight_5b_before_rendering",
+      "status": "passed",
+      "raw_status": "passed",
+      "user_story": null,
+      "suite": "test_preflight_5b",
+      "source": "f582cd69-489d-42cf-880b-4186868aab2d-result.json"
+    },
+    {
+      "title": "test_accessibility_no_serious_contrast_violations[Settings-dark]",
+      "full_name": "test_studio_v2_e2e#test_accessibility_no_serious_contrast_violations",
+      "status": "skipped",
+      "raw_status": "skipped",
+      "user_story": "playwright",
+      "suite": "test_studio_v2_e2e",
+      "source": "f886d7ed-f7c2-4832-a5a8-b095258ec94a-result.json"
+    }
+  ]
+}

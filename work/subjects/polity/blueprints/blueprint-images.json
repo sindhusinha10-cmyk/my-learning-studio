@@ -1,0 +1,328 @@
+# Polity Blueprint: Image Assets
+# Generated 2026-12-12
+
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "image-assets",
+  "subject": "polity",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "Image asset specifications for polity book chapters",
+  "image_categories": {
+    "photographs": {
+      "id": "img-cat-01",
+      "name": "Photographic References",
+      "specifications": [
+        {
+          "id": "img-ph-01",
+          "title": "Parliament House Exterior",
+          "description": "Sansad Bhavan front view with flag",
+          "source_suggestion": "government_portal_public_domain",
+          "alt_text": "Parliament House New Delhi front view",
+          "license": "public_domain_government_work",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 800,
+            "aspect_ratio": "3:2"
+          },
+          "placement_chapters": [
+            "union_legislature",
+            "parliament_composition"
+          ],
+          "caption_template": "Parliament House (Sansad Bhavan), New Delhi - the seat of India's Parliament"
+        },
+        {
+          "id": "img-ph-02",
+          "title": "Rashtrapati Bhavan",
+          "description": "Presidential palace exterior and forecourt",
+          "source_suggestion": "government_portal_public_domain",
+          "alt_text": "Rashtrapati Bhavan exterior",
+          "license": "public_domain_government_work",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 800,
+            "aspect_ratio": "3:2"
+          },
+          "placement_chapters": [
+            "union_executive",
+            "president_role"
+          ],
+          "caption_template": "Rashtrapati Bhavan - official residence of the President of India"
+        },
+        {
+          "id": "img-ph-03",
+          "title": "Supreme Court Building",
+          "description": "Supreme Court of India facade",
+          "source_suggestion": "supreme_court_website",
+          "alt_text": "Supreme Court of India building",
+          "license": "public_domain_government_work",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 800,
+            "aspect_ratio": "3:2"
+          },
+          "placement_chapters": [
+            "judiciary",
+            "supreme_court"
+          ],
+          "caption_template": "Supreme Court of India - the apex judicial body"
+        },
+        {
+          "id": "img-ph-04",
+          "title": "High Court Buildings",
+          "description": "Collage of major High Court buildings (Delhi, Mumbai, Calcutta, Madras)",
+          "source_suggestion": "court_websites",
+          "alt_text": "Major High Court buildings in India",
+          "license": "public_domain_government_work",
+          "dimensions": {
+            "width_px": 1600,
+            "height_px": 600,
+            "aspect_ratio": "8:3"
+          },
+          "placement_chapters": [
+            "state_judiciary",
+            "high_courts"
+          ],
+          "caption_template": "Major High Courts of India (clockwise from top-left: Delhi, Mumbai, Calcutta, Madras)"
+        }
+      ]
+    },
+    "maps": {
+      "id": "img-cat-02",
+      "name": "Geographical and Political Maps",
+      "specifications": [
+        {
+          "id": "img-map-01",
+          "title": "India Political Map - States and Union Territories",
+          "description": "Clear boundary map with all 28 states and 8 UTs labeled",
+          "source_suggestion": "survey_of_india_approved",
+          "alt_text": "Political map of India showing states and union territories",
+          "license": "survey_of_india_permitted",
+          "dimensions": {
+            "width_px": 1600,
+            "height_px": 1200,
+            "aspect_ratio": "4:3"
+          },
+          "placement_chapters": [
+            "federalism",
+            "state_reorganisation",
+            "union_territories"
+          ],
+          "caption_template": "Political map of India showing all States and Union Territories (as of 2024)"
+        },
+        {
+          "id": "img-map-02",
+          "title": "Delimitation Map - Lok Sabha Constituencies",
+          "description": "Parliamentary constituency boundaries with seat count",
+          "source_suggestion": "election_commission_delimitation_2008",
+          "alt_text": "Map of Lok Sabha constituencies by state",
+          "license": "election_commission_permitted",
+          "dimensions": {
+            "width_px": 1600,
+            "height_px": 1200,
+            "aspect_ratio": "4:3"
+          },
+          "placement_chapters": [
+            "elections",
+            "delimitation"
+          ],
+          "caption_template": "Delimitation of Lok Sabha constituencies based on 2001 Census (543 seats)"
+        },
+        {
+          "id": "img-map-03",
+          "title": "Union Territories - Special Status Map",
+          "description": "Map highlighting UTs with legislature vs without legislature",
+          "source_suggestion": "home_affairs_ministry",
+          "alt_text": "Union Territories classification by legislative status",
+          "license": "government_permitted",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 900,
+            "aspect_ratio": "4:3"
+          },
+          "placement_chapters": [
+            "union_territories",
+            "special_provisions"
+          ],
+          "caption_template": "Union Territories - those with legislature (Delhi, Puducherry, J&K) and without legislature"
+        }
+      ]
+    },
+    "infographics": {
+      "id": "img-cat-03",
+      "name": "Process and Structure Infographics",
+      "specifications": [
+        {
+          "id": "img-inf-01",
+          "title": "How a Bill Becomes Law",
+          "description": "Flowchart showing legislative process in Parliament",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Flowchart: Bill to Act legislative process",
+          "license": "original_svg",
+          "dimensions": {
+            "width_px": 1400,
+            "height_px": 1000,
+            "aspect_ratio": "7:5"
+          },
+          "placement_chapters": [
+            "legislative_process",
+            "how_bill_becomes_law"
+          ],
+          "caption_template": "Legislative process: From introduction to Presidential assent"
+        },
+        {
+          "id": "img-inf-02",
+          "title": "Election Process - Lok Sabha",
+          "description": "Step-by-step election process from notification to result",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Election process flowchart for Lok Sabha elections",
+          "license": "original_svg",
+          "dimensions": {
+            "width_px": 1400,
+            "height_px": 900,
+            "aspect_ratio": "14:9"
+          },
+          "placement_chapters": [
+            "elections",
+            "election_process"
+          ],
+          "caption_template": "Lok Sabha election process: From notification to declaration of results"
+        },
+        {
+          "id": "img-inf-03",
+          "title": "Constitutional Amendment Process",
+          "description": "Article 368 procedure for amending the Constitution",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Constitutional amendment procedure flowchart",
+          "license": "original_svg",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 1000,
+            "aspect_ratio": "6:5"
+          },
+          "placement_chapters": [
+            "amendments",
+            "article_368"
+          ],
+          "caption_template": "Constitutional amendment procedure under Article 368"
+        },
+        {
+          "id": "img-inf-04",
+          "title": "Three-Tier Governance Structure",
+          "description": "Visual hierarchy of Union-State-Local governance",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Three-tier governance: Union, State, Local",
+          "license": "original_svg",
+          "dimensions": {
+            "width_px": 1400,
+            "height_px": 1200,
+            "aspect_ratio": "7:6"
+          },
+          "placement_chapters": [
+            "federalism",
+            "local_government",
+            "governance_structure"
+          ],
+          "caption_template": "India's three-tier governance: Union Government, State Governments, Local Bodies"
+        },
+        {
+          "id": "img-inf-05",
+          "title": "Fundamental Rights vs Directive Principles",
+          "description": "Side-by-side comparison chart",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Comparison of Fundamental Rights and Directive Principles",
+          "license": "original_svg",
+          "dimensions": {
+            "width_px": 1400,
+            "height_px": 900,
+            "aspect_ratio": "14:9"
+          },
+          "placement_chapters": [
+            "fundamental_rights",
+            "directive_principles"
+          ],
+          "caption_template": "Fundamental Rights (justiciable) vs Directive Principles (non-justiciable)"
+        }
+      ]
+    },
+    "tables_charts": {
+      "id": "img-cat-04",
+      "name": "Data Tables and Comparison Charts",
+      "specifications": [
+        {
+          "id": "img-tbl-01",
+          "title": "President vs Governor Powers Comparison",
+          "description": "Tabular comparison of constitutional powers",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Table comparing President and Governor powers",
+          "license": "original_svg",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 1000,
+            "aspect_ratio": "6:5"
+          },
+          "placement_chapters": [
+            "union_executive",
+            "state_executive"
+          ],
+          "caption_template": "Constitutional powers: President (Article 52-62) vs Governor (Article 153-162)"
+        },
+        {
+          "id": "img-tbl-02",
+          "title": "Parliament vs State Legislature Composition",
+          "description": "Comparison of Lok Sabha/Rajya Sabha vs Vidhan Sabha/Vidhan Parishad",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Comparison of Parliament and State Legislature composition",
+          "license": "original_svg",
+          "dimensions": {
+            "width_px": 1400,
+            "height_px": 800,
+            "aspect_ratio": "7:4"
+          },
+          "placement_chapters": [
+            "parliament_composition",
+            "state_legislature"
+          ],
+          "caption_template": "Composition and term comparison: Parliament and State Legislatures"
+        },
+        {
+          "id": "img-tbl-03",
+          "title": "Constitutional Schedules Quick Reference",
+          "description": "All 12 schedules with brief descriptions",
+          "source_suggestion": "create_custom_svg_from_blueprint",
+          "alt_text": "Table of 12 Constitutional Schedules",
+          "license": "original_svg",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 1400,
+            "aspect_ratio": "6:7"
+          },
+          "placement_chapters": [
+            "schedules",
+            "constitutional_schedules"
+          ],
+          "caption_template": "The 12 Schedules of the Indian Constitution"
+        }
+      ]
+    }
+  },
+  "technical_specifications": {
+    "format_preference": "svg_for_infographics",
+    "fallback_formats": ["png", "webp"],
+    "color_profile": "sRGB",
+    "compression": {
+      "svg": "gzip_compressed",
+      "png": "optimized_pngcrush",
+      "webp": "lossless_quality_90"
+    },
+    "naming_convention": "polity_{chapter_id}_{image_id}.{ext}",
+    "versioning": "semantic_version_in_filename",
+    "alt_text_required": true,
+    "caption_required": true
+  },
+  "accessibility": {
+    "high_contrast_variants": true,
+    "dark_mode_compatible": true,
+    "screen_reader_descriptions": true,
+    "color_blind_safe_palette": true
+  }
+}

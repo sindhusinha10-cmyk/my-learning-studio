@@ -1,0 +1,178 @@
+# Modern History Blueprint: Writing & Storytelling
+# Generated 2026-12-12
+
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "writing-storytelling",
+  "subject": "modern-history",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "Writing style, narrative structure and pedagogical storytelling guidelines for modern history chapters.",
+  "narrative_framework": {
+    "approach": "causal_storytelling",
+    "core_principle": "Each chapter tells the story of a change - what people faced, what they tried, what happened, and why it still matters - moving from cause to event to consequence instead of listing dates.",
+    "story_arc_template": {
+      "act_1": {
+        "name": "The World Before",
+        "purpose": "Set the scene: who held power, what the economy and society looked like, and the pressures building up.",
+        "length_ratio": 0.25,
+        "elements": ["setting_and_actors", "grievances_and_tensions", "the_question_of_the_chapter"]
+      },
+      "act_2": {
+        "name": "The Turn",
+        "purpose": "Follow the events and decisions in order, keeping the actors and their choices visible.",
+        "length_ratio": 0.45,
+        "elements": ["key_events_in_sequence", "competing_choices", "turning_points", "voices_from_the_period"]
+      },
+      "act_3": {
+        "name": "What Changed",
+        "purpose": "Draw out consequences, competing interpretations and links to the present.",
+        "length_ratio": 0.3,
+        "elements": ["outcomes_and_legacy", "historiographical_debate", "regional_angle", "exam_link"]
+      }
+    }
+  },
+  "chapter_templates": {
+    "company-rule": {
+      "title_pattern": "From Traders to Rulers: {Specific Turning Point}",
+      "story_hooks": [
+        "Open with a single scene - a court, a battle, a treaty signing",
+        "Show how trade interests became territorial power",
+        "Track one Indian ruler or community through the change"
+      ],
+      "pedagogical_structure": ["pre-company_context", "early_factories", "battles_and_treaties", "revenue_and_administration", "consequences", "exam_pointers"]
+    },
+    "revolt-1857": {
+      "title_pattern": "1857: {Why the Revolt Happened / How It Spread / What It Changed}",
+      "story_hooks": [
+        "Begin with one soldier or one town on the day it began",
+        "Separate immediate causes from long-term grievances",
+        "End with what the Crown takeover changed"
+      ],
+      "pedagogical_structure": ["causes_political_economic_military", "flashpoints", "leaders_and_regions", "suppression", "aftermath_and_interpretation"]
+    },
+    "nationalism": {
+      "title_pattern": "Nationalism: {Stage or Leader} - What They Wanted and How They Fought",
+      "story_hooks": [
+        "Start with a specific grievance or protest",
+        "Contrast two leaders or two strategies side by side",
+        "Connect the stage to later movements"
+      ],
+      "pedagogical_structure": ["formation_of_organisations", "moderate_phase", "extremist_phase", "revolutionary_current", "mass_movements", "partition_and_independence"]
+    },
+    "gandhi-movements": {
+      "title_pattern": "Gandhi and the Mass Movement: {Non-Cooperation / Civil Disobedience / Quit India}",
+      "story_hooks": [
+        "Open with the incident that launched the movement",
+        "Show how ordinary people joined and what it cost them",
+        "Weigh what the movement won against what it did not"
+      ],
+      "pedagogical_structure": ["context", "launch_incident", "methods_and_spread", "government_response", "outcomes_and_limits", "debate_and_legacy"]
+    },
+    "social-reform": {
+      "title_pattern": "Reform: {Issue} - Debates that Changed Society",
+      "story_hooks": [
+        "Start with the practice or law being contested",
+        "Give the reformers, the traditionalists and the affected people their own voices",
+        "Show the gap between legal change and lived change"
+      ],
+      "pedagogical_structure": ["the_issue", "reformers_and_arguments", "opposition", "legislation", "limits_of_change", "exam_pointers"]
+    },
+    "madhya-pradesh": {
+      "title_pattern": "Madhya Pradesh: {Freedom Struggle / Formation / Heritage}",
+      "story_hooks": [
+        "Open with a local person or place, not a national name",
+        "Connect the regional story to the national movement",
+        "Explain what the state's formation and heritage mean today"
+      ],
+      "pedagogical_structure": ["regional_context", "colonial_administration", "people_and_movements", "tribal_and_peasant_movements", "formation_and_reorganisation", "cultural_heritage"]
+    }
+  },
+  "writing_style_guide": {
+    "tone": "clear_narrative_with_evidence",
+    "voice": "active_preferred",
+    "sentence_length": "15-25 words average",
+    "paragraph_length": "3-5 sentences",
+    "jargon_handling": "define_on_first_use",
+    "acronyms": "expand_on_first_use",
+    "citation_style": "inline_source_and_year",
+    "emphasis": "bold_for_key_terms, italic_for_historiographical_views",
+    "date_convention": "year_first_then_event",
+    "contested_claims": "attribute_to_scholar_or_school"
+  },
+  "pedagogical_elements": {
+    "opening_hook": {
+      "required": true,
+      "types": ["scene_from_the_period", "primary_quote", "map_or_object", "question_the_chapter_answers"],
+      "length": "100-200 words"
+    },
+    "key_takeaway_boxes": {
+      "frequency": "one_per_major_section",
+      "format": "bulleted_summary",
+      "label": "KEY TAKEAWAYS"
+    },
+    "exam_pointers": {
+      "frequency": "one_per_subsection",
+      "format": "question_style",
+      "label": "EXAM FOCUS"
+    },
+    "comparative_notes": {
+      "frequency": "where_relevant",
+      "comparisons": ["national_vs_regional", "moderate_vs_extremist_vs_revolutionary", "colonial_view_vs_nationalist_view"],
+      "format": "table_or_bullet"
+    },
+    "current_affairs_links": {
+      "frequency": "one_per_chapter_minimum",
+      "recency_window": "24_months",
+      "format": "sidebar_or_inline_box",
+      "label": "CURRENT CONTEXT"
+    },
+    "mind_maps": {
+      "frequency": "one_per_chapter",
+      "format": "svg_from_blueprint",
+      "placement": "chapter_start"
+    },
+    "revision_checklists": {
+      "frequency": "chapter_end",
+      "format": "numbered_questions",
+      "label": "REVISION CHECKLIST"
+    }
+  },
+  "chapter_structure_standard": {
+    "front_matter": ["chapter_title", "learning_objectives", "key_terms_preview", "timeline_strip"],
+    "body_sections": {
+      "count": "4-6_per_chapter",
+      "each_section_contains": ["section_title", "opening_hook", "core_content", "primary_evidence", "key_takeaways", "exam_pointers", "current_context_link"]
+    },
+    "back_matter": ["chapter_summary", "timeline_recap", "revision_checklist", "practice_questions_mcq", "practice_questions_descriptive", "further_reading", "current_affairs_updates_section"]
+  },
+  "quality_standards": {
+    "word_count_range": {
+      "company-rule": "3500-5000",
+      "revolt-1857": "3000-4500",
+      "nationalism": "4000-6000",
+      "gandhi-movements": "4000-5500",
+      "social-reform": "3000-4500",
+      "madhya-pradesh": "3000-4500",
+      "other": "2500-4000"
+    },
+    "evidence_density": "minimum_1_sourced_claim_per_1000_words",
+    "current_affairs_density": "minimum_1_per_1500_words",
+    "diagram_requirement": "minimum_2_svg_per_chapter",
+    "table_requirement": "minimum_1_comparison_table_per_chapter",
+    "cross_references": "bidirectional_with_skeleton_nodes"
+  },
+  "forbidden_patterns": [
+    "date_lists_without_causal_explanation",
+    "undefined_historical_terms",
+    "unsourced_assertions",
+    "single_view_treatment_of_contested_history",
+    "communally_charged_language",
+    "hero_worship_without_context"
+  ],
+  "review_checkpoints": {
+    "draft_complete": "content_and_structure_check",
+    "peer_review": "pedagogical_accuracy_check",
+    "expert_review": "historical_accuracy_and_source_check",
+    "final_polish": "style_and_formatting_check"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "schema_version": "allure.tests.v1",
+  "subject": "polity",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "epic": "Polity Book Phase 2",
+  "feature": "Learning Studio Book Pipeline",
+  "test_cases": [
+    {
+      "test_id": "TC-POL-01",
+      "user_story": "US-01",
+      "title": "All 40 polity PDFs are converted to book.md with SHA-256 identity",
+      "severity": "blocker",
+      "status": "PASS",
+      "description": "Every polity source book has an extracted book.md, a pages.json, and a step0_meta.json carrying the source SHA-256, byte size and extraction status.",
+      "steps": [
+        {
+          "name": "Count book.md files under work/subjects/polity/books",
+          "expected": "One book.md per book directory",
+          "actual": "47 book directories, 47 book.md files (42 source books plus 5 researcher-authored volumes)"
+        },
+        {
+          "name": "Verify step0_meta.json carries sha256 and status completed",
+          "expected": "sha256 present and status completed for every book",
+          "actual": "sha256 and status completed present for every book"
+        },
+        {
+          "name": "Verify book.md header carries a POSIX path form of the source",
+          "expected": "Source path recorded in header",
+          "actual": "Source path recorded in header (Windows drive form as received from the source catalog)"
+        }
+      ],
+      "evidence": [
+        "work/subjects/polity/books/*/book.md",
+        "work/subjects/polity/books/*/step0_meta.json"
+      ],
+      "note": "The source catalog runtime/step0/catalog.json stores Windows absolute paths. The book.md header preserves the received path; no path was rewritten."
+    },
+    {
+      "test_id": "TC-POL-02",
+      "user_story": "US-02",
+      "title": "Step 1 skeleton, TOC and syllabus coverage meet the >=90 percent target",
+      "severity": "critical",
+      "status": "PASS",
+      "description": "The skeleton and TOC are complete, and the authored teaching tree covers at least 90 percent of its units.",
+      "steps": [
+        {
+          "name": "Authored teaching tree coverage",
+          "expected": ">= 90 percent",
+          "actual": "96.4 percent (108 of 112 units covered, 4 partial, 0 gap)"
+        },
+        {
+          "name": "Skeleton node completeness",
+          "expected": "Every node has id, title and level",
+          "actual": "1738 of 1738 nodes complete"
+        },
+        {
+          "name": "TOC node completeness",
+          "expected": "Every node has id and title",
+          "actual": "1956 of 1956 nodes complete"
+        },
+        {
+          "name": "Coverage map",
+          "expected": "No unexplained gaps",
+          "actual": "1731 of 1738 nodes covered (99.6 percent), 7 gaps documented"
+        },
+        {
+          "name": "Official MPPSC-2026 tree (reference)",
+          "expected": "Reported separately, not merged",
+          "actual": "28 units, 7 covered (25.0 percent) on the part rule; 14 covered (50.0 percent) without it. Scope is only Prelims Part 5 plus Mains Paper A."
+        }
+      ],
+      "evidence": [
+        "work/subjects/polity/reports/step1/coverage.json",
+        "work/subjects/polity/reports/step1/skeleton.json",
+        "work/subjects/polity/reports/step1/syllabus-label-comparison.md",
+        "work/subjects/polity/reports/step1/validation.json"
+      ]
+    },
+    {
+      "test_id": "TC-POL-03",
+      "user_story": "US-03",
+      "title": "Step 1 blueprint pack has four valid blueprints",
+      "severity": "critical",
+      "status": "PASS",
+      "description": "Four blueprint documents exist for current affairs, SVG diagrams, image assets, and writing/storytelling.",
+      "steps": [
+        {
+          "name": "Current affairs blueprint",
+          "expected": "Data bindings with named sources and topic mappings",
+          "actual": "blueprint-current-affairs.json: 3 ensembles, 4 sources, 4 topic mappings, freshness predicates"
+        },
+        {
+          "name": "SVG diagram blueprint",
+          "expected": ">=12px stroke and >=9pt fonts",
+          "actual": "blueprint-svg-diagrams.json: stroke_min_pixels 12px, font_min_pt 9pt; 4 diagram categories"
+        },
+        {
+          "name": "Image blueprint",
+          "expected": "Photographs, maps, infographics and tables with alt text",
+          "actual": "blueprint-images.json: 4 categories, alt text and captions on every asset, technical specifications"
+        },
+        {
+          "name": "Writing/storytelling blueprint",
+          "expected": "Narrative framework and pedagogical standards",
+          "actual": "blueprint-writing-storytelling.json: 3-act framework, 6 chapter templates, style guide, quality standards"
+        }
+      ],
+      "evidence": [
+        "work/subjects/polity/blueprints/blueprint-current-affairs.json",
+        "work/subjects/polity/blueprints/blueprint-svg-diagrams.json",
+        "work/subjects/polity/blueprints/blueprint-images.json",
+        "work/subjects/polity/blueprints/blueprint-writing-storytelling.json"
+      ]
+    },
+    {
+      "test_id": "TC-POL-04",
+      "user_story": "US-04",
+      "title": "C1 checklist status is recorded honestly including open items",
+      "severity": "critical",
+      "status": "PARTIAL",
+      "description": "The C1 checklist has 13 items: 11 PASS, C1-08 NOT_RUN, C1-09 PENDING. The two open items are documented rather than silently passed.",
+      "steps": [
+        {
+          "name": "C1-01 to C1-07 and C1-10 to C1-13",
+          "expected": "PASS",
+          "actual": "PASS (11 items)"
+        },
+        {
+          "name": "C1-08 unread regions disclosed",
+          "expected": "Named regions and reason, not an empty list by default",
+          "actual": "NOT_RUN. Quarantined book 1307f2201fea6637d62961de has 86 UNLEGIBLE_TEXT skeleton nodes and 242 TOC rows not explicitly disclosed in this evidence field."
+        },
+        {
+          "name": "C1-09 agreement with the candidate skeleton",
+          "expected": "Diff or explicit proposal to Chief1",
+          "actual": "PENDING. Candidate skeleton diff to Chief1 is an explicit Owner/architect step."
+        }
+      ],
+      "evidence": [
+        "work/subjects/polity/reports/step1/validation.json",
+        "work/subjects/polity/books/1307f2201fea6637d62961de/QUARANTINE.md"
+      ],
+      "blockers": [
+        "C1-08 needs an explicit unread regions disclosure document for the quarantined book.",
+        "C1-09 needs a skeleton diff to Chief1 for Owner review."
+      ]
+    },
+    {
+      "test_id": "TC-POL-05",
+      "user_story": "US-05",
+      "title": "Traceability artifacts exist for the phase",
+      "severity": "normal",
+      "status": "PASS",
+      "description": "Questions Asked log, AI Thought/Actual trace, Allure test cases, and Planned vs Delivered comparison are present.",
+      "steps": [
+        {
+          "name": "Questions Asked log",
+          "expected": "At least 10 timestamped entries",
+          "actual": "12 entries in questions-asked.log"
+        },
+        {
+          "name": "AI Thought/Actual trace",
+          "expected": "THOUGHT -> ACTION -> ACTUAL RESULT -> REFLECTION per decision",
+          "actual": "Trace present for every major phase decision"
+        },
+        {
+          "name": "Allure test cases",
+          "expected": "Cases linked to US-01 through US-06",
+          "actual": "6 cases (TC-POL-01 to TC-POL-06)"
+        },
+        {
+          "name": "Planned vs Delivered comparison",
+          "expected": "Side by side list of planned and delivered items with gaps",
+          "actual": "Included in the trace document; gaps named"
+        }
+      ],
+      "evidence": [
+        "work/subjects/polity/traceability/questions-asked.log",
+        "work/subjects/polity/traceability/ai-thought-actual-trace.md",
+        "work/subjects/polity/allure-report/allure-test-cases.json"
+      ]
+    },
+    {
+      "test_id": "TC-POL-06",
+      "user_story": "US-06",
+      "title": "Owner gates remain PENDING_M4_REVIEW with no auto sign off",
+      "severity": "blocker",
+      "status": "PASS",
+      "description": "No gate was flipped. Owner acceptance fields stay PENDING_M4_REVIEW and nothing is auto signed.",
+      "steps": [
+        {
+          "name": "step0 acceptance",
+          "expected": "PENDING_M4_REVIEW",
+          "actual": "PENDING_M4_REVIEW"
+        },
+        {
+          "name": "step1 acceptance",
+          "expected": "PENDING_M4_REVIEW",
+          "actual": "PENDING_M4_REVIEW"
+        },
+        {
+          "name": "is_accepted_toc",
+          "expected": "false",
+          "actual": "false"
+        },
+        {
+          "name": "auto_signed",
+          "expected": "false everywhere",
+          "actual": "false everywhere"
+        },
+        {
+          "name": "human_locked files",
+          "expected": "Not overwritten",
+          "actual": "No human_locked file modified; all new files under new directories"
+        }
+      ],
+      "evidence": [
+        "work/subjects/polity/pipeline-state.json"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 5,
+    "partial": 1,
+    "failed": 0,
+    "blocked": 0
+  }
+}

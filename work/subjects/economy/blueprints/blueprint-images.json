@@ -1,0 +1,117 @@
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "image-assets",
+  "subject": "economy",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "Image asset specifications for economy chapters. Each asset names its syllabus topic, license and accessible alt text.",
+  "image_categories": {
+    "photographs": {
+      "id": "img-cat-01",
+      "name": "Photographic References",
+      "specifications": [
+        {
+          "id": "img-01",
+          "title": "Steel and Cement Plants in MP",
+          "description": "Industrial plant exterior, source: government portal public domain",
+          "syllabus_topic": "t-12",
+          "syllabus_topic_title": "Industrial Policy, Public Sector and Liberalisation",
+          "source_suggestion": "government_portal_public_domain",
+          "license": "public_domain_government_work",
+          "alt_text": "Steel and Cement Plants in MP",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 800,
+            "aspect_ratio": "3:2"
+          },
+          "placement_chapter": "Industrial Policy and Public Sector",
+          "caption_template": "Steel and Cement Plants in MP"
+        },
+        {
+          "id": "img-02",
+          "title": "Metro and Port Infrastructure",
+          "description": "Metro rail and port dock photograph, source: government portal public domain",
+          "syllabus_topic": "t-14",
+          "syllabus_topic_title": "Transport, Ports, Digital and Urban Infrastructure",
+          "source_suggestion": "government_portal_public_domain",
+          "license": "public_domain_government_work",
+          "alt_text": "Metro and Port Infrastructure",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 800,
+            "aspect_ratio": "3:2"
+          },
+          "placement_chapter": "Transport and Urban Infrastructure",
+          "caption_template": "Metro and Port Infrastructure"
+        },
+        {
+          "id": "img-03",
+          "title": "Irrigation Canal and Rabi Fields",
+          "description": "Canal irrigation and wheat fields in MP, source: government portal public domain",
+          "syllabus_topic": "t-22",
+          "syllabus_topic_title": "Agriculture and Irrigation in Madhya Pradesh",
+          "source_suggestion": "government_portal_public_domain",
+          "license": "public_domain_government_work",
+          "alt_text": "Irrigation Canal and Rabi Fields",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 800,
+            "aspect_ratio": "3:2"
+          },
+          "placement_chapter": "Agriculture and Irrigation in MP",
+          "caption_template": "Irrigation Canal and Rabi Fields"
+        },
+        {
+          "id": "img-04",
+          "title": "Mineral Mining Site",
+          "description": "Open-cast mining in MP, source: government portal public domain",
+          "syllabus_topic": "t-23",
+          "syllabus_topic_title": "Industry, Minerals and Energy in Madhya Pradesh",
+          "source_suggestion": "government_portal_public_domain",
+          "license": "public_domain_government_work",
+          "alt_text": "Mineral Mining Site",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 800,
+            "aspect_ratio": "3:2"
+          },
+          "placement_chapter": "Industry, Minerals and Energy in MP",
+          "caption_template": "Mineral Mining Site"
+        },
+        {
+          "id": "img-05",
+          "title": "Dairy and Livestock Cooperative",
+          "description": "Milk cooperative and livestock, source: government portal public domain",
+          "syllabus_topic": "t-11",
+          "syllabus_topic_title": "Food Security, Animal Husbandry and Fisheries",
+          "source_suggestion": "government_portal_public_domain",
+          "license": "public_domain_government_work",
+          "alt_text": "Dairy and Livestock Cooperative",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 800,
+            "aspect_ratio": "3:2"
+          },
+          "placement_chapter": "Food Security and Animal Husbandry",
+          "caption_template": "Dairy and Livestock Cooperative"
+        },
+        {
+          "id": "img-06",
+          "title": "Bank Branch and Digital Payment",
+          "description": "Bank branch and UPI terminal, source: government portal public domain",
+          "syllabus_topic": "t-16",
+          "syllabus_topic_title": "Banking, Bad Loans and Financial Inclusion",
+          "source_suggestion": "government_portal_public_domain",
+          "license": "public_domain_government_work",
+          "alt_text": "Bank Branch and Digital Payment",
+          "dimensions": {
+            "width_px": 1200,
+            "height_px": 800,
+            "aspect_ratio": "3:2"
+          },
+          "placement_chapter": "Banking and Financial Inclusion",
+          "caption_template": "Bank Branch and Digital Payment"
+        }
+      ]
+    }
+  }
+}

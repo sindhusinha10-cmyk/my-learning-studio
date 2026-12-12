@@ -152,7 +152,11 @@ def amend_step0_and_step1(
     if not subj:
         return {'ok': False, 'error': 'subject is required'}
 
-    repo = Path(repo_root) if repo_root else PROJECT
+    # PROJECT is already the nov root ("paper new nov"), so its parent is the
+    # repository root. Defaulting repo to PROJECT doubled the nov path and made
+    # every import and every index path fail when the tool ran from the nov
+    # directory.
+    repo = Path(repo_root) if repo_root else PROJECT.parent
     nov = Path(nov_root) if nov_root else (repo / 'paper new nov')
 
     for p in (str(nov), str(nov / 'step0'), str(nov / 'step1')):
@@ -204,7 +208,11 @@ def amend_step0_and_step1(
         if not bid:
             continue
         if bid in changed_ids or bid not in existing_book_ids:
+            # Index md_path values are repo-relative POSIX paths. Resolve them
+            # against the repo root so extraction never depends on the cwd.
             md_path = Path(entry['md_path'])
+            if not md_path.is_absolute():
+                md_path = repo / md_path
             pages_path = md_path.with_name('pages.json')
             md_rel = str(md_path.relative_to(repo)) if md_path.is_relative_to(repo) else str(md_path)
             specs_to_extract.append({

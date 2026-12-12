@@ -1,0 +1,44 @@
+{
+ "schema": "step1.gap_notification.v1",
+ "subject": "modern-history",
+ "subject_label": "Modern History",
+ "domain_type": "exam_psc",
+ "generated_at": "2026-12-11T15:26:44Z",
+ "has_gaps": true,
+ "blocking": false,
+ "summary_counts": {
+  "units": 128,
+  "covered_real": 123,
+  "partial": 5,
+  "gap": 0,
+  "topic_coverage_pct": 96.1
+ },
+ "missing_topics": [
+  {
+   "topic": "Wars, Treaties, Alliances and Annexations",
+   "gap_units": [],
+   "partial_units": [
+    "The Doctrine of Lapse and the Annexation of Satara, Jhansi and Nagpur"
+   ]
+  },
+  {
+   "topic": "Communalism, Separate Electorates and the Demand for Pakistan",
+   "gap_units": [],
+   "partial_units": [
+    "The Origins and Working of Separate Electorates",
+    "Communal Organisations and the Politics of Community",
+    "The Two-Nation Theory and the Lahore Resolution of 1940"
+   ]
+  },
+  {
+   "topic": "Nation Building after Independence",
+   "gap_units": [],
+   "partial_units": [
+    "Consolidation of the Union: Refugees, Order and the Joining of Territories"
+   ]
+  }
+ ],
+ "headline": "Modern History: 5 thin/partial topic(s) not found in current books (optional to fill)",
+ "user_message": "Heads up for Modern History: I could not find full source material for 5 thin/partial topic(s) (including Wars, Treaties, Alliances and Annexations, Communalism, Separate Electorates and the Demand for Pakistan, Nation Building after Independence). If this subject includes state-specific or exam-specific sections (like regional or PSC topics) and you do not have those books right now, that is completely fine. You can continue working with what we already have, upload a PDF or Markdown file later to amend just this subject, or copy the ready-made prompt below if you would rather let an AI search authoritative sources on the internet and draft these sections for you.",
+ "assisted_research_prompt": "Research and create clean, well-sourced Markdown reference material for the subject \"modern-history\" (Modern History) to fill the topics that are currently missing or thin in my library:\n\n- [Needs Deeper Coverage] Wars, Treaties, Alliances and Annexations: The Doctrine of Lapse and the Annexation of Satara, Jhansi and Nagpur\n- [Needs Deeper Coverage] Communalism, Separate Electorates and the Demand for Pakistan: The Origins and Working of Separate Electorates; Communal Organisations and the Politics of Community; The Two-Nation Theory and the Lahore Resolution of 1940\n- [Needs Deeper Coverage] Nation Building after Independence: Consolidation of the Union: Refugees, Order and the Joining of Territories\n\nInstructions:\n1. Search authoritative, primary, or official sources on the internet for each listed topic (include dates, exact figures, context, real-world impact, and source URLs or document editions; never invent facts or citations).\n2. Save the output as one or more structured Markdown books under work/subjects/modern-history/books/<book_id>/ with book.md (using clean # and ## headings and <!-- page: N --> markers), pages.json, and step0_meta.json.\n3. Use plain ASCII hyphens instead of en-dash or em-dash characters.\n4. After saving, run incremental Step 0 amend and Step 1 rebuild for \"modern-history\" only (POST /api/step0/amend-subject or tools/amend_step0_and_step1.py --subject modern-history), and leave final TOC acceptance for my manual review."
+}

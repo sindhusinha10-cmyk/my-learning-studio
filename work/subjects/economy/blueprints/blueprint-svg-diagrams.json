@@ -1,0 +1,357 @@
+{
+  "schema_version": "blueprint.v1",
+  "blueprint_type": "svg-diagrams",
+  "subject": "economy",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "description": "SVG diagram specifications for economy chapters. Every diagram names a syllabus topic and the textbook pages that carry its content.",
+  "diagram_categories": {
+    "dd-01": {
+      "id": "dd-01",
+      "name": "Circular Flow and National Income Aggregates",
+      "description": "Households, firms, government and the external sector with the GDP/GNP/NNP/NDP identity chain.",
+      "syllabus_topic": "t-1",
+      "syllabus_topic_title": "National Income Accounting",
+      "relationship": "flow",
+      "components": [
+        "Households",
+        "Firms",
+        "Government",
+        "External sector",
+        "GDP",
+        "GNP",
+        "NNP",
+        "NDP"
+      ],
+      "text_evidence": [
+        {
+          "book_id": "252e31f31fb1c3a0511e33a2",
+          "title": "National Income (1)",
+          "sheet_start": 6,
+          "sheet_end": 6
+        },
+        {
+          "book_id": "252e31f31fb1c3a0511e33a2",
+          "title": "National Income (1)",
+          "sheet_start": 4,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 29,
+          "sheet_end": 31
+        }
+      ],
+      "text_equivalent": "Circular Flow and National Income Aggregates: Households, Firms, Government, External sector, GDP, GNP, NNP, NDP",
+      "svg_contract": {
+        "min_stroke_px": 12,
+        "min_font_pt": 9,
+        "viewbox": "0 0 800 480",
+        "print_safe": true,
+        "greyscale_safe": true
+      }
+    },
+    "dd-02": {
+      "id": "dd-02",
+      "name": "Irrigation Sources and Cropping Seasons",
+      "description": "Kharif, rabi and zaid seasons against surface, groundwater and micro-irrigation sources.",
+      "syllabus_topic": "t-9",
+      "syllabus_topic_title": "Cropping Patterns, Irrigation and the Green Revolution",
+      "relationship": "matrix",
+      "components": [
+        "Kharif",
+        "Rabi",
+        "Zaid",
+        "Surface canals",
+        "Groundwater",
+        "Micro-irrigation"
+      ],
+      "text_evidence": [
+        {
+          "book_id": "mp_econ_t22_s2_major_crops",
+          "title": "Agriculture and Irrigation in Madhya Pradesh: Major Food and Cash Crops and Their Regions",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "title": "Agriculture, Irrigation, Procurement and the Tribal Economy of Madhya Pradesh",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "title": "Agriculture, Irrigation, Procurement and the Tribal Economy of Madhya Pradesh",
+          "sheet_start": 2,
+          "sheet_end": 3
+        }
+      ],
+      "text_equivalent": "Irrigation Sources and Cropping Seasons: Kharif, Rabi, Zaid, Surface canals, Groundwater, Micro-irrigation",
+      "svg_contract": {
+        "min_stroke_px": 12,
+        "min_font_pt": 9,
+        "viewbox": "0 0 800 480",
+        "print_safe": true,
+        "greyscale_safe": true
+      }
+    },
+    "dd-03": {
+      "id": "dd-03",
+      "name": "Farm Credit to Price to Market Chain",
+      "description": "Credit (institutional and non-institutional) to MSP procurement to mandi marketing, with NABARD, cooperatives and e-NAM.",
+      "syllabus_topic": "t-10",
+      "syllabus_topic_title": "Farm Credit, Prices and Marketing",
+      "relationship": "chain",
+      "components": [
+        "Rural credit",
+        "NABARD",
+        "Cooperatives",
+        "Commercial banks",
+        "MSP",
+        "Procurement",
+        "Mandi",
+        "e-NAM"
+      ],
+      "text_evidence": [
+        {
+          "book_id": "eebcfe273463858694a062a7",
+          "title": "Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org)",
+          "sheet_start": 220,
+          "sheet_end": 220
+        },
+        {
+          "book_id": "d62dd2b2e8d1c3985c29cd23",
+          "title": "31 RBI",
+          "sheet_start": 3,
+          "sheet_end": 3
+        },
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "title": "VISION IAS MAINS 365 ECONOMY 2020",
+          "sheet_start": 80,
+          "sheet_end": 80
+        }
+      ],
+      "text_equivalent": "Farm Credit to Price to Market Chain: Rural credit, NABARD, Cooperatives, Commercial banks, MSP, Procurement, Mandi, e-NAM",
+      "svg_contract": {
+        "min_stroke_px": 12,
+        "min_font_pt": 9,
+        "viewbox": "0 0 800 480",
+        "print_safe": true,
+        "greyscale_safe": true
+      }
+    },
+    "dd-04": {
+      "id": "dd-04",
+      "name": "Monetary Transmission and Inflation Targeting",
+      "description": "RBI MPC repo decision through banks to credit, investment and CPI, with the 4 percent target band.",
+      "syllabus_topic": "t-15",
+      "syllabus_topic_title": "Money, Inflation and Monetary Policy",
+      "relationship": "mechanism",
+      "components": [
+        "RBI MPC",
+        "Repo rate",
+        "Banks",
+        "Credit",
+        "Investment",
+        "CPI",
+        "Target band 2 to 6 percent"
+      ],
+      "text_evidence": [
+        {
+          "book_id": "7a9300a845ce067717a803ad",
+          "title": "Money",
+          "sheet_start": 18,
+          "sheet_end": 21
+        },
+        {
+          "book_id": "728a823c4580bea688ce0857",
+          "title": "Indian Economy Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 13,
+          "sheet_end": 46
+        },
+        {
+          "book_id": "688db6816f68265dca1adb7a",
+          "title": "INFLATION (1)",
+          "sheet_start": 2,
+          "sheet_end": 5
+        }
+      ],
+      "text_equivalent": "Monetary Transmission and Inflation Targeting: RBI MPC, Repo rate, Banks, Credit, Investment, CPI, Target band 2 to 6 percent",
+      "svg_contract": {
+        "min_stroke_px": 12,
+        "min_font_pt": 9,
+        "viewbox": "0 0 800 480",
+        "print_safe": true,
+        "greyscale_safe": true
+      }
+    },
+    "dd-05": {
+      "id": "dd-05",
+      "name": "Budget Receipts, Expenditure and the Deficit Chain",
+      "description": "Revenue and capital receipts against revenue and capital expenditure, resolving into fiscal, revenue and primary deficits.",
+      "syllabus_topic": "t-18",
+      "syllabus_topic_title": "Government Budget, Deficits and Public Debt",
+      "relationship": "flow",
+      "components": [
+        "Tax receipts",
+        "Non-tax receipts",
+        "Borrowing",
+        "Revenue expenditure",
+        "Capital expenditure",
+        "Fiscal deficit",
+        "Revenue deficit",
+        "Primary deficit"
+      ],
+      "text_evidence": [
+        {
+          "book_id": "f09e55e5b3c8f5d1191259fa",
+          "title": "VISION IAS MAINS 365 ECONOMY 2020",
+          "sheet_start": 30,
+          "sheet_end": 30
+        },
+        {
+          "book_id": "becbfd57a1b2b2533f2c6fb4",
+          "title": "Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk)",
+          "sheet_start": 168,
+          "sheet_end": 169
+        }
+      ],
+      "text_equivalent": "Budget Receipts, Expenditure and the Deficit Chain: Tax receipts, Non-tax receipts, Borrowing, Revenue expenditure, Capital expenditure, Fiscal deficit, Revenue deficit, Primary deficit",
+      "svg_contract": {
+        "min_stroke_px": 12,
+        "min_font_pt": 9,
+        "viewbox": "0 0 800 480",
+        "print_safe": true,
+        "greyscale_safe": true
+      }
+    },
+    "dd-06": {
+      "id": "dd-06",
+      "name": "Balance of Payments Structure",
+      "description": "Current account (trade, services, transfers) and capital and financial account with reserves movement.",
+      "syllabus_topic": "t-20",
+      "syllabus_topic_title": "Balance of Payments, Trade and the Exchange Rate",
+      "relationship": "structure",
+      "components": [
+        "Current account",
+        "Trade balance",
+        "Services",
+        "Remittances",
+        "Capital account",
+        "Financial account",
+        "Reserves"
+      ],
+      "text_evidence": [
+        {
+          "book_id": "def3e57f5883d6b45c5bf680",
+          "title": "External-Sector-Final---Copy_1694077452",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "355945ec093136c87fe75a08",
+          "title": "21 liberalisation and privatisation",
+          "sheet_start": 1,
+          "sheet_end": 1
+        }
+      ],
+      "text_equivalent": "Balance of Payments Structure: Current account, Trade balance, Services, Remittances, Capital account, Financial account, Reserves",
+      "svg_contract": {
+        "min_stroke_px": 12,
+        "min_font_pt": 9,
+        "viewbox": "0 0 800 480",
+        "print_safe": true,
+        "greyscale_safe": true
+      }
+    },
+    "dd-07": {
+      "id": "dd-07",
+      "name": "Madhya Pradesh Land Use and Irrigation Balance",
+      "description": "Net sown area, forest, fallow and non-agricultural use against surface and groundwater irrigation in MP.",
+      "syllabus_topic": "t-22",
+      "syllabus_topic_title": "Agriculture and Irrigation in Madhya Pradesh",
+      "relationship": "matrix",
+      "components": [
+        "Net sown area",
+        "Forest",
+        "Fallow",
+        "Non-agricultural",
+        "Surface irrigation",
+        "Groundwater"
+      ],
+      "text_evidence": [
+        {
+          "book_id": "mp_econ_t22_s1_land_use_cropping",
+          "title": "Agriculture and Irrigation in Madhya Pradesh: Land Use, Rainfed Farming and Cropping Pattern",
+          "sheet_start": 1,
+          "sheet_end": 5
+        },
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "title": "Agriculture, Irrigation, Procurement and the Tribal Economy of Madhya Pradesh",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_04_mp_agriculture_irrigation_tribal_economy",
+          "title": "Agriculture, Irrigation, Procurement and the Tribal Economy of Madhya Pradesh",
+          "sheet_start": 2,
+          "sheet_end": 3
+        }
+      ],
+      "text_equivalent": "Madhya Pradesh Land Use and Irrigation Balance: Net sown area, Forest, Fallow, Non-agricultural, Surface irrigation, Groundwater",
+      "svg_contract": {
+        "min_stroke_px": 12,
+        "min_font_pt": 9,
+        "viewbox": "0 0 800 480",
+        "print_safe": true,
+        "greyscale_safe": true
+      }
+    },
+    "dd-08": {
+      "id": "dd-08",
+      "name": "Madhya Pradesh Mineral Belt and Industrial Regions",
+      "description": "Mineral deposits by region against industrial parks and investment zones in MP.",
+      "syllabus_topic": "t-23",
+      "syllabus_topic_title": "Industry, Minerals and Energy in Madhya Pradesh",
+      "relationship": "map",
+      "components": [
+        "Mineral deposits",
+        "Mining",
+        "Industrial regions",
+        "Industrial parks",
+        "Investment zones",
+        "Power discoms"
+      ],
+      "text_evidence": [
+        {
+          "book_id": "mp_econ_t23_s1_mineral_deposits",
+          "title": "Industry, Minerals and Energy in Madhya Pradesh: Location of Mineral Deposits",
+          "sheet_start": 1,
+          "sheet_end": 4
+        },
+        {
+          "book_id": "mp_econ_t23_s2_mining_environment",
+          "title": "Industry, Minerals and Energy in Madhya Pradesh: Mining, Quarrying and Environmental Limits",
+          "sheet_start": 1,
+          "sheet_end": 1
+        },
+        {
+          "book_id": "eco_res_05_mp_industry_minerals_energy_msme",
+          "title": "Industry, Minerals, MSMEs and Power Sector in Madhya Pradesh",
+          "sheet_start": 2,
+          "sheet_end": 2
+        }
+      ],
+      "text_equivalent": "Madhya Pradesh Mineral Belt and Industrial Regions: Mineral deposits, Mining, Industrial regions, Industrial parks, Investment zones, Power discoms",
+      "svg_contract": {
+        "min_stroke_px": 12,
+        "min_font_pt": 9,
+        "viewbox": "0 0 800 480",
+        "print_safe": true,
+        "greyscale_safe": true
+      }
+    }
+  }
+}

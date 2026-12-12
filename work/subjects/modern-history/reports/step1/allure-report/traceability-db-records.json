@@ -1,0 +1,126 @@
+{
+  "schema_version": "traceability.records.v1",
+  "subject": "modern-history",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "note": "DB-ready payloads for paper new nov/step0/traceability_mixin.py: upsert_user_story, append_ai_trace, upsert_blueprint. No Owner gate is accepted and no Drive path is involved.",
+  "user_stories": [
+    {
+      "story_id": "US-01",
+      "subject_slug": "modern-history",
+      "feature_id": "F-STEP0",
+      "feature_name": "Step 0 Ingest, Index and Quarantine",
+      "step_id": "step0",
+      "title": "Step 0 Quarantine and Incremental Index",
+      "status": "verified",
+      "acceptance_criteria": [
+        "Every MH book has a repo-relative POSIX path and a valid SHA-256",
+        "The encrypted Vision PDF is quarantined without crashing the batch",
+        "No md_ready book has 0 pages",
+        "Step 0 emits implementation, testing and validation reports"
+      ],
+      "planned_vs_delivered": {
+        "planned": "POSIX/SHA verified; encrypted PDF quarantined or decrypted",
+        "delivered": "49 MH books, 0 absolute/backslash paths, 24/24 valid SHA-256, Vision QUARANTINED_ENCRYPTED with transcript retained",
+        "gap": "Catalog-wide 2 non-completed books remain; not an MH-specific failure"
+      }
+    },
+    {
+      "story_id": "US-02",
+      "subject_slug": "modern-history",
+      "feature_id": "F-STEP1",
+      "feature_name": "Step 1 TOC, Skeleton, Coverage and Owner Gate",
+      "step_id": "step1",
+      "title": "Step 1 Manual Owner Gate and Diff Preview",
+      "status": "needs_owner",
+      "acceptance_criteria": [
+        "17/17 TOC guards pass",
+        "Coverage >= 90 percent for exam_psc",
+        "is_accepted_toc stays false until the Owner clicks Accept",
+        "Step 2 and Step 3 are held"
+      ],
+      "planned_vs_delivered": {
+        "planned": ">= 90 percent coverage, 8 GAP items resolved, 17 guards, is_accepted_toc false",
+        "delivered": "96.1 percent (128 units, 123 covered_real, 5 partial, 0 gap), 17/17 guards, is_accepted_toc false PENDING_M4_REVIEW",
+        "gap": "5 units partial; 3 GAP headings UNCONFIRMED because the locator could not be confirmed"
+      }
+    },
+    {
+      "story_id": "US-06",
+      "subject_slug": "modern-history",
+      "feature_id": "F-TRACE",
+      "feature_name": "Traceability and Allure Reporting",
+      "step_id": "step5",
+      "title": "Step 5 SHA-256 Lineage and Global Live SSE Discovery",
+      "status": "verified",
+      "acceptance_criteria": [
+        "Questions Asked log present",
+        "AI Thought/Actual trace present",
+        "Allure cases linked to US-01..US-06",
+        "Planned vs Delivered comparison present"
+      ],
+      "planned_vs_delivered": {
+        "planned": "Four traceability sections in reports/step1/allure-report/ and traceability.md",
+        "delivered": "traceability.md, allure-test-cases.json, index.html and traceability-db-records.json",
+        "gap": "US-03, US-04, US-05 not run because those steps are held"
+      }
+    }
+  ],
+  "ai_traces": [
+    {
+      "id": "trc_mh_step0_index",
+      "subject_slug": "modern-history",
+      "story_id": "US-01",
+      "step_id": "step0",
+      "questions_asked": [
+        "How should the encrypted Vision_2021_Modern_History.pdf be handled?",
+        "Does every MH book have a POSIX path and a valid SHA-256?"
+      ],
+      "ai_thought_before": "The encrypted PDF must not block the batch; quarantine it and keep the unlocked transcript as the usable source. Verify paths and hashes on the MH subset.",
+      "ai_did_summary": "Set Vision to QUARANTINED_ENCRYPTED (md_ready false, null md_path/sha), recalculated counts, verified 0 absolute/backslash paths and 24/24 valid SHA-256 across 49 MH books."
+    },
+    {
+      "id": "trc_mh_step1_rebuild",
+      "subject_slug": "modern-history",
+      "story_id": "US-02",
+      "step_id": "step1",
+      "questions_asked": [
+        "Which root is canonical for Step 1 artifacts?",
+        "Why was C1-06 failing, and how do I fix it without auto-accepting?"
+      ],
+      "ai_thought_before": "The work/ copy is stale; rebuild from the runtime toc.json with the subject-scoped spine so every node has a kind, then re-add the HELD markers so C1-11 still passes.",
+      "ai_did_summary": "Rebuilt skeleton.json to 1606 nodes (SOURCE_DERIVED 1551, GAP_CANDIDATE 34, CANONICAL_TOPIC 21), regenerated coverage at 96.1 percent with gates ok, restored holds, and re-validated 17/17 with C1-06 and C1-11 PASS."
+    },
+    {
+      "id": "trc_mh_gaps",
+      "subject_slug": "modern-history",
+      "story_id": "US-02",
+      "step_id": "step1",
+      "questions_asked": [
+        "Can the 8 GAP items be located in the source volumes?"
+      ],
+      "ai_thought_before": "Locate each item if the evidence supports it; refuse honestly where the page-to-sheet offset drifts.",
+      "ai_did_summary": "Geographical Discoveries COVERED at sheet 131; French Revolution AMBIGUOUS at 144/151; League of Nations, Cold War, World Today UNCONFIRMED; 3 items were front-matter source credits."
+    },
+    {
+      "id": "trc_mh_blueprints",
+      "subject_slug": "modern-history",
+      "story_id": "US-02",
+      "step_id": "step1",
+      "questions_asked": [
+        "What blueprint.v1 shape must the MH pack follow?",
+        "What SVG floors are required?"
+      ],
+      "ai_thought_before": "Mirror the polity blueprint.v1 field contract with modern-history content and keep stroke at 12px and fonts at 9pt.",
+      "ai_did_summary": "Wrote 4 blueprints (SVG 12px/9pt 4 categories, images 17 specs, writing 3 acts/6 templates, current affairs 5 mappings) with 0 en-dash and 0 em-dash."
+    }
+  ],
+  "blueprint": {
+    "subject_slug": "modern-history",
+    "step_id": "step1",
+    "image_blueprint": "work/subjects/modern-history/blueprints/blueprint-images.json",
+    "svg_blueprint": "work/subjects/modern-history/blueprints/blueprint-svg-diagrams.json",
+    "writing_blueprint": "work/subjects/modern-history/blueprints/blueprint-writing-storytelling.json",
+    "ai_thought": "Match the polity blueprint.v1 contract with MH-specific timeline, map, battle and heritage diagrams, keeping the 12px stroke and 9pt font floors.",
+    "ai_delivered": "4 validated blueprint.v1 files; SVG standards stroke_min_pixels 12px and font_min_pt 9pt confirmed by parse; zero en/em dashes."
+  }
+}

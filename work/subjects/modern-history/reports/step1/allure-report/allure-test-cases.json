@@ -1,0 +1,275 @@
+{
+  "schema_version": "allure.tests.v1",
+  "subject": "modern-history",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "epic": "Modern History Book Phase 2",
+  "feature": "Learning Studio Book Pipeline",
+  "test_cases": [
+    {
+      "test_id": "TC-MH-01",
+      "user_story": "US-01",
+      "title": "Step 0 hygiene: encrypted Vision PDF quarantined, index paths POSIX and SHA-256 complete",
+      "severity": "blocker",
+      "status": "PASS",
+      "description": "Every modern-history indexed book is reachable with a repo-relative POSIX path and a valid SHA-256, and the password-locked Vision_2021_Modern_History.pdf is quarantined instead of crashing the batch.",
+      "steps": [
+        {
+          "name": "Count modern-history books in work/state/book_md_index.json",
+          "expected": "Every catalogued book present, none silently dropped",
+          "actual": "49 modern-history books indexed, 24 md_ready"
+        },
+        {
+          "name": "Check md_path form is repo-relative POSIX",
+          "expected": "0 absolute OS paths, 0 backslashes",
+          "actual": "0 absolute or backslash paths; sample: paper new nov/book_md/358f9779be2cd3358aa64b4f.md"
+        },
+        {
+          "name": "Check SHA-256 on every md_ready book",
+          "expected": "64-hex digest present on each",
+          "actual": "24 of 24 md_ready carry a valid SHA-256, 0 invalid"
+        },
+        {
+          "name": "Check no md_ready book has 0 pages",
+          "expected": "0 zero-page ready books",
+          "actual": "0 zero-page ready books"
+        },
+        {
+          "name": "Encrypted PDF handling",
+          "expected": "Quarantined in 0E (never crashes the batch)",
+          "actual": "d4d12604517e87b077bf3ebe Vision_2021_Modern_History status QUARANTINED_ENCRYPTED, md_ready false; the unlocked transcript 44b05656ca68852fa67d9cc5 remains in use"
+        }
+      ],
+      "evidence": [
+        "work/state/book_md_index.json",
+        "work/subjects/modern-history/diagnosis-step0.md",
+        "work/subjects/modern-history/reports/step0/implementation.json",
+        "work/subjects/modern-history/reports/step0/testing.json",
+        "work/subjects/modern-history/reports/step0/validation.json"
+      ],
+      "note": "The index shows total_books 449, linked_md_count 151, non_completed_count 2 overall. Nothing was deleted: the encrypted original is quarantined, not removed."
+    },
+    {
+      "test_id": "TC-MH-02",
+      "user_story": "US-02",
+      "title": "Step 1 TOC guards 17/17 pass, is_accepted_toc stays false",
+      "severity": "critical",
+      "status": "PASS",
+      "description": "The Step 1 validation returns ok true with all 17 top-level checks passing, and the Owner gate is still pending with no auto-sign.",
+      "steps": [
+        {
+          "name": "Run svc.validate() against runtime/step1/modern-history",
+          "expected": "ok true, 17 checks",
+          "actual": "ok true, 17 checks, all ok"
+        },
+        {
+          "name": "TOC and skeleton node completeness",
+          "expected": "Every node has id and title (and level)",
+          "actual": "1632 TOC nodes complete; 1606 skeleton nodes complete"
+        },
+        {
+          "name": "Owner accept state",
+          "expected": "is_accepted_toc false until Owner clicks",
+          "actual": "skeleton is_accepted_toc false, acceptance_status PENDING_M4_REVIEW, holds HELD_STEP2 and HELD_STEP3"
+        },
+        {
+          "name": "Forbidden dash scan",
+          "expected": "0 U+2013 and 0 U+2014",
+          "actual": "No forbidden dashes in skeleton"
+        }
+      ],
+      "evidence": [
+        "work/subjects/modern-history/reports/step1/validation.json",
+        "work/subjects/modern-history/step1/skeleton.json"
+      ]
+    },
+    {
+      "test_id": "TC-MH-03",
+      "user_story": "US-02",
+      "title": "Step 1 C1 checklist: 11 PASS, C1-08 NOT_RUN, C1-09 PENDING",
+      "severity": "critical",
+      "status": "PARTIAL",
+      "description": "Fifteen C1 questions are evaluated: eleven pass, one has nothing to disclose, and one is an explicit Owner/architect step that cannot be run by this subagent.",
+      "steps": [
+        {
+          "name": "C1-06 source-derived vs gap candidates",
+          "expected": "Explicit kind on every node",
+          "actual": "PASS: explicit non-empty kind on 1606/1606 nodes (SOURCE_DERIVED 1551, GAP_CANDIDATE 34, CANONICAL_TOPIC 21)"
+        },
+        {
+          "name": "C1-08 unread regions disclosed",
+          "expected": "Disclosed or not applicable",
+          "actual": "NOT_RUN: no non-completed regions to disclose"
+        },
+        {
+          "name": "C1-09 chapter agrees with candidate skeleton",
+          "expected": "Owner/architect decision",
+          "actual": "PENDING: candidate skeleton diff/proposal to Chief1 is an explicit Owner/architect step"
+        },
+        {
+          "name": "C1-11 Step 2 and Step 3 held",
+          "expected": "HELD markers present",
+          "actual": "PASS: HELD_STEP2 and HELD_STEP3 markers present, step3_status HELD_STEP3"
+        }
+      ],
+      "evidence": [
+        "work/subjects/modern-history/reports/step1/validation.json"
+      ],
+      "blockers": [
+        "C1-09 requires the Owner or architect to approve the candidate skeleton; it is not a subagent action."
+      ]
+    },
+    {
+      "test_id": "TC-MH-04",
+      "user_story": "US-02",
+      "title": "Syllabus coverage >= 90 percent of the authored teaching tree",
+      "severity": "critical",
+      "status": "PASS",
+      "description": "The story coverage run maps the 128 authored syllabus units to the rebuilt skeleton and passes all six gates at 96.1 percent.",
+      "steps": [
+        {
+          "name": "Run story_coverage.run('runtime/step1/modern-history', 'modern-history')",
+          "expected": "Gates ok at >= 90.0 percent",
+          "actual": "gates ok true, topic_coverage_pct 96.1"
+        },
+        {
+          "name": "Unit totals",
+          "expected": "128 units accounted for",
+          "actual": "128 units: 123 covered_real, 5 partial, 0 gap; 23 segments, 2 fiction segments refused"
+        },
+        {
+          "name": "Text evidence",
+          "expected": "Every unit checked against text where available",
+          "actual": "128 text_checked, 0 text_unavailable, 28 word_complete, 0 word_absent"
+        },
+        {
+          "name": "Caveat disclosure",
+          "expected": "Caveats stated, not hidden",
+          "actual": "The 128-unit tree is DRAFT_AUTHORED_PENDING_OWNER_CONFIRMATION, and several Madhya Pradesh units match independent research notes (mh_res_*) rather than extracted publisher books; both are disclosed in coverage.json and GAPS.md"
+        }
+      ],
+      "evidence": [
+        "work/subjects/modern-history/reports/step1/coverage.json",
+        "work/subjects/modern-history/reports/step1/story.json",
+        "work/subjects/modern-history/reports/step1/gap_notification.json",
+        "work/subjects/modern-history/step1/GAPS.md"
+      ]
+    },
+    {
+      "test_id": "TC-MH-05",
+      "user_story": "US-02",
+      "title": "GAPS.md eight explicit items resolved or honestly refused",
+      "severity": "normal",
+      "status": "PASS",
+      "description": "Each of the eight named GAP items is dispositioned with evidence: covered, ambiguous, unconfirmed, or a front-matter source credit rather than a chapter.",
+      "steps": [
+        {
+          "name": "Geographical Discoveries",
+          "expected": "Located or refused with reason",
+          "actual": "COVERED at PDF sheet 131"
+        },
+        {
+          "name": "French Revolution",
+          "expected": "Located or refused with reason",
+          "actual": "AMBIGUOUS: heading seen on sheets 144 and 151"
+        },
+        {
+          "name": "League of Nations, Cold War, World Today",
+          "expected": "Located or refused with reason",
+          "actual": "UNCONFIRMED: computed sheets 87/121/132 but headings seen at 167/191/195; the page-to-sheet offset in that volume drifts, so section_path refuses rather than force a match"
+        },
+        {
+          "name": "Class 8 NCERT, Spectrum, Themes in Indian History Part 3",
+          "expected": "Located or refused with reason",
+          "actual": "These came from syllabus PDF source credits in front matter, not chapters; they are not TOC headings"
+        }
+      ],
+      "evidence": [
+        "work/subjects/modern-history/step1/GAPS.md"
+      ]
+    },
+    {
+      "test_id": "TC-MH-06",
+      "user_story": "US-02",
+      "title": "Blueprint pack authored with SVG 12px stroke and 9pt font floors",
+      "severity": "normal",
+      "status": "PASS",
+      "description": "Four modern-history blueprints exist in the blueprint.v1 shape: SVG diagrams, image assets, writing/storytelling, and current affairs.",
+      "steps": [
+        {
+          "name": "SVG styling standards",
+          "expected": "stroke_min_pixels 12px, font_min_pt 9pt",
+          "actual": "stroke_min_pixels 12px, font_min_pt 9pt, 4 diagram categories (timeline, thematic map, battle diagram, cultural heritage)"
+        },
+        {
+          "name": "Image assets",
+          "expected": "Figures, maps, monument photos, infographics",
+          "actual": "4 categories, 17 specifications (6 photographs, 4 maps, 4 infographics, 3 tables/charts)"
+        },
+        {
+          "name": "Writing/storytelling",
+          "expected": "Narrative arc, hooks, transitions",
+          "actual": "3-act causal arc, 6 chapter templates, hooks and pedagogical elements"
+        },
+        {
+          "name": "Current affairs binding",
+          "expected": "Existing and current-affairs data bound to skeleton topics",
+          "actual": "3 ensembles, 4 sources, 5 topic mappings bound to real canonical topic ids"
+        },
+        {
+          "name": "Dash compliance",
+          "expected": "0 U+2013 and 0 U+2014",
+          "actual": "0 en-dash and 0 em-dash characters across all four files"
+        }
+      ],
+      "evidence": [
+        "work/subjects/modern-history/blueprints/blueprint-svg-diagrams.json",
+        "work/subjects/modern-history/blueprints/blueprint-images.json",
+        "work/subjects/modern-history/blueprints/blueprint-writing-storytelling.json",
+        "work/subjects/modern-history/blueprints/blueprint-current-affairs.json"
+      ]
+    },
+    {
+      "test_id": "TC-MH-07",
+      "user_story": "US-06",
+      "title": "Traceability bundle emitted with Questions Asked, AI Thought/Actual and Planned vs Delivered",
+      "severity": "blocker",
+      "status": "PASS",
+      "description": "The traceability document and the DB-ready records capture what was asked, what the AI planned, what it actually did, and how delivery compares to the plan.",
+      "steps": [
+        {
+          "name": "Questions Asked log",
+          "expected": "Every question from the parent brief recorded",
+          "actual": "Recorded in traceability.md section 1"
+        },
+        {
+          "name": "AI Thought/Actual trace",
+          "expected": "Planned reasoning vs delivered outcome per task",
+          "actual": "Recorded per task in traceability.md section 2 and in traceability-db-records.json"
+        },
+        {
+          "name": "Allure test cases linked to US-01..US-06",
+          "expected": "Each case carries a user_story field",
+          "actual": "7 cases linked: US-01 (1), US-02 (5), US-06 (1); US-03, US-04, US-05 are out of Phase 2 scope and recorded as not run"
+        },
+        {
+          "name": "Planned vs Delivered",
+          "expected": "Four-deliverable comparison",
+          "actual": "Recorded in traceability.md section 4 and in Summary below"
+        }
+      ],
+      "evidence": [
+        "work/subjects/modern-history/reports/step1/traceability.md",
+        "work/subjects/modern-history/reports/step1/allure-report/allure-test-cases.json",
+        "work/subjects/modern-history/reports/step1/allure-report/index.html",
+        "work/subjects/modern-history/reports/step1/allure-report/traceability-db-records.json"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 6,
+    "partial": 1,
+    "failed": 0,
+    "blocked": 0
+  }
+}
