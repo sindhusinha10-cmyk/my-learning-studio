@@ -643,10 +643,16 @@ try {
       .catch(() => false);
     check('report bar: Open Full Reports opens the Reports Hub', hubShown);
 
+    // Back to the book workspace for the Step 1 panels.
+    await page.goto(`${base}#/books/economy/1`, { waitUntil: 'networkidle' });
+    await page.getByText('Step 1 Evidence').first().waitFor({ timeout: 10000 });
+
     // 3. Coverage Analysis panel is fed by the live evidence payload.
     check('step 1: evidence panel renders', (await page.getByText('Step 1 Evidence').count()) > 0);
     check('step 1: coverage KPI shows 88%', (await page.getByText('88%').count()) > 0);
-    await page.getByRole('button', { name: /Covered/ }).first().click();
+    const filterGroup = page.getByRole('group', { name: 'Filter units' });
+    check('step 1: unit table lists both units', (await page.getByText('Monetary Policy').count()) > 0);
+    await filterGroup.getByRole('button', { name: /^Covered/ }).click();
     check(
       'step 1: covered filter narrows the unit table',
       (await page.getByText('Monetary Policy').count()) === 0

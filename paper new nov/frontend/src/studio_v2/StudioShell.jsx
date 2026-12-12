@@ -780,8 +780,8 @@ export default function StudioShell({
         {routeLevel === 2 && (
           <>
             <SubstepPipelineTrack
-              substeps={substeps}
-              activeStepFilter={activeStop === '2.5' ? null : activeStop}
+              apiBase={apiBase}
+              activeStepFilter={activeStop}
               selectedSubstepId={selectedSubstep?.id || null}
               onSelectSubstep={(item) => setSelectedSubstep(item)}
               reducedMotion={reducedMotion}

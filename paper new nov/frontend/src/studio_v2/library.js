@@ -320,7 +320,14 @@ const REPORT_STATUS = { PASSED: 'pass', FAILED: 'fail', MISSING: 'pending' };
 // Build the Step Report Bar from the real gate ledger instead of static text.
 export function deriveReportFromGates(gateData) {
   if (!gateData || !Array.isArray(gateData.steps)) return null;
-  const current = gateData.steps.find((s) => s.status !== 'PASSED') || null;
+  // A step whose reports are all stale is not finished, even when its status
+  // says PASSED, so it stays the current step until fresh reports land.
+  const current =
+    gateData.steps.find(
+      (s) =>
+        s.status !== 'PASSED' ||
+        Object.values(s.reports || {}).some((r) => r && (r.stale || r.tampered))
+    ) || null;
   const step = current || gateData.steps[gateData.steps.length - 1];
   if (!step) return null;
   const reports = step.reports || {};

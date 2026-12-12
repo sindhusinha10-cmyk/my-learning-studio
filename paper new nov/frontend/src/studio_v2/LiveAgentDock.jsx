@@ -37,6 +37,7 @@ export default function LiveAgentDock({
   defaultCollapsed = false,
 }) {
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
+  const [manuallyToggled, setManuallyToggled] = useState(false);
   const [mode, setMode] = useState('book'); // "book" | "webapp"
   const [connectionState, setConnectionState] = useState('connecting');
   const [eventsByMode, setEventsByMode] = useState({ book: [], webapp: [] });
@@ -154,6 +155,7 @@ export default function LiveAgentDock({
   useEffect(() => {
     function handleKeyDown(e) {
       if (e.key === 'Escape' && !collapsed) {
+        setManuallyToggled(true);
         setCollapsed(true);
       }
     }
@@ -162,6 +164,15 @@ export default function LiveAgentDock({
   }, [collapsed]);
 
   const activeEvents = eventsByMode[mode] || [];
+
+  // Collapsed by default when idle: the dock opens itself only when a real
+  // event arrives, and never fights a collapse the user made by hand.
+  useEffect(() => {
+    if (manuallyToggled) return;
+    const busy = activeEvents.length > 0 || ownerGatePending || connectionState === 'live';
+    setCollapsed(!busy);
+  }, [activeEvents.length, ownerGatePending, connectionState, manuallyToggled]);
+
   const badgeClass = AGENT_COLORS[currentAgent] || AGENT_COLORS.Worker;
 
   const connectionDotClass = {
@@ -182,14 +193,15 @@ export default function LiveAgentDock({
       ? 'Stop failed'
       : 'Pause / Stop';
 
+  // Docked bottom bar, not a floating card: it sits in normal flow at the end
+  // of the workspace (md and up, beside the content column), so it can never
+  // overlap the TOC or chapter text. Collapsed it is one slim header row.
   return (
     <aside
       aria-label="Live Agent SSE Dock"
-      className={`fixed bottom-4 right-4 z-40 w-[23rem] max-w-[94vw] rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 text-[var(--text)] shadow-xl backdrop-blur supports-[backdrop-filter]:bg-[var(--surface)]/80 panel-animate ${
-        collapsed ? 'w-auto' : ''
-      }`}
+      className={`live-dock w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-sm ${collapsed ? '' : 'panel-animate'}`}
       style={{
-        transition: 'width 250ms cubic-bezier(0.16, 1, 0.3, 1), transform 250ms cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: 'max-height 250ms cubic-bezier(0.16, 1, 0.3, 1)',
       }}
     >
       <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
@@ -211,8 +223,12 @@ export default function LiveAgentDock({
           )}
           <button
             type="button"
-            onClick={() => setCollapsed((v) => !v)}
+            onClick={() => {
+              setManuallyToggled(true);
+              setCollapsed((v) => !v);
+            }}
             className="btn text-[11px]"
+            aria-expanded={!collapsed}
             aria-label={collapsed ? 'Expand dock' : 'Collapse dock'}
           >
             {collapsed ? 'Expand' : 'Hide'}
