@@ -1,6 +1,6 @@
 {
   "route": "/api/v2/text/inline-edit",
-  "status": null,
+  "status": 404,
   "human_lock_423_enforced": false,
   "route_missing": true
 }
