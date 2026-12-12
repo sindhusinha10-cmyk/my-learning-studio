@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useLiveJson } from './library.js';
+import { useLiveJson, postJson } from './library.js';
 import { EmptyState, ErrorBanner, LoadingRow } from './LiveState.jsx';
 
 // Reports & Allure Hub: two views over the same live data.
@@ -342,6 +342,8 @@ export default function ReportsHub({ apiBase = '', books = [], initialSlug = nul
   const [view, setView] = useState('feature'); // 'feature' | 'pipeline'
   const [slug, setSlug] = useState(initialSlug || (books[0] && books[0].slug) || '');
   const [openFeature, setOpenFeature] = useState(null);
+  const [importing, setImporting] = useState(false);
+  const [importNote, setImportNote] = useState('');
 
   const traceability = useLiveJson(
     apiBase,
@@ -376,6 +378,22 @@ export default function ReportsHub({ apiBase = '', books = [], initialSlug = nul
 
   const storyCount = features.reduce((n, f) => n + asList(f.stories).length, 0);
 
+  // Import the latest Allure result files from the backend's default results
+  // directory, then reload the live runs. Errors are shown verbatim.
+  async function importAllure() {
+    setImporting(true);
+    setImportNote('');
+    try {
+      const result = await postJson(apiBase, '/api/v2/allure/import', { subject_slug: initialSlug || '' });
+      setImportNote(`${result.files || 0} result file(s) imported (${result.passed || 0} passed, ${result.failed || 0} failed).`);
+      await allure.reload();
+    } catch (err) {
+      setImportNote(`Import failed: ${(err && err.message) || 'Request failed'}`);
+    } finally {
+      setImporting(false);
+    }
+  }
+
   // Steps come from the Allure runs; with a book picked and no runs yet,
   // fall back to the fixed pipeline so its blueprints stay reachable.
   const stepKeys = useMemo(() => {
@@ -392,8 +410,19 @@ export default function ReportsHub({ apiBase = '', books = [], initialSlug = nul
           <p className="text-xs text-[var(--muted-foreground)]">
             {features.length} feature(s), {storyCount} user story(ies), {runs.length} Allure run(s)
           </p>
+          {importNote && (
+            <p className="text-[11px] text-[var(--muted-foreground)]" role="status">{importNote}</p>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={importAllure}
+            disabled={importing}
+            className="btn focus-ring text-[11px]"
+          >
+            {importing ? 'Importing...' : 'Refresh / Import Latest Allure'}
+          </button>
           <select
             className="field w-auto text-xs"
             value={slug}

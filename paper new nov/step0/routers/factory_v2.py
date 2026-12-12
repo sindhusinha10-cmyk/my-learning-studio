@@ -472,6 +472,19 @@ def build_fastapi_v2_router(repo_root: Path, store: Optional[FactoryDBStore] = N
         )
         return {'ok': True, **res}
 
+    @router.post('/work-inbox/{item_id}/start')
+    async def start_work_inbox_item(item_id: str, payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
+        try:
+            res = store.start_work_item(item_id, str(payload.get('agent_name') or ''))
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        if not res.get('started'):
+            raise HTTPException(status_code=409, detail=res)
+        store.broadcast_event('work_inbox', subject_slug=(res.get('item') or {}).get('subject_slug', ''), detail=f"STARTED {item_id}", agent_name=str(payload.get('agent_name') or ''))
+        return {'ok': True, **res}
+
     @router.post('/work-inbox/{item_id}/complete')
     async def complete_work_inbox_item(item_id: str, payload: Dict[str, Any] = Body(default={})) -> Dict[str, Any]:
         try:

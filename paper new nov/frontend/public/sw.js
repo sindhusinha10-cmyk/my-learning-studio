@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ls-shell-v1';
+const CACHE_NAME = 'ls-shell-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -7,15 +7,6 @@ const STATIC_ASSETS = [
   '/icons/icon-192.png',
   '/icons/icon-512.png',
 ];
-
-const NETWORK_FIRST_PATHS = [
-  '/api/v2/subjects',
-  '/api/v2/notifications',
-  '/api/v2/allure/runs',
-];
-
-// Matches /api/v2/subjects/*/reports/traceability
-const TRACEABILITY_PATTERN = /^\/api\/v2\/subjects\/[^/]+\/reports\/traceability$/;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -33,20 +24,12 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-function isNetworkFirstRequest(url) {
-  const pathname = new URL(url).pathname;
-
-  // Check exact matches
-  if (NETWORK_FIRST_PATHS.includes(pathname)) return true;
-
-  // Check traceability pattern
-  if (TRACEABILITY_PATTERN.test(pathname)) return true;
-
-  return false;
-}
-
 function isMutatingMethod(method) {
   return ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method.toUpperCase());
+}
+
+function isApiRequest(pathname) {
+  return pathname.startsWith('/api/') || pathname === '/api/v2/events/stream';
 }
 
 self.addEventListener('fetch', (event) => {
@@ -59,20 +42,9 @@ self.addEventListener('fetch', (event) => {
   // Never cache mutating methods
   if (isMutatingMethod(request.method)) return;
 
-  // Network-first for API endpoints
-  if (isNetworkFirstRequest(request.url)) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Cache successful responses
-          if (response.ok) {
-            const responseClone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
-          }
-          return response;
-        })
-        .catch(() => caches.match(request))
-    );
+  // Network-only for all /api/* and SSE stream
+  if (isApiRequest(url.pathname)) {
+    event.respondWith(fetch(request));
     return;
   }
 

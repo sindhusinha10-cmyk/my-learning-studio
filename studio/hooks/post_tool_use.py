@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-DEFAULT_API_BASE = os.environ.get('STUDIO_API_URL', 'http://127.0.0.1:8000')
+DEFAULT_API_BASE = os.environ.get('STUDIO_API_URL', 'http://127.0.0.1:8089')
 EVENTS_PATH = '/api/v2/jobs/events'
 
 
@@ -141,11 +141,40 @@ def _presence_defaults() -> Dict[str, str]:
     }
 
 
-def _post_json(url: str, body: Dict[str, Any], timeout: float = 1.5) -> Dict[str, Any]:
+def _api_token(repo_root: Path) -> str:
+    """Resolve the local server CSRF token (X-Step0-Token) for hook POSTs.
+
+    Precedence: STUDIO_API_TOKEN env, then STUDIO_API_TOKEN_FILE, then the
+    token the server persists at runtime/step0/api_token. Returns '' when no
+    token is available (the server refuses token-less POSTs on its own).
+    """
+    token = os.environ.get('STUDIO_API_TOKEN', '').strip()
+    if token:
+        return token
+    candidates = []
+    override = os.environ.get('STUDIO_API_TOKEN_FILE', '').strip()
+    if override:
+        candidates.append(Path(override))
+    candidates.append(repo_root / 'paper new nov' / 'runtime' / 'step0' / 'api_token')
+    for path in candidates:
+        try:
+            text = path.read_text(encoding='utf-8').strip()
+        except OSError:
+            continue
+        if text:
+            return text
+    return ''
+
+
+def _post_json(url: str, body: Dict[str, Any], timeout: float = 1.5, repo_root: Optional[Path] = None) -> Dict[str, Any]:
+    headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
+    token = _api_token(repo_root or Path(__file__).resolve().parents[2])
+    if token:
+        headers['X-Step0-Token'] = token
     req = urllib.request.Request(
         url,
         data=json.dumps(body).encode('utf-8'),
-        headers={'Content-Type': 'application/json', 'Accept': 'application/json'},
+        headers=headers,
         method='POST',
     )
     try:
@@ -155,9 +184,13 @@ def _post_json(url: str, body: Dict[str, Any], timeout: float = 1.5) -> Dict[str
         return {'delivered': False, 'error': str(exc)}
 
 
-def _get_json(url: str, timeout: float = 1.5) -> Dict[str, Any]:
+def _get_json(url: str, timeout: float = 1.5, repo_root: Optional[Path] = None) -> Dict[str, Any]:
+    headers = {'Accept': 'application/json'}
+    token = _api_token(repo_root or Path(__file__).resolve().parents[2])
+    if token:
+        headers['X-Step0-Token'] = token
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'Accept': 'application/json'}), timeout=timeout) as resp:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as resp:
             return {'delivered': True, 'status_code': resp.status, 'body': json.loads(resp.read().decode('utf-8') or '{}')}
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         return {'delivered': False, 'error': str(exc)}
@@ -196,7 +229,7 @@ def send_presence_heartbeat(
         'status': status,
     }
     if not skip_http and api_base:
-        res = _post_json(api_base.rstrip('/') + '/api/v2/presence/heartbeat', body)
+        res = _post_json(api_base.rstrip('/') + '/api/v2/presence/heartbeat', body, repo_root=repo_root)
         if res.get('delivered'):
             return {'ok': True, 'transport': 'http', 'presence': body}
     store = _local_store(repo_root or Path(__file__).resolve().parents[2])
@@ -228,7 +261,7 @@ def fetch_open_work_items(
     if subject:
         query += '&subject=' + urllib.parse.quote(subject)
     if not skip_http and api_base:
-        res = _get_json(api_base.rstrip('/') + query)
+        res = _get_json(api_base.rstrip('/') + query, repo_root=repo_root)
         if res.get('delivered'):
             return list((res.get('body') or {}).get('items') or [])
     store = _local_store(repo_root or Path(__file__).resolve().parents[2])

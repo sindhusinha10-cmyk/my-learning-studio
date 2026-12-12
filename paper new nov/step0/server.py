@@ -2801,7 +2801,7 @@ def _v2_native_handle(method, path, query, body):
             )
             return 200, {'ok': True, 'item': item, 'event': ev}
 
-        if method == 'POST' and len(tail) == 3 and tail[0] == 'work-inbox' and tail[2] in ('claim', 'complete', 'verify'):
+        if method == 'POST' and len(tail) == 3 and tail[0] == 'work-inbox' and tail[2] in ('claim', 'start', 'complete', 'verify'):
             action = tail[2]
             if action == 'claim':
                 result = store.claim_work_item(
@@ -2810,6 +2810,9 @@ def _v2_native_handle(method, path, query, body):
                     ttl_seconds=int(payload.get('ttl_seconds') or 900),
                 )
                 ok_key = 'claimed'
+            elif action == 'start':
+                result = store.start_work_item(tail[1], str(payload.get('agent_name') or ''))
+                ok_key = 'started'
             elif action == 'complete':
                 result = store.complete_work_item(
                     tail[1],
@@ -2826,7 +2829,7 @@ def _v2_native_handle(method, path, query, body):
                     note=str(payload.get('note') or ''),
                 )
                 ok_key = 'verified'
-            if action in ('claim', 'complete') and not result.get(ok_key):
+            if action in ('claim', 'start', 'complete') and not result.get(ok_key):
                 return 409, {'ok': False, 'error': 'Work item is not claimable/completable in its current state', 'item': result, 'code': 'WORK_ITEM_CONFLICT'}
             store.broadcast_event(
                 'work_inbox',
@@ -2920,6 +2923,14 @@ def _v2_handle(method, path, query, body, root=None):
 
 def build_handler(store):
     csrf = secrets.token_hex(24)
+    # Persist the CSRF token so local hooks (studio/hooks/*.py) can present it
+    # as X-Step0-Token when posting events/presence back to this server.
+    try:
+        token_path = Path(store.storage) / 'api_token'
+        token_path.write_text(csrf, encoding='utf-8')
+        os.chmod(token_path, 0o600)
+    except OSError:
+        pass
     password = os.environ.get('STEP0_PASSWORD')
     _start_lock_reaper()
 
@@ -6769,6 +6780,7 @@ if __name__ == '__main__':
     except OSError:
         # Do not leave a lock behind when the port is unavailable.
         lock_path.unlink(missing_ok=True)
+        (Path(args.storage) / 'api_token').unlink(missing_ok=True)
         raise
     _start_lock_reaper()
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
@@ -6783,3 +6795,4 @@ if __name__ == '__main__':
             stop_worker(process)
         server.server_close()
         lock_path.unlink(missing_ok=True)
+        (Path(args.storage) / 'api_token').unlink(missing_ok=True)
