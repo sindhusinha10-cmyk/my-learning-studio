@@ -166,8 +166,13 @@ def v6_doc_consistency():
         "PASS" if not problems else "FAIL", "; ".join(problems[:3]) if problems else f"{len(shas)} shas checked, {len(tracked)} evidence files tracked")
 
 
+# The polity portal was decommissioned and archived. These checks read the archived
+# copy as content only (dash scan, marker presence, py_compile syntax gate). py_compile
+# does not execute the module, so the archived portal is never run.
+ARCHIVED_PORTAL_APP = "_legacy_archive/polity-portal/app.py"
+
 TR08_CODE_FILES = [
-    "subjects/polity/app.py",
+    ARCHIVED_PORTAL_APP,
     "subjects/polity/hierarchical_catalog.py",
     "webapp/src/lib/polityData.ts",
     "webapp/src/app/page.tsx",
@@ -189,14 +194,14 @@ def v2b_zero_dash_code():
 def v7_fix_state():
     """TR-08 fixes must still hold at HEAD. A regression here is an Arena-owned FAIL."""
     probs = []
-    app = open(os.path.join(ROOT, "subjects/polity/app.py"), encoding="utf-8").read()
+    app = open(os.path.join(ROOT, ARCHIVED_PORTAL_APP), encoding="utf-8").read()
     # py_compile below is the authoritative F-09 gate. This marker check only confirms the
     # intended repair style is still in place; a bare substring test for {p['name']} would be
     # wrong because lines 3602, 3622 and 3625 use that pattern legally inside triple-quoted
     # f-strings, which Python 3.11 accepts.
     if "{p_name}" not in app:
         probs.append("F-09 repair marker gone: hoisted p_name interpolation missing")
-    for f in ("subjects/polity/app.py", "subjects/polity/hierarchical_catalog.py"):
+    for f in (ARCHIVED_PORTAL_APP, "subjects/polity/hierarchical_catalog.py"):
         r = run([sys.executable, "-m", "py_compile", f])
         if r.returncode != 0:
             probs.append(f"compile failed: {f}")
@@ -218,7 +223,7 @@ def v7_fix_state():
 
 def v7b_scope_discipline():
     """Check the still-unreleased CORS anchor; F-03 and F-04 were released in cycle 7."""
-    app = open(os.path.join(ROOT, "subjects/polity/app.py"), encoding="utf-8").read()
+    app = open(os.path.join(ROOT, ARCHIVED_PORTAL_APP), encoding="utf-8").read()
     ok = 'allow_origins=["*"]' in app
     add("V7b scope discipline: unreleased F-02 CORS unchanged", "PASS" if ok else "FAIL",
         "F-02 anchor intact; owner released F-03/F-04 in cycle 7" if ok else "F-02 anchor changed; reconcile scope")
