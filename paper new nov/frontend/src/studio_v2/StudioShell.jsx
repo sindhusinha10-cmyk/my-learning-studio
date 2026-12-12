@@ -784,10 +784,15 @@ export default function StudioShell({
               activeStepFilter={activeStop === '2.5' ? null : activeStop}
               selectedSubstepId={selectedSubstep?.id || null}
               onSelectSubstep={(item) => setSelectedSubstep(item)}
+              reducedMotion={reducedMotion}
+              subject={activeBookSlug || ''}
             />
 
             <StepReportBar
               report={report}
+              reducedMotion={reducedMotion}
+              subject={activeBookSlug || ''}
+              step={activeStop === '1' ? 'step1' : `step${activeStop === '0' ? '0' : activeStop}`}
               onOwnerGateClick={() => {
                 if (isMobile) {
                   // Mobile: confirm what is being accepted before the gate path opens.

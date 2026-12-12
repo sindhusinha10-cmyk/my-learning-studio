@@ -145,8 +145,12 @@ function buildReport(item, state, subject) {
   if (gate === 'fail') left.push('Gate failed - see the report for the failing checks');
   if (state === 'LIVE') left.push('Substep is running');
   const stepParam = item.step === '1' ? 'step1' : `step${item.step || '1'}`;
+  // The app has no #/reports route: the reports hub is an in-shell view, so a
+  // bare hash would silently re-route to the legacy step0 view. Keep the scope
+  // on the hash and let the shell open its reports view when onOpenReports is
+  // provided; traceHref stays for hosts that do have a reports route.
   const traceHref = subject
-    ? `#/reports?subject=${encodeURIComponent(subject)}&${stepParam}`
+    ? `#/books/${encodeURIComponent(subject)}/1?report=${stepParam}`
     : '';
   return {
     title: item.label,

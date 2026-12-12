@@ -112,7 +112,7 @@ export default function Step1EvidencePanel({ subject, apiBase = '' }) {
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6" role="list" aria-label="Coverage summary">
+      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6" role="group" aria-label="Coverage summary">
         <Kpi label="Coverage" value={fmtPct(coverage.coverage_pct)} />
         <Kpi label="Covered" value={fmtCount(coverage.covered_real)} />
         <Kpi label="Partial" value={fmtCount(coverage.partial)} />
