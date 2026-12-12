@@ -35,8 +35,14 @@ function serveDist() {
       res.end('{"ok":false}');
       return;
     }
-    let file = path.join(DIST, urlPath === '/' ? 'index.html' : urlPath);
-    if (!file.startsWith(DIST) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    // Resolve against DIST and require the result to stay inside it, using the
+    // platform separator so a Windows backslash path cannot slip past the check.
+    let file = path.resolve(DIST, '.' + (urlPath === '/' ? '/index.html' : urlPath));
+    if (
+      (file !== DIST && !file.startsWith(DIST + path.sep)) ||
+      !fs.existsSync(file) ||
+      fs.statSync(file).isDirectory()
+    ) {
       file = path.join(DIST, 'index.html');
     }
     res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
@@ -296,6 +302,119 @@ const STEP3_STATE = {
 const STEP3_CHAPTER = {
   name: 'chapter-01.html',
   html: '<h1>Chapter One</h1><p>Reader body text.</p>',
+};
+
+// GET /api/v2/subjects/:slug/substeps (wave1c ledger). One stop per step with a
+// mixed status set so every badge tone is exercised.
+const SUBSTEPS_LEDGER = {
+  ok: true,
+  subject: 'economy',
+  generated_at: '2026-12-12T00:00:00Z',
+  counts: { total: 4, PASS: 1, PARTIAL: 1, STALE: 0, FAIL: 1, LIVE: 1, WAITING_OWNER: 0, IDLE: 0 },
+  stops: [
+    {
+      stop: '1',
+      label: 'Step 1 TOC',
+      substeps: [
+        {
+          id: '1A',
+          stop: '1',
+          label: 'Source intake',
+          status: 'PASS',
+          is_stale: false,
+          bullets: { found: '2 books', passed: 'intake clean', failed: 'none', next: 'build TOC' },
+          report_path: '',
+          allure_url: '',
+        },
+        {
+          id: '1B',
+          stop: '1',
+          label: 'TOC skeleton',
+          status: 'PARTIAL',
+          is_stale: false,
+          bullets: { found: '2 nodes', passed: '1 check', failed: '1 check', next: 'fix coverage' },
+          report_path: '',
+          allure_url: '',
+        },
+        {
+          id: '1C',
+          stop: '1',
+          label: 'TOC critic',
+          status: 'FAIL',
+          is_stale: false,
+          bullets: { found: '1 gap', passed: '0', failed: 'coverage below target', next: 'rerun' },
+          report_path: '',
+          allure_url: '',
+        },
+        {
+          id: '1D',
+          stop: '1',
+          label: 'TOC validate',
+          status: 'LIVE',
+          is_stale: false,
+          bullets: { found: 'running', passed: '0', failed: '0', next: 'wait' },
+          report_path: '',
+          allure_url: '',
+        },
+      ],
+    },
+  ],
+  substeps: [],
+  pipeline_state: {},
+  owner_gates: {},
+  report_base: '',
+};
+
+// GET /api/v2/subjects/:slug/media-provenance (Step 5 Gate C).
+const MEDIA_PROVENANCE = {
+  ok: true,
+  subject: 'economy',
+  manifest_present: true,
+  manifest_path: 'media/manifest.json',
+  audit_report_path: '',
+  audit: { path: '', generated: '', verdict: '' },
+  branch: 'main',
+  summary: {
+    total: 1,
+    verified: 1,
+    internal_qa: 0,
+    sample_only: 0,
+    publishable_blockers: 0,
+    svg_font_violations: 0,
+    publishable: 1,
+    non_publishable: 0,
+    pending_owner_attestation: 0,
+    svg_xss_not_clean: 0,
+  },
+  files: [
+    {
+      relative_path: 'media/map.svg',
+      sha256: 'd'.repeat(64),
+      file_size_bytes: 1024,
+      dimensions_or_viewbox: '0 0 320 200',
+      media_role: 'diagram',
+      media_type: 'image/svg+xml',
+      origin_classification: 'internal',
+      publishability: 'PUBLISHABLE',
+      license_status: 'OWNED',
+      svg_min_font_px: 14,
+      svg_min_font_px_below_12: false,
+      svg_xss_clean: true,
+    },
+  ],
+  note: '',
+};
+
+// GET /api/v2/subjects/:slug/pilot-calibration (Step 2.5).
+const PILOT_CALIBRATION = {
+  ok: true,
+  subject: 'economy',
+  generated_at: '2026-12-12T00:00:00Z',
+  state: 'READY',
+  benchmark: { present: true, path: 'benchmark.json', metadata: {} },
+  results: { present: false, path: '', run_id: '', judge_model: '', summary: {} },
+  pilot_outputs: [],
+  owner_gate: { name: 'pilot_calibration', status: 'PENDING_M4_REVIEW', auto_signed: false, accepted_by: '' },
 };
 
 const json = (body) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
