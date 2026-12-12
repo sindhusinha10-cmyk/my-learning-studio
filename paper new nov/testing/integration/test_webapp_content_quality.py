@@ -130,16 +130,18 @@ def test_tc14_live_webapp_content_quality_roundtrip(tmp_path: Path):
         comp_html = ""
         if comp_path.is_file():
             comp_html = comp_path.read_text(encoding="utf-8")
-        s10_exam = check_section_10(comp_html) if comp_html else None
         teaching_failures = [
             f for f in s10.get("failures", []) if not f.startswith("X-06")
         ]
         assert teaching_failures == [], s10
-        if s10_exam is not None:
-            exam_failures = [
-                f for f in s10_exam.get("failures", []) if not f.startswith("X-06")
-            ]
-            assert exam_failures == [], s10_exam
+        if comp_html:
+            # The companion is a revision list, not a teaching chapter, so the
+            # teaching-style rules (X-02 opening, X-03 flow) do not apply to
+            # it. What must hold is the X-06 separation boundary itself.
+            s10_exam = check_section_10(comp_html)
+            exam_details = (s10_exam.get("details") or {}).get("exam_companion") or {}
+            assert exam_details.get("found") is True, s10_exam
+            assert exam_details.get("inline_risk") is False, s10_exam
         scores = score_explanation(html_out)
         assert isinstance(scores, dict) and scores.get("overall", 0) > 0
         rep = generate_report(scores)

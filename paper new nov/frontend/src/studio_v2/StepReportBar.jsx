@@ -70,6 +70,7 @@ function toneFor(pillar) {
 export default function StepReportBar({
   report = null,
   onOwnerGateClick = null,
+  onOpenReports = null,
   reducedMotion = false,
   subject = '',
   step = 'step1',
@@ -168,6 +169,7 @@ export default function StepReportBar({
           })}
           <a
             href={reportsHref}
+            onClick={onOpenReports ? (event) => { event.preventDefault(); onOpenReports(reportsHref); } : undefined}
             className="btn text-[11px]"
             aria-label={`Open detailed Allure report for ${subject || 'the current subject'} ${step}`}
           >

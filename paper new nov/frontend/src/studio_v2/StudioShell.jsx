@@ -786,6 +786,7 @@ export default function StudioShell({
               onSelectSubstep={(item) => setSelectedSubstep(item)}
               reducedMotion={reducedMotion}
               subject={activeBookSlug || ''}
+              onOpenReports={() => setShellView('reports')}
             />
 
             <StepReportBar
@@ -793,6 +794,7 @@ export default function StudioShell({
               reducedMotion={reducedMotion}
               subject={activeBookSlug || ''}
               step={activeStop === '1' ? 'step1' : `step${activeStop === '0' ? '0' : activeStop}`}
+              onOpenReports={() => setShellView('reports')}
               onOwnerGateClick={() => {
                 if (isMobile) {
                   // Mobile: confirm what is being accepted before the gate path opens.
