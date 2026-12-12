@@ -144,14 +144,16 @@ export default function SubstepReportCard({
         </div>
       )}
 
-      <div>
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-          What Is Left / Blocked
-        </p>
-        <div className="mt-0.5">
-          <BulletList items={left} empty="Nothing left or blocked." />
+      {!bullets && (
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            What Is Left / Blocked
+          </p>
+          <div className="mt-0.5">
+            <BulletList items={left} empty="Nothing left or blocked." />
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="border-t border-[var(--border)] pt-2">
         {traceHref ? (
